@@ -3,7 +3,6 @@
 # entrega al disco con el estilo propio del sistema operativo. Evita que
 # abrir un archivo en Windows lo marque entero como modificado.
 * text=auto
-
 # Archivos de texto del proyecto (explicitos, por claridad)
 *.jl    text
 *.tex   text
@@ -14,7 +13,6 @@
 *.txt   text
 *.html  text
 *.graphml text
-
 # Binarios: git no debe tocarlos nunca
 *.pptx  binary
 *.docx  binary
@@ -22,3 +20,4 @@
 *.png   binary
 *.jpg   binary
 *.gif   binary
+*.mp4 filter=lfs diff=lfs merge=lfs -text

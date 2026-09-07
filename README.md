@@ -8,7 +8,7 @@ Universidad de Cuenca · Dr. Fabián Astudillo-Salinas
 informe técnico de topologías y conexiones de red.
 
 > ### 📅 Entrega: 26 de agosto de 2026
-> Informe PDF + repositorio de código + diapositivas. **25 puntos.**
+> Informe PDF + repositorio de código + presentación oral (video). **25 puntos.**
 > Trabajo individual (autorizado por el docente), Efrain Adolfo Alvarado Plasencia.
 
 ---
@@ -21,8 +21,13 @@ Los cuatro entregables de la Sección 8.1 del enunciado están listos:
 |---|---|
 | Informe técnico (PDF) | [`informe/informe.pdf`](informe/informe.pdf) — fuente en [`informe/informe.tex`](informe/informe.tex) |
 | Código reproducible | [`analisis/`](analisis/) — ver [`analisis/README.md`](analisis/README.md) para el orden de ejecución |
-| Diapositivas | [`diapositivas/Presentacion_Redes_Complejas_RedUCuenca.pptx`](diapositivas/Presentacion_Redes_Complejas_RedUCuenca.pptx) — 30 láminas con notas del orador |
+| Presentación oral (video) | [`video/Presentacion.mp4`](video/Presentacion.mp4) — grabación de la exposición, basada en 20 láminas con notas del orador (alojado con [Git LFS](https://git-lfs.com/); si el archivo aparece como puntero al clonar, instalen `git-lfs` y corran `git lfs pull`) |
 | Repositorio de código | este mismo repositorio (público) |
+
+Material de apoyo usado para preparar la grabación (guion de teleprompter,
+notas del orador y las láminas fuente) está en
+[`Claude outputs/`](Claude%20outputs/) — no es un entregable formal del
+enunciado, se incluye por transparencia.
 
 El hallazgo central: **Campus Paraíso** no tiene la redundancia
 *core*-agregación que el informe técnico institucional le atribuye —
