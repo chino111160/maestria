@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)file:///C:/Users/chino/Downloads/louvain_presentacion.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Louvain — Detección de Comunidades en Red</title>
+<link href="./Louvain — Detección de Comunidades en Red_files/css2" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07090f;
+    --surface: #0f1218;
+    --surface2: #171b24;
+    --border: #1e222e;
+    --accent: #00e5ff;
+    --accent2: #ff3d71;
+    --accent3: #39d98a;
+    --accent4: #ffaa00;
+    --purple: #a78bfa;
+    --orange: #fb923c;
+    --red: #f87171;
+    --text: #dde3f0;
+    --text-muted: #78829a;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'Epilogue', sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;
+    background-image:
+      radial-gradient(circle at 20% 10%, rgba(0,229,255,0.08), transparent 28%),
+      radial-gradient(circle at 80% 20%, rgba(167,139,250,0.08), transparent 26%),
+      linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);
+    background-size:auto,auto,48px 48px,48px 48px;
+    pointer-events:none;z-index:0;
+  }
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:13px 40px;
+    background:rgba(7,9,15,0.90);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-logo{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:0.1em}
+  .nav-links{display:flex;gap:28px;list-style:none}
+  .nav-links a{
+    font-family:var(--mono);font-size:11px;color:var(--text-muted);
+    text-decoration:none;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s;
+  }
+  .nav-links a:hover{color:var(--accent)}
+  main{position:relative;z-index:1}
+  section{max-width:1120px;margin:0 auto;padding:100px 40px}
+  section+section{padding-top:52px;border-top:1px solid var(--border)}
+  #hero{
+    padding-top:160px;padding-bottom:80px;
+    min-height:100vh;display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center;
+  }
+  @media(max-width:900px){#hero{grid-template-columns:1fr}.nav-links{display:none}}
+  .tag-line{
+    font-family:var(--mono);font-size:11px;color:var(--accent);
+    letter-spacing:0.18em;text-transform:uppercase;margin-bottom:24px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .tag-line::before{content:'';display:block;width:32px;height:1px;background:var(--accent)}
+  h1{
+    font-size:clamp(3rem,6.2vw,6rem);font-weight:900;
+    line-height:0.95;letter-spacing:-0.03em;margin-bottom:32px;
+  }
+  h1 .a1{color:var(--accent)}
+  h1 .a2{color:var(--purple)}
+  h1 .a3{color:var(--accent3)}
+  .hero-desc{font-size:1.1rem;color:var(--text-muted);max-width:610px;line-height:1.78;margin-bottom:46px}
+  .hero-stats{display:flex;gap:34px;flex-wrap:wrap}
+  .stat{display:flex;flex-direction:column;gap:4px}
+  .stat-num{font-family:var(--mono);font-size:2.2rem;font-weight:700;color:var(--accent3)}
+  .stat-label{font-family:var(--mono);font-size:10px;color:var(--text-muted);letter-spacing:0.14em;text-transform:uppercase}
+  .network-card{
+    background:linear-gradient(145deg,rgba(15,18,24,.95),rgba(23,27,36,.75));
+    border:1px solid var(--border);border-radius:20px;padding:24px;min-height:430px;
+    position:relative;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.35);
+  }
+  .network-card::after{
+    content:'MODULARITY';position:absolute;right:-14px;bottom:12px;
+    font-family:var(--mono);font-size:52px;font-weight:700;color:rgba(255,255,255,.025);
+  }
+  .svg-wrap{width:100%;height:350px}
+  .node{filter:drop-shadow(0 0 10px rgba(0,229,255,.28))}
+  .edge{stroke:rgba(221,227,240,.16);stroke-width:1.5}
+  .edge.strong{stroke:rgba(0,229,255,.40);stroke-width:2.3}
+  .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .legend span{font-family:var(--mono);font-size:10px;color:var(--text-muted);border:1px solid var(--border);border-radius:999px;padding:4px 9px;background:rgba(255,255,255,.03)}
+  .section-header{margin-bottom:48px}
+  .section-num{font-family:var(--mono);font-size:11px;color:var(--accent2);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px}
+  h2{font-size:clamp(1.9rem,3vw,2.8rem);font-weight:900;letter-spacing:-0.025em;line-height:1.05}
+  .sub{font-size:1rem;color:var(--text-muted);margin-top:12px;max-width:720px;line-height:1.72}
+  .algo-grid,.change-grid,.concl-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  @media(max-width:760px){.algo-grid,.change-grid,.concl-grid{grid-template-columns:1fr}}
+  .algo-card,.change-card,.concl-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:28px;position:relative;overflow:hidden;transition:border-color 0.25s,transform 0.25s;
+  }
+  .algo-card:hover,.change-card:hover,.concl-card:hover{border-color:var(--accent);transform:translateY(-3px)}
+  .algo-card::before{
+    content:attr(data-step);position:absolute;top:-10px;right:16px;
+    font-family:var(--mono);font-size:5.5rem;font-weight:700;
+    color:rgba(0,229,255,0.05);line-height:1;pointer-events:none;
+  }
+  .algo-card h3,.change-card h3,.concl-card h3{font-size:0.98rem;font-weight:700;margin-bottom:10px;color:var(--accent)}
+  .algo-card p,.change-card p,.concl-card p{font-size:0.88rem;color:var(--text-muted);line-height:1.74}
+  .change-card:nth-child(2){border-left:3px solid var(--purple)}
+  .change-card:nth-child(3){border-left:3px solid var(--orange)}
+  .change-card:nth-child(4){border-left:3px solid var(--accent3)}
+  .change-card:nth-child(5){border-left:3px solid var(--accent2)}
+  .change-card:nth-child(6){border-left:3px solid var(--accent4)}
+  .compare-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+  .compare-table th{text-align:left;padding:13px 16px;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border)}
+  .compare-table td{padding:14px 16px;border-bottom:1px solid rgba(30,34,46,.75);vertical-align:top;color:var(--text-muted)}
+  .compare-table tr:last-child td{border-bottom:none}
+  .compare-table td:first-child{font-family:var(--mono);color:var(--accent);font-size:12px}
+  .compare-table strong{color:var(--text)}
+  .feat-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px;margin-top:16px}
+  .feat-group{
+    background:var(--surface);border:1px solid var(--border);border-radius:11px;
+    padding:20px 24px;border-left:3px solid var(--accent);
+  }
+  .feat-group h4{font-family:var(--mono);font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px}
+  .feat-group .feat-count{font-size:1.8rem;font-weight:800;color:var(--text);line-height:1;margin-bottom:6px}
+  .feat-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+  .feat-tag{font-family:var(--mono);font-size:10px;background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:2px 7px;color:var(--text-muted)}
+  .pipeline{display:flex;flex-direction:column;gap:0;position:relative;padding-left:32px}
+  .pipeline::before{
+    content:'';position:absolute;left:7px;top:12px;bottom:12px;width:2px;
+    background:linear-gradient(to bottom,var(--accent),var(--purple),var(--accent3),var(--accent2));border-radius:2px;
+  }
+  .pipe-step{display:flex;align-items:flex-start;gap:16px;padding:16px 0}
+  .pipe-dot{width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);flex-shrink:0;margin-left:-32px;margin-top:3px;position:relative;z-index:1}
+  .pipe-step:nth-child(2) .pipe-dot{background:var(--purple)}
+  .pipe-step:nth-child(3) .pipe-dot{background:var(--orange)}
+  .pipe-step:nth-child(4) .pipe-dot{background:var(--accent3)}
+  .pipe-step:nth-child(5) .pipe-dot{background:var(--accent2)}
+  .pipe-step:nth-child(6) .pipe-dot{background:var(--accent4)}
+  .pipe-step:nth-child(7) .pipe-dot{background:var(--red)}
+  .pipe-content h4{font-size:0.95rem;font-weight:700;margin-bottom:4px}
+  .pipe-content p{font-size:0.86rem;color:var(--text-muted)}
+  code{font-family:var(--mono);font-size:.92em;color:var(--accent3)}
+  .params-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px}
+  .params-table th{text-align:left;padding:12px 16px;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);border-bottom:1px solid var(--border)}
+  .params-table td{padding:12px 16px;border-bottom:1px solid rgba(30,34,46,0.7);vertical-align:top}
+  .params-table tr:last-child td{border-bottom:none}
+  .param-name{color:var(--accent)}
+  .param-default{color:var(--accent3)}
+  .param-desc{font-family:var(--sans);font-size:13px;color:var(--text-muted)}
+  .metrics-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:36px}
+  .metric-box{
+    flex:1;min-width:145px;background:var(--surface);border:1px solid var(--border);
+    border-radius:11px;padding:18px 20px;text-align:center;
+  }
+  .m-val{font-family:var(--mono);font-size:1.6rem;font-weight:700;color:var(--accent3);line-height:1;margin-bottom:7px}
+  .m-name{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted)}
+  .outputs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .output-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:14px;
+    padding:22px;transition:border-color 0.25s;
+  }
+  .output-card:hover{border-color:var(--accent3)}
+  .output-icon{width:42px;height:42px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:12px}
+  .output-card h4{font-family:var(--mono);font-size:11px;color:var(--accent3);margin-bottom:7px}
+  .output-card p{font-size:0.84rem;color:var(--text-muted);line-height:1.65}
+  .console-block{background:#060810;border:1px solid var(--border);border-radius:11px;overflow:hidden}
+  .console-bar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:var(--surface);border-bottom:1px solid var(--border)}
+  .console-dot{width:10px;height:10px;border-radius:50%}
+  .d-red{background:#ff5f57}.d-yellow{background:#ffbd2e}.d-green{background:#28ca40}
+  .console-title{font-family:var(--mono);font-size:11px;color:var(--text-muted);margin-left:8px}
+  .console-body{padding:20px;font-family:var(--mono);font-size:12px;line-height:1.9;color:#6ecfa3;white-space:pre-wrap;overflow:auto}
+  .console-body .c-head{color:var(--accent)}
+  .console-body .c-ok{color:var(--accent3)}
+  .console-body .c-metric{color:#f9c74f}
+  .console-body .c-warn{color:var(--accent4)}
+  .console-body .c-dim{color:#556078}
+  .code-block{background:#060810;border:1px solid var(--border);border-radius:12px;padding:20px;overflow:auto}
+  pre{font-family:var(--mono);font-size:12px;line-height:1.75;color:#c9d4e8;white-space:pre}
+  .concl-card.positive{border-left:3px solid var(--accent3)}
+  .concl-card.warning{border-left:3px solid var(--accent4)}
+  .concl-card.insight{border-left:3px solid var(--accent)}
+  .concl-card.action{border-left:3px solid var(--accent2)}
+  .metric-pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:20px;margin-top:10px;font-weight:700;background:rgba(0,229,255,.1);color:var(--accent)}
+  footer{border-top:1px solid var(--border);padding:32px 40px;display:flex;justify-content:space-between;align-items:center;max-width:1120px;margin:0 auto}
+  .footer-txt{font-family:var(--mono);font-size:11px;color:var(--text-muted)}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.55s ease,transform 0.55s ease}
+  .reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">LOUVAIN // IDS</div>
+  <ul class="nav-links">
+    <li><a href="file:///C:/Users/chino/Downloads/louvain_presentacion.html#cambios">Cambios</a></li>
+    <li><a href="file:///C:/Users/chino/Downloads/louvain_presentacion.html#algoritmo">Algoritmo</a></li>
+    <li><a href="file:///C:/Users/chino/Downloads/louvain_presentacion.html#pipeline">Pipeline</a></li>
+    <li><a href="file:///C:/Users/chino/Downloads/louvain_presentacion.html#codigo">Código</a></li>
+    <li><a href="file:///C:/Users/chino/Downloads/louvain_presentacion.html#conclusiones">Conclusiones</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="hero">
+  <div>
+    <div class="tag-line">APP_Louvain.ipynb · Detección de Intrusiones</div>
+    <h1>
+      <span class="a1">Louvain</span><br>
+      <span class="a2">Comunidades</span><br>
+      <span class="a3">en Red</span>
+    </h1>
+    <p class="hero-desc">
+      Propuesta para transformar el análisis de tráfico desde clustering por centroides hacia
+      <strong>detección de comunidades en grafos</strong>. Cada IP, servicio o flujo se modela como nodo,
+      las conexiones se vuelven aristas ponderadas y Louvain descubre grupos densamente conectados
+      que pueden representar comportamiento normal, segmentos internos o focos de ataque.
+    </p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">G=(V,E)</span><span class="stat-label">Modelo de grafo</span></div>
+      <div class="stat"><span class="stat-num">Q</span><span class="stat-label">Modularidad</span></div>
+      <div class="stat"><span class="stat-num">sin K</span><span class="stat-label">Comunidades automáticas</span></div>
+      <div class="stat"><span class="stat-num">T</span><span class="stat-label">Riesgo por comunidad</span></div>
+    </div>
+  </div>
+  <div class="network-card">
+    <svg class="svg-wrap" viewBox="0 0 520 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafo de comunidades Louvain">
+      <line class="edge strong" x1="95" y1="95" x2="155" y2="62"></line>
+      <line class="edge" x1="95" y1="95" x2="170" y2="133"></line>
+      <line class="edge strong" x1="155" y1="62" x2="220" y2="96"></line>
+      <line class="edge" x1="170" y1="133" x2="220" y2="96"></line>
+      <line class="edge" x1="220" y1="96" x2="280" y2="158"></line>
+      <line class="edge strong" x1="315" y1="70" x2="390" y2="110"></line>
+      <line class="edge" x1="315" y1="70" x2="405" y2="55"></line>
+      <line class="edge strong" x1="390" y1="110" x2="450" y2="84"></line>
+      <line class="edge" x1="405" y1="55" x2="450" y2="84"></line>
+      <line class="edge strong" x1="280" y1="158" x2="350" y2="190"></line>
+      <line class="edge" x1="350" y1="190" x2="420" y2="226"></line>
+      <line class="edge strong" x1="110" y1="240" x2="165" y2="275"></line>
+      <line class="edge" x1="110" y1="240" x2="210" y2="230"></line>
+      <line class="edge strong" x1="165" y1="275" x2="238" y2="286"></line>
+      <line class="edge" x1="210" y1="230" x2="238" y2="286"></line>
+      <line class="edge" x1="238" y1="286" x2="350" y2="190"></line>
+      <circle class="node" cx="95" cy="95" r="22" fill="#00e5ff"></circle>
+      <circle class="node" cx="155" cy="62" r="18" fill="#00e5ff"></circle>
+      <circle class="node" cx="170" cy="133" r="16" fill="#00e5ff"></circle>
+      <circle class="node" cx="220" cy="96" r="20" fill="#00e5ff"></circle>
+      <circle class="node" cx="315" cy="70" r="19" fill="#a78bfa"></circle>
+      <circle class="node" cx="390" cy="110" r="22" fill="#a78bfa"></circle>
+      <circle class="node" cx="405" cy="55" r="16" fill="#a78bfa"></circle>
+      <circle class="node" cx="450" cy="84" r="18" fill="#a78bfa"></circle>
+      <circle class="node" cx="280" cy="158" r="14" fill="#ffaa00"></circle>
+      <circle class="node" cx="350" cy="190" r="26" fill="#ff3d71"></circle>
+      <circle class="node" cx="420" cy="226" r="18" fill="#ff3d71"></circle>
+      <circle class="node" cx="110" cy="240" r="21" fill="#39d98a"></circle>
+      <circle class="node" cx="165" cy="275" r="18" fill="#39d98a"></circle>
+      <circle class="node" cx="210" cy="230" r="16" fill="#39d98a"></circle>
+      <circle class="node" cx="238" cy="286" r="20" fill="#39d98a"></circle>
+      <text x="30" y="330" font-family="IBM Plex Mono" font-size="13" fill="#78829a">Comunidades detectadas por densidad de conexiones</text>
+    </svg>
+    <div class="legend">
+      <span>Normal interno</span><span>Servicios compartidos</span><span>Puente</span><span>Riesgo alto</span>
+    </div>
+  </div>
+</section>
+
+<section id="cambios">
+  <div class="section-header reveal">
+    <div class="section-num">01 // Qué cambia frente a K-Means</div>
+    <h2>De puntos en un espacio a relaciones entre equipos</h2>
+    <p class="sub">El cambio principal es conceptual: K-Means agrupa registros por distancia entre variables; Louvain agrupa nodos por estructura de conexión. Para nuestro tema de intrusiones, esto permite explicar rutas, segmentos afectados y comunidades sospechosas.</p>
+  </div>
+  <div class="change-grid reveal">
+    <div class="change-card">
+      <h3>1. Cambia la entrada del modelo</h3>
+      <p>Ya no basta con una matriz de features escaladas. Primero se construye un grafo: nodos como <code>src_ip</code>, <code>dst_ip</code>, servicio o combinación IP:puerto; aristas como conexiones entre origen y destino.</p>
+    </div>
+    <div class="change-card">
+      <h3>2. Ya no se define K</h3>
+      <p>Louvain no necesita indicar cuántos grupos se desean. El número de comunidades aparece como resultado de la optimización de modularidad. El parámetro importante pasa a ser <code>resolution</code>.</p>
+    </div>
+    <div class="change-card">
+      <h3>3. Cambia la métrica principal</h3>
+      <p>En K-Means usamos silhouette e inercia. En Louvain usamos <strong>modularidad</strong>, tamaño de comunidades, densidad interna, nodos puente y ratio de ataques por comunidad.</p>
+    </div>
+    <div class="change-card">
+      <h3>4. La clasificación se hace por comunidad</h3>
+      <p>Si una comunidad contiene alto porcentaje de eventos con <code>label=1</code>, se marca como comunidad sospechosa. Después se puede clasificar cada flujo según la comunidad del nodo origen/destino.</p>
+    </div>
+    <div class="change-card">
+      <h3>5. La visualización mejora para ciberseguridad</h3>
+      <p>En lugar de mostrar centroides, se muestra el mapa de red: comunidades, nodos críticos, puentes entre comunidades y grupos con mayor concentración de ataques.</p>
+    </div>
+    <div class="change-card">
+      <h3>6. El resultado es más explicable</h3>
+      <p>Permite decir: “estas IPs y servicios forman una comunidad anómala”, “este nodo conecta dos comunidades” o “este segmento concentra tráfico malicioso”.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:48px" class="reveal">
+    <table class="compare-table">
+      <thead><tr><th>Aspecto</th><th>K-Means actual</th><th>Louvain propuesto</th></tr></thead>
+      <tbody>
+        <tr><td>Unidad de análisis</td><td><strong>Registro/flujo</strong> como punto de datos.</td><td><strong>Nodo/arista</strong> dentro de un grafo de comunicaciones.</td></tr>
+        <tr><td>Parámetro central</td><td><code>K_VALUE=6</code>, número fijo de clusters.</td><td><code>resolution</code>, granularidad de comunidades.</td></tr>
+        <tr><td>Preparación</td><td>Encoding, escalado y PCA.</td><td>Agregación de conexiones y construcción de aristas ponderadas.</td></tr>
+        <tr><td>Métrica estructural</td><td>Silhouette, inercia, ARI.</td><td>Modularidad, densidad, centralidad, tamaño de comunidad.</td></tr>
+        <tr><td>Interpretación IDS</td><td>Cluster con alto ratio de ataque.</td><td>Comunidad, nodo puente o subred con alto riesgo.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="algoritmo">
+  <div class="section-header reveal">
+    <div class="section-num">02 // Algoritmo</div>
+    <h2>Cómo funciona Louvain</h2>
+    <p class="sub">Louvain es un algoritmo de detección de comunidades que busca particiones donde existan más conexiones internas de las esperadas por azar. Su objetivo es maximizar la modularidad del grafo.</p>
+  </div>
+  <div class="algo-grid reveal">
+    <div class="algo-card" data-step="1">
+      <h3>Paso 1 — Inicialización</h3>
+      <p>Cada nodo inicia como su propia comunidad. En nuestro caso, cada IP, endpoint o servicio comienza aislado antes de evaluar sus conexiones reales.</p>
+    </div>
+    <div class="algo-card" data-step="2">
+      <h3>Paso 2 — Movimiento local</h3>
+      <p>Para cada nodo se prueba moverlo a comunidades vecinas. El movimiento se acepta si aumenta la modularidad, es decir, si mejora la cohesión interna del grupo.</p>
+    </div>
+    <div class="algo-card" data-step="3">
+      <h3>Paso 3 — Agregación</h3>
+      <p>Las comunidades detectadas se comprimen en supernodos. Las aristas entre supernodos conservan pesos agregados de conexiones, bytes o frecuencia.</p>
+    </div>
+    <div class="algo-card" data-step="4">
+      <h3>Paso 4 — Repetición y riesgo</h3>
+      <p>El proceso se repite hasta que la modularidad ya no mejora. Luego se calcula el ratio de ataques por comunidad para etiquetar comunidades normales, mixtas o críticas.</p>
+    </div>
+  </div>
+</section>
+
+<section id="dataset">
+  <div class="section-header reveal">
+    <div class="section-num">03 // Dataset y grafo</div>
+    <h2>Cómo se transforma Network_dataset_22.csv</h2>
+    <p class="sub">El dataset se mantiene, pero cambia la representación. Pasamos de una tabla de 1M de flujos a una red agregada de comunicaciones.</p>
+  </div>
+  <div class="feat-groups reveal">
+    <div class="feat-group">
+      <h4>Nodos</h4><div class="feat-count">IPs</div>
+      <p style="font-size:0.82rem;color:var(--text-muted)">Origen y destino: <code>src_ip</code> y <code>dst_ip</code>. También puede usarse IP:puerto para mayor detalle.</p>
+      <div class="feat-tags"><span class="feat-tag">src_ip</span><span class="feat-tag">dst_ip</span><span class="feat-tag">endpoint</span></div>
+    </div>
+    <div class="feat-group" style="border-left-color:var(--purple)">
+      <h4>Aristas</h4><div class="feat-count">Flujos</div>
+      <p style="font-size:0.82rem;color:var(--text-muted)">Cada conexión entre origen y destino se agrega como una arista ponderada.</p>
+      <div class="feat-tags"><span class="feat-tag">count</span><span class="feat-tag">bytes</span><span class="feat-tag">duration</span></div>
+    </div>
+    <div class="feat-group" style="border-left-color:var(--orange)">
+      <h4>Peso</h4><div class="feat-count">w</div>
+      <p style="font-size:0.82rem;color:var(--text-muted)">Puede ser frecuencia de conexiones, suma de bytes o combinación normalizada de varias variables.</p>
+      <div class="feat-tags"><span class="feat-tag">weight</span><span class="feat-tag">src_bytes</span><span class="feat-tag">dst_bytes</span></div>
+    </div>
+    <div class="feat-group" style="border-left-color:var(--accent3)">
+      <h4>Riesgo</h4><div class="feat-count">label</div>
+      <p style="font-size:0.82rem;color:var(--text-muted)">La etiqueta no entrena el algoritmo; se usa después para evaluar y marcar comunidades sospechosas.</p>
+      <div class="feat-tags"><span class="feat-tag">label</span><span class="feat-tag">attack_ratio</span><span class="feat-tag">type</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="section-header reveal">
+    <div class="section-num">04 // Pipeline</div>
+    <h2>Flujo propuesto para el notebook Louvain</h2>
+    <p class="sub">Este sería el reemplazo lógico del pipeline K-Means. La parte de lectura y limpieza se conserva, pero se elimina el entrenamiento por centroides.</p>
+  </div>
+  <div class="pipeline reveal">
+    <div class="pipe-step">
+      <div class="pipe-dot"></div>
+      <div class="pipe-content">
+        <h4>Carga del CSV y limpieza</h4>
+        <p>Se conserva la lectura de <code>Network_dataset_22.csv</code>, tratamiento de nulos y submuestra si el equipo no soporta toda la base.</p>
+      </div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-dot"></div>
+      <div class="pipe-content">
+        <h4>Construcción de aristas</h4>
+        <p>Se agrupa por <code>src_ip</code> y <code>dst_ip</code>. Para cada par se calcula frecuencia, bytes totales, duración promedio y proporción de ataques.</p>
+      </div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-dot"></div>
+      <div class="pipe-content">
+        <h4>Creación del grafo</h4>
+        <p>Se crea <code>networkx.Graph()</code>. Cada IP es un nodo y cada relación origen-destino es una arista con atributo <code>weight</code>.</p>
+      </div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-dot"></div>
+      <div class="pipe-content">
+        <h4>Ejecución de Louvain</h4>
+        <p>Se aplica <code>louvain_communities(G, weight='weight', resolution=1.0)</code> para obtener comunidades sin definir K.</p>
+      </div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-dot"></div>
+      <div class="pipe-content">
+        <h4>Perfilado de comunidades</h4>
+        <p>Para cada comunidad se calcula número de nodos, aristas internas, nodos críticos, ratio de ataques y tipo de ataque dominante.</p>
+      </div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-dot"></div>
+      <div class="pipe-content">
+        <h4>Clasificación por umbral</h4>
+        <p>Comunidades con <code>attack_ratio ≥ T</code> se etiquetan como sospechosas. El umbral puede optimizarse igual que en K-Means usando F1.</p>
+      </div>
+    </div>
+    <div class="pipe-step">
+      <div class="pipe-dot"></div>
+      <div class="pipe-content">
+        <h4>Gráficas e interpretación</h4>
+        <p>Se generan mapa de comunidades, top comunidades de riesgo, matriz de confusión, distribución de tamaños y tabla de nodos puente.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:52px" class="reveal">
+    <h3 style="font-size:1.05rem;font-weight:700;margin-bottom:18px">Parámetros configurables</h3>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+      <table class="params-table">
+        <thead><tr><th>Parámetro</th><th>Valor sugerido</th><th>Descripción</th></tr></thead>
+        <tbody>
+          <tr><td class="param-name">NODE_MODE</td><td class="param-default">ip</td><td class="param-desc">Define si los nodos son IP, IP:puerto o servicio.</td></tr>
+          <tr><td class="param-name">EDGE_GROUP</td><td class="param-default">src_ip, dst_ip</td><td class="param-desc">Columnas para formar las aristas del grafo.</td></tr>
+          <tr><td class="param-name">WEIGHT_MODE</td><td class="param-default">count + bytes</td><td class="param-desc">Forma de ponderar la relación entre nodos.</td></tr>
+          <tr><td class="param-name">RESOLUTION</td><td class="param-default">1.0</td><td class="param-desc">Controla si Louvain devuelve comunidades grandes o pequeñas.</td></tr>
+          <tr><td class="param-name">MIN_EDGE_WEIGHT</td><td class="param-default">2</td><td class="param-desc">Filtra conexiones muy débiles para reducir ruido.</td></tr>
+          <tr><td class="param-name">ATTACK_T</td><td class="param-default">0.35</td><td class="param-desc">Umbral para marcar comunidad como sospechosa.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="salidas">
+  <div class="section-header reveal">
+    <div class="section-num">05 // Salidas esperadas</div>
+    <h2>Qué gráficas y métricas se generarían</h2>
+    <p class="sub">Louvain produce salidas más orientadas a estructura de red. No reemplaza totalmente las métricas de clasificación, pero agrega explicación topológica.</p>
+  </div>
+
+  <div class="metrics-row reveal">
+    <div class="metric-box"><div class="m-val">Q</div><div class="m-name">Modularidad</div></div>
+    <div class="metric-box"><div class="m-val">C</div><div class="m-name">Comunidades</div></div>
+    <div class="metric-box"><div class="m-val">T=0.35</div><div class="m-name">Umbral riesgo</div></div>
+    <div class="metric-box"><div class="m-val">F1</div><div class="m-name">Clasificación</div></div>
+    <div class="metric-box"><div class="m-val">Top-N</div><div class="m-name">Nodos puente</div></div>
+  </div>
+
+  <div class="outputs-grid reveal">
+    <div class="output-card">
+      <div class="output-icon">🕸️</div>
+      <h4>louvain_network_communities.png</h4>
+      <p>Mapa del grafo con colores por comunidad. Permite visualizar segmentos normales, grupos aislados y zonas de alto riesgo.</p>
+    </div>
+    <div class="output-card">
+      <div class="output-icon">🔥</div>
+      <h4>louvain_risk_communities.png</h4>
+      <p>Ranking de comunidades por proporción de ataques, cantidad de nodos y volumen de tráfico.</p>
+    </div>
+    <div class="output-card">
+      <div class="output-icon">📊</div>
+      <h4>louvain_modularity_resolution.png</h4>
+      <p>Comparación de modularidad y número de comunidades para varios valores de <code>resolution</code>.</p>
+    </div>
+    <div class="output-card">
+      <div class="output-icon">🔁</div>
+      <h4>louvain_confusion_matrix.png</h4>
+      <p>Matriz de confusión si usamos el ratio de ataque por comunidad para clasificar eventos normales o ataques.</p>
+    </div>
+    <div class="output-card">
+      <div class="output-icon">🌉</div>
+      <h4>louvain_bridge_nodes.png</h4>
+      <p>Nodos con alta centralidad que conectan comunidades. Son importantes para detectar movimiento lateral o puntos críticos.</p>
+    </div>
+    <div class="output-card">
+      <div class="output-icon">📁</div>
+      <h4>louvain_community_report.csv</h4>
+      <p>Tabla final con comunidad, nodos, aristas, peso, ratio de ataque, tipo dominante y etiqueta de riesgo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="codigo">
+  <div class="section-header reveal">
+    <div class="section-num">06 // Cambios de código</div>
+    <h2>Celda base para reemplazar K-Means por Louvain</h2>
+    <p class="sub">Este bloque resume lo que se debe adaptar en el notebook. La idea no es borrar todo: se conserva carga, limpieza y evaluación; se reemplaza PCA/K-Means por construcción de grafo y detección de comunidades.</p>
+  </div>
+
+  <div class="code-block reveal">
+<pre>import os
+import numpy as np
+import pandas as pd
+import networkx as nx
+from networkx.algorithms.community import louvain_communities, modularity
+from sklearn.metrics import f1_score, confusion_matrix, classification_report
+
+ROOT = os.getcwd()
+CSV_PATH = os.path.join(ROOT, 'Arch', 'Network_dataset_22.csv')
+OUTPUT_DIR = os.path.join(ROOT, 'outputsLouvain')
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+MAX_ROWS = 1_000_000
+RESOLUTION = 1.0
+MIN_EDGE_WEIGHT = 2
+ATTACK_T = 0.35
+
+df = pd.read_csv(CSV_PATH, low_memory=False)
+
+# Submuestra estratificada, igual que en K-Means
+if len(df) &gt; MAX_ROWS:
+    df = (df.groupby('label', group_keys=False)
+            .apply(lambda g: g.sample(
+                int(MAX_ROWS * len(g) / len(df)), random_state=42))
+            .reset_index(drop=True))
+
+# 1) Construcción de aristas
+edges = (df.groupby(['src_ip', 'dst_ip'])
+           .agg(
+                weight=('label', 'size'),
+                attack_ratio=('label', 'mean'),
+                bytes_total=('src_bytes', 'sum'),
+                duration_mean=('duration', 'mean')
+           )
+           .reset_index())
+
+edges = edges[edges['weight'] &gt;= MIN_EDGE_WEIGHT]
+
+# 2) Crear grafo
+G = nx.Graph()
+for _, r in edges.iterrows():
+    G.add_edge(
+        r['src_ip'],
+        r['dst_ip'],
+        weight=float(r['weight']),
+        attack_ratio=float(r['attack_ratio']),
+        bytes_total=float(r['bytes_total']) if pd.notna(r['bytes_total']) else 0.0
+    )
+
+# 3) Louvain
+communities = louvain_communities(
+    G,
+    weight='weight',
+    resolution=RESOLUTION,
+    seed=42
+)
+
+partition = {}
+for cid, comm in enumerate(communities):
+    for node in comm:
+        partition[node] = cid
+
+nx.set_node_attributes(G, partition, 'community')
+
+# 4) Perfil por comunidad
+node_comm = pd.DataFrame({
+    'node': list(partition.keys()),
+    'community': list(partition.values())
+})
+
+# Asignar comunidad del origen al flujo
+df['community'] = df['src_ip'].map(partition)
+
+community_profile = (df.dropna(subset=['community'])
+                       .groupby('community')
+                       .agg(
+                           flows=('label', 'size'),
+                           attack_ratio=('label', 'mean'),
+                           attack_count=('label', 'sum'),
+                           normal_count=('label', lambda x: (x == 0).sum())
+                       )
+                       .reset_index())
+
+community_profile['pred_attack'] = (
+    community_profile['attack_ratio'] &gt;= ATTACK_T
+).astype(int)
+
+# 5) Clasificación de cada flujo según su comunidad
+risk_map = community_profile.set_index('community')['pred_attack'].to_dict()
+df['pred_louvain'] = df['community'].map(risk_map).fillna(0).astype(int)
+
+print('Nodos:', G.number_of_nodes())
+print('Aristas:', G.number_of_edges())
+print('Comunidades:', len(communities))
+print('Modularidad:', modularity(G, communities, weight='weight'))
+print('F1:', f1_score(df['label'], df['pred_louvain']))
+print(confusion_matrix(df['label'], df['pred_louvain']))
+print(classification_report(df['label'], df['pred_louvain']))</pre>
+  </div>
+</section>
+
+<section id="consola">
+  <div class="section-header reveal">
+    <div class="section-num">07 // Salida tipo consola</div>
+    <h2>Cómo se vería el resultado</h2>
+    <p class="sub">Ejemplo de salida esperada al ejecutar el notebook, reemplazando las métricas de centroides por métricas de grafo.</p>
+  </div>
+  <div class="console-block reveal">
+    <div class="console-bar">
+      <span class="console-dot d-red"></span>
+      <span class="console-dot d-yellow"></span>
+      <span class="console-dot d-green"></span>
+      <span class="console-title">APP_Louvain.ipynb</span>
+    </div>
+    <div class="console-body"><span class="c-head">════════════════════════════════════════════════════════</span>
+<span class="c-head">LOUVAIN COMMUNITY DETECTION  resolution=1.0</span>
+<span class="c-head">════════════════════════════════════════════════════════</span>
+<span class="c-dim">Datos cargados: Network_dataset_22.csv</span>
+<span class="c-dim">Construyendo grafo desde src_ip → dst_ip...</span>
+<span class="c-ok">✓ Grafo creado: nodos=N  aristas=E</span>
+<span class="c-metric">Modularidad Q: 0.xxxx</span>
+<span class="c-metric">Comunidades detectadas: C</span>
+<span class="c-warn">Comunidad 03: alto ratio de ataques — revisar nodos puente</span>
+<span class="c-ok">Comunidad 08: tráfico mayormente normal</span>
+<span class="c-metric">Umbral ATTACK_T=0.35 aplicado por comunidad</span>
+<span class="c-metric">F1-score: calcular con labels reales</span>
+<span class="c-ok">✓ louvain_network_communities.png</span>
+<span class="c-ok">✓ louvain_risk_communities.png</span>
+<span class="c-ok">✓ louvain_modularity_resolution.png</span>
+<span class="c-ok">✓ louvain_bridge_nodes.png</span>
+<span class="c-ok">✓ louvain_community_report.csv</span>
+<span class="c-head">════════════════════════════════════════════════════════</span></div>
+  </div>
+</section>
+
+<section id="conclusiones">
+  <div class="section-header reveal">
+    <div class="section-num">08 // Conclusiones</div>
+    <h2>Cuándo conviene usar Louvain en nuestro tema</h2>
+    <p class="sub">Louvain encaja muy bien si queremos que el trabajo deje de ser solo clasificación y pase a explicar estructura de red, comunidades de riesgo y posibles rutas de propagación.</p>
+  </div>
+  <div class="concl-grid reveal">
+    <div class="concl-card positive">
+      <h3>Ventaja principal</h3>
+      <p>Permite identificar comunidades de comunicación y no solo grupos numéricos. Esto se alinea mejor con ciberseguridad porque los ataques suelen propagarse por relaciones entre nodos.</p>
+      <span class="metric-pill">Más explicable</span>
+    </div>
+    <div class="concl-card warning">
+      <h3>Limitación</h3>
+      <p>El rendimiento depende de cómo construimos el grafo. Si las aristas se definen mal, Louvain puede agrupar por volumen de tráfico y no necesariamente por comportamiento malicioso.</p>
+      <span class="metric-pill">Diseño del grafo</span>
+    </div>
+    <div class="concl-card insight">
+      <h3>Mejor cambio metodológico</h3>
+      <p>Usar K-Means como comparación base y Louvain como enfoque estructural. Así se puede argumentar que el segundo aporta interpretación topológica adicional.</p>
+      <span class="metric-pill">Comparativo sólido</span>
+    </div>
+    <div class="concl-card action">
+      <h3>Recomendación</h3>
+      <p>Presentarlo como “detección de comunidades sospechosas en tráfico de red”. La evaluación puede mantener F1, matriz de confusión y reporte de clasificación usando el ratio de ataque por comunidad.</p>
+      <span class="metric-pill">Aplicable al protocolo</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-txt">Louvain // Community Detection // IDS</div>
+  <div class="footer-txt">Protocolo de plan de tesis · Maestría</div>
+</footer>
+
+<script>
+const revealEls = document.querySelectorAll('.reveal');
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      obs.unobserve(e.target);
+    }
+  });
+},{threshold:.12});
+revealEls.forEach(el=>obs.observe(el));
+</script>
+
+
+</body></html>

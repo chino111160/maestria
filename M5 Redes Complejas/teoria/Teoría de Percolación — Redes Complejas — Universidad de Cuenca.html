@@ -1,0 +1,2218 @@
+<!DOCTYPE html>
+<!-- saved from url=(0074)https://thousandsunnyec.com/slides/redes-complejas/c9-percolacion-concepto -->
+<html lang="es" style="--sw: 1233.7777777777776px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teoría de Percolación — Redes Complejas — Universidad de Cuenca</title>
+<style>
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-Book.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-BookItalic.otf') format('opentype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-Medium.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-Bold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-BoldItalic.otf') format('opentype');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'MetaHeadPro';src:url('./fonts/MetaHeadPro-CondBold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaHeadPro';src:url('./fonts/MetaHeadPro-CondBlack.otf') format('opentype');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaSerifPro';src:url('./fonts/MetaSerifPro-Book.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaSerifPro';src:url('./fonts/MetaSerifPro-Bold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+:root{--uc-blue:#002856;--uc-blue-mid:#003E7E;--uc-red:#A51008;--uc-gris:#6F6F6F;--uc-gris-claro:#DADADA;--uc-blue-light:#E6ECF4;--sw:1280px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#F5F6F8;font-family:'MetaPro','Segoe UI',Arial,sans-serif;color:var(--uc-blue);-webkit-font-smoothing:antialiased}
+#topbar{position:fixed;top:0;left:0;right:0;height:54px;background:#fff;border-bottom:1px solid var(--uc-gris-claro);display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:200;box-shadow:0 1px 4px rgba(0,40,86,.06)}
+#topbar-left{display:flex;align-items:center;gap:14px}
+#topbar-logo{height:34px;width:auto;display:block}
+#topbar-divider{width:1px;height:26px;background:var(--uc-gris-claro)}
+#topbar-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--uc-blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+#topbar-right{display:flex;align-items:center;gap:10px}
+.tb-btn{background:none;border:1px solid var(--uc-gris-claro);cursor:pointer;padding:6px 12px;border-radius:3px;color:var(--uc-blue);font-family:'MetaPro',sans-serif;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px;transition:all .18s}
+.tb-btn:hover{background:var(--uc-blue);color:#fff;border-color:var(--uc-blue)}
+.tb-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tb-counter{font-family:'MetaPro',monospace;font-size:12px;color:var(--uc-gris);padding:0 8px;font-weight:600}
+#tb-counter b{color:var(--uc-blue)}
+#stage{position:fixed;top:54px;left:0;right:0;bottom:38px;display:flex;align-items:center;justify-content:center;padding:20px;z-index:1}
+#slide-wrap{position:relative;background:#fff;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--uc-gris-claro),0 6px 24px rgba(0,40,86,.10),0 2px 8px rgba(0,40,86,.06)}
+#slide-wrap:fullscreen{width:100vw!important;height:100vh!important;border-radius:0}
+#slide-wrap:-webkit-full-screen{width:100vw!important;height:100vh!important;border-radius:0}
+#slides-container{position:relative;width:100%;height:100%}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .32s ease,transform .42s cubic-bezier(.22,.61,.36,1)}
+.slide.active{opacity:1;pointer-events:auto}
+.slide.exit-next{opacity:0;transform:translateX(-3%)}
+.slide.exit-prev{opacity:0;transform:translateX(3%)}
+.slide.enter-next{opacity:0;transform:translateX(3%)}
+.slide.enter-prev{opacity:0;transform:translateX(-3%)}
+.nav-arrow{position:fixed;top:50%;transform:translateY(-50%);width:42px;height:62px;background:#fff;border:1px solid var(--uc-gris-claro);border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--uc-blue);z-index:150;opacity:0;transition:opacity .25s,color .15s,background .15s,border-color .15s,transform .15s;box-shadow:0 2px 8px rgba(0,40,86,.1)}
+#nav-prev{left:14px}#nav-next{right:14px}
+body:hover .nav-arrow{opacity:1}
+.nav-arrow:hover{color:#fff;background:var(--uc-blue);border-color:var(--uc-blue);transform:translateY(-50%) scale(1.04)}
+.nav-arrow:active{transform:translateY(-50%) scale(.98)}
+.nav-arrow.disabled{opacity:0!important;pointer-events:none}
+.nav-arrow svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
+#bottombar{position:fixed;bottom:0;left:0;right:0;height:38px;background:#fff;border-top:1px solid var(--uc-gris-claro);display:flex;align-items:center;z-index:200;box-shadow:0 -1px 4px rgba(0,40,86,.05)}
+#bb-uni{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:10px;letter-spacing:.18em;color:var(--uc-blue);padding-left:18px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+#progress-track{flex:1;height:5px;background:var(--uc-blue-light);margin:0 18px;border-radius:3px;cursor:pointer;position:relative;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--uc-blue) 0%,var(--uc-blue-mid) 70%,var(--uc-red) 100%);border-radius:3px;transition:width .35s cubic-bezier(.22,.61,.36,1);width:0}
+#bb-label{font-family:'MetaPro',monospace;font-size:11px;color:var(--uc-gris);padding-right:18px;white-space:nowrap;font-weight:600;letter-spacing:.04em}
+#hint{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.97);z-index:300;opacity:1;transition:opacity .6s ease;pointer-events:none}
+#hint.hide{opacity:0}
+.hint-card{display:flex;flex-direction:column;align-items:center;gap:1.4em;padding:3em 4em;border:1px solid var(--uc-gris-claro);border-radius:4px;background:#fff;box-shadow:0 20px 60px rgba(0,40,86,.15);animation:splashIn .7s cubic-bezier(.22,.61,.36,1) both;max-width:90vw}
+@keyframes splashIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hint-logo{display:block;height:64px;width:auto}
+.hint-rule{width:140px;height:2px;background:var(--uc-red);margin:.2em 0}
+.hint-title{font-family:'MetaHeadPro','MetaPro',sans-serif;color:var(--uc-blue);font-weight:700;font-size:28px;letter-spacing:.03em;text-align:center;text-transform:uppercase;max-width:620px;line-height:1.15}
+.hint-course{font-family:'MetaPro',sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--uc-gris);font-weight:500}
+.hint-keys{color:var(--uc-gris);font-size:12px;letter-spacing:.04em;margin-top:.4em}
+.hint-keys kbd{display:inline-block;padding:2px 8px;border:1px solid var(--uc-gris-claro);border-radius:3px;background:#fafafa;color:var(--uc-blue);font-family:'MetaPro',monospace;font-size:11px;margin:0 3px;font-weight:600}
+.s-bar{height:5px;background:linear-gradient(90deg,var(--uc-blue) 0%,var(--uc-red) 100%);width:100%}
+.s-head{padding:calc(var(--sw)*0.018) calc(var(--sw)*0.032) calc(var(--sw)*0.010);border-bottom:1px solid var(--uc-gris-claro)}
+.s-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.0095);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-red);font-weight:700;margin-bottom:calc(var(--sw)*0.005)}
+.s-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.034);font-weight:900;color:var(--uc-blue);line-height:1.1;letter-spacing:.01em}
+.s-body{padding:calc(var(--sw)*0.018) calc(var(--sw)*0.032);display:flex;flex-direction:column;gap:calc(var(--sw)*0.012);flex:1;overflow:hidden}
+.s-cols{display:flex;gap:calc(var(--sw)*0.020);flex:1}
+.s-col{display:flex;flex-direction:column;gap:calc(var(--sw)*0.012);min-width:0}
+.s-card{background:var(--uc-blue-light);border-left:3px solid var(--uc-blue);border-radius:3px;padding:calc(var(--sw)*0.010) calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.0135)}
+.s-card.red{background:#FFF0EF;border-left-color:var(--uc-red)}
+.s-card.green{background:#EFF8F0;border-left-color:#27AE60}
+.s-card.gold{background:#FFF8E8;border-left-color:#D4A520}
+.s-card-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-weight:700;font-size:calc(var(--sw)*0.0125);letter-spacing:.05em;text-transform:uppercase;margin-bottom:calc(var(--sw)*0.004);color:var(--uc-blue)}
+.s-card.red .s-card-title{color:var(--uc-red)}
+.s-card.green .s-card-title{color:#1a7a2e}
+.s-formula{background:#F0F4FA;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.016) calc(var(--sw)*0.020);text-align:center;font-family:'MetaSerifPro','MetaPro',sans-serif}
+.s-formula-big{font-size:calc(var(--sw)*0.026);color:var(--uc-blue);line-height:1.4}
+.s-formula-med{font-size:calc(var(--sw)*0.019);color:var(--uc-blue);line-height:1.5}
+.math-sub{font-size:.7em;vertical-align:sub}
+.math-sup{font-size:.7em;vertical-align:super}
+.s-step{display:flex;align-items:flex-start;gap:calc(var(--sw)*0.014);padding:calc(var(--sw)*0.012) calc(var(--sw)*0.014);background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;border-left:4px solid var(--uc-blue)}
+.s-step-num{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.036);font-weight:900;color:var(--uc-blue);opacity:.18;min-width:calc(var(--sw)*0.040);line-height:1}
+.s-step-body{flex:1}
+.s-step-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.014);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--uc-blue);margin-bottom:calc(var(--sw)*0.003)}
+.s-step-text{font-size:calc(var(--sw)*0.0125);color:var(--uc-gris);line-height:1.4}
+.s-step.red{border-left-color:var(--uc-red)}.s-step.red .s-step-num{color:var(--uc-red)}
+.s-step.green{border-left-color:#27AE60}.s-step.green .s-step-num{color:#27AE60}
+.s-step.gold{border-left-color:#D4A520}.s-step.gold .s-step-num{color:#D4A520}
+.anim-item{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.anim-item.visible{opacity:1;transform:translateY(0)}
+.s-list{list-style:none;display:flex;flex-direction:column;gap:calc(var(--sw)*0.009)}
+.s-list li{display:flex;align-items:flex-start;gap:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0145);line-height:1.4;color:var(--uc-blue)}
+.s-list li::before{content:"";display:inline-block;width:calc(var(--sw)*0.007);height:calc(var(--sw)*0.007);border-radius:50%;background:var(--uc-red);margin-top:.38em;flex-shrink:0}
+.km-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.km-btn{padding:6px 14px;border:none;border-radius:3px;cursor:pointer;font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.011);font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:all .18s}
+.km-btn.primary{background:var(--uc-blue);color:#fff}.km-btn.primary:hover{background:var(--uc-blue-mid)}
+.km-btn.secondary{background:var(--uc-gris-claro);color:var(--uc-blue)}.km-btn.secondary:hover{background:#c0c0c0}
+.km-btn.red{background:var(--uc-red);color:#fff}
+.km-btn.gold{background:#D4A520;color:#fff}
+.km-stat{font-family:'MetaPro',monospace;font-size:calc(var(--sw)*0.012);color:var(--uc-gris);padding:4px 10px;background:var(--uc-blue-light);border-radius:3px}
+.km-stat b{color:var(--uc-blue)}
+.quiz-opt{display:block;width:100%;text-align:left;padding:calc(var(--sw)*0.010) calc(var(--sw)*0.014);margin:calc(var(--sw)*0.005) 0;border:1.5px solid var(--uc-gris-claro);border-radius:3px;cursor:pointer;font-family:'MetaPro',sans-serif;font-size:calc(var(--sw)*0.013);background:#fff;color:var(--uc-blue);transition:all .18s}
+.quiz-opt:hover{border-color:var(--uc-blue);background:var(--uc-blue-light)}
+.quiz-opt.correct{border-color:#27AE60;background:#EFF8F0;color:#1a7a2e}
+.quiz-opt.wrong{border-color:var(--uc-red);background:#FFF0EF;color:var(--uc-red)}
+.quiz-feedback{padding:calc(var(--sw)*0.010);border-radius:3px;font-size:calc(var(--sw)*0.0125);line-height:1.4;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:#EFF8F0;border-left:3px solid #27AE60;color:#1a7a2e}
+.quiz-feedback.bad{background:#FFF0EF;border-left:3px solid var(--uc-red);color:var(--uc-red)}
+.julia-block{background:#1a1a2e;border-radius:6px;padding:calc(var(--sw)*0.014) calc(var(--sw)*0.018);font-family:'Cascadia Code','Fira Code','Courier New',monospace;font-size:calc(var(--sw)*0.0115);line-height:1.65;color:#e8e8f0;overflow:auto;position:relative;border:1px solid #2d2d4e}
+.julia-block .kw{color:#c792ea}.julia-block .fn{color:#82aaff}.julia-block .str{color:#c3e88d}.julia-block .num{color:#f78c6c}.julia-block .cm{color:#546e7a;font-style:italic}.julia-block .ty{color:#ffcb6b}.julia-block .op{color:#89ddff}.julia-block .var{color:#eeffff}
+.julia-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.010);letter-spacing:.16em;text-transform:uppercase;color:#82aaff;background:#1a1a2e;padding:3px 10px 3px 14px;border-radius:6px 6px 0 0;display:inline-block;margin-bottom:-1px;border:1px solid #2d2d4e;border-bottom:none}
+.s-cover{width:100%;height:100%;background:linear-gradient(135deg,#001b3d 0%,#002856 50%,#003E7E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.s-cover-content{position:relative;z-index:2;text-align:center;padding:0 10%}
+.s-cover-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:calc(var(--sw)*0.020)}
+.s-cover-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.064);font-weight:900;color:#fff;line-height:1;letter-spacing:.01em;margin-bottom:calc(var(--sw)*0.010)}
+.s-cover-title span{color:#D4A520}
+.s-cover-sub{font-family:'MetaPro',sans-serif;font-size:calc(var(--sw)*0.016);color:rgba(255,255,255,.65);letter-spacing:.05em}
+.s-cover-rule{width:calc(var(--sw)*0.08);height:3px;background:linear-gradient(90deg,var(--uc-red),#D4A520);margin:calc(var(--sw)*0.018) auto}
+.cmp-table{width:100%;border-collapse:collapse;font-size:calc(var(--sw)*0.0120)}
+.cmp-table th{background:var(--uc-blue);color:#fff;font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.08em;text-transform:uppercase;padding:calc(var(--sw)*0.007) calc(var(--sw)*0.010);text-align:left}
+.cmp-table td{padding:calc(var(--sw)*0.007) calc(var(--sw)*0.010);border-bottom:1px solid var(--uc-gris-claro);color:var(--uc-blue);vertical-align:top}
+.cmp-table tr:nth-child(even) td{background:#F8FAFD}
+.cmp-table .hi{color:var(--uc-red);font-weight:700}
+.cmp-table .ok{color:#1a7a2e;font-weight:700}
+.s-body,.s-cols,.s-col{min-height:0}
+.s-callout{background:#F0F4FA;border-top:3px solid var(--uc-blue);border-radius:0 0 3px 3px;padding:calc(var(--sw)*0.012) calc(var(--sw)*0.016)}
+.s-callout.green{background:#EEF9F1;border-top-color:#27AE60}
+.s-callout.gold{background:#FFF9EC;border-top-color:#D4A520}
+.s-callout.red{background:#FFF0EF;border-top-color:var(--uc-red)}
+.s-callout-eyebrow{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.0085);letter-spacing:.22em;text-transform:uppercase;color:var(--uc-blue);opacity:.7;margin-bottom:calc(var(--sw)*0.006)}
+.s-callout-text{font-size:calc(var(--sw)*0.013);font-style:italic;color:var(--uc-blue);line-height:1.45}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <div id="topbar-left">
+    <img id="topbar-logo" src="./Teoría de Percolación — Redes Complejas — Universidad de Cuenca_files/logo-ucuenca-elec-tele.png" alt="UCuenca">
+    <div id="topbar-divider"></div>
+    <span id="topbar-title">Redes Complejas</span>
+  </div>
+  <div id="topbar-right">
+    <span id="tb-counter"><b>1</b> / 29</span>
+    <button class="tb-btn" id="btn-fs" title="Pantalla completa (F)">
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      Pantalla completa
+    </button>
+  </div>
+</div>
+<div id="stage">
+  <button class="nav-arrow disabled" id="nav-prev" aria-label="Anterior">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <div id="slide-wrap" style="width: 1233.78px; height: 694px;"><div id="slides-container"><div class="slide active"><div class="s-cover">
+  <canvas id="cover-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.5" width="1234" height="694"></canvas>
+  <div class="s-cover-content">
+    <div class="s-cover-label">Redes Complejas &nbsp;·&nbsp; Posgrado &nbsp;·&nbsp; Universidad de Cuenca</div>
+    <div class="s-cover-title">Teoría de <span>Percolación</span></div>
+    <div class="s-cover-rule"></div>
+    <div class="s-cover-sub">Componente gigante, umbral crítico y robustez de redes &nbsp;·&nbsp; Unidad 4</div>
+  </div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Motivación</div><div class="s-title">¿Por qué unas redes resisten y otras colapsan?</div></div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Internet</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Sobrevive a la caída aleatoria de miles de routers, pero un ataque a unos pocos nodos concentradores puede fragmentarla.</div></div>
+      <div class="s-card anim-item"><div class="s-card-title">Red eléctrica</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La pérdida de una línea puede redistribuir carga y disparar un apagón en cascada (Unidad 4, tema 2).</div></div>
+      <div class="s-card anim-item"><div class="s-card-title">Epidemias</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La propagación de un patógeno o de malware depende de si la red supera un umbral crítico de conectividad (tema 3).</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">La pregunta central</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">¿Cuánta fracción de la red podemos perder antes de que deje de estar <strong>globalmente conectada</strong>? Esa frontera es una <strong>transición de fase</strong>.</div></div>
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">La herramienta</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La <strong>teoría de percolación</strong> cuantifica esa frontera y explica por qué la topología determina la robustez.</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">El hilo del capítulo</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Percolación (tema 1) es el núcleo común de las cascadas eléctricas (tema 2) y las epidemias (tema 3).</div></div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Intuición</div><div class="s-title">De la física a las redes</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.014)">
+    Imagina café filtrándose por granos: si hay suficientes poros <em>conectados</em>, el agua atraviesa; si no, se queda. La <strong>percolación</strong> estudia justo cuándo aparece un camino que atraviesa todo el sistema.
+  </div>
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">En una red</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Los "poros conectados" son un <strong>componente gigante</strong>: un subconjunto de nodos mutuamente alcanzables que abarca una fracción macroscópica de la red.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">La transición</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Al variar la fracción de nodos/enlaces presentes, el componente gigante <strong>aparece o desaparece de golpe</strong> en un valor crítico.</div></div>
+    </div>
+    <div class="s-col" style="flex:1;justify-content:center">
+      <svg viewBox="0 0 560 300" width="100%" style="max-height:295px"><line x1="123.2" y1="150" x2="39.2" y2="60" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="39.2" y2="150" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="39.2" y2="240" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="123.2" y2="45" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="224" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="224" y1="204.00000000000003" x2="324.79999999999995" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="324.79999999999995" y1="204.00000000000003" x2="425.6" y2="150" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="60" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="150" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="240" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="425.6" y2="258" stroke="#002856" stroke-width="3"></line><circle cx="123.2" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="123.2" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">0</text><circle cx="39.2" cy="60" r="15" fill="#002856"></circle><text x="39.2" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">1</text><circle cx="39.2" cy="150" r="15" fill="#002856"></circle><text x="39.2" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">2</text><circle cx="39.2" cy="240" r="15" fill="#002856"></circle><text x="39.2" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">3</text><circle cx="123.2" cy="45" r="15" fill="#002856"></circle><text x="123.2" y="50" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">4</text><circle cx="224" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="224" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">5</text><circle cx="324.79999999999995" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="324.79999999999995" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">6</text><circle cx="425.6" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="425.6" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">7</text><circle cx="520.8000000000001" cy="60" r="15" fill="#002856"></circle><text x="520.8000000000001" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">8</text><circle cx="520.8000000000001" cy="150" r="15" fill="#002856"></circle><text x="520.8000000000001" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">9</text><circle cx="520.8000000000001" cy="240" r="15" fill="#002856"></circle><text x="520.8000000000001" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">10</text><circle cx="425.6" cy="258" r="15" fill="#002856"></circle><text x="425.6" y="263" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">11</text></svg>
+      <div style="font-size:calc(var(--sw)*0.010);color:var(--uc-gris);text-align:center;letter-spacing:.1em;text-transform:uppercase">Red intacta · componente gigante (azul) = 12/12</div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Definición Formal</div><div class="s-title">Percolación de sitios y de enlaces</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sw)*0.016)">
+    <div class="s-card anim-item"><div class="s-card-title">Percolación de sitios</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Cada <strong>nodo</strong> está presente con probabilidad <em>p</em> (o se remueve con 1−p). Modela fallo/ataque de nodos.</div></div>
+    <div class="s-card anim-item"><div class="s-card-title">Percolación de enlaces</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Cada <strong>arista</strong> está presente con probabilidad <em>p</em>. Modela fallo de enlaces y —clave— la propagación de epidemias (tema 3).</div></div>
+  </div>
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.016)">
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-bottom:6px">Parámetro de orden</div>
+    <div class="s-formula-big">P<span class="math-sub">∞</span>(p) = fracción de nodos en el componente gigante</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-top:8px">P<span class="math-sub">∞</span> = 0 bajo el umbral · P<span class="math-sub">∞</span> &gt; 0 sobre el umbral</div>
+  </div>
+  <div class="s-callout gold anim-item">
+    <div class="s-callout-eyebrow">Conexión con la Unidad 3</div>
+    <div class="s-callout-text">El tamaño del componente gigante se calcula con <strong>BFS/DFS</strong> (temas c2–c3): recorrer la red desde un nodo y contar los alcanzables.</div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Concepto Clave</div><div class="s-title">El componente gigante como parámetro de orden</div></div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+    <div class="s-col" style="flex:1.1;justify-content:center">
+      <svg viewBox="0 0 560 300" width="100%" style="max-height:295px"><line x1="123.2" y1="150" x2="39.2" y2="60" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="39.2" y2="150" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="39.2" y2="240" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="123.2" y2="45" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="224" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="224" y1="204.00000000000003" x2="324.79999999999995" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="324.79999999999995" y1="204.00000000000003" x2="425.6" y2="150" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="60" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="150" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="240" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="425.6" y2="258" stroke="#002856" stroke-width="3"></line><circle cx="123.2" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="123.2" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">0</text><circle cx="39.2" cy="60" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="39.2" y="65" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">1</text><circle cx="39.2" cy="150" r="15" fill="#002856"></circle><text x="39.2" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">2</text><circle cx="39.2" cy="240" r="15" fill="#002856"></circle><text x="39.2" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">3</text><circle cx="123.2" cy="45" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="123.2" y="50" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">4</text><circle cx="224" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="224" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">5</text><circle cx="324.79999999999995" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="324.79999999999995" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">6</text><circle cx="425.6" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="425.6" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">7</text><circle cx="520.8000000000001" cy="60" r="15" fill="#002856"></circle><text x="520.8000000000001" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">8</text><circle cx="520.8000000000001" cy="150" r="15" fill="#002856"></circle><text x="520.8000000000001" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">9</text><circle cx="520.8000000000001" cy="240" r="15" fill="#002856"></circle><text x="520.8000000000001" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">10</text><circle cx="425.6" cy="258" r="15" fill="#002856"></circle><text x="425.6" y="263" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">11</text></svg>
+      <div style="font-size:calc(var(--sw)*0.010);color:var(--uc-gris);text-align:center;letter-spacing:.1em;text-transform:uppercase">Con 2 nodos removidos (azul = GCC = 10/12)</div>
+    </div>
+    <div class="s-col" style="flex:1;justify-content:center;gap:calc(var(--sw)*0.012)">
+      <div class="s-card anim-item"><div class="s-card-title">Componente gigante (GCC)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">El mayor conjunto de nodos mutuamente alcanzables. Si abarca una fracción no nula de la red, ésta está "globalmente conectada".</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">Los hubs (rojo)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Nodos 0 y 7: alto grado. Su presencia sostiene la conectividad global de toda la red.</div></div>
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Robustez</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Se mide como el tamaño del GCC a medida que removemos nodos. Cae poco → robusta; se desploma → frágil.</div></div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · Predicción</div><div class="s-title">¿Cuándo colapsa esta red bajo ataque dirigido?</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010)">
+    <div style="font-size:calc(var(--sw)*0.010);color:var(--uc-gris);letter-spacing:.12em;text-transform:uppercase">Red intacta · 12 nodos</div>
+    <svg viewBox="0 0 560 300" width="100%" style="max-height:295px"><line x1="123.2" y1="150" x2="39.2" y2="60" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="39.2" y2="150" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="39.2" y2="240" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="123.2" y2="45" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="224" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="224" y1="204.00000000000003" x2="324.79999999999995" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="324.79999999999995" y1="204.00000000000003" x2="425.6" y2="150" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="60" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="150" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="240" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="425.6" y2="258" stroke="#002856" stroke-width="3"></line><circle cx="123.2" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="123.2" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">0</text><circle cx="39.2" cy="60" r="15" fill="#002856"></circle><text x="39.2" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">1</text><circle cx="39.2" cy="150" r="15" fill="#002856"></circle><text x="39.2" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">2</text><circle cx="39.2" cy="240" r="15" fill="#002856"></circle><text x="39.2" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">3</text><circle cx="123.2" cy="45" r="15" fill="#002856"></circle><text x="123.2" y="50" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">4</text><circle cx="224" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="224" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">5</text><circle cx="324.79999999999995" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="324.79999999999995" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">6</text><circle cx="425.6" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="425.6" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">7</text><circle cx="520.8000000000001" cy="60" r="15" fill="#002856"></circle><text x="520.8000000000001" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">8</text><circle cx="520.8000000000001" cy="150" r="15" fill="#002856"></circle><text x="520.8000000000001" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">9</text><circle cx="520.8000000000001" cy="240" r="15" fill="#002856"></circle><text x="520.8000000000001" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">10</text><circle cx="425.6" cy="258" r="15" fill="#002856"></circle><text x="425.6" y="263" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">11</text></svg>
+    <div class="s-callout gold">
+      <div class="s-callout-eyebrow">Dinámica (2 min)</div>
+      <div class="s-callout-text">Piensa 30 s · discute con tu pareja · voten a mano alzada · verifiquen con clic.</div>
+    </div>
+  </div>
+  <div class="s-col" style="flex:1;justify-content:center">
+    <div style="font-size:calc(var(--sw)*0.0135);color:var(--uc-gris);margin-bottom:6px">Un <em>ataque dirigido</em> remueve primero los nodos de mayor grado. ¿Qué fracción basta para colapsar el componente gigante?</div>
+    <div id="pred-opts">
+      <button class="quiz-opt" onclick="predAnswer(0)">A. Cerca del 50% de los nodos</button>
+      <button class="quiz-opt" onclick="predAnswer(1)">B. Solo ~17% (los 2 hubs, nodos 0 y 7)</button>
+      <button class="quiz-opt" onclick="predAnswer(2)">C. Cerca del 80% — la red es muy robusta</button>
+      <button class="quiz-opt" onclick="predAnswer(3)">D. Nunca colapsa del todo</button>
+    </div>
+    <div class="quiz-feedback" id="pred-fb"></div>
+  </div>
+</div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Teoría</div><div class="s-title">Umbral crítico y transición de fase</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.016)">
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-bottom:6px">Umbral de percolación</div>
+    <div class="s-formula-big">p &lt; p<span class="math-sub">c</span> ⟹ P<span class="math-sub">∞</span> = 0 &nbsp;&nbsp;·&nbsp;&nbsp; p &gt; p<span class="math-sub">c</span> ⟹ P<span class="math-sub">∞</span> &gt; 0</div>
+  </div>
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Grafo aleatorio (Erdős–Rényi)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">El componente gigante emerge cuando el grado medio ⟨k⟩ = 1. Por debajo, solo hay fragmentos pequeños.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">Es una transición de fase</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Como el agua que hierve: un cambio infinitesimal del parámetro produce un cambio macroscópico y abrupto en la conectividad.</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Analogía con robustez</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Remover una fracción <em>f</em> de nodos equivale a percolación con p = 1 − f. Existe un <strong>f<span class="math-sub">c</span></strong> crítico de remoción por encima del cual la red se fragmenta.</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">Lo que sigue</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">¿Cómo depende p<span class="math-sub">c</span> de la topología? El criterio de Molloy–Reed lo responde.</div></div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Criterio Fundamental</div><div class="s-title">Molloy–Reed: cuándo existe componente gigante</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014);justify-content:center">
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.018)">
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-bottom:8px">Existe componente gigante si y solo si</div>
+    <div class="s-formula-big" style="font-size:calc(var(--sw)*0.030)">κ = ⟨k²⟩ / ⟨k⟩ &gt; 2</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-top:8px">⟨k⟩ = grado medio · ⟨k²⟩ = segundo momento del grado</div>
+  </div>
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Intuición</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Un nodo alcanzado por una arista debe tener, en promedio, <strong>más de un</strong> enlace adicional para propagar la conexión. Ese balance ocurre en κ = 2.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">El peso de ⟨k²⟩</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">El segundo momento pondera fuertemente los <strong>hubs</strong>. Pocos nodos de grado muy alto disparan κ y sostienen la conectividad.</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Fracción crítica (Cohen et al., 2000)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Ante fallo aleatorio, la red se fragmenta al remover una fracción</div><div style="font-size:calc(var(--sw)*0.020);text-align:center;margin-top:6px;font-family:&#39;MetaSerifPro&#39;,serif">f<span class="math-sub">c</span> = 1 − 1/(κ<span class="math-sub">0</span> − 1)</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">Consecuencia dramática</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">En redes libres de escala (2&lt;γ&lt;3), ⟨k²⟩ → ∞, entonces κ<span class="math-sub">0</span> → ∞ y <strong>f<span class="math-sub">c</span> → 1</strong>: resisten casi cualquier fallo aleatorio.</div></div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Traza · Fallo aleatorio</div><div class="s-title">Removemos nodos al azar — el GCC decae poco a poco</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.2;justify-content:center">
+    <svg viewBox="0 0 560 300" width="100%" style="max-height:295px"><line x1="123.2" y1="150" x2="39.2" y2="60" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="39.2" y2="150" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="39.2" y2="240" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="123.2" y2="45" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="224" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="224" y1="204.00000000000003" x2="324.79999999999995" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="324.79999999999995" y1="204.00000000000003" x2="425.6" y2="150" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="60" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="150" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="240" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="425.6" y2="258" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><circle cx="123.2" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="123.2" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">0</text><circle cx="39.2" cy="60" r="15" fill="#002856"></circle><text x="39.2" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">1</text><circle cx="39.2" cy="150" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="39.2" y="155" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">2</text><circle cx="39.2" cy="240" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="39.2" y="245" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">3</text><circle cx="123.2" cy="45" r="15" fill="#002856"></circle><text x="123.2" y="50" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">4</text><circle cx="224" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="224" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">5</text><circle cx="324.79999999999995" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="324.79999999999995" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">6</text><circle cx="425.6" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="425.6" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">7</text><circle cx="520.8000000000001" cy="60" r="15" fill="#002856"></circle><text x="520.8000000000001" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">8</text><circle cx="520.8000000000001" cy="150" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="520.8000000000001" y="155" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">9</text><circle cx="520.8000000000001" cy="240" r="15" fill="#002856"></circle><text x="520.8000000000001" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">10</text><circle cx="425.6" cy="258" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="425.6" y="263" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">11</text></svg>
+  </div>
+  <div class="s-col" style="flex:0.8;justify-content:center;gap:calc(var(--sw)*0.012)">
+    <div class="s-callout-eyebrow">4 de 12 removidos (azar)</div>
+    <div style="font-size:calc(var(--sw)*0.0145);color:var(--uc-blue);font-weight:700">GCC = 8/12 (67%)</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.55">
+      Removidos: 3, 9, 11, 2 (hojas, al azar).<br>
+      La red sigue en <strong>un solo componente</strong>: quitar hojas solo la encoge, no la parte.
+    </div>
+    <div class="s-callout green">
+      <div class="s-callout-eyebrow">Observación</div>
+      <div class="s-callout-text">El azar rara vez golpea a los hubs (0, 7): la conectividad global apenas se degrada.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Traza · Fallo aleatorio</div><div class="s-title">Incluso con 6 removidos, el gigante persiste</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.2;justify-content:center">
+    <svg viewBox="0 0 560 300" width="100%" style="max-height:295px"><line x1="123.2" y1="150" x2="39.2" y2="60" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="39.2" y2="150" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="39.2" y2="240" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="123.2" y2="45" stroke="#002856" stroke-width="3"></line><line x1="123.2" y1="150" x2="224" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="224" y1="204.00000000000003" x2="324.79999999999995" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="324.79999999999995" y1="204.00000000000003" x2="425.6" y2="150" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="60" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="150" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="240" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="425.6" y2="258" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><circle cx="123.2" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="123.2" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">0</text><circle cx="39.2" cy="60" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="39.2" y="65" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">1</text><circle cx="39.2" cy="150" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="39.2" y="155" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">2</text><circle cx="39.2" cy="240" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="39.2" y="245" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">3</text><circle cx="123.2" cy="45" r="15" fill="#002856"></circle><text x="123.2" y="50" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">4</text><circle cx="224" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="224" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">5</text><circle cx="324.79999999999995" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="324.79999999999995" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">6</text><circle cx="425.6" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="425.6" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">7</text><circle cx="520.8000000000001" cy="60" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="520.8000000000001" y="65" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">8</text><circle cx="520.8000000000001" cy="150" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="520.8000000000001" y="155" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">9</text><circle cx="520.8000000000001" cy="240" r="15" fill="#002856"></circle><text x="520.8000000000001" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">10</text><circle cx="425.6" cy="258" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="425.6" y="263" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">11</text></svg>
+  </div>
+  <div class="s-col" style="flex:0.8;justify-content:center;gap:calc(var(--sw)*0.012)">
+    <div class="s-callout-eyebrow">6 de 12 removidos (azar)</div>
+    <div style="font-size:calc(var(--sw)*0.0145);color:var(--uc-blue);font-weight:700">GCC = 6/12 (50%)</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.55">
+      Removidos: 3, 9, 11, 2, 8, 1.<br>
+      Mientras <strong>0, 5, 6, 7</strong> sobrevivan, el esqueleto que une ambas mitades se mantiene.
+    </div>
+    <div class="s-callout gold">
+      <div class="s-callout-eyebrow">Regla</div>
+      <div class="s-callout-text">La robustez ante azar depende de que el <em>núcleo</em> de alto grado permanezca intacto.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Traza · Ataque dirigido</div><div class="s-title">Quitamos el hub 0 — 4 hojas se desprenden</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.2;justify-content:center">
+    <svg viewBox="0 0 560 300" width="100%" style="max-height:295px"><line x1="123.2" y1="150" x2="39.2" y2="60" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="39.2" y2="150" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="39.2" y2="240" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="123.2" y2="45" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="224" y2="204.00000000000003" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="224" y1="204.00000000000003" x2="324.79999999999995" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="324.79999999999995" y1="204.00000000000003" x2="425.6" y2="150" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="60" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="150" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="240" stroke="#002856" stroke-width="3"></line><line x1="425.6" y1="150" x2="425.6" y2="258" stroke="#002856" stroke-width="3"></line><circle cx="123.2" cy="150" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="123.2" y="155" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">0</text><circle cx="39.2" cy="60" r="15" fill="#D4A520"></circle><text x="39.2" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">1</text><circle cx="39.2" cy="150" r="15" fill="#D4A520"></circle><text x="39.2" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">2</text><circle cx="39.2" cy="240" r="15" fill="#D4A520"></circle><text x="39.2" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">3</text><circle cx="123.2" cy="45" r="15" fill="#D4A520"></circle><text x="123.2" y="50" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">4</text><circle cx="224" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="224" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">5</text><circle cx="324.79999999999995" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="324.79999999999995" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">6</text><circle cx="425.6" cy="150" r="18" fill="#002856" stroke="#A51008" stroke-width="2.5"></circle><text x="425.6" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">7</text><circle cx="520.8000000000001" cy="60" r="15" fill="#002856"></circle><text x="520.8000000000001" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">8</text><circle cx="520.8000000000001" cy="150" r="15" fill="#002856"></circle><text x="520.8000000000001" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">9</text><circle cx="520.8000000000001" cy="240" r="15" fill="#002856"></circle><text x="520.8000000000001" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">10</text><circle cx="425.6" cy="258" r="15" fill="#002856"></circle><text x="425.6" y="263" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">11</text></svg>
+  </div>
+  <div class="s-col" style="flex:0.8;justify-content:center;gap:calc(var(--sw)*0.012)">
+    <div class="s-callout-eyebrow">1 de 12 removido (dirigido)</div>
+    <div style="font-size:calc(var(--sw)*0.0145);color:var(--uc-blue);font-weight:700">GCC = 7/12 (58%)</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.55">
+      Removido: <strong>nodo 0</strong> (grado 5).<br>
+      Sus hojas 1, 2, 3, 4 quedan aisladas (dorado) al instante.
+    </div>
+    <div class="s-callout red">
+      <div class="s-callout-eyebrow">Contraste</div>
+      <div class="s-callout-text">Un solo nodo bien elegido hace más daño que 4 nodos al azar.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Traza · Ataque dirigido</div><div class="s-title">Quitamos el hub 7 — la red colapsa</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.2;justify-content:center">
+    <svg viewBox="0 0 560 300" width="100%" style="max-height:295px"><line x1="123.2" y1="150" x2="39.2" y2="60" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="39.2" y2="150" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="39.2" y2="240" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="123.2" y2="45" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="123.2" y1="150" x2="224" y2="204.00000000000003" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="224" y1="204.00000000000003" x2="324.79999999999995" y2="204.00000000000003" stroke="#002856" stroke-width="3"></line><line x1="324.79999999999995" y1="204.00000000000003" x2="425.6" y2="150" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="60" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="150" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="425.6" y1="150" x2="520.8000000000001" y2="240" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><line x1="425.6" y1="150" x2="425.6" y2="258" stroke="#E2E2EA" stroke-width="1.6" stroke-dasharray="4,4"></line><circle cx="123.2" cy="150" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="123.2" y="155" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">0</text><circle cx="39.2" cy="60" r="15" fill="#D4A520"></circle><text x="39.2" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">1</text><circle cx="39.2" cy="150" r="15" fill="#D4A520"></circle><text x="39.2" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">2</text><circle cx="39.2" cy="240" r="15" fill="#D4A520"></circle><text x="39.2" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">3</text><circle cx="123.2" cy="45" r="15" fill="#D4A520"></circle><text x="123.2" y="50" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">4</text><circle cx="224" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="224" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">5</text><circle cx="324.79999999999995" cy="204.00000000000003" r="15" fill="#002856"></circle><text x="324.79999999999995" y="209.00000000000003" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">6</text><circle cx="425.6" cy="150" r="15" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"></circle><text x="425.6" y="155" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">7</text><circle cx="520.8000000000001" cy="60" r="15" fill="#D4A520"></circle><text x="520.8000000000001" y="65" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">8</text><circle cx="520.8000000000001" cy="150" r="15" fill="#D4A520"></circle><text x="520.8000000000001" y="155" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">9</text><circle cx="520.8000000000001" cy="240" r="15" fill="#D4A520"></circle><text x="520.8000000000001" y="245" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">10</text><circle cx="425.6" cy="258" r="15" fill="#D4A520"></circle><text x="425.6" y="263" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">11</text></svg>
+  </div>
+  <div class="s-col" style="flex:0.8;justify-content:center;gap:calc(var(--sw)*0.012)">
+    <div class="s-callout-eyebrow">2 de 12 removidos (dirigido)</div>
+    <div style="font-size:calc(var(--sw)*0.0145);color:var(--uc-red);font-weight:700">GCC = 2/12 (17%) — COLAPSO</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.55">
+      Removidos: <strong>0 y 7</strong> (los dos hubs).<br>
+      La red se pulveriza en fragmentos diminutos; el mayor es el puente {5,6}.
+    </div>
+    <div class="s-callout red">
+      <div class="s-callout-eyebrow">Resultado</div>
+      <div class="s-callout-text">Con solo el <strong>17%</strong> de nodos —los correctos— la conectividad global desaparece.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Comparación</div><div class="s-title">Fallo aleatorio vs. ataque dirigido</div></div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.014)">
+  <table class="cmp-table anim-item">
+  <thead><tr><th>Nodos removidos</th><th>GCC — fallo aleatorio</th><th>GCC — ataque dirigido</th></tr></thead>
+  <tbody>
+    <tr><td>0 (0%)</td><td>12 (100%)</td><td>12 (100%)</td></tr>
+    <tr><td>1 (8%)</td><td class="ok">11 (92%)</td><td class="hi">7 (58%)</td></tr>
+    <tr><td>2 (17%)</td><td class="ok">10 (83%)</td><td class="hi">2 (17%)</td></tr>
+    <tr><td>4 (33%)</td><td class="ok">8 (67%)</td><td class="hi">1 (8%)</td></tr>
+    <tr><td>6 (50%)</td><td class="ok">6 (50%)</td><td class="hi">1 (8%)</td></tr>
+  </tbody>
+  </table>
+  <div class="s-card gold anim-item">
+    <div class="s-card-title" style="color:#a07010">La paradoja robusto–frágil</div>
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La misma red que <strong>resiste</strong> la remoción aleatoria de la mitad de sus nodos <strong>colapsa</strong> al perder solo los 2 correctos. Robustez y fragilidad son dos caras de la misma topología.</div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Teoría</div><div class="s-title">Robustez de las redes libres de escala</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Fallo aleatorio</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">f<span class="math-sub">c</span> = 1 − 1/(κ<span class="math-sub">0</span>−1). Con ⟨k²⟩ → ∞, f<span class="math-sub">c</span> → 1: hay que remover casi <strong>todo</strong> para fragmentarla.</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">Ataque dirigido</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Remover los hubs por grado descendente reduce ⟨k²⟩ bruscamente: la red colapsa con una fracción <strong>pequeña</strong> de nodos.</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Albert, Jeong &amp; Barabási (2000)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">"Error and attack tolerance of complex networks" (<em>Nature</em>): Internet y WWW son libres de escala — tolerantes a errores, vulnerables a ataques.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">Implicación de diseño</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Proteger unos pocos hubs mejora enormemente la resiliencia frente a ataques intencionados.</div></div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Cómo se mide</div><div class="s-title">Del algoritmo al parámetro de orden</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.012)">
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:calc(var(--sw)*0.018);flex:1">
+    <div style="display:flex;flex-direction:column;gap:calc(var(--sw)*0.010)">
+      <div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Remover</div><div class="s-step-text">Quitar una fracción f de nodos (aleatoria o dirigida).</div></div></div>
+      <div class="s-step anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Recorrer con BFS</div><div class="s-step-text">Desde cada nodo no visitado, BFS marca su componente (Unidad 3, c2).</div></div></div>
+      <div class="s-step green anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Medir GCC</div><div class="s-step-text">El mayor componente / N = P<span class="math-sub">∞</span>(1−f).</div></div></div>
+      <div class="s-step gold anim-item"><div class="s-step-num">4</div><div class="s-step-body"><div class="s-step-label">Barrer f</div><div class="s-step-text">Repetir para f = 0…1 y trazar la curva de robustez.</div></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:calc(var(--sw)*0.012)">
+      <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.014)">
+        <div style="font-size:calc(var(--sw)*0.011);color:var(--uc-gris);margin-bottom:6px">Costo por punto de la curva</div>
+        <div class="s-formula-big" style="font-size:calc(var(--sw)*0.026)">O(V + E)</div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-top:6px">un BFS completo sobre la red residual</div>
+      </div>
+      <div class="s-card anim-item"><div class="s-card-title">En la práctica</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Se promedia sobre muchas realizaciones aleatorias. Herramientas: <strong>Graphs.jl</strong> (Julia) y <strong>Gephi</strong> — tema 4 (c12).</div></div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · Simulador</div><div class="s-title">Colapsa la red: aleatorio vs. dirigido</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="pc-sim-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.3;min-width:0"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.4">
+        Remueve nodos y observa cómo cambia el <strong>componente gigante</strong> (azul). Compara los dos modos sobre la misma red.
+      </div>
+      <div style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);flex:1;overflow:auto">
+        <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.1em;text-transform:uppercase;color:var(--uc-red);margin-bottom:4px">Estado</div>
+        <div id="pc-sim-status" style="font-size:calc(var(--sw)*0.013);color:var(--uc-blue);line-height:1.5">Modo: fallo aleatorio. Pulsa "Remover" para empezar.</div>
+        <div id="pc-sim-curve" style="margin-top:8px"></div>
+      </div>
+      <div style="background:#FFF8E8;border-left:3px solid #D4A520;border-radius:3px;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+        <span style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.011);text-transform:uppercase;color:#a07010">Componente gigante: </span>
+        <span id="pc-sim-gcc" style="font-family:&#39;MetaPro&#39;,monospace;font-size:calc(var(--sw)*0.016);font-weight:700;color:var(--uc-blue)">12/12</span>
+      </div>
+    </div>
+  </div>
+  <div class="km-controls">
+    <button class="km-btn secondary" id="pc-mode-rand">◉ Aleatorio</button>
+    <button class="km-btn secondary" id="pc-mode-target">○ Dirigido</button>
+    <button class="km-btn primary" id="pc-step">Remover siguiente →</button>
+    <button class="km-btn gold" id="pc-auto">▶ Auto</button>
+    <button class="km-btn secondary" id="pc-reset">↺ Reiniciar</button>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · Caza de nodos críticos</div><div class="s-title">¿Qué 2 nodos, al caer, fragmentan la red?</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="pc-hunt-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.3;min-width:0;cursor:pointer"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.4">
+        Haz clic en los nodos que creas más críticos. Al verificar, se remueven y se mide el componente gigante resultante. Meta: el conjunto que <strong>más fragmenta</strong> la red.
+      </div>
+      <div style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);flex:1;overflow:auto">
+        <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.1em;text-transform:uppercase;color:var(--uc-red);margin-bottom:4px">Estado</div>
+        <div id="pc-hunt-status" style="font-size:calc(var(--sw)*0.0125);color:var(--uc-blue);line-height:1.45">Marca 1 o más nodos y pulsa "Verificar".</div>
+      </div>
+      <div style="background:#FFF8E8;border-left:3px solid #D4A520;border-radius:3px;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+        <span style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.011);text-transform:uppercase;color:#a07010">GCC tras remover: </span>
+        <span id="pc-hunt-gcc" style="font-family:&#39;MetaPro&#39;,monospace;font-size:calc(var(--sw)*0.016);font-weight:700;color:var(--uc-blue)">—</span>
+      </div>
+    </div>
+  </div>
+  <div class="km-controls">
+    <button class="km-btn primary" id="pc-hunt-verify">Verificar</button>
+    <button class="km-btn secondary" id="pc-hunt-clear">✕ Limpiar</button>
+    <button class="km-btn red" id="pc-hunt-reveal">Revelar solución</button>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Aplicaciones</div><div class="s-title">Percolación en redes complejas reales</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.012)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Resiliencia de Internet</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Diagnosticar cuántos routers pueden fallar antes de fragmentar la conectividad; priorizar la protección de los sistemas autónomos concentradores.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">Infraestructura crítica</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Redes de energía, agua y transporte: identificar el conjunto mínimo de nodos cuya caída desconecta el servicio (puente al tema 2).</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Epidemias e inmunización</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La percolación de enlaces predice el umbral de un brote; inmunizar hubs = elevar el umbral (puente al tema 3).</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">Redes sociales y desinformación</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">El componente gigante determina el alcance máximo de una cascada de información o de un rumor.</div></div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Conexión</div><div class="s-title">De la optimización a la robustez</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.012)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Unidad 3 → Unidad 4</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">BFS/DFS (c2–c3) miden el componente gigante. El <strong>corte mínimo</strong> (c7–c8) es el conjunto de enlaces cuya remoción desconecta s de t — la versión "dirigida" de la fragilidad estructural.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">Misma idea, otra pregunta</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Optimización: ¿cuánto flujo cabe? Robustez: ¿cuánto daño soporta la red antes de perder conectividad?</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Lo que viene en el capítulo</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">• c10: cascadas de fallos en redes eléctricas<br>• c11: epidemias en redes y telecomunicaciones<br>• c12: implementación en Julia y Gephi</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">Idea puente</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Cascadas y epidemias son <strong>percolación en acción</strong>: el mismo umbral crítico, con dinámica temporal encima.</div></div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Quiz · Pregunta 1 / 4</div><div class="s-title">¿Cuándo existe un componente gigante?</div></div>
+<div class="s-body" style="justify-content:center;max-width:calc(var(--sw)*0.72);margin:0 auto;gap:calc(var(--sw)*0.012)">
+  <div id="quiz-opts-0">
+    <button class="quiz-opt" onclick="quizAnswer(0,0)">A. Cuando el grafo es conexo, sin importar los grados</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,1)">B. Cuando κ = ⟨k²⟩/⟨k⟩ &gt; 2 (criterio de Molloy–Reed)</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,2)">C. Cuando todos los nodos tienen el mismo grado</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,3)">D. Cuando el número de aristas supera al de nodos</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-0"></div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+    <div class="km-stat">Puntaje: <b id="quiz-score-0">0</b> / 4</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">→ Siguiente pregunta</div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Quiz · Pregunta 2 / 4</div><div class="s-title">¿Por qué las redes libres de escala resisten el fallo aleatorio?</div></div>
+<div class="s-body" style="justify-content:center;max-width:calc(var(--sw)*0.72);margin:0 auto;gap:calc(var(--sw)*0.012)">
+  <div id="quiz-opts-1">
+    <button class="quiz-opt" onclick="quizAnswer(1,0)">A. Porque tienen más aristas que nodos</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,1)">B. Porque el azar casi nunca golpea a los pocos hubs, y ⟨k²⟩ diverge (f_c → 1)</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,2)">C. Porque todos sus nodos tienen grado alto</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,3)">D. Porque no tienen componente gigante</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-1"></div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+    <div class="km-stat">Puntaje: <b id="quiz-score-1">0</b> / 4</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">→ Siguiente pregunta</div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Quiz · Pregunta 3 / 4</div><div class="s-title">Remover una fracción f de nodos equivale a…</div></div>
+<div class="s-body" style="justify-content:center;max-width:calc(var(--sw)*0.72);margin:0 auto;gap:calc(var(--sw)*0.012)">
+  <div id="quiz-opts-2">
+    <button class="quiz-opt" onclick="quizAnswer(2,0)">A. Percolación con probabilidad de ocupación p = 1 − f</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,1)">B. Aumentar el grado medio de la red</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,2)">C. Calcular el flujo máximo entre s y t</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,3)">D. Duplicar el componente gigante</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-2"></div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+    <div class="km-stat">Puntaje: <b id="quiz-score-2">0</b> / 4</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">→ Una más</div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Quiz · Pregunta 4 / 4</div><div class="s-title">En la red de dos hubs, el ataque dirigido óptimo…</div></div>
+<div class="s-body" style="justify-content:center;max-width:calc(var(--sw)*0.72);margin:0 auto;gap:calc(var(--sw)*0.012)">
+  <div id="quiz-opts-3">
+    <button class="quiz-opt" onclick="quizAnswer(3,0)">A. Debe remover más del 50% de los nodos</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,1)">B. Remueve las hojas primero</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,2)">C. Remueve los 2 hubs (17%) y colapsa el GCC a 2 nodos</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,3)">D. No puede fragmentar la red</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-3"></div>
+  <div id="quiz-final-result" style="display:none;margin-top:8px;font-size:calc(var(--sw)*0.016);font-weight:700;text-align:center;padding:12px;border-radius:4px;background:#F8FAFD"></div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+    <div class="km-stat">Puntaje: <b id="quiz-score-3">0</b> / 4</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">→ Conclusiones</div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Taller · Actividad 1</div><div class="s-title">Molloy–Reed: cruza el umbral κ &gt; 2</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="mr-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.25;min-width:0"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.009);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.009);font-size:calc(var(--sw)*0.011);color:var(--uc-blue);line-height:1.4">
+        Arma una <b>distribución de grados</b>: agrega nodos de cada grado. El deck calcula κ = ⟨k²⟩/⟨k⟩ en vivo. Objetivo: cruzar el umbral <b>κ &gt; 2</b> para que exista componente gigante.
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px">
+        <button class="km-btn secondary" id="mr-add-1" style="padding:4px 0">+k1</button>
+        <button class="km-btn secondary" id="mr-add-2" style="padding:4px 0">+k2</button>
+        <button class="km-btn secondary" id="mr-add-3" style="padding:4px 0">+k3</button>
+        <button class="km-btn secondary" id="mr-add-4" style="padding:4px 0">+k4</button>
+        <button class="km-btn secondary" id="mr-add-6" style="padding:4px 0">+k6</button>
+        <button class="km-btn secondary" id="mr-sub-1" style="padding:4px 0;opacity:.8">−k1</button>
+        <button class="km-btn secondary" id="mr-sub-2" style="padding:4px 0;opacity:.8">−k2</button>
+        <button class="km-btn secondary" id="mr-sub-3" style="padding:4px 0;opacity:.8">−k3</button>
+        <button class="km-btn secondary" id="mr-sub-4" style="padding:4px 0;opacity:.8">−k4</button>
+        <button class="km-btn secondary" id="mr-sub-6" style="padding:4px 0;opacity:.8">−k6</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div class="km-stat">N=<b id="mr-n">4</b></div>
+        <div class="km-stat">⟨k⟩=<b id="mr-k1">—</b></div>
+        <div class="km-stat">⟨k²⟩=<b id="mr-k2">—</b></div>
+        <div class="km-stat" style="background:#FFF8E8">κ=<b id="mr-kappa">—</b></div>
+      </div>
+      <div id="mr-verdict" style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0125);line-height:1.4;flex:1">—</div>
+    </div>
+  </div>
+  <div class="km-controls"><button class="km-btn secondary" id="mr-reset">↺ Reiniciar</button>
+    <div class="km-stat">Criterio: componente gigante ⟺ κ = ⟨k²⟩/⟨k⟩ &gt; 2</div></div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Taller · Actividad 2</div><div class="s-title">Diseña una red robusta al ataque</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="rob-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.3;min-width:0;cursor:pointer"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.45">
+        Conecta los 8 nodos (clic en dos nodos = una arista) con un presupuesto de <b>8 aristas</b>. Luego <b>simula el ataque</b>: se quitan los 2 nodos de mayor grado. Objetivo: que el componente gigante sobreviva (<b>GCC ≥ 5</b>). ¿Estrella o anillo?
+      </div>
+      <div style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);flex:1;overflow:auto">
+        <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.1em;text-transform:uppercase;color:var(--uc-red);margin-bottom:4px">Estado</div>
+        <div id="rob-status" style="font-size:calc(var(--sw)*0.0125);color:var(--uc-blue);line-height:1.45">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="km-controls">
+    <button class="km-btn red" id="rob-attack">⚡ Simular ataque</button>
+    <button class="km-btn gold" id="rob-ring">Cargar anillo</button>
+    <button class="km-btn secondary" id="rob-reset">↺ Reiniciar</button>
+    <div class="km-stat">Aristas: <b id="rob-edges">0/8</b> · grado máx: <b id="rob-maxdeg">0</b> · GCC tras ataque: <b id="rob-gcc">8/8</b></div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Taller · Actividad 3</div><div class="s-title">Sitios vs. enlaces</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="se-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.3;min-width:0;cursor:pointer"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.45">
+        La misma red, dos formas de atacarla: percolación de <b>sitios</b> (remover nodos) o de <b>enlaces</b> (remover aristas). Cambia de modo y cuenta: ¿cuántos <b>nodos</b> vs cuántos <b>enlaces</b> hacen falta para colapsar el gigante?
+      </div>
+      <div style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);flex:1;overflow:auto">
+        <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.1em;text-transform:uppercase;color:var(--uc-red);margin-bottom:4px">Estado</div>
+        <div id="se-status" style="font-size:calc(var(--sw)*0.0125);color:var(--uc-blue);line-height:1.45">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="km-controls">
+    <button class="km-btn primary" id="se-mode-site">Sitios (nodos)</button>
+    <button class="km-btn secondary" id="se-mode-bond">Enlaces (aristas)</button>
+    <button class="km-btn secondary" id="se-reset">↺ Reiniciar</button>
+    <div class="km-stat">GCC: <b id="se-gcc">12/12</b> · nodos −<b id="se-nrem">0</b> · enlaces −<b id="se-erem">0</b></div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Taller · Actividad 4</div><div class="s-title">Umbral de percolación en una malla</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="lat-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.15;min-width:0"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.45">
+        Malla 6×6: cada enlace existe con probabilidad <b>p</b>. Sube p con el deslizador y observa aparecer un <b>clúster que atraviesa</b> de arriba abajo (en rojo). La transición ocurre cerca de <b>p_c = 0.5</b> (retícula infinita).
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:calc(var(--sw)*0.012);color:var(--uc-blue)">p = <b id="lat-pval" style="font-family:monospace">0.30</b></span>
+        <input type="range" id="lat-slider" min="0" max="100" value="30" style="flex:1;accent-color:var(--uc-blue)">
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div class="km-stat">Mayor clúster: <b id="lat-frac">—</b></div>
+        <div class="km-stat">Estado: <b id="lat-span">—</b></div>
+      </div>
+      <div id="lat-status" style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0125);line-height:1.4;flex:1">—</div>
+    </div>
+  </div>
+  <div class="km-controls"><button class="km-btn gold" id="lat-regen">⟳ Regenerar (otra realización)</button>
+    <div class="km-stat">Percolación de enlaces · p_c ≈ 0.5</div></div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · Discusión en equipos</div><div class="s-title">Percolación en la red de tu proyecto</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.2;justify-content:center;gap:calc(var(--sw)*0.012)">
+    <div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Nodos y enlaces</div><div class="s-step-text">¿Qué representan en la red de tu proyecto ABP? ¿Percolación de sitios o de enlaces?</div></div></div>
+    <div class="s-step anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Hubs</div><div class="s-step-text">¿Cuáles son los nodos concentradores cuya caída fragmentaría el servicio?</div></div></div>
+    <div class="s-step gold anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Amenaza dominante</div><div class="s-step-text">¿Tu red enfrenta fallo aleatorio, ataque dirigido, o ambos? ¿Cómo cambia la estrategia?</div></div></div>
+    <div class="s-step green anim-item"><div class="s-step-num">4</div><div class="s-step-body"><div class="s-step-label">Mitigación</div><div class="s-step-text">¿Qué protegerías primero para elevar f_c y por qué?</div></div></div>
+  </div>
+  <div class="s-col" style="flex:0.8;justify-content:center;gap:calc(var(--sw)*0.014)">
+    <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.018);text-align:center">
+      <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.14em;text-transform:uppercase;color:var(--uc-red);margin-bottom:calc(var(--sw)*0.008)">Temporizador</div>
+      <div id="pc-timer-display" style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.060);font-weight:900;color:var(--uc-blue);line-height:1">—:——</div>
+      <div class="km-controls" style="justify-content:center;margin-top:calc(var(--sw)*0.010)">
+        <button class="km-btn primary" onclick="pcTimerStart(180)">▶ 3 min</button>
+        <button class="km-btn gold" onclick="pcTimerStart(300)">▶ 5 min</button>
+        <button class="km-btn secondary" onclick="pcTimerStop()">■ Detener</button>
+      </div>
+    </div>
+    <div class="s-callout gold">
+      <div class="s-callout-eyebrow">Dinámica</div>
+      <div class="s-callout-text">En equipos por proyecto: respondan por escrito. Al terminar, un vocero comparte la respuesta 4 en 30 s.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Resumen</div><div class="s-title">Conclusiones: percolación y robustez</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.012)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Componente gigante</div><div class="s-step-text">La conectividad global de una red es un componente gigante que aparece/desaparece en un umbral crítico — una transición de fase.</div></div></div>
+      <div class="s-step green anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Molloy–Reed</div><div class="s-step-text">Existe GCC si κ = ⟨k²⟩/⟨k⟩ &gt; 2. El peso de ⟨k²⟩ explica el rol decisivo de los hubs.</div></div></div>
+      <div class="s-step red anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Robusto–frágil</div><div class="s-step-text">Las redes libres de escala toleran el azar (f_c→1) pero colapsan ante ataques dirigidos a los hubs.</div></div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card gold anim-item">
+        <div class="s-card-title" style="color:#a07010">Puntos clave</div>
+        <ul class="s-list" style="margin-top:6px">
+          <li>P<span class="math-sub">∞</span>(p) es el parámetro de orden de la percolación</li>
+          <li>Remover fracción f ⟺ percolación con p = 1 − f</li>
+          <li>f<span class="math-sub">c</span> = 1 − 1/(κ<span class="math-sub">0</span>−1) para fallo aleatorio</li>
+          <li>El GCC se mide con BFS/DFS (Unidad 3)</li>
+          <li>Base común de cascadas (c10) y epidemias (c11)</li>
+        </ul>
+      </div>
+      <div class="s-card anim-item" style="margin-top:calc(var(--sw)*0.010)">
+        <div class="s-card-title">Referencias</div>
+        <div style="font-size:calc(var(--sw)*0.011);color:var(--uc-gris)">Molloy &amp; Reed (1995) — Random Structures &amp; Algorithms<br>Albert, Jeong &amp; Barabási (2000) — <em>Nature</em> 406<br>Cohen, Erez, ben-Avraham &amp; Havlin (2000) — <em>PRL</em> 85<br>Newman — <em>Networks</em> (2018), Cap. 15–16</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div></div></div>
+  <button class="nav-arrow" id="nav-next" aria-label="Siguiente">
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </button>
+</div>
+<div id="bottombar">
+  <span id="bb-uni">Percolación · Redes Complejas · Universidad de Cuenca</span>
+  <div id="progress-track"><div id="progress-fill" style="width: 0%;"></div></div>
+  <span id="bb-label">1 / 29</span>
+</div>
+<div id="hint" class="hide">
+  <div class="hint-card">
+    <img class="hint-logo" src="./Teoría de Percolación — Redes Complejas — Universidad de Cuenca_files/logo-ucuenca-elec-tele.png" alt="UCuenca">
+    <div class="hint-rule"></div>
+    <div class="hint-course">Redes Complejas · Posgrado</div>
+    <div class="hint-title">Percolación y Robustez en Redes</div>
+    <div class="hint-keys">
+      <kbd>←</kbd> <kbd>→</kbd> Navegar &nbsp;·&nbsp;
+      <kbd>Space</kbd> Siguiente &nbsp;·&nbsp;
+      <kbd>F</kbd> Pantalla completa
+    </div>
+  </div>
+</div>
+<script>
+var SLIDES = [];
+
+/* ============================================================
+   DATOS DE RED Y HELPER SVG (definidos ANTES de las slides)
+   Red: dos estrellas (hubs 0 y 7) unidas por puente 5-6-7.
+   12 nodos, 11 aristas. Verificado:
+     ataque dirigido: quitar 0,7 -> GCC 12->2 (17%)
+     fallo aleatorio: decae gradual.
+   ============================================================ */
+var PC_NODES = [
+  {x:.22,y:.50,l:'0',hub:true},{x:.07,y:.20,l:'1'},{x:.07,y:.50,l:'2'},
+  {x:.07,y:.80,l:'3'},{x:.22,y:.15,l:'4'},{x:.40,y:.68,l:'5'},
+  {x:.58,y:.68,l:'6'},{x:.76,y:.50,l:'7',hub:true},{x:.93,y:.20,l:'8'},
+  {x:.93,y:.50,l:'9'},{x:.93,y:.80,l:'10'},{x:.76,y:.86,l:'11'}
+];
+var PC_EDGES = [[0,1],[0,2],[0,3],[0,4],[0,5],[5,6],[6,7],[7,8],[7,9],[7,10],[7,11]];
+
+/* componente gigante entre nodos vivos: devuelve {size, mem:{id:true}} */
+function pcGCC(alive){
+  var seen={}, best=[], N=PC_NODES.length;
+  function nbrs(u){ var r=[]; PC_EDGES.forEach(function(e){
+    if(e[0]===u&&alive[e[1]])r.push(e[1]); if(e[1]===u&&alive[e[0]])r.push(e[0]); }); return r; }
+  for(var s=0;s<N;s++){ if(!alive[s]||seen[s])continue;
+    var q=[s],comp=[]; seen[s]=1;
+    while(q.length){ var u=q.shift(); comp.push(u);
+      nbrs(u).forEach(function(v){ if(!seen[v]){seen[v]=1;q.push(v);} }); }
+    if(comp.length>best.length)best=comp; }
+  var mem={}; best.forEach(function(i){mem[i]=true;}); return {size:best.length, mem:mem};
+}
+
+/* SVG estatico de la red dado un conjunto de removidos {id:true}.
+   Colorea: azul=componente gigante, dorado=vivo fuera del GCC, gris=removido. */
+function pcSVG(removed, opts){
+  opts=opts||{};
+  var alive=[]; for(var i=0;i<PC_NODES.length;i++) alive[i]=!removed[i];
+  var g=pcGCC(alive), W=560, H=300, R=15;
+  function X(i){return PC_NODES[i].x*W;} function Y(i){return PC_NODES[i].y*H;}
+  var r='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-height:295px">';
+  // aristas
+  PC_EDGES.forEach(function(e){
+    var a=e[0],b=e[1], both=alive[a]&&alive[b];
+    var inG=g.mem[a]&&g.mem[b];
+    var col= !both?'#E2E2EA': inG?'#002856':'#D4A520';
+    var w= inG?3:1.6;
+    r+='<line x1="'+X(a)+'" y1="'+Y(a)+'" x2="'+X(b)+'" y2="'+Y(b)+'" stroke="'+col+'" stroke-width="'+w+'"'+(both?'':' stroke-dasharray="4,4"')+'/>';
+  });
+  // nodos
+  for(var i=0;i<PC_NODES.length;i++){
+    var nd=PC_NODES[i];
+    if(removed[i]){
+      r+='<circle cx="'+X(i)+'" cy="'+Y(i)+'" r="'+R+'" fill="none" stroke="#C8C8D8" stroke-width="1.5" stroke-dasharray="3,3"/>'
+        +'<text x="'+X(i)+'" y="'+(Y(i)+5)+'" font-size="13" fill="#C8C8D8" text-anchor="middle" font-family="Arial,sans-serif">'+nd.l+'</text>';
+    } else {
+      var fill= g.mem[i]?'#002856':'#D4A520';
+      var rr= nd.hub?R+3:R;
+      r+='<circle cx="'+X(i)+'" cy="'+Y(i)+'" r="'+rr+'" fill="'+fill+'"'+(nd.hub?' stroke="#A51008" stroke-width="2.5"':'')+'/>'
+        +'<text x="'+X(i)+'" y="'+(Y(i)+5)+'" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial,sans-serif">'+nd.l+'</text>';
+    }
+  }
+  return r+'</svg>';
+}
+
+/* ---- SLIDE 0: PORTADA ---- */
+SLIDES[0] = `<div class="s-cover">
+  <canvas id="cover-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.5"></canvas>
+  <div class="s-cover-content">
+    <div class="s-cover-label">Redes Complejas &nbsp;·&nbsp; Posgrado &nbsp;·&nbsp; Universidad de Cuenca</div>
+    <div class="s-cover-title">Teoría de <span>Percolación</span></div>
+    <div class="s-cover-rule"></div>
+    <div class="s-cover-sub">Componente gigante, umbral crítico y robustez de redes &nbsp;·&nbsp; Unidad 4</div>
+  </div>
+</div>`;
+
+/* ---- SLIDE 1: MOTIVACIÓN ---- */
+SLIDES[1] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Motivación</div><div class="s-title">¿Por qué unas redes resisten y otras colapsan?</div></div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Internet</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Sobrevive a la caída aleatoria de miles de routers, pero un ataque a unos pocos nodos concentradores puede fragmentarla.</div></div>
+      <div class="s-card anim-item"><div class="s-card-title">Red eléctrica</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La pérdida de una línea puede redistribuir carga y disparar un apagón en cascada (Unidad 4, tema 2).</div></div>
+      <div class="s-card anim-item"><div class="s-card-title">Epidemias</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La propagación de un patógeno o de malware depende de si la red supera un umbral crítico de conectividad (tema 3).</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">La pregunta central</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">¿Cuánta fracción de la red podemos perder antes de que deje de estar <strong>globalmente conectada</strong>? Esa frontera es una <strong>transición de fase</strong>.</div></div>
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">La herramienta</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La <strong>teoría de percolación</strong> cuantifica esa frontera y explica por qué la topología determina la robustez.</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">El hilo del capítulo</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Percolación (tema 1) es el núcleo común de las cascadas eléctricas (tema 2) y las epidemias (tema 3).</div></div>
+    </div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 2: INTUICIÓN ---- */
+SLIDES[2] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Intuición</div><div class="s-title">De la física a las redes</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.014)">
+    Imagina café filtrándose por granos: si hay suficientes poros <em>conectados</em>, el agua atraviesa; si no, se queda. La <strong>percolación</strong> estudia justo cuándo aparece un camino que atraviesa todo el sistema.
+  </div>
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">En una red</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Los "poros conectados" son un <strong>componente gigante</strong>: un subconjunto de nodos mutuamente alcanzables que abarca una fracción macroscópica de la red.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">La transición</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Al variar la fracción de nodos/enlaces presentes, el componente gigante <strong>aparece o desaparece de golpe</strong> en un valor crítico.</div></div>
+    </div>
+    <div class="s-col" style="flex:1;justify-content:center">
+      ${pcSVG({}, {})}
+      <div style="font-size:calc(var(--sw)*0.010);color:var(--uc-gris);text-align:center;letter-spacing:.1em;text-transform:uppercase">Red intacta · componente gigante (azul) = 12/12</div>
+    </div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 3: DEFINICIÓN FORMAL ---- */
+SLIDES[3] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Definición Formal</div><div class="s-title">Percolación de sitios y de enlaces</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sw)*0.016)">
+    <div class="s-card anim-item"><div class="s-card-title">Percolación de sitios</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Cada <strong>nodo</strong> está presente con probabilidad <em>p</em> (o se remueve con 1−p). Modela fallo/ataque de nodos.</div></div>
+    <div class="s-card anim-item"><div class="s-card-title">Percolación de enlaces</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Cada <strong>arista</strong> está presente con probabilidad <em>p</em>. Modela fallo de enlaces y —clave— la propagación de epidemias (tema 3).</div></div>
+  </div>
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.016)">
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-bottom:6px">Parámetro de orden</div>
+    <div class="s-formula-big">P<span class="math-sub">∞</span>(p) = fracción de nodos en el componente gigante</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-top:8px">P<span class="math-sub">∞</span> = 0 bajo el umbral · P<span class="math-sub">∞</span> &gt; 0 sobre el umbral</div>
+  </div>
+  <div class="s-callout gold anim-item">
+    <div class="s-callout-eyebrow">Conexión con la Unidad 3</div>
+    <div class="s-callout-text">El tamaño del componente gigante se calcula con <strong>BFS/DFS</strong> (temas c2–c3): recorrer la red desde un nodo y contar los alcanzables.</div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 4: COMPONENTE GIGANTE ---- */
+SLIDES[4] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Concepto Clave</div><div class="s-title">El componente gigante como parámetro de orden</div></div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+    <div class="s-col" style="flex:1.1;justify-content:center">
+      ${pcSVG({1:true,4:true}, {})}
+      <div style="font-size:calc(var(--sw)*0.010);color:var(--uc-gris);text-align:center;letter-spacing:.1em;text-transform:uppercase">Con 2 nodos removidos (azul = GCC = 10/12)</div>
+    </div>
+    <div class="s-col" style="flex:1;justify-content:center;gap:calc(var(--sw)*0.012)">
+      <div class="s-card anim-item"><div class="s-card-title">Componente gigante (GCC)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">El mayor conjunto de nodos mutuamente alcanzables. Si abarca una fracción no nula de la red, ésta está "globalmente conectada".</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">Los hubs (rojo)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Nodos 0 y 7: alto grado. Su presencia sostiene la conectividad global de toda la red.</div></div>
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Robustez</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Se mide como el tamaño del GCC a medida que removemos nodos. Cae poco → robusta; se desploma → frágil.</div></div>
+    </div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 5: ACTIVIDAD PREDICCIÓN ---- */
+SLIDES[5] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · Predicción</div><div class="s-title">¿Cuándo colapsa esta red bajo ataque dirigido?</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010)">
+    <div style="font-size:calc(var(--sw)*0.010);color:var(--uc-gris);letter-spacing:.12em;text-transform:uppercase">Red intacta · 12 nodos</div>
+    ${pcSVG({}, {})}
+    <div class="s-callout gold">
+      <div class="s-callout-eyebrow">Dinámica (2 min)</div>
+      <div class="s-callout-text">Piensa 30 s · discute con tu pareja · voten a mano alzada · verifiquen con clic.</div>
+    </div>
+  </div>
+  <div class="s-col" style="flex:1;justify-content:center">
+    <div style="font-size:calc(var(--sw)*0.0135);color:var(--uc-gris);margin-bottom:6px">Un <em>ataque dirigido</em> remueve primero los nodos de mayor grado. ¿Qué fracción basta para colapsar el componente gigante?</div>
+    <div id="pred-opts">
+      <button class="quiz-opt" onclick="predAnswer(0)">A. Cerca del 50% de los nodos</button>
+      <button class="quiz-opt" onclick="predAnswer(1)">B. Solo ~17% (los 2 hubs, nodos 0 y 7)</button>
+      <button class="quiz-opt" onclick="predAnswer(2)">C. Cerca del 80% — la red es muy robusta</button>
+      <button class="quiz-opt" onclick="predAnswer(3)">D. Nunca colapsa del todo</button>
+    </div>
+    <div class="quiz-feedback" id="pred-fb"></div>
+  </div>
+</div>
+</div>
+</div>`;
+
+/* ---- SLIDE 6: TRANSICIÓN DE FASE ---- */
+SLIDES[6] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Teoría</div><div class="s-title">Umbral crítico y transición de fase</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.016)">
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-bottom:6px">Umbral de percolación</div>
+    <div class="s-formula-big">p &lt; p<span class="math-sub">c</span> ⟹ P<span class="math-sub">∞</span> = 0 &nbsp;&nbsp;·&nbsp;&nbsp; p &gt; p<span class="math-sub">c</span> ⟹ P<span class="math-sub">∞</span> &gt; 0</div>
+  </div>
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Grafo aleatorio (Erdős–Rényi)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">El componente gigante emerge cuando el grado medio ⟨k⟩ = 1. Por debajo, solo hay fragmentos pequeños.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">Es una transición de fase</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Como el agua que hierve: un cambio infinitesimal del parámetro produce un cambio macroscópico y abrupto en la conectividad.</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Analogía con robustez</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Remover una fracción <em>f</em> de nodos equivale a percolación con p = 1 − f. Existe un <strong>f<span class="math-sub">c</span></strong> crítico de remoción por encima del cual la red se fragmenta.</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">Lo que sigue</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">¿Cómo depende p<span class="math-sub">c</span> de la topología? El criterio de Molloy–Reed lo responde.</div></div>
+    </div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 7: MOLLOY-REED ---- */
+SLIDES[7] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Criterio Fundamental</div><div class="s-title">Molloy–Reed: cuándo existe componente gigante</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014);justify-content:center">
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.018)">
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-bottom:8px">Existe componente gigante si y solo si</div>
+    <div class="s-formula-big" style="font-size:calc(var(--sw)*0.030)">κ = ⟨k²⟩ / ⟨k⟩ &gt; 2</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-top:8px">⟨k⟩ = grado medio · ⟨k²⟩ = segundo momento del grado</div>
+  </div>
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Intuición</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Un nodo alcanzado por una arista debe tener, en promedio, <strong>más de un</strong> enlace adicional para propagar la conexión. Ese balance ocurre en κ = 2.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">El peso de ⟨k²⟩</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">El segundo momento pondera fuertemente los <strong>hubs</strong>. Pocos nodos de grado muy alto disparan κ y sostienen la conectividad.</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Fracción crítica (Cohen et al., 2000)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Ante fallo aleatorio, la red se fragmenta al remover una fracción</div><div style="font-size:calc(var(--sw)*0.020);text-align:center;margin-top:6px;font-family:'MetaSerifPro',serif">f<span class="math-sub">c</span> = 1 − 1/(κ<span class="math-sub">0</span> − 1)</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">Consecuencia dramática</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">En redes libres de escala (2&lt;γ&lt;3), ⟨k²⟩ → ∞, entonces κ<span class="math-sub">0</span> → ∞ y <strong>f<span class="math-sub">c</span> → 1</strong>: resisten casi cualquier fallo aleatorio.</div></div>
+    </div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 8: TRAZA ALEATORIA (inicial) ---- */
+SLIDES[8] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Traza · Fallo aleatorio</div><div class="s-title">Removemos nodos al azar — el GCC decae poco a poco</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.2;justify-content:center">
+    ${pcSVG({3:true,9:true,11:true,2:true}, {})}
+  </div>
+  <div class="s-col" style="flex:0.8;justify-content:center;gap:calc(var(--sw)*0.012)">
+    <div class="s-callout-eyebrow">4 de 12 removidos (azar)</div>
+    <div style="font-size:calc(var(--sw)*0.0145);color:var(--uc-blue);font-weight:700">GCC = 8/12 (67%)</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.55">
+      Removidos: 3, 9, 11, 2 (hojas, al azar).<br>
+      La red sigue en <strong>un solo componente</strong>: quitar hojas solo la encoge, no la parte.
+    </div>
+    <div class="s-callout green">
+      <div class="s-callout-eyebrow">Observación</div>
+      <div class="s-callout-text">El azar rara vez golpea a los hubs (0, 7): la conectividad global apenas se degrada.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>`;
+
+/* ---- SLIDE 9: TRAZA ALEATORIA (avanzada) ---- */
+SLIDES[9] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Traza · Fallo aleatorio</div><div class="s-title">Incluso con 6 removidos, el gigante persiste</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.2;justify-content:center">
+    ${pcSVG({3:true,9:true,11:true,2:true,8:true,1:true}, {})}
+  </div>
+  <div class="s-col" style="flex:0.8;justify-content:center;gap:calc(var(--sw)*0.012)">
+    <div class="s-callout-eyebrow">6 de 12 removidos (azar)</div>
+    <div style="font-size:calc(var(--sw)*0.0145);color:var(--uc-blue);font-weight:700">GCC = 6/12 (50%)</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.55">
+      Removidos: 3, 9, 11, 2, 8, 1.<br>
+      Mientras <strong>0, 5, 6, 7</strong> sobrevivan, el esqueleto que une ambas mitades se mantiene.
+    </div>
+    <div class="s-callout gold">
+      <div class="s-callout-eyebrow">Regla</div>
+      <div class="s-callout-text">La robustez ante azar depende de que el <em>núcleo</em> de alto grado permanezca intacto.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>`;
+
+/* ---- SLIDE 10: TRAZA DIRIGIDA (hub 0) ---- */
+SLIDES[10] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Traza · Ataque dirigido</div><div class="s-title">Quitamos el hub 0 — 4 hojas se desprenden</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.2;justify-content:center">
+    ${pcSVG({0:true}, {})}
+  </div>
+  <div class="s-col" style="flex:0.8;justify-content:center;gap:calc(var(--sw)*0.012)">
+    <div class="s-callout-eyebrow">1 de 12 removido (dirigido)</div>
+    <div style="font-size:calc(var(--sw)*0.0145);color:var(--uc-blue);font-weight:700">GCC = 7/12 (58%)</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.55">
+      Removido: <strong>nodo 0</strong> (grado 5).<br>
+      Sus hojas 1, 2, 3, 4 quedan aisladas (dorado) al instante.
+    </div>
+    <div class="s-callout red">
+      <div class="s-callout-eyebrow">Contraste</div>
+      <div class="s-callout-text">Un solo nodo bien elegido hace más daño que 4 nodos al azar.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>`;
+
+/* ---- SLIDE 11: TRAZA DIRIGIDA (hub 7 -> colapso) ---- */
+SLIDES[11] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Traza · Ataque dirigido</div><div class="s-title">Quitamos el hub 7 — la red colapsa</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.2;justify-content:center">
+    ${pcSVG({0:true,7:true}, {})}
+  </div>
+  <div class="s-col" style="flex:0.8;justify-content:center;gap:calc(var(--sw)*0.012)">
+    <div class="s-callout-eyebrow">2 de 12 removidos (dirigido)</div>
+    <div style="font-size:calc(var(--sw)*0.0145);color:var(--uc-red);font-weight:700">GCC = 2/12 (17%) — COLAPSO</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.55">
+      Removidos: <strong>0 y 7</strong> (los dos hubs).<br>
+      La red se pulveriza en fragmentos diminutos; el mayor es el puente {5,6}.
+    </div>
+    <div class="s-callout red">
+      <div class="s-callout-eyebrow">Resultado</div>
+      <div class="s-callout-text">Con solo el <strong>17%</strong> de nodos —los correctos— la conectividad global desaparece.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>`;
+
+/* ---- SLIDE 12: CONTRASTE (curvas) ---- */
+SLIDES[12] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Comparación</div><div class="s-title">Fallo aleatorio vs. ataque dirigido</div></div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.014)">
+  <table class="cmp-table anim-item">
+  <thead><tr><th>Nodos removidos</th><th>GCC — fallo aleatorio</th><th>GCC — ataque dirigido</th></tr></thead>
+  <tbody>
+    <tr><td>0 (0%)</td><td>12 (100%)</td><td>12 (100%)</td></tr>
+    <tr><td>1 (8%)</td><td class="ok">11 (92%)</td><td class="hi">7 (58%)</td></tr>
+    <tr><td>2 (17%)</td><td class="ok">10 (83%)</td><td class="hi">2 (17%)</td></tr>
+    <tr><td>4 (33%)</td><td class="ok">8 (67%)</td><td class="hi">1 (8%)</td></tr>
+    <tr><td>6 (50%)</td><td class="ok">6 (50%)</td><td class="hi">1 (8%)</td></tr>
+  </tbody>
+  </table>
+  <div class="s-card gold anim-item">
+    <div class="s-card-title" style="color:#a07010">La paradoja robusto–frágil</div>
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La misma red que <strong>resiste</strong> la remoción aleatoria de la mitad de sus nodos <strong>colapsa</strong> al perder solo los 2 correctos. Robustez y fragilidad son dos caras de la misma topología.</div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 13: COHEN / SF ---- */
+SLIDES[13] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Teoría</div><div class="s-title">Robustez de las redes libres de escala</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Fallo aleatorio</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">f<span class="math-sub">c</span> = 1 − 1/(κ<span class="math-sub">0</span>−1). Con ⟨k²⟩ → ∞, f<span class="math-sub">c</span> → 1: hay que remover casi <strong>todo</strong> para fragmentarla.</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">Ataque dirigido</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Remover los hubs por grado descendente reduce ⟨k²⟩ bruscamente: la red colapsa con una fracción <strong>pequeña</strong> de nodos.</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Albert, Jeong &amp; Barabási (2000)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">"Error and attack tolerance of complex networks" (<em>Nature</em>): Internet y WWW son libres de escala — tolerantes a errores, vulnerables a ataques.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">Implicación de diseño</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Proteger unos pocos hubs mejora enormemente la resiliencia frente a ataques intencionados.</div></div>
+    </div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 14: MEDICIÓN / BFS ---- */
+SLIDES[14] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Cómo se mide</div><div class="s-title">Del algoritmo al parámetro de orden</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.012)">
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:calc(var(--sw)*0.018);flex:1">
+    <div style="display:flex;flex-direction:column;gap:calc(var(--sw)*0.010)">
+      <div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Remover</div><div class="s-step-text">Quitar una fracción f de nodos (aleatoria o dirigida).</div></div></div>
+      <div class="s-step anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Recorrer con BFS</div><div class="s-step-text">Desde cada nodo no visitado, BFS marca su componente (Unidad 3, c2).</div></div></div>
+      <div class="s-step green anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Medir GCC</div><div class="s-step-text">El mayor componente / N = P<span class="math-sub">∞</span>(1−f).</div></div></div>
+      <div class="s-step gold anim-item"><div class="s-step-num">4</div><div class="s-step-body"><div class="s-step-label">Barrer f</div><div class="s-step-text">Repetir para f = 0…1 y trazar la curva de robustez.</div></div></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:calc(var(--sw)*0.012)">
+      <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.014)">
+        <div style="font-size:calc(var(--sw)*0.011);color:var(--uc-gris);margin-bottom:6px">Costo por punto de la curva</div>
+        <div class="s-formula-big" style="font-size:calc(var(--sw)*0.026)">O(V + E)</div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-top:6px">un BFS completo sobre la red residual</div>
+      </div>
+      <div class="s-card anim-item"><div class="s-card-title">En la práctica</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Se promedia sobre muchas realizaciones aleatorias. Herramientas: <strong>Graphs.jl</strong> (Julia) y <strong>Gephi</strong> — tema 4 (c12).</div></div>
+    </div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 15: SIMULADOR (canvas) ---- */
+SLIDES[15] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · Simulador</div><div class="s-title">Colapsa la red: aleatorio vs. dirigido</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="pc-sim-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.3;min-width:0"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.4">
+        Remueve nodos y observa cómo cambia el <strong>componente gigante</strong> (azul). Compara los dos modos sobre la misma red.
+      </div>
+      <div style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);flex:1;overflow:auto">
+        <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.1em;text-transform:uppercase;color:var(--uc-red);margin-bottom:4px">Estado</div>
+        <div id="pc-sim-status" style="font-size:calc(var(--sw)*0.013);color:var(--uc-blue);line-height:1.5">Modo: fallo aleatorio. Pulsa "Remover" para empezar.</div>
+        <div id="pc-sim-curve" style="margin-top:8px"></div>
+      </div>
+      <div style="background:#FFF8E8;border-left:3px solid #D4A520;border-radius:3px;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+        <span style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.011);text-transform:uppercase;color:#a07010">Componente gigante: </span>
+        <span id="pc-sim-gcc" style="font-family:'MetaPro',monospace;font-size:calc(var(--sw)*0.016);font-weight:700;color:var(--uc-blue)">12/12</span>
+      </div>
+    </div>
+  </div>
+  <div class="km-controls">
+    <button class="km-btn secondary" id="pc-mode-rand">◉ Aleatorio</button>
+    <button class="km-btn secondary" id="pc-mode-target">○ Dirigido</button>
+    <button class="km-btn primary" id="pc-step">Remover siguiente →</button>
+    <button class="km-btn gold" id="pc-auto">▶ Auto</button>
+    <button class="km-btn secondary" id="pc-reset">↺ Reiniciar</button>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 16: CAZA DE NODOS CRÍTICOS (canvas) ---- */
+SLIDES[16] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · Caza de nodos críticos</div><div class="s-title">¿Qué 2 nodos, al caer, fragmentan la red?</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="pc-hunt-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.3;min-width:0;cursor:pointer"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.4">
+        Haz clic en los nodos que creas más críticos. Al verificar, se remueven y se mide el componente gigante resultante. Meta: el conjunto que <strong>más fragmenta</strong> la red.
+      </div>
+      <div style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);flex:1;overflow:auto">
+        <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.1em;text-transform:uppercase;color:var(--uc-red);margin-bottom:4px">Estado</div>
+        <div id="pc-hunt-status" style="font-size:calc(var(--sw)*0.0125);color:var(--uc-blue);line-height:1.45">Marca 1 o más nodos y pulsa "Verificar".</div>
+      </div>
+      <div style="background:#FFF8E8;border-left:3px solid #D4A520;border-radius:3px;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+        <span style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.011);text-transform:uppercase;color:#a07010">GCC tras remover: </span>
+        <span id="pc-hunt-gcc" style="font-family:'MetaPro',monospace;font-size:calc(var(--sw)*0.016);font-weight:700;color:var(--uc-blue)">—</span>
+      </div>
+    </div>
+  </div>
+  <div class="km-controls">
+    <button class="km-btn primary" id="pc-hunt-verify">Verificar</button>
+    <button class="km-btn secondary" id="pc-hunt-clear">✕ Limpiar</button>
+    <button class="km-btn red" id="pc-hunt-reveal">Revelar solución</button>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 17: APLICACIONES ---- */
+SLIDES[17] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Aplicaciones</div><div class="s-title">Percolación en redes complejas reales</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.012)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Resiliencia de Internet</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Diagnosticar cuántos routers pueden fallar antes de fragmentar la conectividad; priorizar la protección de los sistemas autónomos concentradores.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">Infraestructura crítica</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Redes de energía, agua y transporte: identificar el conjunto mínimo de nodos cuya caída desconecta el servicio (puente al tema 2).</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Epidemias e inmunización</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La percolación de enlaces predice el umbral de un brote; inmunizar hubs = elevar el umbral (puente al tema 3).</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">Redes sociales y desinformación</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">El componente gigante determina el alcance máximo de una cascada de información o de un rumor.</div></div>
+    </div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 18: CONEXIÓN UNIDAD 3 / PUENTE ---- */
+SLIDES[18] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Conexión</div><div class="s-title">De la optimización a la robustez</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.012)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item"><div class="s-card-title">Unidad 3 → Unidad 4</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">BFS/DFS (c2–c3) miden el componente gigante. El <strong>corte mínimo</strong> (c7–c8) es el conjunto de enlaces cuya remoción desconecta s de t — la versión "dirigida" de la fragilidad estructural.</div></div>
+      <div class="s-card gold anim-item"><div class="s-card-title" style="color:#a07010">Misma idea, otra pregunta</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Optimización: ¿cuánto flujo cabe? Robustez: ¿cuánto daño soporta la red antes de perder conectividad?</div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card green anim-item"><div class="s-card-title" style="color:#1a7a2e">Lo que viene en el capítulo</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">• c10: cascadas de fallos en redes eléctricas<br>• c11: epidemias en redes y telecomunicaciones<br>• c12: implementación en Julia y Gephi</div></div>
+      <div class="s-card red anim-item"><div class="s-card-title">Idea puente</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Cascadas y epidemias son <strong>percolación en acción</strong>: el mismo umbral crítico, con dinámica temporal encima.</div></div>
+    </div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDES 19-22: QUIZ ---- */
+SLIDES[19] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Quiz · Pregunta 1 / 4</div><div class="s-title">¿Cuándo existe un componente gigante?</div></div>
+<div class="s-body" style="justify-content:center;max-width:calc(var(--sw)*0.72);margin:0 auto;gap:calc(var(--sw)*0.012)">
+  <div id="quiz-opts-0">
+    <button class="quiz-opt" onclick="quizAnswer(0,0)">A. Cuando el grafo es conexo, sin importar los grados</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,1)">B. Cuando κ = ⟨k²⟩/⟨k⟩ &gt; 2 (criterio de Molloy–Reed)</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,2)">C. Cuando todos los nodos tienen el mismo grado</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,3)">D. Cuando el número de aristas supera al de nodos</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-0"></div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+    <div class="km-stat">Puntaje: <b id="quiz-score-0">0</b> / 4</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">→ Siguiente pregunta</div>
+  </div>
+</div>
+</div>`;
+
+SLIDES[20] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Quiz · Pregunta 2 / 4</div><div class="s-title">¿Por qué las redes libres de escala resisten el fallo aleatorio?</div></div>
+<div class="s-body" style="justify-content:center;max-width:calc(var(--sw)*0.72);margin:0 auto;gap:calc(var(--sw)*0.012)">
+  <div id="quiz-opts-1">
+    <button class="quiz-opt" onclick="quizAnswer(1,0)">A. Porque tienen más aristas que nodos</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,1)">B. Porque el azar casi nunca golpea a los pocos hubs, y ⟨k²⟩ diverge (f_c → 1)</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,2)">C. Porque todos sus nodos tienen grado alto</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,3)">D. Porque no tienen componente gigante</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-1"></div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+    <div class="km-stat">Puntaje: <b id="quiz-score-1">0</b> / 4</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">→ Siguiente pregunta</div>
+  </div>
+</div>
+</div>`;
+
+SLIDES[21] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Quiz · Pregunta 3 / 4</div><div class="s-title">Remover una fracción f de nodos equivale a…</div></div>
+<div class="s-body" style="justify-content:center;max-width:calc(var(--sw)*0.72);margin:0 auto;gap:calc(var(--sw)*0.012)">
+  <div id="quiz-opts-2">
+    <button class="quiz-opt" onclick="quizAnswer(2,0)">A. Percolación con probabilidad de ocupación p = 1 − f</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,1)">B. Aumentar el grado medio de la red</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,2)">C. Calcular el flujo máximo entre s y t</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,3)">D. Duplicar el componente gigante</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-2"></div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+    <div class="km-stat">Puntaje: <b id="quiz-score-2">0</b> / 4</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">→ Una más</div>
+  </div>
+</div>
+</div>`;
+
+SLIDES[22] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Quiz · Pregunta 4 / 4</div><div class="s-title">En la red de dos hubs, el ataque dirigido óptimo…</div></div>
+<div class="s-body" style="justify-content:center;max-width:calc(var(--sw)*0.72);margin:0 auto;gap:calc(var(--sw)*0.012)">
+  <div id="quiz-opts-3">
+    <button class="quiz-opt" onclick="quizAnswer(3,0)">A. Debe remover más del 50% de los nodos</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,1)">B. Remueve las hojas primero</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,2)">C. Remueve los 2 hubs (17%) y colapsa el GCC a 2 nodos</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,3)">D. No puede fragmentar la red</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-3"></div>
+  <div id="quiz-final-result" style="display:none;margin-top:8px;font-size:calc(var(--sw)*0.016);font-weight:700;text-align:center;padding:12px;border-radius:4px;background:#F8FAFD"></div>
+  <div style="margin-top:auto;display:flex;justify-content:space-between;align-items:center">
+    <div class="km-stat">Puntaje: <b id="quiz-score-3">0</b> / 4</div>
+    <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">→ Conclusiones</div>
+  </div>
+</div>
+</div>`;
+
+/* ---- SLIDE 23: DISCUSIÓN CON TEMPORIZADOR ---- */
+SLIDES[23] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · Discusión en equipos</div><div class="s-title">Percolación en la red de tu proyecto</div></div>
+<div class="s-body">
+<div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.022)">
+  <div class="s-col" style="flex:1.2;justify-content:center;gap:calc(var(--sw)*0.012)">
+    <div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Nodos y enlaces</div><div class="s-step-text">¿Qué representan en la red de tu proyecto ABP? ¿Percolación de sitios o de enlaces?</div></div></div>
+    <div class="s-step anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Hubs</div><div class="s-step-text">¿Cuáles son los nodos concentradores cuya caída fragmentaría el servicio?</div></div></div>
+    <div class="s-step gold anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Amenaza dominante</div><div class="s-step-text">¿Tu red enfrenta fallo aleatorio, ataque dirigido, o ambos? ¿Cómo cambia la estrategia?</div></div></div>
+    <div class="s-step green anim-item"><div class="s-step-num">4</div><div class="s-step-body"><div class="s-step-label">Mitigación</div><div class="s-step-text">¿Qué protegerías primero para elevar f_c y por qué?</div></div></div>
+  </div>
+  <div class="s-col" style="flex:0.8;justify-content:center;gap:calc(var(--sw)*0.014)">
+    <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.018);text-align:center">
+      <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.14em;text-transform:uppercase;color:var(--uc-red);margin-bottom:calc(var(--sw)*0.008)">Temporizador</div>
+      <div id="pc-timer-display" style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.060);font-weight:900;color:var(--uc-blue);line-height:1">—:——</div>
+      <div class="km-controls" style="justify-content:center;margin-top:calc(var(--sw)*0.010)">
+        <button class="km-btn primary" onclick="pcTimerStart(180)">▶ 3 min</button>
+        <button class="km-btn gold" onclick="pcTimerStart(300)">▶ 5 min</button>
+        <button class="km-btn secondary" onclick="pcTimerStop()">■ Detener</button>
+      </div>
+    </div>
+    <div class="s-callout gold">
+      <div class="s-callout-eyebrow">Dinámica</div>
+      <div class="s-callout-text">En equipos por proyecto: respondan por escrito. Al terminar, un vocero comparte la respuesta 4 en 30 s.</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>`;
+
+/* ---- SLIDE 24: CONCLUSIONES ---- */
+SLIDES[24] = `<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Resumen</div><div class="s-title">Conclusiones: percolación y robustez</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.012)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Componente gigante</div><div class="s-step-text">La conectividad global de una red es un componente gigante que aparece/desaparece en un umbral crítico — una transición de fase.</div></div></div>
+      <div class="s-step green anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Molloy–Reed</div><div class="s-step-text">Existe GCC si κ = ⟨k²⟩/⟨k⟩ &gt; 2. El peso de ⟨k²⟩ explica el rol decisivo de los hubs.</div></div></div>
+      <div class="s-step red anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Robusto–frágil</div><div class="s-step-text">Las redes libres de escala toleran el azar (f_c→1) pero colapsan ante ataques dirigidos a los hubs.</div></div></div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card gold anim-item">
+        <div class="s-card-title" style="color:#a07010">Puntos clave</div>
+        <ul class="s-list" style="margin-top:6px">
+          <li>P<span class="math-sub">∞</span>(p) es el parámetro de orden de la percolación</li>
+          <li>Remover fracción f ⟺ percolación con p = 1 − f</li>
+          <li>f<span class="math-sub">c</span> = 1 − 1/(κ<span class="math-sub">0</span>−1) para fallo aleatorio</li>
+          <li>El GCC se mide con BFS/DFS (Unidad 3)</li>
+          <li>Base común de cascadas (c10) y epidemias (c11)</li>
+        </ul>
+      </div>
+      <div class="s-card anim-item" style="margin-top:calc(var(--sw)*0.010)">
+        <div class="s-card-title">Referencias</div>
+        <div style="font-size:calc(var(--sw)*0.011);color:var(--uc-gris)">Molloy &amp; Reed (1995) — Random Structures &amp; Algorithms<br>Albert, Jeong &amp; Barabási (2000) — <em>Nature</em> 406<br>Cohen, Erez, ben-Avraham &amp; Havlin (2000) — <em>PRL</em> 85<br>Newman — <em>Networks</em> (2018), Cap. 15–16</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>`;
+
+/* ---- TALLER: 4 actividades activas, insertadas antes de la discusión ---- */
+SLIDES.splice(23, 0,
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Taller · Actividad 1</div><div class="s-title">Molloy–Reed: cruza el umbral κ &gt; 2</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="mr-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.25;min-width:0"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.009);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.009);font-size:calc(var(--sw)*0.011);color:var(--uc-blue);line-height:1.4">
+        Arma una <b>distribución de grados</b>: agrega nodos de cada grado. El deck calcula κ = ⟨k²⟩/⟨k⟩ en vivo. Objetivo: cruzar el umbral <b>κ &gt; 2</b> para que exista componente gigante.
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px">
+        <button class="km-btn secondary" id="mr-add-1" style="padding:4px 0">+k1</button>
+        <button class="km-btn secondary" id="mr-add-2" style="padding:4px 0">+k2</button>
+        <button class="km-btn secondary" id="mr-add-3" style="padding:4px 0">+k3</button>
+        <button class="km-btn secondary" id="mr-add-4" style="padding:4px 0">+k4</button>
+        <button class="km-btn secondary" id="mr-add-6" style="padding:4px 0">+k6</button>
+        <button class="km-btn secondary" id="mr-sub-1" style="padding:4px 0;opacity:.8">−k1</button>
+        <button class="km-btn secondary" id="mr-sub-2" style="padding:4px 0;opacity:.8">−k2</button>
+        <button class="km-btn secondary" id="mr-sub-3" style="padding:4px 0;opacity:.8">−k3</button>
+        <button class="km-btn secondary" id="mr-sub-4" style="padding:4px 0;opacity:.8">−k4</button>
+        <button class="km-btn secondary" id="mr-sub-6" style="padding:4px 0;opacity:.8">−k6</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div class="km-stat">N=<b id="mr-n">4</b></div>
+        <div class="km-stat">⟨k⟩=<b id="mr-k1">—</b></div>
+        <div class="km-stat">⟨k²⟩=<b id="mr-k2">—</b></div>
+        <div class="km-stat" style="background:#FFF8E8">κ=<b id="mr-kappa">—</b></div>
+      </div>
+      <div id="mr-verdict" style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0125);line-height:1.4;flex:1">—</div>
+    </div>
+  </div>
+  <div class="km-controls"><button class="km-btn secondary" id="mr-reset">↺ Reiniciar</button>
+    <div class="km-stat">Criterio: componente gigante ⟺ κ = ⟨k²⟩/⟨k⟩ &gt; 2</div></div>
+</div>
+</div>`,
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Taller · Actividad 2</div><div class="s-title">Diseña una red robusta al ataque</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="rob-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.3;min-width:0;cursor:pointer"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.45">
+        Conecta los 8 nodos (clic en dos nodos = una arista) con un presupuesto de <b>8 aristas</b>. Luego <b>simula el ataque</b>: se quitan los 2 nodos de mayor grado. Objetivo: que el componente gigante sobreviva (<b>GCC ≥ 5</b>). ¿Estrella o anillo?
+      </div>
+      <div style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);flex:1;overflow:auto">
+        <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.1em;text-transform:uppercase;color:var(--uc-red);margin-bottom:4px">Estado</div>
+        <div id="rob-status" style="font-size:calc(var(--sw)*0.0125);color:var(--uc-blue);line-height:1.45">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="km-controls">
+    <button class="km-btn red" id="rob-attack">⚡ Simular ataque</button>
+    <button class="km-btn gold" id="rob-ring">Cargar anillo</button>
+    <button class="km-btn secondary" id="rob-reset">↺ Reiniciar</button>
+    <div class="km-stat">Aristas: <b id="rob-edges">0/8</b> · grado máx: <b id="rob-maxdeg">0</b> · GCC tras ataque: <b id="rob-gcc">8/8</b></div>
+  </div>
+</div>
+</div>`,
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Taller · Actividad 3</div><div class="s-title">Sitios vs. enlaces</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="se-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.3;min-width:0;cursor:pointer"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.45">
+        La misma red, dos formas de atacarla: percolación de <b>sitios</b> (remover nodos) o de <b>enlaces</b> (remover aristas). Cambia de modo y cuenta: ¿cuántos <b>nodos</b> vs cuántos <b>enlaces</b> hacen falta para colapsar el gigante?
+      </div>
+      <div style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);flex:1;overflow:auto">
+        <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.1em;text-transform:uppercase;color:var(--uc-red);margin-bottom:4px">Estado</div>
+        <div id="se-status" style="font-size:calc(var(--sw)*0.0125);color:var(--uc-blue);line-height:1.45">—</div>
+      </div>
+    </div>
+  </div>
+  <div class="km-controls">
+    <button class="km-btn primary" id="se-mode-site">Sitios (nodos)</button>
+    <button class="km-btn secondary" id="se-mode-bond">Enlaces (aristas)</button>
+    <button class="km-btn secondary" id="se-reset">↺ Reiniciar</button>
+    <div class="km-stat">GCC: <b id="se-gcc">12/12</b> · nodos −<b id="se-nrem">0</b> · enlaces −<b id="se-erem">0</b></div>
+  </div>
+</div>
+</div>`,
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Taller · Actividad 4</div><div class="s-title">Umbral de percolación en una malla</div></div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010);padding-bottom:calc(var(--sw)*0.010)">
+  <div style="flex:1;display:flex;gap:calc(var(--sw)*0.016)">
+    <canvas id="lat-canvas" style="border:1px solid var(--uc-gris-claro);border-radius:4px;background:#F8FAFD;flex:1.15;min-width:0"></canvas>
+    <div style="flex:1;display:flex;flex-direction:column;gap:calc(var(--sw)*0.010);min-width:0">
+      <div style="background:var(--uc-blue-light);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.45">
+        Malla 6×6: cada enlace existe con probabilidad <b>p</b>. Sube p con el deslizador y observa aparecer un <b>clúster que atraviesa</b> de arriba abajo (en rojo). La transición ocurre cerca de <b>p_c = 0.5</b> (retícula infinita).
+      </div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <span style="font-size:calc(var(--sw)*0.012);color:var(--uc-blue)">p = <b id="lat-pval" style="font-family:monospace">0.30</b></span>
+        <input type="range" id="lat-slider" min="0" max="100" value="30" style="flex:1;accent-color:var(--uc-blue)">
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <div class="km-stat">Mayor clúster: <b id="lat-frac">—</b></div>
+        <div class="km-stat">Estado: <b id="lat-span">—</b></div>
+      </div>
+      <div id="lat-status" style="background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0125);line-height:1.4;flex:1">—</div>
+    </div>
+  </div>
+  <div class="km-controls"><button class="km-btn gold" id="lat-regen">⟳ Regenerar (otra realización)</button>
+    <div class="km-stat">Percolación de enlaces · p_c ≈ 0.5</div></div>
+</div>
+</div>`
+);
+
+/* ============================================================
+   SLIDE ENGINE
+   ============================================================ */
+var total = SLIDES.length;
+var cur = 0;
+var wrap = document.getElementById('slide-wrap');
+var container = document.getElementById('slides-container');
+var coverAnimId = null;
+var coverRunning = false;
+
+var slideEls = SLIDES.map(function(html, i) {
+  var d = document.createElement('div');
+  d.className = 'slide' + (i === 0 ? ' active' : '');
+  d.innerHTML = html;
+  container.appendChild(d);
+  return d;
+});
+
+function show(n) {
+  n = Math.max(0, Math.min(total - 1, n));
+  if (n === cur) return;
+  var prev = slideEls[cur], next = slideEls[n], fwd = n > cur;
+  prev.classList.remove('active');
+  prev.classList.add(fwd ? 'exit-next' : 'exit-prev');
+  next.classList.add(fwd ? 'enter-next' : 'enter-prev');
+  void next.offsetWidth;
+  next.classList.remove('enter-next', 'enter-prev');
+  next.classList.add('active');
+  setTimeout(function() { prev.classList.remove('exit-next', 'exit-prev'); }, 450);
+  cur = n;
+  onSlideActivated(n);
+}
+
+function updateUI() {
+  var pct = total > 1 ? (cur / (total - 1)) * 100 : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('tb-counter').innerHTML = '<b>' + (cur+1) + '</b> / ' + total;
+  document.getElementById('bb-label').textContent = (cur+1) + ' / ' + total;
+  document.getElementById('nav-prev').classList.toggle('disabled', cur === 0);
+  document.getElementById('nav-next').classList.toggle('disabled', cur === total-1);
+}
+
+function onSlideActivated(n) {
+  coverRunning = false;
+  if (coverAnimId) { cancelAnimationFrame(coverAnimId); coverAnimId = null; }
+  updateUI();
+  var items = slideEls[n].querySelectorAll('.anim-item');
+  items.forEach(function(el) { el.classList.remove('visible'); });
+  setTimeout(function() {
+    items.forEach(function(el, i) {
+      setTimeout(function() { el.classList.add('visible'); }, i * 80);
+    });
+  }, 60);
+  if (n === 0)  setTimeout(drawCoverAnim, 80);
+  if (n === 5)  predPaint();
+  if (n === 15) setTimeout(initPcSim, 150);
+  if (n === 16) setTimeout(initPcHunt, 150);
+  if (n === 19) restoreQuiz(0);
+  if (n === 20) restoreQuiz(1);
+  if (n === 21) restoreQuiz(2);
+  if (n === 22) restoreQuiz(3);
+  if (n === 23) setTimeout(initMR, 150);
+  if (n === 24) setTimeout(initRob, 150);
+  if (n === 25) setTimeout(initSE, 150);
+  if (n === 26) setTimeout(initLat, 150);
+}
+
+/* ============================================================
+   SEEDED RNG + COVER ANIMATION
+   ============================================================ */
+function mulberry32(seed) {
+  return function() {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function drawCoverAnim() {
+  var canvas = document.getElementById('cover-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.offsetWidth, H = canvas.offsetHeight;
+  canvas.width = W; canvas.height = H;
+  var rng = mulberry32(77);
+  var nodes = [];
+  for (var i = 0; i < 22; i++)
+    nodes.push({ x: 0.06+rng()*0.88, y: 0.06+rng()*0.88, vx:(rng()-.5)*.0026, vy:(rng()-.5)*.0026 });
+  var edges = [];
+  for (var i = 0; i < nodes.length; i++)
+    for (var j = i+1; j < nodes.length; j++) {
+      var dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y;
+      if (Math.sqrt(dx*dx+dy*dy) < 0.26 && rng() < 0.5) edges.push([i,j]);
+    }
+  coverRunning = true;
+  function frame() {
+    if (!coverRunning) return;
+    ctx.clearRect(0,0,W,H);
+    nodes.forEach(function(n){ n.x+=n.vx; n.y+=n.vy;
+      if(n.x<.05||n.x>.95)n.vx*=-1; if(n.y<.05||n.y>.95)n.vy*=-1; });
+    edges.forEach(function(e){ var a=nodes[e[0]],b=nodes[e[1]];
+      ctx.beginPath(); ctx.moveTo(a.x*W,a.y*H); ctx.lineTo(b.x*W,b.y*H);
+      ctx.strokeStyle='rgba(212,165,32,0.20)'; ctx.lineWidth=1; ctx.stroke(); });
+    nodes.forEach(function(n){ ctx.beginPath(); ctx.arc(n.x*W,n.y*H,3,0,Math.PI*2);
+      ctx.fillStyle='rgba(255,255,255,0.52)'; ctx.fill(); });
+    coverAnimId = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* ============================================================
+   DIBUJO DE LA RED EN CANVAS (compartido por simulador y caza)
+   ============================================================ */
+function pcNodeDegree(alive){
+  var d = new Array(PC_NODES.length).fill(0);
+  PC_EDGES.forEach(function(e){ if(alive[e[0]]&&alive[e[1]]){ d[e[0]]++; d[e[1]]++; } });
+  return d;
+}
+function pcDrawNet(canvas, alive, marked){
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.offsetWidth, H = canvas.offsetHeight;
+  if(!W||!H) return;
+  if(canvas.width!==W||canvas.height!==H){ canvas.width=W; canvas.height=H; }
+  ctx.clearRect(0,0,W,H);
+  var g = pcGCC(alive), R = Math.max(11, W*0.024);
+  function X(i){return PC_NODES[i].x*W;} function Y(i){return PC_NODES[i].y*H;}
+  // aristas
+  PC_EDGES.forEach(function(e){
+    var a=e[0],b=e[1], both=alive[a]&&alive[b], inG=g.mem[a]&&g.mem[b];
+    ctx.beginPath(); ctx.moveTo(X(a),Y(a)); ctx.lineTo(X(b),Y(b));
+    if(!both){ ctx.strokeStyle='rgba(200,200,216,0.5)'; ctx.lineWidth=1.2; ctx.setLineDash([4,4]); }
+    else if(inG){ ctx.strokeStyle='#002856'; ctx.lineWidth=3; ctx.setLineDash([]); }
+    else { ctx.strokeStyle='#D4A520'; ctx.lineWidth=1.8; ctx.setLineDash([]); }
+    ctx.stroke(); ctx.setLineDash([]);
+  });
+  // nodos
+  for(var i=0;i<PC_NODES.length;i++){
+    var nd=PC_NODES[i], x=X(i), y=Y(i), rr=nd.hub?R+3:R;
+    if(marked&&marked[i]){ ctx.beginPath(); ctx.arc(x,y,rr+5,0,Math.PI*2);
+      ctx.strokeStyle='#A51008'; ctx.lineWidth=3; ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(x,y,rr,0,Math.PI*2);
+    if(!alive[i]){ ctx.fillStyle='#fff'; ctx.fill();
+      ctx.strokeStyle='#C8C8D8'; ctx.lineWidth=1.5; ctx.setLineDash([3,3]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle='#C8C8D8';
+    } else {
+      ctx.fillStyle = g.mem[i]?'#002856':'#D4A520'; ctx.fill();
+      if(nd.hub){ ctx.strokeStyle='#A51008'; ctx.lineWidth=2.5; ctx.stroke(); }
+      ctx.fillStyle='#fff';
+    }
+    ctx.font='bold '+(W*0.018)+'px MetaHeadPro,sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(nd.l, x, y);
+  }
+}
+
+/* ============================================================
+   ACTIVIDAD: PREDICCIÓN (Slide 5) — respuesta correcta = B (índice 1)
+   ============================================================ */
+var predDone=false, predChosen=-1;
+function predAnswer(i){ if(predDone) return; predDone=true; predChosen=i; predPaint(); }
+function predPaint(){
+  if(!predDone) return;
+  var opts=document.getElementById('pred-opts');
+  if(opts){ opts.querySelectorAll('.quiz-opt').forEach(function(b,i){
+    if(i===1) b.className='quiz-opt correct';
+    else if(i===predChosen) b.className='quiz-opt wrong';
+    b.disabled=true; }); }
+  var fb=document.getElementById('pred-fb');
+  if(fb){ fb.textContent=(predChosen===1?'✓ Correcto. ':'✗ No exactamente. ')+'Basta remover los 2 hubs (nodos 0 y 7 — solo el 17%) para que el componente gigante caiga de 12 a 2. El azar necesitaría remover casi toda la red para lograr algo parecido. Verás ambos casos en el simulador.';
+    fb.className='quiz-feedback show '+(predChosen===1?'ok':'bad'); }
+}
+
+/* ============================================================
+   ANIMACIÓN LIGERA (pulso del componente gigante en canvas activo)
+   ============================================================ */
+function pcLoop(){
+  if(cur===15 && pcSim){ pcDrawNet(document.getElementById('pc-sim-canvas'), pcSim.alive, null); }
+  else if(cur===16 && pcHunt){ pcDrawNet(document.getElementById('pc-hunt-canvas'), pcHuntAlive(), pcHunt.marked); }
+  requestAnimationFrame(pcLoop);
+}
+
+/* ============================================================
+   ACTIVIDAD: SIMULADOR "COLAPSA LA RED" (Slide 15)
+   ============================================================ */
+var pcSim=null;
+function pcSimReset(){
+  pcSim={ alive:new Array(PC_NODES.length).fill(true), removed:0, mode:'rand', history:[] };
+}
+function pcSimSetMode(m){
+  pcSim.mode=m;
+  document.getElementById('pc-mode-rand').textContent=(m==='rand'?'◉':'○')+' Aleatorio';
+  document.getElementById('pc-mode-target').textContent=(m==='target'?'◉':'○')+' Dirigido';
+  pcSimReset(); pcSim.mode=m; pcSimSync();
+}
+function pcSimStep(){
+  var aliveIdx=[]; for(var i=0;i<PC_NODES.length;i++) if(pcSim.alive[i]) aliveIdx.push(i);
+  if(!aliveIdx.length) return;
+  var pick;
+  if(pcSim.mode==='target'){
+    var d=pcNodeDegree(pcSim.alive), best=-1;
+    aliveIdx.forEach(function(i){ if(best<0||d[i]>d[best]) best=i; });
+    pick=best;
+  } else {
+    pick=aliveIdx[Math.floor(Math.random()*aliveIdx.length)];
+  }
+  pcSim.alive[pick]=false; pcSim.removed++;
+  var g=pcGCC(pcSim.alive);
+  pcSim.history.push({rem:pcSim.removed, gcc:g.size});
+  pcSimSync();
+}
+function pcSimSync(){
+  var g=pcGCC(pcSim.alive), N=PC_NODES.length;
+  var el=document.getElementById('pc-sim-gcc'); if(el) el.textContent=g.size+'/'+N+' ('+Math.round(g.size/N*100)+'%)';
+  var st=document.getElementById('pc-sim-status');
+  if(st) st.textContent='Modo: '+(pcSim.mode==='target'?'ataque dirigido (mayor grado primero)':'fallo aleatorio')
+    +'. Removidos: '+pcSim.removed+'/'+N+'.'+(g.size<=2&&pcSim.removed>0?' ¡Componente gigante colapsado!':'');
+  var cv=document.getElementById('pc-sim-curve');
+  if(cv){ cv.innerHTML=pcSim.history.map(function(h){
+    return '<span style="font-family:monospace;font-size:calc(var(--sw)*0.010);color:var(--uc-gris)">'
+      +'rem '+h.rem+': GCC '+h.gcc+'</span>'; }).join('<br>'); }
+  pcDrawNet(document.getElementById('pc-sim-canvas'), pcSim.alive, null);
+}
+var pcAutoTimer=null;
+function initPcSim(){
+  var canvas=document.getElementById('pc-sim-canvas'); if(!canvas) return;
+  if(!pcSim) pcSimReset();
+  document.getElementById('pc-mode-rand').onclick=function(){ pcSimSetMode('rand'); };
+  document.getElementById('pc-mode-target').onclick=function(){ pcSimSetMode('target'); };
+  document.getElementById('pc-step').onclick=pcSimStep;
+  document.getElementById('pc-reset').onclick=function(){ var m=pcSim.mode; pcSimReset(); pcSim.mode=m; pcSimSetMode(m); };
+  document.getElementById('pc-auto').onclick=function(){
+    if(pcAutoTimer){ clearInterval(pcAutoTimer); pcAutoTimer=null; this.textContent='▶ Auto'; return; }
+    this.textContent='⏸ Pausar';
+    var btn=this;
+    pcAutoTimer=setInterval(function(){
+      var any=pcSim.alive.some(function(a){return a;});
+      if(!any){ clearInterval(pcAutoTimer); pcAutoTimer=null; btn.textContent='▶ Auto'; return; }
+      pcSimStep();
+    }, 700);
+  };
+  pcSimSync();
+}
+
+/* ============================================================
+   ACTIVIDAD: CAZA DE NODOS CRÍTICOS (Slide 16)
+   Solución: {0,7} -> GCC = 2
+   ============================================================ */
+var pcHunt=null;
+function pcHuntReset(){ pcHunt={ marked:{} }; }
+function pcHuntAlive(){
+  var a=new Array(PC_NODES.length).fill(true);
+  for(var k in pcHunt.marked){ if(pcHunt.marked[k]) a[+k]=false; }
+  return a;
+}
+function pcHuntSync(){
+  pcDrawNet(document.getElementById('pc-hunt-canvas'), pcHuntAlive(), pcHunt.marked);
+}
+function pcHuntClick(e){
+  if(!pcHunt) return;
+  var canvas=document.getElementById('pc-hunt-canvas');
+  var rect=canvas.getBoundingClientRect();
+  var mx=e.clientX-rect.left, my=e.clientY-rect.top, W=canvas.offsetWidth, H=canvas.offsetHeight;
+  var hit=-1;
+  for(var i=0;i<PC_NODES.length;i++){
+    var dx=mx-PC_NODES[i].x*W, dy=my-PC_NODES[i].y*H;
+    if(Math.sqrt(dx*dx+dy*dy)<24) hit=i;
+  }
+  if(hit<0) return;
+  if(pcHunt.marked[hit]) delete pcHunt.marked[hit]; else pcHunt.marked[hit]=true;
+  document.getElementById('pc-hunt-status').textContent='Marcados: '+Object.keys(pcHunt.marked).length+'. Pulsa "Verificar".';
+  document.getElementById('pc-hunt-gcc').textContent='—';
+  pcHuntSync();
+}
+function pcHuntVerify(){
+  var keys=Object.keys(pcHunt.marked);
+  if(!keys.length){ document.getElementById('pc-hunt-status').textContent='Marca al menos un nodo antes de verificar.'; return; }
+  var g=pcGCC(pcHuntAlive()), N=PC_NODES.length;
+  document.getElementById('pc-hunt-gcc').textContent=g.size+'/'+N;
+  var st=document.getElementById('pc-hunt-status');
+  var frac=Math.round(keys.length/N*100);
+  if(g.size<=2) st.innerHTML='✓ <strong>¡Excelente!</strong> Removiendo '+keys.length+' nodo(s) ('+frac+'%) el componente gigante cae a '+g.size+'. Fragmentaste la red.';
+  else if(g.size<=N/2) st.innerHTML='△ Buen golpe: GCC = '+g.size+'/'+N+'. ¿Puedes fragmentarla más con los mismos o menos nodos? Piensa en el grado.';
+  else st.innerHTML='✗ GCC = '+g.size+'/'+N+': la red sigue mayormente conectada. Los nodos de <strong>mayor grado</strong> (hubs) hacen mucho más daño.';
+  pcHuntSync();
+}
+function pcHuntReveal(){
+  pcHunt.marked={0:true,7:true};
+  document.getElementById('pc-hunt-status').innerHTML='Solución: los <strong>2 hubs {0, 7}</strong> (17% de los nodos). Su remoción deja el GCC en 2 — el resto se pulveriza en hojas aisladas. Ese es el poder del ataque dirigido.';
+  var g=pcGCC(pcHuntAlive());
+  document.getElementById('pc-hunt-gcc').textContent=g.size+'/'+PC_NODES.length;
+  pcHuntSync();
+}
+function initPcHunt(){
+  var canvas=document.getElementById('pc-hunt-canvas'); if(!canvas) return;
+  if(!pcHunt) pcHuntReset();
+  canvas.onclick=pcHuntClick;
+  document.getElementById('pc-hunt-verify').onclick=pcHuntVerify;
+  document.getElementById('pc-hunt-clear').onclick=function(){ pcHuntReset(); document.getElementById('pc-hunt-status').textContent='Marca 1 o más nodos y pulsa "Verificar".'; document.getElementById('pc-hunt-gcc').textContent='—'; pcHuntSync(); };
+  document.getElementById('pc-hunt-reveal').onclick=pcHuntReveal;
+  pcHuntSync();
+}
+
+/* ============================================================
+   QUIZ
+   ============================================================ */
+var quizScores=[0,0,0,0], quizAnswered=[false,false,false,false];
+var quizData=[
+  {correct:1, fb:'El criterio de Molloy–Reed establece que existe componente gigante si y solo si κ = ⟨k²⟩/⟨k⟩ > 2. No basta con un número alto de aristas: importa la distribución de grados, y el segundo momento ⟨k²⟩ pondera fuertemente a los hubs.'},
+  {correct:1, fb:'En una red libre de escala los hubs son pocos, así que la remoción aleatoria casi nunca los alcanza. Además ⟨k²⟩ diverge, por lo que κ₀ → ∞ y la fracción crítica f_c = 1 − 1/(κ₀−1) → 1: hay que remover casi toda la red para fragmentarla.'},
+  {correct:0, fb:'Remover una fracción f de nodos es exactamente percolación de sitios con probabilidad de ocupación p = 1 − f. Por eso la robustez ante fallos se estudia con la teoría de percolación.'},
+  {correct:2, fb:'Verificado en el simulador: remover los 2 hubs (nodos 0 y 7, el 17% de la red) colapsa el componente gigante de 12 a 2 nodos. Es la manifestación de la fragilidad ante ataques dirigidos.'}
+];
+function quizAnswer(qIdx, chosen){
+  if(quizAnswered[qIdx]) return; quizAnswered[qIdx]=true;
+  var correct=quizData[qIdx].correct;
+  if(chosen===correct) quizScores[qIdx]=1;
+  var tot=quizScores.reduce(function(a,b){return a+b;},0);
+  for(var i=0;i<4;i++){ var el=document.getElementById('quiz-score-'+i); if(el) el.textContent=tot; }
+  var opts=document.getElementById('quiz-opts-'+qIdx);
+  if(opts){ opts.querySelectorAll('.quiz-opt').forEach(function(b,i){
+    if(i===correct) b.className='quiz-opt correct';
+    else if(i===chosen&&chosen!==correct) b.className='quiz-opt wrong';
+    b.disabled=true; }); }
+  var fb=document.getElementById('quiz-fb-'+qIdx);
+  if(fb){ fb.textContent=(chosen===correct?'✓ Correcto! ':'✗ Incorrecto. ')+quizData[qIdx].fb;
+    fb.className='quiz-feedback show '+(chosen===correct?'ok':'bad'); }
+  if(qIdx===3){ setTimeout(function(){ var fr=document.getElementById('quiz-final-result');
+    if(fr){ var ts=quizScores.reduce(function(a,b){return a+b;},0); fr.style.display='block';
+      fr.style.color=ts===4?'#27AE60':ts>=3?'#D4A520':'#A51008';
+      fr.textContent='Puntaje final: '+ts+'/4 — '+(ts===4?'¡Excelente! Dominas la percolación.':ts>=3?'¡Muy bien! Repasa los detalles.':'Repasa el criterio de Molloy–Reed y la paradoja robusto–frágil.'); } },400); }
+}
+function restoreQuiz(qIdx){
+  if(!quizAnswered[qIdx]) return;
+  var correct=quizData[qIdx].correct;
+  var opts=document.getElementById('quiz-opts-'+qIdx);
+  if(opts){ opts.querySelectorAll('.quiz-opt').forEach(function(b,i){ if(i===correct) b.className='quiz-opt correct'; b.disabled=true; }); }
+  var fb=document.getElementById('quiz-fb-'+qIdx); if(fb) fb.className='quiz-feedback show '+(quizScores[qIdx]?'ok':'bad');
+  if(qIdx===3){ var fr=document.getElementById('quiz-final-result');
+    if(fr&&fr.style.display!=='block'){ var ts=quizScores.reduce(function(a,b){return a+b;},0); fr.style.display='block';
+      fr.style.color=ts===4?'#27AE60':ts>=3?'#D4A520':'#A51008';
+      fr.textContent='Puntaje final: '+ts+'/4 — '+(ts===4?'¡Excelente! Dominas la percolación.':ts>=3?'¡Muy bien! Repasa los detalles.':'Repasa el criterio de Molloy–Reed y la paradoja robusto–frágil.'); } }
+}
+
+/* ============================================================
+   TEMPORIZADOR (Slide 23)
+   ============================================================ */
+var pcTimerId=null, pcTimerLeft=0;
+function pcTimerPaint(){
+  var el=document.getElementById('pc-timer-display'); if(!el) return;
+  if(pcTimerLeft<=0&&!pcTimerId){ el.textContent='—:——'; el.style.color='var(--uc-blue)'; return; }
+  var m=Math.floor(pcTimerLeft/60), s2=pcTimerLeft%60;
+  el.textContent=m+':'+(s2<10?'0':'')+s2; el.style.color=pcTimerLeft<=10?'#A51008':'var(--uc-blue)';
+}
+function pcTimerStart(sec){
+  if(pcTimerId) clearInterval(pcTimerId);
+  pcTimerLeft=sec; pcTimerPaint();
+  pcTimerId=setInterval(function(){ pcTimerLeft--;
+    if(pcTimerLeft<=0){ clearInterval(pcTimerId); pcTimerId=null;
+      var el=document.getElementById('pc-timer-display'); if(el){ el.textContent='¡Tiempo!'; el.style.color='#A51008'; } return; }
+    pcTimerPaint(); },1000);
+}
+function pcTimerStop(){ if(pcTimerId){ clearInterval(pcTimerId); pcTimerId=null; } pcTimerLeft=0; pcTimerPaint(); }
+
+/* ============================================================
+   TALLER — utilidades compartidas
+   ============================================================ */
+// GCC genérico respetando nodos vivos y aristas eliminadas.
+function pcGCCg(N, edges, aliveN, deadE){
+  deadE=deadE||{};
+  var adj={}; for(var i=0;i<N;i++) adj[i]=[];
+  edges.forEach(function(e,idx){ if(deadE[idx]) return; if(aliveN[e[0]]&&aliveN[e[1]]){ adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); } });
+  var seen={}, best=[];
+  for(var s=0;s<N;s++){ if(!aliveN[s]||seen[s]) continue; var q=[s],c=[]; seen[s]=1;
+    while(q.length){ var u=q.shift(); c.push(u); adj[u].forEach(function(v){ if(!seen[v]){seen[v]=1;q.push(v);} }); }
+    if(c.length>best.length) best=c; }
+  var mem={}; best.forEach(function(i){mem[i]=true;}); return {size:best.length, mem:mem};
+}
+function pcDegG(N, edges, aliveN, deadE){ deadE=deadE||{};
+  var d=new Array(N).fill(0); edges.forEach(function(e,idx){ if(deadE[idx])return; if(aliveN[e[0]]&&aliveN[e[1]]){d[e[0]]++;d[e[1]]++;} }); return d; }
+// Dibujo genérico de un grafo (nodos con posiciones fraccionales, aristas por índice).
+function pcDrawG(canvas, nodes, edges, aliveN, deadE, opts){
+  opts=opts||{}; deadE=deadE||{}; if(!canvas) return;
+  var ctx=canvas.getContext('2d'), W=canvas.offsetWidth, H=canvas.offsetHeight;
+  if(!W||!H) return; if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+  ctx.clearRect(0,0,W,H);
+  var g=pcGCCg(nodes.length, edges, aliveN, deadE), R=Math.max(11, W*0.022);
+  function X(i){return nodes[i].x*W;} function Y(i){return nodes[i].y*H;}
+  edges.forEach(function(e,idx){ var a=e[0],b=e[1];
+    var dead=deadE[idx]||!aliveN[a]||!aliveN[b], inG=!dead&&g.mem[a]&&g.mem[b];
+    ctx.beginPath(); ctx.moveTo(X(a),Y(a)); ctx.lineTo(X(b),Y(b));
+    if(dead){ ctx.strokeStyle='rgba(200,200,216,0.45)'; ctx.lineWidth=1.1; ctx.setLineDash([4,4]); }
+    else if(inG){ ctx.strokeStyle='#002856'; ctx.lineWidth=3; ctx.setLineDash([]); }
+    else { ctx.strokeStyle='#D4A520'; ctx.lineWidth=1.8; ctx.setLineDash([]); }
+    ctx.stroke(); ctx.setLineDash([]); });
+  for(var i=0;i<nodes.length;i++){ var x=X(i), y=Y(i);
+    if(opts.mark&&opts.mark[i]){ ctx.beginPath(); ctx.arc(x,y,R+5,0,Math.PI*2); ctx.strokeStyle='#A51008'; ctx.lineWidth=3; ctx.stroke(); }
+    if(opts.sel===i){ ctx.beginPath(); ctx.arc(x,y,R+5,0,Math.PI*2); ctx.strokeStyle='#D4A520'; ctx.lineWidth=3; ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(x,y,R,0,Math.PI*2);
+    if(!aliveN[i]){ ctx.fillStyle='#fff'; ctx.fill(); ctx.strokeStyle='#C8C8D8'; ctx.lineWidth=1.5; ctx.setLineDash([3,3]); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle='#C8C8D8'; }
+    else { ctx.fillStyle=g.mem[i]?'#002856':'#D4A520'; ctx.fill(); ctx.fillStyle='#fff'; }
+    ctx.font='bold '+(W*0.017)+'px MetaHeadPro,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(nodes[i].l!==undefined?nodes[i].l:i, x, y); }
+}
+function pcNodeHit(nodes, mx, my, W, H){ for(var i=0;i<nodes.length;i++){ var dx=mx-nodes[i].x*W, dy=my-nodes[i].y*H; if(Math.sqrt(dx*dx+dy*dy)<24) return i; } return -1; }
+function pcEdgeHit(nodes, edges, deadHidden, mx, my, W, H){
+  var best=-1, bd=14;
+  edges.forEach(function(e,idx){ var x1=nodes[e[0]].x*W,y1=nodes[e[0]].y*H,x2=nodes[e[1]].x*W,y2=nodes[e[1]].y*H;
+    var dx=x2-x1,dy=y2-y1, L2=dx*dx+dy*dy; var t=L2?((mx-x1)*dx+(my-y1)*dy)/L2:0; t=Math.max(0,Math.min(1,t));
+    var px=x1+t*dx, py=y1+t*dy, d=Math.sqrt((mx-px)*(mx-px)+(my-py)*(my-py)); if(d<bd){bd=d;best=idx;} });
+  return best;
+}
+
+/* ============================================================
+   TALLER 1 — MOLLOY–REED: cruza κ>2  (slide 23)
+   κ = <k²>/<k>. Existe componente gigante sii κ > 2.
+   ============================================================ */
+var mrState=null;
+var MR_DEGS=[1,2,3,4,6];
+function mrReset(){ mrState={ counts:{1:2,2:2,3:0,4:0,6:0} }; }
+function mrStats(){ var s1=0,s2=0,n=0;
+  MR_DEGS.forEach(function(k){ var c=mrState.counts[k]||0; n+=c; s1+=k*c; s2+=k*k*c; });
+  if(n===0) return {n:0,k1:0,k2:0,kappa:0};
+  return {n:n, k1:s1/n, k2:s2/n, kappa:s2/s1}; }
+function mrDraw(){
+  var canvas=document.getElementById('mr-canvas'); if(!canvas) return;
+  var ctx=canvas.getContext('2d'), W=canvas.offsetWidth, H=canvas.offsetHeight;
+  if(!W||!H) return; if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+  ctx.clearRect(0,0,W,H);
+  var maxc=1; MR_DEGS.forEach(function(k){ maxc=Math.max(maxc, mrState.counts[k]||0); });
+  var padL=W*0.10, padB=H*0.16, padT=H*0.08, bw=(W-padL-W*0.05)/MR_DEGS.length;
+  ctx.strokeStyle='#C8C8D8'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(padL,padT); ctx.lineTo(padL,H-padB); ctx.lineTo(W-W*0.03,H-padB); ctx.stroke();
+  MR_DEGS.forEach(function(k,i){ var c=mrState.counts[k]||0;
+    var bh=(H-padB-padT)*(c/maxc), x=padL+i*bw+bw*0.18, y=H-padB-bh, w=bw*0.64;
+    ctx.fillStyle='#002856'; ctx.fillRect(x,y,w,bh);
+    ctx.fillStyle='#002856'; ctx.font='bold '+(W*0.016)+'px MetaHeadPro,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='alphabetic';
+    if(c>0) ctx.fillText(c, x+w/2, y-4);
+    ctx.fillStyle='#6F6F6F'; ctx.font=(W*0.014)+'px Cascadia Code,monospace'; ctx.textBaseline='top';
+    ctx.fillText('k='+k, x+w/2, H-padB+6); });
+  ctx.fillStyle='#6F6F6F'; ctx.font=(W*0.013)+'px MetaPro,sans-serif'; ctx.textAlign='left'; ctx.textBaseline='top';
+  ctx.fillText('nodos con grado k', padL, padT-2);
+}
+function mrSync(){
+  var st=mrStats();
+  var g=document.getElementById('mr-k1'); if(g) g.textContent=st.k1.toFixed(2);
+  var g2=document.getElementById('mr-k2'); if(g2) g2.textContent=st.k2.toFixed(2);
+  var kp=document.getElementById('mr-kappa'); if(kp) kp.textContent=st.n?st.kappa.toFixed(2):'—';
+  var nn=document.getElementById('mr-n'); if(nn) nn.textContent=st.n;
+  var verd=document.getElementById('mr-verdict');
+  if(verd){
+    if(st.n===0){ verd.textContent='Agrega nodos con los botones.'; verd.style.color='var(--uc-gris)'; }
+    else if(st.kappa>2.0001){ verd.innerHTML='κ = '+st.kappa.toFixed(2)+' &gt; 2 &nbsp;→&nbsp; <b>SÍ existe componente gigante</b> (fase percolada).'; verd.style.color='#1a7a2e'; }
+    else if(Math.abs(st.kappa-2)<1e-9){ verd.innerHTML='κ = 2 exacto &nbsp;→&nbsp; <b>umbral crítico</b>: el gigante apenas no se forma.'; verd.style.color='#a07010'; }
+    else { verd.innerHTML='κ = '+st.kappa.toFixed(2)+' &lt; 2 &nbsp;→&nbsp; <b>NO hay componente gigante</b> (fase fragmentada).'; verd.style.color='#A51008'; }
+  }
+  mrDraw();
+}
+function mrAdd(k,delta){ mrState.counts[k]=Math.max(0,(mrState.counts[k]||0)+delta); mrSync(); }
+function initMR(){
+  var canvas=document.getElementById('mr-canvas'); if(!canvas) return;
+  if(!mrState) mrReset();
+  MR_DEGS.forEach(function(k){
+    var bp=document.getElementById('mr-add-'+k); if(bp) bp.onclick=function(){ mrAdd(k,1); };
+    var bm=document.getElementById('mr-sub-'+k); if(bm) bm.onclick=function(){ mrAdd(k,-1); };
+  });
+  var rb=document.getElementById('mr-reset'); if(rb) rb.onclick=function(){ mrReset(); mrSync(); };
+  mrSync();
+}
+
+/* ============================================================
+   TALLER 2 — DISEÑA UNA RED ROBUSTA  (slide 24)
+   8 nodos en círculo, presupuesto 8 aristas. Objetivo: maximizar
+   el GCC tras quitar los 2 nodos de mayor grado (ataque adaptativo).
+   Baseline estrella -> GCC 1. Anillo -> GCC 5.
+   ============================================================ */
+var ROB_NODES=(function(){ var a=[]; for(var i=0;i<8;i++){ var ang=-Math.PI/2+i/8*2*Math.PI;
+  a.push({x:0.5+0.40*Math.cos(ang), y:0.5+0.42*Math.sin(ang), l:''+i}); } return a; })();
+var ROB_BUDGET=8;
+var robState=null;
+function robReset(){ robState={ edges:[], sel:-1, attacked:false, msg:'Haz clic en dos nodos para crear una arista. Presupuesto: '+ROB_BUDGET+' aristas. Objetivo: que el GCC tras el ataque a los 2 hubs sea ≥ 5.' }; }
+function robEdgeKey(a,b){ return a<b?a+'-'+b:b+'-'+a; }
+function robHasEdge(a,b){ var k=robEdgeKey(a,b); return robState.edges.some(function(e){ return robEdgeKey(e[0],e[1])===k; }); }
+function robAttackAlive(){ // devuelve {alive, removed[]}
+  var N=8, alive=new Array(N).fill(true), removed=[];
+  for(var r=0;r<2;r++){ var d=pcDegG(N, robState.edges, alive, {}), best=-1;
+    for(var i=0;i<N;i++){ if(alive[i]&&(best<0||d[i]>d[best])) best=i; } if(best<0)break; alive[best]=false; removed.push(best); }
+  return {alive:alive, removed:removed};
+}
+function robDraw(){
+  var canvas=document.getElementById('rob-canvas'); if(!canvas||!robState) return;
+  var aliveN, mark={};
+  if(robState.attacked){ var at=robAttackAlive(); aliveN=at.alive; at.removed.forEach(function(i){ mark[i]=true; }); }
+  else aliveN=new Array(8).fill(true);
+  pcDrawG(canvas, ROB_NODES, robState.edges, aliveN, {}, {sel:robState.sel, mark:mark});
+}
+function robSync(){
+  var st=robState;
+  var ne=document.getElementById('rob-edges'); if(ne) ne.textContent=st.edges.length+'/'+ROB_BUDGET;
+  var full=new Array(8).fill(true);
+  var d=pcDegG(8, st.edges, full, {}); var maxd=Math.max.apply(null,d.concat([0]));
+  var md=document.getElementById('rob-maxdeg'); if(md) md.textContent=maxd;
+  var at=robAttackAlive(); var g=pcGCCg(8, st.edges, at.alive, {});
+  var gc=document.getElementById('rob-gcc'); if(gc) gc.textContent=g.size+'/8';
+  var el=document.getElementById('rob-status'); if(el) el.innerHTML=st.msg;
+  robDraw();
+}
+function robClick(e){
+  if(!robState) return;
+  var canvas=document.getElementById('rob-canvas'); var rect=canvas.getBoundingClientRect();
+  var mx=e.clientX-rect.left, my=e.clientY-rect.top, W=canvas.offsetWidth, H=canvas.offsetHeight;
+  var hit=pcNodeHit(ROB_NODES, mx, my, W, H); if(hit<0) return;
+  var st=robState; st.attacked=false;
+  if(st.sel<0){ st.sel=hit; st.msg='Nodo '+hit+' seleccionado. Haz clic en otro para conectar (o en el mismo para cancelar).'; robSync(); return; }
+  if(st.sel===hit){ st.sel=-1; st.msg='Selección cancelada.'; robSync(); return; }
+  var a=st.sel, b=hit; st.sel=-1;
+  if(robHasEdge(a,b)){ st.edges=st.edges.filter(function(ed){ return robEdgeKey(ed[0],ed[1])!==robEdgeKey(a,b); }); st.msg='Arista '+a+'–'+b+' eliminada.'; robSync(); return; }
+  if(st.edges.length>=ROB_BUDGET){ st.msg='Sin presupuesto ('+ROB_BUDGET+' aristas). Quita alguna antes de añadir otra.'; robSync(); return; }
+  st.edges.push([a,b]); st.msg='Arista '+a+'–'+b+' creada.'; robSync();
+}
+function initRob(){
+  var canvas=document.getElementById('rob-canvas'); if(!canvas) return;
+  if(!robState) robReset();
+  canvas.onclick=robClick;
+  document.getElementById('rob-attack').onclick=function(){
+    var st=robState; if(!st.edges.length){ st.msg='Construye una red primero.'; robSync(); return; }
+    st.attacked=true; var at=robAttackAlive(); var g=pcGCCg(8, st.edges, at.alive, {});
+    if(g.size>=5) st.msg='✓ <b>¡Red robusta!</b> Tras quitar los 2 nodos de mayor grado ('+at.removed.join(', ')+'), el GCC queda en '+g.size+'/8. Repartiste el grado sin depender de hubs. (Una estrella colapsaría a 1.)';
+    else st.msg='△ Tras el ataque a {'+at.removed.join(', ')+'} el GCC cae a '+g.size+'/8. Tienes hubs muy cargados: un anillo (todos grado 2) resiste mucho mejor. Reparte el grado.';
+    robSync();
+  };
+  document.getElementById('rob-ring').onclick=function(){
+    var st=robState; st.edges=[]; for(var i=0;i<8;i++) st.edges.push([i,(i+1)%8]); st.sel=-1; st.attacked=false;
+    st.msg='Cargué un <b>anillo</b> (8 aristas, todos grado 2). Pulsa «Simular ataque» y compáralo con una estrella.'; robSync();
+  };
+  document.getElementById('rob-reset').onclick=function(){ robReset(); robSync(); };
+  robSync();
+}
+
+/* ============================================================
+   TALLER 3 — SITIOS vs ENLACES  (slide 25)
+   Red de dos hubs. Modo nodos (sitios) o enlaces (bonds).
+   ============================================================ */
+var seState=null;
+function seReset(){ seState={ mode:'site', deadN:{}, deadE:{}, nRem:0, eRem:0,
+  msg:'Modo <b>sitios</b>: haz clic en un nodo para removerlo (con todas sus aristas). Cambia a <b>enlaces</b> para comparar.' }; }
+function seAliveN(){ var a=new Array(PC_NODES.length).fill(true); for(var k in seState.deadN) if(seState.deadN[k]) a[+k]=false; return a; }
+function seDraw(){
+  var canvas=document.getElementById('se-canvas'); if(!canvas||!seState) return;
+  pcDrawG(canvas, PC_NODES, PC_EDGES, seAliveN(), seState.deadE, {});
+}
+function seSync(){
+  var st=seState, g=pcGCCg(PC_NODES.length, PC_EDGES, seAliveN(), st.deadE), N=PC_NODES.length;
+  var gc=document.getElementById('se-gcc'); if(gc) gc.textContent=g.size+'/'+N;
+  var nr=document.getElementById('se-nrem'); if(nr) nr.textContent=st.nRem;
+  var er=document.getElementById('se-erem'); if(er) er.textContent=st.eRem;
+  var mb1=document.getElementById('se-mode-site'), mb2=document.getElementById('se-mode-bond');
+  if(mb1&&mb2){ mb1.className='km-btn '+(st.mode==='site'?'primary':'secondary'); mb2.className='km-btn '+(st.mode==='bond'?'primary':'secondary'); }
+  var el=document.getElementById('se-status'); if(el) el.innerHTML=st.msg;
+  seDraw();
+}
+function seClick(e){
+  if(!seState) return;
+  var canvas=document.getElementById('se-canvas'); var rect=canvas.getBoundingClientRect();
+  var mx=e.clientX-rect.left, my=e.clientY-rect.top, W=canvas.offsetWidth, H=canvas.offsetHeight;
+  var st=seState;
+  if(st.mode==='site'){
+    var hit=pcNodeHit(PC_NODES, mx, my, W, H); if(hit<0) return;
+    if(st.deadN[hit]){ delete st.deadN[hit]; st.nRem--; } else { st.deadN[hit]=true; st.nRem++; }
+    var g=pcGCCg(PC_NODES.length, PC_EDGES, seAliveN(), st.deadE);
+    st.msg='Removiste el <b>nodo</b> '+hit+' (y sus aristas). GCC = '+g.size+'. '+(g.size<=2?'¡Colapsado con solo '+st.nRem+' nodo(s)!':'Prueba los hubs 0 y 7.');
+    seSync();
+  } else {
+    var hit=pcEdgeHit(PC_NODES, PC_EDGES, st.deadE, mx, my, W, H); if(hit<0) return;
+    if(st.deadE[hit]){ delete st.deadE[hit]; st.eRem--; } else { st.deadE[hit]=true; st.eRem++; }
+    var g=pcGCCg(PC_NODES.length, PC_EDGES, seAliveN(), st.deadE);
+    st.msg='Removiste un <b>enlace</b>. GCC = '+g.size+'. '+(g.size<=2?'¡Colapsado! Pero fíjate cuántos enlaces hicieron falta.':'Un solo enlace daña poco: quitar el puente 5–6 sólo parte en dos estrellas de 6.');
+    seSync();
+  }
+}
+function initSE(){
+  var canvas=document.getElementById('se-canvas'); if(!canvas) return;
+  if(!seState) seReset();
+  canvas.onclick=seClick;
+  document.getElementById('se-mode-site').onclick=function(){ seState.mode='site'; seState.msg='Modo <b>sitios</b>: clic en un nodo para removerlo con todas sus aristas.'; seSync(); };
+  document.getElementById('se-mode-bond').onclick=function(){ seState.mode='bond'; seState.msg='Modo <b>enlaces</b>: clic sobre una arista para removerla. Compara cuántos enlaces necesitas frente a 2 nodos.'; seSync(); };
+  document.getElementById('se-reset').onclick=function(){ seReset(); seSync(); };
+  seSync();
+}
+
+/* ============================================================
+   TALLER 4 — UMBRAL DE PERCOLACIÓN EN MALLA  (slide 26)
+   Malla 6×6, percolación de enlaces. p_c = 0.5 (retícula infinita).
+   ============================================================ */
+var LAT_L=6;
+var latState=null;
+function latReset(){ latState={ p:0.30, seed:20260714 }; }
+function latBuild(){
+  var L=LAT_L, N=L*L, rng=mulberry32(latState.seed), edges=[];
+  function id(r,c){ return r*L+c; }
+  for(var r=0;r<L;r++) for(var c=0;c<L;c++){
+    if(c+1<L && rng()<latState.p) edges.push([id(r,c),id(r,c+1)]);
+    if(r+1<L && rng()<latState.p) edges.push([id(r,c),id(r+1,c)]);
+  }
+  // componentes
+  var adj={}; for(var i=0;i<N;i++) adj[i]=[];
+  edges.forEach(function(e){ adj[e[0]].push(e[1]); adj[e[1]].push(e[0]); });
+  var seen=new Array(N).fill(-1), comps=[];
+  for(var s=0;s<N;s++){ if(seen[s]>=0)continue; var q=[s],c=[]; seen[s]=comps.length;
+    while(q.length){ var u=q.shift(); c.push(u); adj[u].forEach(function(v){ if(seen[v]<0){seen[v]=comps.length;q.push(v);} }); }
+    comps.push(c); }
+  var best=comps.reduce(function(a,b){ return b.length>a.length?b:a; }, []);
+  var bestId=best.length?seen[best[0]]:-1;
+  var top=false,bot=false; best.forEach(function(n){ var rr=Math.floor(n/L); if(rr===0)top=true; if(rr===L-1)bot=true; });
+  return {edges:edges, comp:seen, bestId:bestId, frac:best.length/N, span:(top&&bot)};
+}
+function latDraw(){
+  var canvas=document.getElementById('lat-canvas'); if(!canvas||!latState) return;
+  var ctx=canvas.getContext('2d'), W=canvas.offsetWidth, H=canvas.offsetHeight;
+  if(!W||!H) return; if(canvas.width!==W||canvas.height!==H){canvas.width=W;canvas.height=H;}
+  ctx.clearRect(0,0,W,H);
+  var L=LAT_L, m=Math.min(W,H), pad=m*0.10, step=(m-2*pad)/(L-1), ox=(W-(m-2*pad))/2, oy=(H-(m-2*pad))/2;
+  function px(c){ return ox+c*step; } function py(r){ return oy+r*step; }
+  var b=latBuild(); latState._last=b;
+  b.edges.forEach(function(e){ var r1=Math.floor(e[0]/L),c1=e[0]%L,r2=Math.floor(e[1]/L),c2=e[1]%L;
+    var inBest=(b.comp[e[0]]===b.bestId);
+    ctx.beginPath(); ctx.moveTo(px(c1),py(r1)); ctx.lineTo(px(c2),py(r2));
+    ctx.strokeStyle=inBest?(b.span?'#A51008':'#002856'):'#C8C8D8'; ctx.lineWidth=inBest?3:1.4; ctx.stroke(); });
+  for(var r=0;r<L;r++) for(var c=0;c<L;c++){ var n=r*L+c, inBest=(b.comp[n]===b.bestId);
+    ctx.beginPath(); ctx.arc(px(c),py(r), m*0.014, 0, Math.PI*2);
+    ctx.fillStyle=inBest?(b.span?'#A51008':'#002856'):'#B8BCC8'; ctx.fill(); }
+}
+function latSync(){
+  var st=latState;
+  var pv=document.getElementById('lat-pval'); if(pv) pv.textContent=st.p.toFixed(2);
+  latDraw(); var b=latState._last||latBuild();
+  var fr=document.getElementById('lat-frac'); if(fr) fr.textContent=Math.round(b.frac*100)+'%';
+  var sp=document.getElementById('lat-span'); if(sp){ sp.textContent=b.span?'SÍ atraviesa':'no atraviesa'; sp.style.color=b.span?'#A51008':'var(--uc-gris)'; }
+  var el=document.getElementById('lat-status');
+  if(el){ if(st.p<0.4) el.innerHTML='p = '+st.p.toFixed(2)+': por debajo del umbral. Sólo clústeres pequeños y aislados; el mayor apenas cubre el '+Math.round(b.frac*100)+'%.';
+    else if(st.p<0.55) el.innerHTML='p ≈ '+st.p.toFixed(2)+': <b>cerca del umbral p_c = 0.5</b>. El clúster gigante aparece y desaparece con cada realización (pulsa «Regenerar»).';
+    else el.innerHTML='p = '+st.p.toFixed(2)+': por encima del umbral. Un <b>clúster gigante</b> atraviesa la malla (en rojo cuando conecta arriba con abajo).'; }
+}
+function initLat(){
+  var canvas=document.getElementById('lat-canvas'); if(!canvas) return;
+  if(!latState) latReset();
+  var sl=document.getElementById('lat-slider');
+  if(sl){ sl.value=Math.round(latState.p*100); sl.oninput=function(){ latState.p=(+this.value)/100; latSync(); }; }
+  var rg=document.getElementById('lat-regen'); if(rg) rg.onclick=function(){ latState.seed=(latState.seed*1103515245+12345)&0x7fffffff; latSync(); };
+  latSync();
+}
+
+/* ============================================================
+   RESIZE + NAVIGATION + HINT
+   ============================================================ */
+function resize(){
+  var isFS=!!(document.fullscreenElement||document.webkitFullscreenElement);
+  var vw=window.innerWidth, vh=isFS?window.innerHeight:window.innerHeight-54-38;
+  var ratio=16/9, w, h;
+  if(isFS){ if(vw/vh>ratio){h=vh;w=h*ratio;}else{w=vw;h=w/ratio;} }
+  else { if(vw/vh>ratio){h=vh-40;w=h*ratio;}else{w=vw-80;h=w/ratio;} }
+  w=Math.max(640,Math.min(w,1600)); h=w/ratio;
+  wrap.style.width=w+'px'; wrap.style.height=h+'px';
+  document.documentElement.style.setProperty('--sw',w+'px');
+  if(pcSim && cur===15) pcSimSync();
+  if(pcHunt && cur===16) pcHuntSync();
+  if(mrState && cur===23) mrSync();
+  if(robState && cur===24) robSync();
+  if(seState && cur===25) seSync();
+  if(latState && cur===26) latSync();
+}
+document.getElementById('nav-prev').onclick=function(){show(cur-1);};
+document.getElementById('nav-next').onclick=function(){show(cur+1);};
+function toggleFullscreen(){
+  if(!document.fullscreenElement&&!document.webkitFullscreenElement){
+    var el=wrap; if(el.requestFullscreen) el.requestFullscreen(); else if(el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  } else { if(document.exitFullscreen) document.exitFullscreen(); else if(document.webkitExitFullscreen) document.webkitExitFullscreen(); }
+}
+document.addEventListener('fullscreenchange',function(){setTimeout(resize,80);});
+document.addEventListener('webkitfullscreenchange',function(){setTimeout(resize,80);});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(cur+1);}
+  if(e.key==='ArrowLeft'){e.preventDefault();show(cur-1);}
+  if(e.key==='f'||e.key==='F'){toggleFullscreen();}
+});
+document.getElementById('btn-fs').onclick=toggleFullscreen;
+document.getElementById('progress-track').onclick=function(e){
+  var rect=this.getBoundingClientRect(); var frac=(e.clientX-rect.left)/rect.width; show(Math.round(frac*(total-1)));
+};
+var touchStartX=0;
+document.addEventListener('touchstart',function(e){touchStartX=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',function(e){ var dx=e.changedTouches[0].clientX-touchStartX; if(Math.abs(dx)>50){show(dx<0?cur+1:cur-1);} },{passive:true});
+var hint=document.getElementById('hint');
+function hideHint(){hint.classList.add('hide');}
+document.addEventListener('keydown',function(e){if(!hint.classList.contains('hide'))hideHint();});
+document.getElementById('progress-track').addEventListener('click',hideHint);
+document.getElementById('nav-next').addEventListener('click',hideHint);
+document.getElementById('nav-prev').addEventListener('click',hideHint);
+setTimeout(hideHint,3500);
+
+window.addEventListener('resize',resize);
+resize();
+updateUI();
+onSlideActivated(0);
+requestAnimationFrame(pcLoop);
+</script>
+<script type="module" src="./Teoría de Percolación — Redes Complejas — Universidad de Cuenca_files/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;dd1f61ed6de0423fa28b1c632c69e936&quot;,&quot;r&quot;:1}" crossorigin="anonymous"></script>
+
+
+</body></html>

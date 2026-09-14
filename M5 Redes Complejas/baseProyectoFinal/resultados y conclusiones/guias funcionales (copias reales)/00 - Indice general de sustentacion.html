@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Sustentación UCuenca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#f5f6f8; --surface:#ffffff; --surface-alt:#eef1f4; --border:#dbe0e6;
+    --text:#171e2b; --text-dim:#576273;
+    --accent:#1f7a67; --accent-ink:#0f5346; --accent-soft:#e3f2ee;
+    --warn:#966016; --warn-soft:#fbf0dc; --warn-border:#e8cf9c;
+    --danger:#a83a29; --danger-soft:#fbe9e5;
+    --mono-ink:#2b3648;
+    --shadow: 0 1px 2px rgba(23,30,43,.06), 0 8px 24px rgba(23,30,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+      --text:#e7ebf2; --text-dim:#9aa5b8;
+      --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+      --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+      --danger:#e2705c; --danger-soft:#3a1c16;
+      --mono-ink:#cbd5e6;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+    --text:#e7ebf2; --text-dim:#9aa5b8;
+    --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+    --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+    --danger:#e2705c; --danger-soft:#3a1c16;
+    --mono-ink:#cbd5e6;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:'Source Serif 4', Georgia, serif; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  ::selection{ background:var(--accent-soft); color:var(--accent-ink); }
+  .wrap{ max-width:800px; margin:0 auto; padding:0 24px 120px; }
+
+  header.hero{ padding:64px 0 40px; border-bottom:1px solid var(--border); margin-bottom:40px; }
+  .eyebrow{ font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .eyebrow::before{ content:""; width:22px; height:2px; background:var(--accent); display:inline-block; }
+  h1{ font-family:'Big Shoulders', sans-serif; font-weight:800; font-size:clamp(2.1rem, 5.4vw, 3.2rem); line-height:1.0; margin:0 0 14px; text-wrap:balance; color:var(--text); }
+  .dek{ font-size:1.08rem; color:var(--text-dim); max-width:62ch; margin:0; }
+  .dek b{ color:var(--text); font-weight:600; }
+
+  section{ margin:48px 0; }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:20px; }
+  .sec-num{ font-family:'Big Shoulders', sans-serif; font-weight:700; font-size:2rem; color:var(--accent); line-height:1; }
+  h2{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.4rem; margin:0; text-wrap:balance; }
+  p{ margin:0 0 16px; max-width:70ch; }
+  a{ color:var(--accent-ink); }
+  code{ font-family:'JetBrains Mono', monospace; font-size:.85em; background:var(--surface-alt); color:var(--mono-ink); padding:.1em .36em; border-radius:4px; }
+
+  .guias{ display:flex; flex-direction:column; gap:0; border:1px solid var(--border); border-radius:10px; overflow:hidden; box-shadow:var(--shadow); }
+  .guia{ display:flex; gap:16px; align-items:flex-start; padding:20px 22px; background:var(--surface); text-decoration:none; color:inherit; border-bottom:1px solid var(--border); transition:background .12s; }
+  .guia:last-child{ border-bottom:none; }
+  .guia:hover, .guia:focus-visible{ background:var(--surface-alt); }
+  .guia .ico{ font-size:1.7rem; line-height:1; flex:0 0 auto; margin-top:2px; }
+  .guia .cuerpo{ flex:1 1 auto; min-width:0; }
+  .guia .fase{ font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:4px; }
+  .guia .titulo{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.12rem; color:var(--text); margin-bottom:4px; }
+  .guia .desc{ font-size:.92rem; color:var(--text-dim); }
+  .guia .puntos{ flex:0 0 auto; font-family:'JetBrains Mono', monospace; font-size:.8rem; color:var(--text-dim); text-align:right; white-space:nowrap; margin-top:2px; }
+  .guia .puntos b{ display:block; font-size:1.1rem; color:var(--accent-ink); }
+
+  .callout{ border-radius:8px; padding:16px 20px; margin:20px 0; font-size:.96rem; }
+  .callout.warn{ background:var(--warn-soft); border:1px solid var(--warn-border); color:var(--text); }
+  .callout.info{ background:var(--accent-soft); border:1px solid var(--accent); color:var(--text); }
+  .callout .ctitle{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; display:block; }
+  .callout.warn .ctitle{ color:var(--warn); }
+  .callout.info .ctitle{ color:var(--accent-ink); }
+
+  .checklist{ list-style:none; margin:0; padding:0; }
+  .checklist li{ display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--border); font-size:.94rem; }
+  .checklist li:last-child{ border-bottom:none; }
+  .checklist .box{ flex:0 0 auto; width:18px; height:18px; border:2px solid var(--accent); border-radius:4px; margin-top:2px; }
+
+  .stat-row{ display:flex; flex-wrap:wrap; gap:12px; margin:18px 0; }
+  .stat{ flex:1 1 100px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 14px; box-shadow:var(--shadow); text-align:center; }
+  .stat .v{ font-family:'JetBrains Mono', monospace; font-weight:700; font-size:1.4rem; color:var(--accent-ink); }
+  .stat .l{ font-family:'JetBrains Mono', monospace; font-size:9.5px; letter-spacing:.04em; text-transform:uppercase; color:var(--text-dim); margin-top:2px; }
+
+  hr.div{ border:none; border-top:1px solid var(--border); margin:44px 0; }
+  footer{ margin-top:70px; padding-top:24px; border-top:1px solid var(--border); color:var(--text-dim); font-size:.86rem; font-family:'JetBrains Mono', monospace; }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Redes Complejas · Proyecto Red-UCuenca · Índice general</div>
+  <h1>Guía de Sustentación UCuenca</h1>
+  <p class="dek">Las 6 guías construidas a lo largo del proyecto, en un solo lugar — resincronizadas con el código, los resultados y el informe <b>finales</b> entregados, listas para repasar antes de la defensa oral.</p>
+</header>
+
+<div class="stat-row">
+  <div class="stat"><div class="v">25/25</div><div class="l">puntos cubiertos</div></div>
+  <div class="stat"><div class="v">11</div><div class="l">problemas (P1–P11)</div></div>
+  <div class="stat"><div class="v">6</div><div class="l">guías publicadas</div></div>
+</div>
+
+<section id="guias">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Las 6 guías</h2></div>
+  <div class="guias">
+    <a class="guia" href="https://claude.ai/code/artifact/50c32611-d330-4883-876c-e1b1feb39644" target="_blank" rel="noopener">
+      <div class="ico">🕸️</div>
+      <div class="cuerpo">
+        <div class="fase">Capítulo 2 + Anexo A</div>
+        <div class="titulo">Pipeline Red UCuenca</div>
+        <div class="desc">El caso de estudio párrafo por párrafo y la construcción del grafo en Julia hasta reproducir el Anexo A — la base de todo lo demás.</div>
+      </div>
+      <div class="puntos">Base</div>
+    </a>
+    <a class="guia" href="https://claude.ai/code/artifact/31e68bc3-9bfa-406e-87b2-faaa32d35d59" target="_blank" rel="noopener">
+      <div class="ico">📊</div>
+      <div class="cuerpo">
+        <div class="fase">Fase 1 — P1, P2</div>
+        <div class="titulo">Anatomía de la Red UCuenca</div>
+        <div class="desc">Centralidades, clustering, puentes y comparación contra 100 grafos aleatorios nulos.</div>
+      </div>
+      <div class="puntos"><b>5</b>pts</div>
+    </a>
+    <a class="guia" href="https://claude.ai/code/artifact/97ffbb89-b91e-4488-a15a-be1b1a6c29e9" target="_blank" rel="noopener">
+      <div class="ico">🧩</div>
+      <div class="cuerpo">
+        <div class="fase">Fase 2 — P3, P4</div>
+        <div class="titulo">Rutas y Comunidades UCuenca</div>
+        <div class="desc">BFS/DFS desde cero, ciclos, Louvain con 5 semillas, NMI/ARI y k-means espectral.</div>
+      </div>
+      <div class="puntos"><b>5</b>pts</div>
+    </a>
+    <a class="guia" href="https://claude.ai/code/artifact/7c9fc9d8-a73d-444f-b183-e7fe811645e4" target="_blank" rel="noopener">
+      <div class="ico">🔀</div>
+      <div class="cuerpo">
+        <div class="fase">Fase 3 — P5, P6, P7</div>
+        <div class="titulo">Rutas, Flujos y Sedes UCuenca</div>
+        <div class="desc">Dijkstra/Floyd-Warshall, capacidad estimada, Ford-Fulkerson/Edmonds-Karp por campus, p-mediana/p-centro.</div>
+      </div>
+      <div class="puntos"><b>6</b>pts</div>
+    </a>
+    <a class="guia" href="https://claude.ai/code/artifact/4aa15177-433a-40a3-883a-664800478147" target="_blank" rel="noopener">
+      <div class="ico">💥</div>
+      <div class="cuerpo">
+        <div class="fase">Fase 4 — P8, P9, P10</div>
+        <div class="titulo">Colapso y Cascada UCuenca</div>
+        <div class="desc">Percolación (4 estrategias), cascada Motter-Lai, SIR, inmunización y el índice compuesto de puntos críticos.</div>
+      </div>
+      <div class="puntos"><b>6</b>pts</div>
+    </a>
+    <a class="guia" href="https://claude.ai/code/artifact/eb59632f-a6a5-40af-93f9-6d20ac3879b8" target="_blank" rel="noopener">
+      <div class="ico">🔧</div>
+      <div class="cuerpo">
+        <div class="fase">Fase 5 — P11</div>
+        <div class="titulo">Cinco Enlaces UCuenca</div>
+        <div class="desc">La propuesta de rediseño, recalculada y comparada honestamente contra dos alternativas.</div>
+      </div>
+      <div class="puntos"><b>3</b>pts</div>
+    </a>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="pendientes">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Estado del proyecto — todo entregado</h2></div>
+  <p>Lo que esta sección listaba como pendiente del Capítulo 8 ya está resuelto en el repositorio final:</p>
+  <ul class="checklist">
+    <li><span class="box">✓</span> Código en <b>scripts numerados por fase</b> (<code>analisis/scripts/fase1..fase5_*.jl</code>), ejecutables de principio a fin sin intervención manual — cada uno verifica la carga contra el Anexo A antes de calcular nada.</li>
+    <li><span class="box">✓</span> <code>Project.toml</code>/<code>Manifest.toml</code> del repo, instalación limpia confirmada.</li>
+    <li><span class="box">✓</span> <b>Uso de IA generativa declarado explícitamente</b> en el Anexo D del informe (<code>informe/informe.tex</code>): qué se usó, en qué etapas, y qué queda bajo responsabilidad exclusiva del autor.</li>
+    <li><span class="box">✓</span> Historial de <i>commits</i> en GitHub (proyecto individual).</li>
+    <li><span class="box">✓</span> Informe técnico en PDF, 29 páginas de cuerpo (límite: 30, sin contar anexos): portada, resumen ejecutivo de 1 página, una sección por fase, conclusiones, referencias en formato APA.</li>
+    <li><span class="box">✓</span> Diapositivas para la presentación oral, 20 láminas con notas del orador (~14 min de los 15 disponibles + 5 de preguntas).</li>
+  </ul>
+  <div class="callout info">
+    <span class="ctitle">Revisión externa ya incorporada</span>
+    Las 4 recomendaciones puntuales de la revisión del PhD Astudillo (matriz de confusión de P4 en el cuerpo del informe, longitudes de caminos aumentantes en P6, criterio de daño alternativo por capacidad en P9, ficha completa del top-10 en P10) están implementadas en el código, el informe y estas guías.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="rubrica">
+  <div class="sec-head"><span class="sec-num">§</span><h2>La rúbrica, de un vistazo</h2></div>
+  <div class="callout info">
+    <span class="ctitle">Cuadro 4 del enunciado — 25 puntos</span>
+    Fase 1 (P1–P2) = 5 · Fase 2 (P3–P4) = 5 · Fase 3 (P5–P7) = 6 · Fase 4 (P8–P10) = 6 · Fase 5 (P11) = 3
+  </div>
+  <div class="callout warn">
+    <span class="ctitle">Ajustes transversales (Cuadro 5)</span>
+    Reproducibilidad: hasta <b>−20%</b> · Calidad de redacción: hasta <b>−10%</b> · Presentación oral: <b>±10%</b> · Hallazgos originales no pedidos: hasta <b>+5%</b>
+  </div>
+</section>
+
+<footer>
+  Proyecto Red-UCuenca · Redes Complejas 1217 · Entregado: martes 26 de agosto de 2026 · Guías resincronizadas: 3 de septiembre de 2026
+</footer>
+
+</div>
+
+</body>
+</html>

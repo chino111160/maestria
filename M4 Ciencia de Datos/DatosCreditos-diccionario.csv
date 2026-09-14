@@ -1,0 +1,57 @@
+ValorAntiguo, ValorNuevo
+A30, sin créditos todos los créditos devueltos debidamente 
+A31, todos los créditos con el ministerio reembolsados debidamente
+A32, créditos existentes reembolsados debidamente hasta ahora 
+A33, retraso en la amortización en el pasado 
+A34, cuenta crítica otros créditos existentes (no con el ministerio) 
+A40, edificio nuevo 
+A41, edificio usado 
+A42, equipamiento de mobiliario 
+A43, equipo radio
+A44, equipo comunicación 
+A45, reparaciones empresa
+A46, capacitación 
+A47, compra licencias
+A48, reentrenamiento personal
+A49, negocio equipos 
+A410, otros 
+A61, menos de 100 USD
+A62, 100 a 500 USD 
+A63, 500 a 1000 USD 
+A64, mayor que 1000 USD 
+A65, desconocida sin cuenta de ahorros 
+A71, desempleado 
+A72, menos de 1 año 
+A73, 1 a 4 años 
+A74, 4 a 7 años 
+A75, mayor de 7 años 
+A91, varón divorciado separado 
+A92, mujer divorciada separada casada 
+A93, hombre soltero 
+A94, hombre casado viudo 
+A95, mujer soltera 
+A101, ninguno 
+A102, cosolicitante 
+A103, garante 
+A121, inmobiliaria 
+A122, seguro de vida del contrato de ahorro de la sociedad constructora 
+A123, automóvil u otro no incluido en el atributo 6 
+A124, desconocido / sin propiedad 
+A141, banco 
+A142, tiendas 
+A143, ninguno 
+A151, alquiler 
+A152, propio 
+A153, gratis 
+A171, no calificado - no residente 
+A172, no calificado - residente 
+A173, funcionario empleado calificado 
+A174, directivo empleado autónomo altamente cualificado 
+A191, ninguno 
+A192, sí registrado a nombre del cliente 
+A201, sí 
+A202, no 
+A11, Menos de 0 USD
+A12, 0 a 200 USD
+A13, Más de 200 USD
+A14, sin cuenta corriente

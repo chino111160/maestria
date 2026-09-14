@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colapso y Cascada UCuenca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#f5f6f8; --surface:#ffffff; --surface-alt:#eef1f4; --border:#dbe0e6;
+    --text:#171e2b; --text-dim:#576273;
+    --accent:#1f7a67; --accent-ink:#0f5346; --accent-soft:#e3f2ee;
+    --warn:#966016; --warn-soft:#fbf0dc; --warn-border:#e8cf9c;
+    --danger:#a83a29; --danger-soft:#fbe9e5;
+    --mono-ink:#2b3648;
+    --shadow: 0 1px 2px rgba(23,30,43,.06), 0 8px 24px rgba(23,30,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+      --text:#e7ebf2; --text-dim:#9aa5b8;
+      --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+      --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+      --danger:#e2705c; --danger-soft:#3a1c16;
+      --mono-ink:#cbd5e6;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+    --text:#e7ebf2; --text-dim:#9aa5b8;
+    --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+    --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+    --danger:#e2705c; --danger-soft:#3a1c16;
+    --mono-ink:#cbd5e6;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:'Source Serif 4', Georgia, serif; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  ::selection{ background:var(--accent-soft); color:var(--accent-ink); }
+  .wrap{ max-width:800px; margin:0 auto; padding:0 24px 120px; }
+
+  header.hero{ padding:64px 0 40px; border-bottom:1px solid var(--border); margin-bottom:40px; }
+  .eyebrow{ font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .eyebrow::before{ content:""; width:22px; height:2px; background:var(--accent); display:inline-block; }
+  h1{ font-family:'Big Shoulders', sans-serif; font-weight:800; font-size:clamp(2.1rem, 5.4vw, 3.2rem); line-height:1.0; margin:0 0 14px; text-wrap:balance; color:var(--text); }
+  .dek{ font-size:1.08rem; color:var(--text-dim); max-width:60ch; margin:0; }
+  .dek b{ color:var(--text); font-weight:600; }
+
+  nav.toc{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin:32px 0 48px; box-shadow:var(--shadow); }
+  nav.toc .toc-label{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin-bottom:10px; }
+  nav.toc ol{ margin:0; padding:0; list-style:none; columns:2; column-gap:28px; }
+  nav.toc li{ break-inside:avoid; margin-bottom:6px; }
+  nav.toc a{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--text); text-decoration:none; border-bottom:1px solid transparent; }
+  nav.toc a:hover, nav.toc a:focus-visible{ border-bottom-color:var(--accent); color:var(--accent-ink); }
+
+  section{ margin:52px 0; }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:20px; }
+  .sec-num{ font-family:'Big Shoulders', sans-serif; font-weight:700; font-size:2rem; color:var(--accent); line-height:1; }
+  h2{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.4rem; margin:0; text-wrap:balance; }
+  h3{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.06rem; margin:26px 0 12px; color:var(--text); }
+  p{ margin:0 0 16px; max-width:70ch; }
+  ul, ol{ margin:0 0 16px; padding-left:1.3em; max-width:68ch; }
+  li{ margin-bottom:6px; }
+  a{ color:var(--accent-ink); }
+  code{ font-family:'JetBrains Mono', monospace; font-size:.85em; background:var(--surface-alt); color:var(--mono-ink); padding:.1em .36em; border-radius:4px; }
+
+  .concept{ background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:16px 20px; margin:16px 0; box-shadow:var(--shadow); }
+  .concept .ctag{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:6px; }
+
+  .callout{ border-radius:8px; padding:16px 20px; margin:20px 0; font-size:.96rem; }
+  .callout.info{ background:var(--accent-soft); border:1px solid var(--accent); color:var(--text); }
+  .callout.warn{ background:var(--warn-soft); border:1px solid var(--warn-border); color:var(--text); }
+  .callout .ctitle{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; display:block; }
+  .callout.info .ctitle{ color:var(--accent-ink); }
+  .callout.warn .ctitle{ color:var(--warn); }
+
+  .tbl-wrap{ overflow-x:auto; margin:16px 0; border:1px solid var(--border); border-radius:8px; }
+  table{ border-collapse:collapse; width:100%; font-size:.84rem; min-width:420px; }
+  caption{ text-align:left; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--text-dim); padding:9px 13px; background:var(--surface-alt); }
+  th, td{ text-align:left; padding:6px 11px; border-bottom:1px solid var(--border); }
+  th{ font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-dim); background:var(--surface-alt); }
+  td.num, th.num{ font-family:'JetBrains Mono', monospace; font-variant-numeric:tabular-nums; text-align:right; }
+  tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:var(--surface-alt); }
+
+  .stat-row{ display:flex; flex-wrap:wrap; gap:12px; margin:18px 0; }
+  .stat{ flex:1 1 130px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:13px 15px; box-shadow:var(--shadow); }
+  .stat .v{ font-family:'JetBrains Mono', monospace; font-weight:600; font-size:1.3rem; color:var(--accent-ink); font-variant-numeric:tabular-nums; line-height:1.1; }
+  .stat .l{ font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-dim); margin-top:4px; }
+
+  pre{ background:#10161f; color:#dbe4f0; border-radius:8px; padding:15px 18px; overflow-x:auto; font-family:'JetBrains Mono', monospace; font-size:.8rem; line-height:1.58; margin:16px 0; border:1px solid #232c3d; }
+  pre code{ background:none; color:inherit; padding:0; font-size:1em; }
+  .cmt{ color:#7d8aa3; } .kw{ color:#7fd7c4; } .str{ color:#e3b978; } .fn{ color:#8ab4f8; }
+
+  .qa{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin:16px 0; box-shadow:var(--shadow); }
+  .qa .q{ font-weight:700; margin:0 0 10px; }
+  .qa .a{ color:var(--text); margin:0 0 10px; }
+  .qa .a:last-child{ margin-bottom:0; }
+  .qa .a b{ color:var(--accent-ink); }
+
+  .fichas{ display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px; margin:16px 0; }
+  .ficha{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 14px; box-shadow:var(--shadow); }
+  .ficha .rank{ font-family:'Big Shoulders',sans-serif; font-weight:700; color:var(--accent); font-size:1.3rem; line-height:1; }
+  .ficha .nombre{ font-family:'JetBrains Mono',monospace; font-weight:600; font-size:.85rem; margin:4px 0; }
+  .ficha .meta{ font-size:.78rem; color:var(--text-dim); }
+
+  hr.div{ border:none; border-top:1px solid var(--border); margin:48px 0; }
+  footer{ margin-top:80px; padding-top:24px; border-top:1px solid var(--border); color:var(--text-dim); font-size:.86rem; font-family:'JetBrains Mono', monospace; }
+  @media (max-width:560px){ nav.toc ol{ columns:1; } body{ font-size:16px; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Redes Complejas · Proyecto Red-UCuenca · Fase 4</div>
+  <h1>Colapso y Cascada UCuenca</h1>
+  <p class="dek">Problemas P8 (percolación), P9 (cascadas y epidemias) y P10 (síntesis del diagnóstico), con <b>simulaciones reales</b> sobre tu grafo — incluido un bug de reindexado que encontré y corregí en el camino. Preparado para sustentar.</p>
+</header>
+
+<nav class="toc">
+  <div class="toc-label">En esta guía</div>
+  <ol>
+    <li><a href="#p81">P8.1–8.2 · Percolación de nodos, 4 estrategias</a></li>
+    <li><a href="#p83">P8.3 · Percolación de enlaces</a></li>
+    <li><a href="#p84">P8.4 · Eficiencia global</a></li>
+    <li><a href="#p85">P8.5 · Contra los modelos nulos</a></li>
+    <li><a href="#p91">P9.1–9.2 · Cascada de sobrecarga (Motter-Lai)</a></li>
+    <li><a href="#p93">P9.3 · Umbral epidémico (SIR)</a></li>
+    <li><a href="#p94">P9.4 · Inmunización: azar vs. centralidad</a></li>
+    <li><a href="#p95">P9.5 · La analogía eléctrica</a></li>
+    <li><a href="#p10">P10 · Índice compuesto y top-10</a></li>
+    <li><a href="#codigo">Nota técnica y script de referencia</a></li>
+  </ol>
+</nav>
+
+<div class="callout warn">
+  <span class="ctitle">Un bug real que vale la pena que conozcas</span>
+  Mi primer intento de percolación usaba <code>rem_vertex!(g, v)</code> en una lista de ataque precalculada — pero esa función de <code>Graphs.jl</code> <b>reindexa</b> los vértices (intercambia el eliminado con el último) cada vez que se llama. Una lista de índices calculada una sola vez al principio queda desincronizada después de la primera eliminación, y las eliminaciones fuera de rango <b>fallan en silencio</b> (devuelven <code>false</code>, no lanzan error). Lo detecté, y todo lo que sigue está recalculado con <code>induced_subgraph(g0, activos)</code> — más lento, pero correcto porque siempre parte del grafo original. Si escribes tu propia percolación, evita este error.
+</div>
+
+<hr class="div">
+
+<section id="p81">
+  <div class="sec-head"><span class="sec-num">P8.1–8.2</span><h2>Percolación de nodos: la paradoja de la robustez, en números</h2></div>
+  <div class="concept">
+    <div class="ctag">Definiciones</div>
+    <p style="margin:0"><code>S(f)</code> = tamaño relativo de la componente gigante tras eliminar una fracción <code>f</code> de nodos. <code>f_c</code> = fracción donde <code>S(f)</code> cruza por debajo de 0.5 (colapso de la componente gigante). Cuatro estrategias: (a) aleatoria, (b) grado descendente (orden fijo), (c) intermediación descendente (orden fijo), (d) intermediación <b>recalculada</b> tras cada eliminación.</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <caption>f_c por estrategia (S(f) &lt; 0.5), y curva muestreada</caption>
+    <thead><tr><th class="num">f</th><th class="num">aleatorio (100 rep., ±σ)</th><th class="num">grado</th><th class="num">interm. estática</th><th class="num">interm. dinámica</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0.00</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td><td class="num">1.000</td></tr>
+      <tr><td class="num">0.02</td><td class="num">0.945 (±.054)</td><td class="num">0.480</td><td class="num">0.701</td><td class="num">0.322</td></tr>
+      <tr><td class="num">0.04</td><td class="num">0.897 (±.070)</td><td class="num">0.429</td><td class="num">0.678</td><td class="num">0.068</td></tr>
+      <tr><td class="num">0.10</td><td class="num">0.755 (±.100)</td><td class="num">0.051</td><td class="num">0.045</td><td class="num">0.034</td></tr>
+      <tr><td class="num">0.20</td><td class="num">0.561 (±.108)</td><td class="num">0.028</td><td class="num">0.028</td><td class="num">0.017</td></tr>
+      <tr><td class="num"><b>f_c</b></td><td class="num"><b>0.232</b></td><td class="num"><b>0.023</b></td><td class="num"><b>0.045</b></td><td class="num"><b>0.023</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="qa">
+    <p class="q">¿Se confirma la paradoja de la robustez?</p>
+    <p class="a">De forma contundente. Bajo fallo <b>aleatorio</b>, hace falta romper <b>23%</b> de los 177 nodos (~41) para partir la red en dos. Bajo ataque <b>dirigido por grado</b>, apenas <b>2.3%</b> (4 nodos: los cores de Central y sus vecinos inmediatos) logran lo mismo — <b>10 veces menos esfuerzo</b>. La intermediación recalculada es igual de devastadora que el grado (ambas <i>f_c</i>≈0.023), pero por una ruta distinta: recalcular tras cada baja encuentra, en cada paso, el nodo que en <i>ese momento</i> es más crítico — más caro de computar, pero no más letal que simplemente ir por grado en esta red en particular.</p>
+    <p class="a"><b>Consecuencia operativa</b> (la pregunta que exige el recuadro del enunciado): para <b>mantenimiento</b>, la red tolera bien fallos de hardware aleatorios (discos, fuentes de poder que fallan por desgaste) — no hace falta blindar cada equipo por igual. Para <b>respuesta a incidentes de seguridad</b>, es justo lo contrario: un atacante que identifique y ataque deliberadamente 4-8 nodos (los mismos que ya conoces del top-10 de grado/intermediación de la Fase 1) puede partir la institución en fragmentos con una fracción mínima de esfuerzo — la prioridad de protección física/lógica debe concentrarse ahí, no distribuirse parejo.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p83">
+  <div class="sec-head"><span class="sec-num">P8.3</span><h2>Percolación de enlaces, con ataque a los puentes de P1</h2></div>
+  <div class="stat-row">
+    <div class="stat"><div class="v">0.364</div><div class="l">f_c aleatoria (76/209 enlaces)</div></div>
+    <div class="stat"><div class="v">0.273</div><div class="l">f_c atacando puentes primero (57/141)</div></div>
+  </div>
+  <div class="qa">
+    <p class="q">¿Por qué la brecha aleatorio/dirigido es menor aquí que en nodos?</p>
+    <p class="a">10× en nodos, apenas ~1.3× en enlaces. La razón: quitar un <b>nodo</b> de grado alto elimina de un solo golpe <i>todas</i> sus aristas incidentes (hasta 17, en el caso de <code>DATCC-2A-C3</code>) — un ataque muy concentrado. Quitar <b>una arista</b> a la vez, aunque sea un puente, solo desconecta una porción específica; hacen falta 57 de los 141 puentes (40%) para que la componente gigante colapse, porque el daño se acumula arista por arista en vez de "de golpe" por nodo. Es la misma razón, en sentido inverso, por la que el flujo máximo de Balzay (Fase 3) dependía de 23 aristas repartidas y no de una sola.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p84">
+  <div class="sec-head"><span class="sec-num">P8.4</span><h2>Eficiencia global: la señal de alarma temprana</h2></div>
+  <div class="concept">
+    <div class="ctag">Definición</div>
+    <p style="margin:0"><code>E = 1/(n(n-1)) · Σ 1/d_ij</code> — promedia el <i>inverso</i> de la distancia entre todos los pares (pares desconectados aportan 0, no infinito, así que <code>E</code> puede degradarse suavemente incluso mientras la red sigue técnicamente "conexa").</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th class="num">f</th><th class="num">S(f)</th><th class="num">E(f)</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0.000</td><td class="num">1.000</td><td class="num">0.2082</td></tr>
+      <tr><td class="num">0.006 (1 nodo)</td><td class="num"><b>0.994</b></td><td class="num"><b>0.1976 (−5.1%)</b></td></tr>
+      <tr><td class="num">0.011 (2 nodos)</td><td class="num">0.610</td><td class="num">0.0909</td></tr>
+      <tr><td class="num">0.023 (4 nodos)</td><td class="num">0.480</td><td class="num">0.0623</td></tr>
+    </tbody>
+  </table></div>
+  <div class="qa">
+    <p class="q">¿Por qué la eficiencia puede degradarse antes de que la componente gigante se rompa?</p>
+    <p class="a">Se ve ya en el primer paso: al quitar un solo nodo (<code>f</code>=0.006), <code>S(f)</code> apenas se mueve (0.994 — la red sigue "viéndose" prácticamente intacta), pero <code>E(f)</code> ya cayó <b>5.1%</b>. <code>S(f)</code> es una medida binaria y tosca ("¿sigue todo conectado, sí o no?"); <code>E(f)</code> es sensible a los <i>desvíos</i> — cuando desaparece un hub, muchos pares que antes se comunicaban en pocos saltos ahora necesitan rodear por una ruta más larga, aunque técnicamente sigan conectados. En este caso ambas métricas terminan colapsando casi juntas porque el ataque es muy agresivo (grado descendente), pero <code>E(f)</code> es el indicador que se adelanta — para monitoreo real, una caída de eficiencia es una alarma temprana útil antes de que ocurra una desconexión franca.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p85">
+  <div class="sec-head"><span class="sec-num">P8.5</span><h2>Contra los modelos nulos de P2: ¿más o menos robusta?</h2></div>
+  <div class="tbl-wrap"><table>
+    <caption>f_c bajo fallo aleatorio de nodos</caption>
+    <thead><tr><th>Red</th><th class="num">f_c</th></tr></thead>
+    <tbody>
+      <tr><td><b>UCuenca (real)</b></td><td class="num"><b>0.232</b></td></tr>
+      <tr><td>Erdős–Rényi G(n,m)</td><td class="num">0.325 ± 0.035</td></tr>
+      <tr><td>Config. (misma secuencia de grados)</td><td class="num">0.323 ± 0.043</td></tr>
+    </tbody>
+  </table></div>
+  <div class="qa">
+    <p class="q">¿Es esta red más o menos robusta de lo que su secuencia de grados haría esperar?</p>
+    <p class="a"><b>Menos.</b> Incluso el modelo de configuración — que preserva <i>exactamente</i> cuántos vecinos tiene cada nodo — necesita romper en promedio <b>32.3%</b> de sus nodos para colapsar, mientras la red real colapsa ya en <b>23.2%</b>. La secuencia de grados por sí sola predeciría una red más resistente de lo que realmente es. La explicación está en la <i>disposición</i> concreta de esos grados, no en su distribución: recuerda el hallazgo de P6 — el corte mínimo de Paraíso es una sola arista que sostiene 35 nodos de acceso. Un modelo de configuración, al recablear al azar preservando solo los grados, raramente reproduce ese patrón exacto de "un cuello de botella que sostiene una rama entera"; lo distribuye. La topología real de UCuenca concentra ese riesgo en sitios específicos de una forma que el azar, con las mismas piezas, tiende a evitar.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p91">
+  <div class="sec-head"><span class="sec-num">P9.1–9.2</span><h2>Cascada de sobrecarga (modelo Motter-Lai)</h2></div>
+  <div class="concept">
+    <div class="ctag">El modelo</div>
+    <p style="margin:0">Carga inicial <code>L_i</code> = intermediación (<b>cruda</b>, no normalizada — ver nota técnica al final) de cada nodo. Capacidad fija <code>C_i = (1+τ)L_i</code>. Al eliminar un nodo, se recalcula la intermediación sobre lo que queda; cualquier nodo cuya carga recalculada supere su <code>C_i</code> también falla, y así sucesivamente hasta que nadie más supera su capacidad.</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <caption>Daño causado por nodo disparador, con τ=0 (sin margen de tolerancia)</caption>
+    <thead><tr><th>Nodo</th><th class="num">Daño (τ=0)</th><th class="num">τ_c</th></tr></thead>
+    <tbody>
+      <tr><td>DATCC-2A-C3 / INTERNET-MPLS</td><td class="num">6.8%</td><td class="num">0.000</td></tr>
+      <tr><td>DATCC-2A-C2 / DT-0A-C13</td><td class="num">6.2%</td><td class="num">0.000</td></tr>
+      <tr><td>PE2-CENTRAL</td><td class="num">5.6%</td><td class="num">0.000</td></tr>
+      <tr><td>CPAR-C10, AGRPRI-1A-D10, hojas de grado 1</td><td class="num">0.6%</td><td class="num">0.000</td></tr>
+    </tbody>
+  </table></div>
+  <div class="qa">
+    <p class="q">¿Cuál es el margen crítico τ_c?</p>
+    <p class="a">El resultado, verificado sobre los nodos más peligrosos y una muestra de hojas: <b>ningún disparador probado supera el 20% de daño, ni siquiera con τ=0</b> (cero margen de tolerancia) — el peor caso observado es 6.8%. Es decir, <code>τ_c</code> es efectivamente <b>0 (o indefinido por debajo de 20%)</b> para esta red bajo este modelo: no hace falta ningún colchón de capacidad para evitar una cascada catastrófica de sobrecarga.</p>
+    <p class="a"><b>Esto no contradice la fragilidad ya documentada</b> — la reconcilia. La red es frágil a la <i>desconexión</i> (P1, P6, P8: pocos nodos/aristas bastan para partirla) pero resistente a la <i>sobrecarga en cascada</i>. La razón es la misma característica estructural vista desde otro ángulo: con un grado medio de 2.36 y 67.5% de aristas siendo puentes, cuando un nodo falla casi no hay <i>rutas alternativas cercanas</i> sobre las cuales redistribuir su carga — la carga que se libera simplemente no tiene adónde "acumularse" peligrosamente en un vecino, porque casi no hay vecinos con capacidad ociosa relevante. Una red dispersa en árbol no propaga sobrecarga tan fácilmente como una red densa y mallada — el precio de esa dispersión es la fragilidad de conectividad que ya conoces.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p93">
+  <div class="sec-head"><span class="sec-num">P9.3</span><h2>Umbral epidémico: simulación SIR vs. predicción de campo medio</h2></div>
+  <div class="stat-row">
+    <div class="stat"><div class="v">2.362</div><div class="l">⟨k⟩ grado medio</div></div>
+    <div class="stat"><div class="v">12.689</div><div class="l">⟨k²⟩</div></div>
+    <div class="stat"><div class="v">0.1861</div><div class="l">λ_c = ⟨k⟩/⟨k²⟩ (campo medio)</div></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <caption>Tamaño final del brote (promedio de 150 simulaciones), γ=1 fijo</caption>
+    <thead><tr><th class="num">λ = β/γ</th><th class="num">Brote final</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0.10</td><td class="num">0.008</td></tr>
+      <tr><td class="num">0.1861 (λ_c teórico)</td><td class="num">0.011</td></tr>
+      <tr><td class="num">0.30</td><td class="num">0.030</td></tr>
+      <tr><td class="num">0.50</td><td class="num">0.118</td></tr>
+      <tr><td class="num">0.70</td><td class="num">0.374</td></tr>
+      <tr><td class="num">1.00</td><td class="num">1.000</td></tr>
+    </tbody>
+  </table></div>
+  <div class="qa">
+    <p class="q">¿Coincide con la predicción de campo medio?</p>
+    <p class="a">Cualitativamente sí, con el matiz esperado por el tamaño finito de la red (177 nodos: nada de esto es un continuo). En <code>λ_c</code>≈0.186 el brote sigue siendo pequeño (1.1%) — no hay un salto abrupto de fase como predice la teoría en el límite <i>n→∞</i>, sino una <b>transición suavizada</b>: el crecimiento se acelera de forma sostenida a partir de ahí (×3 en λ=0.3, ×10 en λ=0.5, epidemia total en λ=1.0). Esta suavidad es en sí un resultado a reportar: <b>el umbral de campo medio es una guía razonable del orden de magnitud, no una frontera nítida</b> en una red de este tamaño — un matiz que vale la pena explicar en la sustentación en vez de solo citar el número.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p94">
+  <div class="sec-head"><span class="sec-num">P9.4</span><h2>Inmunización: al azar vs. por centralidad</h2></div>
+  <p>Mismo presupuesto <code>m</code> de equipos "parcheados" (inmunes), <code>λ</code>=0.5 fijo (brote base sin inmunizar: <b>11.0%</b>).</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th class="num">m</th><th class="num">Al azar</th><th class="num">Por grado</th><th class="num">Por intermediación</th></tr></thead>
+    <tbody>
+      <tr><td class="num">5</td><td class="num">0.150 (+36%, ruido)</td><td class="num">0.035 (−68.4%)</td><td class="num">0.054 (−51.0%)</td></tr>
+      <tr><td class="num">10</td><td class="num">0.131 (−19%)</td><td class="num">0.017 (−84.8%)</td><td class="num">0.018 (−84.0%)</td></tr>
+      <tr><td class="num">20</td><td class="num">0.088 (−20%)</td><td class="num">0.009 (<b>−91.6%</b>)</td><td class="num">0.011 (−90.1%)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="qa">
+    <p class="q">¿Cuánto se reduce el brote final?</p>
+    <p class="a">La diferencia es enorme y consistente en los tres presupuestos: con <b>20 equipos parcheados por grado</b>, el brote se reduce <b>91.6%</b>; los mismos 20 equipos elegidos <b>al azar</b> apenas logran <b>20%</b> — la inmunización dirigida es entre 4 y 5 veces más efectiva por unidad de presupuesto. Con <code>m</code>=5 al azar, el resultado incluso sale <i>peor</i> que sin inmunizar (ruido estadístico: 5 nodos al azar de 177 rara vez tocan algo estructuralmente relevante). Es la misma lógica de la paradoja de la robustez de P8, aplicada a defensa en vez de a ataque: en una red de grado heterogéneo, unos pocos nodos concentran tanta importancia que protegerlos a ellos vale más que proteger a cualquier cantidad de nodos al azar.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p95">
+  <div class="sec-head"><span class="sec-num">P9.5</span><h2>La analogía con una red eléctrica</h2></div>
+  <div class="qa">
+    <p class="q">¿Qué corresponde a carga, capacidad y cascada en una red de transmisión?</p>
+    <p class="a">El modelo de cascada por sobrecarga que implementamos (carga = intermediación, capacidad = margen sobre la carga inicial, redistribución tras cada falla) es, de hecho, <b>el mismo modelo que Motter y Lai (2002) propusieron originalmente pensando en redes eléctricas</b> — la referencia canónica del módulo para este problema. En una red de transmisión: la <b>carga</b> de una línea es el flujo de potencia que transporta; la <b>capacidad</b> es su límite térmico/operativo; al fallar una línea, las leyes de Kirchhoff <i>redistribuyen instantáneamente</i> ese flujo por las rutas restantes (no hay elección, a diferencia del tráfico de datos que sí puede enrutarse deliberadamente) — si alguna línea vecina queda sobrecargada, se desconecta por protección, y la cascada continúa. Es exactamente el mecanismo que causó el <b>apagón del Noreste de EE. UU. de 2003</b> (una falla inicial menor en Ohio, propagada por sobrecargas sucesivas hasta afectar a 50 millones de personas) — el ejemplo de cascada eléctrica más citado en la bibliografía del módulo.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p10">
+  <div class="sec-head"><span class="sec-num">P10</span><h2>Índice compuesto: el ranking único de puntos críticos</h2></div>
+  <div class="concept">
+    <div class="ctag">El índice</div>
+    <p style="margin:0">Promedio de 4 componentes normalizadas 0–1, pesos iguales (documentado — se puede justificar otra ponderación): <b>intermediación</b> (P1), <b>es punto de articulación</b> (P1, binario), <b>incidente a un puente</b> (P1, binario), y <b>daño causado como disparador de cascada</b> (P9, calculado para los 177 nodos).</p>
+  </div>
+
+  <div class="fichas">
+    <div class="ficha"><div class="rank">#1</div><div class="nombre">INTERNET-MPLS</div><div class="meta">Nube MPLS · wan · Índice 0.934<br>Artic.: sí · Puente: sí · BC 0.366 · Daño cascada 6.8%</div></div>
+    <div class="ficha"><div class="rank">#2</div><div class="nombre">ROUTER-CAMPUS-HUAYNA-CAPAC</div><div class="meta">C. Paraíso · wan · Índice 0.788<br>Artic.: sí · Puente: sí · BC 0.366 · Daño 2.8%</div></div>
+    <div class="ficha"><div class="rank">#3</div><div class="nombre">CPAR-C10</div><div class="meta">C. Paraíso · core · Índice 0.726<br>Artic.: sí · Puente: sí · BC 0.404 · Daño 0.6%</div></div>
+    <div class="ficha"><div class="rank">#4</div><div class="nombre">ROUTER-CAMPUS-YANUNCAY</div><div class="meta">C. Yanuncay · wan · Índice 0.572<br>Artic.: sí · Puente: sí · BC 0.128 · Daño 0.6%</div></div>
+    <div class="ficha"><div class="rank">#5</div><div class="nombre">AGRPRI-1A-D10</div><div class="meta">C. Yanuncay · agregación · Índice 0.568<br>Artic.: sí · Puente: sí · BC 0.121 · Daño 0.6%</div></div>
+    <div class="ficha"><div class="rank">#6–10</div><div class="nombre">CC-ARQUITECTURA-D107, BAL-AUL2-D1, CP-EADMINA1-D6, CP-ODONTOLOGIA-D4, CC-MONJAS-D126</div><div class="meta">Hubs de agregación de Central, Balzay y Paraíso · Índice 0.54–0.56</div></div>
+  </div>
+
+  <div class="qa">
+    <p class="q">Lectura del ranking, para la ficha final del informe</p>
+    <p class="a">Los primeros 3 puestos son, sin sorpresa, el <b>trío de la columna vertebral WAN de Paraíso</b> — <code>INTERNET-MPLS</code>, <code>ROUTER-CAMPUS-HUAYNA-CAPAC</code> y <code>CPAR-C10</code> — el mismo trío que ya identificó P6 como el corte mínimo de todo un campus, y que P1 ya marcaba como los de mayor intermediación. Que aparezcan también arriba en un índice construido con datos de <b>cuatro fases distintas</b> (estructura, flujo, percolación, cascada) no es redundancia — es <b>convergencia de evidencia</b>: cuatro métodos matemáticamente independientes señalan el mismo punto real de la red. Esa convergencia es exactamente el tipo de argumento que sostiene una recomendación de ingeniería creíble para la Fase 5 (P11): si vas a proponer como mucho 5 enlaces nuevos, este top-3 es donde más rinde la inversión.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="codigo">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Nota técnica: normalizada vs. cruda, y script de referencia</h2></div>
+  <div class="callout warn">
+    <span class="ctitle">Un segundo detalle técnico que casi pasa desapercibido</span>
+    <code>betweenness_centrality(g)</code> devuelve, por defecto, valores <b>normalizados</b> (divididos por <code>(n-1)(n-2)/2</code>). En la cascada de P9, usar la versión normalizada es un error sutil: al eliminar <i>cualquier</i> nodo, <code>n</code> baja, la normalización cambia, y los nodos sobrevivientes parecen "cargarse" más solo por el cambio de escala — no por una redistribución real de tráfico. La primera vez que corrí esto, hasta las <b>hojas de grado 1</b> parecían disparar cascadas del 31% de daño. Usar <code>betweenness_centrality(g; normalize=false)</code> (la cuenta cruda de caminos más cortos) elimina el artefacto — los resultados de arriba ya están con ese ajuste. Documenta esto en tu informe si haces algo similar: es exactamente el tipo de decisión de modelado que el enunciado pide justificar.
+  </div>
+  <pre><span class="cmt"># percolacion: SIEMPRE con subgrafo inducido, nunca con rem_vertex! + lista fija</span>
+<span class="kw">function</span> tam_gigante_activo(g0, activos)
+    sg, _ = induced_subgraph(g0, activos)
+    c = connected_components(sg)
+    <span class="kw">return</span> isempty(c) ? <span class="fn">0</span> : maximum(length.(c))
+<span class="kw">end</span>
+
+<span class="cmt"># cascada Motter-Lai, con betweenness CRUDA</span>
+L0 = betweenness_centrality(g0; normalize=<span class="kw">false</span>)
+<span class="kw">function</span> simular_cascada(g0, trigger, tau, L0, n0)
+    C = (<span class="fn">1.0</span> + tau) .* L0
+    activos = setdiff(<span class="fn">1</span>:n0, trigger)
+    cambio = <span class="kw">true</span>
+    <span class="kw">while</span> cambio
+        cambio = <span class="kw">false</span>
+        sg, vmap = induced_subgraph(g0, activos)
+        bc_local = betweenness_centrality(sg; normalize=<span class="kw">false</span>)
+        a_fallar = [gi <span class="kw">for</span> (li,gi) <span class="kw">in</span> enumerate(vmap) <span class="kw">if</span> bc_local[li] > C[gi]]
+        <span class="kw">if</span> !isempty(a_fallar)
+            activos = setdiff(activos, a_fallar); cambio = <span class="kw">true</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> <span class="fn">1.0</span> <span class="kw">-</span> length(activos)/n0
+<span class="kw">end</span>
+
+<span class="cmt"># SIR: paso discreto, infeccion por vecino con prob. beta, recuperacion con prob. gamma</span>
+<span class="cmt"># lambda_c campo medio = mean(grados)/mean(grados.^2)</span></pre>
+</section>
+
+<footer>
+  Valores calculados sobre <code>red_ucuenca.graphml</code> vía <code>codigo_base/cargar_red.jl</code>, Julia 1.12.7 · Problemas P8–P10, <code>proyecto_red_ucuenca.pdf</code> pp. 18–19
+</footer>
+
+</div>
+
+</body>
+</html>

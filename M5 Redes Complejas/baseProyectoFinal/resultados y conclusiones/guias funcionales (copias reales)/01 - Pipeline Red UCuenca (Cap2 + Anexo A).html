@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Red UCuenca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#f5f6f8;
+    --surface:#ffffff;
+    --surface-alt:#eef1f4;
+    --border:#dbe0e6;
+    --text:#171e2b;
+    --text-dim:#576273;
+    --accent:#1f7a67;
+    --accent-ink:#0f5346;
+    --accent-soft:#e3f2ee;
+    --warn:#966016;
+    --warn-soft:#fbf0dc;
+    --warn-border:#e8cf9c;
+    --danger:#a83a29;
+    --danger-soft:#fbe9e5;
+    --mono-ink:#2b3648;
+    --shadow: 0 1px 2px rgba(23,30,43,.06), 0 8px 24px rgba(23,30,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1420;
+      --surface:#161d2c;
+      --surface-alt:#1b2333;
+      --border:#2b3550;
+      --text:#e7ebf2;
+      --text-dim:#9aa5b8;
+      --accent:#4fd8b8;
+      --accent-ink:#8fedd6;
+      --accent-soft:#123830;
+      --warn:#e3a94a;
+      --warn-soft:#332711;
+      --warn-border:#4d3a17;
+      --danger:#e2705c;
+      --danger-soft:#3a1c16;
+      --mono-ink:#cbd5e6;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1420;
+    --surface:#161d2c;
+    --surface-alt:#1b2333;
+    --border:#2b3550;
+    --text:#e7ebf2;
+    --text-dim:#9aa5b8;
+    --accent:#4fd8b8;
+    --accent-ink:#8fedd6;
+    --accent-soft:#123830;
+    --warn:#e3a94a;
+    --warn-soft:#332711;
+    --warn-border:#4d3a17;
+    --danger:#e2705c;
+    --danger-soft:#3a1c16;
+    --mono-ink:#cbd5e6;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{ background:var(--accent-soft); color:var(--accent-ink); }
+
+  .wrap{ max-width:760px; margin:0 auto; padding:0 24px 120px; }
+
+  /* ---------- Header / hero ---------- */
+  header.hero{
+    padding:64px 0 40px;
+    border-bottom:1px solid var(--border);
+    margin-bottom:40px;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent-ink);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px; height:2px;
+    background:var(--accent);
+    display:inline-block;
+  }
+  h1{
+    font-family:'Big Shoulders', sans-serif;
+    font-weight:800;
+    font-size:clamp(2.4rem, 6vw, 3.6rem);
+    line-height:.98;
+    letter-spacing:.005em;
+    margin:0 0 14px;
+    text-wrap:balance;
+    color:var(--text);
+  }
+  .dek{
+    font-size:1.08rem;
+    color:var(--text-dim);
+    max-width:56ch;
+    margin:0;
+  }
+  .dek b{ color:var(--text); font-weight:600; }
+
+  /* ---------- TOC ---------- */
+  nav.toc{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:20px 24px;
+    margin:32px 0 48px;
+    box-shadow:var(--shadow);
+  }
+  nav.toc .toc-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--text-dim);
+    margin-bottom:10px;
+  }
+  nav.toc ol{ margin:0; padding:0; list-style:none; columns:2; column-gap:28px; }
+  nav.toc li{ break-inside:avoid; margin-bottom:6px; }
+  nav.toc a{
+    font-family:'JetBrains Mono', monospace;
+    font-size:13.5px;
+    color:var(--text);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  nav.toc a:hover, nav.toc a:focus-visible{ border-bottom-color:var(--accent); color:var(--accent-ink); }
+
+  /* ---------- Sections ---------- */
+  section{ margin:56px 0; }
+  .sec-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .sec-num{
+    font-family:'Big Shoulders', sans-serif;
+    font-weight:700;
+    font-size:2.1rem;
+    color:var(--accent);
+    line-height:1;
+  }
+  h2{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:1.55rem;
+    margin:0;
+    text-wrap:balance;
+  }
+  h3{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:1.18rem;
+    margin:34px 0 12px;
+    color:var(--text);
+  }
+  h3 code{ font-size:.9em; }
+  p{ margin:0 0 16px; max-width:68ch; }
+  ul, ol{ margin:0 0 16px; padding-left:1.3em; max-width:66ch; }
+  li{ margin-bottom:6px; }
+  a{ color:var(--accent-ink); }
+
+  code{
+    font-family:'JetBrains Mono', monospace;
+    font-size:.86em;
+    background:var(--surface-alt);
+    color:var(--mono-ink);
+    padding:.12em .38em;
+    border-radius:4px;
+  }
+
+  /* ---------- Paragraph-breakdown cards (Chapter 2) ---------- */
+  .pcard{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-left:3px solid var(--accent);
+    border-radius:8px;
+    padding:20px 24px;
+    margin:18px 0;
+    box-shadow:var(--shadow);
+  }
+  .pcard .ptag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--accent-ink);
+    margin-bottom:8px;
+  }
+  .pcard .pwhat{ font-weight:700; margin:0 0 8px; }
+  .pcard .pfun{
+    margin:12px 0 0;
+    padding-top:12px;
+    border-top:1px dashed var(--border);
+    color:var(--text-dim);
+    font-size:.97rem;
+  }
+  .pcard .pfun b{ color:var(--text); }
+
+  /* ---------- callouts ---------- */
+  .callout{
+    border-radius:8px;
+    padding:16px 20px;
+    margin:20px 0;
+    font-size:.97rem;
+  }
+  .callout.info{ background:var(--accent-soft); border:1px solid var(--accent); color:var(--text); }
+  .callout.warn{ background:var(--warn-soft); border:1px solid var(--warn-border); color:var(--text); }
+  .callout .ctitle{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    margin-bottom:6px;
+    display:block;
+  }
+  .callout.info .ctitle{ color:var(--accent-ink); }
+  .callout.warn .ctitle{ color:var(--warn); }
+
+  /* ---------- tables ---------- */
+  .tbl-wrap{ overflow-x:auto; margin:18px 0; border:1px solid var(--border); border-radius:8px; }
+  table{ border-collapse:collapse; width:100%; font-size:.92rem; min-width:420px; }
+  caption{ text-align:left; font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); padding:10px 14px; background:var(--surface-alt); }
+  th, td{ text-align:left; padding:9px 14px; border-bottom:1px solid var(--border); }
+  th{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dim); background:var(--surface-alt); }
+  td.num, th.num{ font-family:'JetBrains Mono', monospace; font-variant-numeric:tabular-nums; text-align:right; }
+  tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:var(--surface-alt); }
+
+  .pill{
+    display:inline-flex; align-items:center; gap:5px;
+    font-family:'JetBrains Mono', monospace; font-size:11px; font-weight:600;
+    padding:2px 9px; border-radius:100px;
+    background:var(--accent-soft); color:var(--accent-ink);
+    border:1px solid var(--accent);
+  }
+  .pill::before{ content:"✓"; }
+
+  /* ---------- code blocks ---------- */
+  pre{
+    background:#10161f;
+    color:#dbe4f0;
+    border-radius:8px;
+    padding:18px 20px;
+    overflow-x:auto;
+    font-family:'JetBrains Mono', monospace;
+    font-size:.86rem;
+    line-height:1.6;
+    margin:16px 0;
+    border:1px solid #232c3d;
+  }
+  :root[data-theme="light"] pre, :root:not([data-theme="dark"]):not([data-theme="light"]) pre{}
+  pre code{ background:none; color:inherit; padding:0; font-size:1em; }
+  .cmt{ color:#7d8aa3; }
+  .kw{ color:#7fd7c4; }
+  .str{ color:#e3b978; }
+  .fn{ color:#8ab4f8; }
+
+  .step{
+    display:flex; gap:16px;
+    margin:28px 0;
+  }
+  .step .snum{
+    flex:0 0 auto;
+    width:34px; height:34px;
+    border-radius:50%;
+    background:var(--accent);
+    color:var(--surface);
+    font-family:'JetBrains Mono', monospace;
+    font-weight:600; font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+    margin-top:2px;
+  }
+  .step .sbody{ flex:1 1 auto; min-width:0; }
+  .step h4{
+    font-family:'Source Serif 4', serif;
+    font-weight:700;
+    font-size:1.05rem;
+    margin:2px 0 8px;
+  }
+
+  hr.div{ border:none; border-top:1px solid var(--border); margin:56px 0; }
+
+  footer{
+    margin-top:80px;
+    padding-top:24px;
+    border-top:1px solid var(--border);
+    color:var(--text-dim);
+    font-size:.88rem;
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  @media (max-width:560px){
+    nav.toc ol{ columns:1; }
+    body{ font-size:16px; }
+  }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Redes Complejas · 1217 · Proyecto Red-UCuenca</div>
+  <h1>Del capítulo 2 al grafo en Julia</h1>
+  <p class="dek">Guía de lectura del <b>Capítulo 2 — El Caso de Estudio</b> del enunciado, párrafo por párrafo, y construcción del grafo paso a paso en Julia hasta que reproduzca exactamente los valores del <b>Anexo A</b>.</p>
+</header>
+
+<nav class="toc">
+  <div class="toc-label">En esta guía</div>
+  <ol>
+    <li><a href="#parte1">1 · Qué es el Caso de Estudio</a></li>
+    <li><a href="#s21">2.1 · La red institucional</a></li>
+    <li><a href="#s22">2.2 · Cómo se construyó el grafo</a></li>
+    <li><a href="#s23">2.3 · Archivos y diccionario</a></li>
+    <li><a href="#s24">2.4 · Carga de los datos</a></li>
+    <li><a href="#anexoA">Anexo A · El contrato de verificación</a></li>
+    <li><a href="#build">Construcción del grafo en Julia</a></li>
+    <li><a href="#final">Script final y qué sigue</a></li>
+  </ol>
+</nav>
+
+<section id="parte1">
+  <div class="sec-head"><span class="sec-num">§1</span><h2>Qué es el Capítulo 2 y para qué sirve</h2></div>
+  <p>El Capítulo 2 del enunciado (<code>proyecto_red_ucuenca.pdf</code>, páginas 6–10) no es narrativo: es la <b>especificación de los datos</b> sobre los que trabaja todo el proyecto. Cada uno de sus cuatro apartados responde a una pregunta distinta y esa pregunta determina qué vas a escribir en Julia:</p>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Apartado</th><th>Pregunta que responde</th><th>Se traduce en…</th></tr></thead>
+      <tbody>
+        <tr><td>2.1</td><td>¿Qué red es esta, físicamente?</td><td>El modelo mental: 3 capas jerárquicas + asimetría de redundancia</td></tr>
+        <tr><td>2.2</td><td>¿De dónde salen los nodos y aristas?</td><td>Por qué el grafo es <i>simple</i> y por qué ya está saneado</td></tr>
+        <tr><td>2.3</td><td>¿Qué archivos leo y qué columnas tienen?</td><td>El esquema exacto de <code>nodes.csv</code> / <code>edges.csv</code></td></tr>
+        <tr><td>2.4</td><td>¿Cómo lo cargo y cómo sé que está bien?</td><td>El código Julia que vas a escribir, y su verificación</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Léelo en ese orden: 2.1 te da el <i>dominio</i> (qué representa cada nodo/arista en la vida real), 2.3 te da el <i>esquema</i> (qué columnas existen), y 2.4 te da el <i>procedimiento</i>. El Anexo A, más adelante, es el examen: los números exactos que tu código en Julia debe reproducir antes de que confíes en él.</p>
+</section>
+
+<hr class="div">
+
+<section id="s21">
+  <div class="sec-head"><span class="sec-num">2.1</span><h2>La red de datos de la Universidad de Cuenca</h2></div>
+
+  <div class="pcard">
+    <div class="ptag">Párrafo 1 — la jerarquía de tres capas</div>
+    <p class="pwhat">Describe la topología física: una estrella jerárquica en tres capas — <b>core</b> (enrutamiento de alta velocidad e interconexión central del campus), <b>agregación</b> (consolida los enlaces de facultades y bloques administrativos) y <b>acceso</b> (conecta directamente los equipos de usuario final y sub-laboratorios).</p>
+    <p class="pfun">Qué lo compone: tres definiciones cortas, una por capa. <b>Función para el grafo:</b> esto es exactamente el atributo <code>capa</code> que trae cada nodo en el CSV (<code>core</code>, <code>agregacion</code>, <code>acceso</code>, más <code>wan</code> e <code>interconexion</code> que se explican más adelante). Sin este párrafo, <code>capa</code> sería una etiqueta arbitraria; con él, sabes que es una <b>variable ordinal</b> — refleja jerarquía real — y que agrupar o colorear el grafo por <code>capa</code> reconstruye visualmente la topología en estrella que describe el informe técnico original.</p>
+  </div>
+
+  <div class="pcard">
+    <div class="ptag">Párrafo 2 — enlaces troncales y asimetría de redundancia</div>
+    <p class="pwhat">Los enlaces entre capas operan a 10 Gbps. Balzay y Paraíso tienen <b>redundancia física completa</b> en los enlaces de 10 Gbps entre core y agregación; Campus Central, en cambio, tiene enlaces <b>simples</b> entre agregación y acceso. Los seis campus se interconectan por una nube <b>MPLS</b>, con enlaces redundantes solo hacia Campus Central y Campus Balzay.</p>
+    <p class="pfun"><b>Función para el grafo:</b> este párrafo predice la forma del grafo antes de construirlo. Un par de nodos con redundancia aparece como <b>dos aristas paralelas colapsadas en una sola arista con dos registros</b> (ver 2.2, decisión de saneado #4) o como dos vecinos distintos que ofrecen la misma ruta; un campus sin redundancia (Central en agregación↔acceso) aparece como <b>puntos de corte</b> reales. Es la primera pista de dónde estarán los cuellos de botella que buscarás en las Fases 3 y 4.</p>
+  </div>
+
+  <div class="callout warn">
+    <span class="ctitle">Recuadro — «Esta asimetría no es un detalle menor»</span>
+    Traduce la observación de física de red a vocabulario de teoría de grafos: la diferencia entre «tener redundancia» y «no tenerla» es la diferencia entre una <b>arista ordinaria</b> y un <b>puente</b> (<i>bridge</i>) — una arista cuya eliminación desconecta el grafo. Es la idea que conecta el Capítulo 2 con el Problema P10 (puntos críticos): identificar puentes y puntos de articulación es, en buena parte, cuantificar esta asimetría que el capítulo ya te adelantó en prosa.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="s22">
+  <div class="sec-head"><span class="sec-num">2.2</span><h2>Cómo se construyó el grafo</h2></div>
+
+  <div class="pcard">
+    <div class="ptag">Figura 1 + párrafo 1 — de 34 imágenes a un grafo</div>
+    <p class="pwhat">Cada una de las 34 imágenes del documento fuente <i>«Diagramas de red final»</i> (weathermaps de monitoreo + el diagrama MPLS) fue transcrita a nodos y aristas, fusionada en un único grafo no dirigido y luego <b>saneada</b>.</p>
+    <p class="pfun"><b>Función para el grafo:</b> explica el atributo <code>diagrams</code> que trae cada nodo y arista — es la <i>trazabilidad</i>: de qué imagen del documento original salió ese dato. No lo vas a usar para calcular métricas, pero sí para auditar cualquier valor que te parezca sospechoso durante el proyecto.</p>
+  </div>
+
+  <div class="pcard">
+    <div class="ptag">Lista numerada — cuatro decisiones de reconstrucción</div>
+    <p class="pwhat">
+      <b>1.</b> Nombres de edificio del diagrama general se unificaron con el switch de distribución del diagrama de detalle del mismo edificio.<br>
+      <b>2.</b> «Huayna Cápac» (diagrama 27) y el router del mismo campus (diagrama 34) se trataron como un solo nodo.<br>
+      <b>3.</b> Tres aristas <code>rol=inferido</code> conectan Yanuncay, Hospitalidad y el Consultorio Jurídico a la nube MPLS — el informe narra la interconexión pero ningún diagrama la dibuja explícitamente.<br>
+      <b>4.</b> Seis pares de aristas «paralelas» eran en realidad <b>el mismo enlace físico</b> visto en dos diagramas distintos, con dos lecturas de tráfico distintas; se fusionaron conservando la medición máxima.
+    </p>
+    <p class="pfun"><b>Función para el grafo:</b> esta lista es la razón por la que el grafo final es <b>simple</b> (177 nodos, 209 aristas — no 215) y no un multigrafo. Justifica por qué tu grafo en Julia debe construirse como <code>SimpleGraph</code>, no como <code>SimpleGraph</code> con aristas repetidas ni como grafo dirigido: cualquier duplicado que veas en tus propios cálculos posteriores (por ejemplo, al fusionar datos tú mismo en fases posteriores) debe resolverse con el mismo criterio — conservar el máximo, documentar el origen.
+    </p>
+  </div>
+
+  <div class="callout info">
+    <span class="ctitle">Recuadro — «Conjunto de datos saneado»</span>
+    Te dice, explícitamente, <b>qué no tienes que hacer</b>: no auditar identificadores, no buscar aristas duplicadas, no separar tráfico de capacidad a mano. Todo eso ya ocurrió (documentado en <code>red_ucuenca_correcciones.py</code>, 61 correcciones). Función para el grafo: te autoriza a construir directamente sobre los CSV sin una etapa de limpieza propia — la etapa de limpieza es responsabilidad tuya solo si tú mismo generas nuevos datos derivados más adelante en el proyecto.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="s23">
+  <div class="sec-head"><span class="sec-num">2.3</span><h2>Archivos de datos y diccionario</h2></div>
+
+  <p>Este apartado es el <b>esquema</b> literal de lo que vas a leer con <code>CSV.read</code>. Cada viñeta de 2.3.1 y 2.3.2 es una columna real de un archivo real.</p>
+
+  <h3>2.3.1 — Atributos de nodo (<code>red_ucuenca_nodes.csv</code>)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Columna</th><th>Qué es</th><th>Función en el grafo</th></tr></thead>
+      <tbody>
+        <tr><td><code>id</code> / <code>label</code></td><td>Nombre del equipo, una sola convención (MAYÚSCULAS-con-guion). Idénticos en CSV y GraphML.</td><td>La <b>clave primaria</b> del nodo — con esto construyes el índice vértice ↔ identificador.</td></tr>
+        <tr><td><code>campus</code></td><td>Ubicación física, valor único por nodo.</td><td>Variable categórica para agrupar / colorear (compárese con Cuadro 7 del Anexo A).</td></tr>
+        <tr><td><code>capa</code></td><td>Posición jerárquica: <code>core</code>, <code>agregacion</code>, <code>acceso</code>, <code>wan</code>, <code>interconexion</code>.</td><td>La variable que reconstruye la topología en estrella descrita en 2.1.</td></tr>
+        <tr><td><code>diagrams</code></td><td>Número(s) del diagrama de origen.</td><td>Trazabilidad hacia el documento fuente.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>2.3.2 — Atributos de arista (<code>red_ucuenca_edges.csv</code>)</h3>
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>Columna</th><th>Qué es</th><th>Función en el grafo</th></tr></thead>
+      <tbody>
+        <tr><td><code>label</code></td><td>Etiqueta original del enlace (puerto / lag + lectura del monitor).</td><td>Referencia hacia el diagrama fuente.</td></tr>
+        <tr><td><code>trafico_mbps</code></td><td>Tráfico <b>medido</b> en el instante de captura. Definido en 170/209 aristas.</td><td>Candidato a peso «carga observada» en P5; <b>no</b> es capacidad.</td></tr>
+        <tr><td><code>capacidad_mbps</code></td><td>Capacidad <b>nominal</b> declarada explícitamente. Definida en 28/209 aristas (todas del diagrama MPLS).</td><td>Base para estimar capacidad de las 181 aristas restantes en P6.</td></tr>
+        <tr><td><code>rol</code></td><td><code>principal</code>(157) · <code>wan</code>(32) · <code>respaldo</code>(12) · <code>secundario</code>(5) · <code>inferido</code>(3).</td><td>Marca redundancia: <code>respaldo</code>/<code>secundario</code> son la contraparte de la asimetría de 2.1.</td></tr>
+        <tr><td><code>diagrams</code></td><td>Diagrama(s) de origen, separados por <code>;</code>.</td><td>Trazabilidad.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <span class="ctitle">Recuadro — «Tráfico medido ≠ capacidad»</span>
+    La advertencia más importante de todo el capítulo para quien recién empieza: <code>trafico_mbps</code> y <code>capacidad_mbps</code> son <b>columnas separadas a propósito</b> porque son magnitudes distintas — una es una foto del tráfico en un instante, la otra es el límite físico del enlace. Mezclarlas en un solo peso sin justificar el criterio es el error más común al modelar esta red.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="s24">
+  <div class="sec-head"><span class="sec-num">2.4</span><h2>Carga de los datos</h2></div>
+
+  <div class="pcard">
+    <div class="ptag">Párrafo + Listado 2.1 — el código base ya existe</div>
+    <p class="pwhat">El repositorio trae <code>codigo_base/</code> con la misma funcionalidad en Python y Julia: cargar los datos, verificarlos contra el Anexo A e imprimir un resumen mínimo. CSV y GraphML comparten identificadores, así que ambas fuentes producen el mismo grafo.</p>
+    <p class="pfun"><b>Función para el grafo:</b> te dice cuál es el <i>contrato de salida</i> de la etapa de carga — no «cargar los datos como sea», sino cargar y <b>terminar con código de salida 0</b> solo si las comprobaciones del Anexo A pasan. Ese contrato es el que vas a implementar tú mismo en la sección siguiente de esta guía.</p>
+  </div>
+
+  <div class="pcard">
+    <div class="ptag">Recuadro «GraphML en Julia»</div>
+    <p class="pwhat"><code>GraphIO.jl</code> carga la <i>estructura</i> del GraphML (nodos + aristas) pero <b>descarta los atributos</b> (<code>campus</code>, <code>capa</code>, <code>trafico_mbps</code>, <code>rol</code>…).</p>
+    <p class="pfun"><b>Función para el grafo:</b> es la razón de diseño por la que en Julia vas a partir de los <b>CSV</b>, no del GraphML — necesitas los atributos para casi todo el proyecto (colorear por capa, calcular por rol, estimar capacidad). El GraphML queda como opción de respaldo solo si otra herramienta (Gephi, yEd) los necesita sin atributos.</p>
+  </div>
+
+  <div class="callout info">
+    <span class="ctitle">Recuadro — «Verificación del pipeline»</span>
+    La instrucción operativa central del capítulo: <b>antes de calcular nada</b>, comprobar que la carga reproduce los valores del Anexo A. Es la bisagra entre el Capítulo 2 (qué son los datos) y el Anexo A (qué valores exactos deben salir). La siguiente sección de esta guía es, literalmente, la implementación de este recuadro.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="anexoA">
+  <div class="sec-head"><span class="sec-num">§A</span><h2>Anexo A — el contrato de verificación</h2></div>
+  <p>El Anexo A (página 24) publica <b>solo</b> los valores de carga y propiedades básicas del grafo — nunca los resultados de centralidades, comunidades, flujos o percolación, porque esos son el resultado que tienes que producir tú. Piénsalo como un <i>test unitario</i> escrito en prosa: si tu grafo en Julia no reproduce estos números exactos, algo en la carga está mal y no debes seguir adelante.</p>
+
+  <div class="tbl-wrap">
+    <table>
+      <caption>Cuadro 6 — valores de referencia para verificar la carga</caption>
+      <thead><tr><th>Propiedad</th><th class="num">Valor</th></tr></thead>
+      <tbody>
+        <tr><td>Nodos</td><td class="num">177</td></tr>
+        <tr><td>Aristas</td><td class="num">209</td></tr>
+        <tr><td>Componentes conexas</td><td class="num">1</td></tr>
+        <tr><td>Densidad</td><td class="num">0,0134</td></tr>
+        <tr><td>Nodos con <code>capa=acceso</code></td><td class="num">132</td></tr>
+        <tr><td>Nodos con <code>capa=agregacion</code></td><td class="num">27</td></tr>
+        <tr><td>Nodos con <code>capa=core</code></td><td class="num">5</td></tr>
+        <tr><td>Nodos con <code>capa=wan</code></td><td class="num">11</td></tr>
+        <tr><td>Nodos con <code>capa=interconexion</code></td><td class="num">2</td></tr>
+        <tr><td>Aristas con <code>rol=principal</code></td><td class="num">157</td></tr>
+        <tr><td>Aristas con <code>rol=wan</code></td><td class="num">32</td></tr>
+        <tr><td>Aristas con <code>rol=respaldo</code></td><td class="num">12</td></tr>
+        <tr><td>Aristas con <code>rol=secundario</code></td><td class="num">5</td></tr>
+        <tr><td>Aristas con <code>rol=inferido</code></td><td class="num">3</td></tr>
+        <tr><td>Aristas con <code>trafico_mbps</code> definido</td><td class="num">170</td></tr>
+        <tr><td>Aristas con <code>capacidad_mbps</code> definido</td><td class="num">28</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <caption>Cuadro 7 — distribución de nodos por ubicación</caption>
+      <thead><tr><th>Campus / sede</th><th class="num">Nodos</th></tr></thead>
+      <tbody>
+        <tr><td>Campus Central</td><td class="num">75</td></tr>
+        <tr><td>Campus Paraíso</td><td class="num">44</td></tr>
+        <tr><td>Campus Balzay</td><td class="num">35</td></tr>
+        <tr><td>Campus Yanuncay</td><td class="num">13</td></tr>
+        <tr><td>Campus Hospitalidad</td><td class="num">5</td></tr>
+        <tr><td>Sede Museo</td><td class="num">2</td></tr>
+        <tr><td>Sede Centro Histórico</td><td class="num">2</td></tr>
+        <tr><td>Nube MPLS</td><td class="num">1</td></tr>
+        <tr><td><b>Total</b></td><td class="num"><b>177</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout warn">
+    <span class="ctitle">Nota — el código base solo revisa 13 de estos valores</span>
+    La función <code>verificar</code> de <code>codigo_base/cargar_red.jl</code> comprueba nodos, aristas, componentes, las tres capas más pobladas (acceso/agregación/core) y los cinco roles, más tráfico y capacidad definidos — <b>13 comprobaciones</b>. No comprueba <code>densidad</code>, <code>capa=wan</code>, <code>capa=interconexion</code> ni el Cuadro 7. Más abajo esta guía extiende la verificación para cubrir la tabla completa: es una buena primera mejora, sencilla y de bajo riesgo, antes de tocar cualquier algoritmo.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="build">
+  <div class="sec-head"><span class="sec-num">§2</span><h2>Construcción del grafo en Julia, paso a paso</h2></div>
+  <p>Todo lo anterior converge aquí. Vas a construir <code>red.g</code>: un grafo simple no dirigido de <b>Graphs.jl</b>, con los atributos de 2.3 guardados aparte y alineados por índice de vértice, y vas a terminar verificándolo contra el Anexo A completo.</p>
+
+  <div class="step">
+    <div class="snum">0</div>
+    <div class="sbody">
+      <h4>Preparar el entorno</h4>
+      <p>Julia ≥ 1.9. Desde <code>codigo_base/</code>, instala las dependencias declaradas en <code>Project.toml</code> (<code>CSV</code>, <code>DataFrames</code>, <code>Graphs</code>, <code>Printf</code>, <code>Statistics</code>):</p>
+      <pre><span class="cmt"># en una terminal, dentro de codigo_base/</span>
+julia --project=. -e <span class="str">'using Pkg; Pkg.instantiate()'</span></pre>
+      <p><code>--project=.</code> le dice a Julia «usa el <code>Project.toml</code> de esta carpeta», no el entorno global — así todos en el grupo tienen exactamente las mismas versiones.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="snum">1</div>
+    <div class="sbody">
+      <h4>Cargar los paquetes</h4>
+      <pre><span class="kw">using</span> CSV
+<span class="kw">using</span> DataFrames
+<span class="kw">using</span> Graphs
+<span class="kw">using</span> Printf</pre>
+      <p><code>CSV</code> + <code>DataFrames</code> leen las tablas; <code>Graphs</code> es la librería de teoría de grafos (equivalente a NetworkX en Python); <code>Printf</code> es solo para imprimir el reporte con formato alineado.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="snum">2</div>
+    <div class="sbody">
+      <h4>Leer los dos CSV con tipos explícitos</h4>
+      <pre>nodos = CSV.read(<span class="str">"red_ucuenca_nodes.csv"</span>, DataFrame;
+    types=<span class="fn">Dict</span>(:id => <span class="fn">String</span>, :label => <span class="fn">String</span>,
+               :campus => <span class="fn">String</span>, :capa => <span class="fn">String</span>,
+               :diagrams => <span class="fn">String</span>))
+
+aristas = CSV.read(<span class="str">"red_ucuenca_edges.csv"</span>, DataFrame;
+    types=<span class="fn">Dict</span>(:source => <span class="fn">String</span>, :target => <span class="fn">String</span>,
+               :label => <span class="fn">String</span>,
+               :trafico_mbps => <span class="fn">Float64</span>,
+               :capacidad_mbps => <span class="fn">Float64</span>,
+               :rol => <span class="fn">String</span>, :diagrams => <span class="fn">String</span>))</pre>
+      <p><b>Por qué fijar tipos a mano:</b> si dejas que Julia infiera el tipo de <code>capacidad_mbps</code>, como la mayoría de celdas están vacías (solo 28/209 definidas) Julia podría inferir un tipo distinto al de <code>trafico_mbps</code>, y una división entre columnas de tipos distintos se comporta diferente. Fijar <code>Float64</code> en ambas evita ese error silencioso. Las celdas vacías quedan como <code>missing</code> — el valor «no hay dato» nativo de Julia, distinto de <code>0</code>.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="snum">3</div>
+    <div class="sbody">
+      <h4>Construir el índice identificador → vértice</h4>
+      <pre>ids = <span class="fn">String</span>.(nodos.id)
+<span class="kw">@assert</span> length(unique(ids)) == length(ids) <span class="str">"Identificadores duplicados"</span>
+idx = <span class="fn">Dict</span>(id => i <span class="kw">for</span> (i, id) <span class="kw">in</span> enumerate(ids))</pre>
+      <p>Graphs.jl identifica los vértices por <b>número entero</b> (1, 2, 3…), no por nombre. <code>idx</code> es el diccionario que traduce <code>"DATCC-2A-C3"</code> → <code>vértice 42</code>, por ejemplo. El <code>@assert</code> es la primera comprobación de sanidad: si hubiera un identificador repetido en el CSV, el programa se detiene aquí con un mensaje claro en vez de construir un grafo silenciosamente incorrecto.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="snum">4</div>
+    <div class="sbody">
+      <h4>Crear el grafo vacío, del tamaño correcto</h4>
+      <pre>g = SimpleGraph(length(ids))</pre>
+      <p><code>SimpleGraph</code> es un grafo <b>simple</b> (sin aristas duplicadas ni auto-bucles) y <b>no dirigido</b> — exactamente lo que describe 2.2. Se crea con los 177 vértices ya reservados (numerados 1..177) y cero aristas; las aristas se añaden en el paso siguiente.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="snum">5</div>
+    <div class="sbody">
+      <h4>Añadir las 209 aristas</h4>
+      <pre>u = <span class="fn">Vector{Int}</span>(undef, nrow(aristas))
+v = <span class="fn">Vector{Int}</span>(undef, nrow(aristas))
+<span class="kw">for</span> (k, r) <span class="kw">in</span> enumerate(eachrow(aristas))
+    haskey(idx, r.source) || error(<span class="str">"nodo origen desconocido: $(r.source)"</span>)
+    haskey(idx, r.target) || error(<span class="str">"nodo destino desconocido: $(r.target)"</span>)
+    u[k], v[k] = idx[r.source], idx[r.target]
+    add_edge!(g, u[k], v[k])
+<span class="kw">end</span>
+aristas.u = u   <span class="cmt"># índice de vértice del origen, guardado en la tabla</span>
+aristas.v = v   <span class="cmt"># índice de vértice del destino</span></pre>
+      <p>Por cada fila del CSV de aristas, se traduce <code>source</code>/<code>target</code> (texto) a índices de vértice (enteros) usando el diccionario del paso 3, y se llama <code>add_edge!</code>. Los <code>haskey</code> son la segunda comprobación de sanidad: si una arista referenciara un nodo que no existe en <code>nodes.csv</code>, el programa falla aquí con el número de fila, no más adelante con un error críptico. Guardar <code>u</code> y <code>v</code> de vuelta en <code>aristas</code> te permite, después, recorrer <code>eachrow(aristas)</code> y saber a qué vértices de <code>g</code> corresponde cada fila.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="snum">6</div>
+    <div class="sbody">
+      <h4>Guardar los atributos aparte, alineados por índice</h4>
+      <p>Graphs.jl no guarda atributos dentro del grafo — <code>g</code> es <i>solo</i> estructura (quién está conectado con quién). Los atributos viven en vectores/columnas paralelas, donde la posición <code>i</code> corresponde al vértice <code>i</code>:</p>
+      <pre>campus = <span class="fn">String</span>.(nodos.campus)   <span class="cmt"># campus[i] es el campus del vértice i</span>
+capa   = <span class="fn">String</span>.(nodos.capa)     <span class="cmt"># capa[i]   es la capa del vértice i</span></pre>
+      <p>Esto es exactamente lo que hace el recuadro «GraphML en Julia» del Capítulo 2: como <code>GraphIO.jl</code> descarta los atributos al leer el GraphML, esta es la única manera de tenerlos disponibles trabajando en Julia.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="snum">7</div>
+    <div class="sbody">
+      <h4>Empaquetar todo en una estructura</h4>
+      <pre><span class="kw">struct</span> RedUCuenca
+    g::SimpleGraph{Int}
+    ids::Vector{String}
+    idx::Dict{String,Int}
+    campus::Vector{String}
+    capa::Vector{String}
+    nodos::DataFrame
+    aristas::DataFrame
+<span class="kw">end</span>
+
+red = RedUCuenca(g, ids, idx, campus, capa, nodos, aristas)</pre>
+      <p>No es obligatorio, pero evita pasar siete variables sueltas a cada función del resto del proyecto (Fases 1 a 5 van a necesitar <code>red.g</code>, <code>red.capa</code>, <code>red.aristas.rol</code>, etc. una y otra vez).</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="snum">8</div>
+    <div class="sbody">
+      <h4>Verificar contra el Anexo A completo</h4>
+      <p>Esta es la implementación del recuadro «Verificación del pipeline». Se calcula cada propiedad del Cuadro 6 y 7 y se compara contra el valor esperado:</p>
+      <pre><span class="kw">function</span> contar(v)
+    d = <span class="fn">Dict{String,Int}</span>()
+    <span class="kw">for</span> x <span class="kw">in</span> v; d[x] = get(d, x, 0) + 1; <span class="kw">end</span>
+    d
+<span class="kw">end</span>
+
+roles  = contar(red.aristas.rol)
+capas  = contar(red.capa)
+camps  = contar(red.campus)
+n, m   = nv(red.g), ne(red.g)
+
+comprobaciones = [
+    (<span class="str">"Nodos"</span>,                       n,                                       177),
+    (<span class="str">"Aristas"</span>,                     m,                                       209),
+    (<span class="str">"Componentes conexas"</span>,         length(connected_components(red.g)),      1),
+    (<span class="str">"Densidad"</span>,                     round(2m/(n*(n-1)), digits=4),        0.0134),
+    (<span class="str">"Nodos capa=acceso"</span>,           get(capas, <span class="str">"acceso"</span>, 0),                132),
+    (<span class="str">"Nodos capa=agregacion"</span>,       get(capas, <span class="str">"agregacion"</span>, 0),             27),
+    (<span class="str">"Nodos capa=core"</span>,             get(capas, <span class="str">"core"</span>, 0),                    5),
+    (<span class="str">"Nodos capa=wan"</span>,              get(capas, <span class="str">"wan"</span>, 0),                    11),
+    (<span class="str">"Nodos capa=interconexion"</span>,    get(capas, <span class="str">"interconexion"</span>, 0),            2),
+    (<span class="str">"Aristas rol=principal"</span>,       get(roles, <span class="str">"principal"</span>, 0),              157),
+    (<span class="str">"Aristas rol=wan"</span>,             get(roles, <span class="str">"wan"</span>, 0),                    32),
+    (<span class="str">"Aristas rol=respaldo"</span>,        get(roles, <span class="str">"respaldo"</span>, 0),               12),
+    (<span class="str">"Aristas rol=secundario"</span>,      get(roles, <span class="str">"secundario"</span>, 0),               5),
+    (<span class="str">"Aristas rol=inferido"</span>,        get(roles, <span class="str">"inferido"</span>, 0),                 3),
+    (<span class="str">"Aristas trafico_mbps def."</span>,   count(!ismissing, red.aristas.trafico_mbps),   170),
+    (<span class="str">"Aristas capacidad_mbps def."</span>, count(!ismissing, red.aristas.capacidad_mbps),  28),
+    (<span class="str">"Nodos Campus Central"</span>,        get(camps, <span class="str">"Campus Central"</span>, 0),          75),
+    (<span class="str">"Nodos Campus Paraiso"</span>,        get(camps, <span class="str">"Campus Paraiso"</span>, 0),          44),
+    (<span class="str">"Nodos Campus Balzay"</span>,         get(camps, <span class="str">"Campus Balzay"</span>, 0),           35),
+    (<span class="str">"Nodos Campus Yanuncay"</span>,       get(camps, <span class="str">"Campus Yanuncay"</span>, 0),         13),
+]
+
+todo_ok = <span class="kw">true</span>
+<span class="kw">for</span> (nombre, obtenido, esperado) <span class="kw">in</span> comprobaciones
+    ok = obtenido == esperado
+    global todo_ok &= ok
+    <span class="fn">@printf</span>(<span class="str">"  %-28s %10s  esperado %10s  %s\n"</span>,
+            nombre, obtenido, esperado, ok ? <span class="str">"OK"</span> : <span class="str">"FALLA"</span>)
+<span class="kw">end</span>
+println(todo_ok ? <span class="str">"Todas las comprobaciones pasaron."</span> : <span class="str">"HAY COMPROBACIONES FALLIDAS."</span>)</pre>
+      <p>Nota los nombres de campus: <code>"Campus Paraiso"</code> sin tilde — usa exactamente el valor tal como aparece en la columna <code>campus</code> del CSV, no el que aparece con tilde en la prosa del capítulo. Si tu tabla imprime <code>FALLA</code> en algo, el error casi siempre está en el paso 2 (un tipo de columna mal fijado) o en el paso 5 (una fila de arista mal indexada) — no sigas a la Fase 1 hasta que todo diga <code>OK</code>.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="final">
+  <div class="sec-head"><span class="sec-num">§3</span><h2>Script final y qué sigue</h2></div>
+  <p>Los pasos 1–8 son, en el orden exacto en que los escribiste, el contenido de <code>codigo_base/cargar_red.jl</code> — el archivo ya existe en tu repositorio con esta misma lógica (más manejo de rutas y una versión resumida de la verificación). Ejecutarlo directamente ya te da el resultado del paso 8:</p>
+  <pre><span class="cmt"># desde codigo_base/</span>
+julia --project=. cargar_red.jl</pre>
+  <p>Debe terminar imprimiendo <code>Todas las comprobaciones pasaron.</code> y con código de salida <code>0</code>. Ese es el punto en el que el Capítulo 2 termina y empieza la Fase 1 (Problema P1 — medidas fundamentales): a partir de aquí, <code>red.g</code> es la única fuente de verdad que vas a usar en el resto del informe, y cada número que reportes debe poder recalcularse ejecutando este mismo pipeline.</p>
+
+  <div class="callout info">
+    <span class="ctitle">Para verificar tu propio código contra el original</span>
+    Compara tu versión con <a href="../codigo_base/cargar_red.jl">codigo_base/cargar_red.jl</a> — su función <code>verificar</code> es la base de la que se extendió el paso 8 de esta guía. Ejecuta ambas y confirma que dan el mismo resultado antes de construir las fases siguientes encima.
+  </div>
+</section>
+
+<footer>
+  Basado en <code>proyecto_red_ucuenca.pdf</code> — Capítulo 2 (pp. 6–10) y Anexo A (p. 24) · Redes Complejas 1217, Universidad de Cuenca
+</footer>
+
+</div>
+
+</body>
+</html>

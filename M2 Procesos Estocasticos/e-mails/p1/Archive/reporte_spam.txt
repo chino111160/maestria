@@ -1,0 +1,115 @@
+\documentclass[12pt,a4paper]{article}
+
+% =========================
+% PAQUETES
+% =========================
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{setspace}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\geometry{margin=2.5cm}
+\onehalfspacing
+
+% =========================
+% DATOS DEL DOCUMENTO
+% =========================
+\title{\textbf{Detector de Correo No Deseado utilizando Naive Bayes}}
+\author{Nombre del Estudiante \\ 
+Procesos Estocásticos}
+\date{Fecha}
+
+\begin{document}
+\maketitle
+
+% =========================
+\section{Introducción}
+% =========================
+
+La detección automática de correo no deseado (\emph{spam}) puede formularse como un problema de clasificación binaria en un espacio de alta dimensionalidad. El crecimiento sostenido del volumen de mensajes electrónicos ha incrementado la necesidad de sistemas automáticos capaces de identificar correos no deseados de manera eficiente y confiable.
+
+En este trabajo se propone el uso del clasificador probabilístico \emph{Naive Bayes}, fundamentado en el teorema de Bayes, para estimar la probabilidad posterior de que un mensaje pertenezca a la clase spam a partir de su contenido textual.
+
+% =========================
+\section{Metodología}
+% =========================
+
+\subsection{Base de datos}
+
+Se utilizó una base de datos compuesta por 5728 correos electrónicos, donde cada mensaje está etiquetado como spam o correo legítimo (\emph{ham}). Cada correo se representa mediante una variable aleatoria que modela la ocurrencia de palabras en el texto.
+
+\subsection{Representación del texto}
+
+Cada mensaje se representa como un vector aleatorio
+\[
+X = (X_1, X_2, \ldots, X_n),
+\]
+donde \( X_i \) corresponde a la frecuencia o ponderación TF-IDF de la palabra \( i \). Se emplearon dos representaciones:
+\begin{itemize}
+    \item Bag of Words
+    \item TF-IDF
+\end{itemize}
+
+\subsection{Clasificador Naive Bayes}
+
+Sea \( Y \in \{0,1\} \) la variable aleatoria que representa la clase del correo. El clasificador Naive Bayes estima la probabilidad posterior
+\[
+P(Y \mid X) = \frac{P(X \mid Y)P(Y)}{P(X)}.
+\]
+
+Bajo la hipótesis de independencia condicional entre las variables \( X_i \) dadas las clases, se tiene:
+\[
+P(X \mid Y) = \prod_{i=1}^{n} P(X_i \mid Y).
+\]
+
+En este proyecto se empleó el modelo \emph{Multinomial Naive Bayes}, donde las probabilidades se estiman mediante máxima verosimilitud, incorporando suavizado de Laplace para evitar probabilidades nulas.
+
+\subsection{División de datos}
+
+El conjunto de datos fue dividido aleatoriamente en:
+\begin{itemize}
+    \item 70\% para entrenamiento
+    \item 30\% para validación
+\end{itemize}
+
+Esta partición permite evaluar la capacidad de generalización del modelo sobre datos no vistos.
+
+% =========================
+\section{Resultados}
+% =========================
+
+El desempeño del clasificador fue evaluado mediante la matriz de confusión y métricas de clasificación tales como precisión, recall y F1-score. Adicionalmente, se utilizó la curva ROC para analizar la capacidad discriminativa del modelo.
+
+La curva ROC representa la relación entre la tasa de verdaderos positivos (TPR) y la tasa de falsos positivos (FPR), y el área bajo la curva (AUC) cuantifica el desempeño del clasificador de forma independiente del umbral de decisión.
+
+Los resultados obtenidos evidencian que el modelo presenta una alta capacidad de detección de correos spam, manteniendo una tasa reducida de falsos positivos, característica deseable en sistemas de filtrado automático.
+
+% =========================
+\section{Extensiones del modelo}
+% =========================
+
+Como extensiones al modelo base, se incorporaron técnicas de limpieza de texto y la representación TF-IDF. Asimismo, se evaluó un clasificador alternativo basado en regresión logística con fines comparativos. Estas extensiones permitieron analizar el impacto de diferentes enfoques sobre el desempeño del sistema.
+
+% =========================
+\section{Conclusiones}
+% =========================
+
+Desde un punto de vista probabilístico, el clasificador Naive Bayes ofrece una aproximación eficiente y computacionalmente sencilla al problema de detección de spam. A pesar de la hipótesis de independencia condicional, los resultados empíricos respaldan su aplicabilidad práctica.
+
+Como trabajo futuro, se propone la incorporación de técnicas más avanzadas de procesamiento de lenguaje natural y el uso de bases de datos personalizadas para mejorar la adaptabilidad del modelo.
+
+% =========================
+\section*{Referencias}
+% =========================
+
+\begin{itemize}
+    \item T. Hastie, R. Tibshirani, J. Friedman, \emph{The Elements of Statistical Learning}.
+    \item Wikipedia, Curva ROC: \url{https://es.wikipedia.org/wiki/Curva_ROC}
+\end{itemize}
+
+\end{document}

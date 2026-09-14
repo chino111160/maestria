@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<!-- saved from url=(0045)file:///C:/Users/chino/Downloads/preview.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Means a Louvain | Presentación</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --bg2: #101c2f;
+      --card: rgba(255,255,255,.075);
+      --card2: rgba(255,255,255,.11);
+      --text: #eef6ff;
+      --muted: #9fb2c8;
+      --cyan: #22d3ee;
+      --blue: #60a5fa;
+      --amber: #f59e0b;
+      --green: #34d399;
+      --red: #fb7185;
+      --border: rgba(255,255,255,.14);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(34,211,238,.18), transparent 35%),
+        radial-gradient(circle at 85% 75%, rgba(245,158,11,.13), transparent 35%),
+        linear-gradient(135deg, var(--bg), var(--bg2));
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      width: 100%;
+      height: 100%;
+      padding: 6vh 7vw;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      position: absolute;
+      inset: 0;
+    }
+
+    .slide.active { display: flex; animation: fade .35s ease; }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .label {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .18em;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 { margin: 0; line-height: 1.05; }
+
+    h1 {
+      font-size: clamp(48px, 7vw, 92px);
+      max-width: 1150px;
+      letter-spacing: -0.05em;
+    }
+
+    h2 {
+      font-size: clamp(34px, 4.6vw, 64px);
+      max-width: 1100px;
+      letter-spacing: -0.035em;
+      margin-bottom: 28px;
+    }
+
+    h3 {
+      font-size: clamp(24px, 2.3vw, 34px);
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: clamp(18px, 1.55vw, 25px);
+      line-height: 1.45;
+      max-width: 1180px;
+      margin: 0 0 20px;
+    }
+
+    strong { color: var(--text); }
+    .accent { color: var(--cyan); }
+    .amber { color: var(--amber); }
+    .green { color: var(--green); }
+    .red { color: var(--red); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      width: 100%;
+      max-width: 1250px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      width: 100%;
+      max-width: 1300px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 60px rgba(0,0,0,.18);
+      backdrop-filter: blur(14px);
+    }
+
+    .card p {
+      font-size: clamp(16px, 1.2vw, 20px);
+      margin: 0;
+    }
+
+    .big-number {
+      display: block;
+      font-size: clamp(42px, 5vw, 74px);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .metric {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 155px;
+    }
+
+    .flow {
+      display: flex;
+      align-items: stretch;
+      gap: 14px;
+      max-width: 1300px;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .step {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      min-height: 150px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -24px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--cyan);
+      font-size: 34px;
+      font-weight: 700;
+      z-index: 2;
+    }
+
+    .step small {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .step p {
+      margin-top: 12px;
+      font-size: 17px;
+    }
+
+    table {
+      width: 100%;
+      max-width: 1200px;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    th, td {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      font-size: clamp(16px, 1.2vw, 20px);
+      text-align: left;
+    }
+
+    th {
+      color: var(--cyan);
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      background: rgba(255,255,255,.06);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td:last-child, th:last-child { text-align: right; }
+
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 26px;
+      max-width: 1260px;
+      width: 100%;
+    }
+
+    .compare .card:first-child { border-color: rgba(245,158,11,.45); }
+    .compare .card:last-child { border-color: rgba(34,211,238,.45); }
+
+    .quote {
+      font-size: clamp(26px, 3vw, 44px);
+      line-height: 1.22;
+      max-width: 1120px;
+      color: var(--text);
+      letter-spacing: -.025em;
+    }
+
+    .footer {
+      position: fixed;
+      left: 7vw;
+      right: 7vw;
+      bottom: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--muted);
+      font-size: 14px;
+      z-index: 30;
+    }
+
+    .progress {
+      position: fixed;
+      left: 0;
+      bottom: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--cyan), var(--amber));
+      width: 0%;
+      z-index: 40;
+      transition: width .25s ease;
+    }
+
+    .nav {
+      position: fixed;
+      right: 7vw;
+      bottom: 58px;
+      display: flex;
+      gap: 10px;
+      z-index: 30;
+    }
+
+    button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--card2);
+      color: var(--text);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    button:hover { background: rgba(34,211,238,.18); }
+
+    .mini {
+      font-size: 15px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(34,211,238,.12);
+      color: var(--cyan);
+      border: 1px solid rgba(34,211,238,.25);
+      font-weight: 700;
+      font-size: 15px;
+      margin-right: 10px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 900px) {
+      body { overflow: auto; }
+      .deck, .slide { height: auto; min-height: 100vh; position: relative; }
+      .grid, .grid-3, .compare, .flow { grid-template-columns: 1fr; display: grid; }
+      .step:not(:last-child)::after { display: none; }
+      .footer, .nav, .progress { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="deck">
+
+    <section class="slide active">
+      <div class="label">Redes complejas · Proyecto de clasificación</div>
+      <h1>De <span class="amber">K-Means</span> a <span class="accent">Louvain</span></h1>
+      <p style="margin-top:26px; max-width:900px;">
+        Readaptación del agrupamiento original hacia un enfoque basado en comunidades para analizar tráfico de red.
+      </p>
+      <div style="margin-top:24px;">
+        <span class="pill">Clustering no supervisado</span>
+        <span class="pill">Grafo KNN</span>
+        <span class="pill">Detección de comunidades</span>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="label">01 · Punto de partida</div>
+      <h2>El enfoque original usaba K-Means</h2>
+      <div class="grid">
+        <div class="card">
+          <h3 class="amber">Idea central</h3>
+          <p>
+            K-Means agrupa registros según su cercanía a centroides. Es útil para encontrar patrones generales en los datos.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Limitación</h3>
+          <p>
+            El tráfico de red no siempre forma grupos compactos o esféricos. Los ataques pueden aparecer como patrones relacionales más complejos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="label">02 · Cambio de enfoque</div>
+      <h2>¿Por qué usar Louvain?</h2>
+      <p>
+        Louvain permite reinterpretar el dataset como una <strong>red compleja</strong>: cada registro es un nodo y las relaciones de similitud forman aristas.
+      </p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>No exige K</h3>
+          <p>El número de comunidades emerge de la estructura del grafo.</p>
+        </div>
+        <div class="card">
+          <h3>Maximiza modularidad</h3>
+          <p>Busca comunidades densamente conectadas internamente.</p>
+        </div>
+        <div class="card">
+          <h3>Se adapta al proyecto</h3>
+          <p>Conecta directamente con el análisis de redes complejas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="label">03 · Aplicación propuesta</div>
+      <h2>Cómo se aplica Louvain al dataset</h2>
+      <div class="flow">
+        <div class="step">
+          <small>Paso 1</small>
+          <p><strong>Preprocesar</strong><br>Codificación, escalado y selección de variables.</p>
+        </div>
+        <div class="step">
+          <small>Paso 2</small>
+          <p><strong>Reducir dimensión</strong><br>PCA con 12 componentes.</p>
+        </div>
+        <div class="step">
+          <small>Paso 3</small>
+          <p><strong>Construir grafo</strong><br>Cada fila se conecta con sus vecinos más cercanos.</p>
+        </div>
+        <div class="step">
+          <small>Paso 4</small>
+          <p><strong>Detectar comunidades</strong><br>Louvain agrupa nodos similares.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="label">04 · Formulación como red</div>
+      <h2>Del dataset tabular al grafo de similitud</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Nodos</h3>
+          <p>Cada registro de tráfico de red se representa como un nodo del grafo.</p>
+        </div>
+        <div class="card">
+          <h3>Aristas</h3>
+          <p>Se conectan registros similares mediante vecinos más cercanos.</p>
+        </div>
+        <div class="card">
+          <h3>Peso</h3>
+          <p>La distancia se transforma en similitud usando <strong>w = 1 / (1 + d)</strong>.</p>
+        </div>
+        <div class="card">
+          <h3>Comunidades</h3>
+          <p>Cada comunidad representa un patrón de tráfico con comportamiento parecido.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="label">05 · Criterio de clasificación</div>
+      <h2>De comunidades a Normal/Ataque</h2>
+      <p>
+        Louvain detecta comunidades sin usar etiquetas. Luego, para evaluar el resultado, se calcula qué porcentaje de cada comunidad corresponde a tráfico de ataque.
+      </p>
+      <div class="card" style="max-width:1120px;">
+        <p class="quote">
+          Si la proporción de ataques en una comunidad supera un umbral óptimo, esa comunidad se clasifica como <span class="red">ataque</span>; caso contrario, como <span class="green">normal</span>.
+        </p>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="label">06 · Resultados K-Means</div>
+      <h2>Resultado del enfoque original</h2>
+      <div class="grid-3">
+        <div class="card metric">
+          <span class="big-number amber">0.8900</span>
+          <p>F1-score para clase ataque</p>
+        </div>
+        <div class="card metric">
+          <span class="big-number">0.8036</span>
+          <p>AUC-ROC</p>
+        </div>
+        <div class="card metric">
+          <span class="big-number">0.81</span>
+          <p>Accuracy</p>
+        </div>
+      </div>
+      <p class="mini">
+        Interpretación: K-Means detecta muy bien los ataques, pero genera muchos falsos positivos sobre la clase normal.
+      </p>
+    </section>
+
+    <section class="slide">
+      <div class="label">07 · Resultados Louvain</div>
+      <h2>Resultado del enfoque basado en comunidades</h2>
+      <div class="grid-3">
+        <div class="card metric">
+          <span class="big-number accent">0.9918</span>
+          <p>F1-score</p>
+        </div>
+        <div class="card metric">
+          <span class="big-number">0.9891</span>
+          <p>Modularidad</p>
+        </div>
+        <div class="card metric">
+          <span class="big-number">0.99</span>
+          <p>Accuracy</p>
+        </div>
+      </div>
+      <p class="mini">
+        Configuración reportada: 100,000 registros, 100,000 nodos, 498,286 aristas, 15 vecinos y PCA de 12 componentes.
+      </p>
+    </section>
+
+    <section class="slide">
+      <div class="label">08 · Comparación</div>
+      <h2>K-Means vs Louvain</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Criterio</th>
+            <th>K-Means</th>
+            <th>Louvain</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Enfoque</td>
+            <td>Centroides</td>
+            <td>Comunidades</td>
+          </tr>
+          <tr>
+            <td>Entrada</td>
+            <td>Matriz de características</td>
+            <td>Grafo de similitud</td>
+          </tr>
+          <tr>
+            <td>Número de grupos</td>
+            <td>Se define con K</td>
+            <td>Emergen del grafo</td>
+          </tr>
+          <tr>
+            <td>F1-score</td>
+            <td>0.8900</td>
+            <td>0.9918</td>
+          </tr>
+          <tr>
+            <td>Relación con redes complejas</td>
+            <td>Indirecta</td>
+            <td>Directa</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="slide">
+      <div class="label">09 · Lectura de resultados</div>
+      <h2>¿Qué indican los resultados?</h2>
+      <div class="compare">
+        <div class="card">
+          <h3 class="amber">K-Means</h3>
+          <p>
+            Buen desempeño para detectar ataques, pero con dificultad para separar adecuadamente tráfico normal.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="accent">Louvain</h3>
+          <p>
+            Mejor separación Normal/Ataque al capturar relaciones entre registros, no solo distancias a centroides.
+          </p>
+        </div>
+      </div>
+      <p class="mini">
+        La modularidad alta sugiere comunidades bien definidas dentro del grafo.
+      </p>
+    </section>
+
+    <section class="slide">
+      <div class="label">10 · Nota metodológica</div>
+      <h2>Cuidado con las ejecuciones del notebook</h2>
+      <p>
+        El notebook de Louvain tiene salidas de más de una ejecución. Para evitar inconsistencias, se debe presentar una sola corrida coherente.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <h3 class="accent">Corrida recomendada</h3>
+          <p>100,000 filas · 41,469 comunidades · Modularidad 0.9891 · F1-score 0.9918</p>
+        </div>
+        <div class="card">
+          <h3 class="amber">No mezclar</h3>
+          <p>El resumen aislado con 2,249 comunidades y F1-score 0.9771 parece corresponder a otra ejecución.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="label">Conclusión</div>
+      <h2>Louvain justifica mejor el enfoque de redes complejas</h2>
+      <p class="quote">
+        La readaptación de K-Means a Louvain permite pasar de un agrupamiento por centroides a una detección de comunidades, capturando mejor la estructura relacional del tráfico de red.
+      </p>
+      <p class="mini">
+        Resultado clave: Louvain mejora el F1-score de 0.8900 a 0.9918 en la corrida seleccionada.
+      </p>
+    </section>
+
+  </main>
+
+  <div class="nav">
+    <button onclick="prevSlide()">‹</button>
+    <button onclick="nextSlide()">›</button>
+  </div>
+
+  <div class="footer">
+    <span>Usa ← → o espacio para avanzar</span>
+    <span id="counter">1 / 12</span>
+  </div>
+  <div class="progress" id="progress" style="width: 8.33333%;"></div>
+
+  <script>
+    const slides = [...document.querySelectorAll('.slide')];
+    const counter = document.getElementById('counter');
+    const progress = document.getElementById('progress');
+    let current = 0;
+
+    function showSlide(index) {
+      current = Math.max(0, Math.min(index, slides.length - 1));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      counter.textContent = `${current + 1} / ${slides.length}`;
+      progress.style.width = `${((current + 1) / slides.length) * 100}%`;
+    }
+
+    function nextSlide() { showSlide(current + 1); }
+    function prevSlide() { showSlide(current - 1); }
+
+    document.addEventListener('keydown', e => {
+      if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) nextSlide();
+      if (['ArrowLeft', 'PageUp'].includes(e.key)) prevSlide();
+    });
+
+    showSlide(0);
+  </script>
+
+</body></html>

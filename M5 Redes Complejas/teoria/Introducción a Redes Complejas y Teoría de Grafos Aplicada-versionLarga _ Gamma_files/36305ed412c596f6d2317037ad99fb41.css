@@ -1,0 +1,156 @@
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 700;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/4bc25b02233f4542b6f7a6300a8ab949/file/FFMetaProCondBdIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 900;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/036e1e1be0f245ecb5228bef3402e1e0/file/FFMetaProBlk.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/930cb1d5ae9c456abd43be318e245a80/file/FFMetaProCondBk.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 900;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/34512cea301149a385527bd790751b3f/file/FFMetaProCondBlk.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 900;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/d01c8bf81e6940e88388a461ba09c722/file/FFMetaProCondBlkIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 400;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/b3dd0d8bd47847fda5d4fddc46b7cf23/file/FFMetaProCondBkIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 500;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/47c6f4c57e1947a89a0cc8149b0635b4/file/FFMetaProCondMdIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 700;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/4aa9c32cdb6545ea8f23b205533384de/file/FFMetaProBold.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 900;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/475e7ed45610482faa58bae89fd21ff5/file/FFMetaProBlkIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 400;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/0edcc9700a1d4daebb6e3559eb3afcee/file/FFMetaProCondRgIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 800;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/e2507fa2942442aca5cd036f8179d00c/file/FFMetaProCondXBoldIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/ef96b8180d9f42499d1fcada0c2d4d97/file/FFMetaProCondRg.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 700;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/683977d23ed34ad7a2308dce40813804/file/FFMetaProCondBd.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 500;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/b6948475a3e543fbbf40011d7a952d20/file/FFMetaProCondMed.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 700;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/d39b0b5c51fe482bb18889081e7bb728/file/FFMetaProBoldIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/bff38d5e86564cc9a318384a3053c3cd/file/FFMetaProBook.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 400;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/b5d0a3d8db944bacba0870ce601dda02/file/FFMetaProBookIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 800;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/60b418f40df14aa39c6cff012f3572c6/file/FFMetaProCondXBold.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 300;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/880c93f7a4654fbab8e7d21058a5a972/file/FFMetaProLightIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 300;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/e28a81deda034d04ad5ae2d088ba9db1/file/FFMetaProLight.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 100;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/5fdbb9f61459407da23ceae483ef206a/file/FFMetaProThin.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 100;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/0d1884d3b3c44ab8b9cc6cf157d9e326/file/FFMetaProThinIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 500;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/8838db7c47ea4519942aa62577b63dc4/file/FFMetaProMedIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: italic;
+  font-weight: 400;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/eda87dc4b2fa4757a94c33644470196b/file/FFMetaProRegIt.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 400;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/0b2859fe65754869ac7d3bc440a9b48d/file/FFMetaProRegular.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Meta Pro';
+  font-style: normal;
+  font-weight: 500;
+  src: url(https://cdn.gamma.app/v8oy1ug6uxpvcea/d41e360b2255470d8041b143fc46c195/file/FFMetaProMedium.ttf) format('truetype');
+}

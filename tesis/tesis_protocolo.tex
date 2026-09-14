@@ -1,0 +1,526 @@
+\documentclass[11pt,a4paper]{article}
+
+% ============================== PAQUETES =============================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+% Nota: babel-spanish no est\'a disponible en este entorno; el texto va en espa\~nol
+% pero los nombres autom\'aticos de figura/tabla quedan en ingl\'es. Renombramos manualmente:
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\contentsname}{\'Indice}
+\usepackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{shapes,arrows.meta,positioning,calc}
+\usepackage{float}
+\usepackage{url}
+
+% ====== Hipervínculos ======
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+% ====== Encabezados ======
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\footnotesize\textsc{Maestr\'ia en Ciencias de la Ingenier\'ia El\'ectrica con Menci\'on en\\ Sistemas de Energ\'ia El\'ectrica --- Procesamiento Digital de Se\~nales y Comunicaciones --- Electr\'onica y Control}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\setlength{\headheight}{34pt}
+\setlength{\headsep}{18pt}
+
+% ====== T\'itulos de secci\'on ======
+\titleformat{\section}{\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+
+% ====== Comandos auxiliares ======
+\newcommand{\OEsp}[1]{\textbf{OE#1}}
+
+\begin{document}
+
+% =============================================================
+% PORTADA / DATOS DEL ESTUDIANTE
+% =============================================================
+\thispagestyle{fancy}
+\begin{center}
+{\large\bfseries DENUNCIA DEL TEMA DE TESIS DE INVESTIGACI\'ON}\\[1em]
+\end{center}
+
+\noindent\textbf{Datos del Estudiante}\\
+\begin{tabular}{@{}p{4.5cm}p{10cm}@{}}
+Nombre completo: & Efrain Adolfo Alvarado Plasencia \\
+C\'edula: & [CEDULA-OMITIDA] \\
+Tel\'efono: & [TELEFONO-OMITIDO] \\
+Email: & \href{mailto:efrain.alvarado@ucuenca.edu.ec}{efrain.alvarado@ucuenca.edu.ec} \\
+T\'itulo de pregrado: & Ingeniero/a en Electr\'onica y Telecomunicaciones \\
+\end{tabular}
+
+\vspace{0.4em}
+\noindent\textbf{Equipo de Supervisi\'on}\\
+\begin{tabular}{@{}p{4.5cm}p{10cm}@{}}
+Director: & Ph.D.\ Pablo Andr\'es Barbecho Bautista \\
+Co-director: & Ph.D.\ (por designar, sugerido por afinidad tem\'atica) \\
+\end{tabular}
+
+\vspace{0.4em}
+\noindent\textbf{T\'itulo Preliminar de la Tesis:}\\[0.3em]
+\textit{Gemelos digitales para una movilidad urbana sostenible en la ciudad de Cuenca---Ecuador: conteo vehicular en tiempo real mediante visi\'on por computadora y fusi\'on de datos para el control sema\-f\'orico inteligente con bajas emisiones.}
+
+\vspace{0.4em}
+\noindent\textbf{Revistas a las que el art\'iculo podr\'ia ser sometido:}
+\begin{itemize}[leftmargin=1.3em,topsep=0pt,itemsep=0pt]
+  \item IEEE Open Journal of Intelligent Transportation Systems (OJ-ITS) (IF$=$4.6, Q1)
+  \item IEEE Transactions on Intelligent Transportation Systems (IF$\approx$8.5, Q1)
+  \item IET Intelligent Transport Systems (IF$=$2.3, Q2)
+  \item Smart Cities (MDPI) (IF$\approx$7.0, Q1)
+\end{itemize}
+
+% =============================================================
+% RESUMEN
+% =============================================================
+\section*{Resumen}
+\addcontentsline{toc}{section}{Resumen}
+
+La movilidad urbana en ciudades intermedias andinas como Cuenca (Ecuador) afronta una presi\'on creciente derivada de la motorizaci\'on privada, la baja penetraci\'on de veh\'iculos el\'ectricos, una topograf\'ia de pendientes pronunciadas y una gesti\'on de la red vial basada mayoritariamente en planes sema\-f\'oricos de tiempo fijo. Esta combinaci\'on incrementa el retraso medio en intersecciones cr\'iticas, agrava las colas en horas pico y eleva las emisiones contaminantes localizadas en torno a las paradas y arranques en l\'inea de detenci\'on. La primera fase del proyecto institucional \cite{ITSv1_2025} construy\'o un esquema de control sema\-f\'orico adaptativo basado en gemelos digitales y microsimulaci\'on con SUMO \cite{Krajzewicz2012SUMO}, capaz de operar bajo el protocolo UNE 135401-4 \cite{UNE135401}. La presente fase propone construir el \emph{modelo digital} que retroalimenta al gemelo con informaci\'on del mundo f\'isico, mediante dos componentes complementarios: (i) un m\'odulo de \textbf{visi\'on por computadora} que detecta, clasifica y cuenta veh\'iculos en tiempo real a partir de c\'amaras urbanas, empleando t\'ecnicas de procesamiento digital de se\~nales e im\'agenes (YOLOv8 / RT-DETR \cite{Redmon2018YOLOv3} acoplados con ByteTrack \cite{Zhang2022ByteTrack}); y (ii) un m\'odulo de \textbf{fusi\'on de datos heterog\'eneos} (Google Traffic / TomTom, registros hist\'oricos del Municipio de Cuenca y EMOV-EP \cite{EMOVEP_2024}) que estima el flujo en intersecciones donde no existen sensores. Las series de conteo resultantes alimentan un controlador adaptativo basado en (i) Webster din\'amico \cite{Webster1958}, (ii) l\'ogica difusa Mamdani con mecanismo \emph{gap-out} \cite{Vargas2025GapFuzzy}, y (iii) aprendizaje por refuerzo profundo (DQN) con funciones de recompensa lineales/cuadr\'aticas/exponenciales \cite{Peralta2025AIPower}, todos ellos validados en co-simulaci\'on SUMO--Python (TraCI). Se evaluar\'a la reducci\'on del retraso medio, longitud de cola, tiempo de viaje y huella de carbono respecto al control de tiempo fijo. El resultado esperado es un prototipo de gemelo digital validado para Cuenca, replicable en otras ciudades del pa\'is, con publicaciones en revistas indexadas Q1--Q2.
+
+\vspace{0.3em}
+\noindent\textbf{Palabras clave:} gemelos digitales, ITS, visi\'on por computadora, fusi\'on de datos, control sema\-f\'orico adaptativo, l\'ogica difusa, aprendizaje por refuerzo, SUMO, emisiones, Cuenca.
+
+% =============================================================
+% INTRODUCCI\'ON
+% =============================================================
+\section{Introducci\'on}
+
+\subsection{Contexto y motivaci\'on}
+
+La calidad del aire constituye un determinante de primer orden de la salud p\'ublica. Seg\'un la Organizaci\'on Panamericana de la Salud (OPS) \cite{OPS_AirQuality}, la exposici\'on cr\'onica a part\'iculas finas (PM$_{2.5}$), \'oxidos de nitr\'ogeno (NO$_x$) y mon\'oxido de carbono (CO) se asocia con un incremento sustancial de enfermedades respiratorias y cardiovasculares. En ciudades de tama\~no intermedio como Cuenca, los niveles de contaminaci\'on se ven amplificados por la baja penetraci\'on de veh\'iculos el\'ectricos, la calidad heterog\'enea de los carburantes, la altitud (\textasciitilde{}2{.}550\,m s.n.m.) y eventos extra\-ordinarios como incendios forestales. Una fracci\'on relevante de estas emisiones se localiza precisamente en las intersecciones se\-mafo\-rizadas, donde los veh\'iculos detienen y reanudan su marcha de forma repetida.
+
+La ciudad de Cuenca presenta intersecciones cr\'iticas operando con semaforizaci\'on de tiempo fijo o por planes preestablecidos (Plan A/B/C), incapaces de responder a las r\'afagas irregulares de tr\'afico provocadas por el clima, eventos masivos, feriados o accidentes. A esto se suma una infraestructura sensorial incompleta o heterog\'enea ---muchas intersecciones carecen de sensores fiables---, generando \emph{puntos ciegos} en cualquier modelo de tr\'afico que se proponga. Existe inter\'es expl\'icito del GAD Municipal de Cuenca y de la Empresa P\'ublica de Movilidad (EMOV-EP) \cite{EMOVEP_2024} en aplicar Sistemas Inteligentes de Transporte (ITS) para reducir tiempos de espera, emisiones contaminantes y consumo de combustible. En la fase previa del proyecto \cite{ITSv1_2025} se construy\'o el motor de microsimulaci\'on en SUMO \cite{Krajzewicz2012SUMO} y el marco conceptual del gemelo digital basado en la norma UNE Tipo M \cite{UNE135401}; resta construir el \textbf{modelo digital} que captura los datos del mundo f\'isico y los inyecta en el gemelo en tiempo real.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=1.0,every node/.style={font=\scriptsize}]
+\foreach \ang/\val/\lab/\col in {
+  0/28/CO$_2$ (28\%)/blue!50,
+  100/19/NO$_x$ (19\%)/orange!70,
+  168/31/PM$_{2.5}$ (31\%)/yellow!70!black,
+  280/6/HC (6\%)/green!50!black,
+  302/16/CO (16\%)/red!50}{
+  \pgfmathsetmacro{\nextang}{\ang+\val*3.6}
+  \fill[\col,opacity=0.85] (0,0) -- (\ang:1.8) arc (\ang:\nextang:1.8) -- cycle;
+}
+\node[anchor=west] at (2.2,1.3) {\textcolor{blue!50}{$\blacksquare$} CO$_2$ --- 28\%};
+\node[anchor=west] at (2.2,0.8) {\textcolor{orange!70}{$\blacksquare$} NO$_x$ --- 19\%};
+\node[anchor=west] at (2.2,0.3) {\textcolor{yellow!70!black}{$\blacksquare$} PM$_{2.5}$ --- 31\%};
+\node[anchor=west] at (2.2,-0.2) {\textcolor{green!50!black}{$\blacksquare$} HC --- 6\%};
+\node[anchor=west] at (2.2,-0.7) {\textcolor{red!50}{$\blacksquare$} CO --- 16\%};
+\end{tikzpicture}
+\caption{Distribuci\'on relativa de los principales contaminantes asociados al tr\'afico vehicular en zonas urbanas. Fuente: adaptado de inventarios de emisiones reportados en \cite{TrippBarba2023Comparison} y registros municipales \cite{EMOVEP_2024}.}
+\label{fig:contaminantes}
+\end{figure}
+
+\subsection{Estado del arte}
+
+\subsubsection{Conteo vehicular y visi\'on por computadora en ITS}
+
+Los detectores monoetapa modernos (YOLOv5--v8, YOLO-NAS y RT-DETR) ofrecen alta precisi\'on con latencia inferior a 30\,ms en GPU \emph{edge} (NVIDIA Jetson Orin Nano), siendo aptos para conteo en tiempo real \cite{Redmon2018YOLOv3}. Los algoritmos de seguimiento multi-objeto (DeepSORT \cite{Wojke2017DeepSORT}, ByteTrack \cite{Zhang2022ByteTrack} y BoT-SORT) permiten preservar la identidad del veh\'iculo entre fotogramas, condici\'on necesaria para conteo bidireccional sin doble conteo. Trabajos recientes desarrollados en colaboraci\'on con la Universidad de Cuenca y la Universitat Polit\`ecnica de Catalunya \cite{Peralta2025AIPower} muestran que el control sema\-f\'orico basado en IA con datos de c\'amara puede reducir el tiempo de espera vehicular hasta en un 50\,\% en horas pico, sin necesidad de compartir datos sensibles del veh\'iculo. Persisten retos abiertos en oclusi\'on, escenas nocturnas, iluminaci\'on variable y categor\'ias minoritarias (motos, taxis y triciclos), particularmente relevantes en el caso cuencano.
+
+\subsubsection{Fusi\'on de datos en redes urbanas}
+
+La fusi\'on a nivel de \emph{datos} (raw), \emph{caracter\'isticas} y \emph{decisi\'on} permite combinar fuentes heterog\'eneas: c\'amaras, GPS flotante (FCD), bucles inductivos, APIs comerciales (Google/TomTom) y datos hist\'oricos. M\'etodos cl\'asicos como el filtro de Kalman extendido y de part\'iculas conviven hoy con redes neuronales gr\'aficas espacio-temporales (STGCN, DCRNN, GraphWaveNet) \cite{Zheng2024STGNN} y aprendizaje federado \cite{VelaRomo2026FL,BazanGuillen2025RUTGeFL}. Las APIs comerciales (Google Maps Traffic, TomTom Move, HERE) entregan flujos agregados con latencia de minutos, \'utiles como \emph{prior} o referencia en zonas sin c\'amara. Generadores realistas de demanda como RUTGe \cite{BazanGuillen2025RUTGe} y los estudios comparativos de generadores en SUMO \cite{Bautista2021SUMO,Urquiza2019TrafficGen} muestran c\'omo producir tr\'afico SUMO desde datos heterog\'eneos preservando los patrones origen-destino observados en el campo.
+
+\subsubsection{Control sema\-f\'orico adaptativo e inteligente}
+
+El esquema cl\'asico de Webster \cite{Webster1958} y MAXBAND constituyen las l\'ineas base anal\'iticas; sistemas industriales como SCATS, SCOOT y MOVA son los referentes adaptativos cl\'asicos. M\'as recientemente:
+
+\begin{itemize}[leftmargin=1.5em,topsep=2pt,itemsep=2pt]
+  \item \textbf{Controladores difusos.} Vargas \emph{et al.}~\cite{Vargas2025GapFuzzy} proponen \emph{Gap-Fuzzy}, un controlador h\'ibrido que combina un n\'ucleo de inferencia Mamdani (con cinco funciones de pertenencia equiespaciadas para cola y tasa de arribo) con un mecanismo \emph{gap-out} que termina anticipadamente la fase verde si la cola permanece vac\'ia durante $T_{\text{gap}}=2$\,s y la fase ha durado al menos $T_{\min}=2$\,s. Validado sobre la red de Cuenca (\textasciitilde{}114\,km$^2$, 361 sistemas sema\-f\'oricos) en cuatro reg\'imenes de demanda con $N=10$ r\'eplicas Monte Carlo, reduce el tiempo de espera entre 60--75\,\% frente a tiempo fijo y entre 19--30\,\% frente al actuated controller de SUMO en demanda baja-media; las emisiones de CO$_2$ se reducen entre 6\,\% y 27\,\% seg\'un el escenario.
+  \item \textbf{Aprendizaje por refuerzo profundo.} Peralta \emph{et al.}~\cite{Peralta2025AIPower} formulan un controlador basado en DQN con espacio de estados conformado \'unicamente por datos de la infraestructura urbana (no sensibles): configuraciones de los grupos sema\-f\'oricos, longitudes de cola, tiempos de espera acumulados y emisiones de CO$_2$ en la l\'inea de detenci\'on. Eval\'uan tres modelos de recompensa ---lineal, cuadr\'atico y exponencial--- normalizados por la suma de pesos (Ec.~\ref{eq:reward_lin}-\ref{eq:reward_exp})---,  encontrando que la recompensa lineal converge a partir del cuarto episodio mientras que la exponencial requiere m\'as de 35 episodios. En escenarios de demanda alta el sistema reduce el tiempo de espera en hasta 50\,\%.
+  \item \textbf{Trabajos previos del grupo Cuenca-UPC.} Bautista \emph{et al.}~\cite{Bautista2022Privacy} introducen un sistema de control de emisiones consciente de la privacidad para intersecciones se\-mafo\-rizadas; Tripp-Barba \emph{et al.}~\cite{TrippBarba2023Comparison} comparan estrategias completas de control de emisiones para ciudades inteligentes; y Vela Romo \emph{et al.}~\cite{VelaRomo2026FL} proponen una metodolog\'ia de adaptaci\'on de aplicaciones ITS centralizadas a aprendizaje federado jer\'arquico (DT$+$HFL y TFL-CNN), \'util para escalar el sistema propuesto a otras ciudades sin centralizar datos sensibles.
+\end{itemize}
+
+La co-simulaci\'on SUMO $+$ TraCI/Libsumo es el est\'andar de facto para evaluar pol\'iticas antes del despliegue real \cite{Krajzewicz2012SUMO}; las emisiones se estiman habitualmente con los modelos HBEFA 3.1 \cite{HBEFA2009} o PHEMlight integrados en SUMO.
+
+\subsubsection{Vac\'io de investigaci\'on}
+
+La literatura aborda por separado: (a) conteo por visi\'on por computadora, (b) fusi\'on de datos urbanos y (c) control sema\-f\'orico operativo. Pocos trabajos integran las tres capas en un \emph{gemelo digital} operativo, y casi ninguno se contextualiza en ciudades intermedias andinas con flota mixta (autos, motos, buses, taxis), pendientes pronunciadas y sensorizaci\'on parcial. Adicionalmente, los benchmarks reportados en la literatura federada para ITS rara vez ejecutan comparaciones controladas \emph{architecture-to-architecture} \cite{VelaRomo2026FL}, limitaci\'on que el presente proyecto contribuye a cerrar al instrumentar el gemelo en una ciudad real.
+
+\subsection{Pregunta de investigaci\'on}
+
+\noindent$\bullet$ \textbf{Pregunta principal.} \emph{¿En qu\'e medida un modelo digital basado en visi\'on por computadora y fusi\'on de datos heterog\'eneos puede alimentar a un gemelo digital de movilidad para optimizar el control sema\-f\'orico adaptativo en intersecciones cr\'iticas de Cuenca, reduciendo el \'indice de retraso vehicular y la huella de carbono frente al control de tiempo fijo?}
+
+\noindent$\bullet$ \textbf{Sub-preguntas.}
+\begin{itemize}[leftmargin=1.5em,topsep=2pt,itemsep=2pt]
+\item ¿Qu\'e arquitectura de detecci\'on--seguimiento (YOLOv8/RT-DETR $+$ ByteTrack/BoT-SORT) ofrece el mejor compromiso precisi\'on--latencia en escenas con flota mixta cuencana, ejecutada sobre un dispositivo \emph{edge} de bajo costo?
+\item ¿Qu\'e estrategia de fusi\'on de datos (Kalman extendido vs.\ STGCN/DCRNN vs.\ aprendizaje federado) imputa con menor error el flujo de intersecciones sin c\'amara, dada la sensorizaci\'on parcial de Cuenca?
+\item ¿Cu\'al de los tres controladores propuestos (Webster din\'amico, Gap-Fuzzy y DQN) ofrece la mejor relaci\'on entre reducci\'on de retraso y reducci\'on de emisiones bajo los reg\'imenes de demanda observados (valle, pico, evento masivo, lluvia)?
+\end{itemize}
+
+% =============================================================
+% OBJETIVOS
+% =============================================================
+\section{Objetivos}
+
+\subsection{Objetivo General}
+
+Desarrollar un \textbf{modelo digital de tr\'afico para la ciudad de Cuenca}, basado en visi\'on por computadora y fusi\'on de datos heterog\'eneos, que alimente un gemelo digital de movilidad y permita optimizar el control sema\-f\'orico adaptativo en intersecciones cr\'iticas, reduciendo el retraso vehicular y la huella de carbono respecto al control de tiempo fijo actualmente en operaci\'on.
+
+\subsection{Objetivos Espec\'ificos}
+\begin{itemize}[leftmargin=2.0em,topsep=2pt,itemsep=2pt]
+\item[\OEsp{1}.] Revisar el estado del arte sobre visi\'on por computadora aplicada al conteo vehicular, fusi\'on de datos en ITS y control sema\-f\'orico adaptativo en ciudades intermedias.
+\item[\OEsp{2}.] Dise\~nar e implementar un m\'odulo de visi\'on por computadora para detecci\'on, clasificaci\'on y conteo de veh\'iculos en tiempo real en intersecciones seleccionadas de Cuenca, usando c\'amaras de videovigilancia municipal o c\'amaras IP propias.
+\item[\OEsp{3}.] Dise\~nar un esquema de fusi\'on de datos heterog\'eneos (visi\'on $+$ Google Traffic/TomTom $+$ datos hist\'oricos del Municipio/EMOV-EP) para estimar el flujo en intersecciones sin sensorizaci\'on directa.
+\item[\OEsp{4}.] Integrar las series de conteo en un controlador sema\-f\'orico adaptativo (Webster din\'amico, \emph{fuzzy} y/o aprendizaje por refuerzo) y validarlo en co-simulaci\'on con SUMO/TraCI.
+\item[\OEsp{5}.] Evaluar el desempe\~no del sistema en t\'erminos de retraso medio, longitud de cola, tiempo de viaje, consumo de combustible y emisiones de CO$_2$ y NO$_x$.
+\item[\OEsp{6}.] Difundir los resultados en al menos una revista indexada Q1/Q2 y una conferencia internacional.
+\end{itemize}
+
+% =============================================================
+% MATERIALES Y M\'ETODOS
+% =============================================================
+\section{Materiales y M\'etodos}
+
+La metodolog\'ia se organiza en seis fases articuladas con los objetivos espec\'ificos. El enfoque es experimental, basado en datos reales de Cuenca y validaci\'on por microsimulaci\'on. La Figura~\ref{fig:flujo} resume el flujo metodol\'ogico.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=0.75cm and 0.55cm,
+  every node/.style={font=\scriptsize},
+  block/.style={rectangle,draw,rounded corners=2pt,minimum height=0.9cm,minimum width=2.0cm,align=center,fill=blue!5},
+  arrow/.style={-{Latex[length=2.2mm]},thick}
+]
+\node[block,fill=violet!10] (sa) {Estado\\del arte};
+\node[block,fill=green!10,right=of sa] (cv) {Visi\'on por\\computadora};
+\node[block,fill=orange!10,right=of cv] (fd) {Fusi\'on de\\datos};
+\node[block,fill=red!10,right=of fd] (ctrl) {Control\\sema\-f\'orico};
+\node[block,fill=yellow!15,right=of ctrl] (sumo) {Validaci\'on\\SUMO};
+\node[block,fill=cyan!10,right=of sumo] (rep) {Reporte y\\publicaci\'on};
+\draw[arrow] (sa) -- (cv);
+\draw[arrow] (cv) -- (fd);
+\draw[arrow] (fd) -- (ctrl);
+\draw[arrow] (ctrl) -- (sumo);
+\draw[arrow] (sumo) -- (rep);
+\draw[arrow,dashed,bend left=22] (sumo) to node[above]{Iteraci\'on \emph{digital twin}} (ctrl);
+\end{tikzpicture}
+\caption{Flujo metodol\'ogico del proyecto. La iteraci\'on SUMO~$\to$~Control representa el ciclo de retro\-alimentaci\'on del gemelo digital.}
+\label{fig:flujo}
+\end{figure}
+
+\subsection{Fase 1 --- Revisi\'on del estado del arte (\OEsp{1})}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item Revisi\'on sistem\'atica (PRISMA simplificado) en IEEE Xplore, Scopus, ACM Digital Library y Web of Science, con cobertura desde 2018.
+\item Cadenas de b\'usqueda: \emph{traffic counting + computer vision}, \emph{data fusion + ITS}, \emph{adaptive signal control + reinforcement learning}, \emph{digital twin + urban mobility}, \emph{federated learning + intelligent transportation}.
+\item Clasificaci\'on por: tipo de sensor, t\'ecnica de fusi\'on, m\'etricas reportadas y ciudad de aplicaci\'on, siguiendo el esquema \emph{system vs.\ model} propuesto en \cite{VelaRomo2026FL}.
+\item Producto: matriz comparativa y secci\'on de \emph{related work} del \emph{paper}.
+\end{itemize}
+
+\subsection{Fase 2 --- Visi\'on por computadora para conteo vehicular (\OEsp{2})}
+
+\subsubsection{Adquisici\'on de datos}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item Selecci\'on de 3--5 intersecciones cr\'iticas (p.\,ej.\ Av.\ de las Am\'ericas $\times$ Orde\~nez Lasso, Huayna C\'apac $\times$ Gran Colombia, Redondel del Vergel) en coordinaci\'on con EMOV-EP / GAD Cuenca.
+\item Fuentes: c\'amaras de videovigilancia municipal (gestionar convenio) o c\'amaras IP propias (RTSP, 1080p, 25--30\,fps).
+\item Construcci\'on de un \emph{dataset} propio (\textbf{Cuenca-ITS}) con anotaci\'on manual asistida (Roboflow, CVAT) por clase: auto, taxi, moto, bus, cami\'on. Meta de $\geq 5{.}000$ \emph{frames} anotados.
+\end{itemize}
+
+\subsubsection{Preprocesamiento (procesamiento digital de se\~nales e im\'agenes)}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item Normalizaci\'on de iluminaci\'on (CLAHE, correcci\'on gamma).
+\item Filtrado espacial y temporal: reducci\'on de ruido (Wiener, NLM) y desentrelazado para v\'ideo \emph{legacy}.
+\item Calibraci\'on c\'amara--mundo (homograf\'ia) para conteo y velocidad por carril; m\'ascaras de regiones de inter\'es (ROI) y l\'ineas virtuales de conteo.
+\end{itemize}
+
+\subsubsection{Detecci\'on y seguimiento}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item Detecci\'on: comparaci\'on de YOLOv8s/m, YOLO-NAS y RT-DETR \cite{Redmon2018YOLOv3}; \emph{fine-tuning} con el \emph{dataset} Cuenca-ITS.
+\item Seguimiento: ByteTrack \cite{Zhang2022ByteTrack} o BoT-SORT para asociaci\'on robusta bajo oclusi\'on; comparaci\'on con DeepSORT \cite{Wojke2017DeepSORT}.
+\item Despliegue \emph{edge}: NVIDIA Jetson Orin Nano (8\,GB) o servidor con GPU; conversi\'on a TensorRT/ONNX para inferencia $<30$\,ms/frame.
+\item M\'etricas: mAP@0.5, MOTA, IDF1 y error porcentual de conteo (CPE) por hora-intersecci\'on.
+\end{itemize}
+
+\subsubsection{Salida del m\'odulo}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item Series temporales por intersecci\'on y movimiento: $q(t)$ en veh/min, $q_c(t)$ por clase, ocupaci\'on estimada y matriz origen--destino local.
+\item Publicaci\'on del flujo en MQTT/Kafka hacia el m\'odulo de fusi\'on.
+\end{itemize}
+
+\subsection{Fase 3 --- Fusi\'on de datos heterog\'eneos (\OEsp{3})}
+
+\subsubsection{Fuentes de datos}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item Visi\'on por computadora (Fase 2): alta precisi\'on local.
+\item Google Maps Traffic API y/o TomTom Move: cobertura amplia, granularidad de segmento, latencia de minutos.
+\item Datos hist\'oricos del Municipio de Cuenca / EMOV-EP \cite{EMOVEP_2024}: aforos manuales, encuestas O--D, planes sema\-f\'oricos vigentes.
+\item Datos contextuales: clima (INAMHI), calendario de eventos municipales, GPS de buses/taxis si est\'a disponible.
+\end{itemize}
+
+\subsubsection{Arquitectura de fusi\'on}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item \emph{Pipeline} ETL para homogeneizar resoluci\'on temporal (1\,min, 5\,min) y espacial (segmento, intersecci\'on).
+\item \textbf{Nivel 1 ---} fusi\'on a nivel de caracter\'isticas: $\mathbf{x}_i = [q_{cv}, v_{google}, q_{hist}, hora, dia, clima]$.
+\item \textbf{Nivel 2 ---} estimaci\'on del flujo: comparaci\'on entre filtro de Kalman extendido y modelos espacio-temporales (LSTM, GRU, STGCN, DCRNN) \cite{Zheng2024STGNN}.
+\item Imputaci\'on en intersecciones sin c\'amara: regresi\'on con vecinos espaciales $+$ \emph{prior} hist\'orico (\emph{kriging} temporal).
+\item Validaci\'on cruzada espacial: dejar 1 intersecci\'on fuera y predecir su flujo solo con vecinos $+$ Google.
+\item Variante federada (opcional): adopci\'on de un esquema TFL-CNN o DT$+$HFL \cite{VelaRomo2026FL,Zhou2021TFLCNN,Gupta2023DTHFL} para escalar a otras ciudades sin centralizar datos sensibles.
+\end{itemize}
+
+\subsubsection{M\'etricas de calidad}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item MAE, RMSE y MAPE del flujo estimado contra el \emph{ground-truth} de visi\'on por computadora.
+\item Latencia \emph{end-to-end} (captura $\to$ estimaci\'on) y disponibilidad.
+\end{itemize}
+
+\subsection{Fase 4 --- Control sema\-f\'orico inteligente (\OEsp{4})}
+
+\subsubsection{Linea base y controladores propuestos}
+
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item \textbf{L\'inea base.} Control de tiempo fijo seg\'un el plan vigente del regulador (UNE 135401-4 \cite{UNE135401}); para cada intersecci\'on de estudio se replicar\'a el ciclo de 90\,s con 42\,s de verde, 6\,s de \'ambar y 42\,s de rojo, conforme la regulaci\'on municipal y siguiendo la pr\'actica de \cite{Vargas2025GapFuzzy}.
+\item \textbf{Controlador (a) Webster din\'amico.} El verde efectivo se calcula como $g_i = (y_i / Y) \cdot (C - L)$, donde $y_i$ es el grado de saturaci\'on de la fase $i$, $Y = \sum y_i$, $C$ es el tiempo de ciclo y $L$ las p\'erdidas, recalculado cada 60\,s con el flujo fusionado de la Fase~3.
+\item \textbf{Controlador (b) Gap-Fuzzy.} Inferencia Mamdani con dos entradas (cola y tasa de arribo) y cinco funciones de pertenencia equiespaciadas por variable, base de 25 reglas y defuzzificaci\'on por centroide en el rango $[15, 36]$\,s, complementada por un mecanismo \emph{gap-out} con $T_{\text{gap}} = 2$\,s y $T_{\min} = 2$\,s, siguiendo \cite{Vargas2025GapFuzzy}. Las reglas se ajustar\'an mediante \emph{simulated annealing} sobre escenarios de demanda media.
+\item \textbf{Controlador (c) Aprendizaje por refuerzo (DQN).} Implementaci\'on inspirada en \cite{Peralta2025AIPower} con un espacio de estados de seis caracter\'isticas (configuraci\'on de fase, longitud de cola por carril, tiempo acumulado, emisiones de CO$_2$ en l\'inea de detenci\'on); red densa $6 \to 256 \to 256 \to 4$ con activaci\'on ReLU; pol\'itica $\epsilon$-greedy con decaimiento $5\times10^{-4}$ hasta $\epsilon_{\min}=0.05$, factor de descuento $\gamma=0.99$ y replay buffer de $10^5$ transiciones. Se evaluar\'an tres recompensas:
+\begin{align}
+r^{lin}     &= \omega_1 \!\sum_{i=1}^{N}\! wt_i + \omega_2 \!\sum_{i=1}^{N}\! ql_i + \omega_3 \!\sum_{i=1}^{N}\! te_i, \label{eq:reward_lin}\\
+r^{quad}    &= \omega_1 \, WT^2 + \omega_2 \, QL^2 + \omega_3 \, TE^2, \label{eq:reward_quad}\\
+r^{exp}     &= \omega_1 \exp\!\left(\tfrac{WT}{\overline{|WT|}}\right) + \omega_2 \exp\!\left(\tfrac{QL}{\overline{|QL|}}\right) + \omega_3 \exp\!\left(\tfrac{TE}{\overline{|TE|}}\right), \label{eq:reward_exp}
+\end{align}
+con $\sum_k \omega_k = 1$.
+\item \textbf{Coordinaci\'on.} Ola verde adaptativa entre intersecciones contiguas usando el estado fusionado de la red (extensi\'on opcional con PPO multi-agente).
+\item \textbf{Interfaz al regulador real.} Capa de adaptaci\'on a UNE Tipo M para futura implementaci\'on; en simulaci\'on se controla directamente v\'ia TraCI.
+\end{itemize}
+
+\subsubsection{Algoritmo de control DQN}
+
+\begin{figure}[H]
+\centering
+\fbox{%
+\begin{minipage}{0.94\textwidth}
+\small
+\textbf{Algoritmo 1.} Control sema\-f\'orico DQN --- adaptado de \cite{Peralta2025AIPower}\\[0.3em]
+\hrule
+\vspace{0.4em}
+\textbf{Entrada:} lecturas SUMO--TraCI; pesos $\omega_1,\omega_2,\omega_3$\\
+\textbf{Salida:} pol\'itica $\pi^\star$ que minimiza tiempo de espera y emisiones\\[0.3em]
+\hrule
+\vspace{0.4em}
+\hspace*{0.5em}1. Inicializar par\'ametros DQN, red \emph{target} y replay buffer $\mathcal{D}$\\
+\hspace*{0.5em}2. \textbf{Para} cada episodio $e = 1, \ldots, E$ \textbf{hacer}\\
+\hspace*{1.7em}3.\ \ \ Inicializar escenario SUMO; $s_0 \gets$ estado inicial\\
+\hspace*{1.7em}4.\ \ \ \textbf{Mientras} no fin de episodio \textbf{hacer}\\
+\hspace*{2.9em}5.\ \ \ \ \ \ Avanzar un paso de simulaci\'on; decrementar contador de fase\\
+\hspace*{2.9em}6.\ \ \ \ \ \ Recolectar estado $s_t$ (cola, tiempo de espera, CO$_2$, fase)\\
+\hspace*{2.9em}7.\ \ \ \ \ \ Calcular recompensa $r_t$ (Ec.~\ref{eq:reward_lin}, \ref{eq:reward_quad} \'o \ref{eq:reward_exp})\\
+\hspace*{2.9em}8.\ \ \ \ \ \ Almacenar $(s_t, a_t, r_t, s_{t+1})$ en $\mathcal{D}$\\
+\hspace*{2.9em}9.\ \ \ \ \ \ Seleccionar $a_{t+1} \sim \epsilon$-\emph{greedy} y aplicar nueva fase\\
+\hspace*{2.7em}10.\ \ \ \ \ Muestrear minilote y actualizar red principal por descenso de gradiente\\
+\hspace*{1.7em}11.\ \ \textbf{fin Mientras}\\
+\hspace*{1.7em}12.\ \ Cada $K$ episodios: actualizar red \emph{target} con pesos de la principal\\
+\hspace*{0.4em}13.\ \textbf{fin Para}
+\end{minipage}}
+\label{alg:dqn}
+\end{figure}
+
+\subsection{Fase 5 --- Validaci\'on con SUMO (\OEsp{5})}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item Modelo SUMO de Cuenca heredado de la fase ITS\_v1 \cite{ITSv1_2025}, refinado con la red real (OSM \cite{OSM_Cuenca} $+$ ajustes manuales).
+\item Demanda generada con RUTGe \cite{BazanGuillen2025RUTGe} y/o DUAROUTER, calibrada con los conteos fusionados \cite{Bautista2021SUMO,Urquiza2019TrafficGen}.
+\item Co-simulaci\'on Python--SUMO v\'ia TraCI/Libsumo; el controlador inteligente recibe las series de la Fase~3 como si vinieran del campo (modo \emph{digital twin}).
+\item \textbf{Escenarios.} Cuatro reg\'imenes calibrados con un volumen-capacidad objetivo $\phi = v/c$ (siguiendo \cite{Vargas2025GapFuzzy}): bajo ($\phi\!\approx\!0.165$), medio ($\phi\!\approx\!0.325$), alto ($\phi\!\approx\!0.620$) y muy alto ($\phi\!\approx\!0.780$); m\'as escenarios contextuales: hora pico AM, hora pico PM, valle, evento masivo y lluvia.
+\item \textbf{M\'etricas.} Retraso medio (s/veh), longitud de cola (m), tiempo de viaje (s), n\'umero de paradas, consumo (HBEFA \cite{HBEFA2009} / PHEMlight) y emisiones de CO$_2$, NO$_x$ y PM.
+\item \textbf{Pruebas estad\'isticas.} 30 r\'eplicas con semillas distintas; an\'alisis con intervalos de confianza al 95\,\%; ANOVA $+$ post-hoc Tukey para comparar pol\'iticas; en presencia de no normalidad se usar\'a Kruskal--Wallis.
+\end{itemize}
+
+\subsection{Fase 6 --- Difusi\'on y reporte de resultados (\OEsp{6})}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item Redacci\'on de la tesis (formato Universidad de Cuenca).
+\item Art\'iculo cient\'ifico (Q1/Q2) y sumisi\'on a conferencia (VTC, VEHITS o MSWiM).
+\item Repositorio reproducible (GitHub) con \emph{datasets} anonimizados, c\'odigo y archivos SUMO.
+\item Socializaci\'on con EMOV-EP y GAD Cuenca para transferencia tecnol\'ogica.
+\end{itemize}
+
+\subsection{Secuencia de actividades}
+
+La Tabla~\ref{tab:secuencia} resume las actividades operativas, mapeadas a cada fase y objetivo espec\'ifico.
+
+\begin{table}[H]
+\caption{Secuencia de actividades para la realizaci\'on del proyecto.}
+\label{tab:secuencia}
+\centering
+\small
+\begin{tabular}{@{}clll@{}}
+\toprule
+\textbf{Fase} & \textbf{OE} & \textbf{ID} & \textbf{Actividad} \\
+\midrule
+1 & OE1 & Act.\,1.1 & Revisi\'on sistem\'atica de literatura (CV, fusi\'on, control). \\
+1 & OE1 & Act.\,1.2 & Matriz comparativa y redacci\'on del estado del arte. \\
+2 & OE2 & Act.\,2.1 & Selecci\'on de intersecciones y convenio EMOV-EP. \\
+2 & OE2 & Act.\,2.2 & Adquisici\'on de v\'ideo y construcci\'on del \emph{dataset} Cuenca-ITS. \\
+2 & OE2 & Act.\,2.3 & Entrenamiento y comparaci\'on de detectores (YOLOv8 / RT-DETR). \\
+2 & OE2 & Act.\,2.4 & Implementaci\'on de seguimiento y conteo en \emph{edge}. \\
+3 & OE3 & Act.\,3.1 & Conexi\'on a Google/TomTom y estructuraci\'on de datos hist\'oricos. \\
+3 & OE3 & Act.\,3.2 & \emph{Pipeline} ETL y dise\~no de la arquitectura de fusi\'on. \\
+3 & OE3 & Act.\,3.3 & Implementaci\'on y validaci\'on del modelo de fusi\'on. \\
+4 & OE4 & Act.\,4.1 & Implementaci\'on de Webster din\'amico, \emph{Gap-Fuzzy} y DQN. \\
+4 & OE4 & Act.\,4.2 & Coordinaci\'on inter-intersecciones (ola verde adaptativa). \\
+5 & OE5 & Act.\,5.1 & Refinamiento del modelo SUMO de Cuenca. \\
+5 & OE5 & Act.\,5.2 & Co-simulaci\'on SUMO--TraCI y experimentos. \\
+5 & OE5 & Act.\,5.3 & An\'alisis estad\'istico de resultados. \\
+6 & OE6 & Act.\,6.1 & Redacci\'on de tesis y art\'iculo. \\
+6 & OE6 & Act.\,6.2 & Sumisi\'on a revista y conferencia. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================
+% RECURSOS DISPONIBLES
+% =============================================================
+\section{Recursos Disponibles}
+
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item \textbf{Servidor remoto de altas prestaciones} (DEET, Universidad de Cuenca): procesador AMD EPYC 7702P de 64 n\'ucleos a 2\,GHz y 128\,GB de RAM, para tareas de alto c\'omputo, procesamiento de datos y virtualizaci\'on.
+\item \textbf{GPU} para entrenamiento (NVIDIA RTX 30/40 series o A100 si est\'a disponible).
+\item \textbf{Dispositivo \emph{edge}} NVIDIA Jetson Orin Nano (8\,GB) para inferencia en intersecci\'on.
+\item \textbf{Software:} SUMO 1.20+, Python 3.11, PyTorch, Ultralytics YOLO, OpenCV, ROS\,2 (opcional), TraCI/Libsumo, MATLAB (Fuzzy Toolbox).
+\item \textbf{APIs:} Google Maps Platform (Distance Matrix / Roads), TomTom Move (cuenta acad\'emica).
+\item \textbf{Datos:} convenio en gesti\'on con EMOV-EP / GAD Cuenca para acceso a c\'amaras y aforos hist\'oricos.
+\item \textbf{Repositorio} Git institucional y almacenamiento en la nube (Google Drive / OneDrive UCuenca).
+\item \textbf{Equipo humano:} estudiante, director y co-director; participaci\'on de tesistas de pregrado en tareas de etiquetado.
+\end{itemize}
+
+% =============================================================
+% CRONOGRAMA
+% =============================================================
+\section{Cronograma}
+
+El cronograma tentativo se desarrolla en 12 meses, organizado por trimestres (Q1--Q4) seg\'un la Tabla~\ref{tab:cronograma}.
+
+\begin{table}[H]
+\caption{Cronograma del proyecto (X $=$ trimestre activo).}
+\label{tab:cronograma}
+\centering
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Actividad} & \textbf{Q1} & \textbf{Q2} & \textbf{Q3} & \textbf{Q4} \\
+\midrule
+Act.\,1.1--1.2 \quad Estado del arte                  & X & X &   &   \\
+Act.\,2.1 \quad Convenio $+$ selecci\'on              & X &   &   &   \\
+Act.\,2.2 \quad \emph{Dataset} Cuenca-ITS             & X & X &   &   \\
+Act.\,2.3--2.4 \quad Detector $+$ \emph{tracker}      &   & X & X &   \\
+Act.\,3.1--3.3 \quad Fusi\'on de datos                &   & X & X &   \\
+Act.\,4.1--4.2 \quad Control adaptativo               &   &   & X & X \\
+Act.\,5.1--5.3 \quad Validaci\'on SUMO                &   &   & X & X \\
+Act.\,6.1--6.2 \quad Tesis y art\'iculo               &   &   & X & X \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================
+% RESULTADOS ESPERADOS
+% =============================================================
+\section{Resultados Esperados}
+
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item \emph{Dataset} \textbf{Cuenca-ITS} publicado con al menos 5{.}000 \emph{frames} anotados (auto, taxi, moto, bus, cami\'on).
+\item \emph{Pipeline} de visi\'on por computadora con error de conteo (CPE) $\leq 5\,\%$ en hora pico y latencia de inferencia $<30$\,ms/frame en \emph{edge}.
+\item Modelo de fusi\'on de datos con MAPE $\leq 15\,\%$ en intersecciones sin c\'amara, evaluado por validaci\'on cruzada espacial.
+\item Reducci\'on del retraso medio $\geq 20\,\%$ y de las emisiones de CO$_2$ $\geq 10\,\%$ frente al control de tiempo fijo, en consistencia con los rangos reportados por \cite{Vargas2025GapFuzzy} y \cite{Peralta2025AIPower}.
+\item Comparaci\'on cuantitativa de tres controladores (Webster din\'amico, Gap-Fuzzy y DQN) bajo cuatro reg\'imenes de demanda y cinco escenarios contextuales.
+\item Un art\'iculo Q1/Q2 enviado y al menos una ponencia en conferencia internacional.
+\item Prototipo de gemelo digital documentado y replicable en otras ciudades intermedias del pa\'is.
+\end{itemize}
+
+% =============================================================
+% RIESGOS Y MITIGACIONES
+% =============================================================
+\section{Riesgos y Mitigaciones}
+
+\begin{table}[H]
+\caption{An\'alisis de riesgos del proyecto.}
+\label{tab:riesgos}
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}p{4.6cm}cc X@{}}
+\toprule
+\textbf{Riesgo} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Mitigaci\'on} \\
+\midrule
+No conseguir acceso a c\'amaras municipales            & Media & Alto   & Desplegar c\'amaras IP propias en intersecciones piloto; firmar acuerdo de confidencialidad con EMOV-EP. \\
+Cuotas/l\'imites de Google Traffic API                 & Media & Medio  & Cuenta acad\'emica $+$ cach\'e inteligente; complementar con TomTom Move y \emph{open data} de HERE. \\
+Datos hist\'oricos incompletos                         & Alta  & Medio  & Imputaci\'on con \emph{priors} espacio-temporales (\emph{kriging} temporal); ampliaci\'on de aforos manuales en intersecciones cr\'iticas. \\
+Costo computacional del RL                             & Media & Medio  & Empezar con Webster din\'amico/\emph{Gap-Fuzzy}; usar Libsumo y vectorizaci\'on; entrenamiento por slots temporales (TSSS) seg\'un \cite{Peralta2025AIPower}. \\
+Generalizaci\'on a clases minoritarias (motos)         & Alta  & Medio  & Aumentar muestras nocturnas y de moto-taxis; \emph{data augmentation}; balanceo SMOTE en clasificaciones auxiliares. \\
+Inestabilidad del entrenamiento DQN                    & Media & Medio  & Uso de red \emph{target}, \emph{replay buffer} de $10^5$ transiciones, recompensa lineal como configuraci\'on por defecto. \\
+Latencia de comunicaci\'on \emph{edge}--servidor        & Baja  & Medio  & MQTT/Kafka con QoS 1; conversi\'on a TensorRT/ONNX para inferencia local. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =============================================================
+% DECLARACI\'ON
+% =============================================================
+\section{Declaraci\'on}
+
+Declaro que el tema de la tesis propuesto es de autor\'ia original y no ha sido publicado ni realizado antes.
+
+\vspace{2.0em}
+\begin{center}
+\rule{6cm}{0.4pt}\\[0.3em]
+\textbf{Efrain Adolfo Alvarado Plasencia}\\
+Cuenca, \underline{\hspace{1cm}} de \underline{\hspace{2.5cm}} de 2026
+\end{center}
+
+\vspace{0.6em}
+\noindent\textbf{Equipo Supervisor}
+
+Declaro haber le\'ido y aprobado el tema de tesis propuesto por el estudiante. El tema propuesto est\'a financiado (es decir, existen los recursos disponibles para su ejecuci\'on), est\'a bien formulado y es posible ejecutarlo en el tiempo propuesto.
+
+\vspace{2.0em}
+\begin{center}
+\rule{6cm}{0.4pt}\\[0.3em]
+\textbf{Ph.D.\ Pablo Andr\'es Barbecho Bautista}\\
+Director de Tesis\\
+Cuenca, \underline{\hspace{1cm}} de \underline{\hspace{2.5cm}} de 2026
+\end{center}
+
+% =============================================================
+% REFERENCIAS
+% =============================================================
+\bibliographystyle{ieeetr}
+\bibliography{references}
+
+% =============================================================
+% ANEXOS
+% =============================================================
+\section*{Anexos}
+\addcontentsline{toc}{section}{Anexos}
+
+\noindent\textbf{Pendientes:}
+\begin{itemize}[leftmargin=1.4em,topsep=2pt,itemsep=2pt]
+\item Cartas de auspicio EMOV-EP / GAD Cuenca.
+\item Pre-procesado del \emph{dataset} Cuenca-ITS (muestra de 100 \emph{frames}).
+\item Hojas de aforo hist\'orico (2019--2024).
+\item Diagrama de despliegue del sistema \emph{edge}--\emph{fog}--\emph{cloud}.
+\item Acuerdo de uso responsable de datos con la Direcci\'on de Privacidad de la Universidad de Cuenca.
+\end{itemize}
+
+\end{document}
+
+% ====

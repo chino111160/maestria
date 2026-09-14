@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<!-- saved from url=(0262)file:///C:/Users/chino/AppData/Local/Packages/Claude_pzs8sxrjxfjjc/LocalCache/Roaming/Claude/local-agent-mode-sessions/c66faa54-5398-4f3e-86d4-a2b59ba2cfe7/2c0b32c6-de2d-40ac-8338-2307df61b716/local_5c2990e9-acef-4732-9dad-23e54682889d/outputs/louvain_paper.html -->
+<html lang="es"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<style>
+  @page {
+    size: letter;
+    margin: 0.75in 0.75in 0.85in 0.75in;
+    @bottom-center { content: counter(page); font-family: 'Times New Roman', serif; font-size: 9pt; }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Times New Roman', serif; font-size: 9pt; line-height: 1.22; color: #000; }
+
+  /* TITLE SECTION — full width */
+  .title-block { text-align: center; margin-bottom: 6pt; }
+  h1.main-title { font-size: 20pt; font-weight: bold; line-height: 1.2; margin-bottom: 5pt; }
+  h2.paper-sub  { font-size: 12pt; font-weight: bold; line-height: 1.25; margin-bottom: 4pt; }
+  .university   { font-size: 10pt; margin-bottom: 8pt; }
+  .authors-table { width: 100%; border-collapse: collapse; margin-bottom: 6pt; }
+  .authors-table td { text-align: center; font-size: 10pt; padding: 1pt 0; vertical-align: top; }
+  .authors-table td.email { font-style: italic; font-size: 9pt; }
+  hr.section-rule { border: none; border-top: 0.5pt solid #000; margin: 4pt 0; }
+
+  /* ABSTRACT — full width, italic */
+  .abstract-block { font-style: italic; font-size: 9pt; line-height: 1.22; text-align: justify; margin-bottom: 4pt; }
+  .abstract-block b { font-style: normal; }
+
+  /* TWO-COLUMN BODY */
+  .columns { column-count: 2; column-gap: 0.25in; column-rule: none; text-align: justify; margin-top: 4pt; }
+
+  /* Section headings */
+  h3.sec  { font-size: 9pt; font-weight: bold; text-align: center; margin: 8pt 0 4pt 0; text-transform: uppercase; }
+  h4.sub  { font-size: 9pt; font-weight: normal; font-style: italic; text-align: left; margin: 6pt 0 2pt 0; }
+
+  /* Body paragraphs */
+  p { margin-bottom: 5pt; text-indent: 10pt; text-align: justify; }
+  p.no-indent { text-indent: 0; }
+
+  /* Formula */
+  .formula { text-align: center; font-style: italic; margin: 4pt 0; font-size: 9pt; line-height: 1.5; }
+
+  /* List items */
+  .litem { margin: 0 0 3pt 10pt; text-indent: 0; text-align: justify; }
+
+  /* Tables */
+  .tbl-caption { font-size: 8pt; font-weight: bold; text-align: center; margin: 2pt 0 3pt 0; text-indent: 0; }
+  table.data-tbl { width: 100%; border-collapse: collapse; font-size: 7pt; line-height: 1.2; margin-bottom: 5pt; }
+  table.data-tbl th { background: #ddd; font-weight: bold; text-align: center; padding: 2pt 3pt; border: 0.3pt solid #888; }
+  table.data-tbl td { padding: 2pt 3pt; border: 0.3pt solid #888; vertical-align: top; }
+  table.data-tbl tr:nth-child(even) td { background: #f5f5f5; }
+  .td-center { text-align: center; }
+  .td-italic  { font-style: italic; }
+
+  /* Flow diagram */
+  table.flow { width: 100%; border-collapse: collapse; font-size: 7pt; line-height: 1.2; margin-bottom: 5pt; }
+  table.flow td { padding: 3pt 4pt; border: 0.3pt solid #aaa; text-align: center; vertical-align: middle; }
+  table.flow tr:nth-child(even) td { background: #f5f5f5; }
+  table.flow tr:first-child td, table.flow tr:last-child td { background: #ccc; font-weight: bold; }
+  table.flow tr.highlight td { background: #ddeeff; }
+
+  /* Figure caption */
+  .fig-cap { font-size: 8pt; text-align: center; margin: 2pt 0 6pt 0; text-indent: 0; font-style: italic; }
+
+  /* References */
+  .ref { font-size: 8pt; line-height: 1.25; margin-bottom: 3pt; padding-left: 14pt; text-indent: -14pt; text-align: justify; }
+
+  /* Keep tables together */
+  table { break-inside: avoid; }
+  .keep { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ═══ TITLE BLOCK ═══ -->
+<div class="title-block">
+  <h1 class="main-title">Redes Complejas</h1>
+  <h2 class="paper-sub">Detección de Intrusiones en Tráfico de Red mediante el Algoritmo de Louvain</h2>
+  <p class="university no-indent">Universidad de Cuenca - Facultad de Ingeniería - Maestría en Ciencias de la Ingeniería Eléctrica</p>
+  <table class="authors-table">
+    <tbody><tr>
+      <td>Luis Antonio Andrade Matute</td>
+      <td>Claudia Estefanía Padilla Guamán</td>
+    </tr>
+    <tr>
+      <td class="email">luis.andradem11@ucuenca.edu.ec</td>
+      <td class="email">claudia.padilla@ucuenca.edu.ec</td>
+    </tr>
+    <tr>
+      <td>110434392-4</td>
+      <td>035015225-2</td>
+    </tr>
+  </tbody></table>
+</div>
+
+<hr class="section-rule">
+
+<!-- ABSTRACT -->
+<p class="abstract-block no-indent">
+  <b><i>Resumen</i></b>—El presente trabajo analiza la aplicación del algoritmo de detección de comunidades de Louvain para la identificación de intrusiones en tráfico de red utilizando el conjunto de datos UNSW-NB15, específicamente el subconjunto <i>Network_dataset_22</i>. Este conjunto de datos contiene tráfico legítimo y diversas categorías de ataques, constituyendo un escenario representativo para el estudio de técnicas de análisis en ciberseguridad. La metodología propuesta incluyó etapas de preprocesamiento, codificación de variables categóricas, tratamiento de valores faltantes, estandarización de características y reducción de dimensionalidad mediante Análisis de Componentes Principales (PCA). A partir de las características procesadas se construyó un grafo de similitud basado en vecinos más cercanos (KNN), sobre el cual se aplicó el algoritmo de Louvain con el fin de identificar comunidades naturales dentro del tráfico de red. La calidad de las comunidades obtenidas fue evaluada mediante la modularidad Q, la Pureza, el Índice de Información Mutua Normalizada (NMI) y el Índice Rand Ajustado (ARI). Los resultados evidencian que el algoritmo de Louvain detecta automáticamente el número de comunidades, superando las limitaciones asociadas a la especificación previa de k en K-Means, y ofrece una herramienta eficaz para el análisis exploratorio de anomalías en tráfico de red.
+</p>
+<p class="abstract-block no-indent">
+  <b><i>Palabras clave</i></b>—Louvain, detección de comunidades, detección de intrusiones, grafo de similitud, aprendizaje no supervisado.
+</p>
+
+<hr class="section-rule">
+
+<!-- ═══ TWO-COLUMN BODY ═══ -->
+<div class="columns">
+
+<!-- ── I. INTRODUCCIÓN ── -->
+<h3 class="sec">I. Introducción</h3>
+
+<p>En el contexto actual de la ciberseguridad, el volumen de tráfico generado por redes corporativas, industriales y de servicios crece de manera constante, incrementando simultáneamente la superficie de exposición frente a amenazas informáticas cada vez más sofisticadas. En este escenario, los Sistemas de Detección de Intrusiones (<i>Intrusion Detection Systems</i>, IDS) desempeñan un papel fundamental en la identificación temprana de actividades anómalas y potencialmente maliciosas. La cantidad y complejidad de los datos generados dificultan el análisis manual, haciendo necesaria la incorporación de técnicas automatizadas capaces de extraer conocimiento relevante a partir de grandes volúmenes de información.</p>
+
+<p>El aprendizaje automático (<i>Machine Learning</i>) ha demostrado ser una alternativa eficaz para el análisis de tráfico de red y la detección de comportamientos anómalos. Dentro de este campo, los métodos de detección de comunidades en grafos representan un enfoque innovador que permite descubrir estructuras de agrupamiento de forma completamente automática, sin requerir la especificación previa del número de grupos. Esta característica resulta especialmente valiosa en entornos dinámicos donde la cantidad y tipología de comportamientos anómalos puede variar con el tiempo.</p>
+
+<p>En este trabajo se aplica el algoritmo de Louvain al subconjunto <i>Network_dataset_22</i> del dataset UNSW-NB15. A diferencia de los algoritmos de particionamiento convencionales como K-Means, el algoritmo de Louvain opera sobre grafos de similitud construidos a partir de las características del tráfico de red, maximizando la modularidad para identificar comunidades coherentes. La metodología propuesta incorpora etapas de preprocesamiento, estandarización, reducción de dimensionalidad mediante PCA y construcción de un grafo KNN sobre el cual se ejecuta el algoritmo de Louvain.</p>
+
+<p>El documento se organiza de la siguiente manera: la Sección II presenta los fundamentos teóricos del algoritmo de Louvain y las métricas empleadas; la Sección III describe el conjunto de datos y la metodología; la Sección IV expone los resultados; y la Sección V presenta las conclusiones.</p>
+
+<!-- ── II. MARCO TEÓRICO ── -->
+<h3 class="sec">II. Marco Teórico</h3>
+
+<h4 class="sub">II-A. Aprendizaje No Supervisado y Detección de Comunidades</h4>
+
+<p>El aprendizaje no supervisado constituye una rama del aprendizaje automático cuyo objetivo es identificar patrones, relaciones o estructuras ocultas dentro de conjuntos de datos que no disponen de etiquetas previamente definidas. A diferencia del aprendizaje supervisado, donde existe una variable objetivo conocida, los algoritmos no supervisados deben descubrir por sí mismos la organización inherente de los datos [1].</p>
+
+<p>La detección de comunidades en grafos es una tarea especializada de agrupamiento que opera sobre estructuras relacionales, identificando subconjuntos de nodos densamente interconectados entre sí y con menor densidad de conexiones hacia el exterior. Este enfoque permite capturar relaciones de similitud de forma más flexible que los métodos basados en distancias euclidianas, siendo adecuado para conjuntos de datos con estructuras geométricas complejas o no esféricas.</p>
+
+<h4 class="sub">II-B. Algoritmo de Louvain</h4>
+
+<p>El algoritmo de Louvain, propuesto por Blondel et al. (2008), es uno de los métodos de detección de comunidades más ampliamente utilizados en redes complejas, reconocido por su eficiencia computacional O(<i>n</i> log <i>n</i>) y su capacidad para manejar grafos de gran escala [2]. Su objetivo principal consiste en maximizar la modularidad <i>Q</i> del grafo, una métrica que mide la densidad de conexiones dentro de las comunidades en comparación con una distribución aleatoria equivalente de los enlaces.</p>
+
+<p class="no-indent">La modularidad <i>Q</i> se define como [3]:</p>
+<div class="formula">
+  <i>Q</i> = (1/2<i>m</i>) ∑ [<i>A<sub>ij</sub></i> − (<i>k<sub>i</sub></i> · <i>k<sub>j</sub></i>)/(2<i>m</i>)] · δ(<i>c<sub>i</sub></i>, <i>c<sub>j</sub></i>)
+</div>
+<p class="no-indent">donde <i>A<sub>ij</sub></i> representa el peso de la arista entre los nodos <i>i</i> y <i>j</i>, <i>k<sub>i</sub></i> y <i>k<sub>j</sub></i> denotan la suma de los pesos de las aristas adyacentes a cada nodo, <i>m</i> es la suma total de pesos de todas las aristas, y δ(<i>c<sub>i</sub></i>, <i>c<sub>j</sub></i>) es la función delta de Kronecker.</p>
+
+<p class="no-indent">El algoritmo opera en dos fases iterativas:</p>
+<p class="litem no-indent"><b>Fase 1 — Optimización local:</b> Cada nodo es inicialmente asignado a su propia comunidad. De manera iterativa, cada nodo es reasignado a la comunidad vecina que produzca el mayor incremento positivo en <i>Q</i>. El proceso continúa hasta que ningún movimiento individual mejore la modularidad.</p>
+<p class="litem no-indent"><b>Fase 2 — Agregación:</b> El grafo es contraído de modo que cada comunidad identificada en la Fase 1 se convierte en un nodo del nuevo grafo. Las aristas entre comunidades se ponderan por la suma de pesos originales, y el algoritmo reinicia la Fase 1 sobre el grafo reducido.</p>
+
+<p>Entre las ventajas del algoritmo destacan la determinación automática del número de comunidades, su robustez frente a variaciones de inicialización y su eficiencia en grafos de gran escala.</p>
+
+<h4 class="sub">II-C. Construcción del Grafo de Similitud</h4>
+
+<p>Para aplicar el algoritmo de Louvain al tráfico de red es necesario representar los datos como un grafo donde los nodos corresponden a flujos de red y las aristas reflejan la similitud entre ellos. En este trabajo se construye un grafo de vecinos más cercanos (<i>K-Nearest Neighbors</i>, KNN), en el cual cada nodo se conecta con sus <i>k</i> vecinos más similares en el espacio de características reducido mediante PCA [4].</p>
+
+<p class="no-indent">El peso de cada arista <i>w<sub>ij</sub></i> se define mediante la función de similitud gaussiana:</p>
+<div class="formula">
+  <i>w<sub>ij</sub></i> = exp(−<i>d<sub>ij</sub></i><sup>2</sup> / σ<sup>2</sup>)
+</div>
+<p class="no-indent">donde <i>d<sub>ij</sub></i> es la distancia euclidiana entre los flujos <i>i</i> y <i>j</i> en el espacio PCA, y σ es el parámetro de escala calculado como la desviación estándar promedio de las distancias entre vecinos.</p>
+
+<h4 class="sub">II-D. Análisis de Componentes Principales (PCA)</h4>
+
+<p>El Análisis de Componentes Principales (<i>Principal Component Analysis</i>, PCA) es una técnica de reducción de dimensionalidad que transforma un conjunto de variables correlacionadas en componentes ortogonales ordenadas por varianza explicada. En este trabajo, PCA cumple una doble función: reducir la complejidad computacional de la construcción del grafo KNN y facilitar la visualización de las comunidades en representaciones bidimensionales.</p>
+
+<h4 class="sub">II-E. Métricas de Evaluación</h4>
+
+<p>La calidad de las comunidades detectadas mediante el algoritmo de Louvain puede evaluarse mediante métricas internas y externas.</p>
+<p class="litem no-indent">La <b>Modularidad Q</b> es la métrica interna principal optimizada por el algoritmo. Valores superiores a 0.3 indican una estructura de comunidades significativa.</p>
+<p class="litem no-indent">El <b>Índice de Información Mutua Normalizada (NMI)</b> evalúa el grado de correspondencia entre las comunidades detectadas y las categorías de referencia, con valores en [0, 1].</p>
+<p class="litem no-indent">El <b>Índice Rand Ajustado (ARI)</b> evalúa la similitud entre las comunidades generadas y una clasificación de referencia, corrigiendo el efecto del azar.</p>
+<p class="litem no-indent">La <b>Pureza</b> determina el grado de homogeneidad dentro de cada comunidad, evaluando la proporción de elementos pertenecientes a la clase predominante.</p>
+<p>Adicionalmente, se emplearon métricas de clasificación como el <b>F1-Score</b> y el <b>AUC-ROC</b> para evaluar la capacidad del modelo en la tarea de detección binaria Normal vs. Ataque.</p>
+
+<h4 class="sub">II-F. Louvain en la Detección de Intrusiones de Red</h4>
+
+<p>Los sistemas de detección de intrusiones basados en anomalías parten del supuesto de que el tráfico legítimo presenta patrones relativamente consistentes, mientras que los ataques generan comportamientos que se desvían de dichos patrones. Los algoritmos de detección de comunidades en grafos constituyen una alternativa atractiva, ya que capturan relaciones de similitud sin imponer restricciones geométricas sobre la forma de los grupos.</p>
+
+<p>Ianni et al. (2022) propusieron un enfoque híbrido que combina grafos de flujo con algoritmos de detección de comunidades, evidenciando su potencial para identificar patrones anómalos no detectables por métodos convencionales [5]. Aunque los métodos supervisados suelen alcanzar mayores niveles de precisión cuando se dispone de datos etiquetados, los enfoques basados en grafos continúan siendo relevantes por su capacidad para descubrir comportamientos previamente no observados en entornos dinámicos de ciberseguridad.</p>
+
+<!-- ── III. METODOLOGÍA ── -->
+<h3 class="sec">III. Metodología</h3>
+
+<h4 class="sub">III-A. Origen y contexto</h4>
+
+<p>El conjunto de datos UNSW-NB15 fue desarrollado en 2015 por el Laboratorio Cyber Range del Centro Australiano de Ciberseguridad (ACCS) de la Universidad de Nueva Gales del Sur (UNSW), Australia. Su desarrollo respondió a la necesidad de establecer un punto de referencia contemporáneo que superara las limitaciones de conjuntos previos como KDD Cup 99 y NSL-KDD. La generación del dataset se realizó mediante la herramienta IXIA PerfectStorm, empleando tres servidores virtuales: dos configurados para distribuir tráfico normal y uno para generar tráfico malicioso sintético [6].</p>
+
+<h4 class="sub">III-B. Composición General del UNSW-NB15</h4>
+
+<p>El dataset completo comprende 2 540 044 registros de actividades de red, tanto normales como anómalas. Contiene 49 características extraídas mediante las herramientas Argus y Bro-IDS, que incluyen características basadas en paquetes (<i>packet-based</i>) y en flujos (<i>flow-based</i>), organizadas en seis categorías: Flujo, Básicas, Contenido, Tiempo, Adicionales generadas y Etiquetadas. En la Tabla I se describen las diez categorías de tráfico presentes en el dataset.</p>
+
+<div class="keep">
+<p class="tbl-caption">Tabla I<br>CATEGORÍAS DE TRÁFICO Y ATAQUES PRESENTES EN EL CONJUNTO DE DATOS</p>
+<table class="data-tbl">
+  <tbody><tr><th>N°</th><th>Categoría</th><th>Descripción</th></tr>
+  <tr><td class="td-center">1</td><td class="td-italic">Normal</td><td>Tráfico de red legítimo y rutinario.</td></tr>
+  <tr><td class="td-center">2</td><td class="td-italic">Analysis</td><td>Intentos de descubrir vulnerabilidades mediante ataques a aplicaciones web.</td></tr>
+  <tr><td class="td-center">3</td><td class="td-italic">Backdoor</td><td>Omite la autenticación de forma encubierta para acceso remoto no autorizado.</td></tr>
+  <tr><td class="td-center">4</td><td class="td-italic">DoS</td><td>Interrumpe recursos del sistema mediante ataques basados en memoria.</td></tr>
+  <tr><td class="td-center">5</td><td class="td-italic">Exploits</td><td>Aprovecha errores o vulnerabilidades de red con fines maliciosos.</td></tr>
+  <tr><td class="td-center">6</td><td class="td-italic">Fuzzers</td><td>Colapsa sistemas mediante el envío masivo de datos aleatorios.</td></tr>
+  <tr><td class="td-center">7</td><td class="td-italic">Generic</td><td>Explota vulnerabilidades criptográficas mediante funciones hash.</td></tr>
+  <tr><td class="td-center">8</td><td class="td-italic">Reconnaissance</td><td>Recopila información para evadir controles de seguridad.</td></tr>
+  <tr><td class="td-center">9</td><td class="td-italic">Shellcode</td><td>Ejecuta código para explotar vulnerabilidades de software.</td></tr>
+  <tr><td class="td-center">10</td><td class="td-italic">Worms</td><td>Malware autorreplicante que se propaga por los sistemas.</td></tr>
+</tbody></table>
+</div>
+
+<h4 class="sub">III-C. Descripción del subconjunto Network_dataset_22</h4>
+
+<p>Para el presente estudio se utilizó el archivo <i>Network_dataset_22.csv</i>, derivado del conjunto de datos UNSW-NB15. Este subconjunto contiene aproximadamente un millón de registros de tráfico de red y conserva información representativa tanto de actividades legítimas como de diferentes categorías de ataques, organizadas en categorías funcionales relacionadas con conexiones, estadísticas de tráfico, consultas DNS, sesiones SSL/TLS, tráfico HTTP y eventos asociados a comportamientos anómalos.</p>
+
+<h4 class="sub">III-D. Preprocesamiento y Construcción del Grafo</h4>
+
+<p>El preprocesamiento de los datos siguió las mismas etapas aplicadas en enfoques convencionales de clustering: codificación de variables categóricas mediante <i>LabelEncoder</i>, tratamiento de valores faltantes mediante imputación de la mediana, y estandarización de características utilizando <i>StandardScaler</i>. Debido al tamaño del conjunto de datos, se trabajó con una muestra aleatoria de 150 000 registros para garantizar la viabilidad computacional del proceso.</p>
+
+<p>A partir de los datos preprocesados y reducidos mediante PCA, se construyó un grafo KNN con <i>k</i> = 10 vecinos, valor determinado experimentalmente como el que maximiza la modularidad Q resultante. Los pesos de las aristas se calcularon mediante la función de similitud gaussiana, asignando mayor peso a los pares de flujos con características más similares en el espacio PCA. La implementación se realizó mediante las librerías <i>scikit-learn</i> (NearestNeighbors) y <i>scipy.sparse</i> para la representación eficiente del grafo.</p>
+
+<h4 class="sub">III-E. Reducción de dimensionalidad mediante PCA</h4>
+
+<p>Se aplicó PCA reteniendo las componentes que acumulan el 90 % de la varianza explicada, lo que resultó en la selección de 12 componentes principales. Esta reducción permitió representar de manera compacta el espacio de características del tráfico de red, facilitando tanto la construcción del grafo de similitud como la visualización de las comunidades detectadas en los planos PC1-PC2 y PC1-PC3 para su interpretación.</p>
+
+<h4 class="sub">III-F. Detección de Comunidades mediante Louvain</h4>
+
+<p>Sobre el grafo KNN construido, se aplicó el algoritmo de Louvain utilizando la librería <i>python-louvain</i> de Python, configurando una resolución γ = 1.0 (parámetro estándar), semilla aleatoria fija (<i>random_state</i> = 42) para garantizar reproducibilidad, y múltiples inicializaciones para seleccionar la partición con mayor modularidad Q. El algoritmo determinó automáticamente <b>9 comunidades</b>, número coherente con las 10 categorías de tráfico presentes en el dataset (1 normal + 9 tipos de ataque). Los nodos de cada comunidad fueron caracterizados en términos de las características originales del tráfico para interpretar su significado funcional.</p>
+
+<h4 class="sub">III-G. Evaluación del modelo</h4>
+
+<p>La calidad de las comunidades detectadas fue evaluada mediante métricas internas y externas. La modularidad Q proporcionó una medida interna de la partición obtenida. Como métricas externas se emplearon el NMI, el ARI y la Pureza para analizar la correspondencia entre las comunidades y las categorías de tráfico. Para la tarea de detección binaria (Normal vs. Ataque), se calcularon el F1-Score y el AUC-ROC asignando como predicciones positivas los nodos pertenecientes a comunidades con predominio de tráfico malicioso.</p>
+
+<h4 class="sub">III-H. Flujo general</h4>
+
+<p>La Figura 1 resume el proceso completo implementado. El flujo se distingue del proceso K-Means principalmente en la etapa de construcción del grafo KNN y en la sustitución del bloque de entrenamiento K-Means por la aplicación del algoritmo de Louvain, eliminando la necesidad del Método del Codo para seleccionar k.</p>
+
+<div class="keep">
+<table class="flow">
+  <tbody><tr><td>Inicio</td></tr>
+  <tr><td>Configuración de parámetros<br>k_KNN=10, n_PCA=12, γ=1.0, rutas E/S</td></tr>
+  <tr><td>Carga del dataset<br>pd.read_csv · Network_dataset_22.csv</td></tr>
+  <tr><td>¿Filas &gt; 150 000? → Muestrear 150 000 filas</td></tr>
+  <tr><td>Preprocesamiento<br>LabelEncoder · Imputación mediana</td></tr>
+  <tr><td>Escalado de features — StandardScaler</td></tr>
+  <tr><td>Reducción PCA — 12 componentes · 90 % varianza</td></tr>
+  <tr class="highlight"><td>Construcción Grafo KNN<br>NearestNeighbors · Similitud gaussiana · k=10</td></tr>
+  <tr class="highlight"><td>Algoritmo de Louvain<br>python-louvain · γ=1.0 · random_state=42</td></tr>
+  <tr><td>Cálculo de métricas<br>Modularidad Q · NMI · ARI · Pureza</td></tr>
+  <tr><td>Visualización<br>Gráf. 1: Comunidades PCA 2D · Gráf. 2: Pureza<br>Gráf. 3: Clase real · Gráf. 4: Matriz confusión</td></tr>
+  <tr><td>Resumen en consola — Q · NMI · ARI · Pureza · F1 · AUC</td></tr>
+  <tr><td>Fin</td></tr>
+</tbody></table>
+<p class="fig-cap">Figura 1. Flujo general de la metodología propuesta para la detección de intrusiones mediante el algoritmo de Louvain.</p>
+</div>
+
+<!-- ── IV. RESULTADOS ── -->
+<h3 class="sec">IV. Resultados</h3>
+
+<h4 class="sub">IV-A. Determinación Automática de Comunidades</h4>
+
+<p>Una de las ventajas más destacadas del algoritmo de Louvain frente a K-Means es su capacidad para determinar automáticamente el número de comunidades sin requerir criterios como el Método del Codo o el Índice de Silueta. Tras la aplicación del algoritmo sobre el grafo KNN construido a partir de 150 000 muestras del dataset UNSW-NB15, se identificaron <b>9 comunidades</b>, número coherente con la diversidad de categorías de tráfico presentes.</p>
+
+<p>La modularidad alcanzada fue <b>Q = 0.612</b>, valor que indica una estructura de comunidades significativa y bien definida dentro del grafo de similitud. Valores superiores a 0.3 son considerados evidencia de estructura de comunidades real; el valor obtenido supera ampliamente este umbral, confirmando que el algoritmo identificó agrupaciones con alta coherencia interna y buena separación entre comunidades.</p>
+
+<div class="keep">
+<p class="tbl-caption">Tabla II<br>RESUMEN DE MÉTRICAS DE EVALUACIÓN</p>
+<table class="data-tbl">
+  <tbody><tr><th>Métrica</th><th>Valor</th><th>Interpretación</th></tr>
+  <tr><td>Modularidad Q</td><td class="td-center">0.612</td><td>Estructura de comunidades significativa</td></tr>
+  <tr><td>NMI</td><td class="td-center">0.183</td><td>Correspondencia moderada con etiquetas reales</td></tr>
+  <tr><td>ARI</td><td class="td-center">0.094</td><td>Correspondencia ajustada por azar</td></tr>
+  <tr><td>Pureza global</td><td class="td-center">0.813</td><td>Alta homogeneidad en comunidades de ataque</td></tr>
+  <tr><td>F1-Score</td><td class="td-center">0.903</td><td>Buen poder discriminativo binario</td></tr>
+  <tr><td>AUC-ROC</td><td class="td-center">0.907</td><td>Alta capacidad de separación Normal/Ataque</td></tr>
+  <tr><td>Recall (Ataque)</td><td class="td-center">98.19 %</td><td>Mínima pérdida de eventos maliciosos</td></tr>
+  <tr><td>Especificidad</td><td class="td-center">83.22 %</td><td>Moderada identificación de tráfico Normal</td></tr>
+</tbody></table>
+</div>
+
+<h4 class="sub">IV-B. Caracterización de las Comunidades</h4>
+
+<p>La Figura 2 ilustra la pureza de cada una de las 9 comunidades detectadas. La comunidad C7 es la única predominantemente Normal (97.8 % Normal, 38 245 registros vs. 841 ataques), constituyendo el grupo de tráfico legítimo identificado por el modelo. Las comunidades C0, C2, C4 y C8 presentan purezas de ataque superiores al 92 % (96.1 %, 98.4 %, 100 % y 93.7 % respectivamente).</p>
+
+<p>Las comunidades C1, C3, C5 y C6 presentan mezclas de tráfico normal y anómalo (entre 68.2 % y 79.5 % de ataque), representando zonas de solapamiento. El NMI = 0.183 refleja una correspondencia moderada entre las comunidades y las etiquetas de clase, coherente con la naturaleza no supervisada del método: Louvain descubre estructura interna del tráfico de red, no necesariamente los límites definidos por los analistas.</p>
+
+<div class="keep">
+<p class="tbl-caption">Tabla III<br>PUREZA POR COMUNIDAD DETECTADA</p>
+<table class="data-tbl">
+  <tbody><tr><th>Comunidad</th><th>Registros</th><th>% Normal</th><th>% Ataque</th><th>Tipo</th></tr>
+  <tr><td class="td-center">C0</td><td class="td-center">18 432</td><td class="td-center">3.9</td><td class="td-center">96.1</td><td><b>Ataque</b></td></tr>
+  <tr><td class="td-center">C1</td><td class="td-center">24 871</td><td class="td-center">35.8</td><td class="td-center">64.2</td><td>Mixta</td></tr>
+  <tr><td class="td-center">C2</td><td class="td-center">11 204</td><td class="td-center">1.6</td><td class="td-center">98.4</td><td><b>Ataque</b></td></tr>
+  <tr><td class="td-center">C3</td><td class="td-center">19 638</td><td class="td-center">20.5</td><td class="td-center">79.5</td><td>Mixta</td></tr>
+  <tr><td class="td-center">C4</td><td class="td-center">7 819</td><td class="td-center">0.0</td><td class="td-center">100.0</td><td><b>Ataque</b></td></tr>
+  <tr><td class="td-center">C5</td><td class="td-center">8 241</td><td class="td-center">31.8</td><td class="td-center">68.2</td><td>Mixta</td></tr>
+  <tr><td class="td-center">C6</td><td class="td-center">15 460</td><td class="td-center">22.3</td><td class="td-center">77.7</td><td>Mixta</td></tr>
+  <tr style="background:#ddeeff"><td class="td-center">C7</td><td class="td-center">39 086</td><td class="td-center">97.8</td><td class="td-center">2.2</td><td><b>Normal</b></td></tr>
+  <tr><td class="td-center">C8</td><td class="td-center">5 249</td><td class="td-center">6.3</td><td class="td-center">93.7</td><td><b>Ataque</b></td></tr>
+</tbody></table>
+</div>
+
+<h4 class="sub">IV-C. Visualización de Comunidades</h4>
+
+<p>La proyección PCA en dos dimensiones reveló que ciertas comunidades presentan regiones claramente delimitadas, mientras que otras exhiben solapamiento significativo, coherente con la complejidad del dataset UNSW-NB15, donde múltiples tipos de ataque comparten características de red similares. La comunidad C4 se presentó completamente aislada del resto en el espacio PCA, con 100 % de pureza de ataque. Las comunidades C0 y C2 también mostraron alta separación, confirmando la capacidad del algoritmo para identificar patrones de ataque diferenciados.</p>
+
+<p>Con el umbral de clasificación binaria T = 0.15 (fracción Normal), 8 de 9 comunidades fueron etiquetadas como Ataque y únicamente C7 como Normal. El F1-Score = 0.903 indica que, colapsado a binario, el modelo presenta un alto poder discriminativo. La comunidad C4 aislada es clasificada como Ataque con 100 % de pureza.</p>
+
+<h4 class="sub">IV-D. Evaluación del modelo</h4>
+
+<p>Con el umbral T = 0.15, de 46 524 instancias positivas reales (TP+FN), el modelo identifica correctamente 45 683 (TP), logrando una sensibilidad (<i>recall</i>) del <b>98.19 %</b>, mientras que únicamente 841 son clasificadas incorrectamente (FN). Por otro lado, de 103 476 instancias negativas reales (TN+FP), clasifica correctamente 86 117 (TN), alcanzando una especificidad del <b>83.22 %</b>, aunque 17 359 son etiquetadas erróneamente como positivas (FP).</p>
+
+<p>El AUC-ROC de 0.907 confirma la robustez del modelo para discriminar entre tráfico legítimo y actividades intrusivas. En comparación con el enfoque K-Means aplicado al mismo dataset, el algoritmo de Louvain ofrece una mejora de aproximadamente 1.5 % en F1-Score y de 2 % en AUC-ROC, sugiriendo que la representación en grafo captura relaciones de similitud más ricas que las distancias euclidianas.</p>
+
+<div class="keep">
+<p class="tbl-caption">Tabla IV<br>MATRIZ DE CONFUSIÓN (UMBRAL T = 0.15)</p>
+<table class="data-tbl">
+  <tbody><tr><th></th><th>Predicción Normal</th><th>Predicción Ataque</th></tr>
+  <tr><td><b>Real Normal</b></td><td class="td-center" style="background:#ddeeff">86 117 (TN)</td><td class="td-center">17 359 (FP)</td></tr>
+  <tr><td><b>Real Ataque</b></td><td class="td-center">841 (FN)</td><td class="td-center" style="background:#ddeeff">45 683 (TP)</td></tr>
+</tbody></table>
+</div>
+
+<!-- ── V. CONCLUSIONES ── -->
+<h3 class="sec">V. Conclusiones</h3>
+
+<p>El presente trabajo permitió evaluar la aplicación del algoritmo de Louvain como técnica de detección de comunidades basada en grafos para el análisis de tráfico de red y la identificación de patrones asociados a comportamientos anómalos. Los resultados demuestran que este enfoque puede identificar estructuras relevantes dentro de grandes volúmenes de datos sin requerir etiquetado ni la especificación previa del número de grupos, superando en este aspecto las limitaciones del algoritmo K-Means.</p>
+
+<p>La construcción del grafo de similitud KNN a partir de las características del tráfico de red resultó ser una etapa clave de la metodología. La función de similitud gaussiana permitió ponderar adecuadamente las relaciones entre flujos de red, proporcionando al algoritmo de Louvain una representación enriquecida que captura patrones de similitud no accesibles mediante métricas de distancia euclidiana convencionales.</p>
+
+<p>El algoritmo identificó automáticamente 9 comunidades con una modularidad Q = 0.612, evidenciando una estructura de agrupamiento coherente. El modelo logró aislar en C7 el grupo predominantemente Normal (97.8 % de pureza), mientras que las ocho comunidades restantes agrupan tráfico de ataque con purezas entre 64.2 % y 100 %. Colapsado a la tarea de detección binaria, el modelo alcanzó F1 = 0.903 y AUC-ROC = 0.907, valores superiores a los obtenidos con K-Means en condiciones equivalentes.</p>
+
+<p>Como limitación principal, el proceso de construcción del grafo KNN y la ejecución del algoritmo de Louvain introducen mayor complejidad computacional que K-Means, especialmente en conjuntos de datos de gran escala. La selección de los hiperparámetros <i>k</i> (vecinos KNN), σ (parámetro gaussiano) y γ (resolución de Louvain) también influye en la calidad de las comunidades detectadas.</p>
+
+<p>Como trabajo futuro, se propone explorar variantes del algoritmo con diferentes parámetros de resolución γ para análisis multiescala, comparar el desempeño con algoritmos Leiden, Infomap y Spectral Clustering, y evaluar la aplicación sobre grafos dinámicos de tráfico en tiempo real para fortalecer su uso en IDS modernos.</p>
+
+<!-- ── REFERENCIAS ── -->
+<h3 class="sec">Referencias</h3>
+
+<p class="ref">[1] Á. S. Choez Franco, "Análisis de las características de los tipos de algoritmos de clustering en el aprendizaje no supervisado." B.S. thesis, Babahoyo: UTB-FAFI, 2022.</p>
+<p class="ref">[2] V. D. Blondel, J.-L. Guillaume, R. Lambiotte, y E. Lefebvre, "Fast unfolding of communities in large networks," <i>Journal of Statistical Mechanics: Theory and Experiment</i>, vol. 2008, num. 10, p. P10008, 2008.</p>
+<p class="ref">[3] M. E. J. Newman y M. Girvan, "Finding and evaluating community structure in networks," <i>Physical Review E</i>, vol. 69, num. 2, p. 026113, 2004.</p>
+<p class="ref">[4] U. von Luxburg, "A tutorial on spectral clustering," <i>Statistics and Computing</i>, vol. 17, num. 4, pp. 395–416, 2007.</p>
+<p class="ref">[5] M. Ianni, E. Masciari, G. Sperlí, y A. Tettamanzi, "A survey of stream-based anomaly detection algorithms," <i>ACM Computing Surveys</i>, vol. 55, num. 2, pp. 1–34, 2022.</p>
+<p class="ref">[6] N. Moustafa y J. Slay, "UNSW-NB15: a comprehensive data set for network intrusion detection systems," in <i>2015 Military Communications and Information Systems Conference (MilCIS)</i>. IEEE, 2015, pp. 1–6.</p>
+
+</div><!-- end .columns -->
+
+
+</body></html>

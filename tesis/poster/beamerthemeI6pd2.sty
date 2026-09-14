@@ -1,0 +1,140 @@
+\ProvidesPackage{beamerthemeI6pd2}
+% Patched I6pd2 for MiKTeX + new tangocolors + UCuenca branding
+
+\RequirePackage{tangocolors}
+
+% ── Backward-compatible aliases (tangocolors v0.3 renamed the colors) ──────────
+\colorlet{tabutter}{butter1}
+\colorlet{ta2butter}{butter2}
+\colorlet{ta3butter}{butter3}
+\colorlet{taorange}{orange1}
+\colorlet{ta2orange}{orange2}
+\colorlet{ta3orange}{orange3}
+\colorlet{tachocolate}{chocolate1}
+\colorlet{ta2chocolate}{chocolate2}
+\colorlet{ta3chocolate}{chocolate3}
+\colorlet{tachameleon}{chameleon1}
+\colorlet{ta2chameleon}{chameleon2}
+\colorlet{ta3chameleon}{chameleon3}
+\colorlet{taskyblue}{skyblue1}
+\colorlet{ta2skyblue}{skyblue2}
+\colorlet{ta3skyblue}{skyblue3}
+\colorlet{taplum}{plum1}
+\colorlet{ta2plum}{plum2}
+\colorlet{ta3plum}{plum3}
+\colorlet{tascarletred}{scarletred1}
+\colorlet{ta2scarletred}{scarletred2}
+\colorlet{ta3scarletred}{scarletred3}
+\colorlet{taaluminium1}{aluminium1}
+\colorlet{taaluminium2}{aluminium2}
+\colorlet{taaluminium3}{aluminium3}
+\colorlet{taaluminium4}{aluminium4}
+\colorlet{taaluminium5}{aluminium5}
+\colorlet{taaluminium6}{aluminium6}
+\colorlet{ta2gray}{aluminium4}
+\colorlet{ta3gray}{aluminium6}
+\colorlet{ta3aluminium}{aluminium6}
+
+% ── UCuenca brand colors ───────────────────────────────────────────────────────
+\definecolor{ucblue}{RGB}{0,45,98}
+\definecolor{ucbluelight}{RGB}{0,67,146}
+\definecolor{ucgold}{RGB}{230,180,0}
+\definecolor{ucred}{RGB}{180,10,50}
+
+\mode<presentation>
+
+% ── Beamer color assignments ───────────────────────────────────────────────────
+\setbeamercolor{headline}{fg=white,bg=ucblue}
+\setbeamercolor{footline}{fg=white,bg=ucblue}
+\setbeamerfont{footline}{size=\normalsize,series=\tt}
+\setbeamercolor{separation line}{bg=ucgold}
+\setbeamercolor{title in headline}{fg=white}
+\setbeamercolor{author in headline}{fg=ucgold}
+\setbeamercolor{institute in headline}{fg=aluminium2}
+
+\setbeamercolor{author in head/foot}{fg=white,bg=ucblue}
+\setbeamercolor{title in head/foot}{fg=ucgold,bg=ucblue}
+
+\setbeamercolor*{normal text}{fg=black,bg=white}
+\setbeamercolor*{block body}{bg=aluminium1,fg=black}
+\setbeamercolor*{block title}{fg=white,bg=ucblue}
+\setbeamerfont{block title}{size=\large,series=\bf}
+\setbeamercolor{upper separation line head}{fg=ucgold}
+\setbeamercolor{lower separation line head}{fg=ucgold}
+\setbeamercolor{upper separation line foot}{fg=ucgold}
+\setbeamercolor{lower separation line foot}{fg=ucgold}
+
+\setbeamercolor{alerted text}{fg=ucred}
+\setbeamercolor{structure}{fg=ucblue}
+
+\setbeamertemplate{itemize items}[triangle]
+\setbeamertemplate{navigation symbols}{}
+
+% ── Block templates ────────────────────────────────────────────────────────────
+\setbeamertemplate{block begin}{
+  \vskip.75ex
+  \begin{beamercolorbox}[ht=3.5ex,dp=1ex,center,rounded=true,shadow=true,%
+      leftskip=1cm,colsep*=.75ex]{block title}%
+    \usebeamerfont*{block title}\insertblocktitle
+  \end{beamercolorbox}%
+  {\ifbeamercolorempty[bg]{block body}{}{\nointerlineskip\vskip-0.5pt}}%
+  \usebeamerfont{block body}%
+  \begin{beamercolorbox}[rounded=true,shadow=true,leftskip=1cm,%
+      colsep*=.75ex,sep=2ex,vmode]{block body}%
+    \ifbeamercolorempty[bg]{block body}{\vskip-.25ex}{\vskip-.75ex}\vbox{}%
+}
+\setbeamertemplate{block end}{
+  \end{beamercolorbox}
+}
+
+% ── Headline (UCuenca, no external logo file required) ────────────────────────
+\setbeamertemplate{headline}{
+  \leavevmode
+  \begin{beamercolorbox}[wd=\paperwidth]{headline}
+    \begin{columns}[T]
+      \begin{column}{.02\paperwidth}\end{column}
+      \begin{column}{.76\paperwidth}
+        \vskip3ex
+        \raggedright
+        \usebeamercolor{title in headline}{%
+          \color{fg}\textbf{\Large{\inserttitle}}\\[1ex]}
+        \begin{center}
+        \usebeamercolor{author in headline}{%
+          \color{fg}\normalsize{\insertauthor}}
+        \end{center}
+        \vspace{0.3ex}
+        \begin{center}
+        \usebeamercolor{institute in headline}{%
+          \color{fg}\small{\insertinstitute}}
+        \end{center}
+        \vspace{0.5ex}
+      \end{column}
+      \begin{column}{.19\paperwidth}
+        \vskip2ex
+        \begin{flushright}
+          \textcolor{white}{\textbf{\huge UCUENCA}}\\[0.6ex]
+          \textcolor{ucgold}{\normalsize Maestría · DEET}
+        \end{flushright}
+        \vskip2ex
+      \end{column}
+      \begin{column}{.03\paperwidth}\end{column}
+    \end{columns}
+  \end{beamercolorbox}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=4pt]{separation line}\end{beamercolorbox}
+}
+
+% ── Footer (uses \leftfoot / \rightfoot defined in the main .tex) ─────────────
+\setbeamertemplate{footline}{
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2pt]{separation line}\end{beamercolorbox}
+  \leavevmode%
+  \begin{beamercolorbox}[ht=4ex,center]{author in head/foot}%
+    \texttt{\leftfoot}
+    \vskip1ex
+  \end{beamercolorbox}
+  \begin{beamercolorbox}[wd=\paperwidth,ht=2pt]{separation line}\end{beamercolorbox}
+}
+
+% ── No grid background ────────────────────────────────────────────────────────
+\setbeamertemplate{background}{}
+
+\mode<all>

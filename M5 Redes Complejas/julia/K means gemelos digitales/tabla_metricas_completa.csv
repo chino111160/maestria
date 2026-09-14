@@ -1,0 +1,9 @@
+Caso,Modo,Silhouette,Davies_Bouldin,Calinski_Harabasz,ARI,NMI,WCSS
+Caso 1 – Vehículos (k=5),Sin PCA,0.4083,0.7447,4833.2,0.2833,0.5023,1629.77
+Caso 1 – Vehículos (k=5),Con PCA,0.416,0.7277,5151.3,0.2836,0.5027,1526.83
+Caso 2 – Patrones Tráfico (k=5),Sin PCA,0.3111,1.1573,294.81,0.5415,0.7293,2048.79
+Caso 2 – Patrones Tráfico (k=5),Con PCA,0.6326,0.4492,1570.47,0.5415,0.7293,380.78
+Caso 3 – Webster (k=6),Sin PCA,0.3396,1.2294,6089.68,0.5677,0.6749,2611.77
+Caso 3 – Webster (k=6),Con PCA,0.4069,0.8795,10799.4,0.6724,0.7418,1465.58
+Caso 4 – DQN (k=50),Sin PCA,0.1266,1.7152,5670.22,0.3001,0.6518,2765.9
+Caso 4 – DQN (k=50),Con PCA,0.3238,0.8815,82260.45,0.2136,0.6283,183.34

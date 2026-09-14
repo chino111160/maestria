@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinco Enlaces UCuenca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#f5f6f8; --surface:#ffffff; --surface-alt:#eef1f4; --border:#dbe0e6;
+    --text:#171e2b; --text-dim:#576273;
+    --accent:#1f7a67; --accent-ink:#0f5346; --accent-soft:#e3f2ee;
+    --warn:#966016; --warn-soft:#fbf0dc; --warn-border:#e8cf9c;
+    --danger:#a83a29; --danger-soft:#fbe9e5;
+    --mono-ink:#2b3648;
+    --shadow: 0 1px 2px rgba(23,30,43,.06), 0 8px 24px rgba(23,30,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+      --text:#e7ebf2; --text-dim:#9aa5b8;
+      --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+      --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+      --danger:#e2705c; --danger-soft:#3a1c16;
+      --mono-ink:#cbd5e6;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+    --text:#e7ebf2; --text-dim:#9aa5b8;
+    --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+    --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+    --danger:#e2705c; --danger-soft:#3a1c16;
+    --mono-ink:#cbd5e6;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:'Source Serif 4', Georgia, serif; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  ::selection{ background:var(--accent-soft); color:var(--accent-ink); }
+  .wrap{ max-width:800px; margin:0 auto; padding:0 24px 120px; }
+
+  header.hero{ padding:64px 0 40px; border-bottom:1px solid var(--border); margin-bottom:40px; }
+  .eyebrow{ font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .eyebrow::before{ content:""; width:22px; height:2px; background:var(--accent); display:inline-block; }
+  h1{ font-family:'Big Shoulders', sans-serif; font-weight:800; font-size:clamp(2.1rem, 5.4vw, 3.2rem); line-height:1.0; margin:0 0 14px; text-wrap:balance; color:var(--text); }
+  .dek{ font-size:1.08rem; color:var(--text-dim); max-width:60ch; margin:0; }
+  .dek b{ color:var(--text); font-weight:600; }
+
+  nav.toc{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin:32px 0 48px; box-shadow:var(--shadow); }
+  nav.toc .toc-label{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin-bottom:10px; }
+  nav.toc ol{ margin:0; padding:0; list-style:none; columns:2; column-gap:28px; }
+  nav.toc li{ break-inside:avoid; margin-bottom:6px; }
+  nav.toc a{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--text); text-decoration:none; border-bottom:1px solid transparent; }
+  nav.toc a:hover, nav.toc a:focus-visible{ border-bottom-color:var(--accent); color:var(--accent-ink); }
+
+  section{ margin:52px 0; }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:20px; }
+  .sec-num{ font-family:'Big Shoulders', sans-serif; font-weight:700; font-size:2rem; color:var(--accent); line-height:1; }
+  h2{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.4rem; margin:0; text-wrap:balance; }
+  h3{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.06rem; margin:26px 0 12px; color:var(--text); }
+  p{ margin:0 0 16px; max-width:70ch; }
+  ul, ol{ margin:0 0 16px; padding-left:1.3em; max-width:68ch; }
+  li{ margin-bottom:6px; }
+  a{ color:var(--accent-ink); }
+  code{ font-family:'JetBrains Mono', monospace; font-size:.85em; background:var(--surface-alt); color:var(--mono-ink); padding:.1em .36em; border-radius:4px; }
+
+  .concept{ background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:16px 20px; margin:16px 0; box-shadow:var(--shadow); }
+  .concept .ctag{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:6px; }
+
+  .callout{ border-radius:8px; padding:16px 20px; margin:20px 0; font-size:.96rem; }
+  .callout.info{ background:var(--accent-soft); border:1px solid var(--accent); color:var(--text); }
+  .callout.warn{ background:var(--warn-soft); border:1px solid var(--warn-border); color:var(--text); }
+  .callout .ctitle{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; display:block; }
+  .callout.info .ctitle{ color:var(--accent-ink); }
+  .callout.warn .ctitle{ color:var(--warn); }
+
+  .tbl-wrap{ overflow-x:auto; margin:16px 0; border:1px solid var(--border); border-radius:8px; }
+  table{ border-collapse:collapse; width:100%; font-size:.83rem; min-width:420px; }
+  caption{ text-align:left; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--text-dim); padding:9px 13px; background:var(--surface-alt); }
+  th, td{ text-align:left; padding:6px 10px; border-bottom:1px solid var(--border); }
+  th{ font-family:'JetBrains Mono', monospace; font-size:9.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-dim); background:var(--surface-alt); }
+  td.num, th.num{ font-family:'JetBrains Mono', monospace; font-variant-numeric:tabular-nums; text-align:right; }
+  tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:var(--surface-alt); }
+  tr.mine td{ background:var(--accent-soft); font-weight:600; }
+
+  .enlace{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 20px; margin:14px 0; box-shadow:var(--shadow); }
+  .enlace .num{ font-family:'Big Shoulders',sans-serif; font-weight:700; color:var(--accent); font-size:1.4rem; }
+  .enlace .par{ font-family:'JetBrains Mono',monospace; font-weight:600; font-size:.92rem; margin:2px 0 8px; }
+  .enlace .tag{ display:inline-block; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:10px; background:var(--accent-soft); color:var(--accent-ink); margin-left:8px; vertical-align:middle; }
+
+  .qa{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin:16px 0; box-shadow:var(--shadow); }
+  .qa .q{ font-weight:700; margin:0 0 10px; }
+  .qa .a{ color:var(--text); margin:0 0 10px; }
+  .qa .a:last-child{ margin-bottom:0; }
+  .qa .a b{ color:var(--accent-ink); }
+
+  hr.div{ border:none; border-top:1px solid var(--border); margin:48px 0; }
+  footer{ margin-top:80px; padding-top:24px; border-top:1px solid var(--border); color:var(--text-dim); font-size:.86rem; font-family:'JetBrains Mono', monospace; }
+  @media (max-width:560px){ nav.toc ol{ columns:1; } body{ font-size:16px; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Redes Complejas · Proyecto Red-UCuenca · Fase 5</div>
+  <h1>Cinco Enlaces UCuenca</h1>
+  <p class="dek">Problema P11 — la pregunta final del proyecto: <i>si usted fuera el administrador de esta red y tuviera presupuesto para cinco enlaces, ¿cuáles construiría y por qué?</i> La propuesta real que ejecuta tu repositorio, recalculada y comparada honestamente contra dos alternativas.</p>
+</header>
+
+<div class="callout info">
+  <span class="ctitle">Nota de esta revisión</span>
+  Esta guía reemplaza una versión anterior mía que proponía <b>otros</b> 5 enlaces, construidos sobre un supuesto de capacidad que luego corregimos (10 Gbps en vez de 1 Gbps para el enlace de salida de Paraíso — ver la guía de Fase 3). Lo que sigue ahora es <b>exactamente</b> la propuesta que produce <code>analisis/scripts/fase5_p11_rediseno.jl</code> en tu repositorio — la que vas a defender.
+</div>
+
+<nav class="toc">
+  <div class="toc-label">En esta guía</div>
+  <ol>
+    <li><a href="#diagnostico">De P10 a P11: qué se está resolviendo</a></li>
+    <li><a href="#propuesta">Los 5 enlaces propuestos</a></li>
+    <li><a href="#antesdespues">Tabla antes / después</a></li>
+    <li><a href="#alternativas">Contra las alternativas (con honestidad)</a></li>
+    <li><a href="#factibilidad">Costo y factibilidad</a></li>
+    <li><a href="#limitaciones">Limitaciones del estudio</a></li>
+  </ol>
+</nav>
+
+<section id="diagnostico">
+  <div class="sec-head"><span class="sec-num">§</span><h2>De P10 a P11: qué se está resolviendo</h2></div>
+  <p>El top-10 de P10 y el resto de las fases anteriores señalan, de forma convergente, <b>cuatro patrones</b> distintos de fragilidad:</p>
+  <ol>
+    <li><b>(a) Campus Paraíso</b> depende de un único core (<code>CPAR-C10</code>) que sale por un único enlace de <b>1 Gbps</b> hacia <code>ROUTER-CAMPUS-HUAYNA-CAPAC</code> — el flujo máximo <i>más bajo de toda la institución</i> (P6), pese a tener 35 nodos de acceso, el segundo campus más grande.</li>
+    <li><b>(b) Hospitalidad y el Consultorio Jurídico</b> (<code>HOS-0A-D05</code>, <code>CCJ-CJURIDICO-D4</code>) dependen, cada uno, de un único enlace <code>rol=inferido</code> directo hacia <code>INTERNET-MPLS</code> — ambos son puntos de articulación en P1.</li>
+    <li><b>(c) Campus Yanuncay</b> concentra sus 11 equipos de acceso en un único agregador (<code>AGRPRI-1A-D10</code>) con un único enlace hacia arriba (<code>ROUTER-CAMPUS-YANUNCAY</code>).</li>
+    <li><b>(d) BAL-AUL2-D1</b> (Balzay) protege 10 equipos de acceso tras un único switch de agregación — aunque <i>su propio</i> uplink al core ya es redundante, el equipo de mayor tráfico detrás de él (<code>AUL2-0A-A121</code>, 81,71 Mbps) queda sin ruta alterna si ese switch falla.</li>
+  </ol>
+  <p>Con <b>5 enlaces como máximo</b>, la pregunta no es "¿cuál es el nodo más importante?" sino <b>¿qué combinación de 5 intervenciones cubre más patrones de fragilidad distintos, verificablemente?</b></p>
+</section>
+
+<hr class="div">
+
+<section id="propuesta">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Los 5 enlaces propuestos</h2></div>
+
+  <div class="enlace">
+    <div class="num">1</div>
+    <div class="par">CPAR-C10 ↔ ROUTER-CAMPUS-HUAYNA-CAPAC <span class="tag">duplicar</span></div>
+    <p style="margin:0"><b>Sube la capacidad</b> del único enlace de salida de Paraíso de 1 a <b>10 Gbps</b> — el estándar que ya usa el resto de troncales WAN documentados. Es el cuello de botella de flujo más severo de toda la institución (P6).</p>
+  </div>
+  <div class="enlace">
+    <div class="num">2</div>
+    <div class="par">HOS-0A-D05 ↔ FORTIGATE-1800F-CENTRAL <span class="tag">nueva</span></div>
+    <p style="margin:0">Hospitalidad depende hoy de un único enlace inferido a MPLS y es punto de articulación (P1). Esta arista le da una ruta alterna vía el firewall perimetral de Central.</p>
+  </div>
+  <div class="enlace">
+    <div class="num">3</div>
+    <div class="par">CCJ-CJURIDICO-D4 ↔ DATCC-2A-C2 <span class="tag">nueva</span></div>
+    <p style="margin:0">Mismo patrón que Hospitalidad: el Consultorio Jurídico solo llega a la red por un enlace inferido a MPLS. Ruta alterna vía un core de Campus Central.</p>
+  </div>
+  <div class="enlace">
+    <div class="num">4</div>
+    <div class="par">ROUTER-CAMPUS-YANUNCAY ↔ DATCC-2A-C3 <span class="tag">nueva</span></div>
+    <p style="margin:0">Yanuncay (11 equipos de acceso) depende de un único enlace troncal para salir del campus; se añade una segunda ruta.</p>
+  </div>
+  <div class="enlace">
+    <div class="num">5</div>
+    <div class="par">AUL2-0A-A121 ↔ BAL-CENTEC-D2 <span class="tag">nueva</span></div>
+    <p style="margin:0">Mitigación puntual: el equipo de mayor tráfico (81,71 Mbps) tras <code>BAL-AUL2-D1</code> — el switch que más nodos de acceso protege en el top-10 de P10 — obtiene una ruta alterna hacia otro switch de agregación del mismo campus.</p>
+  </div>
+
+  <div class="callout info">
+    <span class="ctitle">Nota de modelado, declarada explícitamente</span>
+    "Duplicar" un enlace en un grafo <b>simple</b> no crea una arista nueva: una segunda fibra entre el mismo par de equipos protege contra el corte de <i>una</i> fibra, pero no contra la falla del equipo. Por eso la intervención 1 se modela como un aumento de <b>capacidad</b> — afecta al flujo, no al conteo de puentes ni de puntos de articulación — mientras que las otras cuatro sí son aristas topológicamente nuevas. Ocultar esa distinción habría inflado artificialmente la mejora reportada abajo.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="antesdespues">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Tabla antes / después (recalculada, no estimada)</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Métrica</th><th class="num">Antes</th><th class="num">Después</th><th class="num">Variación</th></tr></thead>
+    <tbody>
+      <tr><td>Puentes</td><td class="num">141</td><td class="num">138</td><td class="num">−3 (−2,1%)</td></tr>
+      <tr><td>Puntos de articulación</td><td class="num">47</td><td class="num">46</td><td class="num">−1 (−2,1%)</td></tr>
+      <tr><td>Distancia media (saltos)</td><td class="num">5.830</td><td class="num">5.651</td><td class="num">−3.1%</td></tr>
+      <tr><td>Eficiencia global</td><td class="num">0.2082</td><td class="num">0.2155</td><td class="num">+3.5%</td></tr>
+      <tr><td>Robustez (AUC percolación)</td><td class="num">0.0477</td><td class="num">0.0495</td><td class="num">+3.7%</td></tr>
+      <tr><td>Flujo máximo Paraíso</td><td class="num">1 000</td><td class="num"><b>10 000</b></td><td class="num"><b>+900%</b></td></tr>
+      <tr><td>Flujo máximo Hospitalidad</td><td class="num">4 000</td><td class="num">4 000</td><td class="num">0%</td></tr>
+    </tbody>
+  </table></div>
+  <div class="qa">
+    <p class="q">¿Por qué el flujo de Hospitalidad no cambia, si le agregamos un enlace?</p>
+    <p class="a">Su cuello de botella real <b>no</b> está en la salida del campus, sino en la capa agregación–acceso <i>interna</i>: 4 enlaces de 1 Gbps hacia <code>HOS-0A-D05</code> desde sus propios equipos. La nueva ruta mejora la <b>robustez topológica</b> — que era el objetivo de esa intervención, no ganar más caudal — sin tocar esa capacidad interna. Se dice así en vez de disimularlo: mover una métrica agregada no es lo mismo que resolver todos los problemas de un nodo.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="alternativas">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Contra las alternativas — con toda honestidad</h2></div>
+  <p>Comparado contra dos conjuntos alternativos de 5 enlaces: <b>(A) mayor grado</b> — unir sucesivamente los nodos de mayor grado que no estén ya conectados; <b>(B) aleatoria</b> — 5 pares al azar.</p>
+
+  <div class="tbl-wrap"><table>
+    <caption>Comparación completa</caption>
+    <thead><tr><th>Escenario</th><th class="num">Puentes</th><th class="num">Dist.media</th><th class="num">Eficiencia</th><th class="num">Robustez AUC</th><th class="num">Flujo Paraíso</th></tr></thead>
+    <tbody>
+      <tr><td>Red base</td><td class="num">141</td><td class="num">5.830</td><td class="num">0.2082</td><td class="num">0.0477</td><td class="num">1 000</td></tr>
+      <tr class="mine"><td>P11 (justificada)</td><td class="num">138</td><td class="num">5.651</td><td class="num">0.2155</td><td class="num">0.0495</td><td class="num"><b>10 000</b></td></tr>
+      <tr><td>Alt. A: mayor grado</td><td class="num">138</td><td class="num"><b>4.741</b></td><td class="num"><b>0.2440</b></td><td class="num">0.0477</td><td class="num">2 000</td></tr>
+      <tr><td>Alt. B: aleatoria</td><td class="num"><b>128</b></td><td class="num">5.718</td><td class="num">0.2120</td><td class="num"><b>0.0520</b></td><td class="num">2 000</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn">
+    <span class="ctitle">Lo que los números NO dicen a primera vista</span>
+    Por métricas agregadas puras, <b>no gano en todo</b>: "mayor grado" da mejor distancia media y eficiencia; la aleatoria reduce más puentes. Un informe que se detuviera en esta tabla concluiría, incorrectamente, que "cualquier conjunto de 5 enlaces sirve igual". Explicar por qué esa conclusión es errónea es exactamente lo que exige el enunciado.
+  </div>
+
+  <div class="qa">
+    <p class="q">¿Por qué ganan en agregados y aun así la propuesta justificada es la mejor decisión de ingeniería?</p>
+    <p class="a"><b>"Mayor grado" conecta pares que ya tienen múltiples caminos entre sí.</b> Sus 5 enlaces unen casi siempre switches de core/agregación ya bien conectados — atajos genéricos que mueven el promedio pero no reparan ningún punto de articulación real. La prueba está en la <b>robustez AUC, idéntica a la de la red base</b> (0.0477 = 0.0477): no cambió absolutamente nada sobre qué tan resiliente es la red a un ataque dirigido.</p>
+    <p class="a"><b>La aleatoria reduce más puentes por pura estadística.</b> Con 5 aristas al azar entre 177 nodos, es probable tocar algún puente — pero es una mejora sin dirección: nadie sabe de antemano qué se reparó, ni puede planificar sobre ella.</p>
+    <p class="a"><b>Ninguna de las dos resuelve Paraíso de verdad</b> (2 000 Mbps frente a los 10 000 de la propuesta justificada) <b>y ninguna toca Hospitalidad, el Consultorio Jurídico ni Balzay</b> — los otros tres patrones diagnosticados en P10 quedan exactamente igual de frágiles que antes. Es el mismo argumento que sostiene toda esta fase: optimizar una métrica agregada no es lo mismo que reparar un modo de falla específico y ya diagnosticado.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="factibilidad">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Costo y factibilidad (cualitativo, honesto)</h2></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Enlace</th><th>Factibilidad estimada</th></tr></thead>
+    <tbody>
+      <tr><td>1. Paraíso (subir a 10 Gbps)</td><td><b>Alta.</b> Es un <i>upgrade de capacidad</i> sobre un enlace WAN que ya existe físicamente entre los mismos dos equipos — en la práctica, cambio de óptica/SFP y, probablemente, un contrato de mayor ancho de banda con el proveedor (CEDIA/MPLS). La más barata y rápida de justificar de las cinco.</td></tr>
+      <tr><td>2–3. Hospitalidad y CCJ ↔ Central</td><td><b>Media-baja.</b> Requieren tender fibra nueva entre sedes físicamente separadas. Si la distancia excede lo razonable para fibra propia, en la práctica se resolvería con un segundo circuito del proveedor, no con un enlace directo — limitación del modelo: no se conoce la distancia real ni el trazado disponible.</td></tr>
+      <tr><td>4. Yanuncay ↔ Central</td><td><b>Media.</b> Yanuncay ya tiene un enlace troncal existente; esta sería una segunda ruta de la misma naturaleza que la ya contratada — menos incertidumbre que una conexión completamente nueva.</td></tr>
+      <tr><td>5. Balzay (interno)</td><td><b>Alta.</b> Cableado dentro del mismo campus, entre dos switches de agregación ya existentes — la de menor complejidad, aunque también la de menor alcance (protege a un solo equipo).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <span class="ctitle">Honestidad sobre lo que no se sabe</span>
+    Esta tabla es una estimación <i>cualitativa razonada</i>, no un presupuesto — el enunciado lo pide así explícitamente. No hay datos de distancia física real entre edificios/campus, disponibilidad de puertos libres en los equipos existentes, ni derecho de vía para tender fibra nueva entre sedes urbanas.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="limitaciones">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Limitaciones del estudio</h2></div>
+  <ul>
+    <li><b>Las capacidades no documentadas (181 de 209 enlaces) son estimadas por reglas heurísticas</b> (P6.1) — la magnitud del beneficio de cada intervención depende de esas estimaciones, no de mediciones reales. El propio análisis detectó un caso donde la regla falla (<code>DATCC-2A-C2–DATCC-2A-C3</code>, tráfico medido superior a la capacidad estimada) — evidencia de que el conjunto de reglas es razonable en general pero no infalible.</li>
+    <li><b>El modelo no incorpora energía, espacio físico en rack ni licenciamiento.</b> Una intervención "barata" en el grafo puede no serlo en la práctica.</li>
+    <li><b>La red se trata como estática</b>: no hay series de tiempo de tráfico, así que no se puede distinguir un cuello de botella permanente de uno que solo aparece en horas pico.</li>
+    <li><b>Los resultados de percolación, cascada y SIR son promedios de muchas realizaciones</b>; una falla real concreta puede comportarse distinto a la media reportada.</li>
+    <li><b>No puede concluirse de este análisis cuál sería el retorno económico de cada intervención</b>, solo su impacto estructural sobre las métricas de red.</li>
+  </ul>
+</section>
+
+<footer>
+  Valores calculados sobre <code>red_ucuenca.graphml</code> vía <code>analisis/scripts/fase5_p11_rediseno.jl</code>, Julia 1.12.7 · Problema P11, <code>proyecto_red_ucuenca.pdf</code> p. 20
+</footer>
+
+</div>
+
+</body>
+</html>

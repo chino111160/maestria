@@ -1,0 +1,29 @@
+Para visualizar: “costo total en USD y consumo en Kwh agrupado por año y mes”
+
+year		month	consumo_total_kwh	costo_total_usd
+
+20XX		X		XXXX			XXXX
+20XX		X		XXXX			XXXX
+
+En Operator
+
+1. Aggregate
+
+		Group By
+
+				Seleccionar:
+
+						year
+						month
+		Aggregations
+
+				aggregation attribute: consumo_kwh
+				aggregation function: sum
+				nuevo nombre: consumo_total_kwh
+
+				aggregation attribute: Costo_Mensual_XBanda
+				aggregation function: sum
+				nuevo nombre: costo_total_usd
+
+
+

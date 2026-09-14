@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<!-- saved from url=(0057)https://thousandsunnyec.com/slides/redes-complejas/c3-dfs -->
+<html lang="es" style="--sw: 1233.7777777777776px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DFS — Redes Complejas — Universidad de Cuenca</title>
+<style>
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-Book.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-Bold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaHeadPro';src:url('./fonts/MetaHeadPro-CondBold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaHeadPro';src:url('./fonts/MetaHeadPro-CondBlack.otf') format('opentype');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaSerifPro';src:url('./fonts/MetaSerifPro-Book.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+:root{--uc-blue:#002856;--uc-blue-mid:#003E7E;--uc-red:#A51008;--uc-gris:#6F6F6F;--uc-gris-claro:#DADADA;--uc-blue-light:#E6ECF4;--sw:1280px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#F5F6F8;font-family:'MetaPro','Segoe UI',Arial,sans-serif;color:var(--uc-blue);-webkit-font-smoothing:antialiased}
+#topbar{position:fixed;top:0;left:0;right:0;height:54px;background:#fff;border-bottom:1px solid var(--uc-gris-claro);display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:200;box-shadow:0 1px 4px rgba(0,40,86,.06)}
+#topbar-left{display:flex;align-items:center;gap:14px}
+#topbar-logo{height:34px;width:auto;display:block}
+#topbar-divider{width:1px;height:26px;background:var(--uc-gris-claro)}
+#topbar-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--uc-blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+#topbar-right{display:flex;align-items:center;gap:10px}
+.tb-btn{background:none;border:1px solid var(--uc-gris-claro);cursor:pointer;padding:6px 12px;border-radius:3px;color:var(--uc-blue);font-family:'MetaPro',sans-serif;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px;transition:all .18s}
+.tb-btn:hover{background:var(--uc-blue);color:#fff;border-color:var(--uc-blue)}
+.tb-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tb-counter{font-family:'MetaPro',monospace;font-size:12px;color:var(--uc-gris);padding:0 8px;font-weight:600}
+#tb-counter b{color:var(--uc-blue)}
+#stage{position:fixed;top:54px;left:0;right:0;bottom:38px;display:flex;align-items:center;justify-content:center;padding:20px;z-index:1}
+#slide-wrap{position:relative;background:#fff;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--uc-gris-claro),0 6px 24px rgba(0,40,86,.10),0 2px 8px rgba(0,40,86,.06)}
+#slide-wrap:fullscreen{width:100vw!important;height:100vh!important;border-radius:0}
+#slide-wrap:-webkit-full-screen{width:100vw!important;height:100vh!important;border-radius:0}
+#slides-container{position:relative;width:100%;height:100%}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .32s ease,transform .42s cubic-bezier(.22,.61,.36,1)}
+.slide.active{opacity:1;pointer-events:auto}
+.slide.exit-next{opacity:0;transform:translateX(-3%)}
+.slide.exit-prev{opacity:0;transform:translateX(3%)}
+.slide.enter-next{opacity:0;transform:translateX(3%)}
+.slide.enter-prev{opacity:0;transform:translateX(-3%)}
+.nav-arrow{position:fixed;top:50%;transform:translateY(-50%);width:42px;height:62px;background:#fff;border:1px solid var(--uc-gris-claro);border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--uc-blue);z-index:150;opacity:0;transition:opacity .25s,color .15s,background .15s;box-shadow:0 2px 8px rgba(0,40,86,.1)}
+#nav-prev{left:14px}#nav-next{right:14px}
+body:hover .nav-arrow{opacity:1}
+.nav-arrow:hover{color:#fff;background:var(--uc-blue);border-color:var(--uc-blue)}
+.nav-arrow.disabled{opacity:0!important;pointer-events:none}
+.nav-arrow svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
+#bottombar{position:fixed;bottom:0;left:0;right:0;height:38px;background:#fff;border-top:1px solid var(--uc-gris-claro);display:flex;align-items:center;z-index:200;box-shadow:0 -1px 4px rgba(0,40,86,.05)}
+#bb-uni{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:10px;letter-spacing:.18em;color:var(--uc-blue);padding-left:18px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+#progress-track{flex:1;height:5px;background:var(--uc-blue-light);margin:0 18px;border-radius:3px;cursor:pointer;position:relative;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--uc-blue) 0%,var(--uc-blue-mid) 70%,var(--uc-red) 100%);border-radius:3px;transition:width .35s cubic-bezier(.22,.61,.36,1);width:0}
+#bb-label{font-family:'MetaPro',monospace;font-size:11px;color:var(--uc-gris);padding-right:18px;white-space:nowrap;font-weight:600;letter-spacing:.04em}
+#hint{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.97);z-index:300;opacity:1;transition:opacity .6s ease;pointer-events:none}
+#hint.hide{opacity:0}
+.hint-card{display:flex;flex-direction:column;align-items:center;gap:1.4em;padding:3em 4em;border:1px solid var(--uc-gris-claro);border-radius:4px;background:#fff;box-shadow:0 20px 60px rgba(0,40,86,.15);animation:splashIn .7s cubic-bezier(.22,.61,.36,1) both;max-width:90vw}
+@keyframes splashIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hint-logo{display:block;height:64px;width:auto}
+.hint-rule{width:140px;height:2px;background:var(--uc-red);margin:.2em 0}
+.hint-title{font-family:'MetaHeadPro','MetaPro',sans-serif;color:var(--uc-blue);font-weight:700;font-size:28px;letter-spacing:.03em;text-align:center;text-transform:uppercase;max-width:620px;line-height:1.15}
+.hint-course{font-family:'MetaPro',sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--uc-gris);font-weight:500}
+.hint-keys{color:var(--uc-gris);font-size:12px;letter-spacing:.04em;margin-top:.4em}
+.hint-keys kbd{display:inline-block;padding:2px 8px;border:1px solid var(--uc-gris-claro);border-radius:3px;background:#fafafa;color:var(--uc-blue);font-family:'MetaPro',monospace;font-size:11px;margin:0 3px;font-weight:600}
+.s-bar{height:5px;background:linear-gradient(90deg,var(--uc-blue) 0%,var(--uc-red) 100%);width:100%}
+.s-head{padding:calc(var(--sw)*0.018) calc(var(--sw)*0.032) calc(var(--sw)*0.010);border-bottom:1px solid var(--uc-gris-claro)}
+.s-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.0095);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-red);font-weight:700;margin-bottom:calc(var(--sw)*0.005)}
+.s-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.034);font-weight:900;color:var(--uc-blue);line-height:1.1;letter-spacing:.01em}
+.s-body{padding:calc(var(--sw)*0.018) calc(var(--sw)*0.032);display:flex;flex-direction:column;gap:calc(var(--sw)*0.012);flex:1;overflow:hidden}
+.s-cols{display:flex;gap:calc(var(--sw)*0.020);flex:1}
+.s-col{display:flex;flex-direction:column;gap:calc(var(--sw)*0.012);min-width:0}
+.s-card{background:var(--uc-blue-light);border-left:3px solid var(--uc-blue);border-radius:3px;padding:calc(var(--sw)*0.010) calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.0135)}
+.s-card.red{background:#FFF0EF;border-left-color:var(--uc-red)}
+.s-card.green{background:#EFF8F0;border-left-color:#27AE60}
+.s-card.gold{background:#FFF8E8;border-left-color:#D4A520}
+.s-card-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-weight:700;font-size:calc(var(--sw)*0.0125);letter-spacing:.05em;text-transform:uppercase;margin-bottom:calc(var(--sw)*0.004);color:var(--uc-blue)}
+.s-card.red .s-card-title{color:var(--uc-red)}
+.s-card.green .s-card-title{color:#1a7a2e}
+.s-formula{background:#F0F4FA;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.016) calc(var(--sw)*0.020);text-align:center;font-family:'MetaSerifPro','MetaPro',sans-serif}
+.s-formula-big{font-size:calc(var(--sw)*0.028);color:var(--uc-blue);line-height:1.4}
+.s-formula-med{font-size:calc(var(--sw)*0.019);color:var(--uc-blue);line-height:1.5}
+.s-step{display:flex;align-items:flex-start;gap:calc(var(--sw)*0.014);padding:calc(var(--sw)*0.012) calc(var(--sw)*0.014);background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;border-left:4px solid var(--uc-blue)}
+.s-step-num{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.036);font-weight:900;color:var(--uc-blue);opacity:.18;min-width:calc(var(--sw)*0.040);line-height:1}
+.s-step-body{flex:1}
+.s-step-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.014);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--uc-blue);margin-bottom:calc(var(--sw)*0.003)}
+.s-step-text{font-size:calc(var(--sw)*0.0125);color:var(--uc-gris);line-height:1.4}
+.anim-item{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.anim-item.visible{opacity:1;transform:translateY(0)}
+.s-list{list-style:none;display:flex;flex-direction:column;gap:calc(var(--sw)*0.009)}
+.s-list li{display:flex;align-items:flex-start;gap:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0145);line-height:1.4;color:var(--uc-blue)}
+.s-list li::before{content:"";display:inline-block;width:calc(var(--sw)*0.007);height:calc(var(--sw)*0.007);border-radius:50%;background:var(--uc-red);margin-top:.38em;flex-shrink:0}
+.s-list.numbered{counter-reset:item}
+.s-list.numbered li{counter-increment:item}
+.s-list.numbered li::before{content:counter(item);background:var(--uc-blue);color:#fff;font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.0095);font-weight:700;width:calc(var(--sw)*0.018);height:calc(var(--sw)*0.018);display:flex;align-items:center;justify-content:center;border-radius:50%;margin-top:.1em;flex-shrink:0}
+.km-btn{padding:6px 14px;border:none;border-radius:3px;cursor:pointer;font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.011);font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:all .18s}
+.km-btn.primary{background:var(--uc-blue);color:#fff}.km-btn.primary:hover{background:var(--uc-blue-mid)}
+.km-btn.secondary{background:var(--uc-gris-claro);color:var(--uc-blue)}.km-btn.secondary:hover{background:#c0c0c0}
+.km-stat{font-family:'MetaPro',monospace;font-size:calc(var(--sw)*0.012);color:var(--uc-gris);padding:4px 10px;background:var(--uc-blue-light);border-radius:3px}
+.km-stat b{color:var(--uc-blue)}
+.quiz-opt{display:block;width:100%;text-align:left;padding:calc(var(--sw)*0.010) calc(var(--sw)*0.014);margin:calc(var(--sw)*0.005) 0;border:1.5px solid var(--uc-gris-claro);border-radius:3px;cursor:pointer;font-family:'MetaPro',sans-serif;font-size:calc(var(--sw)*0.013);background:#fff;color:var(--uc-blue);transition:all .18s}
+.quiz-opt:hover{border-color:var(--uc-blue);background:var(--uc-blue-light)}
+.quiz-opt.correct{border-color:#27AE60;background:#EFF8F0;color:#1a7a2e}
+.quiz-opt.wrong{border-color:var(--uc-red);background:#FFF0EF;color:var(--uc-red)}
+.quiz-feedback{padding:calc(var(--sw)*0.010);border-radius:3px;font-size:calc(var(--sw)*0.0125);line-height:1.4;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:#EFF8F0;border-left:3px solid #27AE60;color:#1a7a2e}
+.quiz-feedback.bad{background:#FFF0EF;border-left:3px solid var(--uc-red);color:var(--uc-red)}
+.julia-block{background:#1a1a2e;border-radius:6px;padding:calc(var(--sw)*0.016) calc(var(--sw)*0.020);font-family:'Cascadia Code','Fira Code','Courier New',monospace;font-size:calc(var(--sw)*0.0125);line-height:1.65;color:#e8e8f0;overflow:auto;border:1px solid #2d2d4e;white-space:pre-wrap;tab-size:2}
+.julia-block .kw{color:#c792ea}.julia-block .fn{color:#82aaff}.julia-block .str{color:#c3e88d}.julia-block .num{color:#f78c6c}.julia-block .cm{color:#546e7a;font-style:italic}.julia-block .ty{color:#ffcb6b}.julia-block .op{color:#89ddff}.julia-block .var{color:#eeffff}
+.julia-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.010);letter-spacing:.16em;text-transform:uppercase;color:#82aaff;background:#1a1a2e;padding:3px 10px 3px 14px;border-radius:6px 6px 0 0;display:inline-block;margin-bottom:-1px;border:1px solid #2d2d4e;border-bottom:none}
+.julia-col{overflow:hidden;min-height:0}
+.julia-col>.anim-item{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.julia-col .julia-block{flex:1;min-height:0;overflow-y:auto}
+.s-cover{width:100%;height:100%;background:linear-gradient(135deg,#001b3d 0%,#002856 50%,#003E7E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.s-cover-content{position:relative;z-index:2;text-align:center;padding:0 10%}
+.s-cover-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:calc(var(--sw)*0.020)}
+.s-cover-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.072);font-weight:900;color:#fff;line-height:1;letter-spacing:.01em;margin-bottom:calc(var(--sw)*0.010)}
+.s-cover-title span{color:#D4A520}
+.s-cover-sub{font-family:'MetaPro',sans-serif;font-size:calc(var(--sw)*0.016);color:rgba(255,255,255,.65);letter-spacing:.05em}
+.s-cover-rule{width:calc(var(--sw)*0.08);height:3px;background:linear-gradient(90deg,var(--uc-red),#D4A520);margin:calc(var(--sw)*0.018) auto}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <div id="topbar-left">
+    <img id="topbar-logo" src="./DFS — Redes Complejas — Universidad de Cuenca_files/logo-ucuenca-elec-tele.png" alt="UCuenca">
+    <div id="topbar-divider"></div>
+    <span id="topbar-title">Redes Complejas</span>
+  </div>
+  <div id="topbar-right">
+    <span id="tb-counter"><b>1</b> / 18</span>
+    <button class="tb-btn" id="btn-fs" title="Pantalla completa (F)">
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      Pantalla completa
+    </button>
+  </div>
+</div>
+<div id="stage">
+  <button class="nav-arrow disabled" id="nav-prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+  <div id="slide-wrap" style="width: 1233.78px; height: 694px;"><div id="slides-container"><div class="slide active"><div class="s-cover">
+<canvas id="cover-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.5" width="1234" height="694"></canvas>
+<div class="s-cover-content">
+  <div class="s-cover-label">Redes Complejas &nbsp;·&nbsp; Posgrado &nbsp;·&nbsp; Universidad de Cuenca</div>
+  <div class="s-cover-title">Depth-First <span>Search</span></div>
+  <div class="s-cover-rule"></div>
+  <div class="s-cover-sub">Exploración en profundidad en grafos &nbsp;·&nbsp; DFS</div>
+</div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Agenda</div><div class="s-title">Contenido</div></div>
+<div class="s-body" style="justify-content:center">
+<ul class="s-list numbered" style="gap:calc(var(--sw)*0.015)">
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Motivación</strong> — Aplicaciones de DFS en grafos</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Terminología</strong> — Árbol DFS, tipos de aristas</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>El algoritmo</strong> — Pila LIFO, tiempos d[v]/f[v]</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Aplicaciones avanzadas</strong> — Ciclos, topológico, componentes</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Implementación en Julia</strong> — Recursivo e iterativo</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Simulador interactivo</strong> — Visualización con colores BLANCO/GRIS/NEGRO</li>
+</ul></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Motivación</div><div class="s-title">¿Para qué sirve DFS?</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Detección de ciclos</div>Si DFS encuentra una arista de retroceso (back-edge), el grafo tiene un ciclo. Base de detección de deadlocks.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Orden topológico</div>En un DAG, el orden inverso de los tiempos de finalización f[v] da el orden topológico correcto.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Componentes fuertemente conexas</div>Algoritmo de Kosaraju y Tarjan usan DFS dos veces para encontrar SCCs en grafos dirigidos.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item red"><div class="s-card-title">Resolución de laberintos</div>DFS explora un camino hasta el fondo antes de retroceder — estrategia natural para laberintos.</div>
+<div class="s-card anim-item"><div class="s-card-title">Árbol de expansión</div>DFS produce un árbol que captura la estructura del grafo: tree, back, forward y cross edges.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Planificación de tareas</div>Compiladores usan DFS para determinar el orden de compilación de módulos con dependencias.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Fundamentos</div><div class="s-title">Terminología DFS</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-formula anim-item"><div class="s-formula-big">d[v] / f[v]</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:8px">Tiempo de descubrimiento / finalización de v</div></div>
+<div class="s-card anim-item" style="margin-top:8px"><div class="s-card-title">Paréntesis anidados</div>Para cualquier par u, v: los intervalos [d[u],f[u]] y [d[v],f[v]] son completamente anidados o disjuntos.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Tree edge</div>Arista (u,v) usada para descubrir v por primera vez. Forma el árbol DFS.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Back edge</div>Arista (u,v) donde v es ancestro de u. Indica ciclo en grafos no dirigidos.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Forward/Cross edge</div>Forward: (u,v) donde v es descendiente no directo. Cross: entre ramas distintas del árbol.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Concepto clave</div><div class="s-title">Idea central de DFS</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="background:#E8F4FD;border-left-color:#2980B9;font-size:calc(var(--sw)*0.016);padding:calc(var(--sw)*0.018)">
+<strong>DFS va tan profundo como puede antes de retroceder (backtrack).</strong> Usa una <strong>pila LIFO</strong> (o recursión implícita) y colorea los nodos: BLANCO → GRIS → NEGRO.
+</div>
+<div class="s-cols" style="margin-top:4px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item" style="background:#F5F5FF;border-left-color:#9B59B6"><div class="s-card-title" style="color:#9B59B6">BLANCO</div>No visitado. Estado inicial de todos los nodos.</div>
+<div class="s-card anim-item" style="background:#FFF8E8;border-left-color:#D4A520"><div class="s-card-title" style="color:#D4A520">GRIS</div>En progreso. Se descubrió pero sus vecinos aún se están explorando. d[v] asignado.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item" style="background:#EEF0F5;border-left-color:#002856"><div class="s-card-title">NEGRO</div>Completado. Todos los descendientes han sido explorados. f[v] asignado.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Pila LIFO</div>Last In, First Out. El nodo más recientemente descubierto se explora primero — natural para recursión.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Algoritmo</div><div class="s-title">DFS paso a paso</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Inicializar</div><div class="s-step-text">Todos BLANCO. Tiempo global = 0. Llamar DFS-Visit desde cada nodo no visitado.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Descubrir</div><div class="s-step-text">Colorear v = GRIS. Incrementar tiempo. Asignar d[v] = tiempo.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Explorar</div><div class="s-step-text">Para cada u ∈ N(v): si BLANCO, llamar DFS-Visit(u) recursivamente.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">4</div><div class="s-step-body"><div class="s-step-label">Finalizar</div><div class="s-step-text">Colorear v = NEGRO. Incrementar tiempo. Asignar f[v] = tiempo.</div></div></div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="julia-label">Pseudocódigo</div>
+<pre class="julia-block anim-item" style="font-size:calc(var(--sw)*0.012)">DFS-Visit(G, v, time):
+  color[v] = GRIS
+  time++; d[v] = time
+  for u in N(v):
+    if color[u] == BLANCO:
+      parent[u] = v
+      DFS-Visit(G, u, time)
+    elif color[u] == GRIS:
+      # back-edge → ciclo!
+  color[v] = NEGRO
+  time++; f[v] = time
+
+DFS(G):
+  color = {v: BLANCO for v in V}
+  time = 0
+  for v in V:
+    if color[v] == BLANCO:
+      DFS-Visit(G, v, time)</pre>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Análisis</div><div class="s-title">Complejidad de DFS</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1.2">
+<div class="s-formula anim-item"><div class="s-formula-big">O(V + E)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:8px">Tiempo: cada vértice se colorea exactamente una vez, cada arista se examina en O(1)</div></div>
+<div class="s-formula anim-item" style="margin-top:8px"><div class="s-formula-big">O(V)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:8px">Espacio: pila de recursión puede tener hasta V niveles (path más largo)</div></div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Mejor caso</div>Grafo lineal: O(V). La pila nunca excede profundidad 1.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Peor caso (espacio)</div>Grafo en cadena: profundidad de recursión O(V). Puede causar stack overflow en implementaciones recursivas.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Solución práctica</div>DFS iterativo con pila explícita evita el stack overflow y tiene el mismo O(V+E).</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Aplicación</div><div class="s-title">Detección de ciclos</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="background:#FFF0EF;border-left-color:var(--uc-red);font-size:calc(var(--sw)*0.015)">
+<strong>Teorema:</strong> Un grafo dirigido contiene un ciclo ↔ DFS produce una back-edge (arista a un nodo GRIS).
+</div>
+<div class="s-cols" style="margin-top:6px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Grafo no dirigido</div>Ciclo existe ↔ DFS encuentra un vecino ya visitado que NO es el padre directo.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Grafo dirigido (DAG)</div>Sin ciclos ↔ no hay back-edges ↔ orden topológico existe.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="julia-label">Detección</div>
+<pre class="julia-block anim-item" style="font-size:calc(var(--sw)*0.012)">function has_cycle(g, n)
+  color = zeros(Int, n)
+  for s in 1:n
+    color[s] != 0 &amp;&amp; continue
+    stack = [(s, 1)]
+    color[s] = 1  # GRIS
+    while !isempty(stack)
+      v, idx = stack[end]
+      if idx &gt; length(g[v])
+        stack[end] = (v, idx)
+        pop!(stack); color[v] = 2
+      else
+        stack[end] = (v, idx+1)
+        u = g[v][idx]
+        if color[u] == 1
+          return true  # back-edge!
+        elseif color[u] == 0
+          color[u] = 1
+          push!(stack, (u, 1))
+        end
+      end
+    end
+  end
+  return false
+end</pre>
+</div>
+</div>
+</div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Aplicación</div><div class="s-title">Orden topológico</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item" style="background:#E8F4FD;border-left-color:#2980B9;font-size:calc(var(--sw)*0.014)"><strong>Teorema:</strong> El orden inverso de los tiempos f[v] en DFS sobre un DAG produce un orden topológico válido.</div>
+<div class="s-card anim-item"><div class="s-card-title">Aplicación</div>Compilación de módulos, resolución de dependencias npm/pip, scheduling de tareas con prerequisitos.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Complejidad</div>O(V+E) — igual que DFS. Es el método más eficiente para orden topológico.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="julia-label">Orden topológico</div>
+<pre class="julia-block anim-item" style="font-size:calc(var(--sw)*0.012)">function topological_sort(g, n)
+  visited = falses(n)
+  result = Int[]
+
+  function dfs!(v)
+    visited[v] = true
+    for u in g[v]
+      !visited[u] &amp;&amp; dfs!(u)
+    end
+    pushfirst!(result, v)  # post-order
+  end
+
+  for v in 1:n
+    !visited[v] &amp;&amp; dfs!(v)
+  end
+  return result
+end
+
+# Ejemplo: A→C, B→C, C→D
+g = [Int[] for _ in 1:4]
+push!(g[1],3); push!(g[2],3); push!(g[3],4)
+println(topological_sort(g, 4))
+# → [1, 2, 3, 4] o [2, 1, 3, 4]</pre>
+</div>
+</div>
+</div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">DFS recursivo</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">DFS recursivo</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="cm"># Grafo como lista de adyacencia</span>
+<span class="kw">function</span> <span class="fn">make_graph</span>(n)
+    [<span class="ty">Vector</span>{<span class="ty">Int</span>}() <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span>:n]
+<span class="kw">end</span>
+
+<span class="kw">function</span> <span class="fn">add_edge!</span>(g, u, v)
+    <span class="fn">push!</span>(g[u], v)
+    <span class="fn">push!</span>(g[v], u)
+<span class="kw">end</span>
+
+<span class="cm"># DFS completo con tiempos d[v] y f[v]</span>
+<span class="kw">function</span> <span class="fn">dfs_full</span>(g)
+    n = <span class="fn">length</span>(g)
+    color = <span class="fn">fill</span>(<span class="num">0</span>, n)  <span class="cm"># 0=BLANCO 1=GRIS 2=NEGRO</span>
+    d = <span class="fn">zeros</span>(<span class="ty">Int</span>, n)
+    f = <span class="fn">zeros</span>(<span class="ty">Int</span>, n)
+    time = [<span class="num">0</span>]
+
+    <span class="kw">function</span> <span class="fn">visit!</span>(v)
+        color[v] = <span class="num">1</span>           <span class="cm"># GRIS</span>
+        time[<span class="num">1</span>] += <span class="num">1</span>
+        d[v] = time[<span class="num">1</span>]
+        <span class="kw">for</span> u <span class="kw">in</span> g[v]
+            <span class="kw">if</span> color[u] == <span class="num">0</span>
+                <span class="fn">visit!</span>(u)
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+        color[v] = <span class="num">2</span>           <span class="cm"># NEGRO</span>
+        time[<span class="num">1</span>] += <span class="num">1</span>
+        f[v] = time[<span class="num">1</span>]
+    <span class="kw">end</span>
+
+    <span class="kw">for</span> v <span class="kw">in</span> <span class="num">1</span>:n
+        color[v] == <span class="num">0</span> &amp;&amp; <span class="fn">visit!</span>(v)
+    <span class="kw">end</span>
+    <span class="kw">return</span> d, f
+<span class="kw">end</span></pre>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">DFS iterativo</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">DFS iterativo (pila explícita)</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="cm"># Versión iterativa: evita stack overflow en grafos profundos</span>
+<span class="kw">function</span> <span class="fn">dfs_iter</span>(g, start)
+    n = <span class="fn">length</span>(g)
+    visited = <span class="fn">falses</span>(n)
+    order = <span class="ty">Int</span>[]
+    stack = [start]
+
+    <span class="kw">while</span> !<span class="fn">isempty</span>(stack)
+        v = <span class="fn">pop!</span>(stack)      <span class="cm"># LIFO: sacar del tope</span>
+        visited[v] &amp;&amp; <span class="kw">continue</span>
+        visited[v] = <span class="kw">true</span>
+        <span class="fn">push!</span>(order, v)
+        <span class="cm"># agregar vecinos en orden inverso para</span>
+        <span class="cm"># mantener el mismo orden que la versión recursiva</span>
+        <span class="kw">for</span> u <span class="kw">in</span> <span class="fn">reverse</span>(g[v])
+            !visited[u] &amp;&amp; <span class="fn">push!</span>(stack, u)
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> order
+<span class="kw">end</span>
+
+<span class="cm"># Componentes conexas</span>
+<span class="kw">function</span> <span class="fn">connected_components</span>(g)
+    n = <span class="fn">length</span>(g)
+    visited = <span class="fn">falses</span>(n)
+    comps = <span class="ty">Vector</span>{<span class="ty">Vector</span>{<span class="ty">Int</span>}}()
+    <span class="kw">for</span> s <span class="kw">in</span> <span class="num">1</span>:n
+        visited[s] &amp;&amp; <span class="kw">continue</span>
+        comp = <span class="fn">dfs_iter</span>(g, s)
+        <span class="kw">for</span> v <span class="kw">in</span> comp; visited[v] = <span class="kw">true</span>; <span class="kw">end</span>
+        <span class="fn">push!</span>(comps, comp)
+    <span class="kw">end</span>
+    <span class="kw">return</span> comps
+<span class="kw">end</span></pre>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Librería</div><div class="s-title">Graphs.jl en la práctica</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Graphs.jl</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="kw">using</span> Graphs
+
+<span class="cm"># Crear grafo dirigido</span>
+g = <span class="fn">SimpleDiGraph</span>(<span class="num">5</span>)
+<span class="fn">add_edge!</span>(g, <span class="num">1</span>, <span class="num">2</span>); <span class="fn">add_edge!</span>(g, <span class="num">1</span>, <span class="num">3</span>)
+<span class="fn">add_edge!</span>(g, <span class="num">2</span>, <span class="num">4</span>); <span class="fn">add_edge!</span>(g, <span class="num">3</span>, <span class="num">4</span>)
+<span class="fn">add_edge!</span>(g, <span class="num">4</span>, <span class="num">5</span>)
+
+<span class="cm"># DFS desde nodo 1</span>
+dfs_result = <span class="fn">dfs_tree</span>(g, <span class="num">1</span>)
+
+<span class="cm"># Orden topológico (solo para DAGs)</span>
+topo = <span class="fn">topological_sort_by_dfs</span>(g)
+<span class="fn">println</span>(<span class="str">"Orden topológico: "</span>, topo)
+
+<span class="cm"># Detectar si es DAG (sin ciclos)</span>
+<span class="fn">println</span>(<span class="fn">is_cyclic</span>(g))
+
+<span class="cm"># Componentes fuertemente conexas (SCCs)</span>
+<span class="kw">using</span> Graphs: strongly_connected_components
+sccs = <span class="fn">strongly_connected_components</span>(g)
+<span class="fn">println</span>(<span class="fn">length</span>(sccs), <span class="str">" SCC(s)"</span>)
+
+<span class="cm"># Componentes débilmente conexas</span>
+ug = <span class="fn">SimpleGraph</span>(g)
+comps = <span class="fn">connected_components</span>(ug)
+<span class="fn">println</span>(<span class="fn">length</span>(comps), <span class="str">" componente(s)"</span>)</pre>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Comparativa</div><div class="s-title">¿Cuándo usar DFS vs BFS?</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item" style="background:#FDF0E8;border-left-color:#E67E22"><div class="s-card-title" style="color:#E67E22">Usar DFS cuando...</div>
+<ul class="s-list" style="margin-top:6px">
+<li>Detectar ciclos en un grafo</li>
+<li>Obtener orden topológico (DAG)</li>
+<li>Encontrar componentes fuertemente conexas</li>
+<li>Resolver laberintos o puzzles</li>
+<li>Grafo muy profundo y pocas ramas</li>
+</ul></div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item" style="background:#E8F4FD;border-left-color:#2980B9"><div class="s-card-title" style="color:#2980B9">Usar BFS cuando...</div>
+<ul class="s-list" style="margin-top:6px">
+<li>Camino mínimo (sin pesos)</li>
+<li>Explorar nodos más cercanos primero</li>
+<li>Detectar si un grafo es bipartito</li>
+<li>Web crawling por niveles</li>
+<li>Grafo ancho con pocas capas</li>
+</ul></div>
+</div>
+</div>
+<div class="s-formula anim-item" style="margin-top:4px"><div style="font-size:calc(var(--sw)*0.014);color:var(--uc-blue)">Ambos: <strong>O(V + E)</strong> — la elección depende del <em>tipo de problema</em>, no de la eficiencia</div></div>
+</div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Aplicaciones</div><div class="s-title">DFS en redes complejas</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Algoritmo de Kosaraju</div>Dos pasadas DFS para encontrar SCCs: primera en G, segunda en G^T ordenado por f[v].</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Algoritmo de Tarjan</div>Una sola pasada DFS con pila auxiliar. Más eficiente en constantes. Usa lowlink values.</div>
+<div class="s-card anim-item"><div class="s-card-title">Articulation points</div>Nodos cuya eliminación desconecta el grafo. DFS calcula con tiempos d[v] y low[v].</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item red"><div class="s-card-title">Puentes (bridges)</div>Aristas cuya eliminación desconecta el grafo. Base de análisis de robustez en redes.</div>
+<div class="s-card anim-item green"><div class="s-card-title">2-coloreo</div>Verificar bipartibilidad: DFS con 2 colores, falla si un vecino tiene el mismo color.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Backtracking</div>Sudoku, N-reinas, satisfacción de restricciones — todos usan DFS con retroceso.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Propiedades</div><div class="s-title">Propiedades del árbol DFS</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="font-size:calc(var(--sw)*0.015)"><strong>Teorema del paréntesis:</strong> Para u, v en DFS, exactamente una de estas condiciones se cumple:<br>
+(1) [d[u],f[u]] y [d[v],f[v]] son disjuntos — u y v no son ancestros entre sí<br>
+(2) [d[u],f[u]] ⊂ [d[v],f[v]] — u es descendiente de v<br>
+(3) [d[v],f[v]] ⊂ [d[u],f[u]] — v es descendiente de u</div>
+<div class="s-cols" style="margin-top:6px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Clasificación de aristas</div>
+En grafos dirigidos con DFS:<br>
+• Tree: d[v] asignado por u<br>
+• Back: v es ancestro de u (GRIS)<br>
+• Forward: v es descendiente (NEGRO, d[v]&gt;d[u])<br>
+• Cross: ninguna relación (NEGRO, d[v]&lt;d[u])
+</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item green"><div class="s-card-title">En grafos no dirigidos</div>Solo existen tree edges y back edges. No hay forward ni cross edges. Esto simplifica el análisis.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad interactiva</div><div class="s-title">Simulador DFS</div></div>
+<div class="s-body" style="gap:8px">
+<canvas id="dfs-playground" style="width: 100%; min-height: 300px; display: block; background: rgb(11, 30, 61); border-radius: 8px; cursor: crosshair; height: 430px;"></canvas>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<button class="km-btn primary" id="dfs-gen">Generar grafo</button>
+<button class="km-btn secondary" id="dfs-step">Siguiente paso</button>
+<button class="km-btn secondary" id="dfs-run">Ejecutar todo</button>
+<button class="km-btn secondary" id="dfs-reset">Reiniciar</button>
+<span class="km-stat" id="dfs-info"><b>Pila:</b> —</span>
+</div>
+<div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Haz clic en <strong>Generar grafo</strong> y ejecuta DFS paso a paso. Colores: blanco=BLANCO, amarillo=GRIS (en pila), azul=NEGRO (completado).</div>
+</div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad</div><div class="s-title">Pon a prueba tus conocimientos</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-bottom:8px;color:var(--uc-blue)">1. ¿Qué indica una back-edge en DFS?</div>
+<button class="quiz-opt" onclick="dfsQuiz(this,true,&#39;q1&#39;)">A) Existe un ciclo en el grafo</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,&#39;q1&#39;)">B) El grafo es bipartito</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,&#39;q1&#39;)">C) El grafo es un árbol</button>
+<div class="quiz-feedback" id="qfb1"></div>
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-top:12px;margin-bottom:8px;color:var(--uc-blue)">2. Para ordenamiento topológico, DFS ordena por...</div>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,&#39;q2&#39;)">A) Tiempo de descubrimiento d[v]</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,true,&#39;q2&#39;)">B) Tiempo de finalización f[v] inverso</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,&#39;q2&#39;)">C) Grado del nodo</button>
+<div class="quiz-feedback" id="qfb2"></div>
+</div>
+<div class="s-col" style="flex:1">
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-bottom:8px;color:var(--uc-blue)">3. ¿Cuál es el color de un nodo mientras se están explorando sus vecinos?</div>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,&#39;q3&#39;)">A) BLANCO</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,true,&#39;q3&#39;)">B) GRIS</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,&#39;q3&#39;)">C) NEGRO</button>
+<div class="quiz-feedback" id="qfb3"></div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Resumen</div><div class="s-title">Puntos clave de DFS</div></div>
+<div class="s-body" style="justify-content:center">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">El algoritmo</div>Exploración en profundidad con pila LIFO. Colorea BLANCO→GRIS→NEGRO. Registra d[v] y f[v].</div>
+<div class="s-card anim-item green"><div class="s-card-title">Complejidad</div>O(V+E) tiempo, O(V) espacio. Igual que BFS en O grande.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Árbol DFS</div>Produce tree, back, forward y cross edges que caracterizan la estructura del grafo.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Aplicaciones clave</div>Detección de ciclos, orden topológico, SCCs (Kosaraju/Tarjan), articulation points, bridges.</div>
+<div class="s-card anim-item red"><div class="s-card-title">Cuidado</div>Recursión profunda puede causar stack overflow. Usar versión iterativa para grafos grandes.</div>
+<div class="s-card anim-item" style="background:linear-gradient(135deg,var(--uc-blue) 0%,var(--uc-blue-mid) 100%);color:#fff;border:none;text-align:center;padding:calc(var(--sw)*0.020)"><div style="font-size:calc(var(--sw)*0.028);font-weight:900;font-family:&#39;MetaHeadPro&#39;,sans-serif">¿Preguntas?</div></div>
+</div>
+</div></div></div></div></div></div>
+  <button class="nav-arrow" id="nav-next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+</div>
+<div id="bottombar">
+  <span id="bb-uni">DFS · Redes Complejas · Universidad de Cuenca</span>
+  <div id="progress-track"><div id="progress-fill" style="width: 0%;"></div></div>
+  <span id="bb-label">1 / 18</span>
+</div>
+<div id="hint" class="hide">
+  <div class="hint-card">
+    <img class="hint-logo" src="./DFS — Redes Complejas — Universidad de Cuenca_files/logo-ucuenca-elec-tele.png" alt="UCuenca">
+    <div class="hint-rule"></div>
+    <div class="hint-course">Redes Complejas · Posgrado</div>
+    <div class="hint-title">Depth-First Search</div>
+    <div class="hint-keys"><kbd>←</kbd> <kbd>→</kbd> Navegar &nbsp;·&nbsp; <kbd>Space</kbd> Siguiente &nbsp;·&nbsp; <kbd>F</kbd> Pantalla completa</div>
+  </div>
+</div>
+<script>
+var SLIDES = [
+/* 0 COVER */
+`<div class="s-cover">
+<canvas id="cover-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.5"></canvas>
+<div class="s-cover-content">
+  <div class="s-cover-label">Redes Complejas &nbsp;·&nbsp; Posgrado &nbsp;·&nbsp; Universidad de Cuenca</div>
+  <div class="s-cover-title">Depth-First <span>Search</span></div>
+  <div class="s-cover-rule"></div>
+  <div class="s-cover-sub">Exploración en profundidad en grafos &nbsp;·&nbsp; DFS</div>
+</div></div>`,
+
+/* 1 AGENDA */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Agenda</div><div class="s-title">Contenido</div></div>
+<div class="s-body" style="justify-content:center">
+<ul class="s-list numbered" style="gap:calc(var(--sw)*0.015)">
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Motivación</strong> — Aplicaciones de DFS en grafos</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Terminología</strong> — Árbol DFS, tipos de aristas</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>El algoritmo</strong> — Pila LIFO, tiempos d[v]/f[v]</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Aplicaciones avanzadas</strong> — Ciclos, topológico, componentes</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Implementación en Julia</strong> — Recursivo e iterativo</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Simulador interactivo</strong> — Visualización con colores BLANCO/GRIS/NEGRO</li>
+</ul></div></div>`,
+
+/* 2 MOTIVACION */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Motivación</div><div class="s-title">¿Para qué sirve DFS?</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Detección de ciclos</div>Si DFS encuentra una arista de retroceso (back-edge), el grafo tiene un ciclo. Base de detección de deadlocks.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Orden topológico</div>En un DAG, el orden inverso de los tiempos de finalización f[v] da el orden topológico correcto.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Componentes fuertemente conexas</div>Algoritmo de Kosaraju y Tarjan usan DFS dos veces para encontrar SCCs en grafos dirigidos.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item red"><div class="s-card-title">Resolución de laberintos</div>DFS explora un camino hasta el fondo antes de retroceder — estrategia natural para laberintos.</div>
+<div class="s-card anim-item"><div class="s-card-title">Árbol de expansión</div>DFS produce un árbol que captura la estructura del grafo: tree, back, forward y cross edges.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Planificación de tareas</div>Compiladores usan DFS para determinar el orden de compilación de módulos con dependencias.</div>
+</div>
+</div></div></div>`,
+
+/* 3 TERMINOLOGIA */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Fundamentos</div><div class="s-title">Terminología DFS</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-formula anim-item"><div class="s-formula-big">d[v] / f[v]</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:8px">Tiempo de descubrimiento / finalización de v</div></div>
+<div class="s-card anim-item" style="margin-top:8px"><div class="s-card-title">Paréntesis anidados</div>Para cualquier par u, v: los intervalos [d[u],f[u]] y [d[v],f[v]] son completamente anidados o disjuntos.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Tree edge</div>Arista (u,v) usada para descubrir v por primera vez. Forma el árbol DFS.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Back edge</div>Arista (u,v) donde v es ancestro de u. Indica ciclo en grafos no dirigidos.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Forward/Cross edge</div>Forward: (u,v) donde v es descendiente no directo. Cross: entre ramas distintas del árbol.</div>
+</div>
+</div></div></div>`,
+
+/* 4 IDEA CENTRAL */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Concepto clave</div><div class="s-title">Idea central de DFS</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="background:#E8F4FD;border-left-color:#2980B9;font-size:calc(var(--sw)*0.016);padding:calc(var(--sw)*0.018)">
+<strong>DFS va tan profundo como puede antes de retroceder (backtrack).</strong> Usa una <strong>pila LIFO</strong> (o recursión implícita) y colorea los nodos: BLANCO → GRIS → NEGRO.
+</div>
+<div class="s-cols" style="margin-top:4px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item" style="background:#F5F5FF;border-left-color:#9B59B6"><div class="s-card-title" style="color:#9B59B6">BLANCO</div>No visitado. Estado inicial de todos los nodos.</div>
+<div class="s-card anim-item" style="background:#FFF8E8;border-left-color:#D4A520"><div class="s-card-title" style="color:#D4A520">GRIS</div>En progreso. Se descubrió pero sus vecinos aún se están explorando. d[v] asignado.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item" style="background:#EEF0F5;border-left-color:#002856"><div class="s-card-title">NEGRO</div>Completado. Todos los descendientes han sido explorados. f[v] asignado.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Pila LIFO</div>Last In, First Out. El nodo más recientemente descubierto se explora primero — natural para recursión.</div>
+</div>
+</div></div></div>`,
+
+/* 5 ALGORITMO */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Algoritmo</div><div class="s-title">DFS paso a paso</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Inicializar</div><div class="s-step-text">Todos BLANCO. Tiempo global = 0. Llamar DFS-Visit desde cada nodo no visitado.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Descubrir</div><div class="s-step-text">Colorear v = GRIS. Incrementar tiempo. Asignar d[v] = tiempo.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Explorar</div><div class="s-step-text">Para cada u ∈ N(v): si BLANCO, llamar DFS-Visit(u) recursivamente.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">4</div><div class="s-step-body"><div class="s-step-label">Finalizar</div><div class="s-step-text">Colorear v = NEGRO. Incrementar tiempo. Asignar f[v] = tiempo.</div></div></div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="julia-label">Pseudocódigo</div>
+<pre class="julia-block anim-item" style="font-size:calc(var(--sw)*0.012)">DFS-Visit(G, v, time):
+  color[v] = GRIS
+  time++; d[v] = time
+  for u in N(v):
+    if color[u] == BLANCO:
+      parent[u] = v
+      DFS-Visit(G, u, time)
+    elif color[u] == GRIS:
+      # back-edge → ciclo!
+  color[v] = NEGRO
+  time++; f[v] = time
+
+DFS(G):
+  color = {v: BLANCO for v in V}
+  time = 0
+  for v in V:
+    if color[v] == BLANCO:
+      DFS-Visit(G, v, time)</pre>
+</div>
+</div></div></div>`,
+
+/* 6 COMPLEJIDAD */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Análisis</div><div class="s-title">Complejidad de DFS</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1.2">
+<div class="s-formula anim-item"><div class="s-formula-big">O(V + E)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:8px">Tiempo: cada vértice se colorea exactamente una vez, cada arista se examina en O(1)</div></div>
+<div class="s-formula anim-item" style="margin-top:8px"><div class="s-formula-big">O(V)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:8px">Espacio: pila de recursión puede tener hasta V niveles (path más largo)</div></div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Mejor caso</div>Grafo lineal: O(V). La pila nunca excede profundidad 1.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Peor caso (espacio)</div>Grafo en cadena: profundidad de recursión O(V). Puede causar stack overflow en implementaciones recursivas.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Solución práctica</div>DFS iterativo con pila explícita evita el stack overflow y tiene el mismo O(V+E).</div>
+</div>
+</div></div></div>`,
+
+/* 7 DETECCION CICLOS */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Aplicación</div><div class="s-title">Detección de ciclos</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="background:#FFF0EF;border-left-color:var(--uc-red);font-size:calc(var(--sw)*0.015)">
+<strong>Teorema:</strong> Un grafo dirigido contiene un ciclo ↔ DFS produce una back-edge (arista a un nodo GRIS).
+</div>
+<div class="s-cols" style="margin-top:6px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Grafo no dirigido</div>Ciclo existe ↔ DFS encuentra un vecino ya visitado que NO es el padre directo.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Grafo dirigido (DAG)</div>Sin ciclos ↔ no hay back-edges ↔ orden topológico existe.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="julia-label">Detección</div>
+<pre class="julia-block anim-item" style="font-size:calc(var(--sw)*0.012)">function has_cycle(g, n)
+  color = zeros(Int, n)
+  for s in 1:n
+    color[s] != 0 && continue
+    stack = [(s, 1)]
+    color[s] = 1  # GRIS
+    while !isempty(stack)
+      v, idx = stack[end]
+      if idx > length(g[v])
+        stack[end] = (v, idx)
+        pop!(stack); color[v] = 2
+      else
+        stack[end] = (v, idx+1)
+        u = g[v][idx]
+        if color[u] == 1
+          return true  # back-edge!
+        elseif color[u] == 0
+          color[u] = 1
+          push!(stack, (u, 1))
+        end
+      end
+    end
+  end
+  return false
+end</pre>
+</div>
+</div>
+</div></div></div>`,
+
+/* 8 ORDEN TOPOLOGICO */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Aplicación</div><div class="s-title">Orden topológico</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item" style="background:#E8F4FD;border-left-color:#2980B9;font-size:calc(var(--sw)*0.014)"><strong>Teorema:</strong> El orden inverso de los tiempos f[v] en DFS sobre un DAG produce un orden topológico válido.</div>
+<div class="s-card anim-item"><div class="s-card-title">Aplicación</div>Compilación de módulos, resolución de dependencias npm/pip, scheduling de tareas con prerequisitos.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Complejidad</div>O(V+E) — igual que DFS. Es el método más eficiente para orden topológico.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="julia-label">Orden topológico</div>
+<pre class="julia-block anim-item" style="font-size:calc(var(--sw)*0.012)">function topological_sort(g, n)
+  visited = falses(n)
+  result = Int[]
+
+  function dfs!(v)
+    visited[v] = true
+    for u in g[v]
+      !visited[u] && dfs!(u)
+    end
+    pushfirst!(result, v)  # post-order
+  end
+
+  for v in 1:n
+    !visited[v] && dfs!(v)
+  end
+  return result
+end
+
+# Ejemplo: A→C, B→C, C→D
+g = [Int[] for _ in 1:4]
+push!(g[1],3); push!(g[2],3); push!(g[3],4)
+println(topological_sort(g, 4))
+# → [1, 2, 3, 4] o [2, 1, 3, 4]</pre>
+</div>
+</div>
+</div></div></div>`,
+
+/* 9 JULIA RECURSIVO */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">DFS recursivo</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">DFS recursivo</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="cm"># Grafo como lista de adyacencia</span>
+<span class="kw">function</span> <span class="fn">make_graph</span>(n)
+    [<span class="ty">Vector</span>{<span class="ty">Int</span>}() <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span>:n]
+<span class="kw">end</span>
+
+<span class="kw">function</span> <span class="fn">add_edge!</span>(g, u, v)
+    <span class="fn">push!</span>(g[u], v)
+    <span class="fn">push!</span>(g[v], u)
+<span class="kw">end</span>
+
+<span class="cm"># DFS completo con tiempos d[v] y f[v]</span>
+<span class="kw">function</span> <span class="fn">dfs_full</span>(g)
+    n = <span class="fn">length</span>(g)
+    color = <span class="fn">fill</span>(<span class="num">0</span>, n)  <span class="cm"># 0=BLANCO 1=GRIS 2=NEGRO</span>
+    d = <span class="fn">zeros</span>(<span class="ty">Int</span>, n)
+    f = <span class="fn">zeros</span>(<span class="ty">Int</span>, n)
+    time = [<span class="num">0</span>]
+
+    <span class="kw">function</span> <span class="fn">visit!</span>(v)
+        color[v] = <span class="num">1</span>           <span class="cm"># GRIS</span>
+        time[<span class="num">1</span>] += <span class="num">1</span>
+        d[v] = time[<span class="num">1</span>]
+        <span class="kw">for</span> u <span class="kw">in</span> g[v]
+            <span class="kw">if</span> color[u] == <span class="num">0</span>
+                <span class="fn">visit!</span>(u)
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+        color[v] = <span class="num">2</span>           <span class="cm"># NEGRO</span>
+        time[<span class="num">1</span>] += <span class="num">1</span>
+        f[v] = time[<span class="num">1</span>]
+    <span class="kw">end</span>
+
+    <span class="kw">for</span> v <span class="kw">in</span> <span class="num">1</span>:n
+        color[v] == <span class="num">0</span> &amp;&amp; <span class="fn">visit!</span>(v)
+    <span class="kw">end</span>
+    <span class="kw">return</span> d, f
+<span class="kw">end</span></pre>
+</div></div></div>`
+];
+
+SLIDES = SLIDES.concat([
+/* 10 JULIA ITERATIVO */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">DFS iterativo</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">DFS iterativo (pila explícita)</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="cm"># Versión iterativa: evita stack overflow en grafos profundos</span>
+<span class="kw">function</span> <span class="fn">dfs_iter</span>(g, start)
+    n = <span class="fn">length</span>(g)
+    visited = <span class="fn">falses</span>(n)
+    order = <span class="ty">Int</span>[]
+    stack = [start]
+
+    <span class="kw">while</span> !<span class="fn">isempty</span>(stack)
+        v = <span class="fn">pop!</span>(stack)      <span class="cm"># LIFO: sacar del tope</span>
+        visited[v] &amp;&amp; <span class="kw">continue</span>
+        visited[v] = <span class="kw">true</span>
+        <span class="fn">push!</span>(order, v)
+        <span class="cm"># agregar vecinos en orden inverso para</span>
+        <span class="cm"># mantener el mismo orden que la versión recursiva</span>
+        <span class="kw">for</span> u <span class="kw">in</span> <span class="fn">reverse</span>(g[v])
+            !visited[u] &amp;&amp; <span class="fn">push!</span>(stack, u)
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> order
+<span class="kw">end</span>
+
+<span class="cm"># Componentes conexas</span>
+<span class="kw">function</span> <span class="fn">connected_components</span>(g)
+    n = <span class="fn">length</span>(g)
+    visited = <span class="fn">falses</span>(n)
+    comps = <span class="ty">Vector</span>{<span class="ty">Vector</span>{<span class="ty">Int</span>}}()
+    <span class="kw">for</span> s <span class="kw">in</span> <span class="num">1</span>:n
+        visited[s] &amp;&amp; <span class="kw">continue</span>
+        comp = <span class="fn">dfs_iter</span>(g, s)
+        <span class="kw">for</span> v <span class="kw">in</span> comp; visited[v] = <span class="kw">true</span>; <span class="kw">end</span>
+        <span class="fn">push!</span>(comps, comp)
+    <span class="kw">end</span>
+    <span class="kw">return</span> comps
+<span class="kw">end</span></pre>
+</div></div></div>`,
+
+/* 11 JULIA LIBRERIA */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Librería</div><div class="s-title">Graphs.jl en la práctica</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Graphs.jl</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="kw">using</span> Graphs
+
+<span class="cm"># Crear grafo dirigido</span>
+g = <span class="fn">SimpleDiGraph</span>(<span class="num">5</span>)
+<span class="fn">add_edge!</span>(g, <span class="num">1</span>, <span class="num">2</span>); <span class="fn">add_edge!</span>(g, <span class="num">1</span>, <span class="num">3</span>)
+<span class="fn">add_edge!</span>(g, <span class="num">2</span>, <span class="num">4</span>); <span class="fn">add_edge!</span>(g, <span class="num">3</span>, <span class="num">4</span>)
+<span class="fn">add_edge!</span>(g, <span class="num">4</span>, <span class="num">5</span>)
+
+<span class="cm"># DFS desde nodo 1</span>
+dfs_result = <span class="fn">dfs_tree</span>(g, <span class="num">1</span>)
+
+<span class="cm"># Orden topológico (solo para DAGs)</span>
+topo = <span class="fn">topological_sort_by_dfs</span>(g)
+<span class="fn">println</span>(<span class="str">"Orden topológico: "</span>, topo)
+
+<span class="cm"># Detectar si es DAG (sin ciclos)</span>
+<span class="fn">println</span>(<span class="fn">is_cyclic</span>(g))
+
+<span class="cm"># Componentes fuertemente conexas (SCCs)</span>
+<span class="kw">using</span> Graphs: strongly_connected_components
+sccs = <span class="fn">strongly_connected_components</span>(g)
+<span class="fn">println</span>(<span class="fn">length</span>(sccs), <span class="str">" SCC(s)"</span>)
+
+<span class="cm"># Componentes débilmente conexas</span>
+ug = <span class="fn">SimpleGraph</span>(g)
+comps = <span class="fn">connected_components</span>(ug)
+<span class="fn">println</span>(<span class="fn">length</span>(comps), <span class="str">" componente(s)"</span>)</pre>
+</div></div></div>`,
+
+/* 12 COMPARACION BFS-DFS */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Comparativa</div><div class="s-title">¿Cuándo usar DFS vs BFS?</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item" style="background:#FDF0E8;border-left-color:#E67E22"><div class="s-card-title" style="color:#E67E22">Usar DFS cuando...</div>
+<ul class="s-list" style="margin-top:6px">
+<li>Detectar ciclos en un grafo</li>
+<li>Obtener orden topológico (DAG)</li>
+<li>Encontrar componentes fuertemente conexas</li>
+<li>Resolver laberintos o puzzles</li>
+<li>Grafo muy profundo y pocas ramas</li>
+</ul></div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item" style="background:#E8F4FD;border-left-color:#2980B9"><div class="s-card-title" style="color:#2980B9">Usar BFS cuando...</div>
+<ul class="s-list" style="margin-top:6px">
+<li>Camino mínimo (sin pesos)</li>
+<li>Explorar nodos más cercanos primero</li>
+<li>Detectar si un grafo es bipartito</li>
+<li>Web crawling por niveles</li>
+<li>Grafo ancho con pocas capas</li>
+</ul></div>
+</div>
+</div>
+<div class="s-formula anim-item" style="margin-top:4px"><div style="font-size:calc(var(--sw)*0.014);color:var(--uc-blue)">Ambos: <strong>O(V + E)</strong> — la elección depende del <em>tipo de problema</em>, no de la eficiencia</div></div>
+</div></div>`,
+
+/* 13 APLICACIONES */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Aplicaciones</div><div class="s-title">DFS en redes complejas</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Algoritmo de Kosaraju</div>Dos pasadas DFS para encontrar SCCs: primera en G, segunda en G^T ordenado por f[v].</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Algoritmo de Tarjan</div>Una sola pasada DFS con pila auxiliar. Más eficiente en constantes. Usa lowlink values.</div>
+<div class="s-card anim-item"><div class="s-card-title">Articulation points</div>Nodos cuya eliminación desconecta el grafo. DFS calcula con tiempos d[v] y low[v].</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item red"><div class="s-card-title">Puentes (bridges)</div>Aristas cuya eliminación desconecta el grafo. Base de análisis de robustez en redes.</div>
+<div class="s-card anim-item green"><div class="s-card-title">2-coloreo</div>Verificar bipartibilidad: DFS con 2 colores, falla si un vecino tiene el mismo color.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Backtracking</div>Sudoku, N-reinas, satisfacción de restricciones — todos usan DFS con retroceso.</div>
+</div>
+</div></div></div>`,
+
+/* 14 COMPARACION PROFUNDA */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Propiedades</div><div class="s-title">Propiedades del árbol DFS</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="font-size:calc(var(--sw)*0.015)"><strong>Teorema del paréntesis:</strong> Para u, v en DFS, exactamente una de estas condiciones se cumple:<br>
+(1) [d[u],f[u]] y [d[v],f[v]] son disjuntos — u y v no son ancestros entre sí<br>
+(2) [d[u],f[u]] ⊂ [d[v],f[v]] — u es descendiente de v<br>
+(3) [d[v],f[v]] ⊂ [d[u],f[u]] — v es descendiente de u</div>
+<div class="s-cols" style="margin-top:6px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Clasificación de aristas</div>
+En grafos dirigidos con DFS:<br>
+• Tree: d[v] asignado por u<br>
+• Back: v es ancestro de u (GRIS)<br>
+• Forward: v es descendiente (NEGRO, d[v]>d[u])<br>
+• Cross: ninguna relación (NEGRO, d[v]&lt;d[u])
+</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item green"><div class="s-card-title">En grafos no dirigidos</div>Solo existen tree edges y back edges. No hay forward ni cross edges. Esto simplifica el análisis.</div>
+</div>
+</div></div></div>`,
+
+/* 15 SIMULADOR */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad interactiva</div><div class="s-title">Simulador DFS</div></div>
+<div class="s-body" style="gap:8px">
+<canvas id="dfs-playground" style="width:100%;min-height:300px;display:block;background:#0b1e3d;border-radius:8px;cursor:crosshair"></canvas>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<button class="km-btn primary" id="dfs-gen">Generar grafo</button>
+<button class="km-btn secondary" id="dfs-step">Siguiente paso</button>
+<button class="km-btn secondary" id="dfs-run">Ejecutar todo</button>
+<button class="km-btn secondary" id="dfs-reset">Reiniciar</button>
+<span class="km-stat" id="dfs-info"><b>Pila:</b> —</span>
+</div>
+<div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Haz clic en <strong>Generar grafo</strong> y ejecuta DFS paso a paso. Colores: blanco=BLANCO, amarillo=GRIS (en pila), azul=NEGRO (completado).</div>
+</div></div>`,
+
+/* 16 ACTIVIDAD */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad</div><div class="s-title">Pon a prueba tus conocimientos</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-bottom:8px;color:var(--uc-blue)">1. ¿Qué indica una back-edge en DFS?</div>
+<button class="quiz-opt" onclick="dfsQuiz(this,true,'q1')">A) Existe un ciclo en el grafo</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,'q1')">B) El grafo es bipartito</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,'q1')">C) El grafo es un árbol</button>
+<div class="quiz-feedback" id="qfb1"></div>
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-top:12px;margin-bottom:8px;color:var(--uc-blue)">2. Para ordenamiento topológico, DFS ordena por...</div>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,'q2')">A) Tiempo de descubrimiento d[v]</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,true,'q2')">B) Tiempo de finalización f[v] inverso</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,'q2')">C) Grado del nodo</button>
+<div class="quiz-feedback" id="qfb2"></div>
+</div>
+<div class="s-col" style="flex:1">
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-bottom:8px;color:var(--uc-blue)">3. ¿Cuál es el color de un nodo mientras se están explorando sus vecinos?</div>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,'q3')">A) BLANCO</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,true,'q3')">B) GRIS</button>
+<button class="quiz-opt" onclick="dfsQuiz(this,false,'q3')">C) NEGRO</button>
+<div class="quiz-feedback" id="qfb3"></div>
+</div>
+</div></div></div>`,
+
+/* 17 CIERRE */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Resumen</div><div class="s-title">Puntos clave de DFS</div></div>
+<div class="s-body" style="justify-content:center">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">El algoritmo</div>Exploración en profundidad con pila LIFO. Colorea BLANCO→GRIS→NEGRO. Registra d[v] y f[v].</div>
+<div class="s-card anim-item green"><div class="s-card-title">Complejidad</div>O(V+E) tiempo, O(V) espacio. Igual que BFS en O grande.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Árbol DFS</div>Produce tree, back, forward y cross edges que caracterizan la estructura del grafo.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Aplicaciones clave</div>Detección de ciclos, orden topológico, SCCs (Kosaraju/Tarjan), articulation points, bridges.</div>
+<div class="s-card anim-item red"><div class="s-card-title">Cuidado</div>Recursión profunda puede causar stack overflow. Usar versión iterativa para grafos grandes.</div>
+<div class="s-card anim-item" style="background:linear-gradient(135deg,var(--uc-blue) 0%,var(--uc-blue-mid) 100%);color:#fff;border:none;text-align:center;padding:calc(var(--sw)*0.020)"><div style="font-size:calc(var(--sw)*0.028);font-weight:900;font-family:'MetaHeadPro',sans-serif">¿Preguntas?</div></div>
+</div>
+</div></div></div>`
+]);
+
+var total = SLIDES.length;
+var cur = 0;
+var wrap = document.getElementById('slide-wrap');
+var container = document.getElementById('slides-container');
+var coverAnimId = null, coverRunning = false;
+
+var slideEls = SLIDES.map(function(html, i) {
+  var d = document.createElement('div');
+  d.className = 'slide' + (i === 0 ? ' active' : '');
+  d.innerHTML = html;
+  container.appendChild(d);
+  return d;
+});
+
+function show(n) {
+  n = Math.max(0, Math.min(total - 1, n));
+  if (n === cur) return;
+  var prev = slideEls[cur], next = slideEls[n], fwd = n > cur;
+  prev.classList.remove('active');
+  prev.classList.add(fwd ? 'exit-next' : 'exit-prev');
+  next.classList.add(fwd ? 'enter-next' : 'enter-prev');
+  void next.offsetWidth;
+  next.classList.remove('enter-next', 'enter-prev');
+  next.classList.add('active');
+  setTimeout(function() { prev.classList.remove('exit-next', 'exit-prev'); }, 450);
+  cur = n;
+  onSlideActivated(n);
+}
+
+function updateUI() {
+  var pct = total > 1 ? (cur / (total - 1)) * 100 : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('tb-counter').innerHTML = '<b>' + (cur+1) + '</b> / ' + total;
+  document.getElementById('bb-label').textContent = (cur+1) + ' / ' + total;
+  document.getElementById('nav-prev').classList.toggle('disabled', cur === 0);
+  document.getElementById('nav-next').classList.toggle('disabled', cur === total-1);
+}
+
+function onSlideActivated(n) {
+  coverRunning = false;
+  if (coverAnimId) { cancelAnimationFrame(coverAnimId); coverAnimId = null; }
+  updateUI();
+  var items = slideEls[n].querySelectorAll('.anim-item');
+  items.forEach(function(el) { el.classList.remove('visible'); });
+  setTimeout(function() {
+    items.forEach(function(el, i) { setTimeout(function() { el.classList.add('visible'); }, i * 80); });
+  }, 60);
+  if (n === 0) setTimeout(drawCoverAnim, 80);
+  if (n === 15) setTimeout(function() { initDFSPlayground(); setTimeout(function() { if (dfsPlaygroundRedraw) dfsPlaygroundRedraw(); }, 80); }, 200);
+}
+
+// === COVER ANIMATION ===
+function drawCoverAnim() {
+  var canvas = document.getElementById('cover-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.offsetWidth, H = canvas.offsetHeight;
+  canvas.width = W; canvas.height = H;
+  var nodes = [], edges = [];
+  var root = { x: W*0.5, y: H*0.12, depth: 0 };
+  nodes.push(root);
+  function addChildren(parent, depth) {
+    if (depth > 3) return;
+    var count = depth < 2 ? 2 : 1;
+    for (var i = 0; i < count; i++) {
+      var spread = (W * 0.35) / Math.pow(2, depth);
+      var cx = parent.x + (i === 0 ? -spread : spread);
+      var cy = parent.y + H * 0.18;
+      var child = { x: cx, y: cy, depth: depth+1 };
+      nodes.push(child);
+      edges.push([parent, child]);
+      addChildren(child, depth + 1);
+    }
+  }
+  addChildren(root, 0);
+  var highlighted = 0, step = 0;
+  coverRunning = true;
+  function frame() {
+    if (!coverRunning) return;
+    ctx.clearRect(0,0,W,H);
+    edges.forEach(function(e) {
+      ctx.beginPath(); ctx.moveTo(e[0].x, e[0].y); ctx.lineTo(e[1].x, e[1].y);
+      ctx.strokeStyle = 'rgba(100,160,255,0.2)'; ctx.lineWidth = 1.5; ctx.stroke();
+    });
+    nodes.forEach(function(nd, i) {
+      ctx.beginPath(); ctx.arc(nd.x, nd.y, 8, 0, Math.PI*2);
+      ctx.fillStyle = i <= highlighted ? 'hsl(220,70%,65%)' : 'rgba(255,255,255,0.1)';
+      ctx.fill();
+    });
+    step++;
+    if (step % 40 === 0) {
+      highlighted = (highlighted + 1) % nodes.length;
+      if (highlighted === 0) highlighted = 1;
+    }
+    coverAnimId = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+// === DFS SIMULATOR ===
+var dfsState = null, dfsPlaygroundRedraw = null;
+
+function initDFSPlayground() {
+  var canvas = document.getElementById('dfs-playground');
+  if (!canvas || canvas._dfsInit) return;
+  canvas._dfsInit = true;
+  document.getElementById('dfs-gen').onclick = dfsGenerate;
+  document.getElementById('dfs-step').onclick = dfsStep;
+  document.getElementById('dfs-run').onclick = dfsRunAll;
+  document.getElementById('dfs-reset').onclick = function() {
+    if (dfsState) { dfsState.color = dfsState.nodes.map(function(){return 0;}); dfsState.stack = []; dfsState.started = false; dfsPlaygroundRedraw(); }
+  };
+  dfsPlaygroundRedraw = dfsDraw;
+  resize();
+  dfsGenerate();
+}
+
+function dfsDraw() {
+  var canvas = document.getElementById('dfs-playground');
+  if (!canvas || !dfsState) return;
+  var W = canvas.offsetWidth, H = canvas.offsetHeight;
+  if (!H) { var wrap2 = document.getElementById('slide-wrap'); if (wrap2) { H = Math.round(wrap2.offsetHeight * 0.62); W = canvas.offsetWidth || wrap2.offsetWidth; } }
+  if (!W || !H) { requestAnimationFrame(dfsDraw); return; }
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  var ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, W, H);
+  var nodes = dfsState.nodes, edges = dfsState.edges, color = dfsState.color;
+  edges.forEach(function(e) {
+    ctx.beginPath(); ctx.moveTo(nodes[e[0]].x*W, nodes[e[0]].y*H); ctx.lineTo(nodes[e[1]].x*W, nodes[e[1]].y*H);
+    ctx.strokeStyle = 'rgba(100,160,255,0.3)'; ctx.lineWidth = 1.5; ctx.stroke();
+  });
+  var COLORS = ['rgba(255,255,255,0.15)', '#D4A520', '#56ACE0'];
+  nodes.forEach(function(nd, i) {
+    ctx.beginPath(); ctx.arc(nd.x*W, nd.y*H, 14, 0, Math.PI*2);
+    ctx.fillStyle = COLORS[color[i]]; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(i+1, nd.x*W, nd.y*H);
+  });
+  var stk = dfsState.stack;
+  var info = document.getElementById('dfs-info');
+  if (info) info.innerHTML = '<b>Pila:</b> [' + stk.map(function(x){return x+1;}).join(', ') + ']';
+}
+
+function dfsGenerate() {
+  var N = 6 + Math.floor(Math.random() * 4); // 6–9 nodes
+  var nodes = [], edges = [], edgeSet = {};
+  // place nodes avoiding overlaps
+  var attempts = 0;
+  while (nodes.length < N && attempts < 2000) {
+    attempts++;
+    var px = 0.1 + Math.random() * 0.8;
+    var py = 0.12 + Math.random() * 0.76;
+    var ok = true;
+    for (var j = 0; j < nodes.length; j++) {
+      var dx = nodes[j].x - px, dy = nodes[j].y - py;
+      if (Math.sqrt(dx*dx+dy*dy) < 0.18) { ok = false; break; }
+    }
+    if (ok) nodes.push({ x: px, y: py });
+  }
+  N = nodes.length;
+  function addEdge(a, b) {
+    var k = a < b ? a+','+b : b+','+a;
+    if (!edgeSet[k]) { edgeSet[k] = true; edges.push([a, b]); }
+  }
+  // spanning tree to guarantee connectivity
+  var order = Array.from({length:N}, function(_,i){return i;}).sort(function(){return Math.random()-0.5;});
+  for (var i = 1; i < order.length; i++) addEdge(order[i-1], order[i]);
+  // extra random edges (p ≈ 0.3)
+  for (var a = 0; a < N; a++) for (var b = a+1; b < N; b++) if (Math.random() < 0.3) addEdge(a, b);
+  dfsState = { nodes: nodes, edges: edges, color: new Array(N).fill(0), stack: [], started: false };
+  if (dfsPlaygroundRedraw) dfsPlaygroundRedraw();
+}
+
+function dfsGetNeighbors(v) {
+  var neighbors = [];
+  dfsState.edges.forEach(function(e) {
+    if (e[0] === v) neighbors.push(e[1]);
+    if (e[1] === v) neighbors.push(e[0]);
+  });
+  return neighbors;
+}
+
+function dfsStep() {
+  if (!dfsState) return;
+  if (!dfsState.started) {
+    dfsState.started = true;
+    dfsState.color[0] = 1; // GRIS
+    dfsState.stack = [0];
+    dfsDraw(); return;
+  }
+  if (dfsState.stack.length === 0) return;
+  var u = dfsState.stack[dfsState.stack.length - 1];
+  var found = false;
+  var neighbors = dfsGetNeighbors(u);
+  for (var i = 0; i < neighbors.length; i++) {
+    var v = neighbors[i];
+    if (dfsState.color[v] === 0) {
+      dfsState.color[v] = 1;
+      dfsState.stack.push(v);
+      found = true;
+      break;
+    }
+  }
+  if (!found) {
+    dfsState.stack.pop();
+    dfsState.color[u] = 2;
+  }
+  dfsDraw();
+}
+
+function dfsRunAll() {
+  if (!dfsState) return;
+  if (!dfsState.started) { dfsState.started=true; dfsState.color[0]=1; dfsState.stack=[0]; }
+  var i = 0;
+  function step() {
+    if (dfsState.stack.length===0||i>30) return;
+    dfsStep(); i++;
+    setTimeout(step, 300);
+  }
+  step();
+}
+
+function dfsQuiz(btn, correct, qid) {
+  var fb = document.getElementById('qfb' + qid.replace('q',''));
+  btn.parentElement.querySelectorAll('.quiz-opt').forEach(function(b){b.disabled=true;});
+  btn.className = 'quiz-opt ' + (correct?'correct':'wrong');
+  fb.className = 'quiz-feedback show ' + (correct?'ok':'bad');
+  var msgs = {
+    q1: correct ? '✓ Correcto! Una back-edge conecta un nodo con un ancestro, indicando un ciclo.' : '✗ Incorrecto. La back-edge indica un ciclo.',
+    q2: correct ? '✓ Correcto! El orden inverso de f[v] (tiempos de finalización) da el orden topológico.' : '✗ Incorrecto. Se usa el tiempo de finalización f[v] en orden inverso.',
+    q3: correct ? '✓ Correcto! GRIS indica que el nodo fue descubierto pero aún se están procesando sus vecinos.' : '✗ Incorrecto. GRIS es el color de un nodo en progreso.'
+  };
+  fb.textContent = msgs[qid] || '';
+}
+
+// === RESIZE ===
+function resize() {
+  var isFS = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  var vw = window.innerWidth, vh = isFS ? window.innerHeight : window.innerHeight - 54 - 38;
+  var ratio = 16/9, w, h;
+  if (isFS) { if (vw/vh>ratio){h=vh;w=h*ratio;}else{w=vw;h=w/ratio;} }
+  else { if (vw/vh>ratio){h=vh-40;w=h*ratio;}else{w=vw-80;h=w/ratio;} }
+  w = Math.max(640, Math.min(w, 1600)); h = w / ratio;
+  wrap.style.width = w + 'px'; wrap.style.height = h + 'px';
+  document.documentElement.style.setProperty('--sw', w + 'px');
+  var pg = document.getElementById('dfs-playground');
+  if (pg) pg.style.height = Math.round(h * 0.62) + 'px';
+  if (dfsPlaygroundRedraw && dfsState) setTimeout(dfsPlaygroundRedraw, 16);
+}
+
+// === NAVIGATION ===
+document.getElementById('nav-prev').onclick = function() { show(cur-1); };
+document.getElementById('nav-next').onclick = function() { show(cur+1); };
+function toggleFullscreen() {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    var el = wrap; if (el.requestFullscreen) el.requestFullscreen(); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  } else { if (document.exitFullscreen) document.exitFullscreen(); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); }
+}
+document.addEventListener('fullscreenchange', function() { setTimeout(resize, 80); });
+document.addEventListener('webkitfullscreenchange', function() { setTimeout(resize, 80); });
+document.addEventListener('keydown', function(e) {
+  if (e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(cur+1);}
+  if (e.key==='ArrowLeft'){e.preventDefault();show(cur-1);}
+  if (e.key==='f'||e.key==='F') toggleFullscreen();
+});
+document.getElementById('btn-fs').onclick = toggleFullscreen;
+document.getElementById('progress-track').onclick = function(e) {
+  var rect = this.getBoundingClientRect();
+  show(Math.round((e.clientX-rect.left)/rect.width*(total-1)));
+};
+
+// === SPLASH ===
+var hint = document.getElementById('hint');
+function hideHint() { hint.classList.add('hide'); }
+document.addEventListener('keydown', function(e) { if (!hint.classList.contains('hide')) hideHint(); });
+document.getElementById('progress-track').addEventListener('click', hideHint);
+document.getElementById('nav-next').addEventListener('click', hideHint);
+document.getElementById('nav-prev').addEventListener('click', hideHint);
+setTimeout(hideHint, 3500);
+
+// === INIT ===
+window.addEventListener('resize', resize);
+resize(); updateUI(); onSlideActivated(0);
+</script>
+<script type="module" src="./DFS — Redes Complejas — Universidad de Cuenca_files/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;dd1f61ed6de0423fa28b1c632c69e936&quot;,&quot;r&quot;:1}" crossorigin="anonymous"></script>
+
+
+</body></html>

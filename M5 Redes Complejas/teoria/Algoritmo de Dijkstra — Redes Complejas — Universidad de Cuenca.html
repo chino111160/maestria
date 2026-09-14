@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<!-- saved from url=(0062)https://thousandsunnyec.com/slides/redes-complejas/c5-dijkstra -->
+<html lang="es" style="--sw: 1233.7777777777776px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritmo de Dijkstra — Redes Complejas — Universidad de Cuenca</title>
+<style>
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-Book.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-BookItalic.otf') format('opentype');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-Medium.otf') format('opentype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-Bold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-BoldItalic.otf') format('opentype');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:'MetaHeadPro';src:url('./fonts/MetaHeadPro-CondBold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaHeadPro';src:url('./fonts/MetaHeadPro-CondBlack.otf') format('opentype');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaSerifPro';src:url('./fonts/MetaSerifPro-Book.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaSerifPro';src:url('./fonts/MetaSerifPro-Bold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+
+:root{
+  --uc-blue:#002856;--uc-blue-mid:#003E7E;--uc-red:#A51008;
+  --uc-gris:#6F6F6F;--uc-gris-claro:#DADADA;--uc-blue-light:#E6ECF4;
+  --sw:1280px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#F5F6F8;font-family:'MetaPro','Segoe UI',Arial,sans-serif;color:var(--uc-blue);-webkit-font-smoothing:antialiased}
+#topbar{position:fixed;top:0;left:0;right:0;height:54px;background:#fff;border-bottom:1px solid var(--uc-gris-claro);display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:200;box-shadow:0 1px 4px rgba(0,40,86,.06)}
+#topbar-left{display:flex;align-items:center;gap:14px}
+#topbar-logo{height:34px;width:auto;display:block}
+#topbar-divider{width:1px;height:26px;background:var(--uc-gris-claro)}
+#topbar-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--uc-blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+#topbar-right{display:flex;align-items:center;gap:10px}
+.tb-btn{background:none;border:1px solid var(--uc-gris-claro);cursor:pointer;padding:6px 12px;border-radius:3px;color:var(--uc-blue);font-family:'MetaPro',sans-serif;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px;transition:all .18s}
+.tb-btn:hover{background:var(--uc-blue);color:#fff;border-color:var(--uc-blue)}
+.tb-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tb-counter{font-family:'MetaPro',monospace;font-size:12px;color:var(--uc-gris);padding:0 8px;font-weight:600}
+#tb-counter b{color:var(--uc-blue)}
+#stage{position:fixed;top:54px;left:0;right:0;bottom:38px;display:flex;align-items:center;justify-content:center;padding:20px;z-index:1}
+#slide-wrap{position:relative;background:#fff;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--uc-gris-claro),0 6px 24px rgba(0,40,86,.10),0 2px 8px rgba(0,40,86,.06)}
+#slide-wrap:fullscreen{width:100vw!important;height:100vh!important;border-radius:0}
+#slide-wrap:-webkit-full-screen{width:100vw!important;height:100vh!important;border-radius:0}
+#slides-container{position:relative;width:100%;height:100%}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none;transform:translateX(0);transition:opacity .32s ease,transform .42s cubic-bezier(.22,.61,.36,1)}
+.slide.active{opacity:1;pointer-events:auto;transform:translateX(0)}
+.slide.exit-next{opacity:0;transform:translateX(-3%)}
+.slide.exit-prev{opacity:0;transform:translateX(3%)}
+.slide.enter-next{opacity:0;transform:translateX(3%)}
+.slide.enter-prev{opacity:0;transform:translateX(-3%)}
+.nav-arrow{position:fixed;top:50%;transform:translateY(-50%);width:42px;height:62px;background:#fff;border:1px solid var(--uc-gris-claro);border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--uc-blue);z-index:150;opacity:0;transition:opacity .25s,color .15s,background .15s,border-color .15s,transform .15s;box-shadow:0 2px 8px rgba(0,40,86,.1)}
+#nav-prev{left:14px}#nav-next{right:14px}
+body:hover .nav-arrow{opacity:1}
+.nav-arrow:hover{color:#fff;background:var(--uc-blue);border-color:var(--uc-blue);transform:translateY(-50%) scale(1.04)}
+.nav-arrow:active{transform:translateY(-50%) scale(.98)}
+.nav-arrow.disabled{opacity:0!important;pointer-events:none}
+.nav-arrow svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
+#bottombar{position:fixed;bottom:0;left:0;right:0;height:38px;background:#fff;border-top:1px solid var(--uc-gris-claro);display:flex;align-items:center;z-index:200;box-shadow:0 -1px 4px rgba(0,40,86,.05)}
+#bb-uni{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:10px;letter-spacing:.18em;color:var(--uc-blue);padding-left:18px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+#progress-track{flex:1;height:5px;background:var(--uc-blue-light);margin:0 18px;border-radius:3px;cursor:pointer;position:relative;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--uc-blue) 0%,var(--uc-blue-mid) 70%,var(--uc-red) 100%);border-radius:3px;transition:width .35s cubic-bezier(.22,.61,.36,1);width:0}
+#bb-label{font-family:'MetaPro',monospace;font-size:11px;color:var(--uc-gris);padding-right:18px;white-space:nowrap;font-weight:600;letter-spacing:.04em}
+#hint{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.97);z-index:300;opacity:1;transition:opacity .6s ease;pointer-events:none}
+#hint.hide{opacity:0}
+.hint-card{display:flex;flex-direction:column;align-items:center;gap:1.4em;padding:3em 4em;border:1px solid var(--uc-gris-claro);border-radius:4px;background:#fff;box-shadow:0 20px 60px rgba(0,40,86,.15);animation:splashIn .7s cubic-bezier(.22,.61,.36,1) both;max-width:90vw}
+@keyframes splashIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hint-logo{display:block;height:64px;width:auto}
+.hint-rule{width:140px;height:2px;background:var(--uc-red);margin:.2em 0}
+.hint-title{font-family:'MetaHeadPro','MetaPro',sans-serif;color:var(--uc-blue);font-weight:700;font-size:28px;letter-spacing:.03em;text-align:center;text-transform:uppercase;max-width:620px;line-height:1.15}
+.hint-course{font-family:'MetaPro',sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--uc-gris);font-weight:500}
+.hint-keys{color:var(--uc-gris);font-size:12px;letter-spacing:.04em;margin-top:.4em}
+.hint-keys kbd{display:inline-block;padding:2px 8px;border:1px solid var(--uc-gris-claro);border-radius:3px;background:#fafafa;color:var(--uc-blue);font-family:'MetaPro',monospace;font-size:11px;margin:0 3px;font-weight:600}
+
+.s-bar{height:5px;background:linear-gradient(90deg,var(--uc-blue) 0%,var(--uc-red) 100%);width:100%}
+.s-head{padding:calc(var(--sw)*0.018) calc(var(--sw)*0.032) calc(var(--sw)*0.010);border-bottom:1px solid var(--uc-gris-claro)}
+.s-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.0095);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-red);font-weight:700;margin-bottom:calc(var(--sw)*0.005)}
+.s-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.034);font-weight:900;color:var(--uc-blue);line-height:1.1;letter-spacing:.01em}
+.s-body{padding:calc(var(--sw)*0.018) calc(var(--sw)*0.032);display:flex;flex-direction:column;gap:calc(var(--sw)*0.012);flex:1;overflow:hidden;min-height:0}
+.s-cols{display:flex;gap:calc(var(--sw)*0.020);flex:1;min-height:0}
+.s-col{display:flex;flex-direction:column;gap:calc(var(--sw)*0.012);min-width:0;min-height:0}
+
+.s-card{background:var(--uc-blue-light);border-left:3px solid var(--uc-blue);border-radius:3px;padding:calc(var(--sw)*0.010) calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.0135)}
+.s-card.red{background:#FFF0EF;border-left-color:var(--uc-red)}
+.s-card.green{background:#EFF8F0;border-left-color:#27AE60}
+.s-card.gold{background:#FFF8E8;border-left-color:#D4A520}
+.s-card-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-weight:700;font-size:calc(var(--sw)*0.0125);letter-spacing:.05em;text-transform:uppercase;margin-bottom:calc(var(--sw)*0.004);color:var(--uc-blue)}
+.s-card.red .s-card-title{color:var(--uc-red)}
+.s-card.green .s-card-title{color:#1a7a2e}
+
+.s-formula{background:#F0F4FA;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.016) calc(var(--sw)*0.020);text-align:center;font-family:'MetaSerifPro','MetaPro',sans-serif}
+.s-formula-big{font-size:calc(var(--sw)*0.028);color:var(--uc-blue);line-height:1.4}
+.s-formula-med{font-size:calc(var(--sw)*0.019);color:var(--uc-blue);line-height:1.5}
+.math-sub{font-size:.7em;vertical-align:sub}
+.math-sup{font-size:.7em;vertical-align:super}
+.math-frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 .15em}
+.math-frac-num{border-bottom:1.5px solid currentColor;padding:0 .2em;font-size:.85em;line-height:1.3}
+.math-frac-den{padding:0 .2em;font-size:.85em;line-height:1.3}
+
+.s-step{display:flex;align-items:flex-start;gap:calc(var(--sw)*0.014);padding:calc(var(--sw)*0.012) calc(var(--sw)*0.014);background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;border-left:4px solid var(--uc-blue)}
+.s-step-num{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.036);font-weight:900;color:var(--uc-blue);opacity:.18;min-width:calc(var(--sw)*0.040);line-height:1}
+.s-step-body{flex:1}
+.s-step-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.014);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--uc-blue);margin-bottom:calc(var(--sw)*0.003)}
+.s-step-text{font-size:calc(var(--sw)*0.0125);color:var(--uc-gris);line-height:1.4}
+.s-step.red{border-left-color:var(--uc-red)}.s-step.red .s-step-num{color:var(--uc-red)}
+.s-step.green{border-left-color:#27AE60}.s-step.green .s-step-num{color:#27AE60}
+.s-step.gold{border-left-color:#D4A520}.s-step.gold .s-step-num{color:#D4A520}
+
+.anim-item{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.anim-item.visible{opacity:1;transform:translateY(0)}
+
+.s-list{list-style:none;display:flex;flex-direction:column;gap:calc(var(--sw)*0.009)}
+.s-list li{display:flex;align-items:flex-start;gap:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0145);line-height:1.4;color:var(--uc-blue)}
+.s-list li::before{content:"";display:inline-block;width:calc(var(--sw)*0.007);height:calc(var(--sw)*0.007);border-radius:50%;background:var(--uc-red);margin-top:.38em;flex-shrink:0}
+.s-list.numbered{counter-reset:item}
+.s-list.numbered li{counter-increment:item}
+.s-list.numbered li::before{content:counter(item);background:var(--uc-blue);color:#fff;font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.0095);font-weight:700;width:calc(var(--sw)*0.018);height:calc(var(--sw)*0.018);display:flex;align-items:center;justify-content:center;border-radius:50%;margin-top:.1em;flex-shrink:0}
+
+.km-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px}
+.km-btn{padding:6px 14px;border:none;border-radius:3px;cursor:pointer;font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.011);font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:all .18s}
+.km-btn.primary{background:var(--uc-blue);color:#fff}.km-btn.primary:hover{background:var(--uc-blue-mid)}
+.km-btn.secondary{background:var(--uc-gris-claro);color:var(--uc-blue)}.km-btn.secondary:hover{background:#c0c0c0}
+.km-btn.red{background:var(--uc-red);color:#fff}
+.km-stat{font-family:'MetaPro',monospace;font-size:calc(var(--sw)*0.012);color:var(--uc-gris);padding:4px 10px;background:var(--uc-blue-light);border-radius:3px}
+.km-stat b{color:var(--uc-blue)}
+
+.quiz-opt{display:block;width:100%;text-align:left;padding:calc(var(--sw)*0.010) calc(var(--sw)*0.014);margin:calc(var(--sw)*0.005) 0;border:1.5px solid var(--uc-gris-claro);border-radius:3px;cursor:pointer;font-family:'MetaPro',sans-serif;font-size:calc(var(--sw)*0.013);background:#fff;color:var(--uc-blue);transition:all .18s}
+.quiz-opt:hover{border-color:var(--uc-blue);background:var(--uc-blue-light)}
+.quiz-opt.correct{border-color:#27AE60;background:#EFF8F0;color:#1a7a2e}
+.quiz-opt.wrong{border-color:var(--uc-red);background:#FFF0EF;color:var(--uc-red)}
+.quiz-feedback{padding:calc(var(--sw)*0.010);border-radius:3px;font-size:calc(var(--sw)*0.0125);line-height:1.4;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:#EFF8F0;border-left:3px solid #27AE60;color:#1a7a2e}
+.quiz-feedback.bad{background:#FFF0EF;border-left:3px solid var(--uc-red);color:var(--uc-red)}
+
+.julia-block{background:#1a1a2e;border-radius:6px;padding:calc(var(--sw)*0.016) calc(var(--sw)*0.020);font-family:'Cascadia Code','Fira Code','Courier New',monospace;font-size:calc(var(--sw)*0.0125);line-height:1.65;color:#e8e8f0;overflow:auto;position:relative;border:1px solid #2d2d4e;white-space:pre-wrap;tab-size:2}
+.julia-block .kw{color:#c792ea}.julia-block .fn{color:#82aaff}.julia-block .str{color:#c3e88d}.julia-block .num{color:#f78c6c}.julia-block .cm{color:#546e7a;font-style:italic}.julia-block .ty{color:#ffcb6b}.julia-block .op{color:#89ddff}.julia-block .var{color:#eeffff}
+.julia-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.010);letter-spacing:.16em;text-transform:uppercase;color:#82aaff;background:#1a1a2e;padding:3px 10px 3px 14px;border-radius:6px 6px 0 0;display:inline-block;margin-bottom:-1px;border:1px solid #2d2d4e;border-bottom:none}
+
+.s-cover{width:100%;height:100%;background:linear-gradient(135deg,#001b3d 0%,#002856 50%,#003E7E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.s-cover-content{position:relative;z-index:2;text-align:center;padding:0 10%}
+.s-cover-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:calc(var(--sw)*0.020)}
+.s-cover-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.072);font-weight:900;color:#fff;line-height:1;letter-spacing:.01em;margin-bottom:calc(var(--sw)*0.010)}
+.s-cover-title span{color:#D4A520}
+.s-cover-sub{font-family:'MetaPro',sans-serif;font-size:calc(var(--sw)*0.016);color:rgba(255,255,255,.65);letter-spacing:.05em}
+.s-cover-rule{width:calc(var(--sw)*0.08);height:3px;background:linear-gradient(90deg,var(--uc-red),#D4A520);margin:calc(var(--sw)*0.018) auto}
+
+/* comparison table */
+.cmp-table{width:100%;border-collapse:collapse;font-size:calc(var(--sw)*0.0125)}
+.cmp-table th{background:var(--uc-blue);color:#fff;font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.012);letter-spacing:.08em;text-transform:uppercase;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);text-align:left}
+.cmp-table td{padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);border-bottom:1px solid var(--uc-gris-claro);color:var(--uc-blue);vertical-align:top}
+.cmp-table tr:nth-child(even) td{background:#F8FAFD}
+.cmp-table .hi{color:var(--uc-red);font-weight:700}
+.cmp-table .ok{color:#1a7a2e;font-weight:700}
+
+/* Callout — for key invariants and restrictions; breaks the card monotony */
+.s-callout{padding:calc(var(--sw)*0.016) calc(var(--sw)*0.022);background:#EEF3F9;border-top:3px solid var(--uc-blue);border-radius:0 0 3px 3px}
+.s-callout.green{background:#EEF9F1;border-top-color:#1a7a2e}
+.s-callout.red{background:#FFF0EF;border-top-color:var(--uc-red)}
+.s-callout.gold{background:#FFF8EC;border-top-color:#D4A520}
+.s-callout-eyebrow{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.0085);letter-spacing:.22em;text-transform:uppercase;color:var(--uc-blue);opacity:.55;margin-bottom:calc(var(--sw)*0.005)}
+.s-callout.green .s-callout-eyebrow{color:#1a7a2e}
+.s-callout.red .s-callout-eyebrow{color:var(--uc-red)}
+.s-callout.gold .s-callout-eyebrow{color:#a07010}
+.s-callout-text{font-family:'MetaSerifPro','MetaPro',serif;font-size:calc(var(--sw)*0.0165);line-height:1.45;color:var(--uc-blue);font-style:italic}
+.s-callout-text strong{font-style:normal}
+
+/* Formula term annotations */
+.s-formula-terms{display:flex;gap:calc(var(--sw)*0.006);flex-wrap:wrap;justify-content:center;align-items:center;margin-top:calc(var(--sw)*0.012)}
+.s-fterm{display:inline-flex;align-items:baseline;gap:calc(var(--sw)*0.005);font-size:calc(var(--sw)*0.011);color:var(--uc-gris);white-space:nowrap}
+.s-fterm-sym{font-family:'MetaSerifPro',serif;font-size:calc(var(--sw)*0.013);color:var(--uc-blue);font-style:italic;background:#E6ECF4;padding:2px calc(var(--sw)*0.007);border-radius:2px}
+.s-fterm-sep{color:var(--uc-gris-claro);padding:0 calc(var(--sw)*0.006);font-size:calc(var(--sw)*0.016)}
+
+/* Quiz progress dots */
+.quiz-progress{display:flex;gap:0;align-items:center;justify-content:center;margin-bottom:calc(var(--sw)*0.012)}
+.qp-dot{width:calc(var(--sw)*0.009);height:calc(var(--sw)*0.009);border-radius:50%;background:var(--uc-gris-claro);transition:background .3s,transform .3s cubic-bezier(.22,.61,.36,1);flex-shrink:0}
+.qp-dot.current{background:var(--uc-blue);transform:scale(1.55)}
+.qp-dot.ok{background:#27AE60}
+.qp-dot.fail{background:var(--uc-red)}
+.qp-line{height:1px;width:calc(var(--sw)*0.028);background:var(--uc-gris-claro);flex-shrink:0}
+
+/* Cover fact chips */
+.s-cover-chips{display:flex;gap:calc(var(--sw)*0.030);justify-content:center;margin-top:calc(var(--sw)*0.022);align-items:center}
+.s-cover-chip{text-align:center}
+.s-cover-chip-val{font-family:'MetaSerifPro',serif;font-size:calc(var(--sw)*0.020);color:#D4A520;letter-spacing:-.01em;line-height:1}
+.s-cover-chip-lbl{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.0085);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.42);margin-top:5px}
+.s-cover-chip-div{width:1px;background:rgba(255,255,255,.15);height:calc(var(--sw)*0.028);flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div id="topbar">
+  <div id="topbar-left">
+    <img id="topbar-logo" src="./Algoritmo de Dijkstra — Redes Complejas — Universidad de Cuenca_files/logo-ucuenca-elec-tele.png" alt="UCuenca">
+    <div id="topbar-divider"></div>
+    <span id="topbar-title">Redes Complejas</span>
+  </div>
+  <div id="topbar-right">
+    <span id="tb-counter"><b>1</b> / 22</span>
+    <button class="tb-btn" id="btn-fs" title="Pantalla completa (F)">
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      Pantalla completa
+    </button>
+  </div>
+</div>
+
+<div id="stage">
+  <button class="nav-arrow disabled" id="nav-prev" aria-label="Anterior">
+    <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+  </button>
+  <div id="slide-wrap" style="width: 1233.78px; height: 694px;"><div id="slides-container"><div class="slide active"><div class="s-cover">
+  <canvas id="cover-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.65" width="1234" height="694"></canvas>
+  <div class="s-cover-content">
+    <div class="s-cover-label">Redes Complejas &nbsp;·&nbsp; Posgrado &nbsp;·&nbsp; Universidad de Cuenca</div>
+    <div class="s-cover-title">Algoritmo de <span>Dijkstra</span></div>
+    <div class="s-cover-rule"></div>
+    <div class="s-cover-sub">Caminos más cortos en grafos ponderados</div>
+    <div class="s-cover-chips">
+      <div class="s-cover-chip">
+        <div class="s-cover-chip-val">O((V+E) log V)</div>
+        <div class="s-cover-chip-lbl">Complejidad</div>
+      </div>
+      <div class="s-cover-chip-div"></div>
+      <div class="s-cover-chip">
+        <div class="s-cover-chip-val">w(e) ≥ 0</div>
+        <div class="s-cover-chip-lbl">Restricción</div>
+      </div>
+      <div class="s-cover-chip-div"></div>
+      <div class="s-cover-chip">
+        <div class="s-cover-chip-val">1956</div>
+        <div class="s-cover-chip-lbl">Edsger Dijkstra</div>
+      </div>
+    </div>
+  </div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Motivación</div>
+  <div class="s-title">¿Por qué caminos más cortos?</div>
+</div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item">
+        <div class="s-card-title">GPS y navegación</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Google Maps, Waze y OpenStreetMap calculan la ruta óptima entre dos puntos sobre un grafo de carreteras con pesos (distancia, tiempo, peaje).</div>
+      </div>
+      <div class="s-card anim-item">
+        <div class="s-card-title">Protocolo OSPF</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Open Shortest Path First — cada router ejecuta Dijkstra sobre el mapa de la red para calcular la tabla de enrutamiento óptima.</div>
+      </div>
+      <div class="s-card anim-item">
+        <div class="s-card-title">Redes de transporte</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Logística, aerolíneas, redes ferroviarias: minimizar costo, tiempo o distancia entre nodos origen y destino.</div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-callout gold anim-item">
+        <div class="s-callout-eyebrow">Problema central</div>
+        <div class="s-callout-text">Dado un grafo ponderado y un nodo fuente <strong>s</strong>, encontrar el camino de <strong>mínimo costo</strong> hacia cada uno de los demás nodos.</div>
+      </div>
+      <div class="s-card green anim-item">
+        <div class="s-card-title" style="color:#1a7a2e">Centralidad de intermediación</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">En redes complejas, los caminos más cortos definen la <em>betweenness centrality</em> — nodos en muchos caminos cortos son "cuellos de botella" de la red.</div>
+      </div>
+      <div class="s-card red anim-item">
+        <div class="s-card-title">Restricción importante</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Dijkstra requiere pesos <strong>no negativos</strong>. Para pesos negativos se usa Bellman-Ford.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Definición Formal</div>
+  <div class="s-title">Grafo Ponderado y Distancia Mínima</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.016)">
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.020)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-bottom:calc(var(--sw)*0.008)">Grafo ponderado dirigido</div>
+    <div class="s-formula-big">G = (V, E, w) &nbsp;·&nbsp; w : E → ℝ<span class="math-sup">≥0</span></div>
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:calc(var(--sw)*0.008)">V = vértices &nbsp;·&nbsp; E = aristas &nbsp;·&nbsp; w(u,v) = peso de la arista (u,v)</div>
+  </div>
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.020)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-bottom:calc(var(--sw)*0.008)">Distancia mínima desde la fuente s</div>
+    <div class="s-formula-big">d(s, v) = min<span class="math-sub">π: s→v</span> Σ<span class="math-sub">(u,u')∈π</span> w(u, u')</div>
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:calc(var(--sw)*0.008)">π = camino desde s hasta v &nbsp;·&nbsp; mínimo sobre todos los caminos posibles</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--sw)*0.014)">
+    <div class="s-card anim-item" style="text-align:center">
+      <div style="font-family:&#39;MetaSerifPro&#39;,serif;font-size:calc(var(--sw)*0.022);color:var(--uc-blue);margin-bottom:4px">s ∈ V</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Nodo fuente (origen)</div>
+    </div>
+    <div class="s-card anim-item" style="text-align:center">
+      <div style="font-family:&#39;MetaSerifPro&#39;,serif;font-size:calc(var(--sw)*0.022);color:var(--uc-blue);margin-bottom:4px">d[s] = 0</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Distancia al origen es cero</div>
+    </div>
+    <div class="s-card anim-item" style="text-align:center">
+      <div style="font-family:&#39;MetaSerifPro&#39;,serif;font-size:calc(var(--sw)*0.022);color:var(--uc-blue);margin-bottom:4px">d[v] = ∞</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Inicialmente, todos los demás</div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Operación Clave</div>
+  <div class="s-title">Función de Relajación</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.016)">
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.024)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-bottom:calc(var(--sw)*0.010)">Relajar la arista (u, v) con peso w(u,v):</div>
+    <div class="s-formula-big" style="font-size:calc(var(--sw)*0.032)">
+      <strong>if</strong> &nbsp; d[u] + w(u,v) &lt; d[v] &nbsp; <strong>then</strong> &nbsp; d[v] ← d[u] + w(u,v)
+    </div>
+    <div class="s-formula-terms">
+      <div class="s-fterm"><span class="s-fterm-sym">d[u]</span><span>distancia mínima a u (ya conocida)</span></div>
+      <div class="s-fterm-sep">·</div>
+      <div class="s-fterm"><span class="s-fterm-sym">w(u,v)</span><span>peso de la arista</span></div>
+      <div class="s-fterm-sep">·</div>
+      <div class="s-fterm"><span class="s-fterm-sym">d[v]</span><span>estimación actual de v (a mejorar)</span></div>
+    </div>
+  </div>
+  <div class="s-cols" style="gap:calc(var(--sw)*0.016)">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+        <div class="s-card-title">Intuición</div>
+        Si podemos llegar a <strong>v</strong> pasando por <strong>u</strong> con un costo menor al conocido actualmente, actualizamos la estimación d[v].
+      </div>
+      <div class="s-callout green anim-item">
+        <div class="s-callout-eyebrow">Invariante de Dijkstra</div>
+        <div class="s-callout-text">Al extraer <strong>u</strong> de la cola de prioridad, <strong>d[u] es definitivo</strong>: ningún camino futuro puede mejorar d[u] porque todos los pesos son ≥ 0.</div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card gold anim-item">
+        <div class="s-card-title" style="color:#a07010">¿Por qué funciona con pesos ≥ 0?</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Si w ≥ 0, extender un camino nunca lo hace más corto. Por eso el nodo con menor d[u] en la cola ya tiene su distancia exacta.</div>
+      </div>
+      <div class="s-card red anim-item">
+        <div class="s-card-title">Con pesos negativos</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La invariante se rompe: extender un camino podría acortarlo → Dijkstra da resultados incorrectos → usar Bellman-Ford.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Algoritmo</div>
+  <div class="s-title">Pseudocódigo con Cola de Prioridad</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.012)">
+  <div class="s-step anim-item">
+    <div class="s-step-num">1</div>
+    <div class="s-step-body">
+      <div class="s-step-label">Inicializar</div>
+      <div class="s-step-text">d[s] ← 0; d[v] ← ∞ para todo v ≠ s; prev[v] ← nil; insertar todos los nodos en la cola de prioridad Q con clave d[v]</div>
+    </div>
+  </div>
+  <div class="s-step red anim-item">
+    <div class="s-step-num" style="color:var(--uc-red)">2</div>
+    <div class="s-step-body">
+      <div class="s-step-label" style="color:var(--uc-red)">Extraer mínimo</div>
+      <div class="s-step-text">Mientras Q no esté vacío: u ← ExtractMin(Q). Si d[u] = ∞, todos los nodos restantes son inalcanzables → detener.</div>
+    </div>
+  </div>
+  <div class="s-step green anim-item">
+    <div class="s-step-num" style="color:#27AE60">3</div>
+    <div class="s-step-body">
+      <div class="s-step-label" style="color:#1a7a2e">Relajar vecinos</div>
+      <div class="s-step-text">Para cada vecino v de u: <strong>if d[u] + w(u,v) &lt; d[v]</strong> → d[v] ← d[u] + w(u,v); prev[v] ← u; DecreaseKey(Q, v, d[v])</div>
+    </div>
+  </div>
+  <div class="s-step gold anim-item">
+    <div class="s-step-num" style="color:#D4A520">4</div>
+    <div class="s-step-body">
+      <div class="s-step-label" style="color:#a07010">Resultado</div>
+      <div class="s-step-text">Al terminar, d[v] = distancia mínima de s a v. Reconstruir camino siguiendo prev[] hacia atrás desde v hasta s.</div>
+    </div>
+  </div>
+  <div class="s-card green anim-item" style="font-size:calc(var(--sw)*0.013)">
+    <div class="s-card-title" style="color:#1a7a2e">Arreglo prev[] — reconstrucción del camino</div>
+    prev[v] guarda el nodo predecesor en el camino más corto. Para reconstruir el camino s→…→t: seguir prev[t] → prev[prev[t]] → … → s.
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Implementación en Julia</div>
+  <div class="s-title">Dijkstra con DataStructures.jl</div>
+</div>
+<div class="s-body" style="gap:calc(var(--sw)*0.012)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1.5;gap:0;min-height:0;overflow:hidden">
+      <div class="anim-item" style="display:flex;flex-direction:column;flex:1;min-height:0;height:100%">
+        <div class="julia-label">dijkstra.jl</div>
+        <pre class="julia-block" style="font-size:calc(var(--sw)*0.0115);flex:1;min-height:0;overflow-y:auto"><span class="kw">using</span> <span class="ty">DataStructures</span>   <span class="cm"># PriorityQueue</span>
+
+<span class="kw">function</span> <span class="fn">dijkstra</span>(adj<span class="op">::</span><span class="ty">Vector{Vector{Tuple{Int,Float64}}}</span>,
+                   s<span class="op">::</span><span class="ty">Int</span>)
+    n <span class="op">=</span> <span class="fn">length</span>(adj)
+    d <span class="op">=</span> <span class="fn">fill</span>(<span class="ty">Inf</span>, n)           <span class="cm"># distancias ∞</span>
+    prev <span class="op">=</span> <span class="fn">fill</span>(<span class="num">-1</span>, n)         <span class="cm"># predecesores</span>
+    d[s] <span class="op">=</span> <span class="num">0.0</span>
+
+    <span class="cm"># PriorityQueue: valor más pequeño primero</span>
+    pq <span class="op">=</span> <span class="ty">PriorityQueue</span>{<span class="ty">Int</span>,<span class="ty">Float64</span>}()
+    <span class="fn">enqueue!</span>(pq, s <span class="op">=&gt;</span> <span class="num">0.0</span>)
+
+    <span class="kw">while</span> <span class="op">!</span><span class="fn">isempty</span>(pq)
+        u <span class="op">=</span> <span class="fn">dequeue!</span>(pq)          <span class="cm"># ExtractMin</span>
+        <span class="kw">for</span> (v, w) <span class="kw">in</span> adj[u]
+            alt <span class="op">=</span> d[u] <span class="op">+</span> w
+            <span class="kw">if</span> alt <span class="op">&lt;</span> d[v]
+                d[v] <span class="op">=</span> alt
+                prev[v] <span class="op">=</span> u
+                pq[v] <span class="op">=</span> alt    <span class="cm"># insert o DecreaseKey</span>
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> d, prev
+<span class="kw">end</span>
+
+<span class="cm"># Reconstruir camino s → t</span>
+<span class="kw">function</span> <span class="fn">get_path</span>(prev, s, t)
+    path <span class="op">=</span> <span class="ty">Int</span>[]
+    v <span class="op">=</span> t
+    <span class="kw">while</span> v <span class="op">!=</span> <span class="num">-1</span>
+        <span class="fn">pushfirst!</span>(path, v)
+        v <span class="op">=</span> prev[v]
+    <span class="kw">end</span>
+    <span class="kw">return</span> path
+<span class="kw">end</span></pre>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.010)">
+      <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+        <div class="s-card-title">PriorityQueue en Julia</div>
+        <code style="background:#f0f4fa;padding:1px 5px;border-radius:2px">PriorityQueue{K,V}()</code> extrae el elemento con menor valor. Asignar <code style="background:#f0f4fa;padding:1px 5px;border-radius:2px">pq[v] = alt</code> actualiza la clave si v ya existe (DecreaseKey).
+      </div>
+      <div class="s-card green anim-item" style="font-size:calc(var(--sw)*0.013)">
+        <div class="s-card-title" style="color:#1a7a2e">Lista de adyacencia</div>
+        <code style="background:#f0f4fa;padding:1px 5px;border-radius:2px">adj[u]</code> = vector de tuplas <code style="background:#f0f4fa;padding:1px 5px;border-radius:2px">(v, w)</code> — vecinos de u con pesos.
+      </div>
+      <div class="s-card gold anim-item" style="font-size:calc(var(--sw)*0.012)">
+        <div class="s-card-title" style="color:#a07010">Graphs.jl alternativo</div>
+        <code style="background:#f0f4fa;padding:1px 5px;border-radius:2px">dijkstra_shortest_paths(g, s, weights)</code> de <strong>Graphs.jl</strong> ofrece implementación optimizada lista para producción.
+      </div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Visualización Interactiva</div>
+  <div class="s-title">Dijkstra: Paso a Paso</div>
+</div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:2.2;justify-content:center">
+      <canvas id="dijk-canvas" style="width: 100%; flex: 1 1 0%; border: 1px solid var(--uc-gris-claro); border-radius: 4px; background: rgb(250, 251, 253); min-height: 200px; height: 416px;"></canvas>
+      <div class="km-controls" style="margin-top:6px">
+        <button class="km-btn primary" id="dijk-step">Siguiente paso</button>
+        <button class="km-btn secondary" id="dijk-reset">↺ Reiniciar</button>
+        <div class="km-stat">Paso: <b id="dijk-step-label">0</b></div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.008)">
+      <div class="s-card" style="font-size:calc(var(--sw)*0.012)">
+        <div class="s-card-title">Leyenda</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-top:4px;font-size:calc(var(--sw)*0.012)">
+          <div><span style="display:inline-block;width:14px;height:14px;background:#E74C3C;border-radius:50%;vertical-align:middle;margin-right:6px"></span>Nodo actual (extraído)</div>
+          <div><span style="display:inline-block;width:14px;height:14px;background:#27AE60;border-radius:50%;vertical-align:middle;margin-right:6px"></span>Visitado (distancia final)</div>
+          <div><span style="display:inline-block;width:14px;height:14px;background:#F39C12;border-radius:50%;vertical-align:middle;margin-right:6px"></span>En cola (tentativo)</div>
+          <div><span style="display:inline-block;width:14px;height:14px;background:#DADADA;border-radius:50%;vertical-align:middle;margin-right:6px"></span>No visitado</div>
+        </div>
+      </div>
+      <div class="s-card gold" style="font-size:calc(var(--sw)*0.012)">
+        <div class="s-card-title" style="color:#a07010">Cola de prioridad Q</div>
+        <div id="dijk-pq" style="font-family:&#39;Cascadia Code&#39;,monospace;font-size:calc(var(--sw)*0.012);color:var(--uc-blue);margin-top:4px;line-height:1.7">—</div>
+      </div>
+      <div class="s-card" style="font-size:calc(var(--sw)*0.012)">
+        <div class="s-card-title">Distancias d[]</div>
+        <div id="dijk-dists" style="font-family:&#39;Cascadia Code&#39;,monospace;font-size:calc(var(--sw)*0.012);color:var(--uc-blue);margin-top:4px;line-height:1.7">—</div>
+      </div>
+      <div id="dijk-msg" style="font-size:calc(var(--sw)*0.012);color:var(--uc-red);font-weight:600;min-height:1.5em"></div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Análisis de Complejidad</div>
+  <div class="s-title">Complejidad Temporal y Espacial</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.016)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sw)*0.018)">
+    <div class="s-card anim-item" style="padding:calc(var(--sw)*0.018)">
+      <div class="s-card-title">Con heap binario (prioridad)</div>
+      <div style="font-family:&#39;MetaSerifPro&#39;,serif;font-size:calc(var(--sw)*0.032);color:var(--uc-blue);margin:calc(var(--sw)*0.012) 0;text-align:center">O((V + E) log V)</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">
+        <strong>V</strong> inserciones + <strong>V</strong> ExtractMin → O(V log V)<br>
+        <strong>E</strong> relajaciones → cada DecreaseKey cuesta O(log V)<br>
+        Total: O((V + E) log V)
+      </div>
+    </div>
+    <div class="s-card anim-item" style="padding:calc(var(--sw)*0.018)">
+      <div class="s-card-title">Con arreglo simple</div>
+      <div style="font-family:&#39;MetaSerifPro&#39;,serif;font-size:calc(var(--sw)*0.032);color:var(--uc-blue);margin:calc(var(--sw)*0.012) 0;text-align:center">O(V²)</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">
+        Buscar mínimo recorriendo todo el arreglo → O(V) por iteración<br>
+        V iteraciones → O(V²)<br>
+        Mejor para grafos <strong>densos</strong> (E ≈ V²)
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--sw)*0.014)">
+    <div class="s-card gold anim-item" style="text-align:center">
+      <div style="font-family:&#39;MetaSerifPro&#39;,serif;font-size:calc(var(--sw)*0.020);color:var(--uc-blue);margin-bottom:4px">O(E + V log V)</div>
+      <div class="s-card-title" style="color:#a07010">Heap de Fibonacci</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Óptimo teórico. DecreaseKey amortizado O(1). Complejo de implementar.</div>
+    </div>
+    <div class="s-card green anim-item" style="text-align:center">
+      <div style="font-size:calc(var(--sw)*0.024);margin-bottom:4px">O(V)</div>
+      <div class="s-card-title" style="color:#1a7a2e">Espacio</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Arreglos d[], prev[] y la cola de prioridad almacenan O(V) elementos.</div>
+    </div>
+    <div class="s-card anim-item" style="text-align:center">
+      <div style="font-size:calc(var(--sw)*0.024);margin-bottom:4px">E &lt;&lt; V²</div>
+      <div class="s-card-title">Grafos dispersos</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Redes reales son dispersas: heap es preferible a arreglo simple.</div>
+    </div>
+  </div>
+  <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+    <div class="s-card-title">Regla práctica</div>
+    Redes complejas reales (Internet, redes sociales, biológicas): E = O(V) → usar heap → O(V log V). Para grafos densos tipo mallado: arreglo puede ser más rápido en la práctica.
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Actividad Interactiva</div>
+  <div class="s-title">Simulador — Grafo Aleatorio</div>
+</div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010)">
+  <canvas id="sim-canvas" style="flex: 1 1 0%; width: 100%; border: 1px solid var(--uc-gris-claro); border-radius: 4px; background: rgb(250, 251, 253); cursor: pointer; min-height: 200px; height: 416px;"></canvas>
+  <div class="km-controls">
+    <button class="km-btn primary" id="sim-new">Nuevo grafo</button>
+    <span style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Nodo origen:</span>
+    <select id="sim-src" style="padding:4px 8px;border:1px solid var(--uc-gris-claro);border-radius:3px;font-family:&#39;MetaPro&#39;,sans-serif;font-size:calc(var(--sw)*0.012);color:var(--uc-blue)"></select>
+    <button class="km-btn primary" id="sim-run">Ejecutar Dijkstra</button>
+    <button class="km-btn secondary" id="sim-step-btn">Paso a paso</button>
+    <select id="sim-speed" style="padding:4px 8px;border:1px solid var(--uc-gris-claro);border-radius:3px;font-family:&#39;MetaPro&#39;,sans-serif;font-size:calc(var(--sw)*0.012);color:var(--uc-blue)">
+      <option value="600">Lento</option>
+      <option value="300" selected="">Normal</option>
+      <option value="100">Rápido</option>
+    </select>
+    <div class="km-stat">Estado: <b id="sim-status">Listo</b></div>
+  </div>
+  <div style="font-size:calc(var(--sw)*0.011);color:var(--uc-gris)">Haz clic en "Nuevo grafo" para generar un grafo aleatorio, selecciona el nodo origen y ejecuta Dijkstra. Los pesos aparecen en las aristas.</div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Casos Especiales</div>
+  <div class="s-title">Pesos Negativos y Grafos No Conexos</div>
+</div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card red anim-item">
+        <div class="s-card-title">Pesos negativos — Dijkstra falla</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+          Ejemplo:<br>
+          A→B: peso 5, A→C: peso 3, C→B: peso −4<br><br>
+          Dijkstra extrae B con d[B]=5 (marcado como definitivo).<br>
+          Pero el camino real A→C→B tiene costo 3+(−4)=<strong>−1</strong>.<br><br>
+          <strong>Dijkstra ya no puede corregir d[B].</strong>
+        </div>
+      </div>
+      <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+        <div class="s-card-title">Ciclos negativos</div>
+        Si hay un ciclo cuya suma de pesos es negativa, no existe camino mínimo (se puede reducir indefinidamente). Bellman-Ford detecta este caso.
+      </div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card gold anim-item">
+        <div class="s-card-title" style="color:#a07010">Grafos no conexos</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+          Si v no es alcanzable desde s, Dijkstra termina con d[v] = ∞.<br><br>
+          <strong>Manejo correcto:</strong> comprobar d[v] == Inf antes de usar la distancia o reconstruir el camino.
+        </div>
+      </div>
+      <div class="s-card green anim-item">
+        <div class="s-card-title" style="color:#1a7a2e">¿Cuándo usar Dijkstra?</div>
+        <ul class="s-list" style="margin-top:6px;font-size:calc(var(--sw)*0.012)">
+          <li>Grafo con todos los pesos <strong>≥ 0</strong></li>
+          <li>Grafo dirigido o no dirigido (tratar cada arista no dirigida como dos dirigidas)</li>
+          <li>Fuente única, todos los destinos</li>
+        </ul>
+      </div>
+      <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+        <div class="s-card-title">Alternativas</div>
+        <ul class="s-list" style="margin-top:4px;font-size:calc(var(--sw)*0.012)">
+          <li><strong>Bellman-Ford:</strong> pesos negativos, O(VE)</li>
+          <li><strong>BFS:</strong> pesos uniformes, O(V+E)</li>
+          <li><strong>Floyd-Warshall:</strong> todos los pares, O(V³)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Comparación</div>
+  <div class="s-title">BFS vs Dijkstra vs Bellman-Ford</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.014)">
+  <table class="cmp-table anim-item">
+    <tbody><tr>
+      <th>Algoritmo</th>
+      <th>Complejidad</th>
+      <th>Pesos</th>
+      <th>Pesos neg.</th>
+      <th>Ciclos neg.</th>
+      <th>Uso típico</th>
+    </tr>
+    <tr>
+      <td><strong>BFS</strong></td>
+      <td>O(V + E)</td>
+      <td class="ok">Uniformes</td>
+      <td class="hi">No</td>
+      <td class="hi">No</td>
+      <td>Redes no ponderadas, nivel por nivel</td>
+    </tr>
+    <tr>
+      <td><strong>Dijkstra</strong></td>
+      <td>O((V+E) log V)</td>
+      <td class="ok">≥ 0</td>
+      <td class="hi">No</td>
+      <td class="hi">No</td>
+      <td>GPS, OSPF, redes de transporte</td>
+    </tr>
+    <tr>
+      <td><strong>Bellman-Ford</strong></td>
+      <td>O(V·E)</td>
+      <td class="ok">Cualquiera</td>
+      <td class="ok">Sí</td>
+      <td class="ok">Detecta</td>
+      <td>Finanzas, redes con costos negativos</td>
+    </tr>
+    <tr>
+      <td><strong>Floyd-Warshall</strong></td>
+      <td>O(V³)</td>
+      <td class="ok">Cualquiera</td>
+      <td class="ok">Sí</td>
+      <td class="ok">Detecta</td>
+      <td>Todos los pares de nodos, V pequeño</td>
+    </tr>
+    <tr>
+      <td><strong>A*</strong></td>
+      <td>O(E) mejor caso</td>
+      <td class="ok">≥ 0</td>
+      <td class="hi">No</td>
+      <td class="hi">No</td>
+      <td>GPS con heurística geográfica</td>
+    </tr>
+  </tbody></table>
+  <div class="s-card green anim-item" style="font-size:calc(var(--sw)*0.0135)">
+    <div class="s-card-title" style="color:#1a7a2e">Regla de selección</div>
+    Pesos uniformes → BFS. Pesos no negativos → Dijkstra. Pesos negativos → Bellman-Ford. Todos los pares y V pequeño → Floyd-Warshall. Heurística de dominio disponible → A*.
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Aplicaciones</div>
+  <div class="s-title">Dijkstra en el Mundo Real</div>
+</div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sw)*0.016)">
+    <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div class="s-card-title">OSPF — Enrutamiento IP</div>
+      <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+        Cada router mantiene el mapa de la red (Link State Database). Ejecuta Dijkstra para calcular el árbol de caminos más cortos (SPT) y llena la tabla de enrutamiento. Pesos = ancho de banda inverso.
+      </div>
+    </div>
+    <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div class="s-card-title">GPS y Navegación</div>
+      <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+        Google Maps modela la red vial como grafo. Dijkstra (o A* con heurística euclidiana) encuentra la ruta óptima. Pesos = tiempo de viaje estimado (variable en tiempo real).
+      </div>
+    </div>
+    <div class="s-card green anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div class="s-card-title" style="color:#1a7a2e">Betweenness Centrality</div>
+      <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+        Para calcular la centralidad de intermediación se necesita el conjunto de todos los caminos más cortos entre todos los pares — se ejecuta Dijkstra desde cada nodo como fuente: O(V·(V+E) log V).
+      </div>
+    </div>
+    <div class="s-card gold anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div class="s-card-title" style="color:#a07010">Redes Biológicas</div>
+      <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+        Vías metabólicas, redes de proteínas: camino más corto entre metabolitos o proteínas mide la "distancia funcional". Dijkstra identifica rutas de síntesis de menor energía.
+      </div>
+    </div>
+  </div>
+  <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+    <div class="s-card-title">Árbol de caminos más cortos (SPT)</div>
+    La salida de Dijkstra con el arreglo prev[] define un árbol con raíz en s que contiene los caminos más cortos a todos los nodos alcanzables. Este árbol es la estructura clave para OSPF y análisis de redes.
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Evaluación · Pregunta 1 de 4</div>
+  <div class="s-title">Quiz — Dijkstra</div>
+</div>
+<div class="s-body" style="justify-content:center" id="quiz-container-0">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(var(--sw)*0.008)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Pregunta 1 de 4</div>
+    <div class="km-stat">Puntaje: <b id="quiz-score-0">0</b>/4</div>
+  </div>
+  <div class="quiz-progress" id="qprog-0">
+    <div class="qp-dot current" data-qi="0"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="1"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="2"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="3"></div>
+  </div>
+  <div class="s-card" style="margin-bottom:calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.016);font-weight:500">
+    ¿Cuál es la invariante clave del algoritmo de Dijkstra que garantiza su correctitud?
+  </div>
+  <div id="quiz-opts-0">
+    <button class="quiz-opt" onclick="quizAnswer(0,0,1)">A) Al extraer un nodo u, d[u] es siempre mayor que la distancia real</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,1,1)">B) Al extraer un nodo u de la cola, d[u] es la distancia mínima definitiva</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,2,1)">C) Todos los nodos se visitan exactamente dos veces</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,3,1)">D) La cola de prioridad contiene siempre todos los nodos del grafo</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-0"></div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Evaluación · Pregunta 2 de 4</div>
+  <div class="s-title">Quiz — Dijkstra</div>
+</div>
+<div class="s-body" style="justify-content:center" id="quiz-container-1">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(var(--sw)*0.008)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Pregunta 2 de 4</div>
+    <div class="km-stat">Puntaje: <b id="quiz-score-1">0</b>/4</div>
+  </div>
+  <div class="quiz-progress" id="qprog-1">
+    <div class="qp-dot" data-qi="0"></div><div class="qp-line"></div>
+    <div class="qp-dot current" data-qi="1"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="2"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="3"></div>
+  </div>
+  <div class="s-card" style="margin-bottom:calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.016);font-weight:500">
+    ¿Cuál es la complejidad de Dijkstra con un heap binario en un grafo con V vértices y E aristas?
+  </div>
+  <div id="quiz-opts-1">
+    <button class="quiz-opt" onclick="quizAnswer(1,0,2)">A) O(V²)</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,1,2)">B) O(E log E)</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,2,2)">C) O((V + E) log V)</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,3,2)">D) O(V · E)</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-1"></div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Evaluación · Pregunta 3 de 4</div>
+  <div class="s-title">Quiz — Dijkstra</div>
+</div>
+<div class="s-body" style="justify-content:center" id="quiz-container-2">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(var(--sw)*0.008)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Pregunta 3 de 4</div>
+    <div class="km-stat">Puntaje: <b id="quiz-score-2">0</b>/4</div>
+  </div>
+  <div class="quiz-progress" id="qprog-2">
+    <div class="qp-dot" data-qi="0"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="1"></div><div class="qp-line"></div>
+    <div class="qp-dot current" data-qi="2"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="3"></div>
+  </div>
+  <div class="s-card" style="margin-bottom:calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.016);font-weight:500">
+    Dado el grafo: A→B(4), A→C(2), C→B(1). ¿Cuál es la distancia mínima de A a B según Dijkstra?
+  </div>
+  <div id="quiz-opts-2">
+    <button class="quiz-opt" onclick="quizAnswer(2,0,3)">A) 4</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,1,3)">B) 2</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,2,3)">C) 3</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,3,3)">D) 1</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-2"></div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Evaluación · Pregunta 4 de 4</div>
+  <div class="s-title">Quiz — Dijkstra</div>
+</div>
+<div class="s-body" style="justify-content:center" id="quiz-container-3">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(var(--sw)*0.008)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Pregunta 4 de 4</div>
+    <div class="km-stat">Puntaje: <b id="quiz-score-3">0</b>/4</div>
+  </div>
+  <div class="quiz-progress" id="qprog-3">
+    <div class="qp-dot" data-qi="0"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="1"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="2"></div><div class="qp-line"></div>
+    <div class="qp-dot current" data-qi="3"></div>
+  </div>
+  <div class="s-card" style="margin-bottom:calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.016);font-weight:500">
+    ¿Por qué Dijkstra falla con pesos negativos?
+  </div>
+  <div id="quiz-opts-3">
+    <button class="quiz-opt" onclick="quizAnswer(3,0,4)">A) Porque la cola de prioridad no puede almacenar valores negativos</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,1,4)">B) Porque al marcar un nodo como definitivo, un camino futuro con peso negativo podría dar una distancia menor</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,2,4)">C) Porque los pesos negativos crean bucles infinitos en el heap</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,3,4)">D) Porque Dijkstra solo funciona en grafos no dirigidos</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-3"></div>
+  <div id="quiz-final-result" style="display:none;margin-top:calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.016);font-weight:700;text-align:center"></div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Conclusiones</div>
+  <div class="s-title">Resumen — Algoritmo de Dijkstra</div>
+</div>
+<div class="s-body" style="justify-content:center">
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--sw)*0.016);flex:1">
+    <div class="s-card anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-family:&#39;MetaSerifPro&#39;,serif;font-size:calc(var(--sw)*0.016);color:var(--uc-blue);margin-bottom:8px">d[v] ← d[u] + w(u,v)</div>
+      <div class="s-card-title">Relajación</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Operación fundamental: actualiza distancia si se encontró camino más corto</div>
+    </div>
+    <div class="s-card anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-family:&#39;MetaSerifPro&#39;,serif;font-size:calc(var(--sw)*0.016);color:var(--uc-blue);margin-bottom:8px">O((V+E) log V)</div>
+      <div class="s-card-title">Complejidad</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Con heap binario — eficiente para redes dispersas reales</div>
+    </div>
+    <div class="s-card red anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-size:calc(var(--sw)*0.030);margin-bottom:8px">w ≥ 0</div>
+      <div class="s-card-title">Restricción</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Solo funciona correctamente con pesos no negativos</div>
+    </div>
+    <div class="s-card green anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-size:calc(var(--sw)*0.028);margin-bottom:8px">SPT</div>
+      <div class="s-card-title" style="color:#1a7a2e">Árbol de caminos cortos</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">La salida define un árbol con raíz en s — base de OSPF</div>
+    </div>
+    <div class="s-card gold anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-size:calc(var(--sw)*0.028);margin-bottom:8px">prev[]</div>
+      <div class="s-card-title" style="color:#a07010">Reconstrucción</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Arreglo de predecesores permite reconstruir el camino exacto</div>
+    </div>
+    <div class="s-card anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-size:calc(var(--sw)*0.028);margin-bottom:8px">BC</div>
+      <div class="s-card-title">Redes Complejas</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Base para betweenness centrality, análisis de vulnerabilidad y flujo</div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Proyectos de Aplicación</div>
+  <div class="s-title">Propuestas por Dominio de Ingeniería</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.014)">
+  <div class="s-callout gold anim-item">
+    <div class="s-callout-eyebrow">Objetivo</div>
+    <div class="s-callout-text">Modelar un problema real como <strong>grafo ponderado</strong>, implementar Dijkstra y analizar el camino óptimo resultante en el contexto del dominio.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--sw)*0.013);flex:1">
+    <div class="s-card red anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+        <div style="width:calc(var(--sw)*0.028);height:calc(var(--sw)*0.028);background:var(--uc-red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.011);color:#fff;flex-shrink:0">CS</div>
+        <div class="s-card-title" style="margin:0">Ciberseguridad</div>
+      </div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4">Grafos de ataque (CVE) y enrutamiento seguro con evitación de nodos comprometidos.</div>
+    </div>
+    <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+        <div style="width:calc(var(--sw)*0.028);height:calc(var(--sw)*0.028);background:var(--uc-blue);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.011);color:#fff;flex-shrink:0">RC</div>
+        <div class="s-card-title" style="margin:0">Redes de Computadoras</div>
+      </div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4">Simulador OSPF distribuido y enrutamiento con restricciones de QoS (latencia + ancho de banda).</div>
+    </div>
+    <div class="s-card green anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+        <div style="width:calc(var(--sw)*0.028);height:calc(var(--sw)*0.028);background:#1a7a2e;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.011);color:#fff;flex-shrink:0">IoT</div>
+        <div class="s-card-title" style="margin:0;color:#1a7a2e">IoT / Redes de Sensores</div>
+      </div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4">Enrutamiento de mínimo consumo en WSN y planificación de rutas de recolección en Smart City.</div>
+    </div>
+    <div class="s-card gold anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+        <div style="width:calc(var(--sw)*0.028);height:calc(var(--sw)*0.028);background:#a07010;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.010);color:#fff;flex-shrink:0">SEE</div>
+        <div class="s-card-title" style="margin:0;color:#a07010">Sistemas de Energía Eléctrica</div>
+      </div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4">Localización de fallas en distribución y minimización de pérdidas en microrred con GD.</div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Proyectos · Ciberseguridad</div>
+  <div class="s-title">Dijkstra en Análisis de Amenazas y Defensa de Redes</div>
+</div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.020)">
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P1</div>
+          <div class="s-card-title" style="margin:0">Caminos Mínimos en Grafos de Ataque</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          Modelar una infraestructura como grafo dirigido donde los nodos son hosts/servicios y las aristas son vulnerabilidades explotables (CVEs). El peso de cada arista proviene del puntaje CVSS inverso: <em>w = 10 − CVSS</em>, de modo que vulnerabilidades críticas tienen menor costo y representan el camino de menor resistencia para el atacante.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Camino de mínimo costo desde nodo externo hasta activo crítico = secuencia de ataque más probable.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Grafo de 20–30 nodos con datos NVD/CVE reales; salida: ruta crítica + nodos cuello de botella.</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-blue);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P2</div>
+          <div class="s-card-title" style="margin:0">Enrutamiento con Puntuación de Confianza</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En una red empresarial, asignar a cada enlace un peso basado en su <em>nivel de confianza</em> (autenticación, cifrado, historial de incidentes). Los nodos marcados como comprometidos se eliminan del grafo. Encontrar la ruta de mayor confianza equivale a minimizar el riesgo acumulado de intercepción.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Dijkstra con w = 1 / trust_score minimiza riesgo acumulado; reconvergencia tras eliminar nodos comprometidos.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Topología de campus (15–25 nodos); comparar rutas antes/después de comprometer nodos clave.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Proyectos · Redes de Computadoras</div>
+  <div class="s-title">Dijkstra en Enrutamiento y Control de Calidad</div>
+</div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.020)">
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P1</div>
+          <div class="s-card-title" style="margin:0">Simulador OSPF con SPF Distribuido</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          OSPF (RFC 2328) ejecuta Dijkstra sobre la <em>Link State Database</em> para construir el árbol de caminos cortos (SPT). Cada router en el área conoce la topología completa y calcula su propia tabla de enrutamiento. El costo de cada enlace sigue la fórmula OSPF: <em>costo = 10<span style="font-size:0.7em;vertical-align:super">8</span> / BW(bps)</em>.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Cada instancia de router ejecuta Dijkstra desde sí mismo; verificar convergencia de tablas tras fallo de enlace.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Topología de 10–15 routers; simular caída de enlace y medir tiempo de reconvergencia del SPT.</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-blue);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P2</div>
+          <div class="s-card-title" style="margin:0">Enrutamiento con Restricción de QoS</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En redes de transporte ISP, cada enlace tiene dos métricas: latencia (ms) y ancho de banda disponible (Mbps). Para una clase de tráfico (VoIP, video 4K), se requiere BW ≥ umbral. La solución: podar del grafo los enlaces que no cumplen la restricción de ancho de banda, luego aplicar Dijkstra minimizando latencia.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Dijkstra sobre subgrafo BW-factible minimiza latencia; analizar trade-off latencia vs umbral de BW.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Backbone ISP de 15–20 nodos; curva latencia vs umbral BW para tres clases de servicio.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Proyectos · IoT / Redes de Sensores</div>
+  <div class="s-title">Dijkstra en Eficiencia Energética y Smart City</div>
+</div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.020)">
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card green anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P1</div>
+          <div class="s-card-title" style="margin:0;color:#1a7a2e">Enrutamiento de Mínimo Consumo en WSN</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En redes de sensores inalámbricos (WSN), transmitir datos drena la batería. El peso de cada enlace modela el consumo: <em>w(u,v) = α·d²(u,v) + β</em>, donde d es la distancia y α, β son parámetros del radio transceptor. Dijkstra desde cada sensor hasta el gateway minimiza la energía total del camino de entrega.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">SPT desde gateway = árbol de recolección de mínima energía; comparar vs enrutamiento por número de saltos.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Red de 30–50 sensores; comparar consumo total y tiempo de vida estimado de la red con ambos enfoques.</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card green anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:#1a7a2e;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P2</div>
+          <div class="s-card-title" style="margin:0;color:#1a7a2e">Rutas de Recolección en Smart City</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En una ciudad inteligente, dispositivos IoT (luminarias, sensores de tráfico, medidores inteligentes) deben enviar datos a servidores de borde. El grafo usa intersecciones como nodos y el peso del enlace combina latencia y confiabilidad: <em>w = latencia / PDR</em>, donde PDR es la tasa de entrega de paquetes medida.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Dijkstra por cada dispositivo IoT al servidor de borde más cercano; identificar enlaces cuello de botella.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Topología de ciudad de 30–50 nodos (real o sintética); visualizar árbol de recolección y carga por enlace.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Proyectos · Sistemas de Energía Eléctrica</div>
+  <div class="s-title">Dijkstra en Distribución y Microredes</div>
+</div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.020)">
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card gold anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P1</div>
+          <div class="s-card-title" style="margin:0;color:#a07010">Localización de Fallas — IEEE 33-bus</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En redes de distribución radiales, el sistema de protección activa relés ante una falla. Modelar la red como grafo donde los nodos son barras (buses) y las aristas son líneas de distribución con peso igual a la impedancia de secuencia positiva |Z| (Ω). El camino de mínima impedancia desde los relés activados indica la sección más probable de falla.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Camino de mínima impedancia desde el relé disparado hacia la fuente → sección de falla más probable.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Sistema IEEE 33-bus; dados N relés activados, salida: sección de falla y mapa de probabilidad en diagrama unifilar.</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card gold anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:#a07010;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:&#39;MetaHeadPro&#39;,sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P2</div>
+          <div class="s-card-title" style="margin:0;color:#a07010">Minimización de Pérdidas en Microrred</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En una microrred con generación distribuida (PV + batería), la reconfiguración de la red (apertura/cierre de interruptores de enlace) cambia los flujos y por tanto las pérdidas por efecto Joule. Cada arista representa un segmento de línea con peso <em>w = R·I²</em>. Dijkstra identifica la ruta de mayor pérdida para priorizar la reconfiguración.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Identificar rutas de máxima pérdida (invertir pesos); comparar topologías antes/después de reconfiguración.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:&#39;MetaHeadPro&#39;,sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Microrred de 10–15 barras con GD; análisis de pérdidas antes/después de reconfiguración óptima.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div></div></div></div>
+  <button class="nav-arrow" id="nav-next" aria-label="Siguiente">
+    <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+  </button>
+</div>
+
+<div id="bottombar">
+  <span id="bb-uni">Dijkstra · Redes Complejas · Universidad de Cuenca</span>
+  <div id="progress-track"><div id="progress-fill" style="width: 0%;"></div></div>
+  <span id="bb-label">1 / 22</span>
+</div>
+
+<div id="hint" class="hide">
+  <div class="hint-card">
+    <img class="hint-logo" src="./Algoritmo de Dijkstra — Redes Complejas — Universidad de Cuenca_files/logo-ucuenca-elec-tele.png" alt="UCuenca">
+    <div class="hint-rule"></div>
+    <div class="hint-course">Redes Complejas · Posgrado</div>
+    <div class="hint-title">Algoritmo de Dijkstra</div>
+    <div class="hint-keys">
+      <kbd>←</kbd> <kbd>→</kbd> Navegar &nbsp;·&nbsp;
+      <kbd>Space</kbd> Siguiente &nbsp;·&nbsp;
+      <kbd>F</kbd> Pantalla completa
+    </div>
+  </div>
+</div>
+
+<script>
+var SLIDES = [
+/* 0 — COVER */
+`<div class="s-cover">
+  <canvas id="cover-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.65"></canvas>
+  <div class="s-cover-content">
+    <div class="s-cover-label">Redes Complejas &nbsp;·&nbsp; Posgrado &nbsp;·&nbsp; Universidad de Cuenca</div>
+    <div class="s-cover-title">Algoritmo de <span>Dijkstra</span></div>
+    <div class="s-cover-rule"></div>
+    <div class="s-cover-sub">Caminos más cortos en grafos ponderados</div>
+    <div class="s-cover-chips">
+      <div class="s-cover-chip">
+        <div class="s-cover-chip-val">O((V+E) log V)</div>
+        <div class="s-cover-chip-lbl">Complejidad</div>
+      </div>
+      <div class="s-cover-chip-div"></div>
+      <div class="s-cover-chip">
+        <div class="s-cover-chip-val">w(e) ≥ 0</div>
+        <div class="s-cover-chip-lbl">Restricción</div>
+      </div>
+      <div class="s-cover-chip-div"></div>
+      <div class="s-cover-chip">
+        <div class="s-cover-chip-val">1956</div>
+        <div class="s-cover-chip-lbl">Edsger Dijkstra</div>
+      </div>
+    </div>
+  </div>
+</div>`,
+
+/* 1 — MOTIVACIÓN */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Motivación</div>
+  <div class="s-title">¿Por qué caminos más cortos?</div>
+</div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item">
+        <div class="s-card-title">GPS y navegación</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Google Maps, Waze y OpenStreetMap calculan la ruta óptima entre dos puntos sobre un grafo de carreteras con pesos (distancia, tiempo, peaje).</div>
+      </div>
+      <div class="s-card anim-item">
+        <div class="s-card-title">Protocolo OSPF</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Open Shortest Path First — cada router ejecuta Dijkstra sobre el mapa de la red para calcular la tabla de enrutamiento óptima.</div>
+      </div>
+      <div class="s-card anim-item">
+        <div class="s-card-title">Redes de transporte</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Logística, aerolíneas, redes ferroviarias: minimizar costo, tiempo o distancia entre nodos origen y destino.</div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-callout gold anim-item">
+        <div class="s-callout-eyebrow">Problema central</div>
+        <div class="s-callout-text">Dado un grafo ponderado y un nodo fuente <strong>s</strong>, encontrar el camino de <strong>mínimo costo</strong> hacia cada uno de los demás nodos.</div>
+      </div>
+      <div class="s-card green anim-item">
+        <div class="s-card-title" style="color:#1a7a2e">Centralidad de intermediación</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">En redes complejas, los caminos más cortos definen la <em>betweenness centrality</em> — nodos en muchos caminos cortos son "cuellos de botella" de la red.</div>
+      </div>
+      <div class="s-card red anim-item">
+        <div class="s-card-title">Restricción importante</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Dijkstra requiere pesos <strong>no negativos</strong>. Para pesos negativos se usa Bellman-Ford.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 2 — DEFINICIÓN FORMAL */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Definición Formal</div>
+  <div class="s-title">Grafo Ponderado y Distancia Mínima</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.016)">
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.020)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-bottom:calc(var(--sw)*0.008)">Grafo ponderado dirigido</div>
+    <div class="s-formula-big">G = (V, E, w) &nbsp;·&nbsp; w : E → ℝ<span class="math-sup">≥0</span></div>
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:calc(var(--sw)*0.008)">V = vértices &nbsp;·&nbsp; E = aristas &nbsp;·&nbsp; w(u,v) = peso de la arista (u,v)</div>
+  </div>
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.020)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-bottom:calc(var(--sw)*0.008)">Distancia mínima desde la fuente s</div>
+    <div class="s-formula-big">d(s, v) = min<span class="math-sub">π: s→v</span> Σ<span class="math-sub">(u,u')∈π</span> w(u, u')</div>
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:calc(var(--sw)*0.008)">π = camino desde s hasta v &nbsp;·&nbsp; mínimo sobre todos los caminos posibles</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--sw)*0.014)">
+    <div class="s-card anim-item" style="text-align:center">
+      <div style="font-family:'MetaSerifPro',serif;font-size:calc(var(--sw)*0.022);color:var(--uc-blue);margin-bottom:4px">s ∈ V</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Nodo fuente (origen)</div>
+    </div>
+    <div class="s-card anim-item" style="text-align:center">
+      <div style="font-family:'MetaSerifPro',serif;font-size:calc(var(--sw)*0.022);color:var(--uc-blue);margin-bottom:4px">d[s] = 0</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Distancia al origen es cero</div>
+    </div>
+    <div class="s-card anim-item" style="text-align:center">
+      <div style="font-family:'MetaSerifPro',serif;font-size:calc(var(--sw)*0.022);color:var(--uc-blue);margin-bottom:4px">d[v] = ∞</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Inicialmente, todos los demás</div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 3 — RELAJACIÓN */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Operación Clave</div>
+  <div class="s-title">Función de Relajación</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.016)">
+  <div class="s-formula anim-item" style="padding:calc(var(--sw)*0.024)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-bottom:calc(var(--sw)*0.010)">Relajar la arista (u, v) con peso w(u,v):</div>
+    <div class="s-formula-big" style="font-size:calc(var(--sw)*0.032)">
+      <strong>if</strong> &nbsp; d[u] + w(u,v) &lt; d[v] &nbsp; <strong>then</strong> &nbsp; d[v] ← d[u] + w(u,v)
+    </div>
+    <div class="s-formula-terms">
+      <div class="s-fterm"><span class="s-fterm-sym">d[u]</span><span>distancia mínima a u (ya conocida)</span></div>
+      <div class="s-fterm-sep">·</div>
+      <div class="s-fterm"><span class="s-fterm-sym">w(u,v)</span><span>peso de la arista</span></div>
+      <div class="s-fterm-sep">·</div>
+      <div class="s-fterm"><span class="s-fterm-sym">d[v]</span><span>estimación actual de v (a mejorar)</span></div>
+    </div>
+  </div>
+  <div class="s-cols" style="gap:calc(var(--sw)*0.016)">
+    <div class="s-col" style="flex:1">
+      <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+        <div class="s-card-title">Intuición</div>
+        Si podemos llegar a <strong>v</strong> pasando por <strong>u</strong> con un costo menor al conocido actualmente, actualizamos la estimación d[v].
+      </div>
+      <div class="s-callout green anim-item">
+        <div class="s-callout-eyebrow">Invariante de Dijkstra</div>
+        <div class="s-callout-text">Al extraer <strong>u</strong> de la cola de prioridad, <strong>d[u] es definitivo</strong>: ningún camino futuro puede mejorar d[u] porque todos los pesos son ≥ 0.</div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card gold anim-item">
+        <div class="s-card-title" style="color:#a07010">¿Por qué funciona con pesos ≥ 0?</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Si w ≥ 0, extender un camino nunca lo hace más corto. Por eso el nodo con menor d[u] en la cola ya tiene su distancia exacta.</div>
+      </div>
+      <div class="s-card red anim-item">
+        <div class="s-card-title">Con pesos negativos</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">La invariante se rompe: extender un camino podría acortarlo → Dijkstra da resultados incorrectos → usar Bellman-Ford.</div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 4 — PSEUDOCÓDIGO */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Algoritmo</div>
+  <div class="s-title">Pseudocódigo con Cola de Prioridad</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.012)">
+  <div class="s-step anim-item">
+    <div class="s-step-num">1</div>
+    <div class="s-step-body">
+      <div class="s-step-label">Inicializar</div>
+      <div class="s-step-text">d[s] ← 0; d[v] ← ∞ para todo v ≠ s; prev[v] ← nil; insertar todos los nodos en la cola de prioridad Q con clave d[v]</div>
+    </div>
+  </div>
+  <div class="s-step red anim-item">
+    <div class="s-step-num" style="color:var(--uc-red)">2</div>
+    <div class="s-step-body">
+      <div class="s-step-label" style="color:var(--uc-red)">Extraer mínimo</div>
+      <div class="s-step-text">Mientras Q no esté vacío: u ← ExtractMin(Q). Si d[u] = ∞, todos los nodos restantes son inalcanzables → detener.</div>
+    </div>
+  </div>
+  <div class="s-step green anim-item">
+    <div class="s-step-num" style="color:#27AE60">3</div>
+    <div class="s-step-body">
+      <div class="s-step-label" style="color:#1a7a2e">Relajar vecinos</div>
+      <div class="s-step-text">Para cada vecino v de u: <strong>if d[u] + w(u,v) &lt; d[v]</strong> → d[v] ← d[u] + w(u,v); prev[v] ← u; DecreaseKey(Q, v, d[v])</div>
+    </div>
+  </div>
+  <div class="s-step gold anim-item">
+    <div class="s-step-num" style="color:#D4A520">4</div>
+    <div class="s-step-body">
+      <div class="s-step-label" style="color:#a07010">Resultado</div>
+      <div class="s-step-text">Al terminar, d[v] = distancia mínima de s a v. Reconstruir camino siguiendo prev[] hacia atrás desde v hasta s.</div>
+    </div>
+  </div>
+  <div class="s-card green anim-item" style="font-size:calc(var(--sw)*0.013)">
+    <div class="s-card-title" style="color:#1a7a2e">Arreglo prev[] — reconstrucción del camino</div>
+    prev[v] guarda el nodo predecesor en el camino más corto. Para reconstruir el camino s→…→t: seguir prev[t] → prev[prev[t]] → … → s.
+  </div>
+</div>
+</div>`,
+
+/* 5 — JULIA */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Implementación en Julia</div>
+  <div class="s-title">Dijkstra con DataStructures.jl</div>
+</div>
+<div class="s-body" style="gap:calc(var(--sw)*0.012)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1.5;gap:0;min-height:0;overflow:hidden">
+      <div class="anim-item" style="display:flex;flex-direction:column;flex:1;min-height:0;height:100%">
+        <div class="julia-label">dijkstra.jl</div>
+        <pre class="julia-block" style="font-size:calc(var(--sw)*0.0115);flex:1;min-height:0;overflow-y:auto"><span class="kw">using</span> <span class="ty">DataStructures</span>   <span class="cm"># PriorityQueue</span>
+
+<span class="kw">function</span> <span class="fn">dijkstra</span>(adj<span class="op">::</span><span class="ty">Vector{Vector{Tuple{Int,Float64}}}</span>,
+                   s<span class="op">::</span><span class="ty">Int</span>)
+    n <span class="op">=</span> <span class="fn">length</span>(adj)
+    d <span class="op">=</span> <span class="fn">fill</span>(<span class="ty">Inf</span>, n)           <span class="cm"># distancias ∞</span>
+    prev <span class="op">=</span> <span class="fn">fill</span>(<span class="num">-1</span>, n)         <span class="cm"># predecesores</span>
+    d[s] <span class="op">=</span> <span class="num">0.0</span>
+
+    <span class="cm"># PriorityQueue: valor más pequeño primero</span>
+    pq <span class="op">=</span> <span class="ty">PriorityQueue</span>{<span class="ty">Int</span>,<span class="ty">Float64</span>}()
+    <span class="fn">enqueue!</span>(pq, s <span class="op">=></span> <span class="num">0.0</span>)
+
+    <span class="kw">while</span> <span class="op">!</span><span class="fn">isempty</span>(pq)
+        u <span class="op">=</span> <span class="fn">dequeue!</span>(pq)          <span class="cm"># ExtractMin</span>
+        <span class="kw">for</span> (v, w) <span class="kw">in</span> adj[u]
+            alt <span class="op">=</span> d[u] <span class="op">+</span> w
+            <span class="kw">if</span> alt <span class="op">&lt;</span> d[v]
+                d[v] <span class="op">=</span> alt
+                prev[v] <span class="op">=</span> u
+                pq[v] <span class="op">=</span> alt    <span class="cm"># insert o DecreaseKey</span>
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> d, prev
+<span class="kw">end</span>
+
+<span class="cm"># Reconstruir camino s → t</span>
+<span class="kw">function</span> <span class="fn">get_path</span>(prev, s, t)
+    path <span class="op">=</span> <span class="ty">Int</span>[]
+    v <span class="op">=</span> t
+    <span class="kw">while</span> v <span class="op">!=</span> <span class="num">-1</span>
+        <span class="fn">pushfirst!</span>(path, v)
+        v <span class="op">=</span> prev[v]
+    <span class="kw">end</span>
+    <span class="kw">return</span> path
+<span class="kw">end</span></pre>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.010)">
+      <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+        <div class="s-card-title">PriorityQueue en Julia</div>
+        <code style="background:#f0f4fa;padding:1px 5px;border-radius:2px">PriorityQueue{K,V}()</code> extrae el elemento con menor valor. Asignar <code style="background:#f0f4fa;padding:1px 5px;border-radius:2px">pq[v] = alt</code> actualiza la clave si v ya existe (DecreaseKey).
+      </div>
+      <div class="s-card green anim-item" style="font-size:calc(var(--sw)*0.013)">
+        <div class="s-card-title" style="color:#1a7a2e">Lista de adyacencia</div>
+        <code style="background:#f0f4fa;padding:1px 5px;border-radius:2px">adj[u]</code> = vector de tuplas <code style="background:#f0f4fa;padding:1px 5px;border-radius:2px">(v, w)</code> — vecinos de u con pesos.
+      </div>
+      <div class="s-card gold anim-item" style="font-size:calc(var(--sw)*0.012)">
+        <div class="s-card-title" style="color:#a07010">Graphs.jl alternativo</div>
+        <code style="background:#f0f4fa;padding:1px 5px;border-radius:2px">dijkstra_shortest_paths(g, s, weights)</code> de <strong>Graphs.jl</strong> ofrece implementación optimizada lista para producción.
+      </div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 6 — ANIMACIÓN PASO A PASO */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Visualización Interactiva</div>
+  <div class="s-title">Dijkstra: Paso a Paso</div>
+</div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:2.2;justify-content:center">
+      <canvas id="dijk-canvas" style="width:100%;flex:1;border:1px solid var(--uc-gris-claro);border-radius:4px;background:#FAFBFD;min-height:200px"></canvas>
+      <div class="km-controls" style="margin-top:6px">
+        <button class="km-btn primary" id="dijk-step">Siguiente paso</button>
+        <button class="km-btn secondary" id="dijk-reset">↺ Reiniciar</button>
+        <div class="km-stat">Paso: <b id="dijk-step-label">0</b></div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.008)">
+      <div class="s-card" style="font-size:calc(var(--sw)*0.012)">
+        <div class="s-card-title">Leyenda</div>
+        <div style="display:flex;flex-direction:column;gap:4px;margin-top:4px;font-size:calc(var(--sw)*0.012)">
+          <div><span style="display:inline-block;width:14px;height:14px;background:#E74C3C;border-radius:50%;vertical-align:middle;margin-right:6px"></span>Nodo actual (extraído)</div>
+          <div><span style="display:inline-block;width:14px;height:14px;background:#27AE60;border-radius:50%;vertical-align:middle;margin-right:6px"></span>Visitado (distancia final)</div>
+          <div><span style="display:inline-block;width:14px;height:14px;background:#F39C12;border-radius:50%;vertical-align:middle;margin-right:6px"></span>En cola (tentativo)</div>
+          <div><span style="display:inline-block;width:14px;height:14px;background:#DADADA;border-radius:50%;vertical-align:middle;margin-right:6px"></span>No visitado</div>
+        </div>
+      </div>
+      <div class="s-card gold" style="font-size:calc(var(--sw)*0.012)">
+        <div class="s-card-title" style="color:#a07010">Cola de prioridad Q</div>
+        <div id="dijk-pq" style="font-family:'Cascadia Code',monospace;font-size:calc(var(--sw)*0.012);color:var(--uc-blue);margin-top:4px;line-height:1.7">—</div>
+      </div>
+      <div class="s-card" style="font-size:calc(var(--sw)*0.012)">
+        <div class="s-card-title">Distancias d[]</div>
+        <div id="dijk-dists" style="font-family:'Cascadia Code',monospace;font-size:calc(var(--sw)*0.012);color:var(--uc-blue);margin-top:4px;line-height:1.7">—</div>
+      </div>
+      <div id="dijk-msg" style="font-size:calc(var(--sw)*0.012);color:var(--uc-red);font-weight:600;min-height:1.5em"></div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 7 — COMPLEJIDAD */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Análisis de Complejidad</div>
+  <div class="s-title">Complejidad Temporal y Espacial</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.016)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sw)*0.018)">
+    <div class="s-card anim-item" style="padding:calc(var(--sw)*0.018)">
+      <div class="s-card-title">Con heap binario (prioridad)</div>
+      <div style="font-family:'MetaSerifPro',serif;font-size:calc(var(--sw)*0.032);color:var(--uc-blue);margin:calc(var(--sw)*0.012) 0;text-align:center">O((V + E) log V)</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">
+        <strong>V</strong> inserciones + <strong>V</strong> ExtractMin → O(V log V)<br>
+        <strong>E</strong> relajaciones → cada DecreaseKey cuesta O(log V)<br>
+        Total: O((V + E) log V)
+      </div>
+    </div>
+    <div class="s-card anim-item" style="padding:calc(var(--sw)*0.018)">
+      <div class="s-card-title">Con arreglo simple</div>
+      <div style="font-family:'MetaSerifPro',serif;font-size:calc(var(--sw)*0.032);color:var(--uc-blue);margin:calc(var(--sw)*0.012) 0;text-align:center">O(V²)</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">
+        Buscar mínimo recorriendo todo el arreglo → O(V) por iteración<br>
+        V iteraciones → O(V²)<br>
+        Mejor para grafos <strong>densos</strong> (E ≈ V²)
+      </div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:calc(var(--sw)*0.014)">
+    <div class="s-card gold anim-item" style="text-align:center">
+      <div style="font-family:'MetaSerifPro',serif;font-size:calc(var(--sw)*0.020);color:var(--uc-blue);margin-bottom:4px">O(E + V log V)</div>
+      <div class="s-card-title" style="color:#a07010">Heap de Fibonacci</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Óptimo teórico. DecreaseKey amortizado O(1). Complejo de implementar.</div>
+    </div>
+    <div class="s-card green anim-item" style="text-align:center">
+      <div style="font-size:calc(var(--sw)*0.024);margin-bottom:4px">O(V)</div>
+      <div class="s-card-title" style="color:#1a7a2e">Espacio</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Arreglos d[], prev[] y la cola de prioridad almacenan O(V) elementos.</div>
+    </div>
+    <div class="s-card anim-item" style="text-align:center">
+      <div style="font-size:calc(var(--sw)*0.024);margin-bottom:4px">E &lt;&lt; V²</div>
+      <div class="s-card-title">Grafos dispersos</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Redes reales son dispersas: heap es preferible a arreglo simple.</div>
+    </div>
+  </div>
+  <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+    <div class="s-card-title">Regla práctica</div>
+    Redes complejas reales (Internet, redes sociales, biológicas): E = O(V) → usar heap → O(V log V). Para grafos densos tipo mallado: arreglo puede ser más rápido en la práctica.
+  </div>
+</div>
+</div>`,
+
+/* 8 — SIMULADOR */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Actividad Interactiva</div>
+  <div class="s-title">Simulador — Grafo Aleatorio</div>
+</div>
+<div class="s-body" style="gap:calc(var(--sw)*0.010)">
+  <canvas id="sim-canvas" style="flex:1;width:100%;border:1px solid var(--uc-gris-claro);border-radius:4px;background:#FAFBFD;cursor:pointer;min-height:200px"></canvas>
+  <div class="km-controls">
+    <button class="km-btn primary" id="sim-new">Nuevo grafo</button>
+    <span style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Nodo origen:</span>
+    <select id="sim-src" style="padding:4px 8px;border:1px solid var(--uc-gris-claro);border-radius:3px;font-family:'MetaPro',sans-serif;font-size:calc(var(--sw)*0.012);color:var(--uc-blue)"></select>
+    <button class="km-btn primary" id="sim-run">Ejecutar Dijkstra</button>
+    <button class="km-btn secondary" id="sim-step-btn">Paso a paso</button>
+    <select id="sim-speed" style="padding:4px 8px;border:1px solid var(--uc-gris-claro);border-radius:3px;font-family:'MetaPro',sans-serif;font-size:calc(var(--sw)*0.012);color:var(--uc-blue)">
+      <option value="600">Lento</option>
+      <option value="300" selected>Normal</option>
+      <option value="100">Rápido</option>
+    </select>
+    <div class="km-stat">Estado: <b id="sim-status">Listo</b></div>
+  </div>
+  <div style="font-size:calc(var(--sw)*0.011);color:var(--uc-gris)">Haz clic en "Nuevo grafo" para generar un grafo aleatorio, selecciona el nodo origen y ejecuta Dijkstra. Los pesos aparecen en las aristas.</div>
+</div>
+</div>`,
+
+/* 9 — CASOS ESPECIALES */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Casos Especiales</div>
+  <div class="s-title">Pesos Negativos y Grafos No Conexos</div>
+</div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div class="s-cols" style="flex:1">
+    <div class="s-col" style="flex:1">
+      <div class="s-card red anim-item">
+        <div class="s-card-title">Pesos negativos — Dijkstra falla</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+          Ejemplo:<br>
+          A→B: peso 5, A→C: peso 3, C→B: peso −4<br><br>
+          Dijkstra extrae B con d[B]=5 (marcado como definitivo).<br>
+          Pero el camino real A→C→B tiene costo 3+(−4)=<strong>−1</strong>.<br><br>
+          <strong>Dijkstra ya no puede corregir d[B].</strong>
+        </div>
+      </div>
+      <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+        <div class="s-card-title">Ciclos negativos</div>
+        Si hay un ciclo cuya suma de pesos es negativa, no existe camino mínimo (se puede reducir indefinidamente). Bellman-Ford detecta este caso.
+      </div>
+    </div>
+    <div class="s-col" style="flex:1">
+      <div class="s-card gold anim-item">
+        <div class="s-card-title" style="color:#a07010">Grafos no conexos</div>
+        <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+          Si v no es alcanzable desde s, Dijkstra termina con d[v] = ∞.<br><br>
+          <strong>Manejo correcto:</strong> comprobar d[v] == Inf antes de usar la distancia o reconstruir el camino.
+        </div>
+      </div>
+      <div class="s-card green anim-item">
+        <div class="s-card-title" style="color:#1a7a2e">¿Cuándo usar Dijkstra?</div>
+        <ul class="s-list" style="margin-top:6px;font-size:calc(var(--sw)*0.012)">
+          <li>Grafo con todos los pesos <strong>≥ 0</strong></li>
+          <li>Grafo dirigido o no dirigido (tratar cada arista no dirigida como dos dirigidas)</li>
+          <li>Fuente única, todos los destinos</li>
+        </ul>
+      </div>
+      <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+        <div class="s-card-title">Alternativas</div>
+        <ul class="s-list" style="margin-top:4px;font-size:calc(var(--sw)*0.012)">
+          <li><strong>Bellman-Ford:</strong> pesos negativos, O(VE)</li>
+          <li><strong>BFS:</strong> pesos uniformes, O(V+E)</li>
+          <li><strong>Floyd-Warshall:</strong> todos los pares, O(V³)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 10 — COMPARACIÓN */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Comparación</div>
+  <div class="s-title">BFS vs Dijkstra vs Bellman-Ford</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.014)">
+  <table class="cmp-table anim-item">
+    <tr>
+      <th>Algoritmo</th>
+      <th>Complejidad</th>
+      <th>Pesos</th>
+      <th>Pesos neg.</th>
+      <th>Ciclos neg.</th>
+      <th>Uso típico</th>
+    </tr>
+    <tr>
+      <td><strong>BFS</strong></td>
+      <td>O(V + E)</td>
+      <td class="ok">Uniformes</td>
+      <td class="hi">No</td>
+      <td class="hi">No</td>
+      <td>Redes no ponderadas, nivel por nivel</td>
+    </tr>
+    <tr>
+      <td><strong>Dijkstra</strong></td>
+      <td>O((V+E) log V)</td>
+      <td class="ok">≥ 0</td>
+      <td class="hi">No</td>
+      <td class="hi">No</td>
+      <td>GPS, OSPF, redes de transporte</td>
+    </tr>
+    <tr>
+      <td><strong>Bellman-Ford</strong></td>
+      <td>O(V·E)</td>
+      <td class="ok">Cualquiera</td>
+      <td class="ok">Sí</td>
+      <td class="ok">Detecta</td>
+      <td>Finanzas, redes con costos negativos</td>
+    </tr>
+    <tr>
+      <td><strong>Floyd-Warshall</strong></td>
+      <td>O(V³)</td>
+      <td class="ok">Cualquiera</td>
+      <td class="ok">Sí</td>
+      <td class="ok">Detecta</td>
+      <td>Todos los pares de nodos, V pequeño</td>
+    </tr>
+    <tr>
+      <td><strong>A*</strong></td>
+      <td>O(E) mejor caso</td>
+      <td class="ok">≥ 0</td>
+      <td class="hi">No</td>
+      <td class="hi">No</td>
+      <td>GPS con heurística geográfica</td>
+    </tr>
+  </table>
+  <div class="s-card green anim-item" style="font-size:calc(var(--sw)*0.0135)">
+    <div class="s-card-title" style="color:#1a7a2e">Regla de selección</div>
+    Pesos uniformes → BFS. Pesos no negativos → Dijkstra. Pesos negativos → Bellman-Ford. Todos los pares y V pequeño → Floyd-Warshall. Heurística de dominio disponible → A*.
+  </div>
+</div>
+</div>`,
+
+/* 11 — APLICACIONES */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Aplicaciones</div>
+  <div class="s-title">Dijkstra en el Mundo Real</div>
+</div>
+<div class="s-body" style="gap:calc(var(--sw)*0.014)">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--sw)*0.016)">
+    <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div class="s-card-title">OSPF — Enrutamiento IP</div>
+      <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+        Cada router mantiene el mapa de la red (Link State Database). Ejecuta Dijkstra para calcular el árbol de caminos más cortos (SPT) y llena la tabla de enrutamiento. Pesos = ancho de banda inverso.
+      </div>
+    </div>
+    <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div class="s-card-title">GPS y Navegación</div>
+      <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+        Google Maps modela la red vial como grafo. Dijkstra (o A* con heurística euclidiana) encuentra la ruta óptima. Pesos = tiempo de viaje estimado (variable en tiempo real).
+      </div>
+    </div>
+    <div class="s-card green anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div class="s-card-title" style="color:#1a7a2e">Betweenness Centrality</div>
+      <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+        Para calcular la centralidad de intermediación se necesita el conjunto de todos los caminos más cortos entre todos los pares — se ejecuta Dijkstra desde cada nodo como fuente: O(V·(V+E) log V).
+      </div>
+    </div>
+    <div class="s-card gold anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div class="s-card-title" style="color:#a07010">Redes Biológicas</div>
+      <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:6px">
+        Vías metabólicas, redes de proteínas: camino más corto entre metabolitos o proteínas mide la "distancia funcional". Dijkstra identifica rutas de síntesis de menor energía.
+      </div>
+    </div>
+  </div>
+  <div class="s-card anim-item" style="font-size:calc(var(--sw)*0.013)">
+    <div class="s-card-title">Árbol de caminos más cortos (SPT)</div>
+    La salida de Dijkstra con el arreglo prev[] define un árbol con raíz en s que contiene los caminos más cortos a todos los nodos alcanzables. Este árbol es la estructura clave para OSPF y análisis de redes.
+  </div>
+</div>
+</div>`,
+
+/* 12 — QUIZ 1 */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Evaluación · Pregunta 1 de 4</div>
+  <div class="s-title">Quiz — Dijkstra</div>
+</div>
+<div class="s-body" style="justify-content:center" id="quiz-container-0">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(var(--sw)*0.008)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Pregunta 1 de 4</div>
+    <div class="km-stat">Puntaje: <b id="quiz-score-0">0</b>/4</div>
+  </div>
+  <div class="quiz-progress" id="qprog-0">
+    <div class="qp-dot current" data-qi="0"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="1"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="2"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="3"></div>
+  </div>
+  <div class="s-card" style="margin-bottom:calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.016);font-weight:500">
+    ¿Cuál es la invariante clave del algoritmo de Dijkstra que garantiza su correctitud?
+  </div>
+  <div id="quiz-opts-0">
+    <button class="quiz-opt" onclick="quizAnswer(0,0,1)">A) Al extraer un nodo u, d[u] es siempre mayor que la distancia real</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,1,1)">B) Al extraer un nodo u de la cola, d[u] es la distancia mínima definitiva</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,2,1)">C) Todos los nodos se visitan exactamente dos veces</button>
+    <button class="quiz-opt" onclick="quizAnswer(0,3,1)">D) La cola de prioridad contiene siempre todos los nodos del grafo</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-0"></div>
+</div>
+</div>`,
+
+/* 13 — QUIZ 2 */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Evaluación · Pregunta 2 de 4</div>
+  <div class="s-title">Quiz — Dijkstra</div>
+</div>
+<div class="s-body" style="justify-content:center" id="quiz-container-1">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(var(--sw)*0.008)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Pregunta 2 de 4</div>
+    <div class="km-stat">Puntaje: <b id="quiz-score-1">0</b>/4</div>
+  </div>
+  <div class="quiz-progress" id="qprog-1">
+    <div class="qp-dot" data-qi="0"></div><div class="qp-line"></div>
+    <div class="qp-dot current" data-qi="1"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="2"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="3"></div>
+  </div>
+  <div class="s-card" style="margin-bottom:calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.016);font-weight:500">
+    ¿Cuál es la complejidad de Dijkstra con un heap binario en un grafo con V vértices y E aristas?
+  </div>
+  <div id="quiz-opts-1">
+    <button class="quiz-opt" onclick="quizAnswer(1,0,2)">A) O(V²)</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,1,2)">B) O(E log E)</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,2,2)">C) O((V + E) log V)</button>
+    <button class="quiz-opt" onclick="quizAnswer(1,3,2)">D) O(V · E)</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-1"></div>
+</div>
+</div>`,
+
+/* 14 — QUIZ 3 */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Evaluación · Pregunta 3 de 4</div>
+  <div class="s-title">Quiz — Dijkstra</div>
+</div>
+<div class="s-body" style="justify-content:center" id="quiz-container-2">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(var(--sw)*0.008)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Pregunta 3 de 4</div>
+    <div class="km-stat">Puntaje: <b id="quiz-score-2">0</b>/4</div>
+  </div>
+  <div class="quiz-progress" id="qprog-2">
+    <div class="qp-dot" data-qi="0"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="1"></div><div class="qp-line"></div>
+    <div class="qp-dot current" data-qi="2"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="3"></div>
+  </div>
+  <div class="s-card" style="margin-bottom:calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.016);font-weight:500">
+    Dado el grafo: A→B(4), A→C(2), C→B(1). ¿Cuál es la distancia mínima de A a B según Dijkstra?
+  </div>
+  <div id="quiz-opts-2">
+    <button class="quiz-opt" onclick="quizAnswer(2,0,3)">A) 4</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,1,3)">B) 2</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,2,3)">C) 3</button>
+    <button class="quiz-opt" onclick="quizAnswer(2,3,3)">D) 1</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-2"></div>
+</div>
+</div>`,
+
+/* 15 — QUIZ 4 */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Evaluación · Pregunta 4 de 4</div>
+  <div class="s-title">Quiz — Dijkstra</div>
+</div>
+<div class="s-body" style="justify-content:center" id="quiz-container-3">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:calc(var(--sw)*0.008)">
+    <div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris)">Pregunta 4 de 4</div>
+    <div class="km-stat">Puntaje: <b id="quiz-score-3">0</b>/4</div>
+  </div>
+  <div class="quiz-progress" id="qprog-3">
+    <div class="qp-dot" data-qi="0"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="1"></div><div class="qp-line"></div>
+    <div class="qp-dot" data-qi="2"></div><div class="qp-line"></div>
+    <div class="qp-dot current" data-qi="3"></div>
+  </div>
+  <div class="s-card" style="margin-bottom:calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.016);font-weight:500">
+    ¿Por qué Dijkstra falla con pesos negativos?
+  </div>
+  <div id="quiz-opts-3">
+    <button class="quiz-opt" onclick="quizAnswer(3,0,4)">A) Porque la cola de prioridad no puede almacenar valores negativos</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,1,4)">B) Porque al marcar un nodo como definitivo, un camino futuro con peso negativo podría dar una distancia menor</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,2,4)">C) Porque los pesos negativos crean bucles infinitos en el heap</button>
+    <button class="quiz-opt" onclick="quizAnswer(3,3,4)">D) Porque Dijkstra solo funciona en grafos no dirigidos</button>
+  </div>
+  <div class="quiz-feedback" id="quiz-fb-3"></div>
+  <div id="quiz-final-result" style="display:none;margin-top:calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.016);font-weight:700;text-align:center"></div>
+</div>
+</div>`,
+
+/* 16 — RESUMEN */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Conclusiones</div>
+  <div class="s-title">Resumen — Algoritmo de Dijkstra</div>
+</div>
+<div class="s-body" style="justify-content:center">
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--sw)*0.016);flex:1">
+    <div class="s-card anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-family:'MetaSerifPro',serif;font-size:calc(var(--sw)*0.016);color:var(--uc-blue);margin-bottom:8px">d[v] ← d[u] + w(u,v)</div>
+      <div class="s-card-title">Relajación</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Operación fundamental: actualiza distancia si se encontró camino más corto</div>
+    </div>
+    <div class="s-card anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-family:'MetaSerifPro',serif;font-size:calc(var(--sw)*0.016);color:var(--uc-blue);margin-bottom:8px">O((V+E) log V)</div>
+      <div class="s-card-title">Complejidad</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Con heap binario — eficiente para redes dispersas reales</div>
+    </div>
+    <div class="s-card red anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-size:calc(var(--sw)*0.030);margin-bottom:8px">w ≥ 0</div>
+      <div class="s-card-title">Restricción</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Solo funciona correctamente con pesos no negativos</div>
+    </div>
+    <div class="s-card green anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-size:calc(var(--sw)*0.028);margin-bottom:8px">SPT</div>
+      <div class="s-card-title" style="color:#1a7a2e">Árbol de caminos cortos</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">La salida define un árbol con raíz en s — base de OSPF</div>
+    </div>
+    <div class="s-card gold anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-size:calc(var(--sw)*0.028);margin-bottom:8px">prev[]</div>
+      <div class="s-card-title" style="color:#a07010">Reconstrucción</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Arreglo de predecesores permite reconstruir el camino exacto</div>
+    </div>
+    <div class="s-card anim-item" style="text-align:center;padding:calc(var(--sw)*0.018)">
+      <div style="font-size:calc(var(--sw)*0.028);margin-bottom:8px">BC</div>
+      <div class="s-card-title">Redes Complejas</div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Base para betweenness centrality, análisis de vulnerabilidad y flujo</div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 17 — PROYECTOS: OVERVIEW */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Proyectos de Aplicación</div>
+  <div class="s-title">Propuestas por Dominio de Ingeniería</div>
+</div>
+<div class="s-body" style="justify-content:center;gap:calc(var(--sw)*0.014)">
+  <div class="s-callout gold anim-item">
+    <div class="s-callout-eyebrow">Objetivo</div>
+    <div class="s-callout-text">Modelar un problema real como <strong>grafo ponderado</strong>, implementar Dijkstra y analizar el camino óptimo resultante en el contexto del dominio.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:calc(var(--sw)*0.013);flex:1">
+    <div class="s-card red anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+        <div style="width:calc(var(--sw)*0.028);height:calc(var(--sw)*0.028);background:var(--uc-red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.011);color:#fff;flex-shrink:0">CS</div>
+        <div class="s-card-title" style="margin:0">Ciberseguridad</div>
+      </div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4">Grafos de ataque (CVE) y enrutamiento seguro con evitación de nodos comprometidos.</div>
+    </div>
+    <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+        <div style="width:calc(var(--sw)*0.028);height:calc(var(--sw)*0.028);background:var(--uc-blue);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.011);color:#fff;flex-shrink:0">RC</div>
+        <div class="s-card-title" style="margin:0">Redes de Computadoras</div>
+      </div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4">Simulador OSPF distribuido y enrutamiento con restricciones de QoS (latencia + ancho de banda).</div>
+    </div>
+    <div class="s-card green anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+        <div style="width:calc(var(--sw)*0.028);height:calc(var(--sw)*0.028);background:#1a7a2e;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.011);color:#fff;flex-shrink:0">IoT</div>
+        <div class="s-card-title" style="margin:0;color:#1a7a2e">IoT / Redes de Sensores</div>
+      </div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4">Enrutamiento de mínimo consumo en WSN y planificación de rutas de recolección en Smart City.</div>
+    </div>
+    <div class="s-card gold anim-item" style="padding:calc(var(--sw)*0.016)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+        <div style="width:calc(var(--sw)*0.028);height:calc(var(--sw)*0.028);background:#a07010;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.010);color:#fff;flex-shrink:0">SEE</div>
+        <div class="s-card-title" style="margin:0;color:#a07010">Sistemas de Energía Eléctrica</div>
+      </div>
+      <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4">Localización de fallas en distribución y minimización de pérdidas en microrred con GD.</div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 18 — PROYECTOS: CIBERSEGURIDAD */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Proyectos · Ciberseguridad</div>
+  <div class="s-title">Dijkstra en Análisis de Amenazas y Defensa de Redes</div>
+</div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.020)">
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P1</div>
+          <div class="s-card-title" style="margin:0">Caminos Mínimos en Grafos de Ataque</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          Modelar una infraestructura como grafo dirigido donde los nodos son hosts/servicios y las aristas son vulnerabilidades explotables (CVEs). El peso de cada arista proviene del puntaje CVSS inverso: <em>w = 10 − CVSS</em>, de modo que vulnerabilidades críticas tienen menor costo y representan el camino de menor resistencia para el atacante.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Camino de mínimo costo desde nodo externo hasta activo crítico = secuencia de ataque más probable.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Grafo de 20–30 nodos con datos NVD/CVE reales; salida: ruta crítica + nodos cuello de botella.</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-blue);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P2</div>
+          <div class="s-card-title" style="margin:0">Enrutamiento con Puntuación de Confianza</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En una red empresarial, asignar a cada enlace un peso basado en su <em>nivel de confianza</em> (autenticación, cifrado, historial de incidentes). Los nodos marcados como comprometidos se eliminan del grafo. Encontrar la ruta de mayor confianza equivale a minimizar el riesgo acumulado de intercepción.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Dijkstra con w = 1 / trust_score minimiza riesgo acumulado; reconvergencia tras eliminar nodos comprometidos.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Topología de campus (15–25 nodos); comparar rutas antes/después de comprometer nodos clave.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 19 — PROYECTOS: REDES DE COMPUTADORAS */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Proyectos · Redes de Computadoras</div>
+  <div class="s-title">Dijkstra en Enrutamiento y Control de Calidad</div>
+</div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.020)">
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P1</div>
+          <div class="s-card-title" style="margin:0">Simulador OSPF con SPF Distribuido</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          OSPF (RFC 2328) ejecuta Dijkstra sobre la <em>Link State Database</em> para construir el árbol de caminos cortos (SPT). Cada router en el área conoce la topología completa y calcula su propia tabla de enrutamiento. El costo de cada enlace sigue la fórmula OSPF: <em>costo = 10<span style="font-size:0.7em;vertical-align:super">8</span> / BW(bps)</em>.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Cada instancia de router ejecuta Dijkstra desde sí mismo; verificar convergencia de tablas tras fallo de enlace.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Topología de 10–15 routers; simular caída de enlace y medir tiempo de reconvergencia del SPT.</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-blue);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P2</div>
+          <div class="s-card-title" style="margin:0">Enrutamiento con Restricción de QoS</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En redes de transporte ISP, cada enlace tiene dos métricas: latencia (ms) y ancho de banda disponible (Mbps). Para una clase de tráfico (VoIP, video 4K), se requiere BW ≥ umbral. La solución: podar del grafo los enlaces que no cumplen la restricción de ancho de banda, luego aplicar Dijkstra minimizando latencia.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Dijkstra sobre subgrafo BW-factible minimiza latencia; analizar trade-off latencia vs umbral de BW.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Backbone ISP de 15–20 nodos; curva latencia vs umbral BW para tres clases de servicio.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 20 — PROYECTOS: IoT */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Proyectos · IoT / Redes de Sensores</div>
+  <div class="s-title">Dijkstra en Eficiencia Energética y Smart City</div>
+</div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.020)">
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card green anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P1</div>
+          <div class="s-card-title" style="margin:0;color:#1a7a2e">Enrutamiento de Mínimo Consumo en WSN</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En redes de sensores inalámbricos (WSN), transmitir datos drena la batería. El peso de cada enlace modela el consumo: <em>w(u,v) = α·d²(u,v) + β</em>, donde d es la distancia y α, β son parámetros del radio transceptor. Dijkstra desde cada sensor hasta el gateway minimiza la energía total del camino de entrega.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">SPT desde gateway = árbol de recolección de mínima energía; comparar vs enrutamiento por número de saltos.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Red de 30–50 sensores; comparar consumo total y tiempo de vida estimado de la red con ambos enfoques.</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card green anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:#1a7a2e;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P2</div>
+          <div class="s-card-title" style="margin:0;color:#1a7a2e">Rutas de Recolección en Smart City</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En una ciudad inteligente, dispositivos IoT (luminarias, sensores de tráfico, medidores inteligentes) deben enviar datos a servidores de borde. El grafo usa intersecciones como nodos y el peso del enlace combina latencia y confiabilidad: <em>w = latencia / PDR</em>, donde PDR es la tasa de entrega de paquetes medida.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Dijkstra por cada dispositivo IoT al servidor de borde más cercano; identificar enlaces cuello de botella.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Topología de ciudad de 30–50 nodos (real o sintética); visualizar árbol de recolección y carga por enlace.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>`,
+
+/* 21 — PROYECTOS: SISTEMAS DE ENERGÍA ELÉCTRICA */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head">
+  <div class="s-label">Proyectos · Sistemas de Energía Eléctrica</div>
+  <div class="s-title">Dijkstra en Distribución y Microredes</div>
+</div>
+<div class="s-body">
+  <div class="s-cols" style="flex:1;gap:calc(var(--sw)*0.020)">
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card gold anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:var(--uc-red);border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P1</div>
+          <div class="s-card-title" style="margin:0;color:#a07010">Localización de Fallas — IEEE 33-bus</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En redes de distribución radiales, el sistema de protección activa relés ante una falla. Modelar la red como grafo donde los nodos son barras (buses) y las aristas son líneas de distribución con peso igual a la impedancia de secuencia positiva |Z| (Ω). El camino de mínima impedancia desde los relés activados indica la sección más probable de falla.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Camino de mínima impedancia desde el relé disparado hacia la fuente → sección de falla más probable.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Sistema IEEE 33-bus; dados N relés activados, salida: sección de falla y mapa de probabilidad en diagrama unifilar.</div>
+        </div>
+      </div>
+    </div>
+    <div class="s-col" style="flex:1;gap:calc(var(--sw)*0.012)">
+      <div class="s-card gold anim-item" style="padding:calc(var(--sw)*0.016)">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:calc(var(--sw)*0.008)">
+          <div style="width:calc(var(--sw)*0.026);height:calc(var(--sw)*0.026);background:#a07010;border-radius:3px;display:flex;align-items:center;justify-content:center;font-family:'MetaHeadPro',sans-serif;font-weight:900;font-size:calc(var(--sw)*0.012);color:#fff;flex-shrink:0">P2</div>
+          <div class="s-card-title" style="margin:0;color:#a07010">Minimización de Pérdidas en Microrred</div>
+        </div>
+        <div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);line-height:1.4;margin-bottom:calc(var(--sw)*0.010)">
+          En una microrred con generación distribuida (PV + batería), la reconfiguración de la red (apertura/cierre de interruptores de enlace) cambia los flujos y por tanto las pérdidas por efecto Joule. Cada arista representa un segmento de línea con peso <em>w = R·I²</em>. Dijkstra identifica la ruta de mayor pérdida para priorizar la reconfiguración.
+        </div>
+        <div style="background:#EEF3F9;border-left:3px solid var(--uc-blue);padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012);margin-bottom:calc(var(--sw)*0.008)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-blue);opacity:.6;margin-bottom:3px">Rol de Dijkstra</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Identificar rutas de máxima pérdida (invertir pesos); comparar topologías antes/después de reconfiguración.</div>
+        </div>
+        <div style="background:#FFF8EC;border-left:3px solid #D4A520;padding:calc(var(--sw)*0.008) calc(var(--sw)*0.012)">
+          <div style="font-family:'MetaHeadPro',sans-serif;font-size:calc(var(--sw)*0.0082);letter-spacing:.18em;text-transform:uppercase;color:#a07010;margin-bottom:3px">Entregable</div>
+          <div style="font-size:calc(var(--sw)*0.0115);color:var(--uc-blue);line-height:1.35">Microrred de 10–15 barras con GD; análisis de pérdidas antes/después de reconfiguración óptima.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>`
+];
+
+var total = SLIDES.length;
+var cur = 0;
+var wrap = document.getElementById('slide-wrap');
+var container = document.getElementById('slides-container');
+var coverAnimId = null;
+var coverRunning = false;
+
+var slideEls = SLIDES.map(function(html, i) {
+  var d = document.createElement('div');
+  d.className = 'slide' + (i === 0 ? ' active' : '');
+  d.innerHTML = html;
+  container.appendChild(d);
+  return d;
+});
+
+function show(n) {
+  n = Math.max(0, Math.min(total - 1, n));
+  if (n === cur) return;
+  var prev = slideEls[cur], next = slideEls[n], fwd = n > cur;
+  prev.classList.remove('active');
+  prev.classList.add(fwd ? 'exit-next' : 'exit-prev');
+  next.classList.add(fwd ? 'enter-next' : 'enter-prev');
+  void next.offsetWidth;
+  next.classList.remove('enter-next', 'enter-prev');
+  next.classList.add('active');
+  setTimeout(function() { prev.classList.remove('exit-next', 'exit-prev'); }, 450);
+  cur = n;
+  onSlideActivated(n);
+}
+
+function updateUI() {
+  var pct = total > 1 ? (cur / (total - 1)) * 100 : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('tb-counter').innerHTML = '<b>' + (cur+1) + '</b> / ' + total;
+  document.getElementById('bb-label').textContent = (cur+1) + ' / ' + total;
+  document.getElementById('nav-prev').classList.toggle('disabled', cur === 0);
+  document.getElementById('nav-next').classList.toggle('disabled', cur === total-1);
+}
+
+function onSlideActivated(n) {
+  coverRunning = false;
+  if (coverAnimId) { cancelAnimationFrame(coverAnimId); coverAnimId = null; }
+  updateUI();
+  var items = slideEls[n].querySelectorAll('.anim-item');
+  items.forEach(function(el) { el.classList.remove('visible'); });
+  setTimeout(function() {
+    items.forEach(function(el, i) {
+      setTimeout(function() { el.classList.add('visible'); }, i * 100);
+    });
+  }, 60);
+  if (n === 0) { setTimeout(drawCoverAnim, 80); }
+  if (n === 6) { setTimeout(initDijkAnim, 150); }
+  if (n === 8) { setTimeout(initSimulator, 150); }
+  if (n === 12) { initQuizSlide(0); }
+  if (n === 13) { initQuizSlide(1); }
+  if (n === 14) { initQuizSlide(2); }
+  if (n === 15) { initQuizSlide(3); }
+}
+
+// === SEEDED RNG ===
+function mulberry32(seed) {
+  return function() {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+// === COVER ANIMATION ===
+function drawCoverAnim() {
+  var canvas = document.getElementById('cover-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.offsetWidth, H = canvas.offsetHeight;
+  canvas.width = W; canvas.height = H;
+  // Build a small animated graph
+  var rng = mulberry32(77);
+  var nodes = [];
+  for (var i = 0; i < 18; i++) {
+    nodes.push({
+      x: 0.08 + rng() * 0.84,
+      y: 0.08 + rng() * 0.84,
+      vx: (rng()-0.5)*0.003,
+      vy: (rng()-0.5)*0.003
+    });
+  }
+  var edges = [];
+  for (var i = 0; i < nodes.length; i++) {
+    for (var j = i+1; j < nodes.length; j++) {
+      var dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+      if (Math.sqrt(dx*dx+dy*dy) < 0.28 && rng() < 0.55) {
+        edges.push([i, j]);
+      }
+    }
+  }
+  coverRunning = true;
+  function frame() {
+    if (!coverRunning) return;
+    ctx.clearRect(0, 0, W, H);
+    nodes.forEach(function(n) {
+      n.x += n.vx; n.y += n.vy;
+      if (n.x < 0.05 || n.x > 0.95) n.vx *= -1;
+      if (n.y < 0.05 || n.y > 0.95) n.vy *= -1;
+    });
+    edges.forEach(function(e) {
+      var a = nodes[e[0]], b = nodes[e[1]];
+      ctx.beginPath();
+      ctx.moveTo(a.x*W, a.y*H);
+      ctx.lineTo(b.x*W, b.y*H);
+      ctx.strokeStyle = 'rgba(212,165,32,0.25)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    });
+    nodes.forEach(function(n) {
+      ctx.beginPath();
+      ctx.arc(n.x*W, n.y*H, 4, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,255,255,0.6)';
+      ctx.fill();
+    });
+    coverAnimId = requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+// ============================================================
+// === DIJKSTRA STEP-BY-STEP ANIMATION (slide 6) ===
+// ============================================================
+// Fixed 6-node graph
+// Nodes: 0=A, 1=B, 2=C, 3=D, 4=E, 5=F
+var DIJK_NODES = [
+  {id:0, label:'A', x:0.15, y:0.50},
+  {id:1, label:'B', x:0.38, y:0.18},
+  {id:2, label:'C', x:0.38, y:0.80},
+  {id:3, label:'D', x:0.62, y:0.18},
+  {id:4, label:'E', x:0.62, y:0.80},
+  {id:5, label:'F', x:0.85, y:0.50}
+];
+// Directed edges [from, to, weight]
+var DIJK_EDGES = [
+  [0,1,4],[0,2,2],[1,3,5],[1,2,1],[2,4,8],[2,1,1],[3,5,2],[4,3,3],[4,5,6],[3,4,1]
+];
+
+var dijkState = null;
+
+function dijkInit() {
+  // d[], prev[], visited set, PQ (sorted list [{node, dist}])
+  var d = [Infinity, Infinity, Infinity, Infinity, Infinity, Infinity];
+  d[0] = 0;
+  var prev = [-1,-1,-1,-1,-1,-1];
+  var visited = [false,false,false,false,false,false];
+  var pq = [{node:0, dist:0}];
+  dijkState = {
+    d: d, prev: prev, visited: visited, pq: pq,
+    current: -1, step: 0, done: false,
+    relaxed: []  // edges relaxed in current step
+  };
+}
+
+function dijkStep() {
+  if (!dijkState || dijkState.done) return;
+  dijkState.relaxed = [];
+  if (dijkState.pq.length === 0) { dijkState.done = true; return; }
+  // Sort PQ by dist
+  dijkState.pq.sort(function(a,b){return a.dist - b.dist;});
+  var top = dijkState.pq.shift();
+  var u = top.node;
+  if (dijkState.visited[u]) { dijkStep(); return; } // already finalized
+  dijkState.visited[u] = true;
+  dijkState.current = u;
+  dijkState.step++;
+  // Relax neighbors
+  DIJK_EDGES.forEach(function(e) {
+    if (e[0] !== u) return;
+    var v = e[1], w = e[2];
+    var alt = dijkState.d[u] + w;
+    if (alt < dijkState.d[v]) {
+      dijkState.d[v] = alt;
+      dijkState.prev[v] = u;
+      dijkState.pq.push({node:v, dist:alt});
+      dijkState.relaxed.push(v);
+    }
+  });
+  if (dijkState.pq.filter(function(x){return !dijkState.visited[x.node];}).length === 0) {
+    dijkState.done = true;
+  }
+}
+
+function dijkDraw() {
+  var canvas = document.getElementById('dijk-canvas');
+  if (!canvas) return;
+  var W = canvas.offsetWidth || 400;
+  var H = canvas.offsetHeight || 300;
+  if (!W || !H) return;
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  var r = Math.min(W,H) * 0.055;
+
+  // Draw edges
+  DIJK_EDGES.forEach(function(e) {
+    var a = DIJK_NODES[e[0]], b = DIJK_NODES[e[1]], w = e[2];
+    var ax = a.x*W, ay = a.y*H, bx = b.x*W, by = b.y*H;
+    var dx = bx-ax, dy = by-ay, len = Math.sqrt(dx*dx+dy*dy);
+    var ux = dx/len, uy = dy/len;
+    var sx = ax + ux*r, sy = ay + uy*r;
+    var ex2 = bx - ux*r, ey2 = by - uy*r;
+    // Color edge if it leads to relaxed node from current
+    var isRelaxed = dijkState && dijkState.relaxed.indexOf(e[1]) >= 0 && e[0] === dijkState.current;
+    var isPath = dijkState && dijkState.prev[e[1]] === e[0] && dijkState.visited[e[1]];
+    ctx.beginPath();
+    ctx.moveTo(sx, sy); ctx.lineTo(ex2, ey2);
+    ctx.strokeStyle = isPath ? '#27AE60' : (isRelaxed ? '#F39C12' : '#DADADA');
+    ctx.lineWidth = isPath ? 2.5 : (isRelaxed ? 2 : 1.2);
+    ctx.stroke();
+    // Arrowhead
+    var ang = Math.atan2(ey2-sy, ex2-sx);
+    ctx.beginPath();
+    ctx.moveTo(ex2, ey2);
+    ctx.lineTo(ex2 - Math.cos(ang-0.4)*10, ey2 - Math.sin(ang-0.4)*10);
+    ctx.lineTo(ex2 - Math.cos(ang+0.4)*10, ey2 - Math.sin(ang+0.4)*10);
+    ctx.closePath();
+    ctx.fillStyle = isPath ? '#27AE60' : (isRelaxed ? '#F39C12' : '#DADADA');
+    ctx.fill();
+    // Weight label
+    var mx = (ax+bx)/2, my = (ay+by)/2;
+    var perp = {x:-uy*12, y:ux*12};
+    ctx.fillStyle = '#555';
+    ctx.font = 'bold ' + Math.round(r*0.55) + 'px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(w, mx+perp.x, my+perp.y);
+  });
+
+  // Draw nodes
+  DIJK_NODES.forEach(function(n) {
+    var x = n.x*W, y = n.y*H;
+    var isCurrent = dijkState && dijkState.current === n.id;
+    var isVisited = dijkState && dijkState.visited[n.id];
+    var inPQ = dijkState && dijkState.pq.some(function(p){return p.node===n.id && !dijkState.visited[n.id];});
+    var col = isCurrent ? '#E74C3C' : isVisited ? '#27AE60' : inPQ ? '#F39C12' : '#DADADA';
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI*2);
+    ctx.fillStyle = col;
+    ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2.5; ctx.stroke();
+    // Label
+    ctx.fillStyle = (isCurrent || isVisited) ? '#fff' : '#555';
+    ctx.font = 'bold ' + Math.round(r*0.75) + 'px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(n.label, x, y);
+    // Distance label above node
+    if (dijkState) {
+      var dv = dijkState.d[n.id];
+      ctx.fillStyle = '#002856';
+      ctx.font = Math.round(r*0.6) + 'px sans-serif';
+      ctx.fillText(dv === Infinity ? '∞' : dv, x, y - r - 8);
+    }
+  });
+}
+
+function dijkUpdateSidebar() {
+  if (!dijkState) return;
+  var labels = ['A','B','C','D','E','F'];
+  // PQ display
+  var pqEl = document.getElementById('dijk-pq');
+  if (pqEl) {
+    var shown = dijkState.pq.filter(function(x){return !dijkState.visited[x.node];});
+    shown.sort(function(a,b){return a.dist-b.dist;});
+    pqEl.innerHTML = shown.length === 0 ? '(vacía)' :
+      shown.map(function(x){return labels[x.node]+'='+x.dist;}).join(', ');
+  }
+  // Distances
+  var dEl = document.getElementById('dijk-dists');
+  if (dEl) {
+    dEl.innerHTML = labels.map(function(l,i){
+      var dv = dijkState.d[i];
+      return l + ':<b>' + (dv===Infinity?'∞':dv) + '</b>';
+    }).join('  ');
+  }
+  // Message
+  var msgEl = document.getElementById('dijk-msg');
+  if (msgEl) {
+    if (dijkState.done) {
+      msgEl.textContent = '¡Dijkstra completado!';
+      msgEl.style.color = '#27AE60';
+    } else if (dijkState.current >= 0) {
+      msgEl.textContent = 'Procesando nodo ' + labels[dijkState.current] + ' (d=' + dijkState.d[dijkState.current] + ')';
+      msgEl.style.color = '#E74C3C';
+    } else {
+      msgEl.textContent = 'Listo. Presiona "Siguiente paso".';
+      msgEl.style.color = '#6F6F6F';
+    }
+  }
+  var stepLbl = document.getElementById('dijk-step-label');
+  if (stepLbl) stepLbl.textContent = dijkState.step;
+}
+
+function initDijkAnim() {
+  var canvas = document.getElementById('dijk-canvas');
+  if (!canvas || canvas._dijkInit) return;
+  canvas._dijkInit = true;
+  dijkInit();
+  dijkDraw();
+  dijkUpdateSidebar();
+
+  var stepBtn = document.getElementById('dijk-step');
+  var resetBtn = document.getElementById('dijk-reset');
+  if (stepBtn) stepBtn.onclick = function() {
+    if (dijkState && !dijkState.done) {
+      dijkStep();
+      dijkDraw();
+      dijkUpdateSidebar();
+    }
+  };
+  if (resetBtn) resetBtn.onclick = function() {
+    canvas._dijkInit = false;
+    dijkInit();
+    dijkDraw();
+    dijkUpdateSidebar();
+    canvas._dijkInit = true;
+  };
+}
+
+// ============================================================
+// === SIMULATOR (slide 8) — random graph ===
+// ============================================================
+var simState = null;
+var simAnimTimer = null;
+
+function generateSimGraph(seed) {
+  var rng = mulberry32(seed);
+  var n = 9;
+  var nodes = [];
+  // Place nodes in a rough circle + center
+  for (var i = 0; i < n; i++) {
+    var angle = (i / n) * Math.PI * 2;
+    var radius = (i === 0) ? 0 : 0.32 + rng()*0.06;
+    nodes.push({
+      id: i,
+      label: String.fromCharCode(65+i),
+      x: 0.50 + (i===0?0:Math.cos(angle)*radius),
+      y: 0.50 + (i===0?0:Math.sin(angle)*radius*0.85)
+    });
+  }
+  var edges = [];
+  // Connect ring
+  for (var i = 1; i < n; i++) {
+    var j = (i % (n-1)) + 1;
+    var w = 1 + Math.floor(rng()*8);
+    edges.push([i, j, w]);
+    edges.push([j, i, w]);
+  }
+  // Connect center to some
+  for (var i = 1; i < n; i++) {
+    if (rng() < 0.5) {
+      var w = 1 + Math.floor(rng()*6);
+      edges.push([0, i, w]);
+      edges.push([i, 0, w]);
+    }
+  }
+  // Extra random edges
+  for (var k = 0; k < 6; k++) {
+    var a = 1 + Math.floor(rng()*(n-1));
+    var b = 1 + Math.floor(rng()*(n-1));
+    if (a !== b) {
+      var w = 1 + Math.floor(rng()*9);
+      edges.push([a, b, w]);
+    }
+  }
+  return {nodes: nodes, edges: edges, n: n};
+}
+
+function simRunDijkstra(graph, src) {
+  var n = graph.n;
+  var d = new Array(n).fill(Infinity);
+  var prev = new Array(n).fill(-1);
+  d[src] = 0;
+  var pq = [{node:src, dist:0}];
+  var visited = new Array(n).fill(false);
+  var steps = [{d:d.slice(), visited:visited.slice(), current:-1, prev:prev.slice()}];
+  while (pq.length > 0) {
+    pq.sort(function(a,b){return a.dist-b.dist;});
+    var top = pq.shift();
+    var u = top.node;
+    if (visited[u]) continue;
+    visited[u] = true;
+    var snap = {d:d.slice(), visited:visited.slice(), current:u, prev:prev.slice()};
+    graph.edges.forEach(function(e) {
+      if (e[0] !== u) return;
+      var v = e[1], w = e[2];
+      var alt = d[u] + w;
+      if (alt < d[v]) {
+        d[v] = alt; prev[v] = u;
+        pq.push({node:v, dist:alt});
+      }
+    });
+    steps.push({d:d.slice(), visited:visited.slice(), current:u, prev:prev.slice()});
+  }
+  return steps;
+}
+
+function simDraw(graph, stepData) {
+  var canvas = document.getElementById('sim-canvas');
+  if (!canvas) return;
+  var W = canvas.offsetWidth || 600;
+  var H = canvas.offsetHeight || 360;
+  if (!W || !H) return;
+  canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,W,H);
+  var r = Math.min(W,H)*0.048;
+
+  // Draw edges (deduplicate for display - show only lower index first)
+  var drawn = {};
+  graph.edges.forEach(function(e) {
+    var key = Math.min(e[0],e[1])+'_'+Math.max(e[0],e[1]);
+    if (drawn[key]) return;
+    drawn[key] = true;
+    var a = graph.nodes[e[0]], b = graph.nodes[e[1]];
+    var ax=a.x*W, ay=a.y*H, bx=b.x*W, by=b.y*H;
+    var isPath = stepData && stepData.prev[e[1]] === e[0] && stepData.visited[e[1]];
+    var isPath2 = stepData && stepData.prev[e[0]] === e[1] && stepData.visited[e[0]];
+    var onSPT = isPath || isPath2;
+    ctx.beginPath();
+    ctx.moveTo(ax,ay); ctx.lineTo(bx,by);
+    ctx.strokeStyle = onSPT ? '#27AE60' : '#DADADA';
+    ctx.lineWidth = onSPT ? 2.5 : 1;
+    ctx.stroke();
+    // Weight
+    var mx=(ax+bx)/2, my=(ay+by)/2;
+    var dx=bx-ax,dy=by-ay,len=Math.sqrt(dx*dx+dy*dy);
+    var px=-dy/len*10, py=dx/len*10;
+    ctx.fillStyle = '#888';
+    ctx.font = Math.round(r*0.52)+'px sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(e[2], mx+px, my+py);
+  });
+
+  // Draw nodes
+  graph.nodes.forEach(function(n) {
+    var x=n.x*W, y=n.y*H;
+    var isCur = stepData && stepData.current === n.id;
+    var isVis = stepData && stepData.visited[n.id];
+    var col = isCur ? '#E74C3C' : isVis ? '#27AE60' : '#002856';
+    ctx.beginPath();
+    ctx.arc(x,y,r,0,Math.PI*2);
+    ctx.fillStyle = col; ctx.fill();
+    ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle='#fff';
+    ctx.font='bold '+Math.round(r*0.75)+'px sans-serif';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(n.label, x, y);
+    if (stepData) {
+      var dv = stepData.d[n.id];
+      ctx.fillStyle='#002856';
+      ctx.font=Math.round(r*0.58)+'px sans-serif';
+      ctx.fillText(dv===Infinity?'∞':dv, x, y-r-8);
+    }
+  });
+}
+
+function initSimulator() {
+  var canvas = document.getElementById('sim-canvas');
+  if (!canvas || canvas._simInit) return;
+  canvas._simInit = true;
+
+  var newBtn = document.getElementById('sim-new');
+  var runBtn = document.getElementById('sim-run');
+  var stepBtn = document.getElementById('sim-step-btn');
+  var srcSel = document.getElementById('sim-src');
+  var speedSel = document.getElementById('sim-speed');
+  var statusEl = document.getElementById('sim-status');
+
+  function newGraph() {
+    if (simAnimTimer) { clearTimeout(simAnimTimer); simAnimTimer = null; }
+    var seed = Date.now() & 0xFFFF;
+    var graph = generateSimGraph(seed);
+    simState = {graph: graph, steps: null, stepIdx: 0, running: false};
+    // Populate source selector
+    if (srcSel) {
+      srcSel.innerHTML = '';
+      graph.nodes.forEach(function(n) {
+        var opt = document.createElement('option');
+        opt.value = n.id; opt.textContent = n.label;
+        srcSel.appendChild(opt);
+      });
+    }
+    simDraw(graph, null);
+    if (statusEl) statusEl.textContent = 'Listo';
+  }
+
+  function runDijkstra() {
+    if (!simState) return;
+    if (simAnimTimer) { clearTimeout(simAnimTimer); simAnimTimer = null; }
+    var src = srcSel ? parseInt(srcSel.value) : 0;
+    simState.steps = simRunDijkstra(simState.graph, src);
+    simState.stepIdx = 0;
+    simState.running = true;
+    var delay = speedSel ? parseInt(speedSel.value) : 300;
+    function tick() {
+      if (!simState || !simState.running || simState.stepIdx >= simState.steps.length) {
+        if (simState) simState.running = false;
+        if (statusEl) statusEl.textContent = 'Completado';
+        return;
+      }
+      var sd = simState.steps[simState.stepIdx];
+      simDraw(simState.graph, sd);
+      if (statusEl && sd.current >= 0) {
+        statusEl.textContent = 'Procesando ' + simState.graph.nodes[sd.current].label;
+      }
+      simState.stepIdx++;
+      simAnimTimer = setTimeout(tick, delay);
+    }
+    tick();
+  }
+
+  function stepOnce() {
+    if (!simState) return;
+    if (!simState.steps) {
+      var src = srcSel ? parseInt(srcSel.value) : 0;
+      simState.steps = simRunDijkstra(simState.graph, src);
+      simState.stepIdx = 0;
+    }
+    if (simState.stepIdx >= simState.steps.length) {
+      if (statusEl) statusEl.textContent = 'Completado';
+      return;
+    }
+    var sd = simState.steps[simState.stepIdx];
+    simDraw(simState.graph, sd);
+    if (statusEl && sd.current >= 0) {
+      statusEl.textContent = 'Procesando ' + simState.graph.nodes[sd.current].label + ' (paso '+(simState.stepIdx+1)+')';
+    }
+    simState.stepIdx++;
+  }
+
+  if (newBtn) newBtn.onclick = newGraph;
+  if (runBtn) runBtn.onclick = runDijkstra;
+  if (stepBtn) stepBtn.onclick = stepOnce;
+
+  newGraph();
+}
+
+// ============================================================
+// === QUIZ (slides 12-15) ===
+// ============================================================
+var quizScores = [0, 0, 0, 0];
+var quizAnswered = [false, false, false, false];
+
+var quizData = [
+  {
+    correct: 1,
+    fb: 'La invariante de Dijkstra es que al extraer un nodo u con la distancia mínima d[u], esa distancia ya es la definitiva — ningún camino futuro puede mejorarla, porque todos los pesos son no negativos.'
+  },
+  {
+    correct: 2,
+    fb: 'Con heap binario: V extracciones de mínimo (O(V log V)) + E operaciones DecreaseKey (O(E log V)) = O((V+E) log V). Para grafos dispersos esto es muy eficiente.'
+  },
+  {
+    correct: 2,
+    fb: 'Camino A→C→B: 2+1=3. Camino directo A→B: 4. Dijkstra primero extrae A (d=0), relaja B(4) y C(2). Luego extrae C (d=2), relaja B con 2+1=3 < 4 → d[B]=3. Respuesta: 3.'
+  },
+  {
+    correct: 1,
+    fb: 'La invariante de Dijkstra garantiza que al marcar un nodo como "definitivo" (extraído de la cola), su distancia es la mínima. Con pesos negativos, un camino futuro podría dar una distancia menor, violando esta invariante.'
+  }
+];
+
+function quizAnswer(qIdx, chosen, slideQuizNum) {
+  if (quizAnswered[qIdx]) return;
+  quizAnswered[qIdx] = true;
+  var correct = quizData[qIdx].correct;
+  if (chosen === correct) quizScores[qIdx] = 1;
+  // Update all score displays
+  for (var i = 0; i <= 3; i++) {
+    var el = document.getElementById('quiz-score-' + i);
+    if (el) el.textContent = quizScores.reduce(function(a,b){return a+b;}, 0);
+  }
+  updateQuizProgress();
+  // Style buttons
+  var opts = document.getElementById('quiz-opts-' + qIdx);
+  if (opts) {
+    var btns = opts.querySelectorAll('.quiz-opt');
+    btns.forEach(function(b, i) {
+      if (i === correct) b.className = 'quiz-opt correct';
+      else if (i === chosen && chosen !== correct) b.className = 'quiz-opt wrong';
+      b.disabled = true;
+    });
+  }
+  // Feedback
+  var fb = document.getElementById('quiz-fb-' + qIdx);
+  if (fb) {
+    fb.textContent = (chosen === correct ? '✓ Correcto! ' : '✗ Incorrecto. ') + quizData[qIdx].fb;
+    fb.className = 'quiz-feedback show ' + (chosen === correct ? 'ok' : 'bad');
+  }
+  // Final result on last quiz
+  if (qIdx === 3) {
+    setTimeout(function() {
+      var fr = document.getElementById('quiz-final-result');
+      if (fr) {
+        var total_score = quizScores.reduce(function(a,b){return a+b;}, 0);
+        fr.style.display = 'block';
+        fr.style.color = total_score === 4 ? '#27AE60' : total_score >= 3 ? '#D4A520' : '#A51008';
+        fr.textContent = 'Puntaje final: ' + total_score + '/4 — ' +
+          (total_score===4?'¡Excelente! Dominas Dijkstra.':total_score>=3?'¡Muy bien! Repasa los detalles.':'Sigue estudiando — revisa los conceptos.');
+      }
+    }, 400);
+  }
+}
+
+function updateQuizProgress() {
+  for (var slide = 0; slide < 4; slide++) {
+    var prog = document.getElementById('qprog-' + slide);
+    if (!prog) continue;
+    var dots = prog.querySelectorAll('.qp-dot');
+    dots.forEach(function(dot, di) {
+      dot.className = 'qp-dot';
+      if (di === slide) {
+        dot.classList.add('current');
+      } else if (quizAnswered[di]) {
+        dot.classList.add(quizScores[di] ? 'ok' : 'fail');
+      }
+    });
+  }
+}
+
+function initQuizSlide(qIdx) {
+  updateQuizProgress();
+  if (!quizAnswered[qIdx]) return;
+  var fb = document.getElementById('quiz-fb-' + qIdx);
+  var opts = document.getElementById('quiz-opts-' + qIdx);
+  if (!fb || !opts) return;
+  var correct = quizData[qIdx].correct;
+  var btns = opts.querySelectorAll('.quiz-opt');
+  btns.forEach(function(b, i) {
+    if (i === correct) b.className = 'quiz-opt correct';
+    b.disabled = true;
+  });
+  fb.className = 'quiz-feedback show ' + (quizScores[qIdx] ? 'ok' : 'bad');
+}
+
+// === RESIZE ===
+function resize() {
+  var isFS = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  var vw = window.innerWidth;
+  var vh = isFS ? window.innerHeight : window.innerHeight - 54 - 38;
+  var ratio = 16/9;
+  var w, h;
+  if (isFS) {
+    if (vw / vh > ratio) { h = vh; w = h * ratio; }
+    else { w = vw; h = w / ratio; }
+  } else {
+    if (vw / vh > ratio) { h = vh - 40; w = h * ratio; }
+    else { w = vw - 80; h = w / ratio; }
+  }
+  w = Math.max(640, Math.min(w, 1600));
+  h = w / ratio;
+  wrap.style.width = w + 'px';
+  wrap.style.height = h + 'px';
+  document.documentElement.style.setProperty('--sw', w + 'px');
+  var simCanvas = document.getElementById('sim-canvas');
+  if (simCanvas) simCanvas.style.height = Math.round(h * 0.60) + 'px';
+  var dijkCanvas = document.getElementById('dijk-canvas');
+  if (dijkCanvas) dijkCanvas.style.height = Math.round(h * 0.60) + 'px';
+  if (simState && simState.graph) simDraw(simState.graph, simState.steps && simState.steps[simState.stepIdx-1] ? simState.steps[simState.stepIdx-1] : null);
+  if (dijkState) { dijkDraw(); }
+}
+
+// === NAVIGATION ===
+document.getElementById('nav-prev').onclick = function() { show(cur-1); };
+document.getElementById('nav-next').onclick = function() { show(cur+1); };
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    var el = wrap;
+    if (el.requestFullscreen) el.requestFullscreen();
+    else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen();
+    else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+  }
+}
+document.addEventListener('fullscreenchange', function() { setTimeout(resize, 80); });
+document.addEventListener('webkitfullscreenchange', function() { setTimeout(resize, 80); });
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); show(cur+1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur-1); }
+  if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+});
+document.getElementById('btn-fs').onclick = toggleFullscreen;
+document.getElementById('progress-track').onclick = function(e) {
+  var rect = this.getBoundingClientRect();
+  var frac = (e.clientX - rect.left) / rect.width;
+  show(Math.round(frac * (total-1)));
+};
+
+// === SPLASH HIDE ===
+var hint = document.getElementById('hint');
+function hideHint() { hint.classList.add('hide'); }
+document.addEventListener('keydown', function(e) { if(!hint.classList.contains('hide')) hideHint(); });
+document.getElementById('progress-track').addEventListener('click', hideHint);
+document.getElementById('nav-next').addEventListener('click', hideHint);
+document.getElementById('nav-prev').addEventListener('click', hideHint);
+setTimeout(hideHint, 3500);
+
+// === INIT ===
+window.addEventListener('resize', resize);
+resize();
+updateUI();
+onSlideActivated(0);
+</script>
+<script type="module" src="./Algoritmo de Dijkstra — Redes Complejas — Universidad de Cuenca_files/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;dd1f61ed6de0423fa28b1c632c69e936&quot;,&quot;r&quot;:1}" crossorigin="anonymous"></script>
+
+
+</body></html>

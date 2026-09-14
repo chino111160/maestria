@@ -1,0 +1,92 @@
+{
+  "caso1": {
+    "sin_pca": {
+      "Silhouette": 0.4083,
+      "Davies_Bouldin": 0.7447,
+      "Calinski_Harabasz": 4833.2,
+      "ARI": 0.2833,
+      "NMI": 0.5023,
+      "WCSS": 1629.77
+    },
+    "con_pca": {
+      "Silhouette": 0.416,
+      "Davies_Bouldin": 0.7277,
+      "Calinski_Harabasz": 5151.3,
+      "ARI": 0.2836,
+      "NMI": 0.5027,
+      "WCSS": 1526.83
+    },
+    "var_exp_pca": [
+      0.7069,
+      0.2832
+    ]
+  },
+  "caso2": {
+    "sin_pca": {
+      "Silhouette": 0.3111,
+      "Davies_Bouldin": 1.1573,
+      "Calinski_Harabasz": 294.81,
+      "ARI": 0.5415,
+      "NMI": 0.7293,
+      "WCSS": 2048.79
+    },
+    "con_pca": {
+      "Silhouette": 0.6326,
+      "Davies_Bouldin": 0.4492,
+      "Calinski_Harabasz": 1570.47,
+      "ARI": 0.5415,
+      "NMI": 0.7293,
+      "WCSS": 380.78
+    },
+    "var_exp_pca": [
+      0.7227,
+      0.0792
+    ]
+  },
+  "caso3": {
+    "sin_pca": {
+      "Silhouette": 0.3396,
+      "Davies_Bouldin": 1.2294,
+      "Calinski_Harabasz": 6089.68,
+      "ARI": 0.5677,
+      "NMI": 0.6749,
+      "WCSS": 2611.77
+    },
+    "con_pca": {
+      "Silhouette": 0.4069,
+      "Davies_Bouldin": 0.8795,
+      "Calinski_Harabasz": 10799.4,
+      "ARI": 0.6724,
+      "NMI": 0.7418,
+      "WCSS": 1465.58
+    },
+    "var_exp_pca": [
+      0.8798,
+      0.0563
+    ]
+  },
+  "caso4": {
+    "sin_pca": {
+      "Silhouette": 0.1266,
+      "Davies_Bouldin": 1.7152,
+      "Calinski_Harabasz": 5670.22,
+      "ARI": 0.3001,
+      "NMI": 0.6518,
+      "WCSS": 2765.9
+    },
+    "con_pca": {
+      "Silhouette": 0.3238,
+      "Davies_Bouldin": 0.8815,
+      "Calinski_Harabasz": 82260.45,
+      "ARI": 0.2136,
+      "NMI": 0.6283,
+      "WCSS": 183.34
+    },
+    "var_exp_pca": [
+      0.55,
+      0.3804
+    ],
+    "k_final": 50,
+    "sil_k50": 0.1266
+  }
+}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="420">
+  <style>
+    .title { font: bold 18px sans-serif; }
+    .label { font: 12px sans-serif; }
+    .axis { stroke: #333; stroke-width: 1; }
+    .bar { fill: #4CAF50; }
+    .barZ { fill: #2196F3; }
+  </style>
+  <text x="20" y="24" class="title">Resultados del modelo</text>
+
+  <!-- Top chart: variables x1..x4 (escala 0..1) -->
+  <g transform="translate(40,40)">
+    <text x="0" y="0" class="label">Variables (escala 0-1)</text>
+    <!-- axis -->
+    <line x1="0" y1="10" x2="600" y2="10" class="axis" />
+    <!-- bars -->
+    <!-- values: x1=1, x2=1, x3=0, x4=0 -->
+    <!-- map y: 1 -> height 120, 0 -> 0 -->
+    <g transform="translate(0,20)">
+      <rect x="40" y="0" width="80" height="120" class="bar" />
+      <rect x="160" y="0" width="80" height="120" class="bar" />
+      <rect x="280" y="120" width="80" height="0" class="bar" />
+      <rect x="400" y="120" width="80" height="0" class="bar" />
+
+      <text x="80" y="140" class="label">x1</text>
+      <text x="200" y="140" class="label">x2</text>
+      <text x="320" y="140" class="label">x3</text>
+      <text x="440" y="140" class="label">x4</text>
+
+      <text x="540" y="60" class="label">1.0</text>
+    </g>
+  </g>
+
+  <!-- Bottom chart: Z (escala 0..14) -->
+  <g transform="translate(40,220)">
+    <text x="0" y="0" class="label">Valor objetivo Z (escala 0-14)</text>
+    <line x1="0" y1="10" x2="600" y2="10" class="axis" />
+    <g transform="translate(0,20)">
+      <!-- Z = 14 -> height 160 -->
+      <rect x="260" y="0" width="120" height="160" class="barZ" />
+      <text x="310" y="180" class="label">Z = 14.0</text>
+    </g>
+  </g>
+</svg>

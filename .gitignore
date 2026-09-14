@@ -1,0 +1,27 @@
+# Vendored / generado — nunca versionar
+.venv/
+node_modules/
+__pycache__/
+graphify-out/
+__MACOSX/
+.DS_Store
+
+# Material pesado de curso (PDF/PPTX/video) — se queda solo local
+*.pdf
+*.pptx
+*.ppt
+*.doc
+*.docx
+*.mp4
+*.mp3
+*.avi
+*.mov
+*.wav
+*.m4a
+
+# Archivos comprimidos de descarga (labs, datasets empaquetados)
+*.zip
+
+# Datasets crudos grandes descargados para proyectos de curso — no versionar
+# (quedan solo locales; regenerar/descargar según el README de cada proyecto)
+M5 Redes Complejas/iot_23_datasets_small/

@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<!-- saved from url=(0133)https://e8d5bb5a-358f-4c8f-ac7d-9571b73079da.frame.claudeusercontent.com/_f/1788906352-d267/?__frame_v=manifest.3c02a3bacf35f1ad.json -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><!-- frame-runtime --><script>window.__FRAME_PREAMBLE={"v":1,"capabilities":{"artifact":"artifact.B_zN8nKT.js","assets":"assets.8Gk803W0.js","comments":"comments.hEoja5zd.js","db":"db.DoKNwgX8.js","downloads":"downloads.th1YuAIk.js","embed":"embed.eqL6deQM.js","endpoints":"endpoints.CooJFPzL.js","mcp":"mcp.ucFnBqWT.js","network":"network.B5UA9Su4.js","permissions":"permissions.BNySkLV5.js","room":"room.Dc3WDo3b.js","sample":"sample.C2869FGz.js","self":"artifact.B_zN8nKT.js","user":"user.BpKav-Rf.js"},"transforms":"_transforms.-IAc0qoT.js","comments":"_comments.CZkcrrUD.js","translate":"_translate.5HCW4BJh.js","ldx":"_ldx.DycbNc-Q.js"}</script><script>(function(){"use strict";var fe=["light","dark","system"],de=/^[A-Za-z0-9_-]{1,64}$/,te=/^[a-zA-Z_:][a-zA-Z0-9_:.-]{0,127}$/,pe=new Set(["class","hidden","value","checked","style","title","alt","placeholder","lang","dir","role","tabindex","disabled","readonly","contenteditable","open","colspan","rowspan"]);function me(e){const t=e.toLowerCase();return t.startsWith("data-")||t.startsWith("aria-")||pe.has(t)}var $e="http://www.w3.org/1999/xhtml",he="http://www.w3.org/2000/svg",_e=new Set(["script","style","iframe","noscript","noframes","noembed","xmp","plaintext","template","title","textarea","object","embed"]),ve=new Set(["script","style"]);function ye(e){const t=e.localName.toLowerCase();return e.namespaceURI==="http://www.w3.org/1999/xhtml"?!_e.has(t):e.namespaceURI===he?!ve.has(t):!1}function x(e,t){return e===t||(e===160||e===32)&&(t===160||t===32)}function we(e,t){const r=e.length,n=t.length;let a=0;for(;a<r&&a<n&&x(e.charCodeAt(a),t.charCodeAt(a));)a++;let o=0;for(;o<r-a&&o<n-a&&x(e.charCodeAt(r-1-o),t.charCodeAt(n-1-o));)o++;return{p:a,s:o}}function Ee(e,t){const r=e.firstChild;if(e.childNodes.length!==1||r===null||r.nodeType!==Node.TEXT_NODE){e.textContent=t;return}const n=r.data,a=n.length,o=t.length,{p:c,s:i}=we(n,t);c===a&&i===0&&a===o||r.replaceData(c,a-c-i,t.slice(c,o-i));const m=r.data,f=e.ownerDocument.getSelection?.()??null,y=f!==null&&f.rangeCount>0&&(f.anchorNode===r||f.focusNode===r)?{anchor:f.anchorNode,anchorOffset:f.anchorOffset,focus:f.focusNode,focusOffset:f.focusOffset}:null;let d=-1,E=-1;for(let v=0;v<m.length&&v<t.length;v++){const A=m.charCodeAt(v),k=t.charCodeAt(v);A!==k&&x(A,k)&&(d<0&&(d=v),E=v)}const b=d>=0;if(b&&r.replaceData(d,E-d+1,t.slice(d,E+1)),b&&y!==null&&y.anchor!==null&&y.focus!==null)try{f.setBaseAndExtent(y.anchor,y.anchorOffset,y.focus,y.focusOffset)}catch{}}var be=new Set(["html","head","body","frameset"]);function ge(e){return e.namespaceURI==="http://www.w3.org/1999/xhtml"&&be.has(e.localName)}function Ae(e){if(e===null||typeof e!="object")return!1;const t=e;if(typeof t.target!="string"||!de.test(t.target)||t.text!==void 0&&typeof t.text!="string")return!1;if(t.attrsSet!==void 0){if(t.attrsSet===null||typeof t.attrsSet!="object")return!1;for(const[r,n]of Object.entries(t.attrsSet))if(!te.test(r)||typeof n!="string")return!1}if(t.attrsRemoved!==void 0){if(!Array.isArray(t.attrsRemoved))return!1;for(const r of t.attrsRemoved)if(typeof r!="string"||!te.test(r))return!1}return!0}function Le(e,t){if(e===null||typeof e!="object")return!1;const{seq:r,elements:n}=e;if(typeof r!="number"||!Number.isSafeInteger(r)||!Array.isArray(n)||n.length===0||n.length>64)return!1;for(let a=0;a<n.length;a++)if(!t(n[a]))return!1;return!0}function Te(e){return e===null||typeof e!="object"?!1:Le(e.__frame_patch,Ae)}function Se(e){if(e===null||typeof e!="object")return!1;const t=e.__frame_init;return t!==null&&typeof t=="object"}function Re(e){return e!==null&&typeof e=="object"&&e.__frame_size_poke===!0}function ke(e){if(e===null||typeof e!="object")return!1;const t=e.__frame_theme;if(t===null||typeof t!="object")return!1;const r=t.theme;return typeof r=="string"&&fe.includes(r)}var O=/^[\w.-]+\.js$/;function Pe(e,t,r){return r?"inert":typeof t=="string"&&O.test(t)?e?[t]:"inert":e?"inert":"framed"}var Ye="frame_ldx_runtime",Oe="frame_ldx_build",Ge="script#an-form";function Ce(){return{post(e,t){parent.postMessage(e,t)},on(e){const t=r=>{r.source===parent&&e(r.data,r.origin,r.isTrusted)};return addEventListener("message",t),()=>removeEventListener("message",t)}}}function Me(){return{post:()=>{},on:()=>()=>{}}}var F="__frame_scroll",je=150,Ne=310,De=160,Be=3e4;function Ie(){let e=0,t=!1,r=!1,n=!1,a=0,o=null;const c=u=>{try{sessionStorage.setItem(F,JSON.stringify({y:u}))}catch{}},i=()=>{if(clearTimeout(e),o===null)return;const u=o;o=null,c(u)},m=()=>{if(t){t=!1;return}r=!0,o=scrollY,clearTimeout(e),e=setTimeout(i,je)};try{addEventListener("scroll",m,{passive:!0}),addEventListener("pagehide",i)}catch{}const f=()=>{let u;try{u=sessionStorage.getItem(F)}catch{return null}if(u===null)return null;let g;try{g=JSON.parse(u)}catch{g=null}const w=g?.y;if(!(typeof w=="number"&&Number.isFinite(w)&&w>=0)){try{sessionStorage.removeItem(F)}catch{}return null}return w};let y=!1;const d=u=>{try{const g=scrollY;scrollTo({top:u,left:0,behavior:"instant"}),a=u,n=!0,clearTimeout(e),o=null,c(u);const w=scrollY;w!==g&&(t=!0),w!==u&&!y&&(y=!0,addEventListener("load",()=>{try{if(scrollY===w){const M=f();d(M!==null?M:a)}}catch{}},{once:!0}))}catch{}},E=()=>{try{return!!location.hash}catch{return!0}};let b=!1;const v=()=>{try{if(b||innerWidth>Ne||innerHeight>De)return;b=!0;const u=Date.now(),g=()=>{try{removeEventListener("resize",g)}catch{}if(Date.now()-u>Be||r||E())return;const w=f();d(w!==null?w:a)};addEventListener("resize",g)}catch{}};let A=!1,k=!1;return{restore(){if(A||(A=!0,E()))return;const u=f();u!==null&&(d(u),v())},promoted(){if(k||(k=!0,E()))return;const u=f();u!==null?(d(u),v()):n&&d(a)}}}function Ue(e,t,r,n){let a=null;try{a=window.trustedTypes?.createPolicy("frame-runtime",{createScriptURL:m=>m})??null}catch{}const o=window.Worker,c=o?.prototype,i=Object.freeze({Worker:o,workerOn:c?.addEventListener,workerPost:c?.postMessage,workerTerminate:c?.terminate,fetch:window.fetch.bind(window),preventDefault:Event.prototype.preventDefault,policy:a,origins:t});r(e).then(m=>m?.bootTopLevel?m.bootTopLevel(i,n):n.settle()).catch(()=>n.settle())}var Ve="modulepreload",Ze=function(e){return"/"+e},Je={},xe=function(t,r,n){let a=Promise.resolve();function o(c){const i=new Event("vite:preloadError",{cancelable:!0});if(i.payload=c,window.dispatchEvent(i),!i.defaultPrevented)throw c}return a.then(c=>{for(const i of c||[])i.status==="rejected"&&o(i.reason);return t().catch(o)})},Fe=window===top,re=Object.getOwnPropertyDescriptor(window,"claude"),j=Pe(Fe,window.__FRAME_PREAMBLE?.topLevel,re?.writable===!1),H=typeof j=="object"&&j[0],_=H?Me():Ce();(function(){const e=Object.defineProperty,t=globalThis,r=["RTCPeerConnection","webkitRTCPeerConnection","RTCDataChannel","RTCIceCandidate","RTCSessionDescription","RTCRtpSender","RTCRtpReceiver"];let n=0;for(let a=0;a<r.length;a++){const o=r[a];try{e(t,o,{value:void 0,writable:!1,configurable:!1})}catch{try{delete t[o]}catch{}try{e(t,o,{value:void 0,writable:!1,configurable:!0})}catch{}}typeof t[o]=="function"&&n++}if(n&&j==="framed")try{_.post({__frame_rtc_lockdown_failed:n},"*")}catch{}})();var He=1e4,ze=2e3,We=2e3,ne=Object.freeze([...window.__FRAME_PREAMBLE?.origins??["https://claude.ai","https://preview.claude.ai"]]);function oe(e){for(const t of ne)if(t.endsWith(":*"))try{const r=new URL(e);if(`${r.protocol}//${r.hostname}:*`===t)return!0}catch{}else if(e===t)return!0;return!1}var N=Object.freeze({...window.__FRAME_PREAMBLE?.capabilities}),z=window.__FRAME_PREAMBLE?.transforms,W=window.__FRAME_PREAMBLE?.comments,q=window.__FRAME_PREAMBLE?.translate,K=window.__FRAME_PREAMBLE?.ldx;function C(e){return xe(()=>import("/_runtime/"+e),void 0)}function se(e,t){return{contract:e.contract,changes:new Set(e.changes??[]),flags:new Set(e.flags??[]),capabilities:e.capabilities??{},capBudgets:e.capBudgets??{},transforms:new Map,shellOrigin:t,mount:Y,hooks:B,pipe:()=>({wrap:(r,n)=>(...a)=>{try{return n(...a)}catch(o){return Promise.reject(o)}}})}}var D=null,S=null;function ae(e,t,r){try{Object.defineProperty(e,t,{value:r,writable:!1,configurable:!1,enumerable:!0})}catch{try{Object.defineProperty(e,t,{value:r,writable:!1,configurable:!0,enumerable:!0})}catch{}}}var X=!1,B={editBefore:null,edit:null};function qe(e,t,r=!1){const n=[];let a;if(r)try{B.editBefore?.(e)}catch{}for(const o of e.elements){const c=document.querySelector(`[data-id="${o.target}"]`);if(!c){a=o.target;break}if([...Object.keys(o.attrsSet??{}),...o.attrsRemoved??[]].some(i=>!me(i))){a=o.target;break}if(o.text!==void 0&&(!ye(c)||ge(c))){a=o.target;break}for(const[i,m]of Object.entries(o.attrsSet??{}))if(!ce(c,i)){try{c.setAttribute(i,m)}catch{}ie(c,i,m)}for(const i of o.attrsRemoved??[])ce(c,i)||(c.removeAttribute(i),ie(c,i,null));typeof o.text=="string"&&Ee(c,o.text),n.push(o.target)}if(r)try{B.edit?.(e.seq,n,a)}catch{}if(a!==void 0){_.post({__frame_patch_miss:{seq:e.seq}},t);return}try{document.dispatchEvent(new CustomEvent("claude:edit",{detail:{seq:e.seq,targets:n}}))}catch{}}function ie(e,t,r){if(!(e instanceof HTMLInputElement))return;const n=t.toLowerCase();n==="checked"?e.checked=r!==null:n==="value"&&e.type!=="file"&&(e.value=r??"")}function ce(e,t){const r=t.toLowerCase(),n=e;return r==="data-id"||(r==="value"||r==="checked")&&(n.__artifactSecret===!0||/^(password|hidden|file)$/.test(n.type??"")||/(^|\s)(cc-|one-time-code|current-password|new-password)/i.test(`${e.getAttribute("autocomplete")??""} ${n.autocomplete??""}`))}function le(e){const t=document.documentElement;e==="light"||e==="dark"?(t.dataset.theme=e,t.style.colorScheme=e,X=!0):X&&(delete t.dataset.theme,t.style.colorScheme="",X=!1)}var I=new Map;function Ke(){let e;const t={u:new Promise(r=>{e=r}),r:r=>{t.done=!0,e(r)},done:!1,nulled:!1};return t}function $(){for(const e of I.values())e.done||(e.nulled=!0,e.r(null))}var Xe=Object.freeze(Object.assign(Object.create(null),{call:Function.prototype.call,apply:Function.prototype.apply,bind:Function.prototype.bind})),Y=(e,t)=>{const r=I.get(e);if(!r||r.done){r?.nulled&&S&&_.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:e}},S);return}const n=typeof t=="function"?Object.setPrototypeOf(t,Xe):Object.assign(Object.create(null),t);typeof n.then=="function"&&delete n.then,r.r(Object.freeze(n))};function ue(){const e=re?.value??{};ae(window,"claude",e);for(const t of Object.keys(N)){if(e[t]!==void 0){ae(e,t,e[t]);continue}I.set(t,Ke())}if(e.use===void 0){const t=r=>{if(typeof r!="string"||!Object.hasOwn(N,r))return Promise.resolve(null);const n=I.get(r);return n?n.u:Promise.resolve(e[r]??null)};try{Object.defineProperty(e,"use",{value:t,writable:!0,configurable:!0,enumerable:!1})}catch{}}}if(j==="framed"){const e=z&&O.test(z)?C(z).catch(()=>{}):Promise.resolve(void 0),t=s=>{if(s.type==="auxclick"&&s.button!==1)return;const h=s.target,p=h&&h.closest?h.closest("a[href],area[href]"):null;if(!p)return;const P=p.getAttribute("href");if(!P)return;let L;try{L=new URL(P,document.baseURI)}catch{return}if((L.protocol==="http:"||L.protocol==="https:")&&L.origin!==location.origin){s.preventDefault();const R=(p.getAttribute("target")??"").toLowerCase(),T=s.type==="auxclick"||s.metaKey||s.ctrlKey||s.shiftKey||s.altKey||!["","_self","_top","_parent"].includes(R);_.post({__frame_nav:!0,url:L.href,newTab:T},"*")}};addEventListener("click",t,!0),addEventListener("auxclick",t,!0);const r={},n=s=>{s.isTrusted&&(r.pointer=!0)},a=s=>{s.isTrusted&&(r.click=!0)};addEventListener("pointermove",n,{capture:!0,passive:!0}),addEventListener("click",a,{capture:!0,passive:!0});const o={cb:null};addEventListener("keydown",s=>o.cb?.(s),!0),e.then(s=>s?.installEscapeForward?.(o,h=>{S&&_.post(h,S)})),e.then(s=>{s?.wireNav&&(s.wireNav(),removeEventListener("click",t,!0),removeEventListener("auxclick",t,!0),removeEventListener("pointermove",n,!0),removeEventListener("click",a,!0),s.wireEngagement?.(r))});let c=null;try{c=Ie()}catch{}ue();let i=null,m=null,f=0;const y=_.on((s,h)=>{oe(h)&&Se(s)&&(i=s.__frame_init,S=h,y(),clearTimeout(f),m?.())});_.post({__frame_connect:!0},"*");const d=setTimeout,E=clearTimeout;let b=0;const v=()=>{try{_.post({__frame_alive:!0},"*")}catch{}b=d(v,ze)},A=()=>E(b);v(),addEventListener("load",A,{once:!0});const k=new Promise(s=>{m=s,f=setTimeout(()=>{y(),s()},He)}),u=document.readyState==="loading"?new Promise(s=>document.addEventListener("DOMContentLoaded",()=>s(),{once:!0})):Promise.resolve(),g=new WeakSet;addEventListener("error",s=>{s.target&&g.add(s.target)},!0);const w=()=>{let s=[];try{s=[...document.querySelectorAll("link[rel~=stylesheet]:not([rel~=alternate])")].filter(p=>!p.sheet&&!p.disabled&&!g.has(p)&&p.getAttribute("href")&&URL.canParse(p.href)&&(!p.media||matchMedia(p.media).matches))}catch{}let h=s.length;return h===0?Promise.resolve():new Promise(p=>{try{const P=d(p,We),L=()=>{--h===0&&(E(P),p())};for(const R of s)R.addEventListener("load",L,{once:!0}),R.addEventListener("error",L,{once:!0})}catch{p()}})};u.then(()=>{try{c?.restore()}catch{}});const M={cb:null};_.on((s,h)=>{if(oe(h)&&Re(s)){try{c?.promoted()}catch{}M.cb?.()}}),k.then(async()=>{if(!i||!S){$();return}le(i.theme);const s=S;let h=!1,p=!1;_.on((l,Z,U)=>{if(Z!==s)return;ke(l)&&le(l.__frame_theme.theme),Te(l)&&qe(l.__frame_patch,s,U);const J=l?.__fc_mode;J&&typeof J=="object"&&!h&&W&&O.test(W)&&(h=!0,C(W).then(ee=>ee.install?.(s,J.on===!0)).catch(()=>{}));const Q=l?.__ft_cmd;Q&&typeof Q=="object"&&!p&&q&&O.test(q)&&(p=!0,C(q).then(ee=>ee.install?.(s,Q)).catch(()=>{}))});const P=Object.keys(i.capabilities??{}).filter(l=>Object.hasOwn(N,l)).map(l=>[l,N[l]]).filter(l=>typeof l[1]=="string"&&O.test(l[1])),L=await Promise.allSettled(P.map(([,l])=>C(l))),R=await e,T=S;if(R?.buildBoot||_.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:"_transforms"}},T),R?.buildBoot)try{D=R.buildBoot(i,R.TRANSFORMS??{},{shellOrigin:T,mount:Y,hooks:B},l=>_.post({__frame_cap_telemetry:l},T))}catch{_.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:"_transforms"}},T),D=se(i,T)}else D=se(i,T);const G=l=>_.post({__frame_cap_telemetry:{kind:"cap-load-error",cap:l}},T),V=D;L.forEach((l,Z)=>{const U=P[Z][0];if(l.status!=="fulfilled"){G(U);return}try{l.value?.install?.(V)}catch{G(U)}}),$(),await u,await w(),A(),_.post({__frame_ready:!0},S),e.then(l=>l?.installSizeReporter?.(T,M)),V.flags.has("frame_ldx_runtime")&&K&&O.test(K)&&document.querySelector("script#an-form")&&C(K).then(l=>l?.boot?.({shellOrigin:s,build:V.flags.has(Oe)})).catch(()=>!1).then(l=>{l!==!0&&G("_ldx")})})}else H&&(ue(),Ue(H,ne,C,{settle:$,mount:Y}))})();</script><!-- /frame-runtime --><meta name="viewport" content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style></head><body>
+<title>Calendario Modelado e Identificación</title>
+
+<link rel="stylesheet" href="./css2">
+<style>
+  :root{
+    --bg:#eef0f4;
+    --surface:#ffffff;
+    --surface-2:#f5f6fa;
+    --ink:#182234;
+    --ink-soft:#525b6e;
+    --ink-faint:#838ba0;
+    --line:#dadfe8;
+    --line-soft:#e7eaf1;
+    --accent:#2f5aa3;
+    --accent-soft:#e4ecf9;
+    --accent-ink:#1e3f7a;
+    --accent2:#b8742f;
+    --accent2-soft:#f6ead8;
+    --accent2-ink:#8a561e;
+    --eval:#3f7d6a;
+    --eval-soft:#e1efe9;
+    --eval-ink:#2c5c4d;
+    --shadow: 0 1px 2px rgba(24,34,52,.06), 0 8px 24px -12px rgba(24,34,52,.12);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12161f;
+      --surface:#181d29;
+      --surface-2:#1e2432;
+      --ink:#e9ebf1;
+      --ink-soft:#aab1c2;
+      --ink-faint:#7b8296;
+      --line:#2b3242;
+      --line-soft:#252b3a;
+      --accent:#7ea3dd;
+      --accent-soft:#1e2c45;
+      --accent-ink:#bcd2f2;
+      --accent2:#e3a768;
+      --accent2-soft:#3a2c1a;
+      --accent2-ink:#f0c691;
+      --eval:#6fc0a8;
+      --eval-soft:#1a3229;
+      --eval-ink:#a4dcc7;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12161f;
+    --surface:#181d29;
+    --surface-2:#1e2432;
+    --ink:#e9ebf1;
+    --ink-soft:#aab1c2;
+    --ink-faint:#7b8296;
+    --line:#2b3242;
+    --line-soft:#252b3a;
+    --accent:#7ea3dd;
+    --accent-soft:#1e2c45;
+    --accent-ink:#bcd2f2;
+    --accent2:#e3a768;
+    --accent2-soft:#3a2c1a;
+    --accent2-ink:#f0c691;
+    --eval:#6fc0a8;
+    --eval-soft:#1a3229;
+    --eval-ink:#a4dcc7;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px -12px rgba(0,0,0,.5);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+    font-size:15px;
+    line-height:1.55;
+  }
+  .page{
+    max-width:960px;
+    margin:0 auto;
+    padding:2.75rem 1.5rem 4rem;
+  }
+  .mono{ font-family:"IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+
+  /* ---------- header ---------- */
+  header.top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:1.5rem;
+    border-bottom:1px solid var(--line);
+    padding-bottom:1.5rem;
+    margin-bottom:1.75rem;
+  }
+  .eyebrow{
+    font-family:"IBM Plex Mono", monospace;
+    font-size:.72rem;
+    letter-spacing:.11em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 .6rem;
+  }
+  h1{
+    font-family:"Fraunces", Georgia, serif;
+    font-weight:560;
+    font-size:2.15rem;
+    line-height:1.08;
+    margin:0 0 .4rem;
+    text-wrap:balance;
+    color:var(--ink);
+  }
+  .subtitle{
+    color:var(--ink-soft);
+    font-size:.98rem;
+    margin:0;
+  }
+  .instructor{
+    text-align:right;
+    font-size:.82rem;
+    color:var(--ink-faint);
+    white-space:nowrap;
+  }
+  .instructor strong{ color:var(--ink-soft); font-weight:600; display:block; font-size:.86rem;}
+  .motif{ display:block; margin-bottom:.5rem; }
+  .motif path{ fill:none; stroke:var(--accent); stroke-width:1.6; }
+  .motif circle{ fill:var(--accent); }
+
+  /* ---------- stats strip ---------- */
+  .stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:1.4rem;
+  }
+  .stat{
+    background:var(--surface);
+    padding:.95rem 1.1rem;
+  }
+  .stat .n{
+    font-family:"IBM Plex Mono",monospace;
+    font-weight:600;
+    font-size:1.32rem;
+    color:var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .stat .l{
+    font-size:.72rem;
+    color:var(--ink-faint);
+    margin-top:.15rem;
+  }
+
+  /* ---------- weight bar ---------- */
+  .weights{
+    margin-bottom:2.4rem;
+  }
+  .weights .cap{
+    display:flex; justify-content:space-between; align-items:baseline;
+    font-size:.78rem; color:var(--ink-faint); margin-bottom:.45rem;
+  }
+  .bar{
+    display:flex; height:22px; border-radius:6px; overflow:hidden; border:1px solid var(--line);
+  }
+  .bar span{ display:block; height:100%; }
+  .bar .acd{ background:var(--accent); width:20%; }
+  .bar .ape{ background:var(--accent2); width:30%; }
+  .bar .aa{ background:var(--ink-faint); width:20%; opacity:.55;}
+  .bar .proj{ background:var(--eval); width:30%; }
+  .legend{
+    display:flex; flex-wrap:wrap; gap:1.1rem; margin-top:.55rem;
+    font-size:.78rem; color:var(--ink-soft);
+  }
+  .legend .sw{ display:inline-flex; align-items:center; gap:.4rem; }
+  .legend .dot{ width:9px; height:9px; border-radius:2px; display:inline-block; }
+
+  /* ---------- month strip (at a glance) ---------- */
+  .glance{
+    margin-bottom:2.6rem;
+  }
+  .glance h2{ font-size:.78rem; }
+  .months{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:.9rem;
+  }
+  .month{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:9px;
+    padding:.7rem .75rem .8rem;
+  }
+  .month .mname{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--ink-faint);
+    margin-bottom:.5rem;
+  }
+  .month .days{ display:flex; flex-wrap:wrap; gap:.32rem; }
+  .daychip{
+    width:26px; height:26px;
+    border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;
+    font-weight:600;
+  }
+  .daychip.acd{ background:var(--accent-soft); color:var(--accent-ink); }
+  .daychip.ape{ background:var(--accent2-soft); color:var(--accent2-ink); }
+
+  /* ---------- section headers ---------- */
+  .block-head{
+    display:flex; align-items:baseline; justify-content:space-between;
+    gap:1rem;
+    margin:2.4rem 0 1rem;
+    padding-bottom:.55rem;
+    border-bottom:2px solid var(--line);
+  }
+  .block-head h2{
+    font-family:"Fraunces", serif;
+    font-weight:560;
+    font-size:1.28rem;
+    margin:0;
+    color:var(--ink);
+  }
+  .block-head .meta{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.76rem;
+    color:var(--ink-faint);
+  }
+
+  /* ---------- session rows ---------- */
+  .sessions{ display:flex; flex-direction:column; gap:.6rem; }
+  .session{
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-left:3px solid var(--accent);
+    border-radius:8px;
+    padding:.85rem 1.05rem .95rem;
+    box-shadow:var(--shadow);
+  }
+  .session.ape{ border-left-color:var(--accent2); }
+  .session .row1{
+    display:flex; align-items:baseline; gap:.85rem; flex-wrap:wrap;
+    margin-bottom:.4rem;
+  }
+  .session .idx{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;
+    color:var(--ink-faint);
+    min-width:1.6em;
+  }
+  .session .when{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.83rem;
+    color:var(--ink);
+    font-weight:500;
+  }
+  .session .hrs{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;
+    color:var(--ink-faint);
+  }
+  .badge{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.68rem;
+    font-weight:600;
+    padding:.12rem .5rem;
+    border-radius:99px;
+    background:var(--accent-soft);
+    color:var(--accent-ink);
+    letter-spacing:.02em;
+  }
+  .session.ape .badge{ background:var(--accent2-soft); color:var(--accent2-ink); }
+  .session .topic{
+    color:var(--ink);
+    font-size:.92rem;
+    line-height:1.5;
+    margin:0 0 .45rem;
+  }
+  .session .foot{
+    display:flex; gap:.55rem; align-items:flex-start;
+    font-size:.8rem;
+    color:var(--ink-soft);
+    border-top:1px dashed var(--line-soft);
+    padding-top:.5rem;
+  }
+  .session .foot .tag{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.66rem;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--ink-faint);
+    white-space:nowrap;
+    padding-top:.1rem;
+  }
+  .session .deliver{
+    color:var(--eval-ink);
+    background:var(--eval-soft);
+    border-radius:5px;
+    padding:.08rem .4rem;
+    font-weight:500;
+  }
+
+  /* ---------- unit legend ---------- */
+  .units{
+    margin-top:2.6rem;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+    gap:.6rem .9rem;
+  }
+  .unit{
+    display:flex; gap:.6rem;
+    padding:.55rem 0;
+    border-top:1px solid var(--line-soft);
+    font-size:.82rem;
+  }
+  .unit .u{
+    font-family:"IBM Plex Mono",monospace;
+    font-weight:600;
+    color:var(--accent);
+    min-width:2.4em;
+  }
+  .unit .t{ color:var(--ink-soft); }
+  .unit .t b{ color:var(--ink); font-weight:600; }
+  .unit .t .ra{ display:block; font-size:.72rem; color:var(--ink-faint); margin-top:.1rem; }
+
+  .units:last-of-type{ margin-bottom:.5rem; }
+</style>
+
+<div class="page">
+
+  <header class="top">
+    <div>
+      <p class="eyebrow">Maestría en Ciencias de la Ingeniería Eléctrica — IV cohorte</p>
+      <svg class="motif" width="150" height="26" viewBox="0 0 150 26" aria-hidden="true">
+        <path d="M2 20 L2 20 L18 20 L18 8 L34 8 L34 20 L50 20 L50 4 L66 4 L66 20 L82 20 L82 12 L98 12 L98 20 L148 20"></path>
+        <circle cx="18" cy="8" r="1.6"></circle><circle cx="34" cy="20" r="1.6"></circle><circle cx="50" cy="4" r="1.6"></circle><circle cx="66" cy="20" r="1.6"></circle><circle cx="82" cy="12" r="1.6"></circle><circle cx="98" cy="20" r="1.6"></circle>
+      </svg>
+      <h1>Modelado e Identificación de Sistemas</h1>
+      <p class="subtitle">Calendario de actividades — 8 de septiembre al 1 de diciembre de 2026</p>
+    </div>
+    <div class="instructor">
+      <strong>Ing. Luis Ismael Minchala Ávila, PhD.</strong>
+      Módulo 1221 · 3,5 créditos · 168 h
+    </div>
+  </header>
+
+  <section class="stats">
+    <div class="stat"><div class="n mono">32 h</div><div class="l">ACD · 10 sesiones de clase magistral</div></div>
+    <div class="stat"><div class="n mono">16 h</div><div class="l">APE · 5 talleres / tutorías</div></div>
+    <div class="stat"><div class="n mono">120 h</div><div class="l">AA · trabajo autónomo (sin sesión)</div></div>
+    <div class="stat"><div class="n mono">15</div><div class="l">sesiones presenciales en total</div></div>
+  </section>
+
+  <section class="weights">
+    <div class="cap"><span>Ponderación de la evaluación</span><span class="mono">100 puntos</span></div>
+    <div class="bar" role="img" aria-label="ACD 20%, APE 30%, AA 20%, Proyecto final 30%">
+      <span class="acd"></span><span class="ape"></span><span class="aa"></span><span class="proj"></span>
+    </div>
+    <div class="legend">
+      <span class="sw"><span class="dot" style="background:var(--accent)"></span>ACD — 20 %</span>
+      <span class="sw"><span class="dot" style="background:var(--accent2)"></span>APE — 30 %</span>
+      <span class="sw"><span class="dot" style="background:var(--ink-faint);opacity:.55"></span>AA — 20 %</span>
+      <span class="sw"><span class="dot" style="background:var(--eval)"></span>Proyecto final (formativa) — 30 %</span>
+    </div>
+  </section>
+
+  <section class="glance">
+    <div class="block-head" style="margin-top:0;">
+      <h2>Las 15 sesiones, de un vistazo</h2>
+      <span class="meta">Ma 18h00–21h00 · Sá 08h00–12h00</span>
+    </div>
+    <div class="months">
+      <div class="month">
+        <div class="mname">Septiembre</div>
+        <div class="days">
+          <span class="daychip acd" title="Ma 8-Sep · 1.1–1.3">08</span>
+          <span class="daychip acd" title="Ma 15-Sep · 1.4, 2.1–2.2">15</span>
+          <span class="daychip acd" title="Sá 19-Sep · 2.3–2.5, 3.1">19</span>
+          <span class="daychip acd" title="Ma 22-Sep · 3.2–3.3">22</span>
+          <span class="daychip acd" title="Ma 29-Sep · 4.1–4.3">29</span>
+        </div>
+      </div>
+      <div class="month">
+        <div class="mname">Octubre</div>
+        <div class="days">
+          <span class="daychip acd" title="Ma 6-Oct · 4.3–4.5">06</span>
+          <span class="daychip acd" title="Ma 13-Oct · 5.1–5.3">13</span>
+          <span class="daychip acd" title="Sá 17-Oct · 5.4, 6.1–6.2">17</span>
+          <span class="daychip acd" title="Ma 20-Oct · 6.3, 7.1">20</span>
+          <span class="daychip acd" title="Ma 27-Oct · 7.2–7.3">27</span>
+        </div>
+      </div>
+      <div class="month">
+        <div class="mname">Noviembre</div>
+        <div class="days">
+          <span class="daychip ape" title="Ma 10-Nov · Taller APE 1">10</span>
+          <span class="daychip ape" title="Sá 14-Nov · Taller APE 2">14</span>
+          <span class="daychip ape" title="Ma 17-Nov · Taller APE 3">17</span>
+          <span class="daychip ape" title="Ma 24-Nov · Taller APE 4">24</span>
+        </div>
+      </div>
+      <div class="month">
+        <div class="mname">Diciembre</div>
+        <div class="days">
+          <span class="daychip ape" title="Ma 1-Dic · Taller APE 5 · proyecto final">01</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ACD BLOCK ============ -->
+  <div class="block-head">
+    <h2>Bloque ACD — clase magistral</h2>
+    <span class="meta">10 sesiones · 32 h · Unidades 1–7</span>
+  </div>
+  <div class="sessions">
+
+    <article class="session">
+      <div class="row1">
+        <span class="idx mono">01</span>
+        <span class="when">Mar 8 sep 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U1</span>
+      </div>
+      <p class="topic">Presentación del curso y del proyecto final · 1.1 Introducción a la identificación de sistemas · 1.2 Calidad del modelo y diseño de experimentos · 1.3 Modelos estocásticos</p>
+      <div class="foot"><span class="tag">Material</span><span>lecs/01_Intro</span></div>
+    </article>
+
+    <article class="session">
+      <div class="row1">
+        <span class="idx mono">02</span>
+        <span class="when">Mar 15 sep 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U1–U2</span>
+      </div>
+      <p class="topic">1.4 Ejemplos de aplicación (mínimos cuadrados, identificación gráfica de un sistema FOPDT) · 2.1 Señales y sistemas en tiempo discreto · 2.2 Representación en el dominio de la frecuencia</p>
+      <div class="foot"><span class="tag">Material</span><span>lecs/01_Intro (cont.) · lecs/02_LinearSys</span></div>
+    </article>
+
+    <article class="session">
+      <div class="row1">
+        <span class="idx mono">03</span>
+        <span class="when">Sáb 19 sep 2026 · 08h00–12h00</span>
+        <span class="hrs">4 h</span>
+        <span class="badge">U2–U3</span>
+      </div>
+      <p class="topic">2.3 Periodograma · 2.4 Transformada de Fourier · 2.5 Estadística fundamental de señales · 3.1 Procesos autorregresivos (AR)</p>
+      <div class="foot"><span class="tag">Material</span><span>lecs/02_LinearSys</span></div>
+    </article>
+
+    <article class="session">
+      <div class="row1">
+        <span class="idx mono">04</span>
+        <span class="when">Mar 22 sep 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U3</span>
+      </div>
+      <p class="topic">3.2 Procesos de media móvil (MA) · 3.3 Procesos mixtos autorregresivos y de media móvil (ARMA)</p>
+      <div class="foot"><span class="tag">Entrega</span><span class="deliver">Se asigna Tarea No. 1 — series temporales AR/MA</span></div>
+    </article>
+
+    <article class="session">
+      <div class="row1">
+        <span class="idx mono">05</span>
+        <span class="when">Mar 29 sep 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U4</span>
+      </div>
+      <p class="topic">4.1 Ecuaciones de Yule-Walker · 4.2 Fundamentos del modelamiento paramétrico · 4.3 Algoritmo de mínimos cuadrados (LS)</p>
+      <div class="foot"><span class="tag">Material</span><span>lecs/03_LS</span></div>
+    </article>
+
+    <article class="session">
+      <div class="row1">
+        <span class="idx mono">06</span>
+        <span class="when">Mar 6 oct 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U4</span>
+      </div>
+      <p class="topic">4.3 Mínimos cuadrados recursivos (RLS) · 4.4 Secuencias de entrada para identificación · 4.5 Validación de modelos (introducción)</p>
+      <div class="foot"><span class="tag">Entrega</span><span class="deliver">Tarea No. 1 — hasta el lun 5 oct, 23h59</span></div>
+      <div class="foot" style="border-top:none;padding-top:.15rem;"><span class="tag">Asigna</span><span>Tarea No. 2 — LS/RLS sobre <span class="mono">valve.txt</span></span></div>
+    </article>
+
+    <article class="session">
+      <div class="row1">
+        <span class="idx mono">07</span>
+        <span class="when">Mar 13 oct 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U5</span>
+      </div>
+      <p class="topic">5.1 Introducción al espacio de estados · 5.2 Representación discreta en espacio de estados · 5.3 No unicidad de la representación</p>
+      <div class="foot"><span class="tag">Material</span><span>lecs/04_SS</span></div>
+      <div class="foot" style="border-top:none;padding-top:.15rem;"><span class="tag">Sugerido</span><span>Lección escrita acumulativa (Unidades 1–4, sin calculadora)</span></div>
+    </article>
+
+    <article class="session">
+      <div class="row1">
+        <span class="idx mono">08</span>
+        <span class="when">Sáb 17 oct 2026 · 08h00–12h00</span>
+        <span class="hrs">4 h</span>
+        <span class="badge">U5–U6</span>
+      </div>
+      <p class="topic">5.4 Controlabilidad, observabilidad y diseño de observadores de estado · 6.1 Introducción al filtro de Kalman · 6.2 Algoritmo del filtro de Kalman</p>
+      <div class="foot"><span class="tag">Material</span><span>lecs/04_SS · lecs/06_Observers · lecs/05_KF</span></div>
+    </article>
+
+    <article class="session">
+      <div class="row1">
+        <span class="idx mono">09</span>
+        <span class="when">Mar 20 oct 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U6–U7</span>
+      </div>
+      <p class="topic">6.3 Aplicaciones del filtro de Kalman · 7.1 Selección de la estructura del modelo a partir del análisis de datos preliminar</p>
+      <div class="foot"><span class="tag">Entrega</span><span class="deliver">Tarea No. 2 — hasta el lun 19 oct, 23h59</span></div>
+    </article>
+
+    <article class="session">
+      <div class="row1">
+        <span class="idx mono">10</span>
+        <span class="when">Mar 27 oct 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U7</span>
+      </div>
+      <p class="topic">7.2 Validación de modelos · 7.3 Análisis de residuos — cierre del bloque ACD</p>
+      <div class="foot"><span class="tag">Asigna</span><span>Trabajo de validación (<span class="mono">valve.txt</span>) y se formaliza el proyecto final</span></div>
+    </article>
+
+  </div>
+
+  <!-- ============ APE BLOCK ============ -->
+  <div class="block-head">
+    <h2>Bloque APE — taller / tutoría</h2>
+    <span class="meta">5 sesiones · 16 h · proyecto final</span>
+  </div>
+  <div class="sessions">
+
+    <article class="session ape">
+      <div class="row1">
+        <span class="idx mono">11</span>
+        <span class="when">Mar 10 nov 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U1–U2</span>
+      </div>
+      <p class="topic">Estudio de caso: análisis de series temporales reales (1.3–1.4) y representación en frecuencia aplicada (2.2)</p>
+      <div class="foot"><span class="tag">Entrega</span><span class="deliver">Trabajo de validación (U7) — hasta el vie 6 nov, 23h59</span></div>
+      <div class="foot" style="border-top:none;padding-top:.15rem;"><span class="tag">Proyecto</span><span>Definición del dataset y alcance</span></div>
+    </article>
+
+    <article class="session ape">
+      <div class="row1">
+        <span class="idx mono">12</span>
+        <span class="when">Sáb 14 nov 2026 · 08h00–12h00</span>
+        <span class="hrs">4 h</span>
+        <span class="badge">U2–U4</span>
+      </div>
+      <p class="topic">Análisis espectral aplicado (2.4) · ajuste de modelos AR/ARMA a datos reales (3.1, 3.3) · fundamentos de modelamiento paramétrico sobre el dataset del proyecto (4.2)</p>
+      <div class="foot"><span class="tag">Proyecto</span><span>Avance: preprocesamiento y modelo estocástico preliminar</span></div>
+    </article>
+
+    <article class="session ape">
+      <div class="row1">
+        <span class="idx mono">13</span>
+        <span class="when">Mar 17 nov 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U4</span>
+      </div>
+      <p class="topic">Implementación de LS/RLS (4.3), diseño de señales de prueba (4.4) y validación preliminar (4.5) sobre el dataset del proyecto</p>
+      <div class="foot"><span class="tag">Proyecto</span><span>Avance: modelo paramétrico ajustado</span></div>
+    </article>
+
+    <article class="session ape">
+      <div class="row1">
+        <span class="idx mono">14</span>
+        <span class="when">Mar 24 nov 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U5–U6</span>
+      </div>
+      <p class="topic">Modelamiento en espacio de estados (5.2, 5.4) y filtro de Kalman (6.2) aplicados al proyecto</p>
+      <div class="foot"><span class="tag">Proyecto</span><span>Avance: borrador de modelo en espacio de estados / KF</span></div>
+    </article>
+
+    <article class="session ape">
+      <div class="row1">
+        <span class="idx mono">15</span>
+        <span class="when">Mar 1 dic 2026 · 18h00–21h00</span>
+        <span class="hrs">3 h</span>
+        <span class="badge">U6–U7</span>
+      </div>
+      <p class="topic">Aplicaciones del filtro de Kalman (6.3), validación estadística (7.2) y análisis de residuos (7.3) del modelo final</p>
+      <div class="foot"><span class="tag">Entrega</span><span class="deliver">Informe del proyecto final — hasta el dom 29 nov, 23h59</span></div>
+      <div class="foot" style="border-top:none;padding-top:.15rem;"><span class="tag">Sesión</span><span>Presentación y sustentación del proyecto final</span></div>
+    </article>
+
+  </div>
+
+  <!-- ============ UNIT LEGEND ============ -->
+  <div class="block-head">
+    <h2>Unidades del sílabo</h2>
+    <span class="meta">7 unidades · RA1–RA6</span>
+  </div>
+  <div class="units">
+    <div class="unit"><span class="u">U1</span><span class="t"><b>Introducción a la identificación de sistemas</b><span class="ra">RA1, RA2 · lecs/01_Intro</span></span></div>
+    <div class="unit"><span class="u">U2</span><span class="t"><b>Sistemas lineales y de tiempo invariante</b><span class="ra">RA2, RA3 · lecs/02_LinearSys</span></span></div>
+    <div class="unit"><span class="u">U3</span><span class="t"><b>Modelos estocásticos de señales</b><span class="ra">RA3 · lecs/02_LinearSys</span></span></div>
+    <div class="unit"><span class="u">U4</span><span class="t"><b>Modelamiento paramétrico</b><span class="ra">RA1, RA2, RA4 · lecs/03_LS</span></span></div>
+    <div class="unit"><span class="u">U5</span><span class="t"><b>Análisis de sistemas en el espacio de estados</b><span class="ra">RA5 · lecs/04_SS, 06_Observers</span></span></div>
+    <div class="unit"><span class="u">U6</span><span class="t"><b>Filtro de Kalman</b><span class="ra">RA5 · lecs/05_KF</span></span></div>
+    <div class="unit"><span class="u">U7</span><span class="t"><b>Validación de modelos</b><span class="ra">RA6 · lecs/07_ModelValidation</span></span></div>
+  </div>
+
+</div>
+
+</body></html>

@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutas y Comunidades UCuenca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#f5f6f8; --surface:#ffffff; --surface-alt:#eef1f4; --border:#dbe0e6;
+    --text:#171e2b; --text-dim:#576273;
+    --accent:#1f7a67; --accent-ink:#0f5346; --accent-soft:#e3f2ee;
+    --warn:#966016; --warn-soft:#fbf0dc; --warn-border:#e8cf9c;
+    --danger:#a83a29; --danger-soft:#fbe9e5;
+    --mono-ink:#2b3648;
+    --shadow: 0 1px 2px rgba(23,30,43,.06), 0 8px 24px rgba(23,30,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+      --text:#e7ebf2; --text-dim:#9aa5b8;
+      --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+      --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+      --danger:#e2705c; --danger-soft:#3a1c16;
+      --mono-ink:#cbd5e6;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+    --text:#e7ebf2; --text-dim:#9aa5b8;
+    --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+    --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+    --danger:#e2705c; --danger-soft:#3a1c16;
+    --mono-ink:#cbd5e6;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:'Source Serif 4', Georgia, serif; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  ::selection{ background:var(--accent-soft); color:var(--accent-ink); }
+  .wrap{ max-width:800px; margin:0 auto; padding:0 24px 120px; }
+
+  header.hero{ padding:64px 0 40px; border-bottom:1px solid var(--border); margin-bottom:40px; }
+  .eyebrow{ font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .eyebrow::before{ content:""; width:22px; height:2px; background:var(--accent); display:inline-block; }
+  h1{ font-family:'Big Shoulders', sans-serif; font-weight:800; font-size:clamp(2.2rem, 5.6vw, 3.4rem); line-height:.98; margin:0 0 14px; text-wrap:balance; color:var(--text); }
+  .dek{ font-size:1.08rem; color:var(--text-dim); max-width:60ch; margin:0; }
+  .dek b{ color:var(--text); font-weight:600; }
+
+  nav.toc{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin:32px 0 48px; box-shadow:var(--shadow); }
+  nav.toc .toc-label{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin-bottom:10px; }
+  nav.toc ol{ margin:0; padding:0; list-style:none; columns:2; column-gap:28px; }
+  nav.toc li{ break-inside:avoid; margin-bottom:6px; }
+  nav.toc a{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--text); text-decoration:none; border-bottom:1px solid transparent; }
+  nav.toc a:hover, nav.toc a:focus-visible{ border-bottom-color:var(--accent); color:var(--accent-ink); }
+
+  section{ margin:56px 0; }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:22px; }
+  .sec-num{ font-family:'Big Shoulders', sans-serif; font-weight:700; font-size:2.1rem; color:var(--accent); line-height:1; }
+  h2{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.5rem; margin:0; text-wrap:balance; }
+  h3{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.1rem; margin:28px 0 12px; color:var(--text); }
+  p{ margin:0 0 16px; max-width:70ch; }
+  ul, ol{ margin:0 0 16px; padding-left:1.3em; max-width:68ch; }
+  li{ margin-bottom:6px; }
+  a{ color:var(--accent-ink); }
+  code{ font-family:'JetBrains Mono', monospace; font-size:.86em; background:var(--surface-alt); color:var(--mono-ink); padding:.12em .38em; border-radius:4px; }
+
+  .concept{ background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:18px 22px; margin:16px 0; box-shadow:var(--shadow); }
+  .concept .ctag{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:6px; }
+
+  .callout{ border-radius:8px; padding:16px 20px; margin:20px 0; font-size:.97rem; }
+  .callout.info{ background:var(--accent-soft); border:1px solid var(--accent); color:var(--text); }
+  .callout.warn{ background:var(--warn-soft); border:1px solid var(--warn-border); color:var(--text); }
+  .callout .ctitle{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; display:block; }
+  .callout.info .ctitle{ color:var(--accent-ink); }
+  .callout.warn .ctitle{ color:var(--warn); }
+
+  .tbl-wrap{ overflow-x:auto; margin:18px 0; border:1px solid var(--border); border-radius:8px; }
+  table{ border-collapse:collapse; width:100%; font-size:.88rem; min-width:440px; }
+  caption{ text-align:left; font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); padding:10px 14px; background:var(--surface-alt); }
+  th, td{ text-align:left; padding:7px 12px; border-bottom:1px solid var(--border); }
+  th{ font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-dim); background:var(--surface-alt); }
+  td.num, th.num{ font-family:'JetBrains Mono', monospace; font-variant-numeric:tabular-nums; text-align:right; }
+  tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:var(--surface-alt); }
+
+  .stat-row{ display:flex; flex-wrap:wrap; gap:12px; margin:18px 0; }
+  .stat{ flex:1 1 130px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 16px; box-shadow:var(--shadow); }
+  .stat .v{ font-family:'JetBrains Mono', monospace; font-weight:600; font-size:1.4rem; color:var(--accent-ink); font-variant-numeric:tabular-nums; line-height:1.1; }
+  .stat .l{ font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dim); margin-top:4px; }
+
+  pre{ background:#10161f; color:#dbe4f0; border-radius:8px; padding:16px 20px; overflow-x:auto; font-family:'JetBrains Mono', monospace; font-size:.83rem; line-height:1.6; margin:16px 0; border:1px solid #232c3d; }
+  pre code{ background:none; color:inherit; padding:0; font-size:1em; }
+  .cmt{ color:#7d8aa3; } .kw{ color:#7fd7c4; } .str{ color:#e3b978; } .fn{ color:#8ab4f8; }
+
+  .qa{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px 24px; margin:18px 0; box-shadow:var(--shadow); }
+  .qa .q{ font-weight:700; margin:0 0 10px; }
+  .qa .a{ color:var(--text); margin:0 0 10px; }
+  .qa .a:last-child{ margin-bottom:0; }
+  .qa .a b{ color:var(--accent-ink); }
+
+  hr.div{ border:none; border-top:1px solid var(--border); margin:56px 0; }
+  footer{ margin-top:80px; padding-top:24px; border-top:1px solid var(--border); color:var(--text-dim); font-size:.88rem; font-family:'JetBrains Mono', monospace; }
+  @media (max-width:560px){ nav.toc ol{ columns:1; } body{ font-size:16px; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Redes Complejas · Proyecto Red-UCuenca · Fase 2</div>
+  <h1>Rutas y Comunidades UCuenca</h1>
+  <p class="dek">Problemas P3 (BFS/DFS) y P4 (comunidades y modularidad), paso a paso: qué es cada técnica, cómo implementarla, y <b>los resultados reales</b> de tu grafo ya verificado. Preparado para sustentar.</p>
+</header>
+
+<nav class="toc">
+  <div class="toc-label">En esta guía</div>
+  <ol>
+    <li><a href="#contrato">El contrato de P3 y P4</a></li>
+    <li><a href="#p31">P3.1 · BFS y DFS desde cero</a></li>
+    <li><a href="#p32">P3.2–3.3 · Perfiles de profundidad</a></li>
+    <li><a href="#p34">P3.4 · Ciclos con DFS</a></li>
+    <li><a href="#p35">P3.5 · El técnico y los armarios</a></li>
+    <li><a href="#p41">P4.1 · Louvain y estabilidad</a></li>
+    <li><a href="#p42">P4.2 · NMI, ARI y confusión</a></li>
+    <li><a href="#p43">P4.3 · Nodos discrepantes</a></li>
+    <li><a href="#p44">P4.4 · k-means espectral</a></li>
+    <li><a href="#p45">P4.5 · Límite de resolución</a></li>
+    <li><a href="#codigo">Script completo de referencia</a></li>
+  </ol>
+</nav>
+
+<section id="contrato">
+  <div class="sec-head"><span class="sec-num">§</span><h2>El contrato de la Fase 2</h2></div>
+  <p><b>P3 — Recorridos y su lectura operativa (2.5 pts)</b>, apartado 4.1: (1) implementar BFS y DFS desde cero, documentando estructura de datos y complejidad; (2) perfil de profundidad BFS desde el core de Campus Central, interpretado contra las 3 capas; (3) mismo perfil desde el nodo MPLS, identificando el campus más "lejano"; (4) detectar ciclos con DFS y relacionarlos con los enlaces redundantes; (5) argumentar qué recorrido modela mejor a un técnico visitando armarios físicamente.</p>
+  <p><b>P4 — Partición de la red (2.5 pts)</b>, apartado 4.2: (1) Louvain con número de comunidades y modularidad <i>Q</i>, repetido con ≥5 semillas; (2) comparación contra la partición por <code>campus</code> con NMI, ARI y matriz de confusión; (3) identificar y explicar los nodos donde discrepan; (4) k-means sobre un embedding vectorial (espectral o node2vec), comparado con Louvain; (5) discutir la limitación de resolución de la modularidad.</p>
+
+  <div class="callout warn">
+    <span class="ctitle">Sobre el código de referencia que cita el enunciado</span>
+    El recuadro "Reutilicen el código del módulo" menciona <code>algoritmos/kmeans/</code> y <code>intro/codes/gen_visualizacion-louvain.jl</code> del repositorio del docente. En tu paquete local esas rutas no existen tal cual: tienes <code>codigo_referencia/kmeans/</code> (mismo contenido, otro nombre de carpeta — ya lo revisamos a fondo) pero <b>no</b> hay ningún archivo de Louvain incluido localmente. No es un problema: <code>Graphs.jl</code> (que ya tienes instalado) trae <code>louvain()</code> y <code>modularity()</code> listas para usar — verificadas más abajo con resultados reales. Si quieres el material original del docente, está en <a href="https://github.com/fabianastudillo/ComplexNetworks">github.com/fabianastudillo/ComplexNetworks</a>.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p31">
+  <div class="sec-head"><span class="sec-num">P3.1</span><h2>BFS y DFS, implementados desde cero</h2></div>
+  <div class="concept">
+    <div class="ctag">Qué son</div>
+    <p style="margin:0"><b>BFS</b> (recorrido en anchura) explora nivel por nivel: primero todos los vecinos directos, luego los vecinos de esos vecinos, etc. — usa una <b>cola</b> (FIFO). <b>DFS</b> (recorrido en profundidad) se mete lo más lejos posible por una rama antes de retroceder — usa una <b>pila</b> (LIFO). El enunciado exige implementarlos sin usar la función de biblioteca (puedes usarla solo para <i>verificar</i> tu resultado).</p>
+  </div>
+
+  <pre><span class="cmt"># BFS desde cero -- O(V + E): cada vertice y cada arista se visita a lo sumo una vez</span>
+<span class="kw">function</span> bfs_propio(g, origen)
+    n = nv(g)
+    dist = fill(<span class="kw">-</span><span class="fn">1</span>, n)
+    dist[origen] = <span class="fn">0</span>
+    cola = [origen]           <span class="cmt"># Vector{Int} usado como cola (popfirst!/push!)</span>
+    <span class="kw">while</span> !isempty(cola)
+        u = popfirst!(cola)
+        <span class="kw">for</span> v <span class="kw">in</span> neighbors(g, u)
+            <span class="kw">if</span> dist[v] == <span class="kw">-</span><span class="fn">1</span>
+                dist[v] = dist[u] + <span class="fn">1</span>
+                push!(cola, v)
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> dist
+<span class="kw">end</span>
+
+<span class="cmt"># DFS desde cero -- O(V + E), version iterativa con pila explicita</span>
+<span class="kw">function</span> dfs_propio(g, origen)
+    n = nv(g)
+    visitado = falses(n)
+    orden = Int[]
+    pila = [origen]
+    <span class="kw">while</span> !isempty(pila)
+        u = pop!(pila)
+        <span class="kw">if</span> !visitado[u]
+            visitado[u] = <span class="kw">true</span>
+            push!(orden, u)
+            <span class="kw">for</span> v <span class="kw">in</span> neighbors(g, u)
+                !visitado[v] && push!(pila, v)
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> orden
+<span class="kw">end</span>
+
+<span class="cmt"># Verificacion contra la biblioteca (solo para comprobar, no para resolver):</span>
+<span class="fn">@assert</span> bfs_propio(g, s) == gdistances(g, s)</pre>
+
+  <div class="qa">
+    <p class="q">Estructura de datos y complejidad</p>
+    <p class="a">Ambos usan la <b>lista de adyacencia</b> implícita de <code>Graphs.jl</code> (<code>neighbors(g, u)</code>), no una matriz de adyacencia — con 209 aristas sobre 177 nodos, una matriz sería 177×177 = 31 329 celdas, la gran mayoría en cero (recuerda: densidad 1.34%). La diferencia entre BFS y DFS aquí es <b>solo la estructura que guarda la frontera</b>: <code>popfirst!</code> (cola, FIFO) para BFS vs. <code>pop!</code> (pila, LIFO) para DFS — el resto del código es idéntico. Ambos son <b>O(V+E)</b>: cada nodo se encola/apila y se procesa una sola vez, y cada arista se examina una sola vez desde cada uno de sus dos extremos.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p32">
+  <div class="sec-head"><span class="sec-num">P3.2–3.3</span><h2>Perfiles de profundidad: desde el core y desde MPLS</h2></div>
+  <p>El <b>perfil de profundidad</b> es, simplemente, el histograma del vector <code>dist</code> que devuelve tu BFS: cuántos nodos hay a distancia 1, a distancia 2, etc.</p>
+
+  <div class="tbl-wrap"><table>
+    <caption>Perfil BFS desde DATCC-2A-C3 (core, Campus Central) — excentricidad 7</caption>
+    <thead><tr><th class="num">Distancia</th><th class="num">Nodos</th><th class="num">Dist.</th><th class="num">Nodos</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0</td><td class="num">1</td><td class="num">4</td><td class="num">13</td></tr>
+      <tr><td class="num">1</td><td class="num">17</td><td class="num">5</td><td class="num">40</td></tr>
+      <tr><td class="num">2</td><td class="num">50</td><td class="num">6</td><td class="num">29</td></tr>
+      <tr><td class="num">3</td><td class="num">19</td><td class="num">7</td><td class="num">8</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="tbl-wrap"><table>
+    <caption>Perfil BFS desde INTERNET-MPLS (nube MPLS) — excentricidad 6</caption>
+    <thead><tr><th class="num">Distancia</th><th class="num">Nodos</th><th class="num">Dist.</th><th class="num">Nodos</th></tr></thead>
+    <tbody>
+      <tr><td class="num">0</td><td class="num">1</td><td class="num">4</td><td class="num">97</td></tr>
+      <tr><td class="num">1</td><td class="num">8</td><td class="num">5</td><td class="num">18</td></tr>
+      <tr><td class="num">2</td><td class="num">13</td><td class="num">6</td><td class="num">2</td></tr>
+      <tr><td class="num">3</td><td class="num">38</td><td class="num"></td><td class="num"></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="qa">
+    <p class="q">¿La jerarquía declarada (core→agregación→acceso) se refleja en las distancias medidas desde el core de Central?</p>
+    <p class="a">Parcialmente, y de una forma reveladora. Si la jerarquía de 3 capas fuera <i>todo</i> lo que hay, esperarías casi todos los nodos a distancia 1 (agregación) o 2 (acceso) desde el core — y de hecho la distancia 2 concentra el pico más alto (50 nodos, coherente con "core→agregación→acceso" dentro del propio Campus Central). Pero hay una <b>segunda protuberancia</b> en distancias 5–6 (40 y 29 nodos): son los equipos de <i>otros</i> campus, alcanzables solo saliendo del core de Central, cruzando la interconexión WAN, entrando a otro core, y bajando otra vez por su propia jerarquía agregación→acceso. Conclusión defendible: <b>la jerarquía de 3 capas es un modelo local, por campus — no describe las distancias a nivel de toda la institución</b>, donde hay que sumar el costo de cruce inter-campus vía WAN.</p>
+  </div>
+  <div class="qa">
+    <p class="q">¿Qué campus quedan más "lejos" del resto de la institución (BFS desde MPLS)?</p>
+    <div class="tbl-wrap" style="margin:8px 0 12px"><table>
+      <thead><tr><th>Campus / sede</th><th class="num">Distancia media</th><th class="num">Distancia máx.</th></tr></thead>
+      <tbody>
+        <tr><td>Sede Museo</td><td class="num">4.00</td><td class="num">4</td></tr>
+        <tr><td>Campus Paraíso</td><td class="num">3.86</td><td class="num">5</td></tr>
+        <tr><td>Campus Central</td><td class="num">3.75</td><td class="num">6</td></tr>
+        <tr><td>Campus Balzay</td><td class="num">3.63</td><td class="num">6</td></tr>
+        <tr><td>Sede Centro Histórico</td><td class="num">3.50</td><td class="num">4</td></tr>
+        <tr><td>Campus Yanuncay</td><td class="num">2.77</td><td class="num">3</td></tr>
+        <tr><td>Campus Hospitalidad</td><td class="num">1.80</td><td class="num">2</td></tr>
+      </tbody>
+    </table></div>
+    <p class="a"><b>Sede Museo</b> queda más lejos en promedio (4.00 saltos), seguida de Paraíso (3.86); <b>Hospitalidad es la más cercana</b> (1.80) — tiene sentido con la decisión de reconstrucción #3 del Capítulo 2: Hospitalidad se conecta a la nube MPLS mediante un enlace <i>inferido</i> directo router↔core, un atajo que Museo y Centro Histórico no tienen (llegan a través de rutas más largas dentro de otros campus).</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p34">
+  <div class="sec-head"><span class="sec-num">P3.4</span><h2>Ciclos con DFS: dónde está (y dónde no) la redundancia</h2></div>
+  <div class="concept">
+    <div class="ctag">Cómo se detectan con DFS</div>
+    <p style="margin:0">Al recorrer con DFS, cada arista que lleva a un nodo <b>ya visitado pero que no es el padre inmediato</b> es una <i>arista de retorno</i> — cierra un ciclo. <code>Graphs.jl</code> ofrece <code>cycle_basis(g)</code> para verificar: devuelve una <b>base</b> de ciclos independientes (no todos los ciclos posibles, sino un conjunto mínimo que genera cualquier otro por combinación).</p>
+  </div>
+  <pre>cb = cycle_basis(g)
+length(cb)  <span class="cmt"># == m - n + componentes, el "numero ciclomatico"</span></pre>
+
+  <div class="stat-row">
+    <div class="stat"><div class="v">33</div><div class="l">ciclos independientes</div></div>
+    <div class="stat"><div class="v">209−177+1</div><div class="l">= 33 (verificado)</div></div>
+  </div>
+
+  <div class="qa">
+    <p class="q">¿Dónde están los ciclos, y qué campus quedan sin ninguno?</p>
+    <p class="a">De los 33 ciclos: <b>16 son triángulos <code>core↔agregación</code> dentro de Campus Central</b> (los switches de agregación con doble enlace a <code>DATCC-2A-C2</code>/<code>DATCC-2A-C3</code>) y <b>4 son triángulos/ciclos dentro de Balzay</b> (doble enlace a <code>DT-0A-C12</code>/<code>DT-0A-C13</code>). El resto (13) involucran la nube MPLS y sus enlaces redundantes hacia Central y Balzay, incluidos dos ciclos largos (longitud 7) que pasan por Sede Museo y Centro Histórico <i>a través</i> de la redundancia de Central/Balzay — no por redundancia propia.</p>
+    <p class="a"><b>Ningún ciclo tiene todos sus nodos dentro de Campus Paraíso, Yanuncay, Hospitalidad, Museo o Centro Histórico en solitario</b> — cero redundancia interna en esos cinco. Es la confirmación, por un método de grafos completamente distinto (ciclos vía DFS, no puentes/articulación), del mismo hallazgo de la Fase 1: la ausencia de un ciclo en una zona significa, literalmente, que no existe un segundo camino — cualquier arista ahí es un puente por definición.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p35">
+  <div class="sec-head"><span class="sec-num">P3.5</span><h2>El técnico que visita armarios: ¿BFS o DFS?</h2></div>
+  <div class="qa">
+    <p class="q">Un técnico debe visitar físicamente todos los armarios de un campus partiendo del core. ¿Qué recorrido modela mejor esa tarea?</p>
+    <p class="a"><b>DFS modela mejor el desplazamiento físico.</b> BFS visitaría primero <i>todos</i> los nodos a 1 salto, luego todos los de 2 saltos — eso exigiría que el técnico regrese al core después de cada armario para "reiniciar" hacia la siguiente rama, un movimiento físicamente absurdo (teletransportarse). DFS, en cambio, se interna por un pasillo/rama hasta el final antes de retroceder — exactamente cómo se recorre un edificio a pie: agotas un ala completa, retrocedes al último cruce con opciones no exploradas, y sigues. La métrica que le importa al técnico no es "quién está más cerca en saltos de red" (eso es lo que optimiza BFS) sino "minimizar caminatas de ida y vuelta" — el criterio de DFS.</p>
+    <p class="a">Matiz para tu informe: si en cambio la tarea fuera "diagnosticar la falla más cercana primero" o "propagar una alerta al menor número de saltos", ahí BFS sí sería el modelo correcto — la elección depende de qué se está optimizando, no de que uno sea "mejor" en abstracto.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p41">
+  <div class="sec-head"><span class="sec-num">P4.1</span><h2>Louvain: comunidades, modularidad y estabilidad</h2></div>
+  <div class="concept">
+    <div class="ctag">Qué hace Louvain</div>
+    <p style="margin:0">Un algoritmo <b>voraz</b> que agrupa nodos para maximizar la <b>modularidad</b> <i>Q</i> — qué tan más denso es el interior de cada comunidad comparado con lo esperado al azar. Al ser voraz (decide localmente, en el orden en que visita los nodos), <b>el resultado exacto puede cambiar según la semilla aleatoria</b> que decide ese orden.</p>
+  </div>
+  <pre><span class="kw">using</span> Random
+<span class="kw">for</span> semilla <span class="kw">in</span> <span class="fn">1</span>:<span class="fn">5</span>
+    Random.seed!(semilla)
+    com = louvain(g)
+    q = modularity(g, com)
+    println(semilla, <span class="str">": "</span>, length(unique(com)), <span class="str">" comunidades, Q="</span>, q)
+<span class="kw">end</span></pre>
+
+  <div class="tbl-wrap"><table>
+    <caption>Louvain, 5 semillas distintas</caption>
+    <thead><tr><th class="num">Semilla</th><th class="num"># comunidades</th><th class="num">Modularidad Q</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num">13</td><td class="num">0.7455</td></tr>
+      <tr><td class="num">2</td><td class="num">12</td><td class="num">0.7345</td></tr>
+      <tr><td class="num">3</td><td class="num">14</td><td class="num">0.7567</td></tr>
+      <tr><td class="num">4</td><td class="num">11</td><td class="num">0.7436</td></tr>
+      <tr><td class="num">5</td><td class="num">13</td><td class="num">0.7578</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="qa">
+    <p class="q">¿Qué tan estable es el resultado?</p>
+    <p class="a">La <b>modularidad es razonablemente estable</b> (0.7345–0.7578, un rango de apenas 0.023) — y muy alta en términos absolutos (valores por encima de ~0.3 ya se consideran estructura comunitaria fuerte; aquí ronda 0.74–0.76). Pero el <b>número de comunidades varía entre 11 y 14</b> según la semilla: la partición exacta (dónde caen los límites) no es única, solo la calidad global de la partición lo es aproximadamente. Para el informe: reporta el rango completo, no solo una corrida, y usa la de mejor Q (semilla 5, <i>Q</i>=0.7578) como referencia para las secciones siguientes si necesitas fijar una sola partición.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p42">
+  <div class="sec-head"><span class="sec-num">P4.2</span><h2>NMI, ARI y la matriz de confusión</h2></div>
+  <div class="concept">
+    <div class="ctag">Qué miden</div>
+    <p style="margin:0"><b>NMI</b> (información mutua normalizada) cuantifica cuánta información comparten dos particiones, normalizada entre 0 (independientes) y 1 (idénticas). <b>ARI</b> (índice de Rand ajustado) cuenta pares de nodos que ambas particiones agrupan igual (juntos o separados), corrigiendo por el acuerdo esperado al azar — también 0 a 1, pero castiga más duro los desacuerdos de tamaño de grupo.</p>
+  </div>
+  <p>Ninguna de las dos viene en <code>Graphs.jl</code>; se implementan directamente desde la tabla de contingencia (no hace falta ningún paquete extra):</p>
+  <pre><span class="kw">function</span> nmi(a, b)
+    tab = contingencia(a, b)          <span class="cmt"># tabla comunidad x campus</span>
+    N = sum(tab)
+    am = vec(sum(tab, dims=<span class="fn">2</span>)); bm = vec(sum(tab, dims=<span class="fn">1</span>))
+    I = sum((tab[i,j]/N) * log((tab[i,j]*N)/(am[i]*bm[j]))
+            <span class="kw">for</span> i <span class="kw">in</span> axes(tab,<span class="fn">1</span>), j <span class="kw">in</span> axes(tab,<span class="fn">2</span>) <span class="kw">if</span> tab[i,j] > <span class="fn">0</span>)
+    <span class="kw">return</span> I / sqrt(entropia(am) * entropia(bm))
+<span class="kw">end</span>
+
+<span class="kw">function</span> ari(a, b)
+    tab = contingencia(a, b); N = sum(tab)
+    C2(x) = x*(x<span class="kw">-</span><span class="fn">1</span>)/<span class="fn">2</span>
+    sum_ij = sum(C2(tab[i,j]) <span class="kw">for</span> i <span class="kw">in</span> axes(tab,<span class="fn">1</span>), j <span class="kw">in</span> axes(tab,<span class="fn">2</span>))
+    am = vec(sum(tab,dims=<span class="fn">2</span>)); bm = vec(sum(tab,dims=<span class="fn">1</span>))
+    esperado = sum(C2.(am)) * sum(C2.(bm)) / C2(N)
+    maximo = <span class="fn">0.5</span> * (sum(C2.(am)) + sum(C2.(bm)))
+    <span class="kw">return</span> (sum_ij <span class="kw">-</span> esperado) / (maximo <span class="kw">-</span> esperado)
+<span class="kw">end</span></pre>
+
+  <div class="stat-row">
+    <div class="stat"><div class="v">0.6085</div><div class="l">NMI (louvain, campus)</div></div>
+    <div class="stat"><div class="v">0.3246</div><div class="l">ARI (louvain, campus)</div></div>
+  </div>
+
+  <div class="tbl-wrap"><table>
+    <caption>Matriz de confusión — 13 comunidades (Louvain, semilla 1) × 8 campus</caption>
+    <thead><tr><th class="num">Com.</th><th class="num">Balzay</th><th class="num">Central</th><th class="num">Hosp.</th><th class="num">Paraíso</th><th class="num">Yanuncay</th><th class="num">MPLS</th><th class="num">C.Hist.</th><th class="num">Museo</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td class="num">0</td><td class="num">20</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td><td class="num">0</td></tr>
+      <tr><td class="num">2</td><td class="num">3</td><td class="num">6</td><td class="num">5</td><td class="num">2</td><td class="num">13</td><td class="num">1</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td class="num">3</td><td class="num">0</td><td class="num">12</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td class="num">4</td><td class="num">32</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">2</td></tr>
+      <tr><td class="num">5–10</td><td class="num">0</td><td class="num">37*</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+      <tr><td class="num">11–13</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">42*</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">0</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:.86rem;color:var(--text-dim)">* comunidades 5 a 10 (6,7,6,5,8,5 nodos) son subdivisiones de Central; 11–13 (26,9,7 nodos) son subdivisiones de Paraíso — el detalle completo está en la sección P4.5.</p>
+
+  <div class="qa">
+    <p class="q">¿Qué dicen estos números?</p>
+    <p class="a">Un NMI de 0.61 y un ARI de 0.32 describen un acuerdo <b>moderado, no fuerte</b>: Louvain "reconoce" la estructura por campus solo parcialmente. La matriz de confusión muestra por qué — no es un desacuerdo aleatorio: hay un patrón sistemático de dos tipos, que se explica en detalle en P4.3 y P4.5.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p43">
+  <div class="sec-head"><span class="sec-num">P4.3</span><h2>Los nodos donde discrepan las dos particiones</h2></div>
+  <div class="stat-row">
+    <div class="stat"><div class="v">21 / 177</div><div class="l">nodos discrepantes (11.9%)</div></div>
+  </div>
+  <p>Casi todos los discrepantes caen en una sola comunidad "mixta" (comunidad 2 de la tabla anterior: 3 Balzay + 6 Central + 5 Hospitalidad + 2 Paraíso + 13 Yanuncay + 1 MPLS). Una muestra real:</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Nodo</th><th>Campus (etiqueta)</th><th>Comunidad Louvain</th></tr></thead>
+    <tbody>
+      <tr><td>INTERNET-MPLS</td><td>Nube MPLS</td><td>2 (mayoría Yanuncay)</td></tr>
+      <tr><td>PE1-CENTRAL / PE2-CENTRAL</td><td>Campus Central</td><td>2</td></tr>
+      <tr><td>PE1-BALZAY / PE2-BALZAY</td><td>Campus Balzay</td><td>2</td></tr>
+      <tr><td>FORTIGATE-1800F-CENTRAL / -BALZAY</td><td>Central / Balzay</td><td>2</td></tr>
+      <tr><td>HOS-0A-A10, HOS-0A-A13, HOS-1A-A12…</td><td>Campus Hospitalidad</td><td>2</td></tr>
+      <tr><td>CCJ-1A-A10, CCJ-CJURIDICO-D4…</td><td>Campus Central</td><td>2</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="qa">
+    <p class="q">¿Qué significa, en términos de ingeniería de red, que un equipo etiquetado en un campus quede agrupado con otro?</p>
+    <p class="a">La comunidad 2 no es un error del algoritmo — es un hallazgo genuino: agrupa exactamente el <b>equipamiento de interconexión</b> (routers <code>PE1</code>/<code>PE2</code>, firewalls <code>FORTIGATE</code>, la propia nube <code>INTERNET-MPLS</code>) junto con los <b>satélites remotos débilmente conectados</b> (Hospitalidad, el Consultorio Jurídico). Estos equipos están etiquetados administrativamente por dónde están físicamente instalados, pero <b>topológicamente pertenecen a la columna vertebral WAN</b>, no al campus que los aloja — su patrón de conexión los liga más entre sí (todos hablan con MPLS y entre firewalls) que con los switches de acceso de su propio campus. Es la misma idea que ya viste en la centralidad de intermediación de la Fase 1: estos son los nodos "de tránsito", y Louvain, que agrupa por densidad de conexión real, los detecta correctamente como un grupo aparte — la discrepancia es información, no ruido.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p44">
+  <div class="sec-head"><span class="sec-num">P4.4</span><h2>k-means sobre un embedding espectral</h2></div>
+  <div class="concept">
+    <div class="ctag">Qué es el embedding espectral</div>
+    <p style="margin:0">k-means necesita <b>puntos en un espacio euclídeo</b>, no un grafo. La ruta estándar: calcular la <b>matriz laplaciana</b> <code>L = D - A</code> (grados menos adyacencia), sus autovectores, y usar las primeras <i>K</i> componentes (después de la trivial) como coordenadas de cada nodo — el <i>embedding espectral</i>, la base de <i>spectral clustering</i>.</p>
+  </div>
+  <pre>L = laplacian_matrix(g)
+vals, vecs = eigen(Symmetric(Matrix(Float64.(L))))
+X = vecs[:, <span class="fn">2</span>:<span class="fn">9</span>]   <span class="cmt"># 8 componentes, saltando el autovector trivial (constante)</span>
+
+<span class="cmt"># reutilizando my_kmeans de codigo_referencia/kmeans/ejemplo1.jl sobre X</span>
+resultado = my_kmeans(X, <span class="fn">8</span>)</pre>
+
+  <div class="stat-row">
+    <div class="stat"><div class="v">0.6691</div><div class="l">NMI (k-means espectral, campus)</div></div>
+  </div>
+
+  <div class="tbl-wrap"><table>
+    <caption>Tamaños de los 8 clusters obtenidos</caption>
+    <thead><tr><th class="num">Cluster</th><th class="num">1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th class="num">6</th><th class="num">7</th><th class="num">8</th></tr></thead>
+    <tbody><tr><td></td><td class="num">9</td><td class="num"><b>95</b></td><td class="num">6</td><td class="num">7</td><td class="num">9</td><td class="num">33</td><td class="num">12</td><td class="num">6</td></tr></tbody>
+  </table></div>
+
+  <div class="qa">
+    <p class="q">¿Por qué un método basado en distancias euclídeas puede o no ser adecuado para un grafo?</p>
+    <p class="a">El NMI (0.669) es incluso ligeramente <b>mejor</b> que el de Louvain (0.609) — pero la tabla de tamaños revela un problema que el NMI solo no muestra: <b>un solo cluster (el 2) se quedó con 95 de los 177 nodos</b>, más de la mitad de la red. Esto es la limitación clásica de aplicar distancia euclídea a un embedding espectral de una red muy dispersa y con muchas hojas: los <b>113 nodos de grado 1</b> (Fase 1) tienden a caer muy cerca unos de otros en el espacio espectral —da igual a qué rama del árbol pertenezcan realmente— porque su posición en el embedding está dominada por su bajo grado, no por su ubicación estructural específica. Louvain, en cambio, optimiza directamente sobre la <b>densidad real de aristas</b>, no sobre una distancia geométrica derivada — por eso no comete ese error de "aplastar" todas las hojas en un solo grupo. Conclusión: para un grafo disperso y jerárquico como este, un método basado en modularidad (Louvain) captura mejor la estructura real que uno basado en distancias en un espacio embebido.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p45">
+  <div class="sec-head"><span class="sec-num">P4.5</span><h2>El límite de resolución de la modularidad</h2></div>
+  <div class="concept">
+    <div class="ctag">Qué es</div>
+    <p style="margin:0">Es un problema conocido de Louvain (y de la modularidad en general): tiende a <b>fusionar comunidades pequeñas y bien definidas</b> en redes grandes, porque el "beneficio" de modularidad de fusionarlas puede superar al de mantenerlas separadas — un artefacto de la métrica, no un reflejo real de la estructura.</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">¿Podría Louvain estar fusionando bloques que un administrador de red consideraría separados? Aporten evidencia.</p>
+    <p class="a">Aquí ocurre <b>lo contrario, con la misma evidencia de la matriz de confusión</b> — y es igual de interesante: en vez de fusionar de más, Louvain <b>fragmenta</b> los campus grandes. Campus Central (75 nodos) queda repartido en <b>7 comunidades distintas</b> (1, 3, 5, 6, 7, 8, 9, 10 — de 5 a 20 nodos cada una); Campus Paraíso (44 nodos) en <b>3</b> (11, 12, 13 — 26, 9 y 7 nodos). Un administrador de red probablemente consideraría "Campus Central" y "Campus Paraíso" como bloques únicos de administración — pero Louvain, optimizando modularidad pura, encuentra rentable separarlos en sub-bloques que corresponden a facultades/edificios específicos conectados a un mismo switch de agregación.</p>
+    <p class="a">Al mismo tiempo, en el otro extremo, Louvain <b>sí fusiona</b> los satélites pequeños con sus vecinos más grandes: Sede Museo (2 nodos) queda dentro de la comunidad de Balzay; Sede Centro Histórico (2 nodos) dentro de la de Central. Con solo 2 nodos cada una, son exactamente el tipo de "bloque pequeño" que el límite de resolución predice que se perderá — no porque no sean administrativamente distintos, sino porque son demasiado chicos para que la modularidad los distinga de su vecino más grande. <b>La evidencia concreta:</b> el límite de resolución no actúa igual en ambas direcciones aquí — sobre-divide lo grande (Central, Paraíso) y sub-divide (fusiona) lo diminuto (Museo, Centro Histórico) — ambos son consecuencia del mismo mecanismo: la modularidad compara contra un modelo nulo global, no contra un tamaño de comunidad "correcto" fijo.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="codigo">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Script completo de referencia</h2></div>
+  <p>Todas las funciones de esta guía, ya verificadas contra tu <code>red.g</code> bajo Julia 1.12.7:</p>
+  <pre><span class="kw">include</span>(<span class="str">"cargar_red.jl"</span>)
+<span class="kw">using</span> Graphs, LinearAlgebra, Statistics, Random, Printf
+red = cargar_red(); g = red.g
+n, m = nv(g), ne(g)
+ids, capa, campus = red.ids, red.capa, red.campus
+
+<span class="cmt"># P3.1 -- BFS/DFS propios: ver funciones bfs_propio / dfs_propio arriba</span>
+
+<span class="cmt"># P3.2-3.3 -- perfiles de profundidad</span>
+ds_core = gdistances(g, red.idx[<span class="str">"DATCC-2A-C3"</span>])
+ds_mpls = gdistances(g, red.idx[<span class="str">"INTERNET-MPLS"</span>])
+
+<span class="cmt"># P3.4 -- ciclos</span>
+cb = cycle_basis(g)
+
+<span class="cmt"># P4.1 -- Louvain + estabilidad</span>
+<span class="kw">for</span> semilla <span class="kw">in</span> <span class="fn">1</span>:<span class="fn">5</span>
+    Random.seed!(semilla)
+    com = louvain(g)
+    println(semilla, <span class="str">": "</span>, length(unique(com)), <span class="str">" com., Q="</span>, modularity(g, com))
+<span class="kw">end</span>
+
+<span class="cmt"># P4.2 -- NMI/ARI: ver funciones contingencia/entropia/nmi/ari arriba</span>
+
+<span class="cmt"># P4.4 -- embedding espectral + k-means (reusa my_kmeans de codigo_referencia/kmeans/)</span>
+L = laplacian_matrix(g)
+vals, vecs = eigen(Symmetric(Matrix(Float64.(L))))
+X = vecs[:, <span class="fn">2</span>:<span class="fn">9</span>]</pre>
+
+  <div class="callout warn">
+    <span class="ctitle">Antes de copiar esto a tu informe</span>
+    Como en la guía de P1/P2: escribe tu propia versión, documenta la complejidad de <b>tu</b> BFS/DFS (P3.1 lo exige explícitamente), y practica explicar cada hallazgo — sobre todo el de P4.5, que tiene un giro (fragmenta lo grande, funde lo chico) que vale la pena poder explicar sin leerlo.
+  </div>
+</section>
+
+<footer>
+  Valores calculados sobre <code>red_ucuenca.graphml</code> vía <code>codigo_base/cargar_red.jl</code>, Julia 1.12.7 · Problemas P3–P4, <code>proyecto_red_ucuenca.pdf</code> pp. 13–14
+</footer>
+
+</div>
+
+</body>
+</html>

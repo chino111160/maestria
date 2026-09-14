@@ -1,0 +1,16 @@
+
+
+
+  Graphical Method and Sensitivity Analysis
+  
+  Objective Function :  Max Z = 10x1 + 20x2
+  
+  Subject to  :
+  (1)     - x1  +  2 x2 <= 15
+  (2)      x1  +   x2 <= 12
+  (3)     5 x1  +  3 x2 <= 45
+  And  :  x1 >= 0    x2 >= 0
+  
+  Optimal solution: Z = 210  with  x1 = 3 , x2 = 9
+  
+  

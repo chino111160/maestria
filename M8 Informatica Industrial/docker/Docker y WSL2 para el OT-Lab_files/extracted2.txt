@@ -1,0 +1,381 @@
+Docker y WSL2 para el OT-Lab
+Informática Industrial · MCIE · Laboratorio D0
+Docker y WSL2 en tu Windows
+La preparación completa del entorno donde correrás el
+ot-lab
+del módulo: OpenPLC, Ignition, Node-RED, Mosquitto y Conpot, todos en contenedores sobre tu propia laptop.
+Tiempo
+40–60 min
+Reinicios
+1 (a veces 2)
+Disco libre
+~20 GB
+Costo
+US$ 0
+Antes de instalar nada
+Qué es cada pieza y por qué la necesitas
+Son cuatro nombres que van a aparecer todo el semestre. Vale un minuto entenderlos antes de escribir el primer comando.
+WSL2
+Windows Subsystem for Linux
+Un
+Linux real corriendo dentro de tu Windows
+, en una máquina virtual ligera que Microsoft ya trae integrada. No hay que particionar el disco ni arrancar de otro modo: abres una ventana y ahí está Ubuntu.
+Docker
+Motor de contenedores
+Empaqueta un programa
+con todo lo que necesita para correr
+—librerías, configuración, sistema base— en una unidad que arranca igual en cualquier máquina. Por eso el docente puede decir "el ot-lab es idéntico en macOS, Windows y Linux".
+Docker Desktop
+La aplicación
+El paquete para Windows: instala el motor de Docker
+dentro de WSL2
+, le pone una ventana gráfica y te deja el comando
+docker
+disponible tanto en PowerShell como en Ubuntu. Es la razón por la que necesitas WSL2 primero.
+Imagen y contenedor
+El plano y la máquina
+La
+imagen
+es el plano de fábrica —por ejemplo, "OpenPLC 3 listo para arrancar"—. El
+contenedor
+es una instancia encendida de ese plano. De una imagen puedes levantar varios contenedores, y borrarlos sin romper nada: es lo que hace seguro experimentar con un PLC virtual.
+Por qué esto y no una máquina virtual
+Podrías instalar VirtualBox con Ubuntu, pero el laboratorio del curso monta diez servicios en red entre sí (Modbus TCP :502, OPC UA :4840, MQTT :1883). Con contenedores cada servicio arranca en segundos, tiene su propia IP dentro de una red
+bridge
+, y Wireshark puede capturar el tráfico entre ellos. Ese es exactamente el ejercicio de la sesión S6.
+Instalación · seis pasos en orden
+Manos a la obra
+Sigue los pasos en secuencia: cada uno depende del anterior. Marca la casilla al terminar cada paso — la página recuerda tu avance en este navegador.
+0 de 6 pasos
+01
+Comprobar que tu equipo puede
+PowerShell · usuario normal
+Listo
+Abre el menú Inicio, escribe
+PowerShell
+y ábrelo normal (todavía sin administrador). Pega esto:
+PowerShell
+Copiar
+# Versión y compilación de Windows
+PS>
+[System.Environment]::OSVersion.Version
+# Memoria RAM instalada, en GB
+PS>
+(Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory / 1GB
+# ¿Está activa la virtualización del procesador?
+PS>
+(Get-CimInstance Win32_ComputerSystem).HypervisorPresent
+Lo que debes ver
+Build
+22631 o mayor
+(Windows 11 23H2 en adelante), al menos
+8 GB
+de RAM y
+True
+en la última línea.
+Si la última línea dice False
+La virtualización está apagada en el BIOS/UEFI. Reinicia la laptop y entra al setup (en ASUS VivoBook normalmente
+F2
+apenas enciende), busca
+Intel Virtualization Technology
+/
+VT-x
+—o
+SVM Mode
+si es AMD— y ponlo en
+Enabled
+. Guarda con F10 y vuelve a comprobarlo. Sin esto, WSL2 no arranca.
+02
+Instalar WSL2 con Ubuntu 22.04
+PowerShell · como administrador
+Listo
+Cierra la ventana anterior. Menú Inicio → escribe
+PowerShell
+→ clic derecho →
+Ejecutar como administrador
+. Acepta el aviso azul de Windows.
+PowerShell (admin)
+Copiar
+# Instala WSL2 + la distribución Ubuntu 22.04 en un solo comando
+PS>
+wsl --install -d Ubuntu-22.04
+Descarga unos cientos de megas y te pide reiniciar.
+Reinicia.
+Al volver a entrar a Windows, se abrirá sola una ventana negra de Ubuntu que dice
+Installing, this may take a few minutes…
+y luego te pide crear tu usuario de Linux:
+Lo que te va a preguntar
+Enter new UNIX username:
+— pon algo corto y en minúsculas, por ejemplo
+chino
+. Después
+New password:
+—
+no verás asteriscos mientras escribes, es normal en Linux
+. Anótala: la vas a necesitar cada vez que uses
+sudo
+.
+Cuando termine, vuelve a PowerShell y confirma que quedó en versión 2:
+PowerShell
+Copiar
+PS>
+wsl --set-default-version 2
+PS>
+wsl --list --verbose
+Salida correcta
+Una tabla con
+Ubuntu-22.04
+, estado
+Running
+o
+Stopped
+, y sobre todo
+VERSION 2
+. Si dijera 1, ejecuta
+wsl --set-version Ubuntu-22.04 2
+.
+De paso, actualiza Ubuntu
+Abre Ubuntu desde el menú Inicio y corre
+sudo apt update && sudo apt upgrade -y
+. Tarda unos minutos y te deja el sistema al día para el resto del semestre.
+03
+Instalar Docker Desktop
+Navegador + instalador
+Listo
+Ve a
+docker.com/products/docker-desktop
+y descarga
+Docker Desktop for Windows — AMD64
+(esa es la versión para tu procesador Intel/AMD).
+Ejecuta
+Docker Desktop Installer.exe
+.
+En la pantalla de configuración, deja marcada la casilla
+«Use WSL 2 instead of Hyper-V»
+. Es la opción clave: sin ella Docker no usará el Ubuntu que acabas de instalar.
+Termina el asistente y
+cierra sesión de Windows y vuelve a entrar
+(el instalador te agrega al grupo
+docker-users
+y ese cambio solo aplica al reingresar).
+Abre Docker Desktop. La primera vez tarda un par de minutos y muestra los términos de servicio: acéptalos. Puedes
+saltarte el registro de cuenta
+; para el curso no hace falta.
+Cómo saber que arrancó bien
+Abajo a la izquierda de la ventana de Docker Desktop hay un indicador con una ballena. Debe decir
+Engine running
+en verde. Si se queda en
+Starting…
+más de cinco minutos, mira la sección de problemas al final.
+04
+Conectar Docker con tu Ubuntu
+Docker Desktop · Settings
+Listo
+Este paso es el que la mayoría olvida y luego el comando
+docker
+"no existe" dentro de Ubuntu.
+En Docker Desktop, ícono de engranaje (
+Settings
+) arriba a la derecha.
+General
+→ confirma que
+Use the WSL 2 based engine
+está encendido.
+Resources → WSL Integration
+→ activa el interruptor de
+Ubuntu-22.04
+.
+Apply & restart
+.
+Qué acabas de hacer
+Le diste a tu Ubuntu acceso al motor de Docker. A partir de ahora el mismo contenedor se controla igual desde PowerShell o desde la terminal de Ubuntu — y esa terminal de Linux es donde vas a trabajar el resto del módulo, porque es donde las guías del docente asumen que estás.
+05
+Verificar que todo funciona
+Terminal de Ubuntu
+Listo
+Abre
+Ubuntu 22.04
+desde el menú Inicio (no PowerShell: queremos probar justo la integración del paso anterior).
+Ubuntu 22.04
+Copiar
+$
+docker --version
+$
+docker compose version
+$
+docker run --rm hello-world
+Salida correcta
+Las dos primeras líneas devuelven números de versión. La tercera descarga una imagen mínima y termina con
+Hello from Docker!
+. Si llegaste aquí, el entorno está listo.
+Si dice «permission denied» o «docker: command not found»
+Cierra la terminal de Ubuntu, verifica el interruptor del paso 04 y vuelve a abrirla. La integración solo se aplica en terminales abiertas
+después
+de activarla.
+06
+Tu primer trozo de ot-lab
+Terminal de Ubuntu
+Listo
+Antes de que llegue el
+docker-compose.yml
+completo del curso, levanta dos piezas reales del laboratorio: el broker
+Mosquitto
+(MQTT, puerto 1883) y
+Node-RED
+(puerto 1880). Son los mismos servicios del nivel 2 del diagrama de la clase.
+Ubuntu · crear la carpeta
+Copiar
+$
+mkdir -p ~/ot-lab && cd ~/ot-lab
+$
+printf 'listener 1883\nallow_anonymous true\n' > mosquitto.conf
+Ahora crea el archivo de composición con
+nano docker-compose.yml
+y pega:
+docker-compose.yml
+Copiar
+services:
+mosquitto:
+image: eclipse-mosquitto:2
+container_name: ot-mosquitto
+ports:
+- "1883:1883"
+volumes:
+- ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+nodered:
+image: nodered/node-red:latest
+container_name: ot-nodered
+ports:
+- "1880:1880"
+volumes:
+- ./nodered-data:/data
+Guarda con
+Ctrl
++
+O
+,
+Enter
+, y sal con
+Ctrl
++
+X
+. Luego:
+Ubuntu · levantar y probar
+Copiar
+$
+docker compose up -d
+$
+docker ps
+# Suscríbete a un tema MQTT (deja esta ventana abierta)
+$
+docker exec -it ot-mosquitto mosquitto_sub -h localhost -t planta/#
+# En OTRA ventana de Ubuntu, publica un valor
+$
+docker exec -it ot-mosquitto mosquitto_pub -h localhost -t planta/tanque1 -m 74.2
+Lo que acabas de montar
+En la primera ventana aparece
+74.2
+: acabas de publicar una lectura de proceso y consumirla por MQTT, el mismo protocolo del bloque de convergencia OT/IT. Abre además
+localhost:1880
+en el navegador de Windows y verás Node-RED — sí, un servicio dentro de Linux dentro de Windows, accesible desde Chrome sin configurar nada.
+Cuando quieras apagarlo
+Copiar
+$
+docker compose down
+Cuando algo falla
+Los seis tropiezos habituales
+Prácticamente todos los problemas de esta instalación caen en uno de estos casos.
+«Error: 0x80370102» o «Please enable the Virtual Machine Platform»
+Falta la virtualización o falta activar la característica de Windows. Primero revisa el BIOS (paso 01). Si ahí está bien, en PowerShell
+como administrador
+:
+PowerShell (admin)
+Copiar
+PS>
+dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart
+PS>
+dism.exe /online /enable-feature /featurename:Microsoft-Windows-Subsystem-Linux /all /norestart
+Reinicia y vuelve a intentar el paso 02.
+Docker Desktop se queda en «Starting…» para siempre
+Casi siempre es WSL desactualizado. En PowerShell:
+wsl --update
+y luego
+wsl --shutdown
+. Cierra Docker Desktop desde el ícono de la bandeja (clic derecho → Quit) y ábrelo de nuevo. Docker Desktop exige
+WSL 2.1.5 o superior
+.
+La laptop se pone lentísima y «Vmmem» consume toda la RAM
+WSL2 toma por defecto hasta la mitad de tu RAM. Ponle un techo creando el archivo
+C:\Users\TU_USUARIO\.wslconfig
+con este contenido, y luego
+wsl --shutdown
+:
+.wslconfig
+Copiar
+[wsl2]
+memory=4GB
+processors=2
+swap=2GB
+Con 8 GB de RAM total,
+4 GB
+es un buen equilibrio para el ot-lab completo.
+Ya tenía VirtualBox o VMware y ahora no arrancan
+WSL2 usa Hyper-V por debajo, y las versiones antiguas de VirtualBox no conviven con él. Actualiza VirtualBox a la versión 7 o superior, que sí soporta el modo Hyper-V.
+No desactives
+la plataforma de máquina virtual: romperías Docker.
+Un puerto ya está ocupado («port is already allocated»)
+Otro programa de Windows tiene tomado ese puerto. Averigua cuál con
+netstat -ano | findstr :1880
+en PowerShell, o simplemente cambia el lado izquierdo del mapeo en el compose:
+"1881:1880"
+deja el contenedor igual y lo expone en otro puerto de tu máquina.
+El disco C: se está llenando
+Las imágenes descargadas se acumulan. Limpia lo que ya no usas con
+docker system prune -a
+(ojo: borra imágenes no usadas por ningún contenedor). Revisa cuánto ocupas con
+docker system df
+.
+Para el resto del semestre
+Tres hábitos que te ahorrarán horas
+Trabaja dentro de Linux
+Hábito 1
+Guarda los archivos del laboratorio en
+~/ot-lab
+(dentro de Ubuntu),
+no
+en
+/mnt/c/Users/…
+. Cruzar el límite entre los dos sistemas de archivos es varias veces más lento y da problemas de permisos. Para editarlos con VS Code desde Windows, instala la extensión
+WSL
+y abre la carpeta con
+code .
+desde la terminal de Ubuntu.
+Apaga lo que no uses
+Hábito 2
+docker compose down
+al terminar de estudiar, y
+wsl --shutdown
+si vas a usar la laptop con batería. Docker Desktop puede dejar de arrancarse solo al iniciar Windows:
+Settings → General → Start Docker Desktop when you sign in
+.
+Cuatro comandos bastan
+Hábito 3
+docker ps
+(qué está corriendo),
+docker logs -f nombre
+(qué está diciendo un servicio),
+docker exec -it nombre bash
+(entrar a un contenedor) y
+docker compose up -d
+/
+down
+. Con esos cuatro manejas el 90 % de las prácticas del módulo.
+Cuando el docente publique el
+docker-compose.yml
+del ot-lab en el aula virtual, solo tendrás que descargarlo a
+~/ot-lab
+y correr
+docker compose up -d
+: los diez servicios del diagrama de la sesión S1 —OpenPLC, Ignition, FUXA, Node-RED, Mosquitto, modbus-sim, Conpot y las herramientas de captura— quedarán levantados sobre la red
+bridge
+lista para Wireshark.

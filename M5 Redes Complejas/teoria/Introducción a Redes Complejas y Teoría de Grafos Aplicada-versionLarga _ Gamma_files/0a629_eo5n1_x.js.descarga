@@ -1,0 +1,1241 @@
+;!function(){try { var e="undefined"!=typeof globalThis?globalThis:"undefined"!=typeof global?global:"undefined"!=typeof window?window:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&((e._debugIds|| (e._debugIds={}))[n]="8594d29b-030a-dc81-d357-6d7323c703cc")}catch(e){}}();
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,300975,e=>{"use strict";var i=e.i(391398),t=e.i(613616),a=e.i(335884);let o=new String(".site-animations-bootstrap .editor-navbar-animations-enabled .ProseMirror .navbar-view-content{opacity:1;transform:none}.site-animations-bootstrap .editor-navbar-animations-enabled .ProseMirror .navbar-view-backdrop{box-shadow:var(--md-shadow), var(--card-border-shadow)}.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load.animatable-on-load-atom,.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load:not(.animatable-on-load-annotatable),.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load.animatable-on-load-annotatable [data-node-view-content],.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load-accent.animatable-on-load-atom,.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load-accent:not(.animatable-on-load-annotatable),.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load-accent.animatable-on-load-annotatable [data-node-view-content],.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load-content-child.animatable-on-load-atom,.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load-content-child:not(.animatable-on-load-annotatable),.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load-content-child.animatable-on-load-annotatable [data-node-view-content],.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load-as-block:not(.block-calloutBox),.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load-as-block.block-calloutBox .calloutBox{opacity:1;transition-property:var(--animation-transition-property);transition-duration:var(--animation-transition-duration);transition-timing-function:var(--animation-easing-function);transform:none}.site-animations-bootstrap .editor-animations-enabled .ProseMirror .is-present-mode .animatable-on-load.animatable-on-load-accent,.site-animations-bootstrap .editor-animations-enabled .ProseMirror .is-full-width .animatable-on-load.animatable-on-load-accent{opacity:1;transform:scale(1)}.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load-content-child.block-image,.site-animations-bootstrap .editor-animations-enabled .ProseMirror .animatable-on-load-content-child.node-smartLayoutCell [data-spotlight-parent]>*{opacity:1;transition-property:var(--animation-transition-property);transition-duration:var(--animation-transition-duration);transition-timing-function:var(--animation-easing-function);transform:none}@media not print{.editor-navbar-animations-enabled .ProseMirror .navbar-view-content{opacity:0;transform:translateY(var(--animation-yOffset));transition-property:opacity,transform;transition-duration:1s;transition-timing-function:var(--animation-easing-function)}.editor-navbar-animations-enabled .ProseMirror .navbar-view-content.animate-has-animated{opacity:1;transform:none}.editor-navbar-animations-enabled .ProseMirror .navbar-view-backdrop{transition-property:box-shadow;transition-duration:1s;transition-timing-function:var(--animation-easing-function)}.editor-navbar-animations-enabled .ProseMirror .navbar-view-backdrop.animate-has-animated{box-shadow:var(--md-shadow), var(--card-border-shadow)}.editor-animations-enabled .ProseMirror .animatable-on-load.animatable-on-load-atom,.editor-animations-enabled .ProseMirror .animatable-on-load:not(.animatable-on-load-annotatable),.editor-animations-enabled .ProseMirror .animatable-on-load.animatable-on-load-annotatable [data-node-view-content]{opacity:0;transform:translateY(var(--animation-yOffset));transition-property:var(--animation-transition-property);transition-duration:var(--animation-transition-duration);transition-timing-function:var(--animation-easing-function)}.editor-animations-enabled .ProseMirror .animatable-on-load.animate-has-animated.animatable-on-load-atom,.editor-animations-enabled .ProseMirror .animatable-on-load.animate-has-animated:not(.animatable-on-load-annotatable),.editor-animations-enabled .ProseMirror .animatable-on-load.animate-has-animated.animatable-on-load-annotatable [data-node-view-content]{opacity:1;transform:none}.editor-animations-enabled .ProseMirror .animatable-on-load-accent.animatable-on-load-atom,.editor-animations-enabled .ProseMirror .animatable-on-load-accent:not(.animatable-on-load-annotatable),.editor-animations-enabled .ProseMirror .animatable-on-load-accent.animatable-on-load-annotatable [data-node-view-content]{opacity:0;transform:translateY(var(--animation-yOffset));transition-property:var(--animation-transition-property);transition-duration:var(--animation-transition-duration);transition-timing-function:var(--animation-easing-function)}.editor-animations-enabled .ProseMirror .animatable-on-load-accent.animate-has-animated.animatable-on-load-atom,.editor-animations-enabled .ProseMirror .animatable-on-load-accent.animate-has-animated:not(.animatable-on-load-annotatable),.editor-animations-enabled .ProseMirror .animatable-on-load-accent.animate-has-animated.animatable-on-load-annotatable [data-node-view-content]{opacity:1;transform:none}.editor-animations-enabled .ProseMirror .animatable-on-load-content-child.animatable-on-load-atom,.editor-animations-enabled .ProseMirror .animatable-on-load-content-child:not(.animatable-on-load-annotatable),.editor-animations-enabled .ProseMirror .animatable-on-load-content-child.animatable-on-load-annotatable [data-node-view-content]{opacity:0;transform:translateY(var(--animation-yOffset));transition-property:var(--animation-transition-property);transition-duration:var(--animation-transition-duration);transition-timing-function:var(--animation-easing-function)}.editor-animations-enabled .ProseMirror .animatable-on-load-content-child.animate-has-animated.animatable-on-load-atom,.editor-animations-enabled .ProseMirror .animatable-on-load-content-child.animate-has-animated:not(.animatable-on-load-annotatable),.editor-animations-enabled .ProseMirror .animatable-on-load-content-child.animate-has-animated.animatable-on-load-annotatable [data-node-view-content]{opacity:1;transform:none}.editor-animations-enabled .ProseMirror .animatable-on-load-as-block:not(.block-calloutBox),.editor-animations-enabled .ProseMirror .animatable-on-load-as-block.block-calloutBox .calloutBox{opacity:0;transform:translateY(var(--animation-yOffset));transition-property:var(--animation-transition-property);transition-duration:var(--animation-transition-duration);transition-timing-function:var(--animation-easing-function)}.editor-animations-enabled .ProseMirror .animatable-on-load-as-block.animate-has-animated:not(.block-calloutBox),.editor-animations-enabled .ProseMirror .animatable-on-load-as-block.animate-has-animated.block-calloutBox .calloutBox{opacity:1;transform:none}.editor-animations-enabled .ProseMirror .is-present-mode .animatable-on-load.animatable-on-load-accent{opacity:0;transform:scale(.9)}.editor-animations-enabled .ProseMirror .is-present-mode .animatable-on-load.animatable-on-load-accent.animate-has-animated{opacity:1;transform:scale(1)}.editor-animations-enabled .ProseMirror .is-full-width .animatable-on-load.animatable-on-load-accent{opacity:0;transform:scale(.9)}.editor-animations-enabled .ProseMirror .is-full-width .animatable-on-load.animatable-on-load-accent.animate-has-animated{opacity:1;transform:scale(1)}.editor-animations-enabled .ProseMirror .animatable-on-load-content-child.block-image{opacity:0;transition-property:var(--animation-transition-property);transition-duration:var(--animation-transition-duration);transition-timing-function:var(--animation-easing-function);transform:translateY(var(--animation-yOffset))}.editor-animations-enabled .ProseMirror .animatable-on-load-content-child.block-image.animate-has-animated{opacity:1;transform:none}.editor-animations-enabled .ProseMirror .node-gallery .animatable-on-load-content-child.block-image{transition-delay:calc(var(--animation-transition-delay) * var(--animate-index))}.editor-animations-enabled .ProseMirror .animatable-on-load-content-child.node-smartLayoutCell [data-spotlight-parent]>*{opacity:0;transition-property:var(--animation-transition-property);transition-duration:var(--animation-transition-duration);transition-timing-function:var(--animation-easing-function);transform:translateY(var(--animation-yOffset));transition-delay:calc(var(--animation-transition-delay) * var(--animate-index))}.editor-animations-enabled .ProseMirror .animatable-on-load-content-child.node-smartLayoutCell.animate-has-animated [data-spotlight-parent]>*{opacity:1;transform:none}.editor-animations-enabled .ProseMirror .animatable-on-load-content-child.node-smartLayoutCell.animate-has-animated [data-spotlight-parent].smart-layout-cell-not-emphasized>*{opacity:.5}}");o.__hash="6f1d5fedab70a503";let n=o.toString(),r=()=>(0,i.jsx)("style",{id:"editor-animations-styles",dangerouslySetInnerHTML:{__html:n}});var s=e.i(583170),d=e.i(256266);e.i(905506);var l=e.i(45652);e.s(["DocEditorRootStyles",0,({children:e,isPublishedPage:o,forceHeight:n})=>{let c=(0,l.useSSRMounted)(),m=(0,a.useShouldUsePublishedVersion)(),u=(0,d.isMobileDevice)()&&(m||c);return(0,i.jsxs)(t.Flex,{alignSelf:"stretch",position:"relative",height:"string"==typeof n?n:o||u?"100%":"var(--100vh)",overflowY:u?"hidden":void 0,direction:"column",flex:u?1:void 0,children:[(0,i.jsx)(s.GlobalCardStyles,{}),(0,i.jsx)(r,{}),e]})}],300975)},669960,e=>{"use strict";e.i(755453),e.i(529232);let i=new URLSearchParams(window.location.search),t=i.get("SCHEMA_VERSION")?Number(i.get("SCHEMA_VERSION")):null;e.s(["SCHEMA_VERSION",0,t||173])},11230,e=>{"use strict";let i,t;var a=e.i(191788),o=e.i(367792);e.i(144786);var n=e.i(731378),r=e.i(418755);e.A(513918).then(e=>{i=e.applyDevTools,t=e.removeDevTools}),e.s(["useProsemirrorDevTools",0,e=>{let s=(0,r.useAppSelector)(n.selectShowProsemirrorDevTools);(0,a.useEffect)(()=>{if(e){if(s){console.debug("[Prosemirror DevTools] Activating prosemirror-dev-tools");try{"function"==typeof i&&i(e.view)}catch(e){}}else try{"function"==typeof t&&t()}catch(e){}return o.config.DEBUG_ENABLED&&(window.openPMDT=()=>{"function"==typeof i&&i(e.view)}),()=>{"function"==typeof t&&t(),delete window.openPMDT}}},[e,s])}])},579863,e=>{"use strict";var i=e.i(191788);e.i(185340);var t=e.i(863750),a=e.i(82050),o=e.i(418755);e.s(["useInitializeMediaUpload",0,function(e){let n=(0,o.useAppSelector)(a.selectWorkspaceId),r=(0,o.useAppSelector)(a.selectDocId),[s]=(0,t.useCreateSavedMediaMutation)();(0,i.useEffect)(()=>{e&&!e.isDestroyed&&n&&e.commands.initializeUploadExtension?.(n,r,s)},[s,r,e,n])}])},768050,974864,e=>{"use strict";var i=e.i(755453),t=e.i(470645),a=e.i(175863),o=e.i(615505),n=e.i(418755),r=e.i(551880),s=e.i(615393);e.i(24439);var d=e.i(103630),l=e.i(256266),c=e.i(6419),m=e.i(13948),u=e.i(581633),p=e.i(89081),h=e.i(625878);let b=()=>({absPositions:[],relPositions:[]});class g{enabled=!0;presentModePositions=b();editModePositions=b();getPositions(e){return e?this.presentModePositions:this.editModePositions}apply(e,i){let t=e.getMeta(u.AnimationsPluginKey);if(t)switch(t.type){case"addAnimationPositions":this.addAnimationPositions(t.pos,i,t.isPresentMode);break;case"resetAnimationPositions":this.resetAnimationPositions(t.isPresentMode);break;case"enableAnimations":this.enabled=t.enabled;break;default:console.warn("AnimationsState: unknown action type",t)}return this}addAnimationPositions(e,i,t){let a=this.getPositions(t),o=Math.max(...a.absPositions);e.forEach(e=>{if(e<=o)return;a.absPositions.push(e);let t=(0,h.absoluteToRelativePos)(i,e);t&&a.relPositions.push(t)})}resetAnimationPositions(e){e?this.presentModePositions=b():this.editModePositions=b()}getAnimationPositionsAbs(e,i){let t=p.ySyncPluginKey.getState(e),a=this.getPositions(i);return t?a.relPositions.map(i=>(0,h.relativeToAbsolutePos)(e,i)).filter(Boolean):a.absPositions}}var f=e.i(795478),D=e.i(131339),v=e.i(854861),y=e.i(15272),I=e.i(45954),$=e.i(906857),F=e.i(265304);let P="animate-has-animated",S="animatable-on-load",T="animatable-on-load-as-block",w="animatable-on-load-content-parent",_="animatable-on-load-content-child",A=e=>{switch(e.type.name){case"card":return!0===(0,D.isCardCollapsed)(e);case"cardAccentLayoutItem":return(0,v.isAccentCardLayoutItem)(e);case"calloutBox":case"gallery":case"smartLayout":case"divider":return!0;case"smartDiagram":return!(0,l.isSafari)();default:return(0,$.isNodeSpotlightable)(e)}},C=(e,i)=>(0,I.isSmartLayoutCellNode)(e)||(0,y.isNodeInGallery)(i),M=()=>new a.Plugin({key:u.AnimationsPluginKey,state:{init:()=>new g,apply:(e,i,t,a)=>i.apply(e,a)},props:{decorations(e){let i,a,l,u=[],p=this.getState(e);if(!1===p.enabled)return o.DecorationSet.create(e.doc,u);let h=(i=p.getAnimationPositionsAbs(e,(0,r.selectMode)((0,n.getStore)().getState())===s.EditorModeEnum.SLIDE_VIEW).reduce((e,i)=>Math.max(e,i),0),l=(a=e.doc.nodeAt(i))&&i>0?a.nodeSize:0,i+l);return e.doc.descendants((i,a,n,r)=>{let s=e.doc.resolve(a),l=A(i)||C(i,s);if(a<h&&l&&u.push(o.Decoration.node(a,a+i.nodeSize,{class:P})),(0,I.isSmartLayoutNode)(i)||(0,y.isGalleryNode)(i))u.push(o.Decoration.node(a,a+i.nodeSize,{class:w}));else if("buttonGroup"===i.type.name||(0,f.isCalloutBoxNode)(i)||(0,F.isTableNode)(i))u.push(o.Decoration.node(a,a+i.nodeSize,{class:T}));else if(C(i,s))u.push(o.Decoration.node(a,a+i.nodeSize,{class:_,style:`--animate-index: ${r+1}`}));else if(A(i)){let e=!!n&&(0,c.isAnnotatableBlock)(i,n)&&!m.GML_RENDERED_NODES.has(i.type.name),r=i.isAtom;u.push(o.Decoration.node(a,a+i.nodeSize,{class:(0,t.cx)(S,e&&"animatable-on-load-annotatable",r&&"animatable-on-load-atom")})),(0,v.isAccentCardLayoutItem)(i)&&u.push(o.Decoration.node(a,a+i.nodeSize,{class:"animatable-on-load-accent"}))}return!((0,d.isCardNode)(i)&&s.depth>1||(0,I.isSmartLayoutCellNode)(i)||"buttonGroup"===i.type.name||(0,f.isCalloutBoxNode)(i)||(0,F.isTableNode)(i))}),o.DecorationSet.create(e.doc,u)}}});e.s(["ANIMATABLE_ON_LOAD_AS_BLOCK_CLASS",0,T,"ANIMATABLE_ON_LOAD_CLASS",0,S,"ANIMATABLE_ON_LOAD_CONTENT_CHILD_CLASS",0,_,"ANIMATABLE_ON_LOAD_CONTENT_PARENT_CLASS",0,w,"AnimationsPlugin",0,M,"HAS_ANIMATED_CLASS",0,P,"getClosestAnimatablePos",0,(e,t)=>{let a=e.view.state.doc.resolve(t);if(!a)return;let o=e.state.doc.nodeAt(t);if(o&&A(o)&&!C(o,a)){let e=o.isLeaf||o.isAtom?0:-1;return{pos:a.pos+e,start:a.pos,depth:a.depth,node:o}}return(0,i.findParentNodeClosestToPos)(a,A)}],974864);let k=i.Extension.create({name:"animations",addOptions:()=>({}),addCommands:()=>({addAnimationPositions:(e,i)=>({state:t,dispatch:a})=>(a&&t.tr.setMeta(u.AnimationsPluginKey,{type:"addAnimationPositions",isPresentMode:i,pos:e}),!0),enableAnimations:e=>({state:i,dispatch:t})=>(t&&i.tr.setMeta(u.AnimationsPluginKey,{type:"enableAnimations",enabled:e}),!0),resetAnimationPositions:e=>({state:i,dispatch:t})=>(t&&i.tr.setMeta(u.AnimationsPluginKey,{type:"resetAnimationPositions",isPresentMode:e}),!0)}),addProseMirrorPlugins:()=>[M()]});e.s(["Animations",0,k],768050)},851427,e=>{"use strict";var i=e.i(85547),t=e.i(977581);e.s(["getTopLevelCardIdFromPos",0,(e,a)=>{let o=e.state.doc.content.content[0].content.content[0].attrs.id,n=e.state.doc.resolve(a),r=e.state.doc.nodeAt(a);if(r?.type.name==="card"&&1===n.depth)return r.attrs.id;let s=(0,t.findParentNodeClosestToPosWithDepth)(n,(e,t)=>"card"===e.type.name&&t<=i.CARD_DEPTH);return s?s.node.attrs.id:o}])},69612,(e,i,t)=>{var a=e.r(650119),o=e.r(679617),n=e.r(734403),r=e.r(648346),s=e.r(963115),d=e.r(33483);i.exports=function(e,i,t,l){var c=-1,m=o,u=!0,p=e.length,h=[],b=i.length;if(!p)return h;t&&(i=r(i,s(t))),l?(m=n,u=!1):i.length>=200&&(m=d,u=!1,i=new a(i));e:for(;++c<p;){var g=e[c],f=null==t?g:t(g);if(g=l||0!==g?g:0,u&&f==f){for(var D=b;D--;)if(i[D]===f)continue e;h.push(g)}else m(i,f,l)||h.push(g)}return h}},754149,(e,i,t)=>{var a=e.r(69612),o=e.r(623428),n=e.r(163098);i.exports=o(function(e,i){return n(e)?a(e,i):[]})},54120,211753,523106,311873,831860,588848,e=>{"use strict";var i=e.i(979021),t=e.i(476116),a=e.i(754149),o=e.i(275316),n=e.i(418755);let r=Math.floor,s=Math.abs,d=Math.round,l=Math.log10;e.s(["abs",0,s,"exp10",0,e=>Math.pow(10,e),"floor",0,r,"isNegativeZero",0,e=>0!==e?e<0:1/e<0,"log10",0,l,"max",0,(e,i)=>e>i?e:i,"min",0,(e,i)=>e<i?e:i,"round",0,d],211753);let c=e=>new Promise(e);Promise.all.bind(Promise);let m=e=>Error(e);e.s(["create",0,m],523106);let u=e=>c((i,t)=>{e.onerror=e=>t(Error(e.target.error)),e.onsuccess=e=>i(e.target.result)}),p=e=>u(indexedDB.deleteDatabase(e)),h=(e,i,t="readwrite")=>{let a=e.transaction(i,t);return i.map(e=>D(a,e))},b=(e,i)=>u(e.count(i)),g=(e,i)=>u(e.delete(i)),f=(e,i)=>u(e.add(i)),D=(e,i)=>e.objectStore(i),v=()=>new Map,y=()=>new Set,I=Array.from,$=Array.isArray;e.s(["from",0,I,"isArray",0,$,"unfold",0,(e,i)=>{let t=Array(e);for(let a=0;a<e;a++)t[a]=i(a,t);return t}],311873);class F{constructor(){this._observers=v()}on(e,i){var t;let a;(t=this._observers,void 0===(a=t.get(e))&&t.set(e,a=y()),a).add(i)}once(e,i){let t=(...a)=>{this.off(e,t),i(...a)};this.on(e,t)}off(e,i){let t=this._observers.get(e);void 0!==t&&(t.delete(i),0===t.size&&this._observers.delete(e))}emit(e,i){return I((this._observers.get(e)||v()).values()).forEach(e=>e(...i))}destroy(){this._observers=v()}}e.s(["Observable",0,F],831860);var P=e.i(802818);let S="custom",T="updates",w=(e,i=()=>{})=>{let t,a,[o]=h(e.db,[T]);return(t=e._dbref,a=IDBKeyRange.lowerBound(t,!1),u(o.getAll(a,void 0))).then(t=>{i(o),P.transact(e.doc,()=>{t.forEach(i=>P.applyUpdate(e.doc,i))},e,!1)}).then(()=>((e,i=null)=>{let t;return t=null,((e,i,t,a="next")=>{let o,n;return o=e.openKeyCursor(i,a),n=e=>t(e.key),c((e,i)=>{o.onerror=i,o.onsuccess=async i=>{let t=i.target.result;if(null===t||await n(t)===!1)return e();t.continue()}})})(e,i,e=>(t=e,!1),"prev").then(()=>t)})(o).then(i=>{e._dbref=i+1})).then(()=>b(o).then(i=>{e._dbsize=i})).then(()=>o)};class _ extends F{constructor(e,i){super(),this.doc=i,this.name=e,this._dbref=0,this._dbsize=0,this._destroyed=!1,this.db=null,this.synced=!1,this._db=((e,i)=>c((t,a)=>{let o=indexedDB.open(e);o.onupgradeneeded=e=>i(e.target.result),o.onerror=e=>a(m(e.target.error)),o.onsuccess=e=>{let i=e.target.result;i.onversionchange=()=>{i.close()},t(i)}}))(e,e=>[["updates",{autoIncrement:!0}],["custom"]].forEach(i=>e.createObjectStore.apply(e,i))),this.whenSynced=this._db.then(e=>(this.db=e,w(this,e=>f(e,P.encodeStateAsUpdate(i))).then(()=>(this._destroyed||(this.emit("synced",[this]),this.synced=!0),this)))),this._storeTimeout=1e3,this._storeTimeoutId=null,this._storeUpdate=(e,i)=>{if(this.db&&i!==this){let[i]=h(this.db,[T]);f(i,e),++this._dbsize>=500&&(null!==this._storeTimeoutId&&clearTimeout(this._storeTimeoutId),this._storeTimeoutId=setTimeout(()=>{((e,i=!0)=>w(e).then(t=>{(i||e._dbsize>=500)&&f(t,P.encodeStateAsUpdate(e.doc)).then(()=>{let i;return g(t,(i=e._dbref,IDBKeyRange.upperBound(i,!0)))}).then(()=>b(t).then(i=>{e._dbsize=i}))}))(this,!1),this._storeTimeoutId=null},this._storeTimeout))}},i.on("update",this._storeUpdate),this.destroy=this.destroy.bind(this),i.on("destroy",this.destroy)}destroy(){return this._storeTimeoutId&&clearTimeout(this._storeTimeoutId),this.doc.off("update",this._storeUpdate),this.doc.off("destroy",this.destroy),this._destroyed=!0,this._db.then(e=>{e.close()})}clearData(){return this.destroy().then(()=>{p(this.name)})}get(e){return this._db.then(i=>{let[t]=h(i,[S],"readonly");return u(t.get(e))})}set(e,i){return this._db.then(t=>{let[a]=h(t,[S]);return u(a.put(i,e))})}del(e){return this._db.then(i=>{let[t]=h(i,[S]);return g(t,e)})}}var A=e.i(551880),C=e.i(402801);let M=()=>"indexedDB"in window&&"localStorage"in window&&C.isLocalStorageSupported;e.s(["isOfflineEditingSupported",0,M,"isOfflineModeSupported",0,()=>!("u"<typeof navigator)&&"serviceWorker"in navigator&&M()],588848);var k=e.i(233134),E=e.i(420564);let B=M();class q{store=(0,n.getStore)();async enable(){}async disable(){}get enabled(){return B&&((0,E.selectOfflineModeEnabled)(this.store.getState())||o.featureFlags.get("offlineEditing"))}async loadYDoc(e,i){return this.enabled?!!(0,E.selectSyncedYDocs)(this.store.getState())[e]&&(this.setup(e,i),!0):(console.warn("Cannot setupForDocLoad when it is not enabled"),!1)}async syncYDoc(e,i){this.enabled?(await this.setup(e,i),this.store.dispatch((0,E.setYdocSynced)({docId:e,lastSynced:new Date().toISOString()}))):console.warn("Cannot setup IndexedDB for doc as it is not enabled")}setup(e,t){return new Promise(a=>{let o=new _(e,t),n=(0,i.default)(()=>{let e=t.getMap("SCHEMA_VERSION").get("REQUIRED_VERSION");o.set("lastUpdated",new Date().toISOString()),o.set("schemaVersion",e||"")},1e3);t.on("update",n),t.on("destroy",()=>{n.cancel(),a()}),o.on("synced",()=>{a()})})}async gc(){let e=Date.now(),i=Object.values(this.syncedYDocs).filter(i=>!!i.lastSynced&&e-new Date(i.lastSynced).getTime()>k.YDOC_EXPIRATION_MS).map(e=>e.docId),t=(0,A.selectHocuspocusProviderDocId)(this.store.getState());t?this.removeDocs((0,a.default)(i,t)):this.removeDocs(i)}async removeDocs(e){if(0===e.length)return;this.store.dispatch((0,E.removeYDocSyncedDocs)({docIds:e}));let i=e.map(e=>p(e));await Promise.all(i)}async debug(){return{syncedYdocs:this.syncedYDocs}}get syncedYDocs(){return(0,E.selectSyncedYDocs)(this.store.getState())}}let N=(0,t.default)(()=>new q);e.s(["getYDocOfflineCache",0,N],54120)},50635,e=>{"use strict";var i=e.i(159080);let t=i.gql`
+  fragment DefaultThemeFontFields on ThemeFont {
+    id
+    name
+    url
+  }
+`;i.gql`
+  fragment SourceThemeFields on Theme {
+    id
+    workspaceId
+    name
+    headingFont
+    headingFontWeight
+    bodyFont
+    bodyFontWeight
+    accentColor
+    logoUrl
+    config
+    priority
+    previewUrl
+    archived
+    createdTime
+    updatedTime
+  }
+`;let a=i.gql`
+  ${t}
+  fragment DefaultThemeFields on Theme {
+    id
+    workspaceId
+    name
+    headingFont
+    headingFontWeight
+    bodyFont
+    bodyFontWeight
+    accentColor
+    logoUrl
+    config
+    priority
+    previewUrl
+    archived
+    createdTime
+    updatedTime
+    fonts {
+      ... on ThemeFont {
+        ...DefaultThemeFontFields
+      }
+    }
+  }
+`;i.gql`
+  ${a}
+  # Mutations whose results are written into the GetThemes list (via
+  # cache.writeQuery) must select every field GetThemes selects — including
+  # createdBy — or Apollo drops the write with "Missing field" errors.
+  fragment ThemeCreatedByFields on Theme {
+    createdBy {
+      id
+      displayName
+      email
+      profileImageUrl
+    }
+  }
+
+  mutation CreateTheme($input: CreateThemeInput!) {
+    createTheme(input: $input) {
+      ...DefaultThemeFields
+      ...ThemeCreatedByFields
+      docCount
+    }
+  }
+
+  mutation UpdateTheme($input: UpdateThemeInput!) {
+    updateTheme(input: $input) {
+      ...DefaultThemeFields
+      ...ThemeCreatedByFields
+      docCount
+    }
+  }
+
+  mutation MakeThemeStandard($id: ID!, $newId: ID) {
+    makeThemeStandard(id: $id, newId: $newId) {
+      ...DefaultThemeFields
+      docCount
+    }
+  }
+
+  mutation DuplicateTheme($id: ID!) {
+    duplicateTheme(id: $id) {
+      ...DefaultThemeFields
+      ...ThemeCreatedByFields
+    }
+  }
+
+  query GetTheme($id: ID) {
+    theme(id: $id) {
+      ...DefaultThemeFields
+      ...ThemeCreatedByFields
+    }
+  }
+
+  query GetThemeWithCount($id: ID) {
+    theme(id: $id) {
+      ...DefaultThemeFields
+      ...ThemeCreatedByFields
+      docCount
+      siteCount
+    }
+  }
+
+  query GetThemes($workspaceId: ID, $archived: Boolean) {
+    themes(workspaceId: $workspaceId, archived: $archived) {
+      ...DefaultThemeFields
+      ...ThemeCreatedByFields
+    }
+  }
+
+  mutation ArchiveTheme($id: ID!) {
+    archiveTheme(id: $id) {
+      ...DefaultThemeFields
+      ...ThemeCreatedByFields
+      docCount
+      siteCount
+    }
+  }
+
+  mutation UnarchiveTheme($id: ID!) {
+    unarchiveTheme(id: $id) {
+      ...DefaultThemeFields
+      ...ThemeCreatedByFields
+    }
+  }
+
+  query GetFileThemeData($fileId: ID!) {
+    file(id: $fileId) {
+      id
+      theme {
+        id
+      }
+      fileTheme {
+        ...DefaultThemeFields
+      }
+    }
+  }
+
+  mutation UpdateFileThemeData($input: UpdateFileThemeInput!) {
+    updateFileTheme(input: $input) {
+      id
+      fileTheme {
+        ...DefaultThemeFields
+      }
+      theme {
+        ...DefaultThemeFields
+      }
+    }
+  }
+
+  mutation RestoreThemeFromSnapshot($input: RestoreThemeFromSnapshotInput!) {
+    restoreThemeFromSnapshot(input: $input)
+  }
+`;let o=i.gql`
+  fragment DefaultDomainsFields on Domain {
+    id
+    name
+    status
+    builtin
+    createdTime
+    updatedTime
+    setupMethod
+    siteId
+    canonical
+  }
+`;i.gql`
+  fragment FileSiteFragment on Site {
+    id
+    workspaceId
+    name
+    domains {
+      ...DefaultDomainsFields
+    }
+    hasCustomDomain
+    currentDeployment {
+      id
+      buildHost
+      deploymentTime
+      siteSettings
+    }
+    createdTime
+    updatedTime
+    previewUrl
+    archived
+    enabled
+    faviconUrl
+    createdBy {
+      email
+      profileImageUrl
+      displayName
+      id
+    }
+    navEnabled
+    navContent
+    gtmContainerId
+    metaPixelId
+  }
+`,i.gql`
+  ${a}
+  ${o}
+  fragment SiteFragment on Site {
+    ...FileSiteFragment
+    themeId
+    theme {
+      ...DefaultThemeFields
+    }
+    files {
+      id
+      title
+      workspaceAccess
+      pages {
+        ...MinimalPageFields
+      }
+    }
+  }
+
+  mutation UpdateSite($input: UpdateSiteInput!) {
+    updateSite(input: $input) {
+      id
+      name
+      faviconUrl
+      themeId
+      navEnabled
+      navContent
+      gtmContainerId
+      metaPixelId
+    }
+  }
+
+  mutation AddDomain($input: AddDomainInput!) {
+    addDomain(input: $input) {
+      id
+      domains {
+        id
+        name
+        status
+      }
+    }
+  }
+
+  mutation DeleteDomain($id: ID!) {
+    deleteDomain(id: $id) {
+      id
+    }
+  }
+
+  mutation changeBuiltinDomain($input: ChangeBuiltinDomainInput!) {
+    changeBuiltinDomain(input: $input) {
+      id
+      domains {
+        name
+        status
+        builtin
+      }
+    }
+  }
+
+  query GetSite($id: ID!) {
+    site(id: $id) {
+      ...SiteFragment
+    }
+  }
+
+  # When moving to files, we only care about a subset of the fields from the
+  # site query.
+  query GetSiteForFile($id: ID!) {
+    site(id: $id) {
+      ...FileSiteFragment
+    }
+  }
+
+  query GetDomains($workspaceId: ID!, $name: String!) {
+    domains(workspaceId: $workspaceId, name: $name) {
+      ...DefaultDomainsFields
+      siteId
+      siteName
+      siteArchived
+    }
+  }
+
+  query GetPublishedPageWithSnapshot($id: ID!) {
+    publishedPage(id: $id) {
+      id
+      title
+      file {
+        id
+        title
+        archived
+        disabled
+        workspace {
+          products
+          id
+          # NB: Need this so that useCan works properly.
+          __typename
+        }
+        theme {
+          ...DefaultThemeFields
+        }
+        site {
+          id
+          hasCustomDomain
+          faviconUrl
+          navEnabled
+          navContent
+          gtmContainerId
+          metaPixelId
+        }
+        createdTime
+        updatedTime
+        editedTime
+        publishedTime
+        savedTime
+        links {
+          url
+          nodeType
+          status
+        }
+        mainPageId
+        pages {
+          id
+          title
+          description
+          archived
+          path
+          offline
+          createdTime
+          updatedTime
+          editedTime
+          previewUrl
+          pageOrder
+          currentSnapshotId
+          publishedSnapshotId
+          publishedTime
+        }
+        isTemplate
+        source
+        __typename
+      }
+      editors {
+        user {
+          id
+          firstName
+          lastName
+          displayName
+          profileImageUrl
+          __typename
+        }
+        docId
+        lastEdited
+        __typename
+      }
+      publishedSnapshot {
+        id
+        content
+      }
+      previewUrl
+      editedTime
+      canonicalUrl
+      links {
+        url
+        nodeType
+        status
+      }
+      searchEngineIndexingAllowed
+      __typename
+    }
+  }
+
+  mutation PublishSite($id: ID!) {
+    publishSite(id: $id) {
+      ...SiteFragment
+    }
+  }
+
+  mutation UnpublishSite($id: ID!) {
+    unpublishSite(id: $id) {
+      ...SiteFragment
+    }
+  }
+
+  mutation PublishDoc($id: ID!) {
+    publishDoc(id: $id) {
+      id
+      publishedTime
+      publishedSnapshot {
+        id
+      }
+    }
+  }
+
+  mutation VerifyDomain($id: ID!) {
+    verifyDomain(id: $id) {
+      id
+      domains {
+        id
+        name
+        status
+      }
+    }
+  }
+
+  mutation TransferDomain($id: ID!, $siteId: ID!) {
+    transferDomain(id: $id, siteId: $siteId) {
+      id
+      siteId
+      name
+    }
+  }
+
+  mutation MakeCanonicalDomain($id: ID!) {
+    makeCanonicalDomain(id: $id) {
+      id
+      domains {
+        ...DefaultDomainsFields
+      }
+    }
+  }
+
+  query CheckDomain($name: String!) {
+    checkDomain(name: $name) {
+      ok
+      dns {
+        status
+        errors {
+          code
+          message
+        }
+      }
+      ssl {
+        ok
+        errors {
+          code
+          message
+        }
+      }
+      http {
+        ok
+        errors {
+          code
+          message
+        }
+      }
+      actions {
+        code
+        data
+      }
+    }
+  }
+`,i.gql`
+  fragment DocEditorsFields on DocEditor {
+    user {
+      id
+      displayName
+      email
+      profileImageUrl
+    }
+    lastEdited
+  }
+`;let n=i.gql`
+  fragment FileCollaboratorFields on FileCollaborator {
+    user {
+      id
+      displayName
+      email
+      profileImageUrl
+    }
+    fileId
+    permission
+    guest
+    accessLinkId
+  }
+
+  fragment FileInvitationsFields on FileInvitation {
+    id
+    fileId
+    email
+    permission
+  }
+`;i.gql`
+  fragment MinimalPageFields on Page {
+    id
+    title
+    description
+    archived
+    path
+    offline
+    createdTime
+    updatedTime
+    editedTime
+    titleEdited
+    pathEdited
+    previewUrl
+    pageOrder
+    currentSnapshotId
+    publishedSnapshotId
+    publishedTime
+  }
+`,i.gql`
+  fragment PageFields on Doc {
+    id
+    title
+    titleEdited
+    titleCard {
+      id
+      previewUrl
+    }
+    path
+    previewUrl
+    archived
+    disabled
+    createdTime
+    updatedTime
+    editedTime
+    savedTime
+    currentSnapshotId
+    publishedSnapshotId
+    publishedSnapshot {
+      content
+    }
+    publishedTime
+    source
+    comments {
+      ...CommentFields # defined in sections/docs/graphql.ts
+    }
+    reactions {
+      ...ReactionFields # defined in sections/docs/graphql.ts
+    }
+    links {
+      url
+      status
+    }
+    # Including docUser fields required for Apollo cache optimistic updates
+    # TODO if we use this in multiple places, extract a fragment
+    docUser {
+      id
+      docId
+      lastViewed
+      lastEdited
+      favorited
+    }
+    editors {
+      ...DocEditorsFields
+    }
+    createdBy {
+      firstName
+      displayName
+      id
+      email
+    }
+    docGenerateInput {
+      id
+      status
+      settings
+      docGeneration {
+        id
+        generationType
+      }
+    }
+  }
+`,i.gql`
+  fragment PageSubscriptionFields on DocSubscription {
+    id
+    title
+    titleEdited
+    titleCard {
+      id
+      previewUrl
+    }
+    archived
+    updatedTime
+    editedTime
+    savedTime
+    publishedTime
+    editors {
+      ...DocEditorsFields
+    }
+  }
+`,i.gql`
+  fragment AccessLinkFields on AccessLink {
+    id
+    docId
+    fileId
+    type
+    permission
+    token
+    url
+  }
+`,i.gql`
+  fragment FileFields on File {
+    id
+    title
+    titleEdited
+    createdByHarnessSessionId
+    previewUrl
+    archived
+    disabled
+    theme {
+      ...DefaultThemeFields
+    }
+    sourceTheme {
+      ...SourceThemeFields
+    }
+    channels {
+      id
+      name
+      permission
+      slug
+    }
+    createdBy {
+      id
+      displayName
+      email
+    }
+    accessLinks {
+      ...AccessLinkFields
+    }
+    collaborators {
+      ...FileCollaboratorFields
+    }
+    invitations {
+      ...FileInvitationsFields
+    }
+    fileUser {
+      id
+      fileId
+      lastViewed
+      lastEdited
+      favorited
+      editCount
+    }
+    site {
+      id
+      enabled
+      archived
+      hasCustomDomain
+      currentDeployment {
+        id
+        deploymentTime
+      }
+      domains {
+        ...DefaultDomainsFields
+      }
+    }
+    createdTime
+    updatedTime
+    editedTime
+    publishedTime
+    savedTime
+    mainPageId
+    workspace {
+      id
+      name
+      products
+      createdTime
+      gammaDataProcessingRole
+      workspaceSettings {
+        workspaceId
+        sites
+        accessLinks
+        searchIndexing
+        workspaceSharing
+      }
+    }
+    workspaceAccess
+    pages {
+      ...MinimalPageFields
+    }
+    searchEngineIndexingEnabled
+    isTemplate
+    contentType
+  }
+`,i.gql`
+  query GetFilePassword($id: ID!) {
+    getFilePassword(id: $id)
+  }
+`,i.gql`
+  subscription SubscribeToFile($id: ID!) {
+    file(id: $id) {
+      ... on FileSubscription {
+        file {
+          ...FileFields
+        }
+      }
+    }
+  }
+`,i.gql`
+  mutation archiveFile($id: ID!) {
+    archiveFile(id: $id) {
+      id
+      archived
+    }
+  }
+`,i.gql`
+  mutation updateFileAccessLinks($id: ID!, $access: Permission) {
+    updateFile(input: { id: $id, accessLinks: [{ permission: $access }] }) {
+      id
+      accessLinks {
+        ...AccessLinkFields
+      }
+    }
+  }
+`,i.gql`
+  mutation updateFileWorkspaceAccess($id: ID!, $access: Permission) {
+    updateFile(input: { id: $id, workspaceAccess: $access }) {
+      id
+      workspaceAccess
+      channels {
+        id
+        name
+        permission
+        slug
+      }
+    }
+  }
+`,i.gql`
+  mutation UpdateFileChannel(
+    $id: ID!
+    $channelId: ID
+    $permission: Permission
+  ) {
+    updateFile(
+      input: { id: $id, channelId: $channelId, workspaceAccess: $permission }
+    ) {
+      id
+      channels {
+        id
+        name
+        permission
+        slug
+      }
+    }
+  }
+`,i.gql`
+  mutation RemoveFileFromChannel($id: ID!) {
+    updateFile(input: { id: $id, channelId: null }) {
+      id
+      channels {
+        id
+        name
+        permission
+        slug
+      }
+    }
+  }
+`,i.gql`
+  mutation unarchiveFile($id: ID!) {
+    unarchiveFile(id: $id) {
+      id
+      archived
+    }
+  }
+`,i.gql`
+  mutation UpdateFileTitle($id: ID!, $title: String!, $titleEdited: Boolean) {
+    updateFile(input: { id: $id, title: $title, titleEdited: $titleEdited }) {
+      id
+      title
+      titleEdited
+    }
+  }
+`,i.gql`
+  mutation UpdateFileTheme($id: ID!, $themeId: ID) {
+    updateFile(input: { id: $id, themeId: $themeId }) {
+      id
+      theme {
+        ...DefaultThemeFields
+      }
+    }
+  }
+`,i.gql`
+  mutation UpdateFileMainPage($fileId: ID!, $pageId: ID!) {
+    updateFile(input: { id: $fileId, mainPageId: $pageId }) {
+      id
+      mainPageId
+      pages {
+        ...MinimalPageFields
+      }
+    }
+  }
+`,i.gql`
+  mutation UpdatePageTitle(
+    $id: ID!
+    $title: String!
+    $titleEdited: Boolean
+    $path: String
+    $pathEdited: Boolean
+  ) {
+    updatePage(
+      input: {
+        id: $id
+        title: $title
+        titleEdited: $titleEdited
+        path: $path
+        pathEdited: $pathEdited
+      }
+    ) {
+      id
+      title
+      path
+      titleEdited
+      pathEdited
+      updatedTime
+    }
+  }
+`,i.gql`
+  mutation UpdatePageDescription($id: ID!, $description: String!) {
+    updatePage(input: { id: $id, description: $description }) {
+      id
+      description
+      updatedTime
+    }
+  }
+`,i.gql`
+  mutation UpdatePagePath($id: ID!, $path: String, $pathEdited: Boolean) {
+    updatePage(input: { id: $id, path: $path, pathEdited: $pathEdited }) {
+      id
+      title
+      path
+      titleEdited
+      pathEdited
+      updatedTime
+    }
+  }
+`,i.gql`
+  mutation UpdatePageOffline($id: ID!, $offline: Boolean!) {
+    updatePage(input: { id: $id, offline: $offline }) {
+      id
+      offline
+      updatedTime
+    }
+  }
+`,i.gql`
+  mutation archivePage($id: ID!) {
+    archivePage(id: $id) {
+      id
+      archived
+    }
+  }
+`,i.gql`
+  mutation unarchivePage($id: ID!) {
+    unarchivePage(id: $id) {
+      id
+      archived
+    }
+  }
+`,i.gql`
+  mutation DeletePage($id: ID!) {
+    deletePage(id: $id)
+  }
+`,i.gql`
+  mutation SetFilePassword($id: ID!, $password: String!) {
+    setFilePassword(id: $id, password: $password) {
+      id
+      accessLinks {
+        ...AccessLinkFields
+      }
+    }
+  }
+`,i.gql`
+  mutation RemoveFilePassword($id: ID!) {
+    removeFilePassword(id: $id) {
+      id
+      accessLinks {
+        ...AccessLinkFields
+      }
+    }
+  }
+`,i.gql`
+  mutation UpdateFileSearchIndexing($id: ID!, $enabled: Boolean!) {
+    updateSearchEngineIndexing(fileId: $id, enable: $enabled) {
+      id
+      searchEngineIndexingEnabled
+    }
+  }
+`,i.gql`
+  ${n}
+  mutation AddFileCollaborators(
+    $id: ID!
+    $collaborators: [FileCollaboratorInput!]!
+  ) {
+    addFileCollaborators(fileId: $id, collaborators: $collaborators) {
+      id
+      collaborators {
+        ...FileCollaboratorFields
+      }
+      invitations {
+        ...FileInvitationsFields
+      }
+    }
+  }
+`,i.gql`
+  ${n}
+  mutation RemoveFileCollaborators(
+    $id: ID!
+    $collaborators: [FileCollaboratorRemovalInput!]!
+  ) {
+    removeFileCollaborators(fileId: $id, collaborators: $collaborators) {
+      id
+      collaborators {
+        ...FileCollaboratorFields
+      }
+      invitations {
+        ...FileInvitationsFields
+      }
+    }
+  }
+`,i.gql`
+  mutation EnablePublishing($id: ID!) {
+    enablePublishing(id: $id) {
+      id
+      site {
+        id
+        enabled
+      }
+    }
+  }
+`,i.gql`
+  mutation DisablePublishing($id: ID!) {
+    disablePublishing(id: $id) {
+      id
+      site {
+        id
+        enabled
+      }
+    }
+  }
+`,i.gql`
+  mutation DuplicateFile($duplicateFileInput: DuplicateFileInput!) {
+    duplicateFile(input: $duplicateFileInput) {
+      id
+      title
+      mainPageId
+    }
+  }
+`,i.gql`
+  mutation DuplicatePage($duplicatePageInput: DuplicatePageInput!) {
+    duplicatePage(input: $duplicatePageInput) {
+      id
+      title
+    }
+  }
+`,i.gql`
+  mutation AddFileCollaboratorByAccessLink($fileId: ID!) {
+    addFileCollaboratorByAccessLink(fileId: $fileId) {
+      id
+      collaborators {
+        ...FileCollaboratorFields
+      }
+    }
+  }
+`,i.gql`
+  mutation FavoriteFile($id: ID!) {
+    favoriteFile(id: $id) {
+      id
+      favorited
+    }
+  }
+`,i.gql`
+  mutation UnfavoriteFile($id: ID!) {
+    unfavoriteFile(id: $id) {
+      id
+      favorited
+    }
+  }
+`,i.gql`
+  mutation DeleteFile($id: ID!) {
+    deleteFile(id: $id)
+  }
+`,i.gql`
+  fragment FileUserUpdate on File {
+    fileUser {
+      id
+      fileId
+      lastViewed
+      lastEdited
+      favorited
+    }
+  }
+`,i.gql`
+  query GetCurrentPageForRemix($id: ID!) {
+    currentPage(id: $id) {
+      file {
+        id
+        isTemplate
+      }
+      page {
+        id
+      }
+    }
+  }
+`;let r=i.gql`
+  mutation CreateFile($input: CreateFileInput!) {
+    createFile(input: $input) {
+      id
+      pages {
+        id
+      }
+    }
+  }
+`,s=i.gql`
+  ${o}
+  fragment HomeFileFields on File {
+    id
+    title
+    mainPageId
+    archived
+    createdTime
+    updatedTime
+    editedTime
+    source
+    contentType
+    previewUrl
+    createdBy {
+      profileImageUrl
+      displayName
+      id
+      email
+    }
+    fileUser {
+      id
+      lastViewed
+      lastEdited
+      favorited
+    }
+    channels {
+      id
+      name
+      slug
+      permission
+    }
+    workspace {
+      id
+      name
+      createdTime
+      gammaDataProcessingRole
+      workspaceSettings {
+        workspaceId
+        sites
+        accessLinks
+        searchIndexing
+        workspaceSharing
+      }
+    }
+    workspaceAccess
+    site {
+      id
+      name
+      archived
+      enabled
+      faviconUrl
+      hasCustomDomain
+      previewUrl
+      domains {
+        ...DefaultDomainsFields
+      }
+    }
+    collaborators {
+      permission
+      fileId
+      user {
+        id
+      }
+    }
+    accessLinks {
+      ...AccessLinkFields
+    }
+  }
+`;i.gql`
+  ${s}
+  query GetFiles(
+    $first: Int
+    $after: String
+    $workspaceId: ID
+    $createdBy: ID
+    $archived: Boolean
+    $sortBy: FileSortOrder
+    $isPrivate: Boolean
+    $isApiGenerated: Boolean
+    $channelId: ID
+    $isSite: Boolean
+    $isTemplate: Boolean
+  ) {
+    files(
+      first: $first
+      after: $after
+      workspaceId: $workspaceId
+      createdBy: $createdBy
+      archived: $archived
+      sortBy: $sortBy
+      isPrivate: $isPrivate
+      isApiGenerated: $isApiGenerated
+      channelId: $channelId
+      isSite: $isSite
+      isTemplate: $isTemplate
+    ) {
+      edges {
+        node {
+          ...HomeFileFields
+        }
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+    }
+  }
+`,i.gql`
+  ${s}
+  query GetSharedFiles(
+    $first: Int
+    $after: String
+    $archived: Boolean
+    $sortBy: FileSortOrder
+  ) {
+    sharedFiles(
+      first: $first
+      after: $after
+      archived: $archived
+      sortBy: $sortBy
+    ) {
+      edges {
+        node {
+          ...HomeFileFields
+        }
+      }
+      pageInfo {
+        endCursor
+        hasNextPage
+      }
+    }
+  }
+`,i.gql`
+  ${s}
+  query GetFile($id: ID!) {
+    file(id: $id) {
+      ...HomeFileFields
+      titleEdited
+      disabled
+      savedTime
+      publishedTime
+      searchEngineIndexingEnabled
+      isTemplate
+      mainPageId
+      pages {
+        ...MinimalPageFields
+      }
+      theme {
+        ...DefaultThemeFields
+      }
+      invitations {
+        ...FileInvitationsFields
+      }
+      accessLinks {
+        ...AccessLinkFields
+      }
+      collaborators {
+        ...FileCollaboratorFields
+      }
+      workspace {
+        id
+        name
+        products
+        createdTime
+        workspaceSettings {
+          workspaceId
+          sites
+          accessLinks
+          searchIndexing
+        }
+      }
+    }
+  }
+`,i.gql`
+  query GetPage($id: ID!, $password: String) {
+    currentPage(id: $id, password: $password) {
+      file {
+        id
+      }
+      page {
+        ...PageFields
+      }
+    }
+  }
+`,i.gql`
+  query GetCurrentPage($id: ID!, $password: String) {
+    currentPage(id: $id, password: $password) {
+      file {
+        ...FileFields
+      }
+      page {
+        ...PageFields
+      }
+    }
+  }
+`,i.gql`
+  mutation ReorderPages($fileId: ID!, $pages: [ID!]!, $bounds: OrderBounds!) {
+    reorderPages(input: { fileId: $fileId, pages: $pages, bounds: $bounds }) {
+      id
+      __typename
+      pages {
+        id
+        pageOrder
+      }
+    }
+  }
+`,i.gql`
+  subscription SubscribeToPage($id: ID!) {
+    doc(id: $id) {
+      ... on DocSubscription {
+        ...PageSubscriptionFields
+      }
+
+      ... on DocCommentsSubscription {
+        id
+        comments {
+          ...CommentFields
+        }
+      }
+      ... on DocReactionsSubscription {
+        id
+        reactions {
+          ...ReactionFields
+        }
+      }
+      ... on DocLinksSubscription {
+        id
+        links {
+          url
+          status
+        }
+      }
+    }
+  }
+`,e.s(["CREATE_FILE_GQL",0,r],50635)},532812,e=>{"use strict";var i=e.i(391398),t=e.i(776204),a=e.i(620020),o=e.i(358280),n=e.i(203828),r=e.i(191788);e.i(185340);var s=e.i(863750),d=e.i(341849);e.i(144786);var l=e.i(849187),c=e.i(50635),m=e.i(989568);e.i(484484);var u=e.i(994757),p=e.i(979928),h=e.i(669960),b=e.i(378481);e.i(615835);var g=e.i(25747);let f={example_deck_clone_toast:s.DocSource.DuplicateInspiration,import_google_doc:s.DocSource.ImportGoogleDoc,import_google_slides:s.DocSource.ImportGoogleSlides,import_docx:s.DocSource.ImportDocx,import_pptx:s.DocSource.ImportPptx,import_webpage:s.DocSource.ImportWebpage,import_pdf:s.DocSource.ImportPdf,blank:s.DocSource.Blank,template_browser:s.DocSource.DuplicateTemplate,get_started_modal:s.DocSource.Blank,template_modal_griditem:s.DocSource.DuplicateTemplate,template_dashboard_griditem:s.DocSource.DuplicateTemplate,template_modal_preview:s.DocSource.DuplicateTemplate,template_modal_preview_create_theme:s.DocSource.DuplicateTemplate,"slash-new":s.DocSource.SlashNew,editor_toolbar_doc_menu_duplicate:s.DocSource.DuplicateDoc,dashboard_docs_view_duplicate:s.DocSource.DuplicateDoc,dashboard_files_view_duplicate:s.DocSource.DuplicateFile,ai_generated:s.DocSource.AiGenerated,ai_generated_advanced:s.DocSource.AiGenerated,sites_add_page:s.DocSource.SitesAddPage,sites_copy_to_site:s.DocSource.SitesCopyToSite,sites_duplicate_page:s.DocSource.SitesDuplicatePage,editor_y_doc_too_large_duplicate:s.DocSource.DuplicateDoc,file_add_page:s.DocSource.SitesAddPage,snapshots_drawer_duplicate:s.DocSource.DuplicateDoc,workspace_template:s.DocSource.DuplicateDoc,standard_template:s.DocSource.DuplicateDoc};e.s(["docCreatedSourceToSource",0,f,"useCreateFileAndNavigate",0,()=>{let{user:e,currentWorkspace:s}=(0,g.useUserContext)(),D=(0,l.useFeatureFlag)("defaultCanvasCards"),[v,{data:y,loading:I}]=(0,t.useMutation)(c.CREATE_FILE_GQL),{push:$,replace:F}=(0,n.useRouter)(),P=(0,a.useToast)();return[(0,r.useCallback)(t=>{if(!e||!e.id)throw console.error("[createFileAndNavigate] No user found"),Error("No user found");let a=e.settings?.needsEditorOnboarding,n=t.source,r=t?.channelId,l=t?.historyFn==="replace"?F:$;if(!s?.id)return void console.error("[createFileAndNavigate] No currentWorkspace found");let c=t.docSettings||p.STYLE_TEMPLATES.deck_default.docSettings(),g=t.format||"deck",y=t?.document||(a?(0,u.emptyDocWithQuickstart)(e,{settings:{...c},format:g}):(0,u.emptyDocWithContributorsBlock)(e,{settings:{...c},format:g},{canvasCards:D})),I=(0,b.jsonToYDocSnapshot)(y);return console.debug("[createFileAndNavigate] Creating file",{page:y,encodedDocument:I}),v({variables:{input:{workspaceId:s.id,title:t?.title||"",source:f[t.source],initialPage:{initialContent:{ydoc:I,schemaVersion:h.SCHEMA_VERSION,editors:[e.id]}},...r?{channelId:r}:{},...t.themeId?{themeId:t.themeId}:{},...void 0!==t.enablePublishing?{enablePublishing:t.enablePublishing}:{}}}}).then(({data:e})=>{let i=e?.createFile;if(!i)throw Error("No file created");let t=i.pages?.[0];if(!t?.id)throw Error("No page created in file");(0,m.trackDocCreatedEvent)({doc_id:t.id,source:n,channel:r||null,format:g}),console.debug("[createFileAndNavigate] File and page created. Navigating to Editor",i.id,t.id),l(`/docs/${t.id}${a?`?${d.TOUR_QUERY_PARAM}=true`:""}`)}).catch(e=>{console.error("[createFileAndNavigate]",e),P({title:(0,i.jsx)(o.Trans,{id:"0jT1fA",message:"Error creating document"}),description:e.message,position:"top",status:"error",isClosable:!0,duration:null})})},[v,s?.id,D,$,F,P,e]),{data:y,loading:I}]}])}]);
+
+//# debugId=8594d29b-030a-dc81-d357-6d7323c703cc

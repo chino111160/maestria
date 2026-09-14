@@ -1,0 +1,38 @@
+name: Migrate files from Ciencia-Datos-2026
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Deteccion-de-Anomalias
+        uses: actions/checkout@v4
+        with:
+          path: dest-repo
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Clone Ciencia-Datos-2026
+        run: |
+          git clone https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/chino111160/Ciencia-Datos-2026.git source-repo
+
+      - name: Copy files
+        run: |
+          cp -r "source-repo/Deteccion de Anomalias/dataset" dest-repo/
+          cp -r "source-repo/Deteccion de Anomalias/documentos" dest-repo/
+          cp -r "source-repo/Deteccion de Anomalias/red_electrica_IEEE24" dest-repo/
+          cp -r "source-repo/Deteccion de Anomalias/redes_complejas" dest-repo/
+          ls dest-repo/
+
+      - name: Commit and push
+        run: |
+          cd dest-repo
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Mover archivos del proyecto al repositorio correcto" || echo "Nothing to commit"
+          git push

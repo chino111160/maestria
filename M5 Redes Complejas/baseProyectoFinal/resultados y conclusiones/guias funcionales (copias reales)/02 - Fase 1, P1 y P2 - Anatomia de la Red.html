@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anatomía de la Red UCuenca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#f5f6f8; --surface:#ffffff; --surface-alt:#eef1f4; --border:#dbe0e6;
+    --text:#171e2b; --text-dim:#576273;
+    --accent:#1f7a67; --accent-ink:#0f5346; --accent-soft:#e3f2ee;
+    --warn:#966016; --warn-soft:#fbf0dc; --warn-border:#e8cf9c;
+    --danger:#a83a29; --danger-soft:#fbe9e5;
+    --mono-ink:#2b3648;
+    --shadow: 0 1px 2px rgba(23,30,43,.06), 0 8px 24px rgba(23,30,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+      --text:#e7ebf2; --text-dim:#9aa5b8;
+      --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+      --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+      --danger:#e2705c; --danger-soft:#3a1c16;
+      --mono-ink:#cbd5e6;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+    --text:#e7ebf2; --text-dim:#9aa5b8;
+    --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+    --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+    --danger:#e2705c; --danger-soft:#3a1c16;
+    --mono-ink:#cbd5e6;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:'Source Serif 4', Georgia, serif; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  ::selection{ background:var(--accent-soft); color:var(--accent-ink); }
+  .wrap{ max-width:800px; margin:0 auto; padding:0 24px 120px; }
+
+  header.hero{ padding:64px 0 40px; border-bottom:1px solid var(--border); margin-bottom:40px; }
+  .eyebrow{ font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .eyebrow::before{ content:""; width:22px; height:2px; background:var(--accent); display:inline-block; }
+  h1{ font-family:'Big Shoulders', sans-serif; font-weight:800; font-size:clamp(2.2rem, 5.6vw, 3.4rem); line-height:.98; margin:0 0 14px; text-wrap:balance; color:var(--text); }
+  .dek{ font-size:1.08rem; color:var(--text-dim); max-width:60ch; margin:0; }
+  .dek b{ color:var(--text); font-weight:600; }
+
+  nav.toc{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin:32px 0 48px; box-shadow:var(--shadow); }
+  nav.toc .toc-label{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin-bottom:10px; }
+  nav.toc ol{ margin:0; padding:0; list-style:none; columns:2; column-gap:28px; }
+  nav.toc li{ break-inside:avoid; margin-bottom:6px; }
+  nav.toc a{ font-family:'JetBrains Mono', monospace; font-size:13.5px; color:var(--text); text-decoration:none; border-bottom:1px solid transparent; }
+  nav.toc a:hover, nav.toc a:focus-visible{ border-bottom-color:var(--accent); color:var(--accent-ink); }
+
+  section{ margin:56px 0; }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:22px; }
+  .sec-num{ font-family:'Big Shoulders', sans-serif; font-weight:700; font-size:2.1rem; color:var(--accent); line-height:1; }
+  h2{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.5rem; margin:0; text-wrap:balance; }
+  h3{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.12rem; margin:30px 0 12px; color:var(--text); }
+  p{ margin:0 0 16px; max-width:70ch; }
+  ul, ol{ margin:0 0 16px; padding-left:1.3em; max-width:68ch; }
+  li{ margin-bottom:6px; }
+  a{ color:var(--accent-ink); }
+  code{ font-family:'JetBrains Mono', monospace; font-size:.86em; background:var(--surface-alt); color:var(--mono-ink); padding:.12em .38em; border-radius:4px; }
+
+  .concept{ background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:18px 22px; margin:16px 0; box-shadow:var(--shadow); }
+  .concept .ctag{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:6px; }
+
+  .callout{ border-radius:8px; padding:16px 20px; margin:20px 0; font-size:.97rem; }
+  .callout.info{ background:var(--accent-soft); border:1px solid var(--accent); color:var(--text); }
+  .callout.warn{ background:var(--warn-soft); border:1px solid var(--warn-border); color:var(--text); }
+  .callout .ctitle{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; display:block; }
+  .callout.info .ctitle{ color:var(--accent-ink); }
+  .callout.warn .ctitle{ color:var(--warn); }
+
+  .tbl-wrap{ overflow-x:auto; margin:18px 0; border:1px solid var(--border); border-radius:8px; }
+  table{ border-collapse:collapse; width:100%; font-size:.9rem; min-width:460px; }
+  caption{ text-align:left; font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-dim); padding:10px 14px; background:var(--surface-alt); }
+  th, td{ text-align:left; padding:8px 14px; border-bottom:1px solid var(--border); }
+  th{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dim); background:var(--surface-alt); }
+  td.num, th.num{ font-family:'JetBrains Mono', monospace; font-variant-numeric:tabular-nums; text-align:right; }
+  tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:var(--surface-alt); }
+
+  .stat-row{ display:flex; flex-wrap:wrap; gap:12px; margin:18px 0; }
+  .stat{ flex:1 1 130px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 16px; box-shadow:var(--shadow); }
+  .stat .v{ font-family:'JetBrains Mono', monospace; font-weight:600; font-size:1.5rem; color:var(--accent-ink); font-variant-numeric:tabular-nums; line-height:1.1; }
+  .stat .l{ font-family:'JetBrains Mono', monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-dim); margin-top:4px; }
+
+  pre{ background:#10161f; color:#dbe4f0; border-radius:8px; padding:16px 20px; overflow-x:auto; font-family:'JetBrains Mono', monospace; font-size:.84rem; line-height:1.6; margin:16px 0; border:1px solid #232c3d; }
+  pre code{ background:none; color:inherit; padding:0; font-size:1em; }
+  .cmt{ color:#7d8aa3; } .kw{ color:#7fd7c4; } .str{ color:#e3b978; } .fn{ color:#8ab4f8; }
+
+  .qa{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:20px 24px; margin:18px 0; box-shadow:var(--shadow); }
+  .qa .q{ font-weight:700; margin:0 0 10px; }
+  .qa .a{ color:var(--text); margin:0; }
+  .qa .a b{ color:var(--accent-ink); }
+
+  hr.div{ border:none; border-top:1px solid var(--border); margin:56px 0; }
+  footer{ margin-top:80px; padding-top:24px; border-top:1px solid var(--border); color:var(--text-dim); font-size:.88rem; font-family:'JetBrains Mono', monospace; }
+  @media (max-width:560px){ nav.toc ol{ columns:1; } body{ font-size:16px; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Redes Complejas · Proyecto Red-UCuenca · Fase 1</div>
+  <h1>Anatomía de la Red UCuenca</h1>
+  <p class="dek">Problemas P1 y P2 — Medidas fundamentales, modelos nulos y visualización, explicados paso a paso: qué es cada métrica, cómo se calcula en Julia, y <b>qué significan los valores reales</b> de tu grafo ya verificado (177 nodos, 209 aristas). Preparado para sustentar.</p>
+</header>
+
+<nav class="toc">
+  <div class="toc-label">En esta guía</div>
+  <ol>
+    <li><a href="#contrato">El contrato de P1 (3 puntos)</a></li>
+    <li><a href="#s1">1 · Tamaño, densidad, componentes</a></li>
+    <li><a href="#s2">2 · Distribución de grado</a></li>
+    <li><a href="#s3">3 · Las cuatro centralidades</a></li>
+    <li><a href="#s4">4 · Clustering, diámetro, asortatividad</a></li>
+    <li><a href="#s5">5 · Puntos de articulación y puentes</a></li>
+    <li><a href="#s6">6 · Contraste con el informe técnico</a></li>
+    <li><a href="#p2a">P2.1 · Modelos nulos (ER y configuración)</a></li>
+    <li><a href="#p2b">P2.2 · Barabási-Albert</a></li>
+    <li><a href="#p2c">P2.3 · Las dos visualizaciones</a></li>
+    <li><a href="#defensa">Preguntas de la sustentación</a></li>
+    <li><a href="#codigo">Script completo de referencia</a></li>
+  </ol>
+</nav>
+
+<section id="contrato">
+  <div class="sec-head"><span class="sec-num">§</span><h2>El contrato de P1, tal como lo pide el enunciado</h2></div>
+  <p>Capítulo 3 del PDF, apartado 3.1 (página 11) — <b>3 puntos</b>. Seis entregas numeradas, más una advertencia que cambia cómo debes trabajar:</p>
+  <div class="callout warn">
+    <span class="ctitle">La frase que decide la mitad de tu nota</span>
+    <i>"Calculen e <b>interpreten</b> (no basta con tabular)"</i> — y más abajo: <i>"Un informe que solo presenta números sin responder estas preguntas obtiene, como máximo, la mitad del puntaje de P1."</i> Por eso esta guía no solo te da las fórmulas: para cada métrica te doy el valor real de tu red <b>y</b> la interpretación que vas a defender oralmente.
+  </div>
+  <p>Los 6 puntos exigidos, en el orden del enunciado (y el orden de esta guía): (1) tamaño/densidad/componentes, (2) distribución de grado con discusión de "red libre de escala", (3) las 4 centralidades con top-10 comparativo, (4) clustering/diámetro/distancia media/asortatividad, (5) puntos de articulación y puentes por campus y por capa, (6) contraste con el informe técnico sobre redundancia core-agregación.</p>
+
+  <p><b>P2 — Modelos nulos y visualización (2 puntos)</b>, apartado 3.2: (1) 100 realizaciones de Erdős–Rényi <code>G(n,m)</code> y 100 de un modelo de configuración con la secuencia de grados real, comparando clustering/distancia media/diámetro/asortatividad con media y desviación estándar; (2) una red de Barabási–Albert con <code>n</code>,<code>m</code> comparables, discutiendo si el crecimiento preferencial tiene sentido en una red física; (3) al menos dos visualizaciones propias con criterios distintos (una por <code>campus</code>, otra con tamaño ∝ intermediación), indicando el algoritmo de <i>layout</i> usado.</p>
+</section>
+
+<hr class="div">
+
+<section id="s1">
+  <div class="sec-head"><span class="sec-num">1</span><h2>Tamaño, densidad, componentes</h2></div>
+
+  <div class="concept">
+    <div class="ctag">Qué es</div>
+    <p style="margin:0"><b>Densidad</b> = qué fracción de todas las conexiones posibles existe realmente (<code>2m / (n(n-1))</code> para un grafo simple no dirigido). <b>Componente conexa</b> = un grupo de nodos donde se puede llegar de cualquiera a cualquiera caminando por aristas; si la red tiene más de una, significa que hay "islas" desconectadas entre sí.</p>
+  </div>
+
+  <pre>n, m = nv(g), ne(g)
+densidad = <span class="fn">2</span>m / (n * (n <span class="kw">-</span> <span class="fn">1</span>))
+comps = connected_components(g)
+tam_mayor = maximum(length.(comps))</pre>
+
+  <div class="stat-row">
+    <div class="stat"><div class="v">177 / 209</div><div class="l">nodos / aristas</div></div>
+    <div class="stat"><div class="v">0.0134</div><div class="l">densidad</div></div>
+    <div class="stat"><div class="v">1</div><div class="l">componente conexa</div></div>
+    <div class="stat"><div class="v">177</div><div class="l">tamaño de la mayor</div></div>
+  </div>
+
+  <div class="qa">
+    <p class="q">¿Qué significa esto?</p>
+    <p class="a">Una densidad de <b>1.34%</b> es <i>esperada y correcta</i> para una red de infraestructura — no es un defecto. Una red social densa ronda el 10-40%; una red de datos de campus está diseñada como árbol/estrella jerárquica, no como malla: cada equipo de acceso solo necesita <i>un</i> camino razonable hacia el core, no conexiones con todos sus pares. Que haya <b>una sola componente</b> (los 177 nodos, sin islas) confirma que la reconstrucción del Capítulo 2 es consistente con lo que ya viste en el Anexo A — y es la primera evidencia de que la red, tal como está diseñada, no tiene fragmentos aislados del resto de la institución.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="s2">
+  <div class="sec-head"><span class="sec-num">2</span><h2>Distribución de grado</h2></div>
+
+  <div class="concept">
+    <div class="ctag">Qué es</div>
+    <p style="margin:0">El <b>grado</b> de un nodo es su número de vecinos directos. La <b>distribución de grado</b> es el histograma de esos valores sobre toda la red. Graficarla en escala <b>log-log</b> (ambos ejes en logaritmo) es el chequeo visual estándar para sospechar si sigue una <i>ley de potencias</i> (P(k) ~ k^-γ) — la firma de una red "libre de escala".</p>
+  </div>
+
+  <pre>grados = degree(g)
+media, mx, mn = mean(grados), maximum(grados), minimum(grados)
+<span class="cmt"># gráfico log-log (Plots.jl):</span>
+hist = countmap(grados)   <span class="cmt"># o el Dict manual que ya usaste en cargar_red.jl</span>
+scatter(collect(keys(hist)), collect(values(hist));
+        xscale=<span class="kw">:log10</span>, yscale=<span class="kw">:log10</span>, xlabel=<span class="str">"grado k"</span>, ylabel=<span class="str">"# nodos"</span>)</pre>
+
+  <div class="stat-row">
+    <div class="stat"><div class="v">2.36</div><div class="l">grado medio</div></div>
+    <div class="stat"><div class="v">17 / 1</div><div class="l">máximo / mínimo</div></div>
+    <div class="stat"><div class="v">1.0</div><div class="l">mediana</div></div>
+    <div class="stat"><div class="v">113</div><div class="l">nodos de grado 1</div></div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <caption>Histograma de grado completo</caption>
+      <thead><tr><th class="num">grado k</th><th class="num"># nodos</th><th class="num">% del total</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td class="num">113</td><td class="num">63.8%</td></tr>
+        <tr><td class="num">2</td><td class="num">22</td><td class="num">12.4%</td></tr>
+        <tr><td class="num">3</td><td class="num">6</td><td class="num">3.4%</td></tr>
+        <tr><td class="num">4</td><td class="num">7</td><td class="num">4.0%</td></tr>
+        <tr><td class="num">5</td><td class="num">9</td><td class="num">5.1%</td></tr>
+        <tr><td class="num">6</td><td class="num">7</td><td class="num">4.0%</td></tr>
+        <tr><td class="num">7</td><td class="num">4</td><td class="num">2.3%</td></tr>
+        <tr><td class="num">8</td><td class="num">3</td><td class="num">1.7%</td></tr>
+        <tr><td class="num">9</td><td class="num">1</td><td class="num">0.6%</td></tr>
+        <tr><td class="num">10</td><td class="num">1</td><td class="num">0.6%</td></tr>
+        <tr><td class="num">12</td><td class="num">2</td><td class="num">1.1%</td></tr>
+        <tr><td class="num">16</td><td class="num">1</td><td class="num">0.6%</td></tr>
+        <tr><td class="num">17</td><td class="num">1</td><td class="num">0.6%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="qa">
+    <p class="q">¿Se observa una cola pesada? ¿Tiene sentido hablar de "red libre de escala" aquí?</p>
+    <p class="a"><b>Sí hay una cola visible</b> (63.8% de los nodos en grado 1, cayendo hasta un único nodo en grado 17: <code>DATCC-2A-C3</code>) — a simple vista <i>parece</i> el patrón de una red libre de escala. Pero decir "es libre de escala" requiere más que mirar el histograma:</p>
+    <p class="a">1. <b>Tamaño insuficiente.</b> Con 177 nodos y una cola de apenas ~5 valores distintos por encima de grado 8, no hay datos suficientes para ajustar de forma confiable un exponente de ley de potencias — el método estándar (Clauset, Shalizi & Newman, 2009) recomienda cientos de puntos en la cola, no unidades.</p>
+    <p class="a">2. <b>La prueba estadística correcta</b> no es "se ve una línea recta en log-log" (ese criterio visual es engañoso y está desaconsejado en la literatura). El procedimiento correcto es: (a) ajustar el exponente γ por <b>máxima verosimilitud</b>, no por regresión lineal en log-log; (b) usar una prueba de bondad de ajuste <b>Kolmogorov-Smirnov</b> contra la ley de potencias ajustada; (c) comparar contra distribuciones alternativas (log-normal, exponencial) con una <b>razón de verosimilitud</b> — si la alternativa ajusta igual o mejor, no hay evidencia de ley de potencias.</p>
+    <p class="a">3. <b>Argumento conceptual, no solo estadístico:</b> las redes libres de escala clásicas (web, redes sociales, citas) crecen por <i>apego preferencial</i> — nodos nuevos se conectan preferentemente a los ya populares. Una red de infraestructura de campus se <b>diseña</b> de arriba hacia abajo por ingenieros siguiendo una jerarquía core→agregación→acceso — el mecanismo generador es completamente distinto, así que aunque el histograma "se parezca", no hay razón teórica para esperar el mismo proceso subyacente. La conclusión defendible es: <i>hay heterogeneidad de grado consistente con una jerarquía de tres niveles, pero no hay evidencia suficiente (ni estadística ni de mecanismo) para afirmar que es libre de escala</i>.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="s3">
+  <div class="sec-head"><span class="sec-num">3</span><h2>Las cuatro centralidades</h2></div>
+  <p>Cuatro formas distintas de responder "¿qué tan importante es este nodo?" — cada una captura un tipo de importancia diferente. El enunciado pide el top-10 de cada una en una tabla comparativa.</p>
+
+  <h3>Grado (<code>degree_centrality</code>)</h3>
+  <div class="concept"><div class="ctag">Qué mide</div><p style="margin:0">Cuántos vecinos <b>directos</b> tiene, normalizado entre 0 y 1. Importancia <i>local</i>: un nodo con grado alto es un concentrador inmediato de tráfico.</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>#</th><th>Nodo</th><th>Capa</th><th>Campus</th><th class="num">Valor</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>DATCC-2A-C3</td><td>core</td><td>Campus Central</td><td class="num">0.0966</td></tr>
+      <tr><td class="num">2</td><td>DATCC-2A-C2</td><td>core</td><td>Campus Central</td><td class="num">0.0909</td></tr>
+      <tr><td class="num">3</td><td>AGRPRI-1A-D10</td><td>agregacion</td><td>Campus Yanuncay</td><td class="num">0.0682</td></tr>
+      <tr><td class="num">4</td><td>BAL-AUL2-D1</td><td>agregacion</td><td>Campus Balzay</td><td class="num">0.0682</td></tr>
+      <tr><td class="num">5</td><td>CC-ARQUITECTURA-D107</td><td>agregacion</td><td>Campus Central</td><td class="num">0.0568</td></tr>
+      <tr><td class="num">6</td><td>CP-EADMINA1-D6</td><td>agregacion</td><td>Campus Paraiso</td><td class="num">0.0511</td></tr>
+      <tr><td class="num">7</td><td>CC-MONJAS-D126</td><td>agregacion</td><td>Campus Central</td><td class="num">0.0455</td></tr>
+      <tr><td class="num">8</td><td>DT-0A-C13</td><td>core</td><td>Campus Balzay</td><td class="num">0.0455</td></tr>
+      <tr><td class="num">9</td><td>INTERNET-MPLS</td><td>wan</td><td>Nube MPLS</td><td class="num">0.0455</td></tr>
+      <tr><td class="num">10</td><td>BAL-CENTEC-D2</td><td>agregacion</td><td>Campus Balzay</td><td class="num">0.0398</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Intermediación / <i>betweenness</i> (<code>betweenness_centrality</code>)</h3>
+  <div class="concept"><div class="ctag">Qué mide</div><p style="margin:0">En qué fracción de todos los caminos más cortos entre pares de nodos aparece este nodo <b>en el medio</b>. Importancia <i>de tránsito</i>: si lo quitas, muchas rutas quedan cortadas o se alargan.</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>#</th><th>Nodo</th><th>Capa</th><th>Campus</th><th class="num">Valor</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>DATCC-2A-C3</td><td>core</td><td>Campus Central</td><td class="num">0.4468</td></tr>
+      <tr><td class="num">2</td><td>CPAR-C10</td><td>core</td><td>Campus Paraiso</td><td class="num">0.4043</td></tr>
+      <tr><td class="num">3</td><td>ROUTER-CAMPUS-HUAYNA-CAPAC</td><td>wan</td><td>Campus Paraiso</td><td class="num">0.3663</td></tr>
+      <tr><td class="num">4</td><td>INTERNET-MPLS</td><td>wan</td><td>Nube MPLS</td><td class="num">0.3657</td></tr>
+      <tr><td class="num">5</td><td>PE2-CENTRAL</td><td>wan</td><td>Campus Central</td><td class="num">0.2881</td></tr>
+      <tr><td class="num">6</td><td>DT-0A-C13</td><td>core</td><td>Campus Balzay</td><td class="num">0.2235</td></tr>
+      <tr><td class="num">7</td><td>FORTIGATE-1800F-CENTRAL</td><td>interconexion</td><td>Campus Central</td><td class="num">0.1863</td></tr>
+      <tr><td class="num">8</td><td>DATCC-2A-C2</td><td>core</td><td>Campus Central</td><td class="num">0.1706</td></tr>
+      <tr><td class="num">9</td><td>FORTIGATE-1800F-BALZAY</td><td>interconexion</td><td>Campus Balzay</td><td class="num">0.1490</td></tr>
+      <tr><td class="num">10</td><td>PE2-BALZAY</td><td>wan</td><td>Campus Balzay</td><td class="num">0.1460</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Cercanía / <i>closeness</i> (<code>closeness_centrality</code>)</h3>
+  <div class="concept"><div class="ctag">Qué mide</div><p style="margin:0">Qué tan pocos saltos, en promedio, hacen falta para llegar desde este nodo a <b>todos</b> los demás. Importancia de <i>alcance</i>: bueno para difundir algo (o para que una falla en él afecte rápido a toda la red).</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>#</th><th>Nodo</th><th>Capa</th><th>Campus</th><th class="num">Valor</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>INTERNET-MPLS</td><td>wan</td><td>Nube MPLS</td><td class="num">0.2759</td></tr>
+      <tr><td class="num">2</td><td>DATCC-2A-C3</td><td>core</td><td>Campus Central</td><td class="num">0.2683</td></tr>
+      <tr><td class="num">3</td><td>PE2-CENTRAL</td><td>wan</td><td>Campus Central</td><td class="num">0.2667</td></tr>
+      <tr><td class="num">4</td><td>FORTIGATE-1800F-CENTRAL</td><td>interconexion</td><td>Campus Central</td><td class="num">0.2596</td></tr>
+      <tr><td class="num">5</td><td>PE1-CENTRAL</td><td>wan</td><td>Campus Central</td><td class="num">0.2562</td></tr>
+      <tr><td class="num">6</td><td>PE1-BALZAY</td><td>wan</td><td>Campus Balzay</td><td class="num">0.2511</td></tr>
+      <tr><td class="num">7</td><td>DATCC-2A-C2</td><td>core</td><td>Campus Central</td><td class="num">0.2475</td></tr>
+      <tr><td class="num">8</td><td>ROUTER-CAMPUS-HUAYNA-CAPAC</td><td>wan</td><td>Campus Paraiso</td><td class="num">0.2421</td></tr>
+      <tr><td class="num">9</td><td>FORTIGATE-1800F-BALZAY</td><td>interconexion</td><td>Campus Balzay</td><td class="num">0.2408</td></tr>
+      <tr><td class="num">10</td><td>PE2-BALZAY</td><td>wan</td><td>Campus Balzay</td><td class="num">0.2385</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Vector propio / <i>eigenvector</i> (<code>eigenvector_centrality</code>)</h3>
+  <div class="concept"><div class="ctag">Qué mide</div><p style="margin:0">Un nodo es importante si está conectado a otros nodos <b>importantes</b> — es recursivo (a diferencia del grado, que solo cuenta cantidad de vecinos, sin pesar su calidad).</p></div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>#</th><th>Nodo</th><th>Capa</th><th>Campus</th><th class="num">Valor</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>DATCC-2A-C3</td><td>core</td><td>Campus Central</td><td class="num">0.5022</td></tr>
+      <tr><td class="num">2</td><td>DATCC-2A-C2</td><td>core</td><td>Campus Central</td><td class="num">0.4818</td></tr>
+      <tr><td class="num">3</td><td>FORTIGATE-1800F-CENTRAL</td><td>interconexion</td><td>Campus Central</td><td class="num">0.2005</td></tr>
+      <tr><td class="num">4</td><td>CC-ARQUITECTURA-D107</td><td>agregacion</td><td>Campus Central</td><td class="num">0.1977</td></tr>
+      <tr><td class="num">5</td><td>CC-MONJAS-D126</td><td>agregacion</td><td>Campus Central</td><td class="num">0.1855</td></tr>
+      <tr><td class="num">6</td><td>CC-ADM-D40</td><td>agregacion</td><td>Campus Central</td><td class="num">0.1799</td></tr>
+      <tr><td class="num">7</td><td>CC-ECONOMIA-D51</td><td>agregacion</td><td>Campus Central</td><td class="num">0.1751</td></tr>
+      <tr><td class="num">8</td><td>CC-JURISPRUDENCIA-D110</td><td>agregacion</td><td>Campus Central</td><td class="num">0.1748</td></tr>
+      <tr><td class="num">9</td><td>CC-FILOSOFIA-A-D108</td><td>agregacion</td><td>Campus Central</td><td class="num">0.1701</td></tr>
+      <tr><td class="num">10</td><td>CC-QUIMICA-D109</td><td>agregacion</td><td>Campus Central</td><td class="num">0.1701</td></tr>
+    </tbody>
+  </table></div>
+
+  <pre>dc = degree_centrality(g)
+bc = betweenness_centrality(g)
+cc = closeness_centrality(g)
+ec = eigenvector_centrality(g)
+<span class="cmt"># top-10 de cualquiera de los cuatro:</span>
+sortperm(dc; rev=<span class="kw">true</span>)[<span class="fn">1</span>:<span class="fn">10</span>]</pre>
+</section>
+
+<hr class="div">
+
+<section id="s4">
+  <div class="sec-head"><span class="sec-num">4</span><h2>Clustering, diámetro, distancia media, asortatividad</h2></div>
+
+  <pre>lc  = local_clustering_coefficient(g)   <span class="cmt"># vector, uno por nodo</span>
+gc  = global_clustering_coefficient(g)  <span class="cmt"># un solo número (transitividad)</span>
+dia = diameter(g)
+<span class="cmt"># distancia media: BFS desde cada nodo y promediar (Graphs.jl no trae un atajo directo)</span>
+asrt = assortativity(g)</pre>
+
+  <div class="stat-row">
+    <div class="stat"><div class="v">0.034</div><div class="l">clustering local (media)</div></div>
+    <div class="stat"><div class="v">0.095</div><div class="l">clustering global</div></div>
+    <div class="stat"><div class="v">11</div><div class="l">diámetro</div></div>
+    <div class="stat"><div class="v">5.83</div><div class="l">distancia media</div></div>
+    <div class="stat"><div class="v">−0.147</div><div class="l">asortatividad</div></div>
+  </div>
+
+  <div class="qa">
+    <p class="q">¿Por qué el clustering medio es tan bajo comparado con una red social?</p>
+    <p class="a">El coeficiente de <i>clustering</i> mide si <b>los vecinos de un nodo son vecinos entre sí</b> (triángulos). En una red social, tus amigos suelen conocerse entre ellos (~0.3–0.6 típico). Aquí, la topología es una <b>jerarquía en estrella</b>: un equipo de acceso se conecta a su switch de agregación, y ese switch a un core — pero dos equipos de acceso del mismo switch <b>casi nunca</b> están conectados directamente entre sí. Los pocos triángulos que existen vienen casi todos de los pares redundantes (dos enlaces al mismo par de switches core). Con <b>113 de 177 nodos en grado 1</b> (hojas, sin ningún vecino en común posible), el clustering local promedio se hunde a 0.034 — nótese que es distinto del clustering global (0.095, la transitividad calculada sobre toda la red): la media local pesa cada nodo por igual (y la mayoría son hojas con clustering 0), mientras la global pesa por la riqueza real de triángulos, dominada por los pocos hubs con pares redundantes.</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">¿Por qué la asortatividad por grado resulta negativa? ¿Qué dice sobre la jerarquía core–agregación–acceso?</p>
+    <p class="a">Asortatividad negativa (<b>−0.147</b>) significa que los nodos de grado alto tienden a conectarse con nodos de grado <b>bajo</b>, no entre sí — el patrón opuesto al de redes sociales (donde la gente popular tiende a conocer a otra gente popular, asortatividad positiva). Es exactamente lo que predice la jerarquía descrita en el Capítulo 2: un core de grado altísimo (<code>DATCC-2A-C3</code>, grado 17) se conecta mayormente a switches de agregación de grado medio, y estos a equipos de acceso de grado 1. Es la firma numérica de una <b>estructura estrictamente jerárquica</b> — core, agregación y acceso son capas distintas que casi no se "mezclan" en grado, al contrario de una red orgánica donde los hubs se buscan entre sí.</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">Diámetro 11, distancia media 5.83 — ¿qué dicen sobre el tamaño real de la red?</p>
+    <p class="a">Aunque hay 177 nodos, el camino más largo entre cualquier par (diámetro) es de solo 11 saltos, y en promedio dos equipos cualquiera están a menos de 6 saltos — coherente con una jerarquía de 3 capas más la interconexión WAN: acceso→agregación→core→(WAN)→core→agregación→acceso rara vez supera esa docena de saltos. Es una red "pequeña" en términos de alcance, típico de topologías en árbol/estrella bien diseñadas frente a redes aleatorias del mismo tamaño.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="s5">
+  <div class="sec-head"><span class="sec-num">5</span><h2>Puntos de articulación y puentes</h2></div>
+
+  <div class="concept">
+    <div class="ctag">Qué son (conectando con el Capítulo 2)</div>
+    <p style="margin:0">Un <b>puente</b> es una arista cuya eliminación desconecta el grafo — exactamente la definición del recuadro "Esta asimetría no es un detalle menor" que leíste en el Capítulo 2. Un <b>punto de articulación</b> es lo mismo pero para un nodo: quitarlo parte la red en dos o más pedazos.</p>
+  </div>
+
+  <pre>arts = articulation(g)   <span class="cmt"># vector de vértices</span>
+brs  = bridges(g)         <span class="cmt"># vector de aristas (Edge)</span></pre>
+
+  <div class="stat-row">
+    <div class="stat"><div class="v">47</div><div class="l">puntos de articulación (26.6% de los nodos)</div></div>
+    <div class="stat"><div class="v">141</div><div class="l">puentes (67.5% de las aristas)</div></div>
+  </div>
+
+  <div class="tbl-wrap"><table>
+    <caption>Puntos de articulación, por capa y por campus</caption>
+    <thead><tr><th>Por capa</th><th class="num">Cantidad</th><th>Por campus</th><th class="num">Cantidad</th></tr></thead>
+    <tbody>
+      <tr><td>agregacion</td><td class="num">26</td><td>Campus Central</td><td class="num">23</td></tr>
+      <tr><td>acceso</td><td class="num">17</td><td>Campus Paraiso</td><td class="num">14</td></tr>
+      <tr><td>wan</td><td class="num">3</td><td>Campus Balzay</td><td class="num">6</td></tr>
+      <tr><td>core</td><td class="num">1</td><td>Campus Yanuncay</td><td class="num">2</td></tr>
+      <tr><td></td><td class="num"></td><td>Nube MPLS</td><td class="num">1</td></tr>
+      <tr><td></td><td class="num"></td><td>Campus Hospitalidad</td><td class="num">1</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="qa">
+    <p class="q">¿Qué tan grave es 67.5% de las aristas siendo puentes?</p>
+    <p class="a">Es un número alto — en una red bien mallada, la mayoría de las aristas formarían parte de algún ciclo redundante y solo una minoría serían puentes puros. Aquí, <b>dos de cada tres enlaces</b> son un único punto de falla: si se cae ese enlace, algo de la red queda incomunicado (no necesariamente todo — depende de qué lado del puente esté). Esto cuantifica en números lo que el Capítulo 2 adelantaba en prosa sobre la asimetría de redundancia. Y el desglose por campus es revelador: <b>Balzay solo aporta 6 puntos de articulación pese a tener 35 nodos</b>, mientras <b>Paraíso aporta 14 con 44 nodos</b> — indicio numérico, antes incluso de contrastarlo formalmente en la sección 6, de que Balzay está mejor protegido que Paraíso.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="s6">
+  <div class="sec-head"><span class="sec-num">6</span><h2>Contraste con el informe técnico: ¿hay redundancia core–agregación?</h2></div>
+  <p>El enunciado pide verificar, con el atributo <code>capa</code>, si Balzay y Paraíso tienen la redundancia física completa que afirma el informe original, y si Campus Central realmente no la tiene entre agregación y acceso.</p>
+
+  <pre><span class="kw">for</span> camp <span class="kw">in</span> [<span class="str">"Campus Balzay"</span>, <span class="str">"Campus Paraiso"</span>, <span class="str">"Campus Central"</span>]
+    idxs_agreg = [i <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">1</span>:n <span class="kw">if</span> campus[i] == camp && capa[i] == <span class="str">"agregacion"</span>]
+    dobles = count(i <span class="kw">-></span> length([j <span class="kw">for</span> j <span class="kw">in</span> neighbors(g, i) <span class="kw">if</span> capa[j] == <span class="str">"core"</span>]) >= <span class="fn">2</span>,
+                   idxs_agreg)
+    println(camp, <span class="str">": "</span>, dobles, <span class="str">" / "</span>, length(idxs_agreg))
+<span class="kw">end</span></pre>
+
+  <div class="tbl-wrap"><table>
+    <caption>Nodos de capa=agregación con ≥2 vecinos <i>distintos</i> de capa=core</caption>
+    <thead><tr><th>Campus</th><th class="num">Nodos agregación</th><th class="num">Con redundancia real</th><th>Conclusión</th></tr></thead>
+    <tbody>
+      <tr><td>Campus Balzay</td><td class="num">5</td><td class="num">4</td><td>Redundancia confirmada</td></tr>
+      <tr><td>Campus Paraiso</td><td class="num">6</td><td class="num">0</td><td><b>NO confirmada</b></td></tr>
+      <tr><td>Campus Central</td><td class="num">14</td><td class="num">13</td><td>Redundancia confirmada (core↔agregación)</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="qa">
+    <p class="q">¿Por qué Paraíso da 0, si el informe afirma redundancia completa?</p>
+    <p class="a">El truco está en la palabra "distintos". Un nodo de agregación en Paraíso puede tener <i>dos</i> enlaces físicos hacia el core — pero si ambos van al <b>mismo</b> switch <code>CPAR-C10</code> (el único core que tiene Paraíso), eso es <b>agregación de puertos</b> (más ancho de banda hacia el mismo destino), no <b>redundancia de núcleo</b> (un camino alternativo si ese core falla). Balzay y Campus Central, en cambio, sí tienen <b>dos</b> switches core distintos (<code>DT-0A-C12</code>/<code>DT-0A-C13</code> y <code>DATCC-2A-C2</code>/<code>DATCC-2A-C3</code>), así que un doble enlace ahí sí protege contra la caída de un core completo. Esta distinción — que ya estaba documentada en <code>red_ucuenca_README.md</code> como una de las "notas sobre el documento fuente" — es precisamente lo que P1 te pide demostrar con evidencia de grafo, no solo citar del texto.</p>
+  </div>
+
+  <div class="callout info">
+    <span class="ctitle">Para tu informe</span>
+    Esta es la respuesta completa y defendible al punto 6 del enunciado: Balzay y Campus Central <b>sí</b> tienen redundancia física core↔agregación (verificable: 4/5 y 13/14 de sus switches de agregación llegan a dos cores distintos); Paraíso <b>no</b>, porque solo posee un switch de core — su aparente "doble enlace" es agregación de puertos, no tolerancia a fallos. Es el mismo caso que ya viste en las notas del diccionario de datos, ahora demostrado numéricamente desde el grafo.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p2a">
+  <div class="sec-head"><span class="sec-num">P2.1</span><h2>Modelos nulos: Erdős–Rényi y modelo de configuración</h2></div>
+
+  <div class="concept">
+    <div class="ctag">Qué es un modelo nulo</div>
+    <p style="margin:0">Un grafo aleatorio que comparte <b>una</b> propiedad con tu red real (número de aristas, o la secuencia completa de grados) pero que es aleatorio en todo lo demás. Si una métrica de tu red real se parece a la del modelo nulo, esa propiedad "se explica" solo por lo que el modelo nulo preserva; si es muy distinta, hay algo estructural adicional que el modelo nulo no captura.</p>
+  </div>
+
+  <pre>er_res  = [metricas(erdos_renyi(n, m))                   <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">1</span>:<span class="fn">100</span>]
+cfg_res = [metricas(random_configuration_model(n, degs)) <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">1</span>:<span class="fn">100</span>]
+<span class="cmt"># metricas() calcula: is_connected, clustering, distancia media, diametro, asortatividad</span></pre>
+
+  <div class="tbl-wrap"><table>
+    <caption>100 realizaciones de cada modelo nulo, comparadas con la red real</caption>
+    <thead><tr><th>Métrica</th><th class="num">Red UCuenca (real)</th><th class="num">Erdős–Rényi (media ± σ)</th><th class="num">Config. (media ± σ)</th></tr></thead>
+    <tbody>
+      <tr><td>Conexo (de 100)</td><td class="num">sí (1 componente)</td><td class="num">0 / 100</td><td class="num">0 / 100</td></tr>
+      <tr><td>Tamaño comp. mayor</td><td class="num">177</td><td class="num">155.4 (145–166)</td><td class="num">139.9 (120–154)</td></tr>
+      <tr><td>Clustering (local, media)</td><td class="num">0.0343</td><td class="num">0.0075 ± 0.0063</td><td class="num">0.0173 ± 0.0067</td></tr>
+      <tr><td>Distancia media*</td><td class="num">5.830</td><td class="num">5.578 ± 0.240</td><td class="num">4.132 ± 0.140</td></tr>
+      <tr><td>Diámetro (solo conexas)</td><td class="num">11</td><td class="num">— (ninguna conexa)</td><td class="num">— (ninguna conexa)</td></tr>
+      <tr><td>Asortatividad</td><td class="num">−0.1468</td><td class="num">−0.0160 ± 0.0635</td><td class="num">−0.0323 ± 0.0682</td></tr>
+    </tbody>
+  </table></div>
+  <p style="font-size:.86rem;color:var(--text-dim)">* En Erdős–Rényi y configuración, calculada solo sobre pares alcanzables dentro de cada realización (al no ser conexas, no hay distancia entre componentes distintas) — comparar con cautela contra la distancia media real, que sí cubre los 177×176 pares.</p>
+
+  <div class="qa">
+    <p class="q">¿Qué propiedades de la red UCuenca <b>no</b> se explican por su secuencia de grados?</p>
+    <p class="a"><b>La conectividad global es la más contundente.</b> Ni siquiera el modelo de configuración — que preserva <i>exactamente</i> el grado de cada uno de los 177 nodos, incluidos los 113 de grado 1 — logró generar una sola realización conexa en 100 intentos (tamaño de la componente mayor: 120 a 154 nodos, nunca 177). Esto significa que <b>que la red sea una sola pieza no es un accidente estadístico de tener esos grados</b>: es una restricción de ingeniería activamente impuesta (todo equipo debe tener una ruta a la red institucional) que el conjunto de grados, por sí solo, no garantiza — con tantos nodos de grado 1, el azar puede fácilmente emparejar dos de ellos entre sí y dejarlos aislados del resto.</p>
+    <p class="a">Además, tanto el <b>clustering</b> (0.0343 real vs. 0.0173 del modelo de configuración) como la <b>asortatividad</b> (−0.1468 real vs. −0.0323 del modelo de configuración) de la red real son <i>más extremos</i> que lo que su propia secuencia de grados predeciría al azar. Es decir: no basta con saber cuántos vecinos tiene cada nodo — <b>a quién específicamente</b> está conectado cada nodo (los cores conectados deliberadamente a switches de agregación de bajo grado, los pares redundantes formando los pocos triángulos que existen) es información adicional que ninguno de los dos modelos nulos captura.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p2b">
+  <div class="sec-head"><span class="sec-num">P2.2</span><h2>Barabási–Albert: ¿crecimiento preferencial?</h2></div>
+
+  <div class="concept">
+    <div class="ctag">Qué es</div>
+    <p style="margin:0">Un modelo donde la red <b>crece</b> nodo por nodo, y cada nodo nuevo prefiere conectarse a los nodos ya populares ("los ricos se hacen más ricos") — el mecanismo clásico que genera colas pesadas genuinas y redes libres de escala <i>de verdad</i> (a diferencia de solo parecerlo en un histograma, como discutimos en el punto 2 de P1).</p>
+  </div>
+
+  <pre>g_ba1 = barabasi_albert(n, <span class="fn">1</span>)   <span class="cmt"># cada nodo nuevo llega con 1 arista</span>
+g_ba2 = barabasi_albert(n, <span class="fn">2</span>)   <span class="cmt"># cada nodo nuevo llega con 2 aristas</span></pre>
+
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Red</th><th class="num">Nodos</th><th class="num">Aristas</th><th class="num">Clustering</th><th class="num">Dist. media</th><th class="num">Diámetro</th><th class="num">Asort.</th></tr></thead>
+    <tbody>
+      <tr><td><b>UCuenca (real)</b></td><td class="num">177</td><td class="num">209</td><td class="num">0.0343</td><td class="num">5.830</td><td class="num">11</td><td class="num">−0.1468</td></tr>
+      <tr><td>Barabási–Albert (k=1)</td><td class="num">177</td><td class="num">176</td><td class="num">0.0000</td><td class="num">6.190</td><td class="num">15</td><td class="num">−0.2293</td></tr>
+      <tr><td>Barabási–Albert (k=2)</td><td class="num">177</td><td class="num">350</td><td class="num">0.0572</td><td class="num">3.308</td><td class="num">6</td><td class="num">−0.2184</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="qa">
+    <p class="q">¿Por qué una red de infraestructura física se parece (o no) a un modelo de crecimiento preferencial?</p>
+    <p class="a">Primero, un problema técnico ya revelador: <b>no existe un valor entero de <code>k</code> que reproduzca 209 aristas</b> — <code>k=1</code> da 176 (muy pocas) y <code>k=2</code> da 350 (muchas de más). La red real cae <i>entre</i> los dos parámetros discretos que ofrece el modelo, otra señal de que no encaja naturalmente.</p>
+    <p class="a">Conceptualmente, la razón es más de fondo: Barabási–Albert asume que la red <b>creció con el tiempo</b>, un nodo a la vez, y que cada nodo nuevo <i>eligió</i> conectarse preferentemente a los nodos populares. La red UCuenca no se construyó así — se <b>diseñó de una vez</b> siguiendo una jerarquía impuesta por ingenieros (core → agregación → acceso), no por decisiones locales de "a qué nodo popular me conecto". El grado alto de <code>DATCC-2A-C3</code> no es fruto de haber llegado "temprano" a un proceso de apego preferencial: es una decisión de diseño consciente. Los propios números lo confirman: con <code>k=2</code>, BA ya genera <i>más</i> clustering que la red real (0.057 vs. 0.034) y una asortatividad más negativa de lo necesario — el mecanismo generador correcto simplemente es otro.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p2c">
+  <div class="sec-head"><span class="sec-num">P2.3</span><h2>Las dos visualizaciones</h2></div>
+  <p>El enunciado pide al menos dos, con criterios <b>distintos</b>, indicando el algoritmo de disposición (<i>layout</i>) usado. La ruta más simple, dado que <code>red_ucuenca.graphml</code> ya trae todos los atributos: <b>Gephi</b> — uno de los tres "Herramientas" listados en la ficha del proyecto (Cuadro 1, Capítulo 1).</p>
+
+  <h3>Visualización 1 — coloreada por campus</h3>
+  <ol>
+    <li>Abre <code>red_ucuenca.graphml</code> en Gephi (<i>File → Open</i>).</li>
+    <li>Pestaña <b>Layout</b>: aplica <b>ForceAtlas 2</b> (algoritmo de fuerzas dirigidas, el más usado para redes con estructura de comunidades/jerarquía — separa visualmente los grupos densamente conectados) y déjalo correr hasta que se estabilice.</li>
+    <li>Pestaña <b>Apariencia → Nodos → Color → Partición</b>, elige el atributo <code>campus</code>. Gephi asigna un color por valor único (los 8 campus/sedes del Cuadro 7).</li>
+  </ol>
+
+  <h3>Visualización 2 — tamaño proporcional a la intermediación</h3>
+  <ol>
+    <li>Pestaña <b>Estadísticas → Betweenness Centrality → Ejecutar</b> (Gephi la calcula internamente con el mismo algoritmo que <code>betweenness_centrality(g)</code> en Julia — puedes usarla para verificar tu top-10 de la sección 3).</li>
+    <li><b>Apariencia → Nodos → Tamaño → Ranking</b>, elige el atributo <code>Betweenness Centrality</code> recién calculado.</li>
+    <li>Mismo <i>layout</i> ForceAtlas 2 para que ambas figuras sean comparables entre sí.</li>
+  </ol>
+
+  <div class="callout info">
+    <span class="ctitle">Por qué justificar el layout importa</span>
+    ForceAtlas2 (fuerzas dirigidas) es apropiado aquí porque agrupa visualmente nodos muy conectados entre sí — resalta la estructura de campus y los hubs centrales, que es justo lo que ambas visualizaciones necesitan mostrar. Un layout circular o de rejilla, en cambio, distribuiría los nodos por posición arbitraria y ocultaría la jerarquía — explica esta elección en tu informe, el enunciado lo pide explícitamente.
+  </div>
+
+  <p>Si prefieres todo en código en vez de Gephi, la alternativa en Julia es <code>GraphPlot.jl</code> (no viene en <code>codigo_base/Project.toml</code>; se agrega con <code>] add GraphPlot Colors</code>) usando <code>spring_layout</code> (el equivalente a ForceAtlas2) y coloreando/dimensionando los nodos con los mismos vectores <code>campus</code> y <code>bc</code> que ya calculaste en la sección 3.</p>
+</section>
+
+<hr class="div">
+
+<section id="defensa">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Todas las preguntas de la sustentación, en limpio</h2></div>
+  <p>El recuadro "Las preguntas que hay que responder, no solo calcular" del enunciado (P1) trae 4 preguntas; ya respondimos la de redundancia core-agregación en la sección 6. La pregunta central de P2 (qué no explica la secuencia de grados) ya quedó respondida en P2.1. Aquí, el resumen de las otras 3 de P1 — <b>ponlas en tus propias palabras</b> para la defensa oral, no las leas textualmente:</p>
+
+  <div class="qa">
+    <p class="q">1 · ¿Por qué el clustering medio es tan bajo comparado con una red social?</p>
+    <p class="a">Porque la topología es una jerarquía en árbol/estrella, no una malla social: los vecinos de un nodo (p. ej. dos equipos de acceso del mismo switch) casi nunca están conectados directamente entre sí. Con el <b>64% de los nodos en grado 1</b>, la mayoría ni siquiera puede formar un triángulo.</p>
+  </div>
+  <div class="qa">
+    <p class="q">2 · ¿Por qué la asortatividad es negativa y qué dice sobre la jerarquía?</p>
+    <p class="a">Porque los hubs de grado alto (los cores) se conectan a nodos de grado bajo (agregación, y estos a acceso), no entre sí — es la firma numérica exacta de una jerarquía core→agregación→acceso, opuesta al patrón "hub-con-hub" de las redes sociales.</p>
+  </div>
+  <div class="qa">
+    <p class="q">3 · ¿Coinciden los nodos centrales por grado con los centrales por intermediación? Si no, ¿qué rol distinto cumple cada grupo?</p>
+    <p class="a"><b>No coinciden del todo.</b> Grado y vector propio destacan casi los mismos nodos: los <i>cores</i> de Campus Central (<code>DATCC-2A-C2/C3</code>) y switches de agregación muy conectados — importancia <i>local</i>, "quién concentra más equipos". Intermediación destaca un elenco distinto: <code>CPAR-C10</code>, <code>ROUTER-CAMPUS-HUAYNA-CAPAC</code>, <code>INTERNET-MPLS</code>, <code>PE2-CENTRAL</code> — nodos de capa <b>wan</b> e <b>interconexión</b> que no necesariamente tienen grado alto, pero por los que <b>tiene</b> que pasar cualquier tráfico entre campus distintos. Son dos roles distintos: los primeros son "concentradores" dentro de un campus; los segundos son los verdaderos <b>cuellos de botella institucionales</b> — perderlos aislaría campus completos entre sí, no solo un grupo de equipos dentro de uno.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="codigo">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Script completo de referencia</h2></div>
+  <p>Las funciones de <code>Graphs.jl</code> ya verificadas contra tu <code>red.g</code>, listas para adaptar (todas corrieron sin error bajo Julia 1.12.7 con las dependencias de <code>codigo_base/Project.toml</code>):</p>
+  <pre><span class="kw">include</span>(<span class="str">"cargar_red.jl"</span>)
+<span class="kw">using</span> Graphs, Statistics, Printf
+red = cargar_red()
+g = red.g
+n, m = nv(g), ne(g)
+
+<span class="cmt"># 1. Tamaño, densidad, componentes</span>
+densidad = <span class="fn">2</span>m / (n * (n <span class="kw">-</span> <span class="fn">1</span>))
+comps = connected_components(g)
+
+<span class="cmt"># 2. Distribucion de grado</span>
+grados = degree(g)
+
+<span class="cmt"># 3. Centralidades</span>
+dc = degree_centrality(g)
+bc = betweenness_centrality(g)
+cc = closeness_centrality(g)
+ec = eigenvector_centrality(g)
+
+<span class="cmt"># 4. Clustering, diametro, asortatividad</span>
+lc  = local_clustering_coefficient(g)
+gc  = global_clustering_coefficient(g)
+dia = diameter(g)
+asrt = assortativity(g)
+
+<span class="cmt"># distancia media (BFS manual, Graphs.jl no trae un atajo directo)</span>
+total = <span class="fn">0</span>; npares = <span class="fn">0</span>
+<span class="kw">for</span> v <span class="kw">in</span> <span class="fn">1</span>:n
+    ds = gdistances(g, v)
+    <span class="kw">for</span> (i, d) <span class="kw">in</span> enumerate(ds)
+        <span class="kw">if</span> i != v && d < typemax(eltype(ds))
+            total += d; npares += <span class="fn">1</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+<span class="kw">end</span>
+distancia_media = total / npares
+
+<span class="cmt"># 5. Puntos de articulacion y puentes</span>
+arts = articulation(g)
+brs  = bridges(g)
+
+<span class="cmt"># 6. Redundancia core-agregacion por campus (ver seccion 6 arriba)</span>
+
+<span class="cmt"># --- P2: modelos nulos ---</span>
+<span class="kw">using</span> Random
+Random.seed!(<span class="fn">42</span>)   <span class="cmt"># reproducibilidad</span>
+
+<span class="kw">function</span> metricas(g)
+    conexo = is_connected(g)
+    tam_mayor = maximum(length.(connected_components(g)))
+    lc = mean(local_clustering_coefficient(g))
+    <span class="cmt"># distancia media: BFS por nodo, solo pares alcanzables (ver seccion 4)</span>
+    dia = conexo ? diameter(g) : missing
+    asrt = assortativity(g)
+    <span class="kw">return</span> (conexo=conexo, tam_mayor=tam_mayor, clustering=lc, diametro=dia, asort=asrt)
+<span class="kw">end</span>
+
+er_res  = [metricas(erdos_renyi(n, m))                   <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">1</span>:<span class="fn">100</span>]
+cfg_res = [metricas(random_configuration_model(n, degree(g))) <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">1</span>:<span class="fn">100</span>]
+
+<span class="cmt"># --- P2: Barabasi-Albert ---</span>
+g_ba1 = barabasi_albert(n, <span class="fn">1</span>)
+g_ba2 = barabasi_albert(n, <span class="fn">2</span>)</pre>
+
+  <div class="callout warn">
+    <span class="ctitle">Antes de copiar esto a tu informe</span>
+    Este script y estos valores son un <b>punto de partida verificado</b>, no el entregable. Escribe tu propia versión, adaptando nombres de variable y agregando las visualizaciones que pide P2 (histograma, log-log, tablas). Y sobre todo: en la sustentación te van a preguntar <i>por qué</i> — practica explicar cada número con tus propias palabras, no solo recitarlo.
+  </div>
+</section>
+
+<footer>
+  Valores calculados sobre <code>red_ucuenca.graphml</code> vía <code>codigo_base/cargar_red.jl</code>, Julia 1.12.7 · Problema P1, <code>proyecto_red_ucuenca.pdf</code> p. 11
+</footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<!-- saved from url=(0061)https://thousandsunnyec.com/slides/redes-complejas/c4-louvain -->
+<html lang="es" style="--sw: 1233.7777777777776px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Algoritmo de Louvain — Redes Complejas — Universidad de Cuenca</title>
+<style>
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-Book.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaPro';src:url('./fonts/MetaPro-Bold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaHeadPro';src:url('./fonts/MetaHeadPro-CondBold.otf') format('opentype');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaHeadPro';src:url('./fonts/MetaHeadPro-CondBlack.otf') format('opentype');font-weight:900;font-style:normal;font-display:swap}
+@font-face{font-family:'MetaSerifPro';src:url('./fonts/MetaSerifPro-Book.otf') format('opentype');font-weight:400;font-style:normal;font-display:swap}
+:root{--uc-blue:#002856;--uc-blue-mid:#003E7E;--uc-red:#A51008;--uc-gris:#6F6F6F;--uc-gris-claro:#DADADA;--uc-blue-light:#E6ECF4;--sw:1280px}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#F5F6F8;font-family:'MetaPro','Segoe UI',Arial,sans-serif;color:var(--uc-blue);-webkit-font-smoothing:antialiased}
+#topbar{position:fixed;top:0;left:0;right:0;height:54px;background:#fff;border-bottom:1px solid var(--uc-gris-claro);display:flex;align-items:center;justify-content:space-between;padding:0 22px;z-index:200;box-shadow:0 1px 4px rgba(0,40,86,.06)}
+#topbar-left{display:flex;align-items:center;gap:14px}
+#topbar-logo{height:34px;width:auto;display:block}
+#topbar-divider{width:1px;height:26px;background:var(--uc-gris-claro)}
+#topbar-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--uc-blue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:55vw}
+#topbar-right{display:flex;align-items:center;gap:10px}
+.tb-btn{background:none;border:1px solid var(--uc-gris-claro);cursor:pointer;padding:6px 12px;border-radius:3px;color:var(--uc-blue);font-family:'MetaPro',sans-serif;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:6px;transition:all .18s}
+.tb-btn:hover{background:var(--uc-blue);color:#fff;border-color:var(--uc-blue)}
+.tb-btn svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tb-counter{font-family:'MetaPro',monospace;font-size:12px;color:var(--uc-gris);padding:0 8px;font-weight:600}
+#tb-counter b{color:var(--uc-blue)}
+#stage{position:fixed;top:54px;left:0;right:0;bottom:38px;display:flex;align-items:center;justify-content:center;padding:20px;z-index:1}
+#slide-wrap{position:relative;background:#fff;border-radius:2px;overflow:hidden;box-shadow:0 0 0 1px var(--uc-gris-claro),0 6px 24px rgba(0,40,86,.10),0 2px 8px rgba(0,40,86,.06)}
+#slide-wrap:fullscreen{width:100vw!important;height:100vh!important;border-radius:0}
+#slide-wrap:-webkit-full-screen{width:100vw!important;height:100vh!important;border-radius:0}
+#slides-container{position:relative;width:100%;height:100%}
+.slide{position:absolute;top:0;left:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .32s ease,transform .42s cubic-bezier(.22,.61,.36,1)}
+.slide.active{opacity:1;pointer-events:auto}
+.slide.exit-next{opacity:0;transform:translateX(-3%)}
+.slide.exit-prev{opacity:0;transform:translateX(3%)}
+.slide.enter-next{opacity:0;transform:translateX(3%)}
+.slide.enter-prev{opacity:0;transform:translateX(-3%)}
+.nav-arrow{position:fixed;top:50%;transform:translateY(-50%);width:42px;height:62px;background:#fff;border:1px solid var(--uc-gris-claro);border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--uc-blue);z-index:150;opacity:0;transition:opacity .25s,color .15s,background .15s;box-shadow:0 2px 8px rgba(0,40,86,.1)}
+#nav-prev{left:14px}#nav-next{right:14px}
+body:hover .nav-arrow{opacity:1}
+.nav-arrow:hover{color:#fff;background:var(--uc-blue);border-color:var(--uc-blue)}
+.nav-arrow.disabled{opacity:0!important;pointer-events:none}
+.nav-arrow svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
+#bottombar{position:fixed;bottom:0;left:0;right:0;height:38px;background:#fff;border-top:1px solid var(--uc-gris-claro);display:flex;align-items:center;z-index:200;box-shadow:0 -1px 4px rgba(0,40,86,.05)}
+#bb-uni{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:10px;letter-spacing:.18em;color:var(--uc-blue);padding-left:18px;font-weight:700;text-transform:uppercase;white-space:nowrap}
+#progress-track{flex:1;height:5px;background:var(--uc-blue-light);margin:0 18px;border-radius:3px;cursor:pointer;position:relative;overflow:hidden}
+#progress-fill{height:100%;background:linear-gradient(90deg,var(--uc-blue) 0%,var(--uc-blue-mid) 70%,var(--uc-red) 100%);border-radius:3px;transition:width .35s cubic-bezier(.22,.61,.36,1);width:0}
+#bb-label{font-family:'MetaPro',monospace;font-size:11px;color:var(--uc-gris);padding-right:18px;white-space:nowrap;font-weight:600;letter-spacing:.04em}
+#hint{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.97);z-index:300;opacity:1;transition:opacity .6s ease;pointer-events:none}
+#hint.hide{opacity:0}
+.hint-card{display:flex;flex-direction:column;align-items:center;gap:1.4em;padding:3em 4em;border:1px solid var(--uc-gris-claro);border-radius:4px;background:#fff;box-shadow:0 20px 60px rgba(0,40,86,.15);animation:splashIn .7s cubic-bezier(.22,.61,.36,1) both;max-width:90vw}
+@keyframes splashIn{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hint-logo{display:block;height:64px;width:auto}
+.hint-rule{width:140px;height:2px;background:var(--uc-red);margin:.2em 0}
+.hint-title{font-family:'MetaHeadPro','MetaPro',sans-serif;color:var(--uc-blue);font-weight:700;font-size:28px;letter-spacing:.03em;text-align:center;text-transform:uppercase;max-width:620px;line-height:1.15}
+.hint-course{font-family:'MetaPro',sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--uc-gris);font-weight:500}
+.hint-keys{color:var(--uc-gris);font-size:12px;letter-spacing:.04em;margin-top:.4em}
+.hint-keys kbd{display:inline-block;padding:2px 8px;border:1px solid var(--uc-gris-claro);border-radius:3px;background:#fafafa;color:var(--uc-blue);font-family:'MetaPro',monospace;font-size:11px;margin:0 3px;font-weight:600}
+.s-bar{height:5px;background:linear-gradient(90deg,var(--uc-blue) 0%,var(--uc-red) 100%);width:100%}
+.s-head{padding:calc(var(--sw)*0.018) calc(var(--sw)*0.032) calc(var(--sw)*0.010);border-bottom:1px solid var(--uc-gris-claro)}
+.s-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.0095);letter-spacing:.18em;text-transform:uppercase;color:var(--uc-red);font-weight:700;margin-bottom:calc(var(--sw)*0.005)}
+.s-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.034);font-weight:900;color:var(--uc-blue);line-height:1.1;letter-spacing:.01em}
+.s-body{padding:calc(var(--sw)*0.018) calc(var(--sw)*0.032);display:flex;flex-direction:column;gap:calc(var(--sw)*0.012);flex:1;min-height:0;overflow:hidden}
+.s-cols{display:flex;gap:calc(var(--sw)*0.020);flex:1;min-height:0;overflow:hidden}
+.s-col{display:flex;flex-direction:column;gap:calc(var(--sw)*0.012);min-width:0;min-height:0;overflow-y:auto}
+.s-card{background:var(--uc-blue-light);border-left:3px solid var(--uc-blue);border-radius:3px;padding:calc(var(--sw)*0.010) calc(var(--sw)*0.014);font-size:calc(var(--sw)*0.0135)}
+.s-card.red{background:#FFF0EF;border-left-color:var(--uc-red)}
+.s-card.green{background:#EFF8F0;border-left-color:#27AE60}
+.s-card.gold{background:#FFF8E8;border-left-color:#D4A520}
+.s-card-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-weight:700;font-size:calc(var(--sw)*0.0125);letter-spacing:.05em;text-transform:uppercase;margin-bottom:calc(var(--sw)*0.004);color:var(--uc-blue)}
+.s-card.red .s-card-title{color:var(--uc-red)}
+.s-card.green .s-card-title{color:#1a7a2e}
+.s-formula{background:#F0F4FA;border:1px solid var(--uc-gris-claro);border-radius:4px;padding:calc(var(--sw)*0.016) calc(var(--sw)*0.020);text-align:center;font-family:'MetaSerifPro','MetaPro',sans-serif}
+.s-formula-big{font-size:calc(var(--sw)*0.028);color:var(--uc-blue);line-height:1.4}
+.s-formula-med{font-size:calc(var(--sw)*0.019);color:var(--uc-blue);line-height:1.5}
+.s-step{display:flex;align-items:flex-start;gap:calc(var(--sw)*0.014);padding:calc(var(--sw)*0.012) calc(var(--sw)*0.014);background:#fff;border:1px solid var(--uc-gris-claro);border-radius:4px;border-left:4px solid var(--uc-blue)}
+.s-step-num{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.036);font-weight:900;color:var(--uc-blue);opacity:.18;min-width:calc(var(--sw)*0.040);line-height:1}
+.s-step-body{flex:1}
+.s-step-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.014);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--uc-blue);margin-bottom:calc(var(--sw)*0.003)}
+.s-step-text{font-size:calc(var(--sw)*0.0125);color:var(--uc-gris);line-height:1.4}
+.anim-item{opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .4s ease}
+.anim-item.visible{opacity:1;transform:translateY(0)}
+.s-list{list-style:none;display:flex;flex-direction:column;gap:calc(var(--sw)*0.009)}
+.s-list li{display:flex;align-items:flex-start;gap:calc(var(--sw)*0.010);font-size:calc(var(--sw)*0.0145);line-height:1.4;color:var(--uc-blue)}
+.s-list li::before{content:"";display:inline-block;width:calc(var(--sw)*0.007);height:calc(var(--sw)*0.007);border-radius:50%;background:var(--uc-red);margin-top:.38em;flex-shrink:0}
+.s-list.numbered{counter-reset:item}
+.s-list.numbered li{counter-increment:item}
+.s-list.numbered li::before{content:counter(item);background:var(--uc-blue);color:#fff;font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.0095);font-weight:700;width:calc(var(--sw)*0.018);height:calc(var(--sw)*0.018);display:flex;align-items:center;justify-content:center;border-radius:50%;margin-top:.1em;flex-shrink:0}
+.km-btn{padding:6px 14px;border:none;border-radius:3px;cursor:pointer;font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.011);font-weight:700;letter-spacing:.05em;text-transform:uppercase;transition:all .18s}
+.km-btn.primary{background:var(--uc-blue);color:#fff}.km-btn.primary:hover{background:var(--uc-blue-mid)}
+.km-btn.secondary{background:var(--uc-gris-claro);color:var(--uc-blue)}.km-btn.secondary:hover{background:#c0c0c0}
+.km-stat{font-family:'MetaPro',monospace;font-size:calc(var(--sw)*0.012);color:var(--uc-gris);padding:4px 10px;background:var(--uc-blue-light);border-radius:3px}
+.km-stat b{color:var(--uc-blue)}
+.quiz-opt{display:block;width:100%;text-align:left;padding:calc(var(--sw)*0.010) calc(var(--sw)*0.014);margin:calc(var(--sw)*0.005) 0;border:1.5px solid var(--uc-gris-claro);border-radius:3px;cursor:pointer;font-family:'MetaPro',sans-serif;font-size:calc(var(--sw)*0.013);background:#fff;color:var(--uc-blue);transition:all .18s}
+.quiz-opt:hover{border-color:var(--uc-blue);background:var(--uc-blue-light)}
+.quiz-opt.correct{border-color:#27AE60;background:#EFF8F0;color:#1a7a2e}
+.quiz-opt.wrong{border-color:var(--uc-red);background:#FFF0EF;color:var(--uc-red)}
+.quiz-feedback{padding:calc(var(--sw)*0.010);border-radius:3px;font-size:calc(var(--sw)*0.0125);line-height:1.4;display:none}
+.quiz-feedback.show{display:block}
+.quiz-feedback.ok{background:#EFF8F0;border-left:3px solid #27AE60;color:#1a7a2e}
+.quiz-feedback.bad{background:#FFF0EF;border-left:3px solid var(--uc-red);color:var(--uc-red)}
+.julia-block{background:#1a1a2e;border-radius:6px;padding:calc(var(--sw)*0.016) calc(var(--sw)*0.020);font-family:'Cascadia Code','Fira Code','Courier New',monospace;font-size:calc(var(--sw)*0.0125);line-height:1.65;color:#e8e8f0;overflow:auto;border:1px solid #2d2d4e;white-space:pre-wrap;tab-size:2}
+.julia-block .kw{color:#c792ea}.julia-block .fn{color:#82aaff}.julia-block .str{color:#c3e88d}.julia-block .num{color:#f78c6c}.julia-block .cm{color:#546e7a;font-style:italic}.julia-block .ty{color:#ffcb6b}.julia-block .op{color:#89ddff}.julia-block .var{color:#eeffff}
+.julia-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.010);letter-spacing:.16em;text-transform:uppercase;color:#82aaff;background:#1a1a2e;padding:3px 10px 3px 14px;border-radius:6px 6px 0 0;display:inline-block;margin-bottom:-1px;border:1px solid #2d2d4e;border-bottom:none}
+.julia-col{overflow:hidden;min-height:0}
+.julia-col>.anim-item{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.julia-col .julia-block{flex:1;min-height:0;overflow-y:auto}
+.glossary{border-bottom:1.5px dashed var(--uc-blue);cursor:help;position:relative;white-space:nowrap}
+.glossary-tip{display:none;position:fixed;z-index:9999;max-width:300px;background:#002856;color:#fff;font-family:'MetaPro','Segoe UI',Arial,sans-serif;font-size:12px;line-height:1.5;padding:10px 14px;border-radius:4px;box-shadow:0 4px 18px rgba(0,40,86,.3);pointer-events:none}
+.glossary-tip strong{display:block;font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:13px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px;color:#D4A520}
+.glossary-tip::after{content:'';position:absolute;bottom:100%;left:18px;border:6px solid transparent;border-bottom-color:#002856}
+.s-cover{width:100%;height:100%;background:linear-gradient(135deg,#001b3d 0%,#002856 50%,#003E7E 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.s-cover-content{position:relative;z-index:2;text-align:center;padding:0 10%}
+.s-cover-label{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.011);letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:calc(var(--sw)*0.020)}
+.s-cover-title{font-family:'MetaHeadPro','MetaPro',sans-serif;font-size:calc(var(--sw)*0.060);font-weight:900;color:#fff;line-height:1;letter-spacing:.01em;margin-bottom:calc(var(--sw)*0.010)}
+.s-cover-title span{color:#D4A520}
+.s-cover-sub{font-family:'MetaPro',sans-serif;font-size:calc(var(--sw)*0.016);color:rgba(255,255,255,.65);letter-spacing:.05em}
+.s-cover-rule{width:calc(var(--sw)*0.08);height:3px;background:linear-gradient(90deg,var(--uc-red),#D4A520);margin:calc(var(--sw)*0.018) auto}
+</style>
+</head>
+<body>
+<div id="topbar">
+  <div id="topbar-left">
+    <img id="topbar-logo" src="./Algoritmo de Louvain — Redes Complejas — Universidad de Cuenca_files/logo-ucuenca-elec-tele.png" alt="UCuenca">
+    <div id="topbar-divider"></div>
+    <span id="topbar-title">Redes Complejas</span>
+  </div>
+  <div id="topbar-right">
+    <span id="tb-counter"><b>1</b> / 19</span>
+    <button class="tb-btn" id="btn-fs" title="Pantalla completa (F)">
+      <svg viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg>
+      Pantalla completa
+    </button>
+  </div>
+</div>
+<div id="stage">
+  <button class="nav-arrow disabled" id="nav-prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+  <div id="slide-wrap" style="width: 1233.78px; height: 694px;"><div id="slides-container"><div class="slide active"><div class="s-cover">
+<canvas id="cover-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.6" width="1234" height="694"></canvas>
+<div class="s-cover-content">
+  <div class="s-cover-label">Redes Complejas &nbsp;·&nbsp; Posgrado &nbsp;·&nbsp; Universidad de Cuenca</div>
+  <div class="s-cover-title">Algoritmo de <span>Louvain</span></div>
+  <div class="s-cover-rule"></div>
+  <div class="s-cover-sub">Detección de comunidades mediante maximización de modularidad</div>
+</div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Agenda</div><div class="s-title">Contenido</div></div>
+<div class="s-body" style="justify-content:center">
+<ul class="s-list numbered" style="gap:calc(var(--sw)*0.015)">
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Motivación</strong> — ¿Qué son comunidades en redes?</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Modularidad Q</strong> — La función objetivo del algoritmo</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Fase 1</strong> — Optimización local de Q</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Fase 2</strong> — Agregación de super-nodos</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Implementación en Julia</strong> — Código paso a paso</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Simulador interactivo</strong> — Visualización de comunidades</li>
+</ul></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Motivación</div><div class="s-title">¿Por qué detectar comunidades?</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Redes sociales</div>Identificar grupos de amigos, círculos de influencia, <span class="glossary" data-tip="Cámara de eco|Comunidad en una red social donde sus miembros están mayoritariamente conectados entre sí y tienen poca exposición a ideas externas. La información circula y se amplifica internamente, reforzando creencias sin contraste. En análisis de redes, es un subgrafo con alta densidad interna y escasas aristas hacia otras comunidades.">cámaras de eco</span>. Base de algoritmos de recomendación.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Biología</div>Proteínas que interactúan forman módulos funcionales. Comunidades revelan procesos biológicos.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Internet</div>Detectar dominios temáticos en la web, clusters de páginas relacionadas.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item red"><div class="s-card-title">¿Qué es una comunidad?</div>Un subgrafo con <strong>muchas aristas internas</strong> y pocas aristas hacia el exterior. No hay definición formal única.</div>
+<div class="s-card anim-item"><div class="s-card-title">El problema</div>Encontrar la partición óptima es NP-difícil. Louvain es una heurística que funciona muy bien en la práctica.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Escala</div>Louvain funciona en grafos con millones de nodos. Es el estándar de facto en análisis de redes.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Fundamento matemático</div><div class="s-title">Modularidad Q</div></div>
+<div class="s-body">
+<div class="s-formula anim-item">
+<div class="s-formula-big">Q = <span style="font-size:.8em">1</span>/<span style="font-size:.8em">2m</span> &nbsp;·&nbsp; Σ<span style="font-size:.7em">ij</span> [ A<span style="font-size:.7em">ij</span> − <span style="font-size:.75em">k<span style="font-size:.7em">i</span>·k<span style="font-size:.7em">j</span></span>/<span style="font-size:.75em">2m</span> ] · δ(c<span style="font-size:.7em">i</span>, c<span style="font-size:.7em">j</span>)</div>
+<div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-top:10px;text-align:left;padding:0 calc(var(--sw)*0.020)">
+m = número de aristas &nbsp;·&nbsp; A<sub>ij</sub> = 1 si hay arista, 0 si no &nbsp;·&nbsp; k<sub>i</sub> = grado del nodo i &nbsp;·&nbsp; δ(c<sub>i</sub>,c<sub>j</sub>) = 1 si i,j en la misma comunidad
+</div>
+</div>
+<div class="s-cols" style="margin-top:8px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Interpretación</div>Q compara la densidad de aristas interna con la esperada en un grafo aleatorio del mismo grado. Q alto → comunidades bien definidas.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Rango</div>Q ∈ [-1, 1]. En la práctica, Q &gt; 0.3 indica estructura de comunidad significativa. Q ≈ 0 = aleatorio.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item green"><div class="s-card-title">Modelo nulo</div>k<sub>i</sub>·k<sub>j</sub>/2m es la probabilidad esperada de arista (i,j) en grafo de Erdős–Rényi con mismos grados.</div>
+<div class="s-card anim-item red"><div class="s-card-title">Optimización</div>Maximizar Q es NP-difícil. Louvain usa una heurística greedy que es O(n log n) y produce buenos resultados.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Fórmula clave</div><div class="s-title">Ganancia ΔQ</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="font-size:calc(var(--sw)*0.015);background:#E8F4FD;border-left-color:#2980B9">
+<strong>Idea:</strong> Para decidir si mover el nodo i a la comunidad C, calculamos la ganancia en Q. Si ΔQ &gt; 0, el movimiento mejora la modularidad.
+</div>
+<div class="s-formula anim-item" style="margin-top:6px">
+<div class="s-formula-med">ΔQ = [ Σ<sub>in</sub> + 2·k<sub>i,in</sub> / 2m − (Σ<sub>tot</sub> + k<sub>i</sub>)² / (2m)² ] − [ Σ<sub>in</sub>/2m − (Σ<sub>tot</sub>²+(k<sub>i</sub>)²)/(2m)² ]</div>
+<div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-top:8px">Σ<sub>in</sub> = aristas internas en C · Σ<sub>tot</sub> = grados totales en C · k<sub>i,in</sub> = aristas de i hacia C</div>
+</div>
+<div class="s-cols" style="margin-top:6px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item gold"><div class="s-card-title">Complejidad local</div>ΔQ solo depende de la vecindad de i — no requiere recalcular todo el grafo. Esto hace Louvain eficiente.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Límite de resolución</div>Louvain no puede detectar comunidades más pequeñas que √(2m). Esto es el "resolution limit" del algoritmo.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Fase 1</div><div class="s-title">Optimización local</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Inicializar</div><div class="s-step-text">Cada nodo empieza en su propia comunidad. N comunidades para N nodos.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Calcular ΔQ</div><div class="s-step-text">Para cada nodo i, evaluar ΔQ al moverlo a cada comunidad de sus vecinos.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Mejor movimiento</div><div class="s-step-text">Mover i a la comunidad con máximo ΔQ, solo si ΔQ &gt; 0.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">4</div><div class="s-step-body"><div class="s-step-label">Repetir</div><div class="s-step-text">Continuar hasta que ningún movimiento mejore Q — convergencia local.</div></div></div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="julia-label">Pseudocódigo Fase 1</div>
+<pre class="julia-block anim-item" style="font-size:calc(var(--sw)*0.012)">Phase1(G, community):
+  improved = true
+  while improved:
+    improved = false
+    for i in nodes(G) [random order]:
+      remove i from community[i]
+      best_comm = find_best_community(i)
+      best_ΔQ = compute_ΔQ(i, best_comm)
+      if best_ΔQ &gt; 0:
+        community[i] = best_comm
+        improved = true
+      else:
+        community[i] = singleton(i)</pre>
+</div>
+</div>
+</div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Fase 2</div><div class="s-title">Agregación de comunidades</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="background:#E8F4FD;border-left-color:#2980B9;font-size:calc(var(--sw)*0.015)">
+Después de la Fase 1, cada comunidad se convierte en un <strong>super-nodo</strong>. Las aristas entre comunidades se convierten en aristas ponderadas entre super-nodos. Las aristas internas se convierten en <strong>self-loops</strong>.
+</div>
+<div class="s-cols" style="margin-top:6px">
+<div class="s-col" style="flex:1">
+<div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Super-nodos</div><div class="s-step-text">Cada comunidad C detectada en Fase 1 → un único nodo en el nuevo grafo.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Aristas ponderadas</div><div class="s-step-text">Peso(C1,C2) = número de aristas entre nodos de C1 y C2 en el grafo original.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Self-loops</div><div class="s-step-text">Aristas internas de C se convierten en self-loop con peso = 2× aristas internas.</div></div></div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item gold"><div class="s-card-title">¿Por qué agregar?</div>El grafo resultante es más pequeño, lo que permite aplicar Fase 1 nuevamente a un nivel más alto. Esto crea una jerarquía de comunidades.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Iteración</div>Repetir Fase 1 + Fase 2 hasta que Q no mejore. El resultado es un árbol jerárquico de comunidades (dendrograma).</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Análisis</div><div class="s-title">Complejidad y propiedades</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-formula anim-item"><div class="s-formula-big">O(n log n)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:8px">Complejidad empírica en redes dispersas. Aplicable a grafos de millones de nodos.</div></div>
+<div class="s-card anim-item" style="margin-top:8px"><div class="s-card-title">vs otros algoritmos</div>
+<ul class="s-list" style="font-size:calc(var(--sw)*0.012)">
+<li>Girvan-Newman: O(m²n) — muy lento</li>
+<li>Label Propagation: O(m) — rápido pero inestable</li>
+<li>Infomap: O(m) — excelente pero complejo</li>
+<li><strong>Louvain: O(n log n) — balance ideal</strong></li>
+</ul>
+</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item gold"><div class="s-card-title">Propiedades</div>
+<ul class="s-list" style="font-size:calc(var(--sw)*0.012)">
+<li>No determinístico — orden de nodos afecta resultado</li>
+<li>Jerárquico — produce dendrograma de comunidades</li>
+<li>Sin parámetros — no requiere especificar K</li>
+<li>Resolution limit — no detecta comunidades muy pequeñas</li>
+</ul>
+</div>
+<div class="s-card anim-item red"><div class="s-card-title">Limitaciones</div>Puede producir "super-comunidades" artificiales. Leiden algorithm (2019) es una mejora que garantiza comunidades bien conectadas.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">Grafo ponderado</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Grafo ponderado</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="cm"># Grafo ponderado como lista de adyacencia</span>
+<span class="cm"># g[u] = Dict de vecinos → pesos</span>
+<span class="kw">function</span> <span class="fn">make_weighted_graph</span>(n)
+    [<span class="ty">Dict</span>{<span class="ty">Int</span>,<span class="ty">Float64</span>}() <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span>:n]
+<span class="kw">end</span>
+
+<span class="kw">function</span> <span class="fn">add_edge!</span>(g, u, v, w=<span class="num">1.0</span>)
+    g[u][v] = <span class="fn">get</span>(g[u], v, <span class="num">0.0</span>) + w
+    g[v][u] = <span class="fn">get</span>(g[v], u, <span class="num">0.0</span>) + w
+<span class="kw">end</span>
+
+<span class="cm"># Peso total del grafo (= número de aristas sin pesos)</span>
+<span class="kw">function</span> <span class="fn">total_weight</span>(g)
+    <span class="fn">sum</span>(<span class="fn">sum</span>(<span class="fn">values</span>(adj)) <span class="kw">for</span> adj <span class="kw">in</span> g) / <span class="num">2.0</span>
+<span class="kw">end</span>
+
+<span class="cm"># Grado ponderado del nodo v</span>
+<span class="kw">function</span> <span class="fn">weighted_degree</span>(g, v)
+    <span class="fn">sum</span>(<span class="fn">values</span>(g[v]))
+<span class="kw">end</span>
+
+<span class="cm"># Ejemplo: 4 nodos en 2 comunidades</span>
+g = <span class="fn">make_weighted_graph</span>(<span class="num">4</span>)
+<span class="fn">add_edge!</span>(g, <span class="num">1</span>, <span class="num">2</span>); <span class="fn">add_edge!</span>(g, <span class="num">1</span>, <span class="num">3</span>)
+<span class="fn">add_edge!</span>(g, <span class="num">2</span>, <span class="num">3</span>); <span class="fn">add_edge!</span>(g, <span class="num">3</span>, <span class="num">4</span>)
+m = <span class="fn">total_weight</span>(g)  <span class="cm"># m = 4.0</span></pre>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">Cálculo de modularidad</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Modularidad Q y ΔQ</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="cm"># Modularidad total de la partición</span>
+<span class="kw">function</span> <span class="fn">modularity</span>(g, comm, m)
+    n = <span class="fn">length</span>(g)
+    Q = <span class="num">0.0</span>
+    <span class="kw">for</span> u <span class="kw">in</span> <span class="num">1</span>:n
+        k_u = <span class="fn">weighted_degree</span>(g, u)
+        <span class="kw">for</span> (v, w) <span class="kw">in</span> g[u]
+            <span class="kw">if</span> comm[u] == comm[v]
+                k_v = <span class="fn">weighted_degree</span>(g, v)
+                Q += w - k_u * k_v / (<span class="num">2</span>m)
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> Q / (<span class="num">2</span>m)
+<span class="kw">end</span>
+
+<span class="cm"># Ganancia ΔQ al mover nodo i a comunidad target_c</span>
+<span class="kw">function</span> <span class="fn">delta_q</span>(g, i, target_c, comm, m,
+                   sigma_in, sigma_tot)
+    k_i = <span class="fn">weighted_degree</span>(g, i)
+    <span class="cm"># aristas de i hacia comunidad target_c</span>
+    k_i_in = <span class="fn">sum</span>(w <span class="kw">for</span> (v,w) <span class="kw">in</span> g[i] <span class="kw">if</span> comm[v]==target_c;
+                 init=<span class="num">0.0</span>)
+    ΔQ = (sigma_in[target_c] + <span class="num">2</span>k_i_in) / (<span class="num">2</span>m) -
+         ((sigma_tot[target_c] + k_i) / (<span class="num">2</span>m))^<span class="num">2</span> -
+         sigma_in[target_c] / (<span class="num">2</span>m) +
+         (sigma_tot[target_c] / (<span class="num">2</span>m))^<span class="num">2</span> +
+         (k_i / (<span class="num">2</span>m))^<span class="num">2</span>
+    <span class="kw">return</span> ΔQ
+<span class="kw">end</span></pre>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">Fase 1: optimización local</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Fase 1: optimización local</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="kw">function</span> <span class="fn">phase1!</span>(g, comm, m)
+    n = <span class="fn">length</span>(g)
+    <span class="cm"># Σ_in: aristas internas por comunidad (×2)</span>
+    <span class="cm"># Σ_tot: suma de grados por comunidad</span>
+    sigma_in  = <span class="fn">Dict</span>{<span class="ty">Int</span>,<span class="ty">Float64</span>}()
+    sigma_tot = <span class="fn">Dict</span>{<span class="ty">Int</span>,<span class="ty">Float64</span>}()
+    <span class="kw">for</span> v <span class="kw">in</span> <span class="num">1</span>:n
+        c = comm[v]
+        sigma_tot[c] = <span class="fn">get</span>(sigma_tot,c,<span class="num">0.0</span>) + <span class="fn">weighted_degree</span>(g,v)
+        <span class="kw">for</span> (u,w) <span class="kw">in</span> g[v]
+            comm[u]==c &amp;&amp; (sigma_in[c] = <span class="fn">get</span>(sigma_in,c,<span class="num">0.0</span>) + w)
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    improved = <span class="kw">true</span>
+    <span class="kw">while</span> improved
+        improved = <span class="kw">false</span>
+        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">shuffle</span>(<span class="num">1</span>:n)
+            old_c = comm[i]
+            best_c, best_ΔQ = old_c, <span class="num">0.0</span>
+            neighbor_comms = <span class="fn">unique</span>(comm[v] <span class="kw">for</span> (v,_) <span class="kw">in</span> g[i])
+            <span class="kw">for</span> c <span class="kw">in</span> neighbor_comms
+                c == old_c &amp;&amp; <span class="kw">continue</span>
+                dq = <span class="fn">delta_q</span>(g,i,c,comm,m,sigma_in,sigma_tot)
+                <span class="kw">if</span> dq &gt; best_ΔQ
+                    best_ΔQ, best_c = dq, c
+                <span class="kw">end</span>
+            <span class="kw">end</span>
+            <span class="kw">if</span> best_c != old_c
+                comm[i] = best_c
+                improved = <span class="kw">true</span>
+                <span class="cm"># actualizar sigma_in y sigma_tot</span>
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+<span class="kw">end</span></pre>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">Fase 2 y algoritmo completo</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Fase 2 + Louvain completo</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="cm"># Fase 2: construir grafo de super-nodos</span>
+<span class="kw">function</span> <span class="fn">phase2</span>(g, comm)
+    comms = <span class="fn">unique</span>(comm)
+    c_map = <span class="ty">Dict</span>(c =&gt; i <span class="kw">for</span> (i,c) <span class="kw">in</span> <span class="fn">enumerate</span>(comms))
+    n_new = <span class="fn">length</span>(comms)
+    g_new = <span class="fn">make_weighted_graph</span>(n_new)
+    <span class="kw">for</span> u <span class="kw">in</span> <span class="num">1</span>:<span class="fn">length</span>(g)
+        <span class="kw">for</span> (v, w) <span class="kw">in</span> g[u]
+            cu = c_map[comm[u]]; cv = c_map[comm[v]]
+            <span class="fn">add_edge!</span>(g_new, cu, cv, w)
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> g_new, comms
+<span class="kw">end</span>
+
+<span class="cm"># Algoritmo Louvain completo</span>
+<span class="kw">function</span> <span class="fn">louvain</span>(g_orig)
+    g = g_orig
+    n = <span class="fn">length</span>(g)
+    comm = <span class="fn">collect</span>(<span class="num">1</span>:n)   <span class="cm"># cada nodo = su propia comunidad</span>
+    history = []
+    <span class="kw">while</span> <span class="kw">true</span>
+        m = <span class="fn">total_weight</span>(g)
+        <span class="fn">phase1!</span>(g, comm, m)
+        <span class="fn">push!</span>(history, <span class="fn">copy</span>(comm))
+        g_new, _ = <span class="fn">phase2</span>(g, comm)
+        <span class="fn">length</span>(g_new) == <span class="fn">length</span>(g) &amp;&amp; <span class="kw">break</span>  <span class="cm"># sin cambio</span>
+        g = g_new
+        comm = <span class="fn">collect</span>(<span class="num">1</span>:<span class="fn">length</span>(g))
+    <span class="kw">end</span>
+    <span class="kw">return</span> history
+<span class="kw">end</span></pre>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Librería</div><div class="s-title">Graphs.jl y Clustering en la práctica</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Uso con librería</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="kw">using</span> Graphs, SimpleWeightedGraphs
+
+<span class="cm"># Crear grafo ponderado</span>
+g = <span class="fn">SimpleWeightedGraph</span>(<span class="num">8</span>)
+<span class="cm"># Comunidad 1</span>
+<span class="fn">add_edge!</span>(g,<span class="num">1</span>,<span class="num">2</span>,<span class="num">1.0</span>); <span class="fn">add_edge!</span>(g,<span class="num">1</span>,<span class="num">3</span>,<span class="num">1.0</span>)
+<span class="fn">add_edge!</span>(g,<span class="num">2</span>,<span class="num">3</span>,<span class="num">1.0</span>); <span class="fn">add_edge!</span>(g,<span class="num">2</span>,<span class="num">4</span>,<span class="num">1.0</span>)
+<span class="cm"># Comunidad 2</span>
+<span class="fn">add_edge!</span>(g,<span class="num">5</span>,<span class="num">6</span>,<span class="num">1.0</span>); <span class="fn">add_edge!</span>(g,<span class="num">5</span>,<span class="num">7</span>,<span class="num">1.0</span>)
+<span class="fn">add_edge!</span>(g,<span class="num">6</span>,<span class="num">8</span>,<span class="num">1.0</span>)
+<span class="cm"># Puente entre comunidades</span>
+<span class="fn">add_edge!</span>(g,<span class="num">4</span>,<span class="num">5</span>,<span class="num">0.1</span>)
+
+<span class="cm"># Con CommunityDetection.jl</span>
+<span class="kw">using</span> CommunityDetection
+result = <span class="fn">community_detection_louvain</span>(g)
+<span class="fn">println</span>(<span class="str">"Comunidades: "</span>, result.assignments)
+<span class="fn">println</span>(<span class="str">"Q = "</span>, result.modularity)
+
+<span class="cm"># Calcular modularidad manualmente</span>
+<span class="kw">using</span> Graphs: modularity
+Q = <span class="fn">modularity</span>(g, result.assignments)
+<span class="fn">println</span>(<span class="str">"Q verificado = "</span>, Q)</pre>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Aplicaciones</div><div class="s-title">Louvain en redes reales</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Twitter/X</div>Detectar echo chambers, grupos políticos, comunidades de interés. Louvain escala a millones de usuarios.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Proteómica</div>Módulos proteicos con función similar. Comunidades en redes de interacción proteína-proteína (PPI).</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Recomendación</div>Netflix, Spotify: nodos = usuarios/items, aristas = interacciones. Comunidades → grupos de gusto similar.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item red"><div class="s-card-title">Ciberseguridad</div>Detectar clusters de IPs maliciosas, botnets, grupos de actividad coordinada.</div>
+<div class="s-card anim-item"><div class="s-card-title">Transporte</div>Comunidades en redes viales identifican zonas funcionales de una ciudad. Base de planificación urbana.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Finanzas</div>Detectar comunidades en redes de transacciones para identificar fraude o evasión fiscal coordinada.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Extensión</div><div class="s-title">Leiden: mejora de Louvain (2019)</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="background:#FFF0EF;border-left-color:var(--uc-red);font-size:calc(var(--sw)*0.014)">
+<strong>Problema de Louvain:</strong> puede producir comunidades internamente desconectadas — nodos que pertenecen a la misma "comunidad" pero sin camino entre ellos.
+</div>
+<div class="s-cols" style="margin-top:6px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Solución Leiden</div>Agrega una fase de refinamiento después de Fase 1 que garantiza que cada comunidad sea internamente bien conectada (connected).</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Velocidad</div>Leiden es aún más rápido que Louvain al visitar subconjuntos de nodos en cada iteración en lugar de todos.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item green"><div class="s-card-title">En Julia</div>
+<pre style="background:#1a1a2e;color:#e8e8f0;padding:8px;border-radius:4px;font-size:calc(var(--sw)*0.011);font-family:monospace">using Leiden
+result = leiden(g)
+# Garantiza comunidades conectadas</pre>
+</div>
+<div class="s-card anim-item"><div class="s-card-title">Recomendación</div>Para nuevos proyectos, preferir Leiden sobre Louvain. Misma interfaz, mejores garantías teóricas.</div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad interactiva</div><div class="s-title">Simulador Louvain</div></div>
+<div class="s-body" style="gap:8px">
+<canvas id="louvain-playground" style="width: 100%; min-height: 300px; display: block; background: rgb(11, 30, 61); border-radius: 8px; cursor: crosshair; height: 430px;"></canvas>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<button class="km-btn primary" id="lv-gen">Generar red</button>
+<button class="km-btn secondary" id="lv-phase1">Fase 1</button>
+<button class="km-btn secondary" id="lv-phase2">Fase 2</button>
+<button class="km-btn secondary" id="lv-reset">Reiniciar</button>
+<span class="km-stat" id="lv-info"><b>Q:</b> —</span>
+</div>
+<div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Genera una red y ejecuta las fases de Louvain. Cada color representa una comunidad detectada. Q indica la calidad de la partición.</div>
+</div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · 1 de 2</div><div class="s-title">Pon a prueba tus conocimientos</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-bottom:calc(var(--sw)*0.006);color:var(--uc-blue)">1. ¿Qué maximiza el algoritmo de Louvain?</div>
+<button class="quiz-opt" onclick="lvQuiz(this,false,&#39;q1&#39;)">A) El número de comunidades</button>
+<button class="quiz-opt" onclick="lvQuiz(this,true,&#39;q1&#39;)">B) La modularidad Q</button>
+<button class="quiz-opt" onclick="lvQuiz(this,false,&#39;q1&#39;)">C) El grado promedio</button>
+<div class="quiz-feedback" id="qfb1"></div>
+</div>
+<div class="s-col" style="flex:1">
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-bottom:calc(var(--sw)*0.006);color:var(--uc-blue)">2. ¿Cuántas fases tiene Louvain?</div>
+<button class="quiz-opt" onclick="lvQuiz(this,false,&#39;q2&#39;)">A) Una sola fase</button>
+<button class="quiz-opt" onclick="lvQuiz(this,true,&#39;q2&#39;)">B) Dos fases repetidas</button>
+<button class="quiz-opt" onclick="lvQuiz(this,false,&#39;q2&#39;)">C) Tres fases</button>
+<div class="quiz-feedback" id="qfb2"></div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · 2 de 2</div><div class="s-title">Pon a prueba tus conocimientos</div></div>
+<div class="s-body" style="justify-content:center">
+<div class="s-cols" style="max-width:55%;margin:0 auto">
+<div class="s-col" style="flex:1">
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-bottom:calc(var(--sw)*0.006);color:var(--uc-blue)">3. ¿Cuál es la complejidad empírica de Louvain?</div>
+<button class="quiz-opt" onclick="lvQuiz(this,false,&#39;q3&#39;)">A) O(n²)</button>
+<button class="quiz-opt" onclick="lvQuiz(this,false,&#39;q3&#39;)">B) O(m²n)</button>
+<button class="quiz-opt" onclick="lvQuiz(this,true,&#39;q3&#39;)">C) O(n log n)</button>
+<div class="quiz-feedback" id="qfb3"></div>
+</div>
+</div></div></div></div><div class="slide"><div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Resumen</div><div class="s-title">Puntos clave del Algoritmo de Louvain</div></div>
+<div class="s-body" style="justify-content:center">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">El objetivo</div>Maximizar modularidad Q: densidad de aristas internas vs. modelo nulo. Q ∈ [-1, 1], buscar Q alto.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Dos fases</div>Fase 1: optimización greedy local (cada nodo busca la mejor comunidad vecina). Fase 2: agregación en super-nodos.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Eficiencia</div>O(n log n) empírico. Escala a millones de nodos. Sin parámetros de entrada (no se necesita K).</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Aplicaciones</div>Redes sociales, biología, ciberseguridad, transporte, finanzas — estándar en análisis de redes complejas.</div>
+<div class="s-card anim-item red"><div class="s-card-title">Cuidado</div>Resolution limit: no detecta comunidades muy pequeñas. No determinístico. Considerar Leiden como alternativa.</div>
+<div class="s-card anim-item" style="background:linear-gradient(135deg,var(--uc-blue) 0%,var(--uc-blue-mid) 100%);color:#fff;border:none;text-align:center;padding:calc(var(--sw)*0.020)"><div style="font-size:calc(var(--sw)*0.028);font-weight:900;font-family:&#39;MetaHeadPro&#39;,sans-serif">¿Preguntas?</div></div>
+</div>
+</div></div></div></div></div></div>
+  <button class="nav-arrow" id="nav-next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+</div>
+<div id="bottombar">
+  <span id="bb-uni">Louvain · Redes Complejas · Universidad de Cuenca</span>
+  <div id="progress-track"><div id="progress-fill" style="width: 0%;"></div></div>
+  <span id="bb-label">1 / 19</span>
+</div>
+<div id="hint" class="hide">
+  <div class="hint-card">
+    <img class="hint-logo" src="./Algoritmo de Louvain — Redes Complejas — Universidad de Cuenca_files/logo-ucuenca-elec-tele.png" alt="UCuenca">
+    <div class="hint-rule"></div>
+    <div class="hint-course">Redes Complejas · Posgrado</div>
+    <div class="hint-title">Algoritmo de Louvain</div>
+    <div class="hint-keys"><kbd>←</kbd> <kbd>→</kbd> Navegar &nbsp;·&nbsp; <kbd>Space</kbd> Siguiente &nbsp;·&nbsp; <kbd>F</kbd> Pantalla completa</div>
+  </div>
+</div>
+<script>
+var SLIDES = [
+/* 0 COVER */
+`<div class="s-cover">
+<canvas id="cover-canvas" style="position:absolute;top:0;left:0;width:100%;height:100%;z-index:1;opacity:.6"></canvas>
+<div class="s-cover-content">
+  <div class="s-cover-label">Redes Complejas &nbsp;·&nbsp; Posgrado &nbsp;·&nbsp; Universidad de Cuenca</div>
+  <div class="s-cover-title">Algoritmo de <span>Louvain</span></div>
+  <div class="s-cover-rule"></div>
+  <div class="s-cover-sub">Detección de comunidades mediante maximización de modularidad</div>
+</div></div>`,
+
+/* 1 AGENDA */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Agenda</div><div class="s-title">Contenido</div></div>
+<div class="s-body" style="justify-content:center">
+<ul class="s-list numbered" style="gap:calc(var(--sw)*0.015)">
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Motivación</strong> — ¿Qué son comunidades en redes?</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Modularidad Q</strong> — La función objetivo del algoritmo</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Fase 1</strong> — Optimización local de Q</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Fase 2</strong> — Agregación de super-nodos</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Implementación en Julia</strong> — Código paso a paso</li>
+<li class="anim-item" style="font-size:calc(var(--sw)*0.018)"><strong>Simulador interactivo</strong> — Visualización de comunidades</li>
+</ul></div></div>`,
+
+/* 2 MOTIVACION */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Motivación</div><div class="s-title">¿Por qué detectar comunidades?</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Redes sociales</div>Identificar grupos de amigos, círculos de influencia, <span class="glossary" data-tip="Cámara de eco|Comunidad en una red social donde sus miembros están mayoritariamente conectados entre sí y tienen poca exposición a ideas externas. La información circula y se amplifica internamente, reforzando creencias sin contraste. En análisis de redes, es un subgrafo con alta densidad interna y escasas aristas hacia otras comunidades.">cámaras de eco</span>. Base de algoritmos de recomendación.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Biología</div>Proteínas que interactúan forman módulos funcionales. Comunidades revelan procesos biológicos.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Internet</div>Detectar dominios temáticos en la web, clusters de páginas relacionadas.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item red"><div class="s-card-title">¿Qué es una comunidad?</div>Un subgrafo con <strong>muchas aristas internas</strong> y pocas aristas hacia el exterior. No hay definición formal única.</div>
+<div class="s-card anim-item"><div class="s-card-title">El problema</div>Encontrar la partición óptima es NP-difícil. Louvain es una heurística que funciona muy bien en la práctica.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Escala</div>Louvain funciona en grafos con millones de nodos. Es el estándar de facto en análisis de redes.</div>
+</div>
+</div></div></div>`,
+
+/* 3 MODULARIDAD Q */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Fundamento matemático</div><div class="s-title">Modularidad Q</div></div>
+<div class="s-body">
+<div class="s-formula anim-item">
+<div class="s-formula-big">Q = <span style="font-size:.8em">1</span>/<span style="font-size:.8em">2m</span> &nbsp;·&nbsp; Σ<span style="font-size:.7em">ij</span> [ A<span style="font-size:.7em">ij</span> − <span style="font-size:.75em">k<span style="font-size:.7em">i</span>·k<span style="font-size:.7em">j</span></span>/<span style="font-size:.75em">2m</span> ] · δ(c<span style="font-size:.7em">i</span>, c<span style="font-size:.7em">j</span>)</div>
+<div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-top:10px;text-align:left;padding:0 calc(var(--sw)*0.020)">
+m = número de aristas &nbsp;·&nbsp; A<sub>ij</sub> = 1 si hay arista, 0 si no &nbsp;·&nbsp; k<sub>i</sub> = grado del nodo i &nbsp;·&nbsp; δ(c<sub>i</sub>,c<sub>j</sub>) = 1 si i,j en la misma comunidad
+</div>
+</div>
+<div class="s-cols" style="margin-top:8px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Interpretación</div>Q compara la densidad de aristas interna con la esperada en un grafo aleatorio del mismo grado. Q alto → comunidades bien definidas.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Rango</div>Q ∈ [-1, 1]. En la práctica, Q &gt; 0.3 indica estructura de comunidad significativa. Q ≈ 0 = aleatorio.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item green"><div class="s-card-title">Modelo nulo</div>k<sub>i</sub>·k<sub>j</sub>/2m es la probabilidad esperada de arista (i,j) en grafo de Erdős–Rényi con mismos grados.</div>
+<div class="s-card anim-item red"><div class="s-card-title">Optimización</div>Maximizar Q es NP-difícil. Louvain usa una heurística greedy que es O(n log n) y produce buenos resultados.</div>
+</div>
+</div></div></div>`,
+
+/* 4 DELTA Q */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Fórmula clave</div><div class="s-title">Ganancia ΔQ</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="font-size:calc(var(--sw)*0.015);background:#E8F4FD;border-left-color:#2980B9">
+<strong>Idea:</strong> Para decidir si mover el nodo i a la comunidad C, calculamos la ganancia en Q. Si ΔQ &gt; 0, el movimiento mejora la modularidad.
+</div>
+<div class="s-formula anim-item" style="margin-top:6px">
+<div class="s-formula-med">ΔQ = [ Σ<sub>in</sub> + 2·k<sub>i,in</sub> / 2m − (Σ<sub>tot</sub> + k<sub>i</sub>)² / (2m)² ] − [ Σ<sub>in</sub>/2m − (Σ<sub>tot</sub>²+(k<sub>i</sub>)²)/(2m)² ]</div>
+<div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris);margin-top:8px">Σ<sub>in</sub> = aristas internas en C · Σ<sub>tot</sub> = grados totales en C · k<sub>i,in</sub> = aristas de i hacia C</div>
+</div>
+<div class="s-cols" style="margin-top:6px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item gold"><div class="s-card-title">Complejidad local</div>ΔQ solo depende de la vecindad de i — no requiere recalcular todo el grafo. Esto hace Louvain eficiente.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Límite de resolución</div>Louvain no puede detectar comunidades más pequeñas que √(2m). Esto es el "resolution limit" del algoritmo.</div>
+</div>
+</div></div></div>`,
+
+/* 5 FASE 1 */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Fase 1</div><div class="s-title">Optimización local</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Inicializar</div><div class="s-step-text">Cada nodo empieza en su propia comunidad. N comunidades para N nodos.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Calcular ΔQ</div><div class="s-step-text">Para cada nodo i, evaluar ΔQ al moverlo a cada comunidad de sus vecinos.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Mejor movimiento</div><div class="s-step-text">Mover i a la comunidad con máximo ΔQ, solo si ΔQ &gt; 0.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">4</div><div class="s-step-body"><div class="s-step-label">Repetir</div><div class="s-step-text">Continuar hasta que ningún movimiento mejore Q — convergencia local.</div></div></div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="julia-label">Pseudocódigo Fase 1</div>
+<pre class="julia-block anim-item" style="font-size:calc(var(--sw)*0.012)">Phase1(G, community):
+  improved = true
+  while improved:
+    improved = false
+    for i in nodes(G) [random order]:
+      remove i from community[i]
+      best_comm = find_best_community(i)
+      best_ΔQ = compute_ΔQ(i, best_comm)
+      if best_ΔQ > 0:
+        community[i] = best_comm
+        improved = true
+      else:
+        community[i] = singleton(i)</pre>
+</div>
+</div>
+</div></div></div>`,
+
+/* 6 FASE 2 */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Fase 2</div><div class="s-title">Agregación de comunidades</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="background:#E8F4FD;border-left-color:#2980B9;font-size:calc(var(--sw)*0.015)">
+Después de la Fase 1, cada comunidad se convierte en un <strong>super-nodo</strong>. Las aristas entre comunidades se convierten en aristas ponderadas entre super-nodos. Las aristas internas se convierten en <strong>self-loops</strong>.
+</div>
+<div class="s-cols" style="margin-top:6px">
+<div class="s-col" style="flex:1">
+<div class="s-step anim-item"><div class="s-step-num">1</div><div class="s-step-body"><div class="s-step-label">Super-nodos</div><div class="s-step-text">Cada comunidad C detectada en Fase 1 → un único nodo en el nuevo grafo.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">2</div><div class="s-step-body"><div class="s-step-label">Aristas ponderadas</div><div class="s-step-text">Peso(C1,C2) = número de aristas entre nodos de C1 y C2 en el grafo original.</div></div></div>
+<div class="s-step anim-item"><div class="s-step-num">3</div><div class="s-step-body"><div class="s-step-label">Self-loops</div><div class="s-step-text">Aristas internas de C se convierten en self-loop con peso = 2× aristas internas.</div></div></div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item gold"><div class="s-card-title">¿Por qué agregar?</div>El grafo resultante es más pequeño, lo que permite aplicar Fase 1 nuevamente a un nivel más alto. Esto crea una jerarquía de comunidades.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Iteración</div>Repetir Fase 1 + Fase 2 hasta que Q no mejore. El resultado es un árbol jerárquico de comunidades (dendrograma).</div>
+</div>
+</div></div></div>`,
+
+/* 7 COMPLEJIDAD */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Análisis</div><div class="s-title">Complejidad y propiedades</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-formula anim-item"><div class="s-formula-big">O(n log n)</div><div style="font-size:calc(var(--sw)*0.013);color:var(--uc-gris);margin-top:8px">Complejidad empírica en redes dispersas. Aplicable a grafos de millones de nodos.</div></div>
+<div class="s-card anim-item" style="margin-top:8px"><div class="s-card-title">vs otros algoritmos</div>
+<ul class="s-list" style="font-size:calc(var(--sw)*0.012)">
+<li>Girvan-Newman: O(m²n) — muy lento</li>
+<li>Label Propagation: O(m) — rápido pero inestable</li>
+<li>Infomap: O(m) — excelente pero complejo</li>
+<li><strong>Louvain: O(n log n) — balance ideal</strong></li>
+</ul>
+</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item gold"><div class="s-card-title">Propiedades</div>
+<ul class="s-list" style="font-size:calc(var(--sw)*0.012)">
+<li>No determinístico — orden de nodos afecta resultado</li>
+<li>Jerárquico — produce dendrograma de comunidades</li>
+<li>Sin parámetros — no requiere especificar K</li>
+<li>Resolution limit — no detecta comunidades muy pequeñas</li>
+</ul>
+</div>
+<div class="s-card anim-item red"><div class="s-card-title">Limitaciones</div>Puede producir "super-comunidades" artificiales. Leiden algorithm (2019) es una mejora que garantiza comunidades bien conectadas.</div>
+</div>
+</div></div></div>`,
+
+/* 8 JULIA ESTRUCTURA */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">Grafo ponderado</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Grafo ponderado</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="cm"># Grafo ponderado como lista de adyacencia</span>
+<span class="cm"># g[u] = Dict de vecinos → pesos</span>
+<span class="kw">function</span> <span class="fn">make_weighted_graph</span>(n)
+    [<span class="ty">Dict</span>{<span class="ty">Int</span>,<span class="ty">Float64</span>}() <span class="kw">for</span> _ <span class="kw">in</span> <span class="num">1</span>:n]
+<span class="kw">end</span>
+
+<span class="kw">function</span> <span class="fn">add_edge!</span>(g, u, v, w=<span class="num">1.0</span>)
+    g[u][v] = <span class="fn">get</span>(g[u], v, <span class="num">0.0</span>) + w
+    g[v][u] = <span class="fn">get</span>(g[v], u, <span class="num">0.0</span>) + w
+<span class="kw">end</span>
+
+<span class="cm"># Peso total del grafo (= número de aristas sin pesos)</span>
+<span class="kw">function</span> <span class="fn">total_weight</span>(g)
+    <span class="fn">sum</span>(<span class="fn">sum</span>(<span class="fn">values</span>(adj)) <span class="kw">for</span> adj <span class="kw">in</span> g) / <span class="num">2.0</span>
+<span class="kw">end</span>
+
+<span class="cm"># Grado ponderado del nodo v</span>
+<span class="kw">function</span> <span class="fn">weighted_degree</span>(g, v)
+    <span class="fn">sum</span>(<span class="fn">values</span>(g[v]))
+<span class="kw">end</span>
+
+<span class="cm"># Ejemplo: 4 nodos en 2 comunidades</span>
+g = <span class="fn">make_weighted_graph</span>(<span class="num">4</span>)
+<span class="fn">add_edge!</span>(g, <span class="num">1</span>, <span class="num">2</span>); <span class="fn">add_edge!</span>(g, <span class="num">1</span>, <span class="num">3</span>)
+<span class="fn">add_edge!</span>(g, <span class="num">2</span>, <span class="num">3</span>); <span class="fn">add_edge!</span>(g, <span class="num">3</span>, <span class="num">4</span>)
+m = <span class="fn">total_weight</span>(g)  <span class="cm"># m = 4.0</span></pre>
+</div></div></div>`,
+
+/* 9 JULIA MODULARIDAD */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">Cálculo de modularidad</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Modularidad Q y ΔQ</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="cm"># Modularidad total de la partición</span>
+<span class="kw">function</span> <span class="fn">modularity</span>(g, comm, m)
+    n = <span class="fn">length</span>(g)
+    Q = <span class="num">0.0</span>
+    <span class="kw">for</span> u <span class="kw">in</span> <span class="num">1</span>:n
+        k_u = <span class="fn">weighted_degree</span>(g, u)
+        <span class="kw">for</span> (v, w) <span class="kw">in</span> g[u]
+            <span class="kw">if</span> comm[u] == comm[v]
+                k_v = <span class="fn">weighted_degree</span>(g, v)
+                Q += w - k_u * k_v / (<span class="num">2</span>m)
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> Q / (<span class="num">2</span>m)
+<span class="kw">end</span>
+
+<span class="cm"># Ganancia ΔQ al mover nodo i a comunidad target_c</span>
+<span class="kw">function</span> <span class="fn">delta_q</span>(g, i, target_c, comm, m,
+                   sigma_in, sigma_tot)
+    k_i = <span class="fn">weighted_degree</span>(g, i)
+    <span class="cm"># aristas de i hacia comunidad target_c</span>
+    k_i_in = <span class="fn">sum</span>(w <span class="kw">for</span> (v,w) <span class="kw">in</span> g[i] <span class="kw">if</span> comm[v]==target_c;
+                 init=<span class="num">0.0</span>)
+    ΔQ = (sigma_in[target_c] + <span class="num">2</span>k_i_in) / (<span class="num">2</span>m) -
+         ((sigma_tot[target_c] + k_i) / (<span class="num">2</span>m))^<span class="num">2</span> -
+         sigma_in[target_c] / (<span class="num">2</span>m) +
+         (sigma_tot[target_c] / (<span class="num">2</span>m))^<span class="num">2</span> +
+         (k_i / (<span class="num">2</span>m))^<span class="num">2</span>
+    <span class="kw">return</span> ΔQ
+<span class="kw">end</span></pre>
+</div></div></div>`
+];
+
+SLIDES = SLIDES.concat([
+/* 10 JULIA FASE 1 */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">Fase 1: optimización local</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Fase 1: optimización local</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="kw">function</span> <span class="fn">phase1!</span>(g, comm, m)
+    n = <span class="fn">length</span>(g)
+    <span class="cm"># Σ_in: aristas internas por comunidad (×2)</span>
+    <span class="cm"># Σ_tot: suma de grados por comunidad</span>
+    sigma_in  = <span class="fn">Dict</span>{<span class="ty">Int</span>,<span class="ty">Float64</span>}()
+    sigma_tot = <span class="fn">Dict</span>{<span class="ty">Int</span>,<span class="ty">Float64</span>}()
+    <span class="kw">for</span> v <span class="kw">in</span> <span class="num">1</span>:n
+        c = comm[v]
+        sigma_tot[c] = <span class="fn">get</span>(sigma_tot,c,<span class="num">0.0</span>) + <span class="fn">weighted_degree</span>(g,v)
+        <span class="kw">for</span> (u,w) <span class="kw">in</span> g[v]
+            comm[u]==c && (sigma_in[c] = <span class="fn">get</span>(sigma_in,c,<span class="num">0.0</span>) + w)
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    improved = <span class="kw">true</span>
+    <span class="kw">while</span> improved
+        improved = <span class="kw">false</span>
+        <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">shuffle</span>(<span class="num">1</span>:n)
+            old_c = comm[i]
+            best_c, best_ΔQ = old_c, <span class="num">0.0</span>
+            neighbor_comms = <span class="fn">unique</span>(comm[v] <span class="kw">for</span> (v,_) <span class="kw">in</span> g[i])
+            <span class="kw">for</span> c <span class="kw">in</span> neighbor_comms
+                c == old_c && <span class="kw">continue</span>
+                dq = <span class="fn">delta_q</span>(g,i,c,comm,m,sigma_in,sigma_tot)
+                <span class="kw">if</span> dq > best_ΔQ
+                    best_ΔQ, best_c = dq, c
+                <span class="kw">end</span>
+            <span class="kw">end</span>
+            <span class="kw">if</span> best_c != old_c
+                comm[i] = best_c
+                improved = <span class="kw">true</span>
+                <span class="cm"># actualizar sigma_in y sigma_tot</span>
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+<span class="kw">end</span></pre>
+</div></div></div>`,
+
+/* 11 JULIA FASE 2 Y LOUVAIN */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Implementación</div><div class="s-title">Fase 2 y algoritmo completo</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Fase 2 + Louvain completo</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="cm"># Fase 2: construir grafo de super-nodos</span>
+<span class="kw">function</span> <span class="fn">phase2</span>(g, comm)
+    comms = <span class="fn">unique</span>(comm)
+    c_map = <span class="ty">Dict</span>(c => i <span class="kw">for</span> (i,c) <span class="kw">in</span> <span class="fn">enumerate</span>(comms))
+    n_new = <span class="fn">length</span>(comms)
+    g_new = <span class="fn">make_weighted_graph</span>(n_new)
+    <span class="kw">for</span> u <span class="kw">in</span> <span class="num">1</span>:<span class="fn">length</span>(g)
+        <span class="kw">for</span> (v, w) <span class="kw">in</span> g[u]
+            cu = c_map[comm[u]]; cv = c_map[comm[v]]
+            <span class="fn">add_edge!</span>(g_new, cu, cv, w)
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> g_new, comms
+<span class="kw">end</span>
+
+<span class="cm"># Algoritmo Louvain completo</span>
+<span class="kw">function</span> <span class="fn">louvain</span>(g_orig)
+    g = g_orig
+    n = <span class="fn">length</span>(g)
+    comm = <span class="fn">collect</span>(<span class="num">1</span>:n)   <span class="cm"># cada nodo = su propia comunidad</span>
+    history = []
+    <span class="kw">while</span> <span class="kw">true</span>
+        m = <span class="fn">total_weight</span>(g)
+        <span class="fn">phase1!</span>(g, comm, m)
+        <span class="fn">push!</span>(history, <span class="fn">copy</span>(comm))
+        g_new, _ = <span class="fn">phase2</span>(g, comm)
+        <span class="fn">length</span>(g_new) == <span class="fn">length</span>(g) && <span class="kw">break</span>  <span class="cm"># sin cambio</span>
+        g = g_new
+        comm = <span class="fn">collect</span>(<span class="num">1</span>:<span class="fn">length</span>(g))
+    <span class="kw">end</span>
+    <span class="kw">return</span> history
+<span class="kw">end</span></pre>
+</div></div></div>`,
+
+/* 12 JULIA LIBRERIA */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Julia · Librería</div><div class="s-title">Graphs.jl y Clustering en la práctica</div></div>
+<div class="s-body">
+<div class="julia-col anim-item" style="display:flex;flex-direction:column;flex:1">
+<div class="julia-label">Uso con librería</div>
+<pre class="julia-block" style="flex:1;min-height:0;overflow-y:auto"><span class="kw">using</span> Graphs, SimpleWeightedGraphs
+
+<span class="cm"># Crear grafo ponderado</span>
+g = <span class="fn">SimpleWeightedGraph</span>(<span class="num">8</span>)
+<span class="cm"># Comunidad 1</span>
+<span class="fn">add_edge!</span>(g,<span class="num">1</span>,<span class="num">2</span>,<span class="num">1.0</span>); <span class="fn">add_edge!</span>(g,<span class="num">1</span>,<span class="num">3</span>,<span class="num">1.0</span>)
+<span class="fn">add_edge!</span>(g,<span class="num">2</span>,<span class="num">3</span>,<span class="num">1.0</span>); <span class="fn">add_edge!</span>(g,<span class="num">2</span>,<span class="num">4</span>,<span class="num">1.0</span>)
+<span class="cm"># Comunidad 2</span>
+<span class="fn">add_edge!</span>(g,<span class="num">5</span>,<span class="num">6</span>,<span class="num">1.0</span>); <span class="fn">add_edge!</span>(g,<span class="num">5</span>,<span class="num">7</span>,<span class="num">1.0</span>)
+<span class="fn">add_edge!</span>(g,<span class="num">6</span>,<span class="num">8</span>,<span class="num">1.0</span>)
+<span class="cm"># Puente entre comunidades</span>
+<span class="fn">add_edge!</span>(g,<span class="num">4</span>,<span class="num">5</span>,<span class="num">0.1</span>)
+
+<span class="cm"># Con CommunityDetection.jl</span>
+<span class="kw">using</span> CommunityDetection
+result = <span class="fn">community_detection_louvain</span>(g)
+<span class="fn">println</span>(<span class="str">"Comunidades: "</span>, result.assignments)
+<span class="fn">println</span>(<span class="str">"Q = "</span>, result.modularity)
+
+<span class="cm"># Calcular modularidad manualmente</span>
+<span class="kw">using</span> Graphs: modularity
+Q = <span class="fn">modularity</span>(g, result.assignments)
+<span class="fn">println</span>(<span class="str">"Q verificado = "</span>, Q)</pre>
+</div></div></div>`,
+
+/* 13 APLICACIONES */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Aplicaciones</div><div class="s-title">Louvain en redes reales</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Twitter/X</div>Detectar echo chambers, grupos políticos, comunidades de interés. Louvain escala a millones de usuarios.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Proteómica</div>Módulos proteicos con función similar. Comunidades en redes de interacción proteína-proteína (PPI).</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Recomendación</div>Netflix, Spotify: nodos = usuarios/items, aristas = interacciones. Comunidades → grupos de gusto similar.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item red"><div class="s-card-title">Ciberseguridad</div>Detectar clusters de IPs maliciosas, botnets, grupos de actividad coordinada.</div>
+<div class="s-card anim-item"><div class="s-card-title">Transporte</div>Comunidades en redes viales identifican zonas funcionales de una ciudad. Base de planificación urbana.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Finanzas</div>Detectar comunidades en redes de transacciones para identificar fraude o evasión fiscal coordinada.</div>
+</div>
+</div></div></div>`,
+
+/* 14 LEIDEN */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Extensión</div><div class="s-title">Leiden: mejora de Louvain (2019)</div></div>
+<div class="s-body">
+<div class="s-card anim-item" style="background:#FFF0EF;border-left-color:var(--uc-red);font-size:calc(var(--sw)*0.014)">
+<strong>Problema de Louvain:</strong> puede producir comunidades internamente desconectadas — nodos que pertenecen a la misma "comunidad" pero sin camino entre ellos.
+</div>
+<div class="s-cols" style="margin-top:6px">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Solución Leiden</div>Agrega una fase de refinamiento después de Fase 1 que garantiza que cada comunidad sea internamente bien conectada (connected).</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Velocidad</div>Leiden es aún más rápido que Louvain al visitar subconjuntos de nodos en cada iteración en lugar de todos.</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item green"><div class="s-card-title">En Julia</div>
+<pre style="background:#1a1a2e;color:#e8e8f0;padding:8px;border-radius:4px;font-size:calc(var(--sw)*0.011);font-family:monospace">using Leiden
+result = leiden(g)
+# Garantiza comunidades conectadas</pre>
+</div>
+<div class="s-card anim-item"><div class="s-card-title">Recomendación</div>Para nuevos proyectos, preferir Leiden sobre Louvain. Misma interfaz, mejores garantías teóricas.</div>
+</div>
+</div></div></div>`,
+
+/* 15 SIMULADOR */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad interactiva</div><div class="s-title">Simulador Louvain</div></div>
+<div class="s-body" style="gap:8px">
+<canvas id="louvain-playground" style="width:100%;min-height:300px;display:block;background:#0b1e3d;border-radius:8px;cursor:crosshair"></canvas>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<button class="km-btn primary" id="lv-gen">Generar red</button>
+<button class="km-btn secondary" id="lv-phase1">Fase 1</button>
+<button class="km-btn secondary" id="lv-phase2">Fase 2</button>
+<button class="km-btn secondary" id="lv-reset">Reiniciar</button>
+<span class="km-stat" id="lv-info"><b>Q:</b> —</span>
+</div>
+<div style="font-size:calc(var(--sw)*0.012);color:var(--uc-gris)">Genera una red y ejecuta las fases de Louvain. Cada color representa una comunidad detectada. Q indica la calidad de la partición.</div>
+</div></div>`,
+
+/* 16 ACTIVIDAD 1/2 */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · 1 de 2</div><div class="s-title">Pon a prueba tus conocimientos</div></div>
+<div class="s-body">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-bottom:calc(var(--sw)*0.006);color:var(--uc-blue)">1. ¿Qué maximiza el algoritmo de Louvain?</div>
+<button class="quiz-opt" onclick="lvQuiz(this,false,'q1')">A) El número de comunidades</button>
+<button class="quiz-opt" onclick="lvQuiz(this,true,'q1')">B) La modularidad Q</button>
+<button class="quiz-opt" onclick="lvQuiz(this,false,'q1')">C) El grado promedio</button>
+<div class="quiz-feedback" id="qfb1"></div>
+</div>
+<div class="s-col" style="flex:1">
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-bottom:calc(var(--sw)*0.006);color:var(--uc-blue)">2. ¿Cuántas fases tiene Louvain?</div>
+<button class="quiz-opt" onclick="lvQuiz(this,false,'q2')">A) Una sola fase</button>
+<button class="quiz-opt" onclick="lvQuiz(this,true,'q2')">B) Dos fases repetidas</button>
+<button class="quiz-opt" onclick="lvQuiz(this,false,'q2')">C) Tres fases</button>
+<div class="quiz-feedback" id="qfb2"></div>
+</div>
+</div></div></div>`,
+
+/* 17 ACTIVIDAD 2/2 */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Actividad · 2 de 2</div><div class="s-title">Pon a prueba tus conocimientos</div></div>
+<div class="s-body" style="justify-content:center">
+<div class="s-cols" style="max-width:55%;margin:0 auto">
+<div class="s-col" style="flex:1">
+<div style="font-size:calc(var(--sw)*0.015);font-weight:700;margin-bottom:calc(var(--sw)*0.006);color:var(--uc-blue)">3. ¿Cuál es la complejidad empírica de Louvain?</div>
+<button class="quiz-opt" onclick="lvQuiz(this,false,'q3')">A) O(n²)</button>
+<button class="quiz-opt" onclick="lvQuiz(this,false,'q3')">B) O(m²n)</button>
+<button class="quiz-opt" onclick="lvQuiz(this,true,'q3')">C) O(n log n)</button>
+<div class="quiz-feedback" id="qfb3"></div>
+</div>
+</div></div></div>`,
+
+/* 18 CIERRE */
+`<div style="display:flex;flex-direction:column;height:100%">
+<div class="s-bar"></div>
+<div class="s-head"><div class="s-label">Resumen</div><div class="s-title">Puntos clave del Algoritmo de Louvain</div></div>
+<div class="s-body" style="justify-content:center">
+<div class="s-cols">
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">El objetivo</div>Maximizar modularidad Q: densidad de aristas internas vs. modelo nulo. Q ∈ [-1, 1], buscar Q alto.</div>
+<div class="s-card anim-item green"><div class="s-card-title">Dos fases</div>Fase 1: optimización greedy local (cada nodo busca la mejor comunidad vecina). Fase 2: agregación en super-nodos.</div>
+<div class="s-card anim-item gold"><div class="s-card-title">Eficiencia</div>O(n log n) empírico. Escala a millones de nodos. Sin parámetros de entrada (no se necesita K).</div>
+</div>
+<div class="s-col" style="flex:1">
+<div class="s-card anim-item"><div class="s-card-title">Aplicaciones</div>Redes sociales, biología, ciberseguridad, transporte, finanzas — estándar en análisis de redes complejas.</div>
+<div class="s-card anim-item red"><div class="s-card-title">Cuidado</div>Resolution limit: no detecta comunidades muy pequeñas. No determinístico. Considerar Leiden como alternativa.</div>
+<div class="s-card anim-item" style="background:linear-gradient(135deg,var(--uc-blue) 0%,var(--uc-blue-mid) 100%);color:#fff;border:none;text-align:center;padding:calc(var(--sw)*0.020)"><div style="font-size:calc(var(--sw)*0.028);font-weight:900;font-family:'MetaHeadPro',sans-serif">¿Preguntas?</div></div>
+</div>
+</div></div></div>`
+]);
+
+var total = SLIDES.length;
+var cur = 0;
+var wrap = document.getElementById('slide-wrap');
+var container = document.getElementById('slides-container');
+var coverAnimId = null, coverRunning = false;
+
+var slideEls = SLIDES.map(function(html, i) {
+  var d = document.createElement('div');
+  d.className = 'slide' + (i === 0 ? ' active' : '');
+  d.innerHTML = html;
+  container.appendChild(d);
+  return d;
+});
+
+function show(n) {
+  n = Math.max(0, Math.min(total - 1, n));
+  if (n === cur) return;
+  var prev = slideEls[cur], next = slideEls[n], fwd = n > cur;
+  prev.classList.remove('active');
+  prev.classList.add(fwd ? 'exit-next' : 'exit-prev');
+  next.classList.add(fwd ? 'enter-next' : 'enter-prev');
+  void next.offsetWidth;
+  next.classList.remove('enter-next', 'enter-prev');
+  next.classList.add('active');
+  setTimeout(function() { prev.classList.remove('exit-next', 'exit-prev'); }, 450);
+  cur = n;
+  onSlideActivated(n);
+}
+
+function updateUI() {
+  var pct = total > 1 ? (cur / (total - 1)) * 100 : 0;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('tb-counter').innerHTML = '<b>' + (cur+1) + '</b> / ' + total;
+  document.getElementById('bb-label').textContent = (cur+1) + ' / ' + total;
+  document.getElementById('nav-prev').classList.toggle('disabled', cur === 0);
+  document.getElementById('nav-next').classList.toggle('disabled', cur === total-1);
+}
+
+function onSlideActivated(n) {
+  coverRunning = false;
+  if (coverAnimId) { cancelAnimationFrame(coverAnimId); coverAnimId = null; }
+  updateUI();
+  var items = slideEls[n].querySelectorAll('.anim-item');
+  items.forEach(function(el) { el.classList.remove('visible'); });
+  setTimeout(function() {
+    items.forEach(function(el, i) { setTimeout(function() { el.classList.add('visible'); }, i * 80); });
+  }, 60);
+  if (n === 0) setTimeout(drawCoverAnim, 80);
+  if (n === 15) setTimeout(function() { initLouvainPlayground(); setTimeout(function() { if (louvainPlaygroundRedraw) louvainPlaygroundRedraw(); }, 80); }, 200);
+}
+
+// === COVER ANIMATION ===
+function drawCoverAnim() {
+  var canvas = document.getElementById('cover-canvas');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W = canvas.offsetWidth, H = canvas.offsetHeight;
+  canvas.width = W; canvas.height = H;
+  var COMM_COLORS = ['#E74C3C','#3498DB','#27AE60','#9B59B6'];
+  var nodes = [];
+  var communities = [
+    {cx:0.25,cy:0.35,color:0,n:6},{cx:0.72,cy:0.30,color:1,n:5},
+    {cx:0.25,cy:0.72,color:2,n:6},{cx:0.72,cy:0.70,color:3,n:5}
+  ];
+  communities.forEach(function(c) {
+    for (var i = 0; i < c.n; i++) {
+      var angle = (i/c.n)*Math.PI*2;
+      nodes.push({x:c.cx+0.13*Math.cos(angle), y:c.cy+0.15*Math.sin(angle), color:c.color, vx:(Math.random()-.5)*.001, vy:(Math.random()-.5)*.001});
+    }
+  });
+  var step = 0;
+  coverRunning = true;
+  function frame() {
+    if (!coverRunning) return;
+    ctx.clearRect(0,0,W,H);
+    nodes.forEach(function(nd) {
+      nd.x += nd.vx; nd.y += nd.vy;
+      if (nd.x<0.05||nd.x>0.95) nd.vx*=-1;
+      if (nd.y<0.05||nd.y>0.95) nd.vy*=-1;
+    });
+    nodes.forEach(function(a,i) {
+      nodes.forEach(function(b,j) {
+        if (j<=i) return;
+        var dx=a.x-b.x, dy=a.y-b.y, d=Math.sqrt(dx*dx+dy*dy);
+        if (d<0.2 && a.color===b.color) {
+          ctx.beginPath(); ctx.moveTo(a.x*W,a.y*H); ctx.lineTo(b.x*W,b.y*H);
+          ctx.strokeStyle=COMM_COLORS[a.color]+'55'; ctx.lineWidth=1; ctx.stroke();
+        }
+      });
+    });
+    nodes.forEach(function(nd) {
+      ctx.beginPath(); ctx.arc(nd.x*W, nd.y*H, 7, 0, Math.PI*2);
+      ctx.fillStyle = COMM_COLORS[nd.color]; ctx.globalAlpha=0.8; ctx.fill(); ctx.globalAlpha=1;
+    });
+    coverAnimId = requestAnimationFrame(frame);
+    step++;
+  }
+  frame();
+}
+
+// === LOUVAIN SIMULATOR ===
+var louvainState = null, louvainPlaygroundRedraw = null;
+
+function initLouvainPlayground() {
+  var canvas = document.getElementById('louvain-playground');
+  if (!canvas || canvas._lvInit) return;
+  canvas._lvInit = true;
+  document.getElementById('lv-gen').onclick = louvainGenerate;
+  document.getElementById('lv-phase1').onclick = louvainPhase1;
+  document.getElementById('lv-phase2').onclick = louvainPhase2;
+  document.getElementById('lv-reset').onclick = function() {
+    if (louvainState) { louvainState.comm = louvainState.nodes.map(function(_,i){return i;}); louvainState.phase=0; louvainPlaygroundRedraw(); }
+  };
+  louvainPlaygroundRedraw = louvainDraw;
+  resize();
+  louvainGenerate();
+}
+
+function louvainDraw() {
+  var canvas = document.getElementById('louvain-playground');
+  if (!canvas || !louvainState) return;
+  var W = canvas.offsetWidth, H = canvas.offsetHeight;
+  if (!H) { var wrap2 = document.getElementById('slide-wrap'); if (wrap2) { H = Math.round(wrap2.offsetHeight * 0.62); W = canvas.offsetWidth || wrap2.offsetWidth; } }
+  if (!W || !H) { requestAnimationFrame(louvainDraw); return; }
+  if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+  var ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, W, H);
+  var nodes = louvainState.nodes, edges = louvainState.edges, comm = louvainState.comm;
+  var COLORS = ['#E74C3C','#3498DB','#27AE60','#9B59B6','#E67E22','#1ABC9C','#F1C40F','#E91E63'];
+  edges.forEach(function(e) {
+    ctx.beginPath(); ctx.moveTo(nodes[e[0]].x*W, nodes[e[0]].y*H); ctx.lineTo(nodes[e[1]].x*W, nodes[e[1]].y*H);
+    ctx.strokeStyle = comm[e[0]]===comm[e[1]] ? COLORS[comm[e[0]]%COLORS.length]+'88' : 'rgba(200,200,200,0.25)';
+    ctx.lineWidth = comm[e[0]]===comm[e[1]] ? 2 : 1; ctx.stroke();
+  });
+  nodes.forEach(function(nd, i) {
+    ctx.beginPath(); ctx.arc(nd.x*W, nd.y*H, 13, 0, Math.PI*2);
+    ctx.fillStyle = COLORS[comm[i] % COLORS.length]; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(i+1, nd.x*W, nd.y*H);
+  });
+  var Q = louvainState.Q;
+  var info = document.getElementById('lv-info');
+  if (info) info.innerHTML = '<b>Q:</b> ' + (Q !== null ? Q.toFixed(4) : '—') + ' &nbsp;·&nbsp; <b>Fase:</b> ' + louvainState.phase;
+}
+
+function louvainGenerate() {
+  var nGroups = 3 + Math.floor(Math.random() * 2); // 3–4 communities
+  var centers = [];
+  var attempts = 0;
+  while (centers.length < nGroups && attempts < 500) {
+    attempts++;
+    var cx = 0.2 + Math.random() * 0.6, cy = 0.2 + Math.random() * 0.6;
+    var ok = true;
+    for (var j = 0; j < centers.length; j++) {
+      var dx = centers[j].cx-cx, dy = centers[j].cy-cy;
+      if (Math.sqrt(dx*dx+dy*dy) < 0.35) { ok = false; break; }
+    }
+    if (ok) centers.push({cx:cx, cy:cy, n: 3 + Math.floor(Math.random()*3)});
+  }
+  var nodes = [], edges = [], edgeSet = {}, groupOf = [];
+  centers.forEach(function(g, gi) {
+    for (var i = 0; i < g.n; i++) {
+      var angle = (i/g.n)*Math.PI*2;
+      var r = 0.06 + Math.random()*0.07;
+      nodes.push({x: Math.max(0.05,Math.min(0.95,g.cx+r*Math.cos(angle))), y: Math.max(0.05,Math.min(0.95,g.cy+r*Math.sin(angle)))});
+      groupOf.push(gi);
+    }
+  });
+  var N = nodes.length;
+  function addEdge(a,b){var k=a<b?a+','+b:b+','+a;if(!edgeSet[k]){edgeSet[k]=true;edges.push([a,b]);}}
+  // dense intra-community edges
+  for (var a = 0; a < N; a++) for (var b = a+1; b < N; b++) if (groupOf[a]===groupOf[b]&&Math.random()<0.75) addEdge(a,b);
+  // sparse inter-community edges
+  for (var a = 0; a < N; a++) for (var b = a+1; b < N; b++) if (groupOf[a]!==groupOf[b]&&Math.random()<0.08) addEdge(a,b);
+  // ensure connectivity via spanning tree on groups
+  for (var g = 1; g < centers.length; g++) {
+    var aIdx = groupOf.indexOf(g-1), bIdx = groupOf.indexOf(g);
+    addEdge(aIdx, bIdx);
+  }
+  var comm = nodes.map(function(_,i){return i;});
+  louvainState = {nodes:nodes, edges:edges, comm:comm, Q:null, phase:0};
+  if (louvainPlaygroundRedraw) louvainPlaygroundRedraw();
+}
+
+function louvainPhase1() {
+  if (!louvainState) return;
+  var nodes = louvainState.nodes, edges = louvainState.edges, comm = louvainState.comm;
+  var N = nodes.length;
+  var changed = true;
+  var iter = 0;
+  while (changed && iter < 20) {
+    changed = false; iter++;
+    for (var i = 0; i < N; i++) {
+      var neighbor_comms = {};
+      edges.forEach(function(e) {
+        if (e[0]===i) neighbor_comms[comm[e[1]]] = (neighbor_comms[comm[e[1]]]||0)+1;
+        if (e[1]===i) neighbor_comms[comm[e[0]]] = (neighbor_comms[comm[e[0]]]||0)+1;
+      });
+      var best_c = comm[i], best_count = neighbor_comms[comm[i]]||0;
+      for (var c in neighbor_comms) {
+        if (parseInt(c) !== comm[i] && neighbor_comms[c] > best_count) {
+          best_count = neighbor_comms[c]; best_c = parseInt(c);
+        }
+      }
+      if (best_c !== comm[i]) { comm[i] = best_c; changed = true; }
+    }
+  }
+  louvainState.comm = comm;
+  louvainState.phase = 1;
+  louvainState.Q = computeQ();
+  louvainPlaygroundRedraw();
+}
+
+function louvainPhase2() {
+  if (!louvainState) return;
+  var comm = louvainState.comm;
+  var unique_comms = [...new Set(comm)];
+  var c_map = {};
+  unique_comms.forEach(function(c,i){c_map[c]=i;});
+  louvainState.comm = comm.map(function(c){return c_map[c];});
+  louvainState.phase = 2;
+  louvainState.Q = computeQ();
+  louvainPlaygroundRedraw();
+}
+
+function computeQ() {
+  if (!louvainState) return 0;
+  var edges = louvainState.edges, comm = louvainState.comm, N = louvainState.nodes.length;
+  var m = edges.length;
+  if (m === 0) return 0;
+  var degree = new Array(N).fill(0);
+  edges.forEach(function(e){degree[e[0]]++;degree[e[1]]++;});
+  var Q = 0;
+  edges.forEach(function(e) {
+    if (comm[e[0]] === comm[e[1]]) Q += 1 - degree[e[0]]*degree[e[1]]/(2*m);
+  });
+  return Q / m;
+}
+
+function lvQuiz(btn, correct, qid) {
+  var num = qid.replace('q','');
+  var fb = document.getElementById('qfb' + num);
+  btn.parentElement.querySelectorAll('.quiz-opt').forEach(function(b){b.disabled=true;});
+  btn.className = 'quiz-opt ' + (correct?'correct':'wrong');
+  fb.className = 'quiz-feedback show ' + (correct?'ok':'bad');
+  var msgs = {
+    q1: correct?'✓ Correcto! Louvain maximiza la modularidad Q.':'✗ Incorrecto. Louvain maximiza la modularidad Q.',
+    q2: correct?'✓ Correcto! Fase 1 (optimización local) + Fase 2 (agregación), repetidas hasta convergencia.':'✗ Incorrecto. Louvain tiene dos fases que se repiten.',
+    q3: correct?'✓ Correcto! O(n log n) empíricamente en redes dispersas.':'✗ Incorrecto. Louvain es O(n log n) empírico.'
+  };
+  fb.textContent = msgs[qid]||'';
+}
+
+// === RESIZE ===
+function resize() {
+  var isFS = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  var vw = window.innerWidth, vh = isFS ? window.innerHeight : window.innerHeight - 54 - 38;
+  var ratio = 16/9, w, h;
+  if (isFS) { if (vw/vh>ratio){h=vh;w=h*ratio;}else{w=vw;h=w/ratio;} }
+  else { if (vw/vh>ratio){h=vh-40;w=h*ratio;}else{w=vw-80;h=w/ratio;} }
+  w = Math.max(640, Math.min(w, 1600)); h = w / ratio;
+  wrap.style.width = w + 'px'; wrap.style.height = h + 'px';
+  document.documentElement.style.setProperty('--sw', w + 'px');
+  var pg = document.getElementById('louvain-playground');
+  if (pg) pg.style.height = Math.round(h * 0.62) + 'px';
+  if (louvainPlaygroundRedraw && louvainState) setTimeout(louvainPlaygroundRedraw, 16);
+}
+
+// === NAVIGATION ===
+document.getElementById('nav-prev').onclick = function() { show(cur-1); };
+document.getElementById('nav-next').onclick = function() { show(cur+1); };
+function toggleFullscreen() {
+  if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+    var el = wrap; if (el.requestFullscreen) el.requestFullscreen(); else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+  } else { if (document.exitFullscreen) document.exitFullscreen(); else if (document.webkitExitFullscreen) document.webkitExitFullscreen(); }
+}
+document.addEventListener('fullscreenchange', function() { setTimeout(resize, 80); });
+document.addEventListener('webkitfullscreenchange', function() { setTimeout(resize, 80); });
+document.addEventListener('keydown', function(e) {
+  if (e.key==='ArrowRight'||e.key===' '){e.preventDefault();show(cur+1);}
+  if (e.key==='ArrowLeft'){e.preventDefault();show(cur-1);}
+  if (e.key==='f'||e.key==='F') toggleFullscreen();
+});
+document.getElementById('btn-fs').onclick = toggleFullscreen;
+document.getElementById('progress-track').onclick = function(e) {
+  var rect = this.getBoundingClientRect();
+  show(Math.round((e.clientX-rect.left)/rect.width*(total-1)));
+};
+
+// === SPLASH ===
+var hint = document.getElementById('hint');
+function hideHint() { hint.classList.add('hide'); }
+document.addEventListener('keydown', function(e) { if (!hint.classList.contains('hide')) hideHint(); });
+document.getElementById('progress-track').addEventListener('click', hideHint);
+document.getElementById('nav-next').addEventListener('click', hideHint);
+document.getElementById('nav-prev').addEventListener('click', hideHint);
+setTimeout(hideHint, 3500);
+
+// === INIT ===
+window.addEventListener('resize', resize);
+resize(); updateUI(); onSlideActivated(0);
+
+// === GLOSSARY TOOLTIPS ===
+(function() {
+  const tip = document.createElement('div');
+  tip.className = 'glossary-tip';
+  document.body.appendChild(tip);
+  document.addEventListener('mouseover', function(e) {
+    const el = e.target.closest('.glossary');
+    if (!el) return;
+    const parts = el.dataset.tip.split('|');
+    tip.innerHTML = '<strong>' + parts[0] + '</strong>' + (parts[1] || '');
+    tip.style.display = 'block';
+    positionTip(e);
+  });
+  document.addEventListener('mousemove', function(e) {
+    if (tip.style.display === 'block') positionTip(e);
+  });
+  document.addEventListener('mouseout', function(e) {
+    if (e.target.closest('.glossary')) tip.style.display = 'none';
+  });
+  function positionTip(e) {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let x = e.clientX + 12, y = e.clientY + 18;
+    if (x + tw > vw - 8) x = e.clientX - tw - 12;
+    if (y + th > vh - 8) y = e.clientY - th - 8;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+})();
+</script><div class="glossary-tip"></div>
+<script type="module" src="./Algoritmo de Louvain — Redes Complejas — Universidad de Cuenca_files/v4513226cdae34746b4dedf0b4dfa099e1781791509496" integrity="sha512-ZE9pZaUXND66v380QUtch/5sE9tPFh2zg45pR2PB0CVkCtOREv2AJKkSidISWkysEuQ0EH8faUU5du78bx87UQ==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;dd1f61ed6de0423fa28b1c632c69e936&quot;,&quot;r&quot;:1}" crossorigin="anonymous"></script>
+
+
+</body></html>

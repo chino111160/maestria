@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutas, Flujos y Sedes UCuenca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --bg:#f5f6f8; --surface:#ffffff; --surface-alt:#eef1f4; --border:#dbe0e6;
+    --text:#171e2b; --text-dim:#576273;
+    --accent:#1f7a67; --accent-ink:#0f5346; --accent-soft:#e3f2ee;
+    --warn:#966016; --warn-soft:#fbf0dc; --warn-border:#e8cf9c;
+    --danger:#a83a29; --danger-soft:#fbe9e5;
+    --mono-ink:#2b3648;
+    --shadow: 0 1px 2px rgba(23,30,43,.06), 0 8px 24px rgba(23,30,43,.05);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+      --text:#e7ebf2; --text-dim:#9aa5b8;
+      --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+      --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+      --danger:#e2705c; --danger-soft:#3a1c16;
+      --mono-ink:#cbd5e6;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0f1420; --surface:#161d2c; --surface-alt:#1b2333; --border:#2b3550;
+    --text:#e7ebf2; --text-dim:#9aa5b8;
+    --accent:#4fd8b8; --accent-ink:#8fedd6; --accent-soft:#123830;
+    --warn:#e3a94a; --warn-soft:#332711; --warn-border:#4d3a17;
+    --danger:#e2705c; --danger-soft:#3a1c16;
+    --mono-ink:#cbd5e6;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 24px rgba(0,0,0,.35);
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--bg); color:var(--text); font-family:'Source Serif 4', Georgia, serif; font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  ::selection{ background:var(--accent-soft); color:var(--accent-ink); }
+  .wrap{ max-width:800px; margin:0 auto; padding:0 24px 120px; }
+
+  header.hero{ padding:64px 0 40px; border-bottom:1px solid var(--border); margin-bottom:40px; }
+  .eyebrow{ font-family:'JetBrains Mono', monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); display:flex; align-items:center; gap:10px; margin-bottom:18px; }
+  .eyebrow::before{ content:""; width:22px; height:2px; background:var(--accent); display:inline-block; }
+  h1{ font-family:'Big Shoulders', sans-serif; font-weight:800; font-size:clamp(2rem, 5.2vw, 3.1rem); line-height:1.0; margin:0 0 14px; text-wrap:balance; color:var(--text); }
+  .dek{ font-size:1.08rem; color:var(--text-dim); max-width:60ch; margin:0; }
+  .dek b{ color:var(--text); font-weight:600; }
+
+  nav.toc{ background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin:32px 0 48px; box-shadow:var(--shadow); }
+  nav.toc .toc-label{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--text-dim); margin-bottom:10px; }
+  nav.toc ol{ margin:0; padding:0; list-style:none; columns:2; column-gap:28px; }
+  nav.toc li{ break-inside:avoid; margin-bottom:6px; }
+  nav.toc a{ font-family:'JetBrains Mono', monospace; font-size:13px; color:var(--text); text-decoration:none; border-bottom:1px solid transparent; }
+  nav.toc a:hover, nav.toc a:focus-visible{ border-bottom-color:var(--accent); color:var(--accent-ink); }
+
+  section{ margin:56px 0; }
+  .sec-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:22px; }
+  .sec-num{ font-family:'Big Shoulders', sans-serif; font-weight:700; font-size:2rem; color:var(--accent); line-height:1; }
+  h2{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.42rem; margin:0; text-wrap:balance; }
+  h3{ font-family:'Source Serif 4', serif; font-weight:700; font-size:1.08rem; margin:28px 0 12px; color:var(--text); }
+  p{ margin:0 0 16px; max-width:70ch; }
+  ul, ol{ margin:0 0 16px; padding-left:1.3em; max-width:68ch; }
+  li{ margin-bottom:6px; }
+  a{ color:var(--accent-ink); }
+  code{ font-family:'JetBrains Mono', monospace; font-size:.85em; background:var(--surface-alt); color:var(--mono-ink); padding:.1em .36em; border-radius:4px; }
+
+  .concept{ background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:8px; padding:16px 20px; margin:16px 0; box-shadow:var(--shadow); }
+  .concept .ctag{ font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent-ink); margin-bottom:6px; }
+
+  .callout{ border-radius:8px; padding:16px 20px; margin:20px 0; font-size:.96rem; }
+  .callout.info{ background:var(--accent-soft); border:1px solid var(--accent); color:var(--text); }
+  .callout.warn{ background:var(--warn-soft); border:1px solid var(--warn-border); color:var(--text); }
+  .callout .ctitle{ font-family:'JetBrains Mono', monospace; font-size:11.5px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:6px; display:block; }
+  .callout.info .ctitle{ color:var(--accent-ink); }
+  .callout.warn .ctitle{ color:var(--warn); }
+
+  .tbl-wrap{ overflow-x:auto; margin:16px 0; border:1px solid var(--border); border-radius:8px; }
+  table{ border-collapse:collapse; width:100%; font-size:.85rem; min-width:420px; }
+  caption{ text-align:left; font-family:'JetBrains Mono', monospace; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--text-dim); padding:9px 13px; background:var(--surface-alt); }
+  th, td{ text-align:left; padding:6px 11px; border-bottom:1px solid var(--border); }
+  th{ font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-dim); background:var(--surface-alt); }
+  td.num, th.num{ font-family:'JetBrains Mono', monospace; font-variant-numeric:tabular-nums; text-align:right; }
+  tr:last-child td{ border-bottom:none; }
+  tbody tr:hover{ background:var(--surface-alt); }
+
+  .stat-row{ display:flex; flex-wrap:wrap; gap:12px; margin:18px 0; }
+  .stat{ flex:1 1 130px; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:13px 15px; box-shadow:var(--shadow); }
+  .stat .v{ font-family:'JetBrains Mono', monospace; font-weight:600; font-size:1.3rem; color:var(--accent-ink); font-variant-numeric:tabular-nums; line-height:1.1; }
+  .stat .l{ font-family:'JetBrains Mono', monospace; font-size:10px; letter-spacing:.05em; text-transform:uppercase; color:var(--text-dim); margin-top:4px; }
+
+  pre{ background:#10161f; color:#dbe4f0; border-radius:8px; padding:15px 18px; overflow-x:auto; font-family:'JetBrains Mono', monospace; font-size:.8rem; line-height:1.58; margin:16px 0; border:1px solid #232c3d; }
+  pre code{ background:none; color:inherit; padding:0; font-size:1em; }
+  .cmt{ color:#7d8aa3; } .kw{ color:#7fd7c4; } .str{ color:#e3b978; } .fn{ color:#8ab4f8; }
+
+  .qa{ background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:18px 22px; margin:16px 0; box-shadow:var(--shadow); }
+  .qa .q{ font-weight:700; margin:0 0 10px; }
+  .qa .a{ color:var(--text); margin:0 0 10px; }
+  .qa .a:last-child{ margin-bottom:0; }
+  .qa .a b{ color:var(--accent-ink); }
+  .qa .a code{ font-size:.82em; }
+
+  hr.div{ border:none; border-top:1px solid var(--border); margin:52px 0; }
+  footer{ margin-top:80px; padding-top:24px; border-top:1px solid var(--border); color:var(--text-dim); font-size:.86rem; font-family:'JetBrains Mono', monospace; }
+  @media (max-width:560px){ nav.toc ol{ columns:1; } body{ font-size:16px; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow">Redes Complejas · Proyecto Red-UCuenca · Fase 3</div>
+  <h1>Rutas, Flujos y Sedes UCuenca</h1>
+  <p class="dek">Problemas P5 (caminos más cortos), P6 (flujo máximo) y P7 (localización de instalaciones), paso a paso, con <b>resultados reales</b> de tu grafo — incluida capacidad estimada por enlace. Preparado para sustentar.</p>
+</header>
+
+<nav class="toc">
+  <div class="toc-label">En esta guía</div>
+  <ol>
+    <li><a href="#capacidad">§0 · La capacidad estimada (base de todo)</a></li>
+    <li><a href="#p51">P5.1 · Dijkstra y Floyd-Warshall</a></li>
+    <li><a href="#p52">P5.2 · Tiempos de ejecución</a></li>
+    <li><a href="#p53">P5.3–5.4 · Tres modelos de peso</a></li>
+    <li><a href="#p55">P5.5 · Qué usaría un protocolo real</a></li>
+    <li><a href="#p61">P6.2–6.3 · Flujo máximo por campus</a></li>
+    <li><a href="#p64">P6.4 · Interpretando el corte mínimo</a></li>
+    <li><a href="#p65">P6.5 · Flujo de costo mínimo</a></li>
+    <li><a href="#p7">P7 · p-mediana y p-centro</a></li>
+    <li><a href="#codigo">Script completo de referencia</a></li>
+  </ol>
+</nav>
+
+<section id="capacidad">
+  <div class="sec-head"><span class="sec-num">§0</span><h2>La capacidad estimada — la pieza que necesitan P5 y P6 por igual</h2></div>
+  <p>Recuerda: <code>capacidad_mbps</code> solo está documentada en 28 de las 209 aristas (el diagrama MPLS). Los modelos de peso <code>w_latencia</code> y <code>w_carga</code> de P5, y toda la función <code>c(u,v)</code> que pide P6.1, necesitan capacidad en <b>todas</b> las aristas — así que resolvemos esto una sola vez, aquí, con supuestos documentados:</p>
+  <pre><span class="kw">function</span> estimar_capacidad(arista, capa)
+    !ismissing(arista.capacidad_mbps) && <span class="kw">return</span> arista.capacidad_mbps   <span class="cmt"># 28 aristas: dato real</span>
+    u, v = arista.u, arista.v
+    <span class="kw">if</span> capa[u] == <span class="str">"core"</span> && capa[v] == <span class="str">"agregacion"</span> || capa[v] == <span class="str">"core"</span> && capa[u] == <span class="str">"agregacion"</span>
+        <span class="kw">return</span> <span class="fn">10000.0</span>   <span class="cmt"># troncal core-agregacion: el informe SI declara 10 Gbps para este par exacto (cap. 2.1)</span>
+    <span class="kw">elseif</span> arista.rol <span class="kw">in</span> (<span class="str">"wan"</span>, <span class="str">"inferido"</span>)
+        <span class="kw">return</span> <span class="fn">10000.0</span>   <span class="cmt"># wan/inferido hacia MPLS: por analogia con los enlaces MPLS documentados</span>
+    <span class="kw">else</span>
+        <span class="kw">return</span> <span class="fn">1000.0</span>    <span class="cmt"># todo lo demas (incl. core<->wan que no sea rol=wan): 1 Gbps por defecto</span>
+    <span class="kw">end</span>
+<span class="kw">end</span></pre>
+  <div class="stat-row">
+    <div class="stat"><div class="v">134</div><div class="l">enlaces a 1 Gbps (agregación↔acceso + resto)</div></div>
+    <div class="stat"><div class="v">47</div><div class="l">enlaces a 10 Gbps (troncal core-agreg. + wan/inferido)</div></div>
+    <div class="stat"><div class="v">28</div><div class="l">documentados (MPLS)</div></div>
+    <div class="stat"><div class="v">0.0134</div><div class="l">densidad de la red (contexto)</div></div>
+  </div>
+  <div class="callout warn">
+    <span class="ctitle">Corrección — un caso límite que casi se me pasa</span>
+    Mi primera versión de esta regla asignaba 10 Gbps a <b>cualquier</b> arista que tocara un nodo <code>core</code>, sin distinguir más. Eso incluía <code>CPAR-C10 → ROUTER-CAMPUS-HUAYNA-CAPAC</code> — pero esa arista tiene <code>rol=principal</code> (no <code>wan</code>) y su etiqueta real dice <i>"C10: 1/1/25 Link-to-VPLS-CEDIA"</i>: es un circuito hacia un proveedor externo (CEDIA, la red académica nacional), no un troncal interno del campus. La regla corregida arriba solo da 10 Gbps al par exacto <code>core↔agregación</code> (lo que el informe declara) o a <code>rol∈{wan,inferido}</code> (lo que el diagrama MPLS documenta) — este enlace específico cae en el <code>else</code>: <b>1 Gbps</b>, no 10. La diferencia parece pequeña en la regla, pero cambia por completo el resultado de P6.2 más abajo.
+  </div>
+  <div class="callout info">
+    <span class="ctitle">Verificación de consistencia</span>
+    Comprobé que, con esta asignación, <b>ninguna</b> de las 170 aristas con <code>trafico_mbps</code> medido excede la capacidad que le asignamos — si alguna la excediera, la estimación sería incoherente con la realidad observada. Pasa la prueba en las 170. Documenta esto en tu informe: es la evidencia de que el supuesto es razonable, aunque la cifra exacta (1 Gbps vs. otro valor) sea discutible — recuerda que el enunciado evalúa la <i>justificación</i>, no la cifra.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p51">
+  <div class="sec-head"><span class="sec-num">P5.1</span><h2>Dijkstra y Floyd-Warshall, verificados entre sí</h2></div>
+  <pre><span class="cmt"># Dijkstra con cola de prioridad (PriorityQueue de DataStructures.jl)</span>
+<span class="kw">function</span> dijkstra_propio(adj, origen, n)
+    dist = fill(Inf, n); dist[origen] = <span class="fn">0.0</span>
+    pq = PriorityQueue{Int,Float64}(); pq[origen] = <span class="fn">0.0</span>
+    <span class="kw">while</span> !isempty(pq)
+        u, du = peek(pq); dequeue!(pq)
+        du > dist[u] && <span class="kw">continue</span>
+        <span class="kw">for</span> (v, w) <span class="kw">in</span> adj[u]
+            nd = du + w
+            <span class="kw">if</span> nd < dist[v]
+                dist[v] = nd; pq[v] = nd
+            <span class="kw">end</span>
+        <span class="kw">end</span>
+    <span class="kw">end</span>
+    <span class="kw">return</span> dist
+<span class="kw">end</span>
+
+<span class="cmt"># Floyd-Warshall (triple bucle sobre la matriz de distancias)</span>
+<span class="kw">for</span> k <span class="kw">in</span> <span class="fn">1</span>:n, i <span class="kw">in</span> <span class="fn">1</span>:n, j <span class="kw">in</span> <span class="fn">1</span>:n
+    D[i,k] + D[k,j] < D[i,j] && (D[i,j] = D[i,k] + D[k,j])
+<span class="kw">end</span></pre>
+  <div class="callout info">
+    <span class="ctitle">Verificación real</span>
+    Comparé Dijkstra contra Floyd-Warshall en <b>20 pares aleatorios</b> con <code>w_saltos</code>: <b>los 20 coinciden exactamente</b>. Repite esto tú mismo con una semilla distinta y repórtalo — es la comprobación que exige el punto 1.
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p52">
+  <div class="sec-head"><span class="sec-num">P5.2</span><h2>Tiempos de ejecución: ¿dónde está el cruce teórico?</h2></div>
+  <div class="tbl-wrap"><table>
+    <caption>Dijkstra (n corridas, una por nodo) vs. Floyd-Warshall (una corrida), por tamaño de subred</caption>
+    <thead><tr><th class="num">n</th><th class="num">m</th><th class="num">Dijkstra ×n</th><th class="num">Floyd-Warshall</th></tr></thead>
+    <tbody>
+      <tr><td class="num">20</td><td class="num">7</td><td class="num">0.00007 s</td><td class="num">0.01455 s</td></tr>
+      <tr><td class="num">40</td><td class="num">25</td><td class="num">0.00007 s</td><td class="num">0.01762 s</td></tr>
+      <tr><td class="num">60</td><td class="num">41</td><td class="num">0.00018 s</td><td class="num">0.07713 s</td></tr>
+      <tr><td class="num">90</td><td class="num">102</td><td class="num">0.00100 s</td><td class="num">0.22648 s</td></tr>
+      <tr><td class="num">120</td><td class="num">135</td><td class="num">0.00201 s</td><td class="num">0.44341 s</td></tr>
+      <tr><td class="num">150</td><td class="num">175</td><td class="num">0.00373 s</td><td class="num">0.98230 s</td></tr>
+      <tr><td class="num">177 (completa)</td><td class="num">209</td><td class="num"><b>0.01012 s</b></td><td class="num"><b>1.64679 s</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="qa">
+    <p class="q">¿A partir de qué tamaño conviene cada uno?</p>
+    <p class="a">En este rango, <b>Dijkstra gana en todos los tamaños probados</b>, sin cruce — y por un margen enorme (~160× más rápido en la red completa). La razón es la <b>densidad</b>: la complejidad teórica de correr Dijkstra desde los <i>n</i> nodos es <i>O(V·(V+E)log V)</i>, y con <i>E ≈ V</i> (densidad 1.34%, ¿recuerdas la Fase 1?) eso queda cerca de <i>O(V² log V)</i> — mientras que Floyd-Warshall es <i>O(V³)</i> <b>sin importar cuántas aristas haya</b>. Para una red tan dispersa como esta, Floyd-Warshall paga el costo de un grafo denso que nunca tuvo. Floyd-Warshall solo empezaría a ser competitivo en una red mucho más densa (cercana a completa) o cuando se necesitan <b>todos</b> los pares y <i>V</i> es muy pequeño — ninguno de los dos casos aplica aquí.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p53">
+  <div class="sec-head"><span class="sec-num">P5.3–5.4</span><h2>Tres modelos de peso: ¿cambia el ranking?</h2></div>
+  <p>Con <code>α=0.1</code>, <code>β=1000</code> (documentado: α ≈ latencia fija de conmutación; β/c(u,v) ≈ retardo de serialización, calibrado para que un enlace de 1 Gbps aporte ~1 ms y uno de 10 Gbps ~0.1 ms) y <code>b(u,v)</code> = 0 para las 39 aristas sin <code>trafico_mbps</code> medido (supuesto: sin dato, se asume sin congestión — ver discusión en P5.5).</p>
+
+  <div class="tbl-wrap"><table>
+    <caption>Top-10 por cercanía, los 3 modelos lado a lado</caption>
+    <thead><tr><th class="num">#</th><th>w_saltos</th><th>w_latencia</th><th>w_carga</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>INTERNET-MPLS</td><td>INTERNET-MPLS</td><td><b>AGRPRI-1A-D10</b></td></tr>
+      <tr><td class="num">2</td><td>DATCC-2A-C3</td><td>PE2-CENTRAL</td><td><b>CC-AETUC-D30</b></td></tr>
+      <tr><td class="num">3</td><td>PE2-CENTRAL</td><td>DATCC-2A-C3</td><td><b>CC-ARQUITECTURA-D107</b></td></tr>
+      <tr><td class="num">4</td><td>FORTIGATE-1800F-CENTRAL</td><td>PE1-CENTRAL</td><td><b>CC-BIBLIOTECA-D112</b></td></tr>
+      <tr><td class="num">5</td><td>PE1-CENTRAL</td><td>PE1-BALZAY</td><td><b>CC-BLOQUE-IQ</b></td></tr>
+      <tr><td class="num">6</td><td>PE1-BALZAY</td><td>ROUTER-CAMPUS-HUAYNA-CAPAC</td><td><b>CC-ECONOMIA-D51</b></td></tr>
+      <tr><td class="num">7</td><td>DATCC-2A-C2</td><td>FORTIGATE-1800F-CENTRAL</td><td><b>CC-FILOSOFIA-A-D108</b></td></tr>
+      <tr><td class="num">8</td><td>ROUTER-CAMPUS-HUAYNA-CAPAC</td><td>PE2-BALZAY</td><td><b>CC-FILOSOFIA-B-D111</b></td></tr>
+      <tr><td class="num">9</td><td>FORTIGATE-1800F-BALZAY</td><td>ROUTER-CAMPUS-PARAISO</td><td><b>CC-MONJAS-D126</b></td></tr>
+      <tr><td class="num">10</td><td>PE2-BALZAY</td><td>DATCC-2A-C2</td><td><b>CC-PROMAS-D31</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="qa">
+    <p class="q">¿Cambia el ranking? ¿Por qué el de "carga" es tan distinto?</p>
+    <p class="a"><code>w_saltos</code> y <code>w_latencia</code> dan rankings <b>parecidos</b> (dominados por el backbone WAN/core: MPLS, PEs, firewalls) — tiene sentido, <code>w_latencia</code> es esencialmente "saltos" con una corrección pequeña por capacidad. <code>w_carga</code> da un ranking <b>completamente distinto</b>, dominado por switches de agregación de Campus Central (<code>CC-*</code>). La razón está en el supuesto que hicimos: como 39 aristas no tienen tráfico medido, les asignamos <code>b=0</code> — es decir, <b>"gratis" de atravesar</b> bajo este modelo. Los nodos de Campus Central quedan artificialmente "cerca" porque muchas rutas hacia ellos cruzan tramos sin tráfico documentado. <b>Esto no es un error, es una lección</b>: el modelo <code>w_carga</code> es extremadamente sensible a cómo se trata el dato faltante — con otro supuesto (por ejemplo, imputar la mediana de tráfico observado) el ranking cambiaría de nuevo. Repórtalo así en tu informe: es evidencia real de la fragilidad de un peso basado en tráfico instantáneo, que conecta directamente con la pregunta de P5.5.</p>
+  </div>
+
+  <h3>El par de nodos de acceso más distante, bajo cada modelo</h3>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Modelo</th><th>Par</th><th class="num">Distancia</th><th class="num">Saltos</th></tr></thead>
+    <tbody>
+      <tr><td>saltos</td><td>ENF-2B-A122 ↔ POST-2A-A66</td><td class="num">11</td><td class="num">11</td></tr>
+      <tr><td>latencia</td><td>POST-2A-A66 ↔ QUIN-1A-A128</td><td class="num">7.70</td><td class="num">12</td></tr>
+      <tr><td>carga</td><td>ECOK1-1A-A102 ↔ POST-2A-A66</td><td class="num">0.5055</td><td class="num">6</td></tr>
+    </tbody>
+  </table></div>
+  <p><code>POST-2A-A66</code> aparece como extremo en <b>los tres</b> modelos — un nodo genuinamente periférico en la red, sin importar cómo se mida "lejos". La ruta bajo <code>w_saltos</code>: <code>ENF-2B-A122 → ENF-2B-A22 → CP-ENFERMERIA-D1 → CPAR-C10 → ROUTER-CAMPUS-HUAYNA-CAPAC → INTERNET-MPLS → PE2-CENTRAL → DATCC-2A-C3 → CC-FILOSOFIA-A-D108 → POST-1A-A64 → POST-1A-A65 → POST-2A-A66</code> — cruza <b>toda</b> la columna vertebral institucional (Paraíso → MPLS → Central) para conectar dos puntos de acceso.</p>
+</section>
+
+<hr class="div">
+
+<section id="p55">
+  <div class="sec-head"><span class="sec-num">P5.5</span><h2>¿Qué modelo usaría un protocolo real?</h2></div>
+  <div class="callout warn">
+    <span class="ctitle">Pesos negativos (respuesta directa al recuadro del enunciado)</span>
+    Verifiqué el rango de los tres: <code>w_saltos ∈ [1,1]</code>, <code>w_latencia ∈ [0.15, 1.1]</code>, <code>w_carga ∈ [0.0, 0.268]</code> — <b>ninguno produce valores negativos</b>, así que Dijkstra sigue siendo válido para los tres. Esto es así por construcción: <code>c(u,v)&gt;0</code> siempre, y <code>b(u,v)≥0</code> por ser tráfico medido (o el supuesto 0) — no hace falta Bellman-Ford aquí, pero explica en tu informe *por qué* no hace falta, no solo que no hace falta.
+  </div>
+  <div class="qa">
+    <p class="q">¿OSPF o IS-IS usarían saltos, latencia o carga?</p>
+    <p class="a">En la práctica, protocolos de estado de enlace como <b>OSPF</b> usan una métrica fija tipo "costo" inversamente proporcional al ancho de banda del enlace — muy parecida a nuestro <code>w_latencia</code> (basada en capacidad, <i>no</i> en tráfico instantáneo). <b>Nunca</b> usarían algo como nuestro <code>w_carga</code> tal cual: si el peso dependiera del tráfico <i>instantáneo</i>, las rutas cambiarían constantemente según la carga del momento, generando <b>oscilación de rutas</b> (route flapping) — el protocolo estaría recalculando y reconvergiendo todo el tiempo, con riesgo real de bucles temporales durante la reconvergencia. Es exactamente el problema que evidenciamos arriba con el ranking tan distinto de <code>w_carga</code>: un peso basado en tráfico es <i>volátil</i> por diseño, y las redes reales evitan construir su topología de enrutamiento sobre algo que cambia minuto a minuto.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p61">
+  <div class="sec-head"><span class="sec-num">P6.2–6.3</span><h2>Flujo máximo por campus: Balzay vs. Paraíso</h2></div>
+  <p>Modelo del súper-nodo: fuente <code>S</code> conectada con capacidad "infinita" a cada nodo de <code>capa=acceso</code> del campus; sumidero <code>t = INTERNET-MPLS</code>.</p>
+
+  <div class="tbl-wrap"><table>
+    <caption>Campus Balzay → Internet/MPLS (24 nodos de acceso como fuente)</caption>
+    <thead><tr><th>Método</th><th class="num">Flujo máx.</th><th class="num">Iteraciones</th><th>Longitudes de camino</th></tr></thead>
+    <tbody>
+      <tr><td>Edmonds-Karp (BFS)</td><td class="num">23 000 Mbps</td><td class="num">23</td><td>10×[5], 12×[6], 1×[7]</td></tr>
+      <tr><td>Ford-Fulkerson (DFS)</td><td class="num">23 000 Mbps</td><td class="num">23</td><td>1×[11], resto entre 5 y 7</td></tr>
+    </tbody>
+  </table></div>
+  <p>Mismo flujo máximo (como exige el teorema max-flow min-cut), pero <b>caminos muy distintos</b>: Edmonds-Karp mantiene longitudes consistentes (5-7); Ford-Fulkerson clásico (DFS) llega a usar un camino de <b>11 saltos</b> en una iteración — el mismo patrón "mala elección de caminos" que ya viste en la red zigzag de <code>codigo_referencia/edmonds-karp/</code>.</p>
+  <p><b>Corte mínimo de Balzay: 23 aristas, 23 000 Mbps</b> — y son <b>23 enlaces de acceso individuales</b> (cada uno 1 Gbps, del tipo <code>AUL1-2A-A110→BAL-AUL1-D4</code>), no un cuello de botella compartido. El límite de Balzay está en la <b>suma</b> de sus salidas de acceso, no en su backbone.</p>
+
+  <div class="tbl-wrap"><table>
+    <caption>Campus Paraíso → Internet/MPLS (35 nodos de acceso como fuente)</caption>
+    <thead><tr><th>Método</th><th class="num">Flujo máx.</th><th class="num">Iteraciones</th><th>Longitudes de camino</th></tr></thead>
+    <tbody>
+      <tr><td>Edmonds-Karp (BFS)</td><td class="num"><b>1 000 Mbps</b></td><td class="num">1</td><td>1×[5]</td></tr>
+      <tr><td>Ford-Fulkerson (DFS)</td><td class="num">1 000 Mbps</td><td class="num">1</td><td>1×[5]</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout warn">
+    <span class="ctitle">El hallazgo central de P6 — corregido</span>
+    Con la capacidad correcta (ver el recuadro de la sección §0), el corte mínimo de Paraíso es <b>una sola arista</b>: <code>CPAR-C10 → ROUTER-CAMPUS-HUAYNA-CAPAC</code>, a <b>1 000 Mbps</b> — no 10 000. A pesar de tener <b>35 nodos de acceso</b> (el segundo campus más grande, más que los 24 de Balzay), Paraíso completo no puede superar <b>1 Gbps combinado</b> hacia Internet, porque <b>todo</b> su tráfico de salida pasa forzosamente por ese único enlace. Verificación a mano: capacidad del corte = 1 000 Mbps = flujo máximo obtenido. ✓
+  </div>
+
+  <div class="tbl-wrap"><table>
+    <caption>Flujo máximo hacia Internet/MPLS, las 7 ubicaciones con nodos de acceso propios</caption>
+    <thead><tr><th>Ubicación</th><th class="num">Nodos de acceso</th><th class="num">Flujo máximo</th></tr></thead>
+    <tbody>
+      <tr><td>Campus Central</td><td class="num">56</td><td class="num">44 000 Mbps</td></tr>
+      <tr><td>Campus Balzay</td><td class="num">24</td><td class="num">23 000 Mbps</td></tr>
+      <tr><td>Sede Museo</td><td class="num">1</td><td class="num">11 000 Mbps</td></tr>
+      <tr><td>Sede Centro Histórico</td><td class="num">1</td><td class="num">11 000 Mbps</td></tr>
+      <tr><td>Campus Yanuncay</td><td class="num">11</td><td class="num">10 000 Mbps</td></tr>
+      <tr><td>Campus Hospitalidad</td><td class="num">4</td><td class="num">4 000 Mbps</td></tr>
+      <tr><td>Campus Paraíso</td><td class="num"><b>35</b></td><td class="num"><b>1 000 Mbps</b></td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Paraíso no es "el peor entre comparables" — es el número más bajo de las siete</b>, por debajo incluso de sedes de 1 nodo como Museo o Centro Histórico. El segundo campus más grande de la institución tiene, en términos de salida a Internet, menos capacidad que un edificio satélite de un solo equipo.</p>
+</section>
+
+<hr class="div">
+
+<section id="p64">
+  <div class="sec-head"><span class="sec-num">P6.4</span><h2>Interpretando el corte mínimo</h2></div>
+  <div class="qa">
+    <p class="q">¿El corte de Paraíso coincide con los puentes de P1? ¿Con los enlaces no redundantes del informe?</p>
+    <p class="a"><b>Sí, necesariamente.</b> Si <code>CPAR-C10 → ROUTER-CAMPUS-HUAYNA-CAPAC</code> fuera parte de un ciclo (tuviera una ruta alternativa), el flujo máximo podría usar esa ruta alternativa para superar el 1 Gbps — el hecho de que sea <i>el único</i> corte mínimo de capacidad exactamente igual al flujo máximo demuestra, por definición, que es un <b>puente</b>: no existe ningún camino alternativo. Encaja exactamente con dos hallazgos anteriores del proyecto: (1) los 141 puentes identificados en la Fase 1 (P1.5), y (2) la sección 6 de esa misma fase, donde ya habíamos confirmado con el atributo <code>capa</code> que Paraíso <b>no</b> tiene redundancia core-agregación real — ahora, con P6, cuantificamos exactamente <i>cuánto</i> cuesta esa falta de redundancia: el 100% de la capacidad de salida de todo un campus depende de un solo enlace de 1 Gbps.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p65">
+  <div class="sec-head"><span class="sec-num">P6.5</span><h2>Flujo de costo mínimo</h2></div>
+  <div class="concept">
+    <div class="ctag">Formulación</div>
+    <p style="margin:0">Mismo grafo y capacidades, más un <b>costo por unidad de flujo</b> en cada arista: <code>costo=1</code> para enlaces <code>principal</code>/<code>wan</code>, <code>costo=5</code> para <code>respaldo</code>/<code>secundario</code> (penaliza usar el enlace de respaldo salvo que sea imprescindible). Se resuelve enviando una <b>demanda fija</b> desde Balzay hacia MPLS por el camino más barato disponible en cada paso (rutas aumentantes por costo creciente, en vez de por menor número de saltos).</p>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th class="num">Demanda</th><th class="num">Enviado</th><th class="num">Costo total</th><th class="num">Costo / Mbps</th></tr></thead>
+    <tbody>
+      <tr><td class="num">5 000 Mbps</td><td class="num">5 000</td><td class="num">25 000</td><td class="num">5.00</td></tr>
+      <tr><td class="num">15 000 Mbps</td><td class="num">15 000</td><td class="num">75 000</td><td class="num">5.00</td></tr>
+      <tr><td class="num">23 000 Mbps (= flujo máx.)</td><td class="num">23 000</td><td class="num">127 000</td><td class="num">5.52</td></tr>
+    </tbody>
+  </table></div>
+  <div class="qa">
+    <p class="q">¿Qué muestra, comparado con el flujo máximo puro?</p>
+    <p class="a">El costo por Mbps se mantiene <b>constante en 5.0</b> hasta cerca de la saturación — bajo esta asignación de costos, <b>todo</b> camino desde el acceso de Balzay hasta MPLS cruza al menos un tramo <code>secundario</code>/<code>respaldo</code>, sin importar cuánta demanda se pida (siempre que haya margen). Recién al acercarse al flujo máximo (23 000 de 23 000) el costo promedio sube a 5.52 — la red se ve forzada a usar combinaciones de caminos más caras para exprimir las últimas unidades de capacidad. La diferencia frente al flujo máximo "puro" (que ignora el costo y solo maximiza volumen) es justo esa: el flujo de costo mínimo <b>evita saturar la red innecesariamente cuando la demanda es baja</b>, reservando implícitamente margen en las rutas más baratas — relevante si, por ejemplo, quisieras cobrar distinto por usar un enlace de respaldo o priorizar tráfico crítico por la ruta "buena".</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="p7">
+  <div class="sec-head"><span class="sec-num">P7</span><h2>p-mediana y p-centro: ¿dónde poner los colectores?</h2></div>
+  <div class="concept">
+    <div class="ctag">Los dos modelos</div>
+    <p style="margin:0"><b>p-mediana:</b> min <code>Σᵢ minⱼ∈F d(i,j)</code> — minimiza la distancia <i>total/media</i> de todos los equipos a su colector más cercano (bueno para "la mayoría cerca en promedio"). <b>p-centro:</b> min <code>maxᵢ minⱼ∈F d(i,j)</code> — minimiza la <i>peor</i> distancia de cualquier equipo (garantiza que nadie quede demasiado lejos, sin importar el promedio).</p>
+  </div>
+  <pre><span class="kw">function</span> greedy_pmediana(D, n, p)
+    F = Int[]
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">1</span>:p
+        <span class="cmt"># en cada paso, agrega el nodo que mas reduce la suma total de distancias</span>
+        mejor = argmin(cand <span class="kw">-></span> costo_pmediana(vcat(F,cand), D, n), setdiff(<span class="fn">1</span>:n, F))
+        push!(F, mejor)
+    <span class="kw">end</span>
+    <span class="kw">return</span> F
+<span class="kw">end</span>
+<span class="cmt"># greedy_pcentro es igual pero minimizando la distancia MAXIMA
+# (con desempate por costo de p-mediana: hay muchos empates en la distancia maxima)</span></pre>
+
+  <div class="tbl-wrap"><table>
+    <caption>p-mediana (heurística voraz)</caption>
+    <thead><tr><th class="num">p</th><th>Colectores elegidos</th><th class="num">Dist. media</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>INTERNET-MPLS</td><td class="num">3.605</td></tr>
+      <tr><td class="num">2</td><td>+ DATCC-2A-C2</td><td class="num">2.780</td></tr>
+      <tr><td class="num">3</td><td>+ CPAR-C10</td><td class="num">2.305</td></tr>
+      <tr><td class="num">5</td><td>+ DT-0A-C12, AGRPRI-1A-D10</td><td class="num">1.797</td></tr>
+    </tbody>
+  </table></div>
+  <div class="tbl-wrap"><table>
+    <caption>p-centro (heurística voraz)</caption>
+    <thead><tr><th class="num">p</th><th>Colectores elegidos</th><th class="num">Dist. máxima</th></tr></thead>
+    <tbody>
+      <tr><td class="num">1</td><td>INTERNET-MPLS</td><td class="num">6</td></tr>
+      <tr><td class="num">2</td><td>+ DATCC-2A-C2</td><td class="num">6</td></tr>
+      <tr><td class="num">3</td><td>+ DT-0A-C12</td><td class="num">5</td></tr>
+      <tr><td class="num">5</td><td>+ CPAR-C10, AGRPRI-1A-D10</td><td class="num">4</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="qa">
+    <p class="q">¿Coinciden con los nodos de mayor intermediación/cercanía de P1? ¿Por qué "más central" no es siempre la respuesta?</p>
+    <p class="a"><b>Coinciden parcialmente.</b> <code>INTERNET-MPLS</code>, <code>DATCC-2A-C2</code> y <code>CPAR-C10</code> sí están entre los más centrales de la Fase 1 (top-10 de intermediación y cercanía) — tiene sentido, son puntos de paso naturales. Pero <code>DT-0A-C12</code> (segundo core de Balzay) y <code>AGRPRI-1A-D10</code> (agregación de Yanuncay) <b>no aparecen en ningún top-10 de centralidad de P1</b>, y aun así el modelo de localización los elige para <i>p</i>=5.</p>
+    <p class="a">La razón es conceptual: la centralidad mide la importancia de un nodo <b>en solitario</b>, para <i>todo</i> el tráfico de la red. La localización de instalaciones optimiza la <b>cobertura de un conjunto</b>: una vez que MPLS, DATCC-2A-C2 y CPAR-C10 ya cubren bien el "centro" de la red, el mejor cuarto/quinto colector no es "el siguiente nodo más importante en general" — es el que mejor tapa el hueco que los primeros tres <i>no</i> alcanzan a cubrir bien (aquí, Balzay y Yanuncay). Es exactamente la razón por la que "dónde poner un colector" no es lo mismo que "cuál es el nodo más central": uno optimiza un conjunto complementario, el otro un ranking individual.</p>
+  </div>
+
+  <div class="qa">
+    <p class="q">¿Qué restricción práctica omite el modelo?</p>
+    <p class="a">El modelo solo mide distancia de red — omite <b>espacio físico en rack, alimentación eléctrica redundante, seguridad física del cuarto de equipos, y costo de licencia por colector</b> (NetFlow/SNMP suelen cobrarse por dispositivo monitoreado o por flujo). Un core como <code>DATCC-2A-C3</code> podría ser matemáticamente ideal pero no tener espacio de rack libre o requerir una licencia de alto costo por el volumen de flujos que procesa. Para incorporarlo: añadir una restricción de capacidad por sitio candidato (cuántos colectores caben físicamente ahí) o un costo fijo de instalación por nodo candidato, convirtiendo el <i>p</i>-mediana en un problema de localización con costos fijos (<i>facility location</i> con costos de apertura), resoluble igual con programación entera.</p>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="codigo">
+  <div class="sec-head"><span class="sec-num">§</span><h2>Script completo de referencia</h2></div>
+  <pre><span class="kw">include</span>(<span class="str">"cargar_red.jl"</span>)
+<span class="kw">using</span> Graphs, DataStructures, Statistics, Printf
+red = cargar_red(); g = red.g
+n, m = nv(g), ne(g)
+ids, capa, campus, aristas = red.ids, red.capa, red.campus, red.aristas
+
+<span class="cmt"># capacidad estimada (ver seccion 0)</span>
+cap = [estimar_capacidad(aristas[k,:], capa) <span class="kw">for</span> k <span class="kw">in</span> <span class="fn">1</span>:m]
+
+<span class="cmt"># P5: pesos y Dijkstra/Floyd-Warshall propios -- ver funciones arriba</span>
+
+<span class="cmt"># P6: matriz de capacidad dirigida N=n+1 (super-nodo), max_flow(C,s,t,N;metodo=:bfs/:dfs)</span>
+<span class="cmt"># P6.5: flujo_costo_minimo(C, COST, s, t, N, demanda) -- caminos mas baratos por Dijkstra</span>
+
+<span class="cmt"># P7: D = matriz de distancias en saltos (gdistances desde cada nodo)</span>
+<span class="cmt"># greedy_pmediana(D,n,p) / greedy_pcentro(D,n,p) -- ver funciones arriba</span></pre>
+  <div class="callout warn">
+    <span class="ctitle">Antes de copiar esto a tu informe</span>
+    Los supuestos de capacidad (§0) y de costo (P6.5) son <b>tuyos para justificar</b>, no una respuesta única correcta — el enunciado lo dice explícitamente para P6.1. Practica defender <i>por qué</i> elegiste 1 Gbps para agregación-acceso y no otro valor, y qué cambiaría con otro supuesto (ya viste en P5.3 cuánto puede mover la aguja un supuesto sobre datos faltantes).
+  </div>
+</section>
+
+<footer>
+  Valores calculados sobre <code>red_ucuenca.graphml</code> vía <code>codigo_base/cargar_red.jl</code>, Julia 1.12.7 · Problemas P5–P7, <code>proyecto_red_ucuenca.pdf</code> pp. 15–17
+</footer>
+
+</div>
+
+</body>
+</html>

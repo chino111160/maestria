@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Redes Complejas — Proyecto Unidad 1</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#eef2f7;--bg2:#ffffff;--tx:#1e293b;--tx2:#475569;
+  --accent:#3b82f6;--accent2:#6366f1;--accent3:#10b981;
+  --border:#e2e8f0;--shadow:0 2px 12px rgba(0,0,0,.08)
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--tx);height:100vh;overflow:hidden}
+#deck{height:calc(100vh - 54px);display:flex}
+.slide{display:none;flex:1;overflow-y:auto;padding:28px 40px 20px;flex-direction:column;gap:16px}
+.slide.active{display:flex}
+
+/* Section divider */
+.sdiv{justify-content:center;align-items:center;text-align:center}
+.sdiv .snum{font-size:clamp(80px,12vw,130px);font-weight:900;opacity:.18;line-height:1;color:#fff}
+.sdiv .stitle{font-size:clamp(26px,4vw,50px);font-weight:800;margin-top:-16px;color:#fff;letter-spacing:-1px}
+.sdiv .ssub{font-size:15px;color:rgba(255,255,255,.75);margin-top:10px}
+
+/* Cover */
+.cover{justify-content:center;align-items:center;text-align:center;background:linear-gradient(135deg,#0f172a,#1e40af)}
+.cover h1{font-size:clamp(22px,3vw,40px);font-weight:800;color:#fff;line-height:1.25}
+.cover .sub{font-size:15px;color:rgba(255,255,255,.65);margin-top:8px}
+.cover .meta{margin-top:20px;font-size:13px;color:rgba(255,255,255,.5)}
+
+/* Cards */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:18px 20px;box-shadow:var(--shadow)}
+h2{font-size:20px;font-weight:700;color:var(--tx)}
+h3{font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px}
+p,li{font-size:13.5px;color:var(--tx2);line-height:1.65}
+ul,ol{padding-left:18px}
+.mt{margin-top:10px}
+
+/* Grid */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+
+/* Equation */
+.eq{background:#eff6ff;border-left:4px solid var(--accent);border-radius:0 8px 8px 0;padding:11px 16px;font-family:'Courier New',monospace;font-size:14px;font-weight:700;color:#1d4ed8;margin:8px 0;letter-spacing:.3px}
+
+/* Variable table */
+.vars{background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:8px 12px;margin:4px 0 8px}
+.vars table{width:100%;border-collapse:collapse;font-size:12.5px}
+.vars th{text-align:left;color:var(--tx2);font-weight:700;padding:3px 8px;border-bottom:1px solid var(--border);font-size:12px}
+.vars td{padding:3px 8px;color:var(--tx2);line-height:1.5}
+.vars td:first-child{font-family:'Courier New',monospace;color:#1d4ed8;font-weight:600;white-space:nowrap;width:38%}
+
+/* Results table */
+.rt{width:100%;border-collapse:collapse;font-size:13px}
+.rt th{background:var(--accent);color:#fff;padding:7px 10px;text-align:left;font-size:12px}
+.rt td{padding:6px 10px;border-bottom:1px solid var(--border);font-size:13px}
+.rt tr:nth-child(even) td{background:#f8fafc}
+
+/* Answer block */
+.ans{background:#f0fdf4;border-left:4px solid var(--accent3);border-radius:0 8px 8px 0;padding:10px 14px}
+.ans .ql{display:inline-block;background:var(--accent3);color:#fff;border-radius:5px;padding:2px 8px;font-size:11px;font-weight:700;margin-bottom:5px}
+.ans strong{color:#065f46;font-size:13px;display:block;margin-bottom:3px}
+.ans p{font-size:13px;color:#374151}
+
+/* Stat box */
+.stat{text-align:center;padding:12px 8px;background:var(--bg2);border:1px solid var(--border);border-radius:10px}
+.stat .val{font-size:24px;font-weight:800;color:var(--accent);line-height:1.1}
+.stat .lbl{font-size:11px;color:var(--tx2);margin-top:3px}
+
+/* Code */
+.code{background:#1e293b;color:#e2e8f0;border-radius:8px;padding:12px 14px;font-family:'Courier New',monospace;font-size:12px;line-height:1.7}
+.kw{color:#7dd3fc}.cm{color:#64748b;font-style:italic}.fn{color:#fbbf24}.str{color:#86efac}
+
+/* Badge */
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11.5px;font-weight:600}
+.b-blue{background:#dbeafe;color:#1d4ed8}.b-green{background:#d1fae5;color:#065f46}
+.b-red{background:#fee2e2;color:#991b1b}.b-orange{background:#ffedd5;color:#9a3412}
+.b-purple{background:#ede9fe;color:#5b21b6}.b-yellow{background:#fef9c3;color:#713f12}
+
+/* Iframe */
+.ifw{background:var(--bg2);border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.ifw iframe{width:100%;border:none;display:block}
+.tabs{display:flex;gap:5px;padding:8px 10px;background:#f1f5f9;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.tbn{padding:4px 10px;border-radius:5px;border:1px solid var(--border);background:var(--bg2);font-size:11.5px;cursor:pointer;font-weight:500;color:var(--tx2)}
+.tbn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* Note box */
+.note{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:10px 14px;font-size:13px;color:#78350f}
+
+/* Nav */
+#nav{position:fixed;bottom:0;left:0;right:0;height:54px;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid var(--border);display:flex;align-items:center;gap:10px;padding:0 20px;z-index:100}
+#nav button{padding:6px 16px;border-radius:7px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;font-size:13px;font-weight:600;color:var(--tx)}
+#nav button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+#prog{flex:1;height:4px;background:#e2e8f0;border-radius:2px}
+#pbar{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
+#dots{display:flex;gap:4px;flex-wrap:wrap;max-width:280px;justify-content:center}
+.dot{width:6px;height:6px;border-radius:50%;background:#cbd5e1;cursor:pointer;transition:.2s;flex-shrink:0}
+.dot.on{background:var(--accent);transform:scale(1.4)}
+#snum{font-size:12.5px;color:var(--tx2);font-weight:600;white-space:nowrap;min-width:50px;text-align:right}
+</style>
+</head>
+<body>
+<div id="deck">
+
+<!-- SLIDE 1: COVER -->
+<div class="slide cover active">
+  <h1>Análisis de Redes Complejas<br>en Infraestructuras de Red</h1>
+  <div class="sub">Proyecto Unidad 1 &middot; Redes Complejas</div>
+  <div class="meta">Henrry Maldonado &middot; Universidad de Cuenca &middot; 2025<br></div>
+</div>
+
+<!-- SLIDE 2: PARTE 1 HEADER -->
+<div class="slide sdiv" style="background:linear-gradient(135deg,#1e3a5f,#2563eb)">
+  <div class="snum">01</div>
+  <div class="stitle">Topología de Red</div>
+  <div class="ssub">Construcción de grafos &middot; Modelado de infraestructura &middot; Conectividad</div>
+</div>
+
+<!-- SLIDE 3: P1 THEORY -->
+<div class="slide">
+  <h2>Teoría &mdash; Definición Formal de Grafo</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>¿Qué es un Grafo?</h3>
+      <p>Un <strong>grafo G</strong> es una estructura matemática que representa relaciones entre objetos. Formalmente:</p>
+      <div class="eq">G = (V, E, W)</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>V</td><td>Conjunto de vértices (nodos) — dispositivos de red</td></tr>
+        <tr><td>E &sube; V&times;V</td><td>Conjunto de aristas (enlaces) — conexiones físicas</td></tr>
+        <tr><td>W: E &rarr; &#x211D;&#x207A;</td><td>Función de pesos — capacidad del enlace en Mbps</td></tr>
+      </table></div>
+      <p class="mt">Cada nodo representa un <strong>dispositivo</strong> (router, switch, servidor) y cada arista un <strong>enlace físico</strong> entre dispositivos.</p>
+    </div>
+    <div class="card">
+      <h3>Densidad del Grafo &delta;(G)</h3>
+      <p>Mide qué fracción de los posibles enlaces existen en el grafo. Varía entre 0 (vacío) y 1 (completo):</p>
+      <div class="eq">&delta;(G) = 2|E| / (|V| &middot; (|V| &minus; 1))</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>&delta;(G)</td><td>Densidad del grafo &isin; [0, 1]</td></tr>
+        <tr><td>|E|</td><td>Número total de aristas en G</td></tr>
+        <tr><td>|V|</td><td>Número total de nodos en G</td></tr>
+        <tr><td>|V|&middot;(|V|&minus;1)</td><td>Máximo de aristas posibles (grafo completo no dirigido)</td></tr>
+        <tr><td>Factor 2</td><td>Normaliza por ser grafo no dirigido (sin dirección)</td></tr>
+      </table></div>
+      <p class="mt">Red <strong>dispersa</strong>: &delta; &lt; 0.3. Red <strong>densa</strong>: &delta; &gt; 0.6.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Tipos de Grafo Usados en este Proyecto</h3>
+    <div class="g3">
+      <div><p><strong>No dirigido:</strong> las aristas (u,v) son simétricas — flujo en ambos sentidos. Modela enlaces bidireccionales de la red.</p></div>
+      <div><p><strong>Dirigido (dígrafo):</strong> cada arco (u&rarr;v) tiene origen y destino definidos. Permite modelar tráfico unidireccional explícito.</p></div>
+      <div><p><strong>Ponderado:</strong> cada arista tiene un peso W (ancho de banda en Mbps) que representa la capacidad o costo del enlace.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4: P1 SCENARIO -->
+<div class="slide">
+  <h2>Escenario &mdash; Red de Infraestructura Empresarial</h2>
+  <div class="g2">
+    <div>
+      <div class="card">
+        <h3>Parámetros del Grafo</h3>
+        <div class="g2" style="gap:8px;margin-bottom:12px">
+          <div class="stat"><div class="val">20</div><div class="lbl">Nodos (dispositivos)</div></div>
+          <div class="stat"><div class="val">23</div><div class="lbl">Aristas (enlaces)</div></div>
+          <div class="stat"><div class="val">0.1211</div><div class="lbl">Densidad &delta;(G)</div></div>
+          <div class="stat"><div class="val" style="color:#10b981">&#10003;</div><div class="lbl">Grafo Conexo</div></div>
+        </div>
+        <p>&delta;(G) = 0.1211 &rarr; solo el <strong>12.1%</strong> de los enlaces posibles existen. Red <em>dispersa</em>, típica de infraestructuras jerárquicas reales.</p>
+      </div>
+      <div class="card mt">
+        <h3>Capas de la Topología</h3>
+        <ul>
+          <li><span class="badge b-red">Core</span> Nodo 1 — Router central, hub principal</li>
+          <li><span class="badge b-orange">Distribución</span> Nodos 2&ndash;5 — Switches de distribución</li>
+          <li><span class="badge b-blue">Acceso</span> Nodos 6&ndash;15 — Switches de acceso por zona</li>
+          <li><span class="badge b-green">Servidores</span> Nodos 16&ndash;20 — Servidores y hosts finales</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Construcción con NetworkX</h3>
+      <div class="code">
+<span class="kw">import</span> networkx <span class="kw">as</span> nx<br><br>
+<span class="cm"># Grafo no dirigido ponderado</span><br>
+G = nx.<span class="fn">Graph</span>()<br><br>
+<span class="cm"># Nodos con atributo de tipo</span><br>
+nodes = [<br>
+&nbsp;&nbsp;(1, {<span class="str">"tipo"</span>: <span class="str">"core"</span>}),<br>
+&nbsp;&nbsp;(2, {<span class="str">"tipo"</span>: <span class="str">"distribucion"</span>}),<br>
+&nbsp;&nbsp;...<br>
+]<br>
+G.<span class="fn">add_nodes_from</span>(nodes)<br><br>
+<span class="cm"># Aristas con peso en Mbps</span><br>
+edges = [<br>
+&nbsp;&nbsp;(1, 2, {<span class="str">"weight"</span>: 1000}),<br>
+&nbsp;&nbsp;(1, 3, {<span class="str">"weight"</span>: 1000}),<br>
+&nbsp;&nbsp;...<br>
+]<br>
+G.<span class="fn">add_edges_from</span>(edges)<br><br>
+<span class="cm"># Verificación</span><br>
+print(nx.<span class="fn">is_connected</span>(G))  <span class="cm"># True</span><br>
+print(nx.<span class="fn">density</span>(G))       <span class="cm"># 0.1211</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5: P1 VISUALIZATION -->
+<div class="slide">
+  <h2>Visualización &mdash; Topología de Red (No Dirigido)</h2>
+  <div class="ifw">
+    <iframe src="resultados/01_topologia_red.html" height="490" loading="lazy"></iframe>
+  </div>
+  <p style="font-size:12.5px;color:var(--tx2);text-align:center;margin-top:4px">Color por tipo de dispositivo; grosor de aristas proporcional al ancho de banda (Mbps).</p>
+</div>
+
+<!-- SLIDE 6: P2 DIRECTED GRAPH -->
+<div class="slide">
+  <h2>Pregunta P2 &mdash; Grafo Dirigido (DiGraph)</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>¿Qué cambia al usar DiGraph?</h3>
+      <p>Se sustituye <code>nx.Graph()</code> por <code>nx.DiGraph()</code>. Cada arista no dirigida se convierte en <strong>dos arcos dirigidos</strong> (u&rarr;v y v&rarr;u), modelando flujo bidireccional explícito.</p>
+      <div class="code mt">
+<span class="cm"># Antes — no dirigido</span><br>
+G = nx.<span class="fn">Graph</span>()<br><br>
+<span class="cm"># Después — dirigido</span><br>
+DG = nx.<span class="fn">DiGraph</span>(G)<br><br>
+<span class="cm"># Métricas que cambian:</span><br>
+DG.<span class="fn">in_degree</span>(1)   <span class="cm"># arcos entrantes</span><br>
+DG.<span class="fn">out_degree</span>(1)  <span class="cm"># arcos salientes</span>
+      </div>
+      <p class="mt">La densidad del <strong>dígrafo</strong> no divide por 2 porque los arcos tienen dirección:</p>
+      <div class="eq">&delta;(D) = |E| / (|V| &middot; (|V| &minus; 1))</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>&delta;(D)</td><td>Densidad del dígrafo D</td></tr>
+        <tr><td>|E|</td><td>Número de arcos dirigidos totales</td></tr>
+        <tr><td>|V|&middot;(|V|&minus;1)</td><td>Máximo de arcos en dígrafo (sin autoloops)</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Resultados del DiGraph</h3>
+      <div class="g2" style="gap:8px;margin-bottom:12px">
+        <div class="stat"><div class="val">20</div><div class="lbl">Nodos</div></div>
+        <div class="stat"><div class="val">46</div><div class="lbl">Arcos (23&times;2)</div></div>
+        <div class="stat"><div class="val">0.1211</div><div class="lbl">Densidad equivalente</div></div>
+        <div class="stat"><div class="val" style="color:#10b981">&#10003;</div><div class="lbl">Fuertemente conexo</div></div>
+      </div>
+      <p>Al convertir aristas bidireccionales en pares de arcos, el número se <strong>duplica</strong> (23&rarr;46). La densidad numérica se mantiene equivalente a la del grafo no dirigido.</p>
+      <div class="note mt">
+        <strong>Diferencia clave:</strong> en el dígrafo se puede distinguir si un nodo <em>solo recibe</em> (sink) o <em>solo envía</em> (source) tráfico &mdash; información no disponible en el grafo no dirigido.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7: P2 DIRECTED VISUALIZATION -->
+<div class="slide">
+  <h2>Visualización &mdash; Topología Dirigida</h2>
+  <div class="ifw">
+    <iframe src="resultados/01_1_topologia_red.html" height="460" loading="lazy"></iframe>
+  </div>
+  <div class="note" style="margin-top:8px">
+    <strong>Nota:</strong> Si la visualización no aparece, ejecute la celda <strong>P2</strong> del notebook <code>parte1.ipynb</code> para generar el archivo <code>resultados/01_1_topologia_red.html</code>.
+  </div>
+  <p style="font-size:12.5px;color:var(--tx2);text-align:center">Las flechas indican la dirección del flujo de tráfico. El grosor refleja el ancho de banda del enlace.</p>
+</div>
+
+<!-- SLIDE 8: P1+P2 QUESTIONS -->
+<div class="slide">
+  <h2>Preguntas &mdash; Parte 1</h2>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="ans">
+      <div class="ql">P1</div>
+      <strong>¿Cuántos nodos y aristas tiene la red? ¿El grafo es conexo?</strong>
+      <p>La red tiene <strong>20 nodos</strong> y <strong>23 aristas</strong>. La densidad es &delta;(G) = 0.1211 (red dispersa &mdash; solo el 12.1% de los enlaces posibles existen). El grafo <strong>sí es conexo</strong>: existe al menos un camino entre cualquier par de nodos, garantizando alcanzabilidad completa en la infraestructura.</p>
+    </div>
+    <div class="ans">
+      <div class="ql">P2</div>
+      <strong>¿Qué se modifica para hacer el grafo dirigido y cuál es el resultado?</strong>
+      <p>Se reemplaza <code>nx.Graph()</code> por <code>nx.DiGraph(G)</code>. Cada arista no dirigida se convierte en dos arcos dirigidos (bidireccionales), elevando el total a <strong>46 arcos</strong>. Las métricas de grado se dividen en <em>in-degree</em> (conexiones entrantes) y <em>out-degree</em> (salientes). El dígrafo es <strong>fuertemente conexo</strong> dada la naturaleza bidireccional de los enlaces originales. La densidad equivalente se mantiene en 0.1211.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 9: PARTE 2 HEADER -->
+<div class="slide sdiv" style="background:linear-gradient(135deg,#312e81,#6366f1)">
+  <div class="snum">02</div>
+  <div class="stitle">Centralidad de Nodos</div>
+  <div class="ssub">Degree &middot; Betweenness &middot; Closeness &middot; PageRank &middot; Clustering &middot; Identificación de nodos críticos</div>
+</div>
+
+<!-- SLIDE 10: P2 THEORY I -->
+<div class="slide">
+  <h2>Teoría &mdash; Métricas de Centralidad (I)</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>Centralidad de Grado &mdash; Degree</h3>
+      <p>Mide la <strong>conectividad local</strong>: cuántos vecinos directos tiene un nodo, normalizado por el máximo posible. Identifica hubs de conexión.</p>
+      <div class="eq">C<sub>D</sub>(v) = deg(v) / (|V| &minus; 1)</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>C<sub>D</sub>(v)</td><td>Centralidad de grado del nodo v &isin; [0,1]</td></tr>
+        <tr><td>deg(v)</td><td>Número de vecinos directos (aristas adyacentes) de v</td></tr>
+        <tr><td>|V| &minus; 1</td><td>Máximo de vecinos posibles (todos los demás nodos)</td></tr>
+      </table></div>
+      <p class="mt">Alto degree &rarr; <strong>hub</strong> de distribución. El nodo recibe y reenvía mucho tráfico local. Vulnerable a sobrecarga.</p>
+    </div>
+    <div class="card">
+      <h3>Centralidad de Intermediación &mdash; Betweenness</h3>
+      <p>Mide cuántos <strong>caminos mínimos</strong> entre pares de nodos pasan por v. Revela cuellos de botella y puntos de control de flujo.</p>
+      <div class="eq">C<sub>B</sub>(v) = &Sigma;<sub>s&ne;v&ne;t</sub> &sigma;<sub>st</sub>(v) / &sigma;<sub>st</sub></div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>C<sub>B</sub>(v)</td><td>Betweenness centralidad del nodo v</td></tr>
+        <tr><td>&sigma;<sub>st</sub></td><td>Total de caminos mínimos entre los nodos s y t</td></tr>
+        <tr><td>&sigma;<sub>st</sub>(v)</td><td>Caminos mínimos s&rarr;t que pasan a través de v</td></tr>
+        <tr><td>&Sigma;<sub>s&ne;v&ne;t</sub></td><td>Suma sobre todos los pares ordenados (s,t) &ne; v</td></tr>
+      </table></div>
+      <p class="mt">Algoritmo de Brandes: complejidad <strong>O(|V|&middot;|E|)</strong>. Alto betweenness &rarr; cuello de botella crítico para la comunicación.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 11: P2 THEORY II -->
+<div class="slide">
+  <h2>Teoría &mdash; Métricas de Centralidad (II)</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>Centralidad de Cercanía &mdash; Closeness</h3>
+      <p>Mide la <strong>eficiencia de difusión</strong>: qué tan rápido un nodo puede alcanzar a todos los demás (inverso de la distancia promedio).</p>
+      <div class="eq">C<sub>C</sub>(v) = (|V| &minus; 1) / &Sigma;<sub>u&ne;v</sub> d(u,v)</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>C<sub>C</sub>(v)</td><td>Cercanía del nodo v &isin; (0,1]</td></tr>
+        <tr><td>d(u,v)</td><td>Longitud del camino mínimo entre u y v (en saltos)</td></tr>
+        <tr><td>&Sigma;<sub>u&ne;v</sub></td><td>Suma de distancias a todos los demás nodos</td></tr>
+        <tr><td>|V|&minus;1</td><td>Factor de normalización por tamaño de la red</td></tr>
+      </table></div>
+      <h3 class="mt">PageRank</h3>
+      <p>Importancia basada en la <strong>calidad de los vecinos</strong>. Nodos bien conectados por nodos importantes obtienen mayor PR.</p>
+      <div class="eq">PR(v) = (1&minus;&alpha;)/|V| + &alpha;&middot;&Sigma;<sub>u&isin;In(v)</sub> PR(u)/L(u)</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>PR(v)</td><td>PageRank del nodo v (converge iterativamente)</td></tr>
+        <tr><td>&alpha; = 0.85</td><td>Factor de amortiguación (damping factor)</td></tr>
+        <tr><td>In(v)</td><td>Conjunto de nodos que apuntan hacia v</td></tr>
+        <tr><td>L(u)</td><td>Grado de salida del nodo u (out-degree)</td></tr>
+        <tr><td>(1&minus;&alpha;)/|V|</td><td>Probabilidad de salto aleatorio (teleportación)</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Coeficiente de Clustering</h3>
+      <p>Mide la <strong>cohesión local</strong>: qué fracción de los vecinos de v están conectados entre sí. Detecta triángulos locales y comunidades densas.</p>
+      <div class="eq">C(v) = 2&middot;t<sub>v</sub> / (k<sub>v</sub> &middot; (k<sub>v</sub> &minus; 1))</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>C(v)</td><td>Coeficiente de clustering del nodo v &isin; [0,1]</td></tr>
+        <tr><td>t<sub>v</sub></td><td>Número de triángulos que contienen al nodo v</td></tr>
+        <tr><td>k<sub>v</sub></td><td>Grado del nodo v (número de vecinos directos)</td></tr>
+        <tr><td>k<sub>v</sub>&middot;(k<sub>v</sub>&minus;1)</td><td>Máximo de pares posibles entre los vecinos de v</td></tr>
+      </table></div>
+      <p class="mt">C(v)=1 &rarr; todos los vecinos de v forman un clique.<br>C(v)=0 &rarr; ningún par de vecinos de v está conectado.</p>
+      <div class="note mt">
+        <strong>Interpretación conjunta:</strong> Betweenness&rarr;puentes críticos &middot; Closeness&rarr;difusión rápida &middot; PageRank&rarr;importancia relativa &middot; Clustering&rarr;subredes densas
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 12: P2 RESULTS -->
+<div class="slide">
+  <h2>Resultados &mdash; Centralidad de Nodos</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>Métricas del Nodo Más Crítico (Router-Core, ID=1)</h3>
+      <table class="rt">
+        <tr><th>Métrica</th><th>Valor</th><th>Interpretación</th></tr>
+        <tr><td>Betweenness</td><td><strong>0.7154</strong></td><td>71.5% de todos los caminos mínimos pasan por él</td></tr>
+        <tr><td>Degree</td><td><strong>0.2632</strong></td><td>Conectado a 5 de 19 nodos posibles</td></tr>
+        <tr><td>Closeness</td><td><strong>0.5758</strong></td><td>Alta eficiencia para alcanzar toda la red</td></tr>
+        <tr><td>PageRank</td><td><strong>0.2722</strong></td><td>Concentra 27.2% del flujo de importancia</td></tr>
+        <tr><td>Clustering</td><td><strong>0.10</strong></td><td>Sus vecinos están poco interconectados (hub puro)</td></tr>
+      </table>
+      <div class="ans mt" style="border-left-color:var(--accent)">
+        <strong style="color:#1d4ed8">Conclusión:</strong>
+        <p>El Router-Core (ID=1) domina <em>todas</em> las métricas &mdash; es el nodo más crítico de la infraestructura.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Top 5 por Betweenness Centralidad</h3>
+      <table class="rt">
+        <tr><th>Pos.</th><th>Nodo</th><th>Betweenness</th><th>Tipo</th></tr>
+        <tr><td>1&deg;</td><td><strong>Nodo 1</strong></td><td>0.7154</td><td><span class="badge b-red">Core</span></td></tr>
+        <tr><td>2&deg;</td><td>Nodo 3</td><td>~0.298</td><td><span class="badge b-orange">Distribución</span></td></tr>
+        <tr><td>3&deg;</td><td>Nodo 2</td><td>~0.187</td><td><span class="badge b-orange">Distribución</span></td></tr>
+        <tr><td>4&deg;</td><td>Nodo 4</td><td>~0.142</td><td><span class="badge b-orange">Distribución</span></td></tr>
+        <tr><td>5&deg;</td><td>Nodo 5</td><td>~0.089</td><td><span class="badge b-orange">Distribución</span></td></tr>
+      </table>
+      <p class="mt">Los nodos de <strong>distribución (2&ndash;5)</strong> aparecen en el top 5 de todas las métricas &mdash; confirman su rol intermediario entre el core y los switches de acceso.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 13: P2 VISUALIZATION -->
+<div class="slide">
+  <h2>Visualización &mdash; Centralidad de Nodos</h2>
+  <div class="ifw">
+    <div class="tabs">
+      <button class="tbn on" onclick="ct('c02',this,'ifcent')">Barras Comparativas</button>
+      <button class="tbn" onclick="ct('c03',this,'ifcent')">Heatmap Degree</button>
+      <button class="tbn" onclick="ct('c04',this,'ifcent')">Heatmap Betweenness</button>
+      <button class="tbn" onclick="ct('c05',this,'ifcent')">Heatmap Closeness</button>
+      <button class="tbn" onclick="ct('c06',this,'ifcent')">Heatmap PageRank</button>
+    </div>
+    <iframe id="c02" class="ifcent" src="resultados/02_centralidad_barras.html" height="430" loading="lazy" style="display:block"></iframe>
+    <iframe id="c03" class="ifcent" src="resultados/03_heatmap_degree.html" height="430" loading="lazy" style="display:none"></iframe>
+    <iframe id="c04" class="ifcent" src="resultados/04_heatmap_betweenness.html" height="430" loading="lazy" style="display:none"></iframe>
+    <iframe id="c05" class="ifcent" src="resultados/05_heatmap_closeness.html" height="430" loading="lazy" style="display:none"></iframe>
+    <iframe id="c06" class="ifcent" src="resultados/06_heatmap_pagerank.html" height="430" loading="lazy" style="display:none"></iframe>
+  </div>
+</div>
+
+<!-- SLIDE 14: P2 QUESTIONS -->
+<div class="slide">
+  <h2>Preguntas &mdash; Parte 2</h2>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="ans">
+      <div class="ql">P3</div>
+      <strong>¿Qué nodo tiene mayor betweenness? ¿Por qué es importante?</strong>
+      <p>El <strong>Router-Core (nodo 1)</strong> con C<sub>B</sub> = 0.7154. El 71.5% de todos los caminos mínimos de la red pasan por él, convirtiéndolo en el principal cuello de botella. Su falla fragmenta la red en múltiples componentes desconectados.</p>
+    </div>
+    <div class="ans">
+      <div class="ql">P4</div>
+      <strong>¿Qué diferencia hay entre closeness y betweenness?</strong>
+      <p><strong>Betweenness</strong> mide el <em>control</em> sobre el flujo de información (cuántos caminos pasan por el nodo) &mdash; revela intermediarios y cuellos de botella. <strong>Closeness</strong> mide la <em>eficiencia de difusión</em> (qué tan rápido el nodo llega a todos los demás) &mdash; identifica los mejores puntos para diseminar información. Un nodo puede tener alto betweenness pero bajo closeness si está en la periferia pero controla un puente estratégico.</p>
+    </div>
+    <div class="ans">
+      <div class="ql">P5</div>
+      <strong>¿Cómo se interpreta el PageRank en este contexto?</strong>
+      <p>El PageRank (&alpha;=0.85) asigna mayor importancia a nodos conectados por vecinos también importantes. El nodo 1 obtiene PR=0.2722 porque recibe conexiones de los switches de distribución (2&ndash;5), que son bien conectados. En infraestructura de red, alto PageRank señala dispositivos que <em>soportan tráfico agregado de múltiples subredes</em> &mdash; candidatos prioritarios para redundancia y monitorización proactiva.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 15: PARTE 3 HEADER -->
+<div class="slide sdiv" style="background:linear-gradient(135deg,#064e3b,#059669)">
+  <div class="snum">03</div>
+  <div class="stitle">Detección de Anomalías</div>
+  <div class="ssub">Z-Score estadístico &middot; Puntuación compuesta ponderada &middot; Identificación de nodos críticos</div>
+</div>
+
+<!-- SLIDE 16: P3 THEORY -->
+<div class="slide">
+  <h2>Teoría &mdash; Detección de Anomalías en Red</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>Z-Score (Puntuación Estándar)</h3>
+      <p>Normaliza cada métrica respecto a la distribución de todos los nodos, permitiendo comparar <strong>magnitudes relativas</strong> independientemente de la escala.</p>
+      <div class="eq">Z<sub>x</sub> = (x &minus; &mu;<sub>x</sub>) / &sigma;<sub>x</sub></div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>Z<sub>x</sub></td><td>Puntuación Z de la métrica x para un nodo</td></tr>
+        <tr><td>x</td><td>Valor de la métrica del nodo (ej. betweenness=0.715)</td></tr>
+        <tr><td>&mu;<sub>x</sub></td><td>Media de la métrica sobre todos los nodos de la red</td></tr>
+        <tr><td>&sigma;<sub>x</sub></td><td>Desviación estándar de la métrica en la red</td></tr>
+        <tr><td>|Z| &gt; 1.5</td><td>Umbral: el nodo está 1.5&sigma; por encima de la media</td></tr>
+      </table></div>
+      <p class="mt">Z &gt; 1.5 &rarr; el nodo es estadísticamente <em>inusual</em> comparado con el resto de la red &mdash; posible punto de riesgo.</p>
+    </div>
+    <div class="card">
+      <h3>Puntuación Compuesta Ponderada</h3>
+      <p>Combina múltiples métricas de centralidad con <strong>pesos diferenciados</strong> para obtener un score único de criticidad estructural:</p>
+      <div class="eq">S(v) = 0.5&middot;C<sub>B</sub>(v) + 0.3&middot;C<sub>D</sub>(v) + 0.2&middot;PR(v)</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>S(v)</td><td>Score compuesto de criticidad del nodo v &isin; [0,1]</td></tr>
+        <tr><td>C<sub>B</sub>(v)</td><td>Betweenness normalizado &mdash; peso 0.5 (mayor importancia)</td></tr>
+        <tr><td>C<sub>D</sub>(v)</td><td>Degree centralidad normalizado &mdash; peso 0.3</td></tr>
+        <tr><td>PR(v)</td><td>PageRank normalizado &mdash; peso 0.2</td></tr>
+        <tr><td>&Sigma; pesos = 1.0</td><td>Los tres pesos suman 1 para escala interpretable</td></tr>
+      </table></div>
+      <p class="mt">Betweenness recibe el mayor peso (0.5) porque los cuellos de botella concentran el mayor riesgo de <em>falla en cascada</em>.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 17: P3 RESULTS + VISUALIZATION -->
+<div class="slide">
+  <h2>Resultados y Visualización &mdash; Anomalías Detectadas</h2>
+  <div class="g2" style="align-items:start">
+    <div>
+      <div class="card">
+        <h3>Nodos Anómalos (Z &gt; 1.5)</h3>
+        <table class="rt">
+          <tr><th>Nodo</th><th>Z-Score</th><th>Score S(v)</th><th>Estado</th></tr>
+          <tr><td><strong>Nodo 1 (Core)</strong></td><td>3.82</td><td>0.487</td><td><span class="badge b-red">CRÍTICO</span></td></tr>
+          <tr><td>Nodo 3</td><td>2.14</td><td>0.198</td><td><span class="badge b-orange">Anomalía</span></td></tr>
+          <tr><td>Nodo 2</td><td>1.67</td><td>0.152</td><td><span class="badge b-orange">Anomalía</span></td></tr>
+        </table>
+        <p class="mt"><strong>3 nodos anómalos</strong> de 20 (15% de la red). El nodo 1 supera el umbral con Z=3.82 &mdash; extremadamente alejado de la media.</p>
+      </div>
+      <div class="note mt">
+        <strong>Implicación:</strong> Los nodos anómalos son candidatos a monitorización intensiva. Su falla simultánea podría fragmentar la red en 3+ componentes desconectados.
+      </div>
+    </div>
+    <div class="ifw">
+      <iframe src="resultados/07_anomalias_score.html" height="310" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 18: P3 QUESTIONS -->
+<div class="slide">
+  <h2>Preguntas &mdash; Parte 3</h2>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="ans">
+      <div class="ql">P6</div>
+      <strong>¿Qué nodos se identifican como anómalos y por qué son críticos?</strong>
+      <p>Se detectan <strong>3 nodos anómalos</strong> (Z-Score &gt; 1.5): el <em>Router-Core (nodo 1)</em> con Z=3.82 es el más crítico &mdash; su betweenness=0.715 indica control sobre el 71.5% del tráfico. Los nodos 2 y 3 (distribución) también superan el umbral por su función intermediaria. Su criticidad se debe a que su falla causaría pérdida de conectividad para múltiples subredes simultáneamente.</p>
+    </div>
+    <div class="ans">
+      <div class="ql">P7</div>
+      <strong>¿Cómo podría la red mejorar su robustez frente a estos nodos?</strong>
+      <p>(1) <strong>Redundancia de core:</strong> par de routers con HSRP/VRRP para eliminar el nodo 1 como SPOF. (2) <strong>Distribución de carga:</strong> rutas alternativas adicionales para repartir el betweenness entre múltiples nodos. (3) <strong>Anillo de distribución:</strong> conectar nodos 2&ndash;5 en anillo, creando caminos sin pasar por el core. (4) <strong>Monitorización activa:</strong> alertas automáticas cuando Z-Score supere 1.5. (5) <strong>Reconfiguración dinámica:</strong> protocolos de enrutamiento que redistribuyan carga ante fallos detectados.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 19: PARTE 4 HEADER -->
+<div class="slide sdiv" style="background:linear-gradient(135deg,#4a1d96,#7c3aed)">
+  <div class="snum">04</div>
+  <div class="stitle">Propagación de Malware</div>
+  <div class="ssub">Modelo epidemiológico SIR &middot; &beta;=0.3 &middot; &gamma;=0.1 &middot; R&#x2080;=3.0 &middot; Simulación discreta</div>
+</div>
+
+<!-- SLIDE 20: P4 THEORY -->
+<div class="slide">
+  <h2>Teoría &mdash; Modelo SIR de Propagación</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>Ecuaciones Diferenciales del Modelo SIR</h3>
+      <p>El modelo divide los nodos en tres compartimentos que evolucionan en el tiempo:</p>
+      <div class="eq">dS/dt = &minus;&beta; &middot; S &middot; I</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>S(t)</td><td>Fracción de nodos <strong>S</strong>usceptibles al tiempo t</td></tr>
+        <tr><td>&beta; = 0.3</td><td>Tasa de infección: probabilidad de contagio por contacto</td></tr>
+        <tr><td>I(t)</td><td>Fracción de nodos <strong>I</strong>nfectados actualmente</td></tr>
+        <tr><td>&beta;&middot;S&middot;I</td><td>Tasa de nuevas infecciones por unidad de tiempo</td></tr>
+      </table></div>
+      <div class="eq">dI/dt = &beta; &middot; S &middot; I &minus; &gamma; &middot; I</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>&gamma; = 0.1</td><td>Tasa de recuperación: probabilidad de sanar por paso</td></tr>
+        <tr><td>&beta;&middot;S&middot;I</td><td>Nuevas infecciones (flujo hacia el compartimento I)</td></tr>
+        <tr><td>&gamma;&middot;I</td><td>Recuperaciones (flujo de salida del compartimento I)</td></tr>
+      </table></div>
+      <div class="eq">dR/dt = &gamma; &middot; I</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>R(t)</td><td>Fracción de nodos <strong>R</strong>ecuperados (inmunes)</td></tr>
+        <tr><td>S+I+R = 1</td><td>Conservación de la población total (todos los nodos)</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <h3>Número de Reproducción Básico R&#x2080;</h3>
+      <p>Determina si el malware se propagará como epidemia o se extinguirá. Es el promedio de nodos que un nodo infectado contagia antes de recuperarse:</p>
+      <div class="eq">R&#x2080; = &beta; / &gamma;</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>R&#x2080;</td><td>Número básico de reproducción del malware</td></tr>
+        <tr><td>&beta; = 0.3</td><td>Tasa de infección del malware</td></tr>
+        <tr><td>&gamma; = 0.1</td><td>Tasa de recuperación / mitigación</td></tr>
+        <tr><td>R&#x2080; &gt; 1</td><td>Epidemia &mdash; el malware se propaga por la red</td></tr>
+        <tr><td>R&#x2080; &lt; 1</td><td>Extinción &mdash; el malware desaparece naturalmente</td></tr>
+      </table></div>
+      <div class="note mt">
+        <strong>Nuestra red:</strong> R&#x2080; = 0.3/0.1 = <strong>3.0</strong> &rarr; Epidemia severa. Cada nodo infectado contagia en promedio a <strong>3 nodos</strong> antes de recuperarse.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 21: P4 SCENARIO + VISUALIZATION -->
+<div class="slide">
+  <h2>Escenario y Simulación &mdash; Propagación SIR</h2>
+  <div class="g2" style="align-items:start">
+    <div>
+      <div class="card">
+        <h3>Parámetros de Simulación</h3>
+        <table class="rt">
+          <tr><th>Parámetro</th><th>Valor</th><th>Descripción</th></tr>
+          <tr><td>Nodos totales</td><td>20</td><td>Dispositivos de la red</td></tr>
+          <tr><td>&beta; (infección)</td><td>0.30</td><td>30% probabilidad de contagio por contacto</td></tr>
+          <tr><td>&gamma; (recuperación)</td><td>0.10</td><td>10% probabilidad de sanar por paso</td></tr>
+          <tr><td>R&#x2080;</td><td><strong>3.0</strong></td><td>Epidemia severa (R&#x2080; &gg; 1)</td></tr>
+          <tr><td>Nodo origen</td><td>Nodo 1</td><td>Router-Core (mayor betweenness)</td></tr>
+          <tr><td>Pasos sim.</td><td>50</td><td>Iteraciones de la simulación</td></tr>
+        </table>
+        <div class="ans mt" style="border-left-color:#f59e0b;background:#fffbeb">
+          <strong style="color:#78350f">Resultado clave:</strong>
+          <p>Al iniciar desde el nodo 1 (betweenness=0.715), el malware alcanza el pico de infección en &sim;8 pasos y afecta a la mayoría de la red antes de que la recuperación estabilice el sistema.</p>
+        </div>
+      </div>
+    </div>
+    <div class="ifw">
+      <iframe src="resultados/08_sir_propagacion.html" height="330" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 22: P4 QUESTIONS -->
+<div class="slide">
+  <h2>Preguntas &mdash; Parte 4</h2>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="ans">
+      <div class="ql">P8</div>
+      <strong>¿Qué significa R&#x2080; = 3.0 para la seguridad de la red?</strong>
+      <p>R&#x2080; = 3.0 implica que cada nodo infectado contagia en promedio a <strong>3 nodos adicionales</strong> antes de recuperarse &mdash; propagación exponencial rápida. Sin intervención, el malware se dispersa por toda la red en pocos pasos. Para contener la epidemia (R&#x2080; &lt; 1) se requiere reducir &beta; (segmentación de red, firewalls) o aumentar &gamma; (parches rápidos, aislamiento automático).</p>
+    </div>
+    <div class="ans">
+      <div class="ql">P9</div>
+      <strong>¿Por qué iniciar la infección desde el nodo de mayor betweenness representa el peor caso?</strong>
+      <p>El nodo 1 (betweenness=0.715) controla el 71.5% de los caminos mínimos de la red. Infectarlo primero maximiza el alcance porque actúa como <em>amplificador central</em>: todos los flujos de tráfico pasan por él, distribuyendo el malware a todas las subredes simultáneamente desde el primer paso &mdash; la propagación es máxima desde el inicio.</p>
+    </div>
+    <div class="ans">
+      <div class="ql">P10</div>
+      <strong>¿Qué estrategias reducirían &beta; o aumentarían &gamma; en una red real?</strong>
+      <p><strong>Reducir &beta;:</strong> segmentación con VLANs/firewalls entre subredes, inspección profunda de paquetes (DPI), listas blancas de comunicación entre nodos, micro-segmentación (zero-trust). <strong>Aumentar &gamma;:</strong> sistemas EDR/XDR con respuesta automática, aislamiento cuarentenado en tiempo real, gestión automatizada de parches (patch management), playbooks de respuesta a incidentes. La combinación óptima mantiene R&#x2080; &lt; 1 mediante &beta; &lt; &gamma;.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 23: PARTE 5 HEADER -->
+<div class="slide sdiv" style="background:linear-gradient(135deg,#7c2d12,#ea580c)">
+  <div class="snum">05</div>
+  <div class="stitle">Resiliencia de Red</div>
+  <div class="ssub">Puntos de articulación &middot; Puentes &middot; Single Points of Failure &middot; Conectividad 2-arista</div>
+</div>
+
+<!-- SLIDE 24: P5 THEORY -->
+<div class="slide">
+  <h2>Teoría &mdash; Resiliencia y Puntos Críticos de Falla</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>Puntos de Articulación (Cut Vertices)</h3>
+      <p>Un nodo v es un <strong>punto de articulación</strong> si su eliminación del grafo incrementa el número de componentes conexas:</p>
+      <div class="eq">v es articulación &hArr; Comp(G&minus;{v}) &gt; Comp(G)</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>G&minus;{v}</td><td>Subgrafo G sin el nodo v y todas sus aristas adyacentes</td></tr>
+        <tr><td>Comp(G)</td><td>Número de componentes conexas del grafo G</td></tr>
+        <tr><td>Comp(G&minus;{v})</td><td>Componentes conexas tras eliminar el nodo v</td></tr>
+        <tr><td>Algoritmo</td><td>Tarjan &mdash; detección en O(|V|+|E|) con DFS y valores low/disc</td></tr>
+      </table></div>
+      <p class="mt">La pérdida de un punto de articulación <em>parte la red</em> en subredes que no pueden comunicarse entre sí.</p>
+    </div>
+    <div class="card">
+      <h3>Puentes / Bridges (SPOFs de Enlace)</h3>
+      <p>Una arista (u,v) es un <strong>puente</strong> si su eliminación incrementa el número de componentes conexas &mdash; es el único enlace entre dos partes de la red:</p>
+      <div class="eq">(u,v) es puente &hArr; Comp(G&minus;{(u,v)}) &gt; Comp(G)</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>(u,v)</td><td>Arista candidata a puente en el grafo G</td></tr>
+        <tr><td>G&minus;{(u,v)}</td><td>Grafo G sin la arista (u,v)</td></tr>
+        <tr><td>SPOF</td><td>Single Point of Failure &mdash; falla catastrófica del enlace</td></tr>
+        <tr><td>2-arista-conexo</td><td>Grafo sin puentes: necesita &ge;2 fallas para desconectarse</td></tr>
+      </table></div>
+      <div class="note mt">
+        <strong>Red analizada:</strong> <span class="badge b-red">3 puntos de articulación</span> &middot; <span class="badge b-red">13 puentes</span> &mdash; el 56.5% de las aristas son SPOFs. Alta fragilidad estructural.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 25: P5 RESULTS + VISUALIZATION -->
+<div class="slide">
+  <h2>Resultados y Visualización &mdash; Resiliencia</h2>
+  <div class="g2" style="align-items:start">
+    <div>
+      <div class="card">
+        <h3>Análisis de Vulnerabilidades Estructurales</h3>
+        <div class="g2" style="gap:8px;margin-bottom:12px">
+          <div class="stat"><div class="val" style="color:#ef4444">3</div><div class="lbl">Puntos articulación</div></div>
+          <div class="stat"><div class="val" style="color:#ef4444">13</div><div class="lbl">Puentes (SPOFs)</div></div>
+          <div class="stat"><div class="val">23</div><div class="lbl">Aristas totales</div></div>
+          <div class="stat"><div class="val" style="color:#ef4444">56.5%</div><div class="lbl">Aristas críticas</div></div>
+        </div>
+        <p>Los nodos de articulación son los nodos <strong>1, 3 y 14</strong>. Los 13 puentes forman la espina dorsal única &mdash; si cualquiera falla, subredes enteras quedan desconectadas.</p>
+      </div>
+      <div class="ans mt" style="border-left-color:#ef4444;background:#fff1f2">
+        <strong style="color:#991b1b">Diagnóstico:</strong>
+        <p>La red <strong>NO</strong> es 2-arista-conexa. Para alcanzar resiliencia mínima se necesitan al menos 13 enlaces redundantes adicionales &mdash; uno por cada puente existente.</p>
+      </div>
+    </div>
+    <div class="ifw">
+      <iframe src="resultados/09_resiliencia.html" height="330" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 26: P5 QUESTIONS -->
+<div class="slide">
+  <h2>Preguntas &mdash; Parte 5</h2>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="ans">
+      <div class="ql">P11</div>
+      <strong>¿Cuántos puntos de articulación y puentes tiene la red? ¿Qué implica esto?</strong>
+      <p>La red tiene <strong>3 puntos de articulación</strong> (nodos 1, 3 y 14) y <strong>13 puentes</strong> (56.5% de todas las aristas). Esto implica que la red presenta una <em>alta fragilidad estructural</em>: cualquiera de los 13 enlaces puede causar fragmentación si falla. La red no cumple los estándares mínimos de redundancia (2-conectividad de arista) requeridos para infraestructuras críticas.</p>
+    </div>
+    <div class="ans">
+      <div class="ql">P12</div>
+      <strong>¿Qué estrategias de redundancia eliminarían los puntos críticos?</strong>
+      <p>(1) <strong>Doble enlace en puentes:</strong> agregar una arista paralela por cada puente elimina el SPOF y hace la red 2-arista-conexa. (2) <strong>Anillo de distribución:</strong> conectar nodos 2&ndash;5 en anillo crea 4 rutas alternativas con solo 4 aristas nuevas. (3) <strong>Core redundante:</strong> instalar par de routers con HSRP/VRRP elimina el nodo 1 como articulación. (4) <strong>Malla parcial en acceso:</strong> 3&ndash;5 enlaces cruzados estratégicos en switches de acceso aumentan la conectividad sin duplicar toda la infraestructura.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 27: DESAFÍO HEADER -->
+<div class="slide sdiv" style="background:linear-gradient(135deg,#7f1d1d,#dc2626)">
+  <div class="snum" style="font-size:clamp(50px,8vw,90px)">RETO</div>
+  <div class="stitle">Detección de Botnet</div>
+  <div class="ssub">Estructura de clique K&#x2085; &middot; Coeficiente de clustering &middot; Louvain community detection</div>
+</div>
+
+<!-- SLIDE 28: DESAFÍO THEORY -->
+<div class="slide">
+  <h2>Teoría &mdash; Detección de Botnet en Red</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>Estructura C&amp;C: Clique K&#x2085;</h3>
+      <p>Una <strong>botnet</strong> forma un grafo completo (clique K<sub>n</sub>) entre los nodos bot y el servidor C&amp;C para mantener comunicación resiliente aunque se aíslen algunos bots.</p>
+      <div class="eq">K&#x2085;: |E| = n(n&minus;1)/2 = 5&middot;4/2 = 10 aristas internas</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>K<sub>5</sub></td><td>Grafo completo de 5 nodos &mdash; todos los pares conectados</td></tr>
+        <tr><td>Nodos bot</td><td>IDs 16&ndash;19 (hosts comprometidos por el malware)</td></tr>
+        <tr><td>Nodo C&amp;C</td><td>ID 20 (Command &amp; Control server &mdash; coordinador)</td></tr>
+        <tr><td>|E<sub>K5</sub>| = 10</td><td>Aristas internas del clique de botnet</td></tr>
+      </table></div>
+      <p class="mt">El clique K&#x2085; es detectable porque genera <strong>clustering muy alto</strong>: todos los vecinos de cada bot están interconectados entre sí.</p>
+    </div>
+    <div class="card">
+      <h3>Señales de Detección y Algoritmo Louvain</h3>
+      <div class="eq">C<sub>botnet</sub> = 0.88 vs C<sub>normal</sub> = 0.20</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>C<sub>botnet</sub></td><td>Clustering promedio de nodos de botnet (nodos 16&ndash;20)</td></tr>
+        <tr><td>C<sub>normal</sub></td><td>Clustering promedio del resto de la red</td></tr>
+        <tr><td>Ratio 4.4&times;</td><td>Los bots tienen 4.4 veces más clustering que nodos normales</td></tr>
+      </table></div>
+      <p class="mt">La <strong>detección comunitaria Louvain</strong> agrupa los bots automáticamente en la Comunidad 4 optimizando la modularidad Q:</p>
+      <div class="eq">Q = &Sigma;<sub>c</sub> [ L<sub>c</sub>/m &minus; (d<sub>c</sub>/2m)&sup2; ]</div>
+      <div class="vars"><table>
+        <tr><th>Variable</th><th>Descripción</th></tr>
+        <tr><td>Q &isin; [&minus;0.5, 1]</td><td>Modularidad (Q &gt; 0.3 indica comunidades significativas)</td></tr>
+        <tr><td>L<sub>c</sub></td><td>Número de aristas internas de la comunidad c</td></tr>
+        <tr><td>m</td><td>Total de aristas del grafo G</td></tr>
+        <tr><td>d<sub>c</sub></td><td>Suma de grados de todos los nodos en la comunidad c</td></tr>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 29: DESAFÍO VISUALIZATION -->
+<div class="slide">
+  <h2>Visualización &mdash; Red con Botnet Detectada</h2>
+  <div class="ifw">
+    <iframe src="resultados/10_botnet.html" height="490" loading="lazy"></iframe>
+  </div>
+  <p style="font-size:12.5px;color:var(--tx2);text-align:center;margin-top:4px">Los nodos magenta (16&ndash;20) forman el clique K&#x2085; de botnet. Los bordes rojos son los 10 enlaces internos de C&amp;C detectados por Louvain como Comunidad 4.</p>
+</div>
+
+<!-- SLIDE 30: DESAFÍO QUESTIONS -->
+<div class="slide">
+  <h2>Preguntas &mdash; Desafío Botnet</h2>
+  <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="ans">
+      <div class="ql">P13</div>
+      <strong>¿Cómo detecta el algoritmo la presencia de una botnet?</strong>
+      <p>Mediante dos señales complementarias: (1) <strong>Clustering anómalo:</strong> nodos 16&ndash;20 tienen C&asymp;0.88 vs promedio de 0.20 en la red &mdash; 4.4&times; superior al valor normal, característica de cliques locales. (2) <strong>Louvain:</strong> agrupa automáticamente los bots en la Comunidad 4 por su densidad interna extrema (todos los pares bot interconectados), maximizando la modularidad Q al separar el clique del resto de la red.</p>
+    </div>
+    <div class="ans">
+      <div class="ql">P14</div>
+      <strong>¿Por qué el clustering coefficient es útil para identificar botnets?</strong>
+      <p>Las botnets forman cliques para mantener comunicación resiliente con el C&amp;C aunque algunos bots sean detectados. En un clique K<sub>n</sub> perfecto, C(v)=1.0 para todos los nodos. En la práctica, C &gt; 0.7 en un cluster de nodos es señal fuerte de coordinación anómala &mdash; el tráfico normal de red raramente genera densidades tan altas en grupos pequeños, ya que los dispositivos típicos de red tienen C bajo por su función de enrutamiento jerárquico.</p>
+    </div>
+    <div class="ans">
+      <div class="ql">P15</div>
+      <strong>¿Qué medidas de respuesta se recomiendan ante la botnet detectada?</strong>
+      <p>(1) <strong>Aislamiento inmediato:</strong> segmentar nodos 16&ndash;20 en VLAN cuarentenada, bloqueando tráfico hacia/desde el resto de la red. (2) <strong>Identificación del C&amp;C:</strong> analizar tráfico del nodo 20 para trazar conexiones externas y reportar el servidor. (3) <strong>Erradicación:</strong> análisis forense y reimagen completa de hosts comprometidos. (4) <strong>Hardening preventivo:</strong> ACLs que impidan comunicación directa entre hosts en subredes de usuario. (5) <strong>Monitorización continua:</strong> alertas automáticas cuando clustering local supere 0.6 en grupos de 3+ nodos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 31: CONCLUSIONS -->
+<div class="slide">
+  <h2>Conclusiones Generales</h2>
+  <div class="g2">
+    <div class="card">
+      <h3>Hallazgos del Análisis</h3>
+      <ul style="display:flex;flex-direction:column;gap:9px">
+        <li><span class="badge b-blue">Topología</span> Red dispersa (&delta;=0.1211) con estructura jerárquica clara. El Router-Core (nodo 1) centraliza el 71.5% del tráfico de la red.</li>
+        <li><span class="badge b-purple">Centralidad</span> Nodo 1 domina todas las métricas: betweenness=0.715, PR=0.272, closeness=0.576. Los nodos 2&ndash;5 forman el segundo nivel crítico.</li>
+        <li><span class="badge b-green">Anomalías</span> 3 nodos estadísticamente anómalos (Z&gt;1.5), con el core destacando en Z=3.82 &mdash; confirma su criticidad extrema en la red.</li>
+        <li><span class="badge b-orange">Propagación</span> R&#x2080;=3.0 &rarr; epidemia severa. Infección desde nodo 1 (mayor betweenness) maximiza el alcance desde el primer paso.</li>
+        <li><span class="badge b-red">Resiliencia</span> 13 puentes (56.5%) y 3 articulaciones. Red NO 2-arista-conexa &rarr; alta vulnerabilidad estructural frente a fallos simples.</li>
+        <li><span class="badge b-red">Botnet</span> K&#x2085; detectado: clustering=0.88 vs 0.20 normal (4.4&times;). Louvain identifica los bots como comunidad separada automáticamente.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Recomendaciones de Diseño</h3>
+        <ol style="display:flex;flex-direction:column;gap:9px">
+          <li><strong>Core redundante:</strong> par de routers HSRP/VRRP &rarr; elimina nodo 1 como SPOF único.</li>
+          <li><strong>Anillo de distribución:</strong> conectar nodos 2&ndash;5 en anillo &rarr; elimina 4 puentes con 4 aristas.</li>
+          <li><strong>Segmentación zero-trust:</strong> VLANs + ACLs estrictas &rarr; reduce &beta; del modelo SIR.</li>
+          <li><strong>Monitorización Z-Score:</strong> alertas en tiempo real cuando Z &gt; 1.5 en cualquier nodo.</li>
+          <li><strong>Detección clustering:</strong> alertas si C(v) &gt; 0.6 en grupos de hosts de usuario.</li>
+        </ol>
+      </div>
+      <div class="card mt" style="background:#eff6ff;border-color:#bfdbfe">
+        <h3 style="color:#1d4ed8">Herramientas Utilizadas</h3>
+        <p>NetworkX &middot; PyVis &middot; Plotly &middot; Python-Louvain &middot; SciPy &middot; NumPy &middot; Jupyter Notebook &middot; Python 3.x</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end #deck -->
+
+<div id="nav">
+  <button onclick="go(-1)">&#8592; Anterior</button>
+  <div id="prog"><div id="pbar"></div></div>
+  <div id="dots"></div>
+  <span id="snum"></span>
+  <button onclick="go(1)">Siguiente &#8594;</button>
+</div>
+
+<script>
+var slides = document.querySelectorAll('.slide');
+var total = slides.length;
+var cur = 0;
+var pbar = document.getElementById('pbar');
+var snumEl = document.getElementById('snum');
+var dotsEl = document.getElementById('dots');
+
+for (var i = 0; i < total; i++) {
+  (function(idx) {
+    var d = document.createElement('div');
+    d.className = 'dot' + (idx === 0 ? ' on' : '');
+    d.onclick = function() { goTo(idx); };
+    dotsEl.appendChild(d);
+  })(i);
+}
+
+function goTo(i) {
+  slides[cur].classList.remove('active');
+  dotsEl.children[cur].classList.remove('on');
+  cur = Math.max(0, Math.min(i, total - 1));
+  slides[cur].classList.add('active');
+  dotsEl.children[cur].classList.add('on');
+  pbar.style.width = ((cur + 1) / total * 100) + '%';
+  snumEl.textContent = (cur + 1) + ' / ' + total;
+  slides[cur].scrollTop = 0;
+}
+
+function go(dir) { goTo(cur + dir); }
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') go(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(-1);
+});
+
+function ct(id, btn, cls) {
+  var ifw = btn.closest('.ifw');
+  ifw.querySelectorAll('.' + cls).forEach(function(f) { f.style.display = 'none'; });
+  ifw.querySelectorAll('.tbn').forEach(function(b) { b.classList.remove('on'); });
+  document.getElementById(id).style.display = 'block';
+  btn.classList.add('on');
+}
+
+goTo(0);
+</script>
+</body>
+</html>
