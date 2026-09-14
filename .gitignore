@@ -25,3 +25,10 @@ __MACOSX/
 # Datasets crudos grandes descargados para proyectos de curso — no versionar
 # (quedan solo locales; regenerar/descargar según el README de cada proyecto)
 M5 Redes Complejas/iot_23_datasets_small/
+M2 Procesos Estocasticos/e-mails/Jupiter_proyectos/03_IntroPandas/home/data/rideshare_2022*.csv
+M5 Redes Complejas/louvain sombra digital/Network_dataset_22.csv
+Varios/Miscelaneos/poblacionCSV.csv
+Varios/Miscelaneos/trabajo_final_IA.xlsx
+M4 Ciencia de Datos/census*.csv
+M4 Ciencia de Datos/Household_Power_Cleaned.*
+M4 Ciencia de Datos/household_power_consumption(*)/
