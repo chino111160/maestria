@@ -25,3 +25,9 @@ __MACOSX/
 # Datasets crudos grandes descargados para proyectos de curso — no versionar
 # (quedan solo locales; regenerar/descargar según el README de cada proyecto)
 M5 Redes Complejas/iot_23_datasets_small/
+
+# Estado local de la ventana de Obsidian (layout de paneles, filtros del
+# graph view) — cambia en cada sesión, no aporta nada versionado
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/graph.json
