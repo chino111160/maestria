@@ -4,7 +4,7 @@ Este archivo es el **esquema** (schema) del patrón LLM Wiki de Karpathy aplicad
 
 ## Quién es el usuario
 
-Efraín Alvarado. Ingeniero Eléctrico de profesión, con una Maestría en Sistemas de Información Gerencial (ESPOL) ya terminada. Cursa esta segunda maestría (Cohorte IV) enfocado en **llevar automatización de sistemas eléctricos, electrónicos, informáticos y robóticos hacia la IA** — no busca ser investigador de IA pura, busca aplicarla a control, instrumentación, sistemas embebidos y procesos industriales. Su proyecto de tesis (gemelo digital / control de tráfico en Cuenca) es el caso de uso central donde convergen varios módulos.
+Efraín Alvarado. Ingeniero Eléctrico de profesión, con una Maestría en Sistemas de Información Gerencial (ESPOL) ya terminada. Cursa esta segunda maestría (Cohorte IV) enfocado en **llevar automatización de sistemas eléctricos, electrónicos, informáticos y robóticos hacia la IA** — no busca ser investigador de IA pura, busca aplicarla a control, instrumentación, sistemas embebidos y procesos industriales. Su proyecto de tesis, **SynchroCity**, es el caso de uso central donde convergen varios módulos: una **sombra digital** (SD, sincronización unidireccional físico→virtual, no un gemelo digital bidireccional) de tráfico urbano en Cuenca para evaluar algoritmos de Control Semafórico Adaptativo, con fusión bayesiana de datos heterogéneos (visión por computadora, APIs externas, históricos municipales). El framing de "gemelo digital" fue la formulación inicial del proyecto (borrador de junio 2026); el protocolo formal (julio 2026) lo redefine explícitamente como sombra digital — ver [`wiki/tesis/protocolo.md`](wiki/tesis/protocolo.md) y [`wiki/tesis/bitacora.md`](wiki/tesis/bitacora.md) para la evolución.
 
 Al sintetizar contenido, prioriza siempre la pregunta: **¿cómo conecta esto con automatización + IA?** — un concepto de M4 (Ciencia de Datos) es más valioso en este wiki si se enlaza con dónde se puede aplicar en M6/M7/M8 (electrónica, modelado, informática industrial) o en la tesis, y no solo como teoría aislada.
 
@@ -26,7 +26,7 @@ wiki/
   conceptos/              — páginas transversales de conceptos técnicos (p.ej. "filtro-de-kalman.md", "clustering.md") que pueden originarse en un módulo pero aplicar a varios
   entidades/               — profesores, herramientas/software, datasets, proyectos de curso, papers clave citados más de una vez
   sintesis/                — páginas de síntesis propia: comparaciones, conexiones entre módulos, ideas para la tesis o para proyectos de automatización+IA que nacen de una pregunta del usuario
-  tesis/                    — hub reforzado del proyecto de tesis (gemelo digital / control de tráfico, Cuenca): protocolo, estado del arte, cronograma, gaps, bitácora de avance
+  tesis/                    — hub reforzado del proyecto de tesis (SynchroCity — sombra digital de tráfico para control semafórico adaptativo, Cuenca): protocolo, estado del arte, cronograma, gaps, bitácora de avance
   estudio/                  — acompañante de estudio activo: pendientes.md (prácticas/exámenes por venir) y repaso.md (conceptos marcados para repasar)
 ```
 
@@ -105,12 +105,13 @@ No es un gestor de tareas completo (no reemplaza un TODO app) — es memoria de 
 
 ## Hub reforzado de tesis (`wiki/tesis/`)
 
-El proyecto de tesis (gemelo digital / control de tráfico inteligente, Cuenca) recibe tratamiento de proyecto de investigación activo, no solo de "módulo más":
+El proyecto de tesis — **SynchroCity**, sombra digital de tráfico urbano en Cuenca para evaluación de Control Semafórico Adaptativo (director: Ph.D. Pablo Andrés Barbecho Bautista, mismo profesor de M8) — recibe tratamiento de proyecto de investigación activo, no solo de "módulo más":
 
-- `protocolo.md` — estado del protocolo de tesis (basado en `tesis/Protocolo___CohIV.pdf`, `tesis/MCIE___Protocolo_Jose_Quito.pdf` y el borrador propio).
-- `estado-del-arte.md` — síntesis de los papers en `tesis/` (control de semáforos con IA, gemelos digitales de tráfico, SUMO, emisiones vehiculares, federated learning) con gaps identificados.
-- `cronograma.md` — hitos y fechas (basado en `tesis/cronograma presentacion.pdf`).
-- `bitacora.md` — avance narrado sesión a sesión.
+- `protocolo.md` — protocolo formal de tesis ("Denuncia del Tema de Tesis", firmada 13-jul-2026): pregunta de investigación, objetivos OE1-OE5, metodología en 5 fases, recursos, cronograma, riesgos. Fuente: `tesis/sombra digital/actualizado_v3.pdf` (versión más reciente; también `tesis/Protocolo___CohIV.pdf` y `tesis/MCIE___Protocolo_Jose_Quito.pdf` como referencia de formato).
+- `estado-del-arte.md` — síntesis de los papers en `tesis/` (varios del propio grupo de investigación del director) organizados en los 3 ejes de la revisión PRISMA: visión por computadora vehicular, fusión de datos heterogéneos en ITS, control semafórico adaptativo — con tabla comparativa y gaps identificados.
+- `cronograma.md` — hitos por semestre y riesgos/mitigaciones (basado en la Tabla 2/3 del protocolo y `tesis/cronograma presentacion.pdf`).
+- `bitacora.md` — avance narrado sesión a sesión, incluida la evolución del framing de "Gemelo Digital" (borrador de junio 2026, ver `tesis/tesis-gemelos-digitales-cuenca-master/`) a "Sombra Digital" / SynchroCity (protocolo formal de julio 2026).
+- Los 6 informes de M5 que aplican cada algoritmo del curso (Dijkstra, Floyd-Warshall, Ford-Fulkerson/Edmonds-Karp, K-means, Louvain, Percolación) directamente a un componente de SynchroCity están documentados en `wiki/entidades/synchrocity-algoritmos-m5.md` — es el puente más directo entre coursework y tesis de todo el vault.
 
 Todas estas páginas deben enlazar hacia atrás a los conceptos técnicos relevantes en `conceptos/` (control, aprendizaje por refuerzo, teoría de grafos, series de tiempo, etc.) que vienen de los módulos de coursework — ese es el puente que conecta la maestría con la tesis.
 

@@ -34,7 +34,7 @@ Controlabilidad y observabilidad son duales: la estructura de la prueba (matriz 
 
 ## Por qué importa para control
 
-Solo se puede diseñar un controlador por realimentación de estado (asignación de polos) si el sistema es controlable. Solo se puede construir un observador/estimador de estado (o usar el filtro de Kalman) si el sistema es observable. Estas dos pruebas son el primer chequeo antes de diseñar cualquier lazo de control en espacio de estados — relevante para el ejercicio de control del gemelo digital de tráfico de la tesis.
+Solo se puede diseñar un controlador por realimentación de estado (asignación de polos) si el sistema es controlable. Solo se puede construir un observador/estimador de estado (o usar el filtro de Kalman) si el sistema es observable. Estas dos pruebas son el primer chequeo antes de diseñar cualquier lazo de control en espacio de estados — relevante para el ejercicio de control de la sombra digital de tráfico SynchroCity de la tesis.
 
 ## Fuentes
 

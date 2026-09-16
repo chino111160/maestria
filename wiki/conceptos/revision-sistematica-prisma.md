@@ -46,7 +46,7 @@ Flujo completo con cifras reales:
 
 ## Evaluación asociada: Trabajo Final (40 pts)
 
-Aplicar los pasos de una revisión sistemática al **tema/línea de investigación de tesis del programa MCIE del propio estudiante** — entrega 13-feb-2026, formato `Apellido_Nombre_SI_TF.pdf`. El usuario desarrolló este trabajo sobre **"Modelo IoT para Ciudades Inteligentes aplicado a Cuenca, Ecuador"** — ver [[proyecto-final-iot-ciudades-inteligentes]], que conecta directamente con el enfoque de automatización/IA y potencialmente con la línea de tesis (gemelo digital / tráfico).
+Aplicar los pasos de una revisión sistemática al **tema/línea de investigación de tesis del programa MCIE del propio estudiante** — entrega 13-feb-2026, formato `Apellido_Nombre_SI_TF.pdf`. El usuario desarrolló este trabajo sobre **"Modelo IoT para Ciudades Inteligentes aplicado a Cuenca, Ecuador"** — ver [[proyecto-final-iot-ciudades-inteligentes]], que conecta directamente con el enfoque de automatización/IA y con la línea de tesis (SynchroCity, sombra digital de tráfico).
 
 ## Fuentes
 

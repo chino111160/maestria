@@ -44,4 +44,4 @@ Metodología de investigación científica aplicada a ingeniería: fundamentos, 
 
 ## Conexión con tesis / enfoque IA+automatización
 
-El protocolo PRISMA es directamente reutilizable para la revisión sistemática del estado del arte de la tesis — ver [tesis/estado-del-arte.md](../tesis/estado-del-arte.md). Más fuerte aún: el [[proyecto-final-iot-ciudades-inteligentes|proyecto final]] es casi un estudio de estado del arte ya hecho para la capa de sensado/comunicaciones de un gemelo digital urbano en Cuenca (su plan de despliegue Fase 1 es literalmente el "Corredor del Tranvía").
+El protocolo PRISMA es directamente reutilizable para la revisión sistemática del estado del arte de la tesis — ver [tesis/estado-del-arte.md](../tesis/estado-del-arte.md). Más fuerte aún: el [[proyecto-final-iot-ciudades-inteligentes|proyecto final]] es casi un estudio de estado del arte ya hecho para la capa de sensado/comunicaciones de SynchroCity, la sombra digital de tráfico urbano en Cuenca de la tesis (su plan de despliegue Fase 1 es literalmente el "Corredor del Tranvía").

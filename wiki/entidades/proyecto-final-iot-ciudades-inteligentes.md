@@ -60,7 +60,7 @@ Mercado global de smart cities: US$1.3 billones proyectado para 2027 (energía l
 
 ## Por qué importa para la tesis
 
-Este trabajo es, en la práctica, un **estudio de estado del arte ya hecho** para la infraestructura de sensado/comunicación que necesitaría el gemelo digital de tráfico de la tesis: el "Corredor del Tranvía" de la Fase 1 del plan de despliegue es literalmente infraestructura de movilidad en Cuenca. Reutilizable directamente como parte de [tesis/estado-del-arte.md](../tesis/estado-del-arte.md) — pendiente de que el usuario decida si la tesis final integra esta capa de comunicaciones/DSP o se mantiene centrada en control.
+Este trabajo es, en la práctica, un **estudio de estado del arte ya hecho** para la infraestructura de sensado/comunicación que podría alimentar SynchroCity, la sombra digital de tráfico de la tesis: el "Corredor del Tranvía" de la Fase 1 del plan de despliegue es literalmente infraestructura de movilidad en Cuenca. Reutilizable directamente como parte de [tesis/estado-del-arte.md](../tesis/estado-del-arte.md) — pendiente de que el usuario decida si la tesis final integra esta capa de comunicaciones/DSP más allá de los tres pipelines ya definidos en el protocolo (visión, APIs externas, históricos municipales).
 
 ## Fuentes
 

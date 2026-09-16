@@ -46,4 +46,4 @@ Con esto, **la serie completa de 7 clases de M7 está ingerida** (01–07), junt
 
 ## Conexión con tesis / enfoque IA+automatización
 
-Módulo núcleo: identificación de sistemas y espacio de estados es la base formal para modelar la dinámica de tráfico del gemelo digital de la tesis, y el filtro de Kalman/observadores son técnicas directamente aplicables a estimación de estado en sistemas de control industrial. Ver [tesis/estado-del-arte.md](../tesis/estado-del-arte.md).
+Módulo núcleo: identificación de sistemas y espacio de estados es la base formal para modelar la dinámica de tráfico de SynchroCity (sombra digital de la tesis), y el filtro de Kalman/observadores son técnicas directamente aplicables a estimación de estado en sistemas de control industrial. Ver [tesis/estado-del-arte.md](../tesis/estado-del-arte.md).
