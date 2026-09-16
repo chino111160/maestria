@@ -1,0 +1,114 @@
+---
+tipo: modulo
+tags: [indice]
+fecha_creacion: 2026-09-16
+fecha_actualizacion: 2026-09-16
+estado: activo
+---
+
+# Índice — Segundo cerebro Maestría IEEEC (Cohorte IV)
+
+Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../CLAUDE.md). Bitácora cronológica en [log.md](log.md).
+
+## Módulos
+
+- [M1 — Sistemas de Investigación](modulos/m1-sistemas-investigacion.md) — metodología científica, redacción, revisión sistemática (PRISMA). **Completo** (5 clases + evaluaciones + proyecto final).
+- [M2 — Procesos Estocásticos](modulos/m2-procesos-estocasticos.md) — probabilidad, estadística, Bayes, proyectos de identificación vocal y spam. **Completo.**
+- [M3 — Matemáticas Avanzadas](modulos/m3-matematicas-avanzadas.md) — optimización, PL/simplex, PLEM, no lineal/KKT, metaheurísticas. **Completo.**
+- [M4 — Ciencia de Datos](modulos/m4-ciencia-datos.md) — CRISP-DM, preprocesamiento, árboles/KNN/regresión/clustering, evaluación, Altair AI Studio. **Completo** (17 lecturas + procesos/respuestas RapidMiner entregados).
+- [M5 — Redes Complejas](modulos/m5-redes-complejas.md) — BFS/DFS, Dijkstra/Floyd-Warshall, flujo máximo, Louvain, K-means, percolación; proyecto SynchroCity (tesis) y red IEEE 24-bus. **Completo.**
+- [M6 — Diseño Electrónico y Sistemas Embebidos](modulos/m6-diseno-electronico-sistemas-embebidos.md) — Altium, PCB, esquemáticos jerárquicos, sistemas embebidos ESP32. **Completo** (sílabo, Capítulo 1, serie de 8 ejemplos, práctica 1).
+- [M7 — Modelado e Identificación](modulos/m7-modelado-identificacion.md) — sistemas LTI, modelado paramétrico, espacio de estados, filtro de Kalman, observadores, validación de modelos. **Completo: las 7 clases + todos los proyectos aplicados del vault ingeridos.**
+- [M8 — Informática Industrial](modulos/m8-informatica-industrial.md) — redes industriales, Industria 4.0, pirámide CIM/Purdue, control vs. datos, laboratorio OT en Docker. **Completo** (Clase 1, Clase 2, registro de instalación OT-Lab).
+
+## Tesis — SynchroCity (sombra digital de tráfico, Cuenca)
+
+- [Protocolo](tesis/protocolo.md) — título, pregunta de investigación, objetivos OE1-OE5, metodología en 5 fases, recursos, riesgos. **Completo** (fuente: "Denuncia del Tema de Tesis" firmada 13-jul-2026).
+- [Estado del arte](tesis/estado-del-arte.md) — 3 ejes de la revisión PRISMA, tabla comparativa vs. 7 trabajos previos, papers del propio grupo de investigación. **Completo.**
+- [Cronograma](tesis/cronograma.md) — 3 semestres (jul 2026 – dic 2027), riesgos y mitigaciones. **Completo.**
+- [Bitácora de avance](tesis/bitacora.md) — evolución Gemelo Digital → Sombra Digital, reconstruida de metadatos de archivo. **Completo** (reconstruida, no narrada por el usuario aún).
+
+## Conceptos
+
+- [Fundamentos de optimización matemática](conceptos/fundamentos-de-optimizacion.md) — historia, formalización, convexidad (M3)
+- [Programación entera y modelado lógico (PLEM)](conceptos/programacion-entera-y-modelado-logico.md) — Big-M, Branch & Bound (M3)
+- [Programación lineal: simplex, dualidad](conceptos/programacion-lineal-simplex-dualidad.md) — Wyndor Glass Co., sensibilidad (M3)
+- [Optimización no lineal y convexa](conceptos/optimizacion-no-lineal-y-convexa.md) — gradiente, Newton, KKT (M3)
+- [Algoritmos metaheurísticos de optimización](conceptos/algoritmos-metaheuristicos-optimizacion.md) — TSP, PSO con ejemplo numérico (M3)
+- [Fundamentos de probabilidad](conceptos/fundamentos-de-probabilidad.md) — conjuntos, Bayes, distribuciones básicas (M2)
+- [Estadística descriptiva y momentos](conceptos/estadistica-descriptiva-y-momentos.md) — momentos, covarianza, gaussiana multivariada (M2)
+- [LaTeX para documentos científicos](conceptos/latex-para-documentos-cientificos.md) — Overleaf, estructura, tablas, referencias (M1)
+- [Redacción y comunicación científica](conceptos/redaccion-y-comunicacion-cientifica.md) — cualidades, estructura de artículo, tipos de publicación (M1)
+- [Planteamiento del problema e hipótesis](conceptos/planteamiento-del-problema-e-hipotesis.md) — 5 pasos, tipos de hipótesis (M1)
+- [Enfoques de investigación y recolección de datos](conceptos/enfoques-de-investigacion-y-recoleccion-de-datos.md) — cuanti/cualitativo, validez/confiabilidad (M1)
+- [Muestreo y tamaño de muestra](conceptos/muestreo-y-tamano-de-muestra.md) — probabilístico/no probabilístico, fórmulas (M1)
+- [Estadística descriptiva e inferencial](conceptos/estadistica-descriptiva-e-inferencial.md) — medidas, boxplot, estimadores (M1)
+- [Método de máxima verosimilitud](conceptos/metodo-de-maxima-verosimilitud.md) — MLE, ejemplo exponencial, Cramér-Rao (M1)
+- [Revisión sistemática PRISMA](conceptos/revision-sistematica-prisma.md) — protocolo, ejemplo MANET (M1)
+- [Flujo de diseño electrónico](conceptos/flujo-de-diseno-electronico.md) — esquemático/hardware/software, PCB THT/SMT, Altium (M6)
+- [Sistemas embebidos SoC ESP](conceptos/sistemas-embebidos-soc-esp.md) — ESP32 vs ESP8266 vs AVR/ARM, ESP-IDF, RTOS (M6)
+- [Redes industriales: fundamentos](conceptos/redes-industriales-fundamentos.md) — PLC/SCADA/DCS, 4-20mA→buses→Ethernet→IIoT, topologías (M8)
+- [Industria 4.0 e IIoT](conceptos/industria-4-0.md) — 4 revoluciones, CPS, edge/nube, arquitectura IIoT (M8)
+- [Pirámide CIM y modelo Purdue](conceptos/piramide-cim-y-modelo-purdue.md) — 5 niveles CIM vs. 0-5+IDMZ Purdue, IEC 62443 (M8)
+- [Redes de control vs. redes de datos](conceptos/redes-de-control-vs-redes-de-datos.md) — determinismo, modelos de conexión (M8)
+- [Identificación de sistemas](conceptos/identificacion-de-sistemas.md) — proceso de 4 pasos, formulación regresor/parámetros, caja negra vs. gris (M7)
+- [Método de mínimos cuadrados (LS)](conceptos/metodo-minimos-cuadrados.md) — función de costo, ecuaciones normales, ejemplos ARX y calentador (M7)
+- [Identificación gráfica (FOPDT)](conceptos/identificacion-grafica.md) — Ziegler-Nichols, Miller, Analítico; ejemplo de válvula de control (M7)
+- [Familia de modelos lineales de series temporales](conceptos/modelos-lineales-de-series-temporales.md) — AR, MA, ARMA, ARX, ARMAX, OE, Box-Jenkins (M7, M2)
+- [Calidad del modelo y diseño experimental](conceptos/calidad-del-modelo-y-diseno-experimental.md) — sesgo, covarianza, matriz R̄ (M7)
+- [Procesos estocásticos y ruido blanco](conceptos/procesos-estocasticos-y-ruido-blanco.md) — operadores B/F/∇, filtro lineal (M7, M2)
+- [Sistemas LTI discretos](conceptos/sistemas-lti-discretos.md) — secuencias, convolución, ecuaciones en diferencias (M7)
+- [Respuesta en frecuencia y transformada de Fourier](conceptos/respuesta-en-frecuencia-y-transformada-fourier.md) — DTFT, filtros ideales, teoremas (M7)
+- [Autocorrelación y espectro de procesos estacionarios](conceptos/autocorrelacion-y-espectro-de-procesos-estacionarios.md) — estacionariedad, ACF, periodograma (M7, M2)
+- [Sintonía de controladores PID](conceptos/sintonia-pid.md) — IMC, Ziegler-Nichols, Cohen-Coon, anti-windup (M7)
+- [Ecuaciones de Yule-Walker](conceptos/ecuaciones-yule-walker.md) — estimación AR vía autocorrelación (M7)
+- [Mínimos cuadrados recursivos (RLS)](conceptos/minimos-cuadrados-recursivos.md) — actualización en línea, factor de olvido, RELS/RAML (M7)
+- [Señales de excitación para identificación (PRBS)](conceptos/senales-de-excitacion-para-identificacion.md) — excitación persistente, LFSR (M7)
+- [Espacio de estados](conceptos/espacio-de-estados.md) — ecuaciones de estado, formas canónicas, no unicidad (M7)
+- [Controlabilidad y observabilidad](conceptos/controlabilidad-y-observabilidad.md) — matrices M/N, ejemplos MATLAB (M7)
+- [Filtro de Kalman](conceptos/filtro-de-kalman.md) — predicción-actualización, equivalencia con RLS, EKF (M7)
+- [Observadores de estado](conceptos/observadores-de-estado.md) — observador de orden completo, Ackermann, péndulo invertido (M7)
+- [Validación de modelos](conceptos/validacion-de-modelos.md) — FIT%, validación cruzada, análisis de residuos (M7)
+- [Ciencia de datos: CRISP-DM, herramientas y comprensión de datos](conceptos/ciencia-de-datos-crisp-dm.md) — Big Data, KDD/SEMMA/CRISP-DM, Altair AI Studio, caso consumo eléctrico (M4)
+- [Preprocesamiento de datos (CRISP-DM, fase 3)](conceptos/preprocesamiento-de-datos-crisp-dm.md) — selección, limpieza, discretización, normalización/estandarización (M4)
+- [Modelado: clasificación, regresión y agrupamiento](conceptos/modelos-de-clasificacion-y-regresion.md) — árboles de decisión, KNN, regresión lineal/logística, K-means (M4)
+- [Evaluación y métodos de conjunto](conceptos/evaluacion-y-despliegue-modelos.md) — optimización de parámetros, bagging/boosting/AdaBoost/voto (M4)
+- [Búsqueda en grafos: BFS y DFS](conceptos/busqueda-en-grafos-bfs-dfs.md) — niveles/cola FIFO vs. profundidad/pila LIFO, ciclos, orden topológico (M5)
+- [Caminos mínimos: Dijkstra y Floyd-Warshall](conceptos/caminos-minimos-dijkstra-floyd-warshall.md) — fuente única vs. todos los pares, pesos negativos (M5)
+- [Flujo máximo: Ford-Fulkerson y Edmonds-Karp](conceptos/flujo-maximo-ford-fulkerson-edmonds-karp.md) — grafo residual, Max-Flow Min-Cut (M5)
+- [Detección de comunidades: Louvain](conceptos/deteccion-comunidades-louvain.md) — modularidad Q, dos fases (M5)
+- [K-means para comunidades en redes](conceptos/k-means-para-comunidades-redes.md) — embedding espectral, spectral clustering (M5)
+- [Teoría de percolación](conceptos/teoria-de-percolacion.md) — componente gigante, criterio Molloy-Reed, paradoja robusto-frágil (M5)
+
+## Entidades
+
+- [Proyecto: comparación de 5 metaheurísticas](entidades/proyecto-algoritmos-metaheuristicos.md) — DE/BBO/PBIL/ACO/PSO sobre TSP y optimización continua (M3)
+- [Proyecto: identificación de vocales](entidades/proyecto-identificacion-vocal.md) — MFCC+LDA, 90.9% accuracy (M2)
+- [Proyecto: clasificador de spam Naive Bayes](entidades/proyecto-clasificador-spam-naive-bayes.md) — 98.89% accuracy (M2)
+- [Santiago González Martínez](entidades/santiago-gonzalez.md) — profesor M1, sílabo de 5 clases
+- [Evaluaciones Eval1/Eval2](entidades/evaluaciones-si-eval1-eval2.md) — entregas del usuario sobre IoT/Smart Cities (M1)
+- [Proyecto final: IoT para Ciudades Inteligentes en Cuenca](entidades/proyecto-final-iot-ciudades-inteligentes.md) — revisión sistemática de 28 papers + plan de despliegue (M1, conexión fuerte con tesis)
+- [Juan Diego Belesaca Mendieta](entidades/juan-diego-belesaca.md) — profesor M6, sílabo completo
+- [Proyecto: serie de 8 ejemplos Altium](entidades/proyecto-serie-ejemplos-altium.md) — roadmap didáctico + diseño del capstone STM32 (M6)
+- [Práctica 1: fuente dual 7805/7812](entidades/practica-1-fuente-dual-7805-7812.md) — tarea real de clase (M6)
+- [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
+- [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
+- [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado, problemas resueltos (M8)
+- [Luis Ismael Minchala Ávila](entidades/luis-ismael-minchala.md) — profesor M7, control y energías renovables
+- [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
+- [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)
+- [Mauricio Espinoza Mejía](entidades/mauricio-espinoza.md) — profesor M4
+- [Prácticas RapidMiner/Altair — consumo eléctrico doméstico](entidades/practicas-rapidminer-consumo-electrico.md) — procesos .rmp y respuestas entregadas, examen integrador de pérdidas por sequía (M4)
+- [Proyecto final: robustez de la red UCuenca](entidades/proyecto-red-ucuenca.md) — 177 nodos/209 aristas, 11 problemas, propuesta de rediseño con 5 intervenciones (M5)
+- [Proyecto IEEE 24-bus](entidades/proyecto-ieee-24-bus.md) — expansión de transmisión, MILP, centralidad de Brandes (M5, dominio eléctrico)
+- [Proyecto Julia: detección de anomalías/botnets en redes](entidades/proyecto-julia-deteccion-anomalias-redes.md) — centralidad, SIR con cuarentena, Louvain (M5)
+- [SynchroCity — algoritmos de M5 aplicados a la tesis](entidades/synchrocity-algoritmos-m5.md) — arquitectura completa de la Sombra Digital de tráfico (M5, tesis)
+
+## Síntesis
+
+*(vacío — páginas de conexión entre módulos y con el enfoque de automatización+IA del usuario)*
+
+## Estudio
+
+- [Pendientes](estudio/pendientes.md) — prácticas, exámenes y entregas con fecha.
+- [Repaso](estudio/repaso.md) — conceptos marcados para repasar.

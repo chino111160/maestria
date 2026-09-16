@@ -1,0 +1,89 @@
+---
+tipo: concepto
+modulo: [M7]
+tags: [minimos-cuadrados, estimacion-de-parametros]
+fecha_creacion: 2026-09-16
+fecha_actualizacion: 2026-09-16
+fuentes: 2
+estado: activo
+---
+
+# Método de Mínimos Cuadrados (LS)
+
+Técnica de estimación de parámetros de [[identificacion-de-sistemas]]: minimiza el error cuadrático entre la salida medida `y(t)` y la salida predicha `ŷ(t|θ) = φ(t)ᵀθ`.
+
+## Función de costo
+
+```
+V_N(θ, Z^N) = (1/N) · Σ_{t=1}^{N} [y(t) - φ(t)ᵀθ]²
+```
+
+donde `Z^N = {u(1),y(1),...,u(N),y(N)}` es el conjunto de datos.
+
+## Solución (ecuaciones normales)
+
+Derivando e igualando a cero:
+
+```
+θ̂_N = [ Σ φ(t)φ(t)ᵀ ]⁻¹ Σ φ(t)y(t)
+```
+
+Es la solución cerrada de mínimos cuadrados — matriz de covarianza de regresores invertida por el vector de correlación cruzada regresor-salida.
+
+## Ejemplo: modelo ARX de primer orden
+
+`y(t) = -a·y(t-1) + b·u(t-1)` con `φ(t) = [-y(t-1), u(t-1)]ᵀ`, `θ = [a, b]ᵀ` → arquetipo de identificación de sistemas con LS.
+
+## Ejemplo: calentador por inmersión (modelado físico → forma LS)
+
+Sistema: voltaje aplicado `v(t)`, temperatura del líquido `r(t)` → temperatura del serpentín `y(t)`. La variación de `y(t)` es proporcional a la potencia eléctrica (∝ `v²(t)`) menos la pérdida de calor al líquido (∝ `y(t)-r(t)`):
+
+```
+y(t) = y(t-1) + θ2·v²(t-1) - θ3·[y(t-1) - r(t-1)]
+```
+
+que se reordena a la forma `y(t) + θ1·y(t-1) = θ2·v²(t-1) + θ3·r(t-1)` — muestra cómo un modelo físico (caja gris) se lleva a la forma lineal-en-parámetros que requiere LS.
+
+## Formulación completa para un modelo ARX
+
+`03_parametricModeling.pdf` formaliza el caso general aplicado a un modelo ARX (`y_k = a1·y_{k-1}+...+ana·y_{k-na} + b1·u_{k-1-d}+...+bnb·u_{k-nb-d} + e_k`):
+
+```
+Y_N = Φ_N·θ_N + e_N
+```
+
+con `Y_N` las salidas medidas, `Φ_N` la matriz de regresores (filas `φ_kᵀ`), `θ_N` los parámetros a estimar. Minimizando `J = e_Nᵀe_N` se llega a la misma solución cerrada de mínimos cuadrados:
+
+```
+θ̂_N = (Φ_Nᵀ·Φ_N)⁻¹·Φ_Nᵀ·Y_N
+```
+
+**Interpretación geométrica**: `θ̂_N` es la proyección de `Y_N` sobre el espacio columna de `Φ_N` — el vector de error `e_N` es ortogonal a ese espacio (es la distancia mínima posible entre el dato real y cualquier combinación lineal que el modelo pueda representar).
+
+## Mínimos cuadrados ponderados (weighted LS)
+
+Si no todos los errores deben pesar igual (p.ej. para dar más peso a datos recientes):
+
+```
+J = e_Nᵀ·W_N·e_N,   con w_k = (1-λ)·λ^{N-k},  0<λ<1
+θ̂_N = (Φ_Nᵀ·W_N·Φ_N)⁻¹·Φ_Nᵀ·W_N·Y_N
+```
+
+Es el puente directo hacia [[minimos-cuadrados-recursivos]] (RLS), que es exactamente esta misma ponderación calculada de forma incremental en vez de recalculando la matriz completa en cada paso.
+
+## Ejemplo: modelo no lineal en la variable, lineal en los parámetros
+
+`idEx.m` (`choi3 simulaciones/`) resuelve la **Activity no. 2** de `03_parametricModeling.pdf`: dado `y0 = tan(u0·0.9·π/2)` (no lineal en `u`), se ajusta `ŷ(t) = Σθᵢ·u0(t)ⁱ` (polinomio de grado `n`) — el modelo es no lineal en la entrada `u` pero **lineal en los parámetros `θ`**, así que sigue resolviéndose con LS ordinario (`θ_N = (Φ_Nᵀ·Φ_N)⁻¹·Φ_Nᵀ·y0`, con `Φ_N` las potencias de `u0`). Ilustra que la aplicabilidad de LS depende de la linealidad en los parámetros, no en las variables — la misma idea que permite ajustar modelos de caja gris no lineales (ver [[identificacion-de-sistemas]]).
+
+## Ejemplo: estimación de una resistencia (validación del error 1/N)
+
+Ejercicio de `03_parametricModeling.pdf`: estimar `R` en `u(t)=R·i(t)` (Ley de Ohm) a partir de mediciones ruidosas de voltaje. Una simulación Monte Carlo (100,000 corridas) para `N={10,100,1000,10000}` mediciones confirma numéricamente la ley de decaimiento `σ(R̂) ∝ 1/√N` de [[calidad-del-modelo-y-diseno-experimental]]: cada aumento ×10 en `N` reduce `std(R̂)` en factor `√10≈3.16` casi exacto (31.36 → 9.94 → 3.15 → 1.01).
+
+## Fuentes
+
+- [`M7Modelado e identificacion/01_Intro.pdf`](<../../M7Modelado e identificacion/01_Intro.pdf>) (slides 9–12)
+- [`M7Modelado e identificacion/03_parametricModeling.pdf`](<../../M7Modelado e identificacion/03_parametricModeling.pdf>) (slides 9–29)
+
+## Ver también
+
+[[identificacion-de-sistemas]], [[calidad-del-modelo-y-diseno-experimental]] (sesgo/covarianza del estimador LS), [[identificacion-grafica]] (alternativa no basada en LS para sistemas FOPDT), [[minimos-cuadrados-recursivos]], [[ecuaciones-yule-walker]]

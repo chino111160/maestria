@@ -1,0 +1,47 @@
+---
+tipo: modulo
+modulo: [M1]
+tags: [metodologia, redaccion-cientifica, prisma]
+fecha_creacion: 2026-09-16
+fecha_actualizacion: 2026-09-16
+fuentes: 10
+estado: activo
+---
+
+# M1 — Sistemas de Investigación
+
+Fuente cruda: [`../../M1 Sistemas de Investigacion/`](<../../M1 Sistemas de Investigacion/>)
+
+Metodología de investigación científica aplicada a ingeniería: fundamentos, redacción y comunicación científica (LaTeX), tipos y enfoques de investigación (estadística), protocolo de revisión sistemática (PRISMA). Profesor: [[santiago-gonzalez]]. El tema elegido por el usuario para todas sus evaluaciones — **IoT/comunicaciones para Smart Cities** — culminó en un [[proyecto-final-iot-ciudades-inteligentes|proyecto final]] con fuerte solapamiento con la línea de tesis.
+
+## Fuentes ingeridas
+
+- [x] `C1_Fundamentos Introductorios a la Investigación.pdf` (2026-09-16) — conocimiento, ciencia, investigación científica. Ver [[identificacion-de-sistemas|conceptos M7 relacionados]]... *(concepto propio: ver módulo)*. Nota: sin página de concepto dedicada — contenido introductorio de bajo valor de síntesis (definiciones de sentido común), cubierto en el resumen de esta página.
+- [x] `C2_Edición de Documentos Científicos.pdf` (2026-09-16) — LaTeX/Overleaf. Ver [[latex-para-documentos-cientificos]].
+- [x] `C2_Redacción y Comunicación Científica.pdf` (2026-09-16) — cualidades de redacción, estructura de artículo, formatos de referencia, tipos de publicación. Ver [[redaccion-y-comunicacion-cientifica]].
+- [x] `C3_Etapas de la Comunicación Científica.pdf` (2026-09-16) — planteamiento del problema, hipótesis, variables. Ver [[planteamiento-del-problema-e-hipotesis]].
+- [x] `C4_Tipos y Enfoques de Investigación.pdf` (2026-09-16) — enfoques cuali/cuantitativo, muestreo, estadística descriptiva/inferencial. Ver [[enfoques-de-investigacion-y-recoleccion-de-datos]], [[muestreo-y-tamano-de-muestra]], [[estadistica-descriptiva-e-inferencial]].
+- [x] `C5_Protocolo de Investigación Revisión Sistemática.pdf` (2026-09-16) — PRISMA. Ver [[revision-sistematica-prisma]].
+- [x] `Alvarado_Efrain_SI_Eval1.pdf` + `Eval2.pdf` (2026-09-16) — evaluaciones ya resueltas. Ver [[evaluaciones-si-eval1-eval2]].
+- [x] `Alvarado_Efrain_SI_T3.pdf` + `Metodo_Maxima_Verosimilitud.pptx` (2026-09-16) — investigación propia sobre MLE. Ver [[metodo-de-maxima-verosimilitud]].
+- [x] `proyecto final/Alavarado_Efrain_SI_TF.pdf` (2026-09-16) — Trabajo Final: revisión sistemática de 28 papers IEEE sobre DSP+comunicaciones para IoT en Smart Cities, con plan de despliegue en Cuenca por fases. Ver [[proyecto-final-iot-ciudades-inteligentes]].
+
+## Fuentes de referencia (no ingeridas en detalle)
+
+- `19_1 Amara2022_Chapter_SemanticWebTechnologiesForInte.pdf` (11p) y `7 Zanella, A. et al. (2014).pdf` (11p, el conocido survey "Internet of Things for Smart Cities") — papers de referencia sobre IoT/semántica, relacionados con el tema elegido pero no citados directamente en el TF final (que usa una bibliografía propia de 28 papers 2020-2026).
+- `El documento presenta...docx`, `Este documento aborda...docx`, `La redacción y comunicación...docx` — notas/resúmenes propios del estudiante sobre el contenido de clase, redundantes con las páginas de concepto ya escritas.
+- `Hipótesis inductiva y deductiva.docx` — entrega de "Trabajo en Clase 2" (5 pts): ejemplo de razonamiento inductivo (confiabilidad de una marca de teléfonos a partir de 3 casos) y deductivo (ocupación de estacionamientos con sensores).
+- `resumen abstract.docx`, `abstracs trabajo final.docx` — borradores de "Trabajo en Clase 1" (análisis de abstract), sobre el mismo artículo semilla que luego se expandió al TF final.
+- `proyecto final/2.1-2.4 Revision sistematica...docx`, `3.1 Revisión Sistemática_Ciencia de Datos.docx`, listas de papers en Excel (14/28/52 papers) — iteraciones intermedias del TF, consolidadas en el documento final ya ingerido.
+
+## Conceptos generados
+
+[[latex-para-documentos-cientificos]], [[redaccion-y-comunicacion-cientifica]], [[planteamiento-del-problema-e-hipotesis]], [[enfoques-de-investigacion-y-recoleccion-de-datos]], [[muestreo-y-tamano-de-muestra]], [[estadistica-descriptiva-e-inferencial]], [[metodo-de-maxima-verosimilitud]], [[revision-sistematica-prisma]]
+
+## Entidades relacionadas
+
+[[santiago-gonzalez]], [[evaluaciones-si-eval1-eval2]], [[proyecto-final-iot-ciudades-inteligentes]]
+
+## Conexión con tesis / enfoque IA+automatización
+
+El protocolo PRISMA es directamente reutilizable para la revisión sistemática del estado del arte de la tesis — ver [tesis/estado-del-arte.md](../tesis/estado-del-arte.md). Más fuerte aún: el [[proyecto-final-iot-ciudades-inteligentes|proyecto final]] es casi un estudio de estado del arte ya hecho para la capa de sensado/comunicaciones de un gemelo digital urbano en Cuenca (su plan de despliegue Fase 1 es literalmente el "Corredor del Tranvía").

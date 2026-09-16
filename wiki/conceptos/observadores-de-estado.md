@@ -1,0 +1,69 @@
+---
+tipo: concepto
+modulo: [M7]
+tags: [observadores, ackermann, pendulo-invertido]
+fecha_creacion: 2026-09-16
+fecha_actualizacion: 2026-09-16
+fuentes: 1
+estado: activo
+---
+
+# Observadores de estado
+
+Subsistema que estima las variables de estado que no se pueden medir directamente, a partir de la salida y la entrada medidas — alternativa determinística (sin modelo estocástico de ruido) al [[filtro-de-kalman]]. Solo se puede diseñar si el sistema es **observable** (ver [[controlabilidad-y-observabilidad]]) — condición necesaria y suficiente, demostrada formalmente invirtiendo la ecuación de estado hacia atrás `n` pasos y mostrando que `x(k+1)` es reconstruible solo si la matriz de observabilidad tiene rango `n`.
+
+## Observador de orden completo
+
+```
+x̃(k+1) = G·x̃(k) + H·u(k) + Ke·[y(k) - C·x̃(k)]
+```
+
+Estructura: una copia del modelo de la planta, corregida con la ganancia `Ke` proporcional al error de predicción de la salida.
+
+## Dinámica del error
+
+Restando la ecuación real de la del observador:
+
+```
+e(k+1) = [G - Ke·C]·e(k)
+```
+
+El error converge a cero (para cualquier condición inicial) si y solo si `G-KeC` es estable — se puede elegir `Ke` para ubicar los eigenvalores de `G-KeC` donde se quiera (tan rápido como se necesite), exactamente igual que la asignación de polos en control por realimentación de estado, pero aplicada a la estimación.
+
+## Fórmula de Ackermann
+
+```
+Ke = α(G)·N⁻¹·Jn
+```
+
+con `α(z)=(z-μ1)(z-μ2)...(z-μn)` el polinomio característico deseado para `G-KeC`, `N` la matriz de observabilidad, `Jn=[0,...,0,1]ᵀ`. En MATLAB, `acker(G',C',polos)'` — la transposición explota la **dualidad control↔estimación**: diseñar el observador de `(G,C)` es el mismo problema matemático que diseñar realimentación de estado para `(Gᵀ,Cᵀ)`.
+
+## Ejemplo trabajado: motor DC (posición angular)
+
+Sistema discretizado (`T=0.1s`): `G=[1, 0.0952; 0, 0.9048]`, `H=[0.0048; 0.0952]`, `C=[1,0]`. Con polos deseados de Bessel normalizados para `Ts=1s` (`z=0.6486±j0.1546`): `Ke=[0.6076, 0.9544]`. Con polos *deadbeat* (`z=0,0`, convergencia en tiempo mínimo): `Ke=[1.9049, 8.5994]` — verificado numéricamente con `acker`.
+
+## Actividad de clase (pendiente)
+
+Diseñar un sistema de control por asignación de polos con observador de estado para un motor DC con `T_s=50ms` y `H·Gp(z) = (26.29z⁻¹+31.58z⁻²)/(1-1.245z⁻¹+0.3448z⁻²)`. Ver [estudio/pendientes.md](../estudio/pendientes.md).
+
+## Caso de estudio: péndulo invertido (cart-pole)
+
+```
+ẋ1=x2,  ẋ2 = -(g/L)sin(x1) - (u/L)cos(x1) - kL·x2|x2| - kR·sgn(x2)
+ẋ3=x4,  ẋ4=u
+```
+
+Linealizado alrededor de un punto de equilibrio (`x_eq=[(2k+1)π,0,0,0]`, péndulo hacia arriba/abajo). Ejemplo clave de **observabilidad condicionada por qué se mide**:
+
+- Midiendo **solo el ángulo** (`C=[1,0,0,0]`): `rank(N)=2` de 4 → **no observable** (no se puede reconstruir la posición/velocidad del carro solo viendo el ángulo).
+- Midiendo **ángulo + posición del carro** (`C=[1,0,0,0; 0,0,1,0]`): `rank(N)=4` → **observable**.
+
+Ilustra por qué la selección de sensores (qué variables medir, no solo cuántas) es una decisión de diseño de control, no un detalle de instrumentación — directamente relevante para cualquier sistema de control de automatización con sensores limitados.
+
+## Fuentes
+
+- [`M7Modelado e identificacion/06_Observers.pdf`](<../../M7Modelado e identificacion/06_Observers.pdf>)
+
+## Ver también
+
+[[controlabilidad-y-observabilidad]], [[filtro-de-kalman]], [[espacio-de-estados]]

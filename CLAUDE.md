@@ -1,0 +1,119 @@
+# Segundo cerebro — Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV, U. Cuenca)
+
+Este archivo es el **esquema** (schema) del patrón LLM Wiki de Karpathy aplicado a este vault. Define cómo Claude debe leer, mantener y ampliar el wiki que vive en [`wiki/`](wiki/index.md). Léelo completo antes de tocar `wiki/`.
+
+## Quién es el usuario
+
+Efraín Alvarado. Ingeniero Eléctrico de profesión, con una Maestría en Sistemas de Información Gerencial (ESPOL) ya terminada. Cursa esta segunda maestría (Cohorte IV) enfocado en **llevar automatización de sistemas eléctricos, electrónicos, informáticos y robóticos hacia la IA** — no busca ser investigador de IA pura, busca aplicarla a control, instrumentación, sistemas embebidos y procesos industriales. Su proyecto de tesis (gemelo digital / control de tráfico en Cuenca) es el caso de uso central donde convergen varios módulos.
+
+Al sintetizar contenido, prioriza siempre la pregunta: **¿cómo conecta esto con automatización + IA?** — un concepto de M4 (Ciencia de Datos) es más valioso en este wiki si se enlaza con dónde se puede aplicar en M6/M7/M8 (electrónica, modelado, informática industrial) o en la tesis, y no solo como teoría aislada.
+
+## Las tres capas
+
+1. **Fuentes crudas (inmutables)** — todo lo que ya existe en `M1 Sistemas de Investigacion/` … `M8 Informatica Industrial/`, `tesis/` y `Varios/`: diapositivas, PDFs, enunciados, entregas, datasets, proyectos de código. Nunca se editan ni se mueven al ingerir — se leen y se citan. Están gitignoreados en su mayoría (PDF/PPTX/DOC/zip/datasets pesados, ver `.gitignore`), así que **solo el wiki queda versionado en git**; trátalas igual de en serio aunque no vayan al historial.
+2. **El wiki** (`wiki/`) — páginas markdown generadas y mantenidas por Claude. Esta es la capa que se lee, se enlaza en el graph view de Obsidian, y la que evoluciona con cada ingesta.
+3. **Este esquema** (`CLAUDE.md`) — se co-evoluciona con el usuario. Si en una sesión se acuerda una convención nueva (una carpeta nueva, un formato de frontmatter distinto, un flujo de ingesta diferente), esa convención se documenta aquí antes de terminar la sesión.
+
+> Nota: este vault también tiene `graphify-out/` (salida del skill `/graphify`, un grafo de código/entidades auto-generado y no versionado). Es una herramienta distinta con otro propósito — no confundir con `wiki/`. `wiki/` es curado conversacionalmente página por página; `graphify-out/` es un grafo estructural regenerable. No hace falta mantenerlos sincronizados.
+
+## Estructura de `wiki/`
+
+```
+wiki/
+  index.md              — catálogo de TODO el wiki, organizado por categoría
+  log.md                 — bitácora cronológica append-only de ingestas/queries/lints
+  modulos/                — una página por módulo (M1..M8): overview, temario, estado de avance, enlaces a conceptos y fuentes
+  conceptos/              — páginas transversales de conceptos técnicos (p.ej. "filtro-de-kalman.md", "clustering.md") que pueden originarse en un módulo pero aplicar a varios
+  entidades/               — profesores, herramientas/software, datasets, proyectos de curso, papers clave citados más de una vez
+  sintesis/                — páginas de síntesis propia: comparaciones, conexiones entre módulos, ideas para la tesis o para proyectos de automatización+IA que nacen de una pregunta del usuario
+  tesis/                    — hub reforzado del proyecto de tesis (gemelo digital / control de tráfico, Cuenca): protocolo, estado del arte, cronograma, gaps, bitácora de avance
+  estudio/                  — acompañante de estudio activo: pendientes.md (prácticas/exámenes por venir) y repaso.md (conceptos marcados para repasar)
+```
+
+Nombres de archivo: `kebab-case`, sin tildes, español. Ej. `wiki/conceptos/filtro-de-kalman.md`, `wiki/modulos/m7-modelado-identificacion.md`.
+
+### Convención de módulos
+
+Cada carpeta `M<N> ...` del vault tiene su página espejo en `wiki/modulos/m<n>-slug.md`:
+
+- m1-sistemas-investigacion.md
+- m2-procesos-estocasticos.md
+- m3-matematicas-avanzadas.md
+- m4-ciencia-datos.md
+- m5-redes-complejas.md
+- m6-diseno-electronico-sistemas-embebidos.md
+- m7-modelado-identificacion.md
+- m8-informatica-industrial.md
+
+Cada página de módulo enlaza a la carpeta cruda correspondiente (ruta relativa, p.ej. `../../M7Modelado e identificacion/`), lista sus fuentes ya ingeridas vs. pendientes, y enlaza a los conceptos/entidades que ha generado.
+
+### Frontmatter de páginas
+
+Toda página nueva en `wiki/` lleva YAML frontmatter (para Dataview y para que Claude filtre rápido):
+
+```yaml
+---
+tipo: concepto | entidad | modulo | sintesis | tesis | estudio
+modulo: [M4, M7]        # módulos relacionados, si aplica
+tags: [ia, control, embebidos, ...]
+fecha_creacion: YYYY-MM-DD
+fecha_actualizacion: YYYY-MM-DD
+fuentes: 3                # cuántas fuentes crudas alimentan esta página
+estado: activo | pendiente | archivado
+---
+```
+
+## Operaciones
+
+### Ingest (por defecto: una fuente a la vez, con discusión)
+
+El usuario prefiere ingerir **una fuente a la vez y conversar sobre ella** antes de escribir páginas — no hacer ingesta masiva sin supervisión salvo que él lo pida explícitamente para una sesión puntual. Flujo por fuente:
+
+1. Leer la fuente cruda (PDF/PPTX/DOCX/código/dataset).
+2. Comentar con el usuario los puntos clave y cómo se conectan con lo que ya hay en el wiki (especialmente con `sintesis/` y `tesis/` si aplica).
+3. Escribir/actualizar la página de módulo correspondiente en `modulos/`.
+4. Crear o actualizar páginas de `conceptos/` y `entidades/` que la fuente toque — una fuente puede tocar varias páginas a la vez.
+5. Actualizar `index.md`.
+6. Añadir entrada a `log.md`.
+7. Si la fuente es una práctica/examen con fecha, o revela un tema para repasar, actualizar `estudio/pendientes.md` o `estudio/repaso.md`.
+
+**PDFs de diapositivas (Beamer/overlays):** buena parte del material de clase son PDFs exportados de LaTeX Beamer con overlays — cada "slide" real aparece repetido varias veces en el PDF (una vez por cada viñeta que se revela). Leer esto con la herramienta `Read` (que rasteriza página por página) es carísimo en tokens y mayormente redundante. En vez de eso: extraer texto con `pdftotext -layout archivo.pdf -`, dividir por form-feed (`\f`), y deduplicar quedándose con la última ocurrencia de cada número de slide (se identifica con el pie de página tipo `N / TOTAL`). Guardar el resultado deduplicado en el scratchpad y leerlo desde ahí. Solo recurrir a `Read` con imágenes para las páginas con contenido gráfico/diagramas que el texto no capture.
+
+**Evita recorrer/globbear árboles de dependencias vendorizadas** dentro de subcarpetas de proyecto (`.venv`, `node_modules`, `__pycache__`, `.git` — aparecen dentro de `M2 Procesos Estocasticos/e-mails/Jupiter_proyectos`, `M3 Matematicas Avanzadas/algoritmos trabajo final/work`, `M5 Redes Complejas/Deteccion de Anomalias`, entre otros). Lee el archivo específico que necesitas en vez de listar/globbear toda la carpeta del módulo.
+
+### Query
+
+Al responder una pregunta: primero leer `wiki/index.md` para ubicar páginas relevantes, luego abrir esas páginas concretas (no releer fuentes crudas salvo que la página del wiki no alcance el detalle necesario). Si la respuesta genera una síntesis nueva de valor (comparación, conexión entre módulos, argumento para la tesis), ofrecer guardarla como página nueva en `sintesis/` en vez de dejarla solo en el chat.
+
+### Lint (a pedido, o al cerrar una sesión de ingesta larga)
+
+Revisar: páginas huérfanas sin enlaces entrantes, contradicciones entre páginas, conceptos mencionados 2+ veces sin página propia todavía, referencias cruzadas faltantes entre módulos afines (p.ej. M4↔M7, M5↔M8), y vencimientos en `estudio/pendientes.md` que ya pasaron y deben archivarse.
+
+## `index.md` y `log.md`
+
+- `index.md`: catálogo por categoría (Módulos, Conceptos, Entidades, Síntesis, Tesis, Estudio), cada entrada como `- [Título](ruta.md) — resumen de una línea (módulo, fecha)`.
+- `log.md`: append-only, cada entrada empieza con el prefijo `## [YYYY-MM-DD] tipo | Título` donde `tipo` ∈ `ingest | query | lint | sintesis`. Esto la hace grepeable (`grep "^## \[" wiki/log.md`).
+
+## Función de estudio activo (`estudio/`)
+
+Además de wiki de referencia, este segundo cerebro también funciona como acompañante de estudio:
+
+- `estudio/pendientes.md`: prácticas, exámenes, entregas y protocolos de tesis con fecha límite conocida, con estado (pendiente/entregado).
+- `estudio/repaso.md`: conceptos que el usuario marcó como "para repasar" durante una conversación — lista simple con enlace a la página de concepto y motivo.
+
+No es un gestor de tareas completo (no reemplaza un TODO app) — es memoria de contexto académico para que Claude recuerde qué está en juego sin que el usuario lo repita cada sesión.
+
+## Hub reforzado de tesis (`wiki/tesis/`)
+
+El proyecto de tesis (gemelo digital / control de tráfico inteligente, Cuenca) recibe tratamiento de proyecto de investigación activo, no solo de "módulo más":
+
+- `protocolo.md` — estado del protocolo de tesis (basado en `tesis/Protocolo___CohIV.pdf`, `tesis/MCIE___Protocolo_Jose_Quito.pdf` y el borrador propio).
+- `estado-del-arte.md` — síntesis de los papers en `tesis/` (control de semáforos con IA, gemelos digitales de tráfico, SUMO, emisiones vehiculares, federated learning) con gaps identificados.
+- `cronograma.md` — hitos y fechas (basado en `tesis/cronograma presentacion.pdf`).
+- `bitacora.md` — avance narrado sesión a sesión.
+
+Todas estas páginas deben enlazar hacia atrás a los conceptos técnicos relevantes en `conceptos/` (control, aprendizaje por refuerzo, teoría de grafos, series de tiempo, etc.) que vienen de los módulos de coursework — ese es el puente que conecta la maestría con la tesis.
+
+## Convenciones de git
+
+Solo `wiki/*.md` y `CLAUDE.md` se versionan de forma rutinaria (las fuentes crudas ya están gitignoreadas por tipo — ver `.gitignore`). No crear commits automáticamente: seguir la política estándar de solo commitear cuando el usuario lo pida explícitamente.
