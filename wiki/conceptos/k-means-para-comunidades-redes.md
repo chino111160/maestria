@@ -47,7 +47,7 @@ Este pipeline (Laplaciano → eigenvectores → K-means) es el método estándar
 
 ## Ver también
 
-[[../conceptos/modelos-de-clasificacion-y-regresion]] (K-means genérico, M4), [[deteccion-comunidades-louvain]], [[busqueda-en-grafos-bfs-dfs]]
+[[../conceptos/modelos-de-clasificacion-y-regresion]] (K-means genérico, M4), [[deteccion-comunidades-louvain]], [[busqueda-en-grafos-bfs-dfs]], [[../entidades/synchrocity-algoritmos-m5]]
 
 ## Fuentes
 

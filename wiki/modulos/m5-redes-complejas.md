@@ -41,6 +41,7 @@ Curso del **Dr. Fabián Astudillo-Salinas**. Teoría de grafos aplicada mediante
 
 ## Entidades relacionadas
 
+- [[../entidades/fabian-astudillo-salinas]] — profesor del módulo
 - [[../entidades/proyecto-red-ucuenca]] — capstone: robustez de la red UCuenca, propuesta de rediseño con 5 intervenciones
 - [[../entidades/proyecto-ieee-24-bus]] — expansión de transmisión eléctrica + centralidad (dominio eléctrico directo)
 - [[../entidades/proyecto-julia-deteccion-anomalias-redes]] — pipeline de detección de anomalías/botnets en Julia
@@ -49,3 +50,5 @@ Curso del **Dr. Fabián Astudillo-Salinas**. Teoría de grafos aplicada mediante
 ## Conexión con tesis / enfoque IA+automatización
 
 El módulo con la conexión más directa a la tesis de todo el vault. [[../entidades/synchrocity-algoritmos-m5]] documenta la arquitectura completa de SynchroCity (Sombra Digital de tráfico, 3 pipelines de fusión bayesiana, agente DQN/PPO) reconstruida a partir de 6 informes que aplican cada algoritmo del curso directamente a un componente de la tesis. [[../entidades/proyecto-ieee-24-bus]] conecta redes complejas con sistemas eléctricos de potencia (dominio profesional del usuario). [[../entidades/proyecto-red-ucuenca]] es un ejemplo metodológico completo de análisis de robustez de infraestructura crítica, aplicable en espíritu al análisis de la red vial de Cuenca. Ver [[../tesis/protocolo]] (actualizado con esta arquitectura) y [tesis/estado-del-arte.md](../tesis/estado-del-arte.md).
+
+**Conexión con M8**: "redes" significa algo distinto en cada módulo — aquí son grafos abstractos (topología, flujo, comunidades); en M8 son redes industriales físicas (Ethernet/IP, OT vs. IT, ver [[../conceptos/redes-industriales-fundamentos]] y [[../conceptos/redes-de-control-vs-redes-de-datos]]). Se cruzan en robustez: [[../conceptos/teoria-de-percolacion]] (componente gigante, umbral crítico, "degradación controlada") es el marco formal correcto para analizar qué tan resiliente es una red OT/SCADA real ante la caída de nodos o enlaces — el mismo tipo de pregunta que [[../entidades/proyecto-red-ucuenca]] responde para la red de datos de la universidad.

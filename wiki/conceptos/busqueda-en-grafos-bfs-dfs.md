@@ -96,4 +96,4 @@ end
 
 ## Ver también
 
-[[caminos-minimos-dijkstra-floyd-warshall]], [[flujo-maximo-ford-fulkerson-edmonds-karp]], [[teoria-de-percolacion]], [[deteccion-comunidades-louvain]]
+[[caminos-minimos-dijkstra-floyd-warshall]], [[flujo-maximo-ford-fulkerson-edmonds-karp]], [[teoria-de-percolacion]], [[deteccion-comunidades-louvain]], [[../entidades/synchrocity-algoritmos-m5]]

@@ -64,4 +64,4 @@ Resiliencia de Internet (routers/sistemas autónomos), infraestructura crítica 
 
 ## Ver también
 
-[[busqueda-en-grafos-bfs-dfs]], [[flujo-maximo-ford-fulkerson-edmonds-karp]], [[../entidades/proyecto-percolacion-sombra-digital]]
+[[busqueda-en-grafos-bfs-dfs]], [[flujo-maximo-ford-fulkerson-edmonds-karp]], [[../entidades/synchrocity-algoritmos-m5]]

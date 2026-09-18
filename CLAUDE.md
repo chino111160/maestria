@@ -118,3 +118,7 @@ Todas estas páginas deben enlazar hacia atrás a los conceptos técnicos releva
 ## Convenciones de git
 
 Solo `wiki/*.md` y `CLAUDE.md` se versionan de forma rutinaria (las fuentes crudas ya están gitignoreadas por tipo — ver `.gitignore`). No crear commits automáticamente: seguir la política estándar de solo commitear cuando el usuario lo pida explícitamente.
+
+## Carpeta `reciclaje/`
+
+`reciclaje/` (raíz del vault) guarda el material retirado por estar desactualizado o duplicado, **con la misma ruta relativa que tenía** y un manifiesto (`_manifiesto.tsv`, `LEEME.md`, `restaurar.py`). No es fuente ni se ingiere en el wiki; el usuario la revisa y decide qué recuperar o borrar. Al retirar material nuevo: mover (nunca borrar), añadir a ese manifiesto y actualizar las rutas citadas en el wiki.

@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, bitacora, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-09-18
 estado: activo
 ---
 
@@ -13,6 +13,51 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 **Nota**: las entradas hasta ahora son **reconstruidas** a partir de fechas de modificación de archivos y contenido de `tesis/` — no son un relato en primera persona del usuario. Reemplazar/ampliar con las entradas reales conforme el usuario las dicte.
 
 ---
+
+## [2026-09-18] Depuración del vault: material retirado a `reciclaje/`
+
+A pedido del usuario se retiraron 65 elementos (954 MB) desactualizados o duplicados a `reciclaje/`, conservando rutas y sin borrar nada (guía: `reciclaje/LEEME.md`; manifiesto `reciclaje/_manifiesto.tsv`; script `reciclaje/restaurar.py`). En la tesis: las líneas anteriores del protocolo (`corregido`, `actualizado_v2/v3`, `MCIE_Efrain_v7_logo/`, `sd_tmp.*`, `sombra_digital.*`), el PPTX original, tres zips de instantáneas antiguas, `tesis_protocolo*` (borradores de mayo) y dos duplicados voluminosos (`federated learning frameworks.pdf`, `carga vehiculos electricos.pdf`). Fuera de la tesis: `M2/respaldo/`, el `Presentacion.mp4` duplicado de M5 y 6 zips cuyo contenido existe idéntico fuera, y basura temporal (`~$*`, `~WRL*.tmp`, `.DS_Store`, `__MACOSX`). Las rutas citadas en el wiki se actualizaron; las entradas históricas de esta bitácora y de `log.md` conservan las rutas de entonces.
+
+## [2026-09-18] Versión v4 del protocolo en dos formatos y verificación bibliográfica
+
+El usuario pidió llevar **ambas** líneas del protocolo (`corregido` y `actualizado_v3`) a un estado completo, con todas las correcciones y actualizaciones. Se creó `tesis/sombra digital/protocolo-v4/` (contenido común + formato corregido + formato MCIE v7, 26 págs. cada uno). Al verificar la bibliografía contra Crossref se descubrió que ~21 referencias del protocolo no existen o apuntan a otros artículos (incluidas las de la Tabla 1 y del anexo PRISMA); se retiraron y se sustituyeron por trabajos verificados. El anexo PRISMA pasó a plantilla (la búsqueda real de OE1 sigue pendiente). Se incorporaron datos reales (GAD Cuenca, red SUMO de Cuenca del grupo, conteos de movilidad 2023). El borrador Word se rehízo como `SynchroCity_Tesis_Borrador_2026-09-18.docx` alineado con v4 (el de 09-17 quedó en `correcciones/_obsoletos/`). Detalle en [[correcciones-protocolo]] (Ronda 3).
+
+## [2026-09-18] Reorganización de la carpeta de correcciones
+
+El usuario renombró `tesis/Nueva carpeta` a "correcciones" (quedó como `Correciones`, con una "c" menos) y la movió dentro de `tesis/sombra digital/`, indicando que **desde ahí continuará la tesis**. Se revisó y reorganizó: carpeta renombrada a `correcciones`; `ronda-1_2026-07-03/` (versión revisada, `correcciones.docx` con 9 comentarios, snapshot LaTeX que compila y produce el `sd_tmp.pdf` de 28 pp.); `ronda-2_2026-07-22/` (informe Astudillo-Salinas y correcciones GGG, movidos desde `sombra digital/`); `_duplicados-verificados/` (2 copias idénticas por MD5); y un `LEEME.md` con la línea de tiempo de versiones, el estado de cada observación y las decisiones pendientes. Nada se borró; ver `_manifiesto-reorganizacion.txt`.
+
+Hallazgos: (1) la ronda 1 se aplicó completa (2 comentarios no verificables por texto); (2) la versión `v3` (23-jul) casi no contiene las correcciones de fondo de la ronda 2 (verificado por texto), mientras `sombra_digital_corregido` (22-jul) las incorpora completas; la última versión con las correcciones aplicadas es esa; (3) la ronda 1 borró el OE de evaluación de CSA y la ronda 2 pidió añadir uno: contradicción a confirmar con el director. Detalle en [[correcciones-protocolo]].
+
+## [2026-09-18] Ingesta de correcciones, material de difusión y papers de referencia
+
+Se ingirieron los tres bloques que estaban "pendientes de ingesta". Páginas nuevas: [[correcciones-protocolo]] y [[material-difusion]]; reescrita la sección de papers de [[estado-del-arte]]. Hallazgos que cambian cosas:
+
+1. **Dos líneas divergentes del protocolo.** Las correcciones de los revisores (Astudillo-Salinas: 18 de fondo; "GGG": 40 de forma) están aplicadas por completo en `sombra_digital_corregido.tex` (22-jul) pero **casi ausentes** en `actualizado_v3.pdf` (23-jul), cuya fuente es `MCIE_Efrain_v7_logo/main.tex` (≥3 intersecciones, OE1–OE5, HBEFA 3.1; matiz añadido tras la reorganización de `correcciones/`). Decisión pendiente: cuál es la vigente. Ver [[../estudio/pendientes]].
+2. **Bibliografía con problemas de integridad.** Varias entradas de `references.bib` contradicen los PDF reales del vault, y otras están marcadas "pendiente de verificación". Detalle en [[estado-del-arte]].
+3. **Los "9 papers"** son la lista de trabajos relacionados de la presentación `ITS_v1.pdf` del DEET; se leyeron los que hay en el vault y se corrigieron 6 suposiciones previas del wiki (autoría, venue, duplicados, dos PDF que no eran papers).
+4. **Póster y PPTX**: derivan de la línea v3; sus "resultados" (dashboard) son ilustraciones generadas, no mediciones; el PPTX es de imágenes con el guion en las notas del orador.
+5. Hallazgos útiles para el trabajo: red SUMO de Cuenca de 114 km² con 361 semáforos y ciclo fijo real de 90 s (42/6/42) ya construida por el grupo (Gap-Fuzzy); prototipo *hardware-in-the-loop* con regulador real vía UNE 135401-4 (`ITS_v1`).
+
+## [2026-09-18] Corrección de mención: "Procesamiento Digital de Señales y Comunicaciones" → "Electrónica y Control"
+
+El usuario aclaró que ya no cursa la mención "Procesamiento Digital de Señales y Comunicaciones" sino **"Electrónica y Control"** (la mención que este wiki ya asumía correctamente desde su creación, según `CLAUDE.md`). El encabezado de la mención antigua seguía impreso en los documentos LaTeX fuente de "sombra digital", que no habían sido corregidos:
+
+- `tesis/sombra digital/sombra_digital.tex`, `sombra_digital_corregido.tex`, `sd_tmp.tex`
+- `tesis/sombra digital/MCIE_Efrain_v7_logo/main.tex` (identificado como la fuente real de `actualizado_v3.pdf`, por coincidencia exacta de tamaño de archivo)
+- `tesis/Nueva carpeta/sombra_digital.tex` (esa carpeta hoy es `tesis/sombra digital/correcciones/ronda-1_2026-07-03/fuente-latex/`)
+- `tesis/poster/poster_sombra_digital.tex`
+
+Se corrigió el encabezado en los 6 archivos y se recompiló `MCIE_Efrain_v7_logo/main.tex` (pdflatex + bibtex + 2 pasadas, sin citas indefinidas). El PDF resultante es `tesis/sombra digital/actualizado_v3_mencion-EyC.pdf` — **el mismo contenido de v3**, solo con la mención corregida (primero se llamó `actualizado_v4.pdf`, pero se renombró porque no es una versión nueva de contenido; ver la entrada de ingesta más abajo). `actualizado_v3.pdf` se conserva sin tocar. También se recompiló `sombra_digital_corregido.tex` in situ (sobrescribe su propio `.pdf`).
+
+**Segunda pasada (misma fecha)**: una revisión inicial de los `.docx` había pasado por alto la mención antigua (la búsqueda fallaba por el acento). Se corrigieron además: `SynchroCity_DenunciaTesis.docx`, `FORD-FULKERSON Y EDMONDS-KARP actualizado.docx`, `ford_fulkerson_edmonds_karp_synchrocity.docx`, `tesis corregida.pptx`, y los informes de M5 `K means sombra digital/k means sombra digital.docx` y `louvain sombras digitales/louvain sombras digitales.docx`; el PDF del póster se recompiló con XeLaTeX; y del PPTX `SynchroCity_Digital_Shadow.pptx` (mención incrustada en la imagen de la portada y en las notas) se generó una copia nueva `SynchroCity_Digital_Shadow_EyC.pptx`. No se tocaron entregas de otros módulos ni el borrador de junio (`tesis-gemelos-digitales-cuenca-master`), que conservan la mención con la que se escribieron.
+
+**No se tocó** `tesis/tesis-gemelos-digitales-cuenca-master/main.tex` por ser el borrador de junio 2026 ya superado y conservado deliberadamente como antecedente histórico del framing de "Gemelo Digital".
+
+## [2026-09-17] Borrador de tesis completo en Word para sustentación
+
+A pedido del usuario ("necesito de tu ayuda, desarróllame el tema como si ya fuera a presentar la tesis definitiva"), se generó `tesis/sombra digital/SynchroCity_Tesis_Borrador_2026-09-17.docx` (**reemplazado el 2026-09-18 por `SynchroCity_Tesis_Borrador_2026-09-18.docx`**; el original está en `correcciones/_obsoletos/`): un borrador con la estructura completa de una tesis (portada, resumen/abstract, 6 capítulos, referencias, anexos), construido enteramente sobre el contenido ya ingerido en [[protocolo]], [[estado-del-arte]], [[cronograma]] y [[../entidades/synchrocity-algoritmos-m5]].
+
+El documento distingue explícitamente entre lo ya ejecutado (los 6 estudios de factibilidad algorítmica de M5, presentados como resultados preliminares en el Cap. 4) y las metas comprometidas aún pendientes de ejecución empírica (OE2-OE4, correspondientes a S2-S3 del cronograma) — no se inventaron resultados de CPE/MAPE/reducción de retraso que todavía no existen. Es un documento de trabajo, no la versión final: antes de sustentar, debe completarse la sección 4.3 con resultados reales conforme avancen las fases 2-4, y verificarse la bibliografía (año/volumen/DOI) contra las fuentes originales en `tesis/`.
 
 ## [2026-07] Formalización del protocolo — pivote de "Gemelo Digital" a "Sombra Digital"
 
@@ -34,6 +79,7 @@ Primer borrador completo de tesis (`tesis-gemelos-digitales-cuenca-master/main.t
 
 ## Pendiente de ingesta
 
-- `sombra digital/informe_correcciones.pdf`/`.tex` (22 jul 2026) y `correcciones_ggg.pdf` — detalle de las correcciones solicitadas por el comité/director, aún no examinadas línea por línea.
-- `poster/poster_sombra_digital.pdf`/`.tex` y `SynchroCity_Digital_Shadow.pptx` — material de difusión, no ingerido.
-- Los 9 papers de referencia en `tesis/` — mapeados a la revisión de literatura en [[estado-del-arte]], pero no leídos en su totalidad (solo primera página/metadatos para confirmar autoría y relación con el protocolo).
+- ~~informe_correcciones / correcciones_ggg~~, ~~póster y PPTX~~, ~~papers de referencia~~: ingeridos el 2026-09-18 (ver arriba).
+- `poster/SynchroCity_Urban_Digital_Shadow.pptx` (10-jun, versión previa del PPTX) y `sombra digital/readme.docx` (4 MB): no examinados.
+- Dos PDF citados por el grupo que **no están en el vault**: Barbecho et al. 2021 (*Computer Communications*) y Bazán-Guillén et al. 2025 (*IEEE OJ-COMS*).
+- Lectura completa de `carga vehiculos electricos.pdf` (protocolo de J. Quito, 43 pp.) — solo se identificó su portada.

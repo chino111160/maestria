@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M7]
 tags: [modelado, identificacion-de-sistemas, control, filtro-de-kalman]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-09-17
 fuentes: 10
 estado: activo
 ---
@@ -29,6 +29,20 @@ Temario según numeración de clases: introducción, sistemas LTI, modelado para
 
 Con esto, **la serie completa de 7 clases de M7 está ingerida** (01–07), junto con todos los proyectos/prácticas resueltas encontradas en el vault (`valve_id_matlab/julia`, `choi1/2/3`).
 
+## Material de estudio derivado (español, 2026-09-17)
+
+A partir de las 7 fuentes ya ingeridas arriba, se generaron 7 documentos Word (.docx) en español, como material de estudio detallado y ampliado pedagógicamente — no son traducciones literales de las diapositivas, sino desarrollos completos de cada derivación, con notas "para principiantes", ejemplos resueltos paso a paso, tablas comparativas y enlaces explícitos entre documentos (cada uno referencia en qué sección de los anteriores se apoya). Pensados para quien está construyendo su base en identificación de sistemas desde cero, en paralelo a las páginas de concepto de este wiki (que son más un mapa de referencia rápida que un desarrollo pedagógico completo).
+
+- [`01_Intro_Identificacion_Sistemas_ES.docx`](<../../M7Modelado e identificacion/01_Intro_Identificacion_Sistemas_ES.docx>) — corresponde a `01_Intro.pdf`.
+- [`02_LTI_Systems_ES.docx`](<../../M7Modelado e identificacion/02_LTI_Systems_ES.docx>) — corresponde a `02_LTI_systems.pdf`.
+- [`03_ParametricModeling_ES.docx`](<../../M7Modelado e identificacion/03_ParametricModeling_ES.docx>) — corresponde a `03_parametricModeling.pdf`.
+- [`04_StateSpace_ES.docx`](<../../M7Modelado e identificacion/04_StateSpace_ES.docx>) — corresponde a `04_StateSpace.pdf`.
+- [`05_Kalman_Filter_ES.docx`](<../../M7Modelado e identificacion/05_Kalman_Filter_ES.docx>) — corresponde a `05_Kalman_Filter.pdf`.
+- [`06_Observers_ES.docx`](<../../M7Modelado e identificacion/06_Observers_ES.docx>) — corresponde a `06_Observers.pdf`.
+- [`07_ModelValidation_ES.docx`](<../../M7Modelado e identificacion/07_ModelValidation_ES.docx>) — corresponde a `07_ModelValidation.pdf`.
+
+Estos 7 archivos están gitignoreados (como todo `.docx` del vault, ver `.gitignore`) — este wiki es el único registro versionado de que existen y de su alcance.
+
 ## Fuentes detectadas (aún sin ingerir — bajo valor o no accesibles)
 
 - Ljung — System Identification: Theory for the User; Box/Jenkins/Reinsel/Ljung — Time Series Analysis; Landau — Digital Control Systems (libros de referencia completos — se citan puntualmente desde las páginas de concepto, no se ingieren como libro)
@@ -47,3 +61,5 @@ Con esto, **la serie completa de 7 clases de M7 está ingerida** (01–07), junt
 ## Conexión con tesis / enfoque IA+automatización
 
 Módulo núcleo: identificación de sistemas y espacio de estados es la base formal para modelar la dinámica de tráfico de SynchroCity (sombra digital de la tesis), y el filtro de Kalman/observadores son técnicas directamente aplicables a estimación de estado en sistemas de control industrial. Ver [tesis/estado-del-arte.md](../tesis/estado-del-arte.md).
+
+**Conexión con M4**: [[metodo-minimos-cuadrados]] y [[validacion-de-modelos]] (FIT%, validación cruzada, análisis de residuos) son la misma disciplina de "ajustar y validar un modelo a partir de datos" que M4 cubre con vocabulario de ciencia de datos ([[../conceptos/evaluacion-y-despliegue-modelos]], grid search, bagging/boosting). Diferencia clave: M7 asume estructura temporal/dinámica explícita (regresores son valores pasados de la propia señal); M4 generalmente no.

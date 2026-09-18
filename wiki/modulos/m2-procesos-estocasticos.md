@@ -26,7 +26,7 @@ Fundamentos de probabilidad, estadística descriptiva y momentos, hasta llegar a
 - `e-mails/Math--Bertsekas_Tsitsiklis_Introduction_to_probability.pdf` — libro de texto de referencia estándar.
 - `e-mails/resumen met estocasticos.docx` — notas propias del estudiante, redundantes con las páginas de concepto ya escritas.
 - `e-mails/Jupiter_proyectos/` — **contiene un entorno vendorizado pesado** (por instrucción de CLAUDE.md, no se globbeó completo); incluye tareas de clase (`Procesos estocásticos_Tarea 1.pdf/docx`, `Tarea1_Procesos_Estocasticos.ipynb`) que valdría la pena revisar en una ingesta puntual futura si hace falta el detalle.
-- `respaldo/`, `vocalIdentification_proyecto_prueba/` — copias de respaldo/prueba del proyecto de vocales, no aportan contenido nuevo sobre la versión principal ya ingerida.
+- `respaldo/` (movido a `reciclaje/M2 Procesos Estocasticos/respaldo/` el 2026-09-18) y `vocalIdentification_proyecto_prueba/` — copias de respaldo/prueba del proyecto de vocales. `respaldo/` no aportaba nada sobre la versión principal; `_prueba` sí tiene 12 archivos propios (se dejó en su sitio).
 - `Efrain_alvarado.zip` — comprimido, probablemente contiene el mismo proyecto de vocales empaquetado para entrega.
 
 ## Conceptos generados

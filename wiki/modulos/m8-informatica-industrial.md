@@ -36,3 +36,5 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 ## Conexión con tesis / enfoque IA+automatización
 
 La pirámide CIM formaliza dónde encaja un sistema de control de tráfico inteligente (nivel de control vs. nivel de datos/supervisión) — marco útil para justificar la arquitectura de SynchroCity, la sombra digital de la tesis. La arquitectura IIoT de 4 eslabones (cosas→edge→premisas→nube) es prácticamente un plano reutilizable para cualquier proyecto de sensado urbano/tráfico: sensores de tráfico como "cosas", un gateway/edge que filtra localmente, y la nube con modelos de IA — el mismo patrón que ya usa DataLights en sus casos de Cuenca (fugas de agua + IA).
+
+**Conexión con M5**: [[../conceptos/redes-de-control-vs-redes-de-datos]] distingue OT/IT a nivel de arquitectura física; [[../conceptos/teoria-de-percolacion]] de M5 da el marco matemático para responder, sobre esa misma red OT, qué tan degradada puede estar (qué fracción de nodos/enlaces caídos) antes de perder funcionalidad — directamente relevante para argumentar la resiliencia de cualquier despliegue industrial o de SynchroCity ante fallos de sensores/comunicación.

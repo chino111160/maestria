@@ -59,4 +59,4 @@ Twitter/X (echo chambers, grupos políticos), proteómica (módulos funcionales 
 
 ## Ver también
 
-[[busqueda-en-grafos-bfs-dfs]], [[../conceptos/modelos-de-clasificacion-y-regresion]], [[teoria-de-percolacion]]
+[[busqueda-en-grafos-bfs-dfs]], [[../conceptos/modelos-de-clasificacion-y-regresion]], [[teoria-de-percolacion]], [[../entidades/synchrocity-algoritmos-m5]]

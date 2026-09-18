@@ -92,4 +92,4 @@ Regla práctica: **pesos uniformes** → BFS; **pesos ≥0, una fuente** → Dij
 
 ## Ver también
 
-[[busqueda-en-grafos-bfs-dfs]], [[flujo-maximo-ford-fulkerson-edmonds-karp]], [[teoria-de-percolacion]]
+[[busqueda-en-grafos-bfs-dfs]], [[flujo-maximo-ford-fulkerson-edmonds-karp]], [[teoria-de-percolacion]], [[../entidades/synchrocity-algoritmos-m5]]

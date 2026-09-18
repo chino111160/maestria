@@ -2,14 +2,18 @@
 tipo: tesis
 tags: [tesis, protocolo, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-09-18
 fuentes: 1
 estado: activo
 ---
 
 # Protocolo de tesis — SynchroCity
 
-Fuente cruda: [`../../tesis/`](<../../tesis/>), documento formal en [`../../tesis/sombra digital/actualizado_v3.pdf`](<../../tesis/sombra digital/actualizado_v3.pdf>) ("Denuncia del Tema de Tesis de Investigación", versión más reciente de julio 2026; ver también `sombra_digital_corregido.tex`/`.pdf` y `Nueva carpeta/` para versiones previas).
+Fuente cruda: [`../../tesis/`](<../../tesis/>), documento formal en [`../../reciclaje/tesis/sombra digital/actualizado_v3.pdf`](<../../reciclaje/tesis/sombra digital/actualizado_v3.pdf>) ("Denuncia del Tema de Tesis de Investigación", julio 2026; ver también `sombra_digital_corregido.tex`/`.pdf` y `correcciones/ronda-1_2026-07-03/` para versiones previas). **Esta página describe la versión "v3", que casi no incorpora las correcciones de los revisores** (la última versión con las correcciones aplicadas es `sombra_digital_corregido`) — ver [[correcciones-protocolo]] (versión `corregido`: 2 intersecciones instrumentadas, OE1–OE6, HBEFA 4.2, Wilcoxon, OSM). Material de correcciones reorganizado en `tesis/sombra digital/correcciones/` (guía en su `LEEME.md`). `actualizado_v3_mencion-EyC.pdf` es el mismo v3 recompilado el 2026-09-18 con la mención corregida (no es una versión nueva de contenido).
+
+> **Versión vigente (2026-09-18): v4** — carpeta [`tesis/sombra digital/protocolo-v4/`](<../../tesis/sombra digital/protocolo-v4/LEEME.md>). Es el contenido de `sombra_digital_corregido` (todas las observaciones de Astudillo-Salinas y GGG) con bibliografía verificada, publicado en dos formatos (corregido y MCIE v7). Cambios respecto a v3, que es lo que describen las secciones "Objetivos", "Metodología" y "Cronograma" más abajo (histórico): **2 intersecciones instrumentadas + grafo híbrido de 5 nodos**, **OE1–OE6** (OE4 co-simulador SUMO, OE5 evaluación CSA con Wilcoxon y ablación, OE6 difusión), Webster con **x<0,85**, **HBEFA 4.2** ajustado por altitud/flota, red vial y fuente externa **OpenStreetMap** (ya sin Google Maps/Waze), verbo "Desarrollar", "criterios de éxito verificables", VEHITS/ITSC 2027, IF 6,8/2,7. Ver [[correcciones-protocolo]].
+
+> **Archivos movidos (2026-09-18)**: las versiones anteriores del protocolo (`actualizado_v3*.pdf`, `sombra_digital_corregido.*`, `MCIE_Efrain_v7_logo/`, `sd_tmp.*`, `sombra_digital.*`) están ahora en `reciclaje/tesis/sombra digital/`, porque `protocolo-v4/` las sustituye. Ver `reciclaje/LEEME.md`.
 
 ## Datos formales
 
@@ -19,6 +23,7 @@ Fuente cruda: [`../../tesis/`](<../../tesis/>), documento formal en [`../../tesi
 - **Revistas objetivo**: *Smart Cities* (MDPI, Q1) e *IET Intelligent Transport Systems* (Q2).
 - **Firmado**: 13 de julio de 2026 (estudiante y director).
 - **Evolución del framing**: el repositorio `tesis-gemelos-digitales-cuenca-master/` (borrador de junio 2026) usaba el marco de "Gemelo Digital" (bidireccional); el protocolo formal de julio 2026 lo redefine explícitamente como **Sombra Digital (SD)** — sincronización **unidireccional** físico→virtual, sin lazo de actuación sobre la infraestructura real. Ver distinción en [[../conceptos/teoria-de-percolacion]] y [[../entidades/synchrocity-algoritmos-m5]].
+- **Corrección de mención (2026-09-18)**: el usuario cambió de mención dentro de la Maestría en Ciencias de la Ingeniería Eléctrica — de "Procesamiento Digital de Señales y Comunicaciones" a **"Electrónica y Control"** (la que usa este wiki desde su creación, ver `CLAUDE.md`). Los documentos fuente de "sombra digital" (`.tex`) aún tenían el encabezado con la mención antigua; se corrigieron y recompilaron. Ver detalle en [[bitacora]]. Otros documentos corregidos: `SynchroCity_DenunciaTesis.docx`, `tesis corregida.pptx`, `SynchroCity_Digital_Shadow_EyC.pptx` (copia nueva del PPTX), el póster y los informes M5 de K-means y Louvain.
 
 ## Problema
 
@@ -42,7 +47,7 @@ El grupo de investigación (Quito, Barbecho, Alvarado — reporte institucional 
 
 *¿En qué medida una sombra digital sustentada en fusión de datos heterogéneos puede caracterizar con fidelidad el estado de la red vial de Cuenca y constituirse en entorno de evaluación de algoritmos de control semafórico adaptativo, reduciendo el retraso vehicular y la huella de carbono respecto al control de tiempo fijo?*
 
-## Objetivos
+## Objetivos (v3, histórico)
 
 **General**: Diseñar e implementar SynchroCity, sombra digital de tráfico urbano para Cuenca sustentada en fusión bayesiana de datos heterogéneos, que caracterice la congestión en intersecciones críticas y sirva de entorno de evaluación comparativa de algoritmos CSA.
 
@@ -53,7 +58,7 @@ El grupo de investigación (Quito, Barbecho, Alvarado — reporte institucional 
 - **OE4**: Evaluar y comparar Webster dinámico vs. RL multi-agente (PPO/DQN) contra línea base de tiempo fijo, en retraso medio/longitud de cola/tiempo de viaje/CO2/NOx, co-simulación SUMO/TraCI con red calibrada (GEH≤5 en 85% de aforos), ≥30 réplicas por escenario.
 - **OE5**: Publicación en revista Q1/Q2 + ponencia internacional + repositorio open source reproducible.
 
-## Metodología (5 fases, mapeadas a OE1-OE5)
+## Metodología (v3, histórico: 5 fases, OE1-OE5)
 
 1. **Revisión del estado del arte** (OE1) — PRISMA 2020 adaptado, descriptores: digital shadow/twin, traffic signal control, computer vision, data fusion, ITS, adaptive signal control, Bayesian fusion, reinforcement learning, SUMO.
 2. **Visión por computadora** (OE2) — 35 intersecciones candidatas (ej. Av. de las Américas + Ordóñez Lasso, Huayna Cápac + Gran Colombia), anotación semi-automática (RoboFlow, VGGAnnotator, SAM), clases: automóvil/camioneta/bus/motocicleta/triciclo. Compara YOLOv8x, YOLO-NAS, RF-DETR + ByteTrack (+ReID OSNet); métricas mAP50, MOTA, IDF1, CPE. Homografía plana con limitación declarada (pendientes del centro histórico → error de proyección, umbral 0.8 m).
@@ -78,6 +83,10 @@ Dataset Cuenca-ITS público (≥3,000 fotogramas); pipeline de visión CPE≤5%;
 ## Consideraciones éticas
 
 Cumplimiento LOPDP (Ecuador): anonimización automática de matrículas/rostros antes de almacenamiento permanente; dataset público sin fotogramas identificables; acceso a cámaras municipales vía convenio institucional + aval del Comité de Ética UCuenca; repositorio público solo con modelos/métricas agregadas, nunca video crudo.
+
+## Versión corregida por los revisores (julio 2026)
+
+Deltas respecto a lo descrito arriba, según [[correcciones-protocolo]]: alcance mínimo viable de **2 intersecciones instrumentadas** (grafo híbrido de 5 nodos con 3 estimados), **OE5** nuevo de evaluación de CSA (Webster fijo / dinámico / RL, Wilcoxon pareada α=0,05) y **OE6** de difusión, Webster válido solo con **x<0,85**, emisiones con **HBEFA 4.2** y correcciones por altitud/flota, red vial y capa de tráfico desde **OpenStreetMap** en vez de Google Maps, "resultados esperados" → "criterios de éxito verificables", verbo "Desarrollar", y difusión a VEHITS/ITSC **2027**. Difusión: [[material-difusion]]. Estado: **pendiente de decidir cuál es la línea vigente**.
 
 ## Conexión con módulos
 

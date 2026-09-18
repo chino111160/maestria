@@ -24,8 +24,10 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 ## Tesis — SynchroCity (sombra digital de tráfico, Cuenca)
 
 - [Protocolo](tesis/protocolo.md) — título, pregunta de investigación, objetivos OE1-OE5, metodología en 5 fases, recursos, riesgos. **Completo** (fuente: "Denuncia del Tema de Tesis" firmada 13-jul-2026).
-- [Estado del arte](tesis/estado-del-arte.md) — 3 ejes de la revisión PRISMA, tabla comparativa vs. 7 trabajos previos, papers del propio grupo de investigación. **Completo.**
+- [Estado del arte](tesis/estado-del-arte.md) — 3 ejes de la revisión PRISMA, tabla comparativa vs. 7 trabajos previos, papers del propio grupo (metadatos verificados) y advertencia de integridad bibliográfica. **Completo** (reescrito 2026-09-18).
 - [Cronograma](tesis/cronograma.md) — 3 semestres (jul 2026 – dic 2027), riesgos y mitigaciones. **Completo.**
+- [Correcciones al protocolo](tesis/correcciones-protocolo.md) — rondas 1-3: 9 comentarios (3-jul), 18 de fondo + 40 de forma (22-jul), y v4 (18-sep) con verificación de la bibliografía. **Completo** (2026-09-18)
+- [Material de difusión](tesis/material-difusion.md) — póster y presentación PPTX (guion en notas del orador); cifras del dashboard son ilustraciones. **Completo** (2026-09-18)
 - [Bitácora de avance](tesis/bitacora.md) — evolución Gemelo Digital → Sombra Digital, reconstruida de metadatos de archivo. **Completo** (reconstruida, no narrada por el usuario aún).
 
 ## Conceptos
@@ -99,6 +101,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)
 - [Mauricio Espinoza Mejía](entidades/mauricio-espinoza.md) — profesor M4
 - [Prácticas RapidMiner/Altair — consumo eléctrico doméstico](entidades/practicas-rapidminer-consumo-electrico.md) — procesos .rmp y respuestas entregadas, examen integrador de pérdidas por sequía (M4)
+- [Fabián Astudillo-Salinas](entidades/fabian-astudillo-salinas.md) — profesor M5, teoría de grafos aplicada
 - [Proyecto final: robustez de la red UCuenca](entidades/proyecto-red-ucuenca.md) — 177 nodos/209 aristas, 11 problemas, propuesta de rediseño con 5 intervenciones (M5)
 - [Proyecto IEEE 24-bus](entidades/proyecto-ieee-24-bus.md) — expansión de transmisión, MILP, centralidad de Brandes (M5, dominio eléctrico)
 - [Proyecto Julia: detección de anomalías/botnets en redes](entidades/proyecto-julia-deteccion-anomalias-redes.md) — centralidad, SIR con cuarentena, Louvain (M5)

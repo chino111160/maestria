@@ -122,4 +122,4 @@ end
 
 ## Ver también
 
-[[busqueda-en-grafos-bfs-dfs]], [[caminos-minimos-dijkstra-floyd-warshall]], [[teoria-de-percolacion]], [[../entidades/proyecto-flujo-maximo-ff-ek]]
+[[busqueda-en-grafos-bfs-dfs]], [[caminos-minimos-dijkstra-floyd-warshall]], [[teoria-de-percolacion]], [[../entidades/synchrocity-algoritmos-m5]]

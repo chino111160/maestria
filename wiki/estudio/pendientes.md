@@ -2,7 +2,7 @@
 tipo: estudio
 tags: [pendientes]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-09-18
 estado: activo
 ---
 
@@ -20,6 +20,7 @@ Prácticas, exámenes, entregas y hitos de tesis con fecha conocida. Se actualiz
 | sin fecha en el material | M7 | **Assignment `07_ModelValidation.pdf`** (slide 20): dividir `valve.txt` en 70/30 estimación/validación, reajustar ARX solo en estimación, reportar FIT en ambos conjuntos (simulación y predicción a un paso), graficar autocorrelación y correlación cruzada de residuos con bandas 95%, y si falla proponer un cambio estructural | **abierto** — depende de resolver primero el ítem 3 del Assignment no. 2 de arriba (ajustar LS/ARX a `valve.txt`), que tampoco está hecho. Es la tarea de cierre de todo el ciclo M7 (identificación→validación) |
 | S2 del curso (fecha calendario no confirmada) | M8 | **Prueba U1** (cuestionario, cubre los 5 temas de la Unidad 1: redes industriales e I4.0, OT, modelo de madurez, pirámide CIM, control vs. datos) + **Informe L1** (formato IEEE doble columna, repositorio GitHub, rúbrica APE) | pendiente — cierra la Unidad 1 (20%+30% de la nota) |
 | sin fecha en el material | M7 | Ejemplo de clase con EKF (`battmodel.m` + `ekf.m`, estado de carga de batería) referenciado en `05_Kalman_Filter.pdf` slide 27 | **archivos no presentes en el vault** — conseguir con el profesor o en la plataforma del curso antes de poder ejecutarlo |
+| **urgente antes de sustentar** | Tesis | Con la v4 ([[../tesis/correcciones-protocolo]]): (1) **ejecutar la búsqueda PRISMA real (OE1)** y completar el diagrama/tabla del anexo, hoy plantilla; (2) verificar con EMOV-EP que SCATS opera en Cuenca; (3) confirmar HBEFA 4.2 en la versión de SUMO; (4) confirmar título/autores de la presentación DEET (`quito2025gemelos`) y los factores de impacto 6,8/2,7; (5) alinear póster y PPTX con v4 (siguen en v3, con Google Maps y "5 o más intersecciones"); (6) decidir con el director si se acepta el alcance de 2 intersecciones | pendiente |
 | S1: jul–dic 2026 | Tesis | **OE1** (revisión sistemática PRISMA) y **OE2** (adquisición de datos + construcción del dataset Cuenca-ITS, ≥3,000 fotogramas anotados, CPE≤5%) — ver [[../tesis/cronograma]] | pendiente — protocolo firmado 13-jul-2026, S1 en curso |
 | S2: ene–jun 2027 | Tesis | **OE3** (modelo de fusión bayesiana, MAPE≤15%) + inicio **OE4** (evaluación CSA) | pendiente |
 | S3: jul–dic 2027 | Tesis | Cierre **OE4** (≥30 réplicas por escenario) + **OE5** (artículo Q1/Q2, ponencia, repositorio reproducible) | pendiente |

@@ -10,7 +10,7 @@ estado: activo
 
 # Proyecto: identificación automática de vocales
 
-Proyecto aplicado principal de M2 (procesamiento digital de señales + machine learning + procesos estocásticos), en `vocalIdentification_proyecto/` (con una copia de prueba en `vocalIdentification_proyecto_prueba/` y un respaldo en `respaldo/`).
+Proyecto aplicado principal de M2 (procesamiento digital de señales + machine learning + procesos estocásticos), en `vocalIdentification_proyecto/` (con una copia de prueba en `vocalIdentification_proyecto_prueba/` y un respaldo (ahora en `reciclaje/`) en `respaldo/`).
 
 ## Pipeline (`main.ipynb`)
 
