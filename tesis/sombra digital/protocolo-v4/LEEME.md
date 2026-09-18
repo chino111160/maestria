@@ -33,3 +33,7 @@ Sustituidos por trabajos reales: los del propio grupo (Pérez Peralta, Pérez Va
 - **`quito2025gemelos`**: hay tres listas de autores distintas en tus archivos (el `.bib`, las notas del PPTX y la presentación `ITS_v1`); usé la de `ITS_v1`. Confirmar título y autores con el grupo.
 - Las **firmas y fechas** de la Declaración (julio de 2026) no se modificaron.
 - Los **Factores de impacto** (6,8 y 2,7) vienen del informe de Astudillo; no los verifiqué.
+
+## Datos personales (cédula y teléfono)
+
+La cédula y el teléfono **no están en el repositorio**. `portada.tex` los lee de `datos_personales.tex`, un archivo local que git ignora; si no existe, la portada imprime marcadores. Para usar tus datos en otro equipo, copia `datos_personales.ejemplo.tex` como `datos_personales.tex` y escribe tus valores. Los PDF que compilas contienen tus datos reales, pero tampoco se suben (los PDF están ignorados).

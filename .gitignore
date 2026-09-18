@@ -38,3 +38,6 @@ reciclaje/
 
 # Temas de Obsidian de terceros (CSS con fuentes incrustadas; se reinstalan desde Obsidian)
 .obsidian/themes/
+
+# Datos personales del estudiante (cedula, telefono): solo locales; ver datos_personales.ejemplo.tex
+tesis/sombra digital/protocolo-v4/datos_personales.tex

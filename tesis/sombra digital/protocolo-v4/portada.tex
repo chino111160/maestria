@@ -1,11 +1,17 @@
+% Datos personales: se leen de datos_personales.tex (archivo local, ignorado por git).
+% Si no existe, se imprimen marcadores. Ver datos_personales.ejemplo.tex.
+\InputIfFileExists{datos_personales}{}{%
+  \providecommand{\cedulaEstudiante}{[cédula: completar en datos\_personales.tex]}%
+  \providecommand{\telefonoEstudiante}{[teléfono: completar en datos\_personales.tex]}}
+
 \begin{center}
     \textbf{DENUNCIA DEL TEMA DE TESIS DE INVESTIGACIÓN}
 \end{center}
 
 \begin{list}{}{}
     \item \textbf{Nombre completo:} Efrain Adolfo Alvarado Plasencia
-    \item \textbf{Cédula o pasaporte:} [CEDULA-OMITIDA]
-    \item \textbf{Número de teléfono:} [TELEFONO-OMITIDO]
+    \item \textbf{Cédula o pasaporte:} \cedulaEstudiante
+    \item \textbf{Número de teléfono:} \telefonoEstudiante
     \item \textbf{Email:} efrain.alvarado@ucuenca.edu.ec
     \item \textbf{Título de pregrado y año:} Ingeniería Eléctrica, 1988
 \end{list}

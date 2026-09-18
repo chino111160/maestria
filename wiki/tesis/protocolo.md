@@ -17,7 +17,7 @@ Fuente cruda: [`../../tesis/`](<../../tesis/>), documento formal en [`../../reci
 
 ## Datos formales
 
-- **Estudiante**: Efraín Adolfo Alvarado Plasencia (cédula [CEDULA-OMITIDA], email `efrain.alvarado@ucuenca.edu.ec`), Ingeniería Eléctrica (pregrado, 1988).
+- **Estudiante**: Efraín Adolfo Alvarado Plasencia (email `efrain.alvarado@ucuenca.edu.ec`; cédula y teléfono omitidos a propósito, viven solo en `protocolo-v4/datos_personales.tex`, archivo local ignorado por git), Ingeniería Eléctrica (pregrado, 1988).
 - **Director**: Pablo Andrés Barbecho Bautista, Ph.D. (mismo profesor de [M8](../modulos/m8-informatica-industrial.md) y de los [informes SynchroCity de M5](../entidades/synchrocity-algoritmos-m5.md)).
 - **Título preliminar**: *"Diseño e implementación de una sombra digital urbana para evaluación de algoritmos de Control Semafórico Adaptativo"*.
 - **Revistas objetivo**: *Smart Cities* (MDPI, Q1) e *IET Intelligent Transport Systems* (Q2).
