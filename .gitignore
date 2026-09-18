@@ -35,3 +35,6 @@ M4 Ciencia de Datos/household_power_consumption(*)/
 
 # Material retirado para revision del usuario (se queda solo local)
 reciclaje/
+
+# Temas de Obsidian de terceros (CSS con fuentes incrustadas; se reinstalan desde Obsidian)
+.obsidian/themes/
