@@ -1,0 +1,62 @@
+\documentclass[a4paper,12pt]{article}
+
+% ── Paquetes ─────────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{geometry}
+\geometry{top=3cm, bottom=4cm, left=2.5cm, right=2.5cm}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{pdflscape}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{tikz}
+\usepackage{comment}
+\usetikzlibrary{shapes,shapes.geometric,arrows.meta,positioning,fit,backgrounds,calc,babel}
+\hypersetup{linkcolor=black, colorlinks=true}
+
+% ── Corrección global de desbordamiento de márgenes ──────────────────────────
+\setlength{\emergencystretch}{3em}   % permite estirar espacios para evitar overfull
+\tolerance=800
+\hbadness=800
+
+% ── Colores ───────────────────────────────────────────────────────────────────
+\definecolor{blueTitle}{RGB}{0, 51, 102}
+\definecolor{grayText}{RGB}{89, 89, 89}
+\definecolor{colorYOLO}{RGB}{52,152,219}
+\definecolor{colorTrack}{RGB}{39,174,96}
+\definecolor{colorStable}{RGB}{155,89,182}
+\definecolor{colorInfer}{RGB}{230,126,34}
+\definecolor{colorSUMO}{RGB}{192,57,43}
+\definecolor{colorHomo}{RGB}{22,160,133}
+\definecolor{colorCtrl}{RGB}{44,62,80}
+\definecolor{colorZone}{RGB}{241,196,15}
+
+% ── Encabezado y pie de página ────────────────────────────────────────────────
+\setlength{\headheight}{55pt}
+\setlength{\headsep}{2.2cm}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\raisebox{0.5cm}{\includegraphics[height=1.5cm]{logo_ucuenca}}}
+\chead{\textcolor{blueTitle}{\textsc{\small MAESTRÍA EN CIENCIAS DE LA INGENIERÍA ELÉCTRICA CON MENCIÓN EN}}
+\textcolor{blueTitle}{\textsc{\small ELECTRÓNICA Y CONTROL}}}
+\rhead{}
+\cfoot{\thepage}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+\renewcommand{\figurename}{Figura}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\contentsname}{Índice}
+\input{portada}
+\input{cuerpo}
+\end{document}

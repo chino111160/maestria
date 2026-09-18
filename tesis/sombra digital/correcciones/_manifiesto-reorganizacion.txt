@@ -1,0 +1,26 @@
+Reorganizacion 2026-09-18. Cada linea: accion, origen relativo a "tesis/sombra digital/", destino, md5.
+Nada se borro. Para deshacer, mover cada archivo de vuelta a su origen.
+
+RENAME  Correciones  ->  correcciones  (hecho con PowerShell Rename-Item)
+MOVE  correcciones\MCIE___Efrain_Alvarado_Final (4).pdf  ->  correcciones\ronda-1_2026-07-03\MCIE___Efrain_Alvarado_Final (4).pdf  [6ee03131ed2bddc4fa9b0f2d1e979854]
+MOVE  correcciones\correcciones.docx  ->  correcciones\ronda-1_2026-07-03\correcciones.docx  [1d48f425c4ae3dc984bc3941fa7a86e2]
+MOVE  correcciones\imagenes  ->  correcciones\ronda-1_2026-07-03\fuente-latex\imagenes  [-]
+MOVE  correcciones\referencias.bib  ->  correcciones\ronda-1_2026-07-03\fuente-latex\referencias.bib  [ee733773c129d71552772d33ccfb0e0f]
+MOVE  correcciones\sd_tmp.aux  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sd_tmp.aux  [038a7012f92e9c5a76dd726eccd2ee0e]
+MOVE  correcciones\sd_tmp.bbl  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sd_tmp.bbl  [a0e3a2341144b9118614113f2e628143]
+MOVE  correcciones\sd_tmp.blg  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sd_tmp.blg  [4274468fcb2d267b28d601dc294f010d]
+MOVE  correcciones\sd_tmp.log  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sd_tmp.log  [f0d0f5217c1ebfb1d98498fda11ae91f]
+MOVE  correcciones\sd_tmp.out  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sd_tmp.out  [644d98c86b4781013d88846bc47993b2]
+MOVE  correcciones\sd_tmp.pdf  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sd_tmp.pdf  [f8e576b9ffc68850e4931cc7076f2d3e]
+MOVE  correcciones\sombra_digital.aux  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sombra_digital.aux  [09a7ee31e68807bfab77b496fac6e6a3]
+MOVE  correcciones\sombra_digital.log  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sombra_digital.log  [c1568d4a7ea42ae10fabe4040f5ffbd8]
+MOVE  correcciones\sombra_digital.out  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sombra_digital.out  [cba939060646eb4f05d384efd6b344a3]
+MOVE  correcciones\sombra_digital.pdf  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sombra_digital.pdf  [f8e576b9ffc68850e4931cc7076f2d3e]
+MOVE  correcciones\sombra_digital.synctex.gz  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sombra_digital.synctex.gz  [25e5e57023326fa3163bc3f78d833af8]
+MOVE  correcciones\sombra_digital.tex  ->  correcciones\ronda-1_2026-07-03\fuente-latex\sombra_digital.tex  [394865ff89d935407613235e8a8e2dfb]
+MOVE  MCIE___Efrain_Alvarado_Final (4).pdf  ->  correcciones\_duplicados-verificados\MCIE___Efrain_Alvarado_Final (4).pdf  [6ee03131ed2bddc4fa9b0f2d1e979854]
+MOVE  correcciones.docx  ->  correcciones\_duplicados-verificados\correcciones.docx  [1d48f425c4ae3dc984bc3941fa7a86e2]
+MOVE  informe_correcciones.pdf  ->  correcciones\ronda-2_2026-07-22\informe_correcciones.pdf  [db008291c16357642253b484c6c5f43f]
+MOVE  informe_correcciones.tex  ->  correcciones\ronda-2_2026-07-22\informe_correcciones.tex  [de9e72158b18ebae3b5c235cae8dc1dc]
+MOVE  correcciones_ggg.pdf  ->  correcciones\ronda-2_2026-07-22\correcciones_ggg.pdf  [c9ca5024130e32b5a66c53b61440a8e4]
+COPY  logo_ucuenca.pdf  ->  correcciones\ronda-2_2026-07-22\logo_ucuenca.pdf  [b37ea37fcfd0816093895478d66f1b0f]
