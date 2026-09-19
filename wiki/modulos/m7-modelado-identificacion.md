@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M7]
 tags: [modelado, identificacion-de-sistemas, control, filtro-de-kalman]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-17
+fecha_actualizacion: 2026-09-19
 fuentes: 10
 estado: activo
 ---
@@ -28,6 +28,14 @@ Temario según numeración de clases: introducción, sistemas LTI, modelado para
 - [x] `choi2 simulaciones/` (2026-09-16) — práctica de `02_LTI_systems.pdf` (no de modelado paramétrico, corrección de una nota anterior): convolución animada, filtro de media móvil (coautoría real del profesor), periodograma (reproduce el ejemplo de temperaturas de Inglaterra del deck), análisis Fourier de audio. Ver [[practica-choi2-lti-dsp]].
 
 Con esto, **la serie completa de 7 clases de M7 está ingerida** (01–07), junto con todos los proyectos/prácticas resueltas encontradas en el vault (`valve_id_matlab/julia`, `choi1/2/3`).
+
+## Manual de Laboratorios APE (componente práctico, 30 % de la nota) — lectura parcial
+
+`Manual de Laboratorios ape.pdf` (36 págs., Minchala, 17-sep-2026): 5 prácticas de taller (10-nov a 1-dic-2026) con MATLAB + NI myDAQ + Entrenador de Planta de Control (EPC, DataLights), cada una con Parte A (simulación) y Parte B (hardware) y cada una cierra un entregable de avance del proyecto final (identificación de un sistema dinámico con datos reales). **Leído en detalle**: prefacio, cap. 1 (equipo, mapeo de canales, seguridad, calendario, ponderación) y **Práctica 1** completa (adquisición y caracterización de series temporales de la planta térmica). **Práctica 2** también leída completa (motor DC: caracterización estática voltaje-velocidad, Yule-Walker AR/ARMA, Reto del freno, avance de proyecto). **Solo índice**: Prácticas 3–5 y anexo pendientes de lectura. Fechas y estado en [estudio/pendientes](../estudio/pendientes.md).
+
+Trabajo derivado para la Práctica 1 (2026-09-19): carpeta `M7Modelado e identificacion/practica1_ape/` con 4 scripts MATLAB (`p1_prueba_de_vida.m`, `p1_adquisicion.m`, `p1_analisis.m`, `p1_reto_ventilador.m`; análisis y lógica de adquisición se probaron en MATLAB R2025b contra una myDAQ y una planta térmica simuladas; **no se han probado con el equipo real**) y `Informe_Practica1_APE_plantilla.docx`. Discrepancias detectadas en el manual: el código de la Parte A carga `valve.txt`, pero el archivo del vault es `valveProp.txt`, y su columna 1 es el voltaje de control (entrada), no una salida.
+
+Trabajo derivado para la Práctica 2 (2026-09-19): carpeta `M7Modelado e identificacion/practica2_ape/` con 8 archivos MATLAB (`velocidad_encoder.m`, `ajustar_ar_arma.m`, `p2_prueba_de_vida.m`, `p2_barrido_estatico.m`, `p2_respuesta_escalon.m`, `p2_modelos_ar_arma.m`, `p2_reto_freno.m`, `p2_avance_proyecto.m`) y `Informe_Practica2_APE_plantilla.docx`. Análisis probado con datos sintéticos; la adquisición no se pudo probar (la myDAQ figura en Windows como no conectada). Decisiones que se apartan del manual: (a) la velocidad se obtiene **contando flancos** del encoder, porque el Listing 3.2 usa `mean(abs(y))*(2*pi*10)` y la media de un tren de pulsos con ciclo de trabajo fijo no depende de la velocidad; (b) muestreo de adquisición de 10 kHz en vez de 1 kHz, porque a 36 ppr una frecuencia de pulsos alta se aliasaría; (c) `readwrite` (entrada y salida sincronizadas) en lugar de `write` + `read` sueltos; (d) `compare` con horizonte explícito (1 y 10 pasos), ya que el valor por defecto simula en lazo libre y un modelo de serie temporal pura decae a la media.
 
 ## Material de estudio derivado (español, 2026-09-17)
 

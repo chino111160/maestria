@@ -117,7 +117,7 @@ Todas estas páginas deben enlazar hacia atrás a los conceptos técnicos releva
 
 ## Convenciones de git
 
-Solo `wiki/*.md` y `CLAUDE.md` se versionan de forma rutinaria (las fuentes crudas ya están gitignoreadas por tipo — ver `.gitignore`). No crear commits automáticamente: seguir la política estándar de solo commitear cuando el usuario lo pida explícitamente.
+Solo `wiki/*.md` y `CLAUDE.md` se versionan de forma rutinaria (las fuentes crudas ya están gitignoreadas por tipo — ver `.gitignore`). Crear commits automáticamente al terminar cada tarea que modifique esos archivos, con un mensaje descriptivo y sin esperar a que el usuario lo pida. No hacer push salvo que el usuario lo pida explícitamente.
 
 ## Carpeta `reciclaje/`
 

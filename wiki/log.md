@@ -228,3 +228,45 @@ El usuario hizo publico el repositorio y se detecto que la cedula y el telefono 
 
 Tras reescribir el historial, el commit anterior a la limpieza seguia accesible por su SHA en GitHub. Para eliminarlo de inmediato se creo un repositorio privado nuevo con el historial limpio (14 commits, `main` = `9231b75`), se borro el repositorio antiguo y el nuevo se renombro a `chino111160/maestria`; el remoto local se reapunto sin cambios de URL. El repositorio antiguo no tenia issues, pull requests, secretos ni webhooks. Se verifico que `1cc0b07` ya no existe en GitHub. El permiso `delete_repo` del token de `gh` se concedio solo para esta operacion y se retiro despues. El respaldo local del repositorio previo (con los datos personales) queda fuera del vault, en la carpeta de documentos del usuario.
 
+
+## [2026-09-19] ingest | M7 — Manual de Laboratorios APE (lectura parcial) y kit de la Práctica 1
+
+A pedido del usuario ("¿qué tengo que hacer en la Práctica 1?") se leyó `M7Modelado e identificacion/Manual de Laboratorios ape.pdf` (`pdftotext`, sin overlays): prefacio, cap. 1 y Práctica 1 completos, más el inicio de la Práctica 2; las Prácticas 3–5 y el anexo quedan sin leer en detalle. Se cruzó con el sílabo (`ModeladoEIdentificacionSistemas-...pdf`): el proyecto final es "identificación de un sistema dinámico a partir de datos reales", y APE pesa 30 %.
+
+Se generó el kit de trabajo en `M7Modelado e identificacion/practica1_ape/`: 4 scripts MATLAB (prueba de vida del EPC, adquisición, análisis, Reto del ventilador — **no probados con el hardware**) y una plantilla de informe `.docx` con campos por completar (sin resultados inventados), tablas de la rúbrica y propuesta inicial para el documento de dataset/alcance del proyecto final.
+
+Hallazgo sobre el manual: el Listing 2.1 carga `valve.txt`, inexistente en el vault (el archivo es `valveProp.txt`), y usa la columna 1, que es el voltaje de control (entrada) y no una salida; se usó la columna 3 (flujo) en `p1_analisis.m`.
+
+Actualizado: [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md) (nueva sección del manual), [estudio/pendientes.md](estudio/pendientes.md) (5 talleres APE: 10-nov, 14-nov, 17-nov, 24-nov y 1-dic-2026). No se creó página de concepto ni se tocó `index.md`.
+
+## [2026-09-19] ingest | M7 — Práctica 2 del Manual APE: kit de trabajo, y pruebas del kit de la Práctica 1
+
+A pedido del usuario ("¿qué tengo que hacer en la Práctica 2?") se leyó completa la Práctica 2 del `Manual de Laboratorios ape.pdf` (motor DC del EPC: caracterización estática, Yule-Walker AR/ARMA, Reto del freno, avance de proyecto) y se generó `M7Modelado e identificacion/practica2_ape/`: 8 archivos MATLAB y `Informe_Practica2_APE_plantilla.docx` (campos por completar, sin resultados inventados).
+
+Hallazgos del manual (detalle en [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md)): el Listing 3.2 calcula la velocidad como `mean(abs(y))*(2*pi*10)`, pero la media de un tren de pulsos de ciclo de trabajo fijo no depende de la velocidad, así que el kit cuenta flancos; y el Listing 3.1 usa `compare` sin horizonte, cuyo valor por defecto simula en lazo libre (verificado: FIT 4.1 % frente a 80.0 % a un paso sobre datos sintéticos).
+
+Esta vez sí se pudo **probar en MATLAB R2025b** (con Data Acquisition, System Identification y Signal Processing Toolbox) toda la parte de análisis de ambos kits con datos sintéticos: todas las rutinas corrieron. La prueba destapó y corrigió dos problemas del kit de la Práctica 1: variables `sin`/`con` que tapaban la función `sin`, y un ajuste de la constante de tiempo con `fminsearch` que no convergía (ahora `fminbnd` sobre τ, recupera 40.3 s frente a 40 s sintéticos). Se añadió a ambos `*_prueba_de_vida.m` una verificación de que MATLAB ve los subsistemas analógicos.
+
+**No se pudo probar la adquisición**: Windows registra la NI myDAQ pero no la tiene presente por USB (VID_3923 no presente), y MATLAB solo ve `DigitalIO` en `myDAQ1`. NI-DAQmx 23.5.0 y MATLAB DAQ Toolbox 25.2 instalados. Sigue pendiente verificar con la myDAQ conectada que aparecen `AnalogInput`/`AnalogOutput`.
+
+Actualizado: [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md), [estudio/pendientes.md](estudio/pendientes.md). No se creó página de concepto ni se tocó `index.md`.
+
+## [2026-09-19] lint | Verificación de la Práctica 1 contra una myDAQ y una planta simuladas
+
+A pedido del usuario se verificó el kit de `M7Modelado e identificacion/practica1_ape/` con datos sintéticos. Se construyó (fuera del vault, en el scratchpad) una myDAQ simulada (`daq`, `daqlist`) y una planta térmica de primer orden (τ = 40 s, τ = 20 s con ventilador, lógica inversa, ruido AR(1) y 60 Hz de red) para ejecutar de punta a punta `p1_prueba_de_vida.m`, `p1_adquisicion.m` (con y sin ventilador), `p1_analisis.m` y `p1_reto_ventilador.m`. Pasaron las comprobaciones de muestras (18000), instante y valor del pico, lógica inversa del LED, guardado, τ recuperada (40.0 y 19.9 s) y pico del periodograma en 40 Hz (los 60 Hz de red aliasados a 100 Hz de muestreo).
+
+Hallazgo de método, corregido: con τ ≈ 40 s, los últimos 30 s del enfriamiento **no son estacionarios** (deriva 1.6 °C; varianza cruda 0.2517 frente a 0.0244 sin tendencia) y la comparación del Reto sin quitar la deriva daba una conclusión invertida (varianza 4.63 sin ventilador frente a 0.14 con él). `p1_analisis.m` y `p1_reto_ventilador.m` ahora reportan la varianza cruda y la varianza sin tendencia y calculan ACF y periodograma sin tendencia. Si la planta real tiene una τ mucho menor, el problema desaparecerá por sí solo; hay que comprobarlo con la deriva medida.
+
+Estado del hardware: NI-DAQmx 23.5.0 ya estaba instalado, pero Windows no tiene la myDAQ presente por USB (0 dispositivos VID_3923) y MATLAB solo ve `DigitalIO` en `myDAQ1`. La adquisición real sigue sin probarse. La plantilla `Informe_Practica1_APE_plantilla.docx` no se regeneró porque estaba abierta en Word; conviene añadirle a mano las columnas "varianza cruda / sin tendencia" de la tabla 3.3.
+
+Actualizado: [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md), [estudio/pendientes.md](estudio/pendientes.md).
+
+## [2026-09-19] lint | Efecto de la corrección de la Práctica 1 sobre la Práctica 2 (datos simulados)
+
+El usuario preguntó si corregir la Práctica 1 (quitar la deriva del tramo final del enfriamiento) altera algo de la Práctica 2. Solo afecta a `practica2_ape/p2_avance_proyecto.m`, porque es el único script de la Práctica 2 que consume los datos de la Práctica 1; los del motor (barrido, escalón, AR/ARMA, freno) usan datos propios y no cambian.
+
+Se comparó, con 8 realizaciones de la planta térmica simulada (deriva media 1.58 °C), cuatro preprocesamientos antes del modelo AR/ARMA con separación 70/30: (1) solo restar la media de estimación, (2) `detrend` lineal de todo el tramo, (3) tendencia lineal ajustada solo en estimación y extrapolada, (4) ídem cuadrática. Resultados: dejar la deriva **infla el FIT de validación 4.6 ± 0.4 puntos** (ARMA 78.1 % frente a 73.5 %; positivo en las 8 realizaciones), sin cambiar el orden elegido (AR 6) ni la blancura de los residuos (≈2 de 20 rezagos fuera de banda en ambos). Estimar la tendencia solo con datos de estimación y extrapolarla empeora mucho (FIT 56 % AR, 11 de 20 rezagos fuera). Por eso `p2_avance_proyecto.m` gana el parámetro `gradoTendencia` (1 por defecto: `detrend` lineal del tramo completo antes de separar) y sus comentarios lo explican.
+
+Límites: es simulación con una sola planta (τ = 40 s); con la planta real la deriva y su efecto pueden ser distintos. Para el informe, reportar el FIT con la tendencia quitada y mencionar cuánta deriva había.
+
+Actualizado: `M7Modelado e identificacion/practica2_ape/p2_avance_proyecto.m`. La plantilla `Informe_Practica2_APE_plantilla.docx` no necesita cambios (ya incluye la fila "Eliminación de media o tendencia").
