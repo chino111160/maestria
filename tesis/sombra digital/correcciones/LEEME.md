@@ -99,3 +99,7 @@ Ya está hecha en [`../protocolo-v4/`](../protocolo-v4/LEEME.md): las dos línea
 ## Actualización 2026-09-18 (noche): depuración
 
 Las versiones anteriores del protocolo citadas arriba con rutas `../` (`sombra_digital_corregido.*`, `sombra_digital_corregido_v2.pdf`, `actualizado_*.pdf`, `MCIE_Efrain_v7_logo/`, `sd_tmp.*`, `sombra_digital.*`, `referencias.bib`, `imagenes/`, `logo_ucuenca.pdf`), así como `_duplicados-verificados/` y `_obsoletos/`, se movieron a `../../../reciclaje/` conservando su ruta (por ejemplo `reciclaje/tesis/sombra digital/actualizado_v3.pdf`). En esta carpeta quedan la ronda 1 (con su fuente LaTeX), la ronda 2 y este `LEEME.md`. Lo vigente está en [`../protocolo-v4/`](../protocolo-v4/LEEME.md).
+
+## Resultado de aplicar las dos rondas sobre MCIE (4)
+
+Ver [`../Final/`](../Final/LEEME.md) (2026-09-19): `MCIE_Efrain_Alvarado_Final_4_corregido.tex/.pdf`, construido a partir de `ronda-1/fuente-latex/` con las 58 correcciones de `ronda-2/`.
