@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, difusion, poster, presentacion, synchrocity]
 fecha_creacion: 2026-09-18
-fecha_actualizacion: 2026-09-18
+fecha_actualizacion: 2026-09-19
 fuentes: 3
 estado: activo
 ---
@@ -37,3 +37,15 @@ Divergencias con la versión corregida: "5 o más intersecciones" (vs. 2 instrum
 El póster y la portada del PPTX decían "Procesamiento Digital de Señales y Comunicaciones". Póster: se corrigió el `.tex` y se recompiló con XeLaTeX (`poster_sombra_digital.pdf` reemplazado; respaldo del original solo en el scratchpad de la sesión). PPTX: la mención estaba **incrustada en la imagen** de la portada y en las notas; se generó una copia nueva **`SynchroCity_Digital_Shadow_EyC.pptx`** (imagen parcheada a "Maestría en Electrónica y Control" y nota corregida), sin tocar el original. Ver [[bitacora]].
 
 Ver también: [[estado-del-arte]] (`ITS_v1.pdf`, la presentación previa del grupo DEET sobre gemelos digitales).
+
+## Versiones alineadas con el protocolo v4 (2026-09-19)
+
+Se crearon **versiones nuevas** y se dejaron intactos los originales (`poster_sombra_digital.tex/.pdf`, `SynchroCity_Digital_Shadow_EyC.pptx`, `SynchroCity_Digital_Shadow.pptx`):
+
+- **Póster:** [`poster/poster_sombra_digital_v4.tex`](<../../tesis/poster/poster_sombra_digital_v4.tex>) (+ `.pdf`, A0, XeLaTeX). Objetivo general con «Desarrollar»; grafo de 5 nodos (2 con cámara + 3 estimados); OpenStreetMap en lugar de Google Maps/Waze; HBEFA 4.2; IF 6,8 (del informe de revisión, sin verificar). Tres figuras raster desactualizadas (ruta metodológica, fusión de datos, tablero) se rehicieron en TikZ; se conservaron la foto de antecedentes, la taxonomía MD→SD→GD y el ciclo de co-simulación. «Equipo de Investigación» pasó a la columna izquierda por espacio.
+- **Presentación:** [`sombra digital/SynchroCity_Digital_Shadow_v4.pptx`](<../../tesis/sombra digital/SynchroCity_Digital_Shadow_v4.pptx>) (14 diapositivas). Las originales eran una sola imagen por diapositiva (exportadas de NotebookLM) con texto solo en las notas del orador, así que no se podían editar. Se conservaron como imagen las diapositivas 1–4 y 8 (siguen siendo válidas) y se reconstruyeron con formas y texto editables la 5, 6, 7 y 9–14, con notas actualizadas.
+
+**Hallazgo de integridad:** el «Dashboard de validación» del póster original (y la figura `pptx_image9.png`) mostraba cifras presentadas como resultados —retraso −55 %, combustible −8,4 % (15 000 L/año), CO₂ −12,1 %, NO$_x$ −5,5 kg/día, MAPE 12,3 %, «90 % accuracy»— sin que exista ningún experimento; eran ilustrativas generadas por la herramienta de diapositivas. Es exactamente lo que criticó la observación 9 de Astudillo («metas presentadas como resultados»). En la versión v4 se sustituyó por **criterios de aceptación** (≥ 20 % retraso, ≥ 10 % CO₂, MAPE ≤ 15 %, CPE ≤ 5 %) rotulados como umbrales, no como resultados. **El póster y el PPTX originales siguen conteniendo esas cifras**; no usarlos para presentar.
+
+Otros cambios de la presentación: la tabla de brecha (diap. 6) ahora usa solo trabajos verificados (Pérez Peralta, Pérez Vargas, Bazán Guillén, Mishra, García-Ramírez, Pradhananga, Yu) en lugar de Kim/Zheng/Lv (referencias no verificables); el cierre (diap. 14) dice «propone» en vez de «demuestra» y aclara que aún no hay resultados; se corrigió el error tipográfico «SUIO» de la diap. 12 (que ya no existe al reconstruirla) y se pasó de 5 a 6 fases (PRISMA 2020).
+

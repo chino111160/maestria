@@ -283,3 +283,9 @@ El usuario restauró desde `reciclaje/` 34 de los 65 elementos (los 31 de «Tesi
 
 Actualizado: [tesis/correcciones-protocolo.md](tesis/correcciones-protocolo.md), [tesis/bitacora.md](tesis/bitacora.md), [estudio/pendientes.md](estudio/pendientes.md), [tesis/protocolo.md](tesis/protocolo.md), [tesis/cronograma.md](tesis/cronograma.md), [tesis/material-difusion.md](tesis/material-difusion.md).
 
+## [2026-09-19] ingest | Póster y PPTX alineados con el protocolo v4
+
+El usuario pidió alinear el póster y la presentación con v4. Los PPTX eran imágenes planas (una por diapositiva) y las figuras clave del póster también eran raster, así que no bastaba un reemplazo de texto: se hizo `poster_sombra_digital_v4.tex` (figuras TikZ) y `SynchroCity_Digital_Shadow_v4.pptx` (diapositivas 5, 6, 7 y 9–14 reconstruidas; 1–4 y 8 conservadas como imagen). Se revisó cada diapositiva exportándola con PowerPoint. Hallazgo: el tablero de validación del póster original contenía cifras de resultados inventadas; se sustituyó por criterios de aceptación. Los originales no se modificaron.
+
+Actualizado: [tesis/material-difusion.md](tesis/material-difusion.md), [tesis/bitacora.md](tesis/bitacora.md), [estudio/pendientes.md](estudio/pendientes.md).
+

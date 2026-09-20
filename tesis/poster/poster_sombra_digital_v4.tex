@@ -1,0 +1,336 @@
+%----------------------------------------------------------------------------------------
+%	Póster SynchroCity — versión alineada con el protocolo v4 (2026-09-19)
+%	Cambios respecto de poster_sombra_digital.tex (que se conserva sin tocar):
+%	  - Objetivo general con "Desarrollar"; grafo de 5 nodos (2 con cámara + 3 estimados).
+%	  - OpenStreetMap reemplaza a Google Maps/Waze; HBEFA 4.2; IF 6.8 (informe de revisión, sin verificar).
+%	  - Figuras raster con contenido desactualizado (ruta metodológica, fusión, tablero) reemplazadas
+%	    por figuras TikZ. El tablero con cifras de "resultados" se sustituyó por criterios de aceptación.
+%----------------------------------------------------------------------------------------
+
+% Compilar con XeLaTeX
+\documentclass[final]{beamer}
+
+\usepackage[orientation=portrait,size=a0,scale=1.4]{beamerposter}
+
+\usetheme{I6pd2}  % local patched version (beamerthemeI6pd2.sty)
+
+% --- Tipografía: Arial (sistema) ---
+\usepackage{fontspec}
+\setmainfont{Arial}
+\setsansfont{Arial}
+\newfontfamily\metahead{Arial}[BoldFont = Arial Bold]
+\setbeamerfont{block title}{size=\large,series=\bfseries,family=\metahead}
+\setbeamerfont{title in headline}{series=\bfseries,family=\metahead}
+
+\usefonttheme{professionalfonts}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amsthm,amssymb,latexsym}
+\everymath{\boldmath}
+\usepackage{booktabs}
+
+% --- Figuras TikZ ---
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\newcommand{\figS}{\fontsize{11.5}{13.5}\selectfont}
+\newcommand{\figM}{\fontsize{13.5}{15.5}\selectfont}
+\newcommand{\figL}{\fontsize{18}{20}\selectfont}
+\definecolor{pnavy}{HTML}{0B2A5B}
+\definecolor{pblue}{HTML}{2E4A8C}
+\definecolor{pgold}{HTML}{C9973B}
+\definecolor{plblue}{HTML}{DCE6F5}
+\definecolor{plgold}{HTML}{F6EAD0}
+
+\graphicspath{{figures/}}
+\usecaptiontemplate{\small\structure{\insertcaptionname~\insertcaptionnumber: }\insertcaption}
+
+%----------------------------------------------------------------------------------------
+%	TITLE SECTION
+%----------------------------------------------------------------------------------------
+
+\title{\huge SOMBRA DIGITAL PARA CONTROL SEMAFORICO}
+
+\author{Efrain Adolfo Alvarado Plasencia \quad·\quad Director: Ph.D.\ Pablo Andres Barbecho Bautista}
+
+\institute{Maestría en Ciencias de la Ingeniería Eléctrica con Mención en
+  Electrónica y Control~·~La~U~que~vive~la~investigación~e~innovación}
+
+%----------------------------------------------------------------------------------------
+%	FOOTER
+%----------------------------------------------------------------------------------------
+
+\newcommand{\leftfoot}{Sesión de Posters ~·~ MCIE Cohorte IV 2026 ~·~ Cuenca, Ecuador}
+\newcommand{\rightfoot}{efrain.alvarado@ucuenca.edu.ec}
+
+%----------------------------------------------------------------------------------------
+
+\begin{document}
+
+\addtobeamertemplate{block end}{}{\vspace*{1ex}}
+
+\begin{frame}[t]
+\begin{columns}[t]
+
+\begin{column}{.02\textwidth}\end{column}
+
+%========================================================================================
+%  COLUMNA IZQUIERDA
+%========================================================================================
+\begin{column}{.465\textwidth}
+
+%----------------------------------------------------------------------------------------
+%  ANTECEDENTES
+%----------------------------------------------------------------------------------------
+\begin{block}{}
+  \vspace{-2ex}
+  \centering
+  \includegraphics[width=\dimexpr\linewidth+1cm\relax,height=28.5cm,keepaspectratio=false]{antecedentes_photo.png}
+  \vspace{-2.5ex}
+\end{block}
+
+%----------------------------------------------------------------------------------------
+%  PROBLEMÁTICA
+%----------------------------------------------------------------------------------------
+\begin{block}{Problemática: El Espectro de la Réplica Virtual}
+\begin{minipage}{0.93\textwidth}
+
+  \begin{figure}[p]
+    \centering
+    \includegraphics[width=0.9\textwidth,height=14cm,keepaspectratio]{pptx_image3.png}
+    \caption{Taxonomía MD $\to$ Sombra Digital $\to$ Gemelo Digital}
+  \end{figure}
+
+  \vspace{-0.2cm}
+  \begin{itemize}
+    \small
+    \item \textbf{Modelo Digital (MD):} sin intercambio de datos con el mundo real.
+    \item \textbf{Sombra Digital (SD):} sincronización unidireccional físico $\to$ virtual.
+          \emph{Nivel de este proyecto:} replica el tráfico de Cuenca en tiempo real
+          sin intervenir sobre la señalización física.
+    \item \textbf{Gemelo Digital (GD):} lazo bidireccional completo (extensión futura).
+  \end{itemize}
+
+\end{minipage}
+\end{block}
+
+%----------------------------------------------------------------------------------------
+%  OBJETIVOS
+%----------------------------------------------------------------------------------------
+\begin{block}{Objetivos}
+\begin{minipage}{0.93\textwidth}
+
+  \textbf{General:} Desarrollar una SD de tráfico urbano para Cuenca,
+  sustentada en fusión bayesiana de datos heterogéneos, que caracterice la
+  congestión vehicular y sirva como entorno de evaluación comparativa de
+  algoritmos de CSA en intersecciones críticas.
+
+  \vspace{0.1cm}
+  \begin{figure}[p]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[font=\sffamily\figS]
+      % encabezados
+      \node[fill=pnavy,text=white,minimum width=10.2cm,minimum height=1.0cm,font=\sffamily\bfseries\figL,anchor=west] at (0,0) {Objetivo específico};
+      \node[fill=pnavy,text=white,minimum width=3.8cm,minimum height=1.0cm,font=\sffamily\bfseries\figM,align=center] at (12.25,0) {S1\\[-1pt]{\figS jul--dic 2026}};
+      \node[fill=pnavy,text=white,minimum width=3.8cm,minimum height=1.0cm,font=\sffamily\bfseries\figM,align=center] at (16.15,0) {S2\\[-1pt]{\figS ene--jun 2027}};
+      \node[fill=pnavy,text=white,minimum width=3.8cm,minimum height=1.0cm,font=\sffamily\bfseries\figM,align=center] at (20.05,0) {S3\\[-1pt]{\figS jul--dic 2027}};
+      % filas: OE, etiqueta, S1, S2, S3
+      \foreach \i/\lab/\a/\b/\c in {
+        1/{OE1 · Revisión sistemática (PRISMA 2020)}/1/0/0,
+        2/{OE2 · Visión y dataset Cuenca-ITS}/1/1/0,
+        3/{OE3 · Estimación espacio-temporal}/1/1/0,
+        4/{OE4 · Co-simulación SUMO/TraCI y MDP}/0/1/1,
+        5/{OE5 · Evaluación CSA y ablación}/0/0/1,
+        6/{OE6 · Publicación y transferencia}/0/1/1}
+      {
+        \node[draw=black!25,fill=white,minimum width=10.2cm,minimum height=1.05cm,anchor=west,font=\sffamily\fontsize{12.5}{14}\selectfont,align=left,text width=9.9cm,inner sep=4pt] at (0,{-1.15*\i}) {\lab};
+        \foreach \v/\x in {\a/12.25,\b/16.15,\c/20.05}{
+          \ifnum\v=1
+            \node[draw=black!25,fill=pgold,minimum width=3.8cm,minimum height=1.05cm] at (\x,{-1.15*\i}) {};
+          \else
+            \node[draw=black!25,fill=white,minimum width=3.8cm,minimum height=1.05cm] at (\x,{-1.15*\i}) {};
+          \fi
+        }
+      }
+    \end{tikzpicture}}
+    \caption{Objetivos específicos y cronograma por semestre (protocolo v4)}
+  \end{figure}
+
+\end{minipage}
+\end{block}
+
+%----------------------------------------------------------------------------------------
+%  GRUPO + CONTACTO
+%----------------------------------------------------------------------------------------
+\begin{block}{Equipo de Investigación}
+\vspace{0.15cm}
+\begin{minipage}{0.93\textwidth}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{itemize}
+        \small
+        \item Efrain A. Alvarado Plasencia\\
+              \texttt{efrain.alvarado@ucuenca.edu.ec}
+        \item Ph.D.\ Pablo A. Barbecho Bautista\\
+              \texttt{pablo.barbecho@ucuenca.edu.ec}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \small
+      Departamento de Ingeniería Eléctrica,\\
+      Electrónica y Telecomunicaciones\\
+      \textbf{Universidad de Cuenca}\\
+      Cuenca, Ecuador · 2026
+    \end{column}
+  \end{columns}
+\end{minipage}
+\end{block}
+
+\end{column} % Fin columna izquierda
+
+\begin{column}{.03\textwidth}\end{column}
+
+%========================================================================================
+%  COLUMNA DERECHA
+%========================================================================================
+\begin{column}{.465\textwidth}
+
+%----------------------------------------------------------------------------------------
+%  ARQUITECTURA
+%----------------------------------------------------------------------------------------
+\begin{block}{Arquitectura: Fusión Bayesiana de Datos}
+\begin{minipage}{0.93\textwidth}
+
+  \begin{figure}[p]
+    \centering
+    \resizebox{0.92\textwidth}{!}{%
+    \begin{tikzpicture}[font=\sffamily\figS]
+      \foreach \x/\col/\ttl/\subtxt in {
+        0/pblue/{Cámaras en el borde}/{2 intersecciones\\YOLOv8 + ByteTrack\\observación directa},
+        7.2/pgold/{Históricos EMOV-EP / DGM}/{planes semafóricos\\aforos, calendario\\demanda a priori},
+        14.4/pnavy/{OpenStreetMap (ODbL)}/{topología de la red vial\\base del grafo y de SUMO}}
+      {
+        \node[fill=\col,text=white,minimum width=6.6cm,minimum height=1.3cm,font=\sffamily\bfseries\figM,align=center,anchor=south west] at (\x,0) {\ttl};
+        \node[draw=\col,line width=1.4pt,fill=white,minimum width=6.6cm,minimum height=3.1cm,text width=6.2cm,align=center,font=\sffamily\figM,anchor=north west] at (\x,0) {\subtxt};
+        \draw[-{Stealth[length=4mm]},line width=2.2pt,\col] ({\x+3.3},-3.15) -- ({\x+3.3},-5.4);
+      }
+      \node[fill=plblue,draw=pnavy,minimum width=21cm,minimum height=0.95cm,font=\sffamily\figM,text=pnavy] at (10.5,-4.25) {Pipeline ETL: homogeneización a 1 min y 5 min};
+      \node[fill=pnavy,text=white,minimum width=21cm,minimum height=1.9cm,font=\sffamily\bfseries\figL,align=center] at (10.5,-6.4) {Inferencia bayesiana y estimación espacio-temporal\\[2pt]{\figS grafo de 5 nodos: 2 observados + 3 estimados}};
+    \end{tikzpicture}}
+    \caption{Convergencia de las fuentes de datos hacia la inferencia bayesiana}
+  \end{figure}
+
+  \vspace{-0.15cm}
+  \begin{itemize}
+    \small
+    \item \textbf{(i) Videovigilancia en borde} (Jetson Orin Nano) en 2 intersecciones:
+          YOLOv8\,+\,ByteTrack. Observación \textbf{microscópica directa}.
+    \item \textbf{(ii) Datos históricos} (DGM/EMOV-EP): planes semafóricos,
+          aforos y segmentación espacio-temporal. Contexto \textbf{estacional} y
+          demanda de los 3 nodos estimados.
+    \item \textbf{(iii) Red vial abierta} (OpenStreetMap, ODbL): topología del grafo
+          y de la red SUMO; sustituye a las capas de tráfico comerciales.
+  \end{itemize}
+  \vspace{0.1cm}
+  Fusión: $\hat{q}_i(t)=\dfrac{w_{\text{vis}}\,q_{\text{vis}}+w_{\text{hist}}\,q_{\text{hist}}}{w_{\text{vis}}+w_{\text{hist}}}$,
+  con $w_k=1/\sigma_k^{2}$. Ante falla de una fuente, redistribución automática
+  (\emph{degradación controlada}), que se verificará con un estudio de ablación.
+
+\end{minipage}
+\end{block}
+
+%----------------------------------------------------------------------------------------
+%  CO-SIMULACIÓN CSA
+%----------------------------------------------------------------------------------------
+\begin{block}{Co-simulación para Evaluación de Algoritmos CSA}
+\begin{minipage}{0.93\textwidth}
+
+  \begin{figure}[p]
+    \centering
+    \includegraphics[width=0.85\textwidth,height=12cm,keepaspectratio]{pptx_image8.png}
+    \caption{Ciclo SynchroCity -- SUMO/TraCI para optimización semafórica}
+  \end{figure}
+
+  \vspace{-0.15cm}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Esquemas comparados:}
+      \begin{itemize}
+        \small
+        \item Línea base: tiempo fijo EMOV-EP
+        \item Webster dinámico ($x<0{,}85$; \emph{proxy} de SCATS)
+        \item RL (PPO/DQN) con MDP y restricciones de seguridad
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.50\textwidth}
+      \textbf{Métricas:}
+      \begin{itemize}
+        \small
+        \item Retraso medio (s/veh)
+        \item Longitud de cola (m)
+        \item CO$_2$ con HBEFA\,4.2 (ajustado a Cuenca)
+        \item Wilcoxon pareada, $\geq$30 réplicas
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+\end{minipage}
+\end{block}
+
+%----------------------------------------------------------------------------------------
+%  CRITERIOS DE ÉXITO
+%----------------------------------------------------------------------------------------
+\begin{block}{Criterios de Éxito Verificables e Impacto}
+\begin{minipage}{0.93\textwidth}
+
+  \begin{figure}[p]
+    \centering
+    \resizebox{0.7\textwidth}{!}{%
+    \begin{tikzpicture}[font=\sffamily\figS]
+      \foreach \x/\y/\bigtxt/\subtxt in {
+        0/0/{$\geq$ 20\,\%}/{Reducción del retraso medio\\frente al tiempo fijo\\(Wilcoxon, $\alpha=0{,}05$)},
+        10.6/0/{$\geq$ 10\,\%}/{Reducción de CO$_2$\\(HBEFA 4.2 ajustado\\a Cuenca)},
+        0/-5.0/{$\leq$ 15\,\%}/{MAPE en nodos observados\\(validación\\\emph{leave-one-out})},
+        10.6/-5.0/{$\leq$ 5\,\%}/{Error de conteo\\vehicular (CPE)\\en hora pico}}
+      {
+        \node[draw=pnavy,line width=1.6pt,fill=plblue,rounded corners=4pt,minimum width=10cm,minimum height=4.5cm,anchor=north west] at (\x,\y) {};
+        \node[font=\sffamily\bfseries\fontsize{28}{32}\selectfont,text=pnavy,anchor=north] at ({\x+5},{\y-0.35}) {\bigtxt};
+        \node[font=\sffamily\figL,text=pnavy,align=center,anchor=north] at ({\x+5},{\y-2.0}) {\subtxt};
+      }
+      \node[draw=pgold,fill=plgold,rounded corners=3pt,minimum width=20.6cm,minimum height=1.3cm,font=\sffamily\bfseries\figL,text=pnavy,anchor=north west] at (0,-10.0) {Criterios de aceptación fijados a priori; aún sin resultados};
+    \end{tikzpicture}}
+    \caption{Metas del proyecto como umbrales verificables (no son resultados)}
+  \end{figure}
+
+  \vspace{-0.15cm}
+  \begin{columns}[T]
+    \begin{column}{0.50\textwidth}
+      \begin{itemize}
+        \small
+        \item \emph{Dataset Cuenca-ITS} ($\geq$3\,000 fotogramas anotados)
+              publicado como recurso abierto.
+        \item Plataforma SynchroCity sobre un grafo de 5 nodos
+              (2 con cámara), publicada \emph{open source}.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{itemize}
+        \small
+        \item Artículo \textbf{Q1/Q2}
+              (Smart Cities MDPI · IF\,=\,6,8, JCR\,2024).
+        \item Un paso hacia el Gemelo Digital activo y la reducción de la
+              huella de carbono urbana.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+
+\end{minipage}
+\end{block}
+
+\end{column} % Fin columna derecha
+
+\begin{column}{.015\textwidth}\end{column}
+
+\end{columns}
+\end{frame}
+
+\end{document}

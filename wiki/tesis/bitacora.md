@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-09-19] Póster y presentación alineados con v4
+
+Se crearon `poster_sombra_digital_v4` y `SynchroCity_Digital_Shadow_v4.pptx` (los originales quedan intactos). Se descubrió que el tablero de validación del póster original mostraba cifras inventadas como resultados; en v4 son criterios de aceptación. Detalle en [[material-difusion]].
+
 ## [2026-09-19] Correcciones de la ronda 2 aplicadas sobre MCIE (4) y `reciclaje/` conciliado
 
 Se verificó `protocolo-v4/formato-corregido.pdf` contra los informes de la ronda 2 (todo aplicado salvo la nota del OE1, GGG 26) y se comprobó que v4 no desciende directamente de `MCIE___Efrain_Alvarado_Final (4)`. Se produjo `tesis/sombra digital/Final/MCIE_Efrain_Alvarado_Final_4_corregido.tex/.pdf` (31 págs.): MCIE (4) + ronda 1 como base y las 58 correcciones punto por punto, con bibliografía verificada y anexo PRISMA como plantilla; incluye `_reconstruccion/` con la base y el script que regenera el `.tex`. Detalle en [[correcciones-protocolo]] (Ronda 4). El usuario restauró desde `reciclaje/` 34 de los 65 elementos retirados el 18-sep; el manifiesto, el LEEME y los enlaces del wiki se actualizaron.
