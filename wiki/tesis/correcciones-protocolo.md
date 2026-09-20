@@ -3,7 +3,7 @@ tipo: tesis
 modulo: [M5]
 tags: [tesis, protocolo, correcciones, revision, synchrocity]
 fecha_creacion: 2026-09-18
-fecha_actualizacion: 2026-09-18
+fecha_actualizacion: 2026-09-19
 fuentes: 3
 estado: activo
 ---
@@ -49,7 +49,7 @@ Agrupadas según el propio resumen del documento: tiempo verbal del Resumen en f
 
 ## Tres versiones del protocolo (comparación de texto, 2026-09-18)
 
-> Los archivos `corregido` y `v3` de esta tabla se movieron el mismo día a `reciclaje/tesis/sombra digital/` (los de la ronda 1 siguen en `correcciones/`). Ver `reciclaje/LEEME.md`.
+> Los archivos `corregido` y `v3` de esta tabla se habían movido el 18-sep a `reciclaje/`; el 19-sep se restauraron a `tesis/sombra digital/` (29 archivos, MD5 idénticos al manifiesto), así que `reciclaje/LEEME.md` y su manifiesto quedaron desactualizados en esa parte.
 
 | Versión | Fuente | Págs. | Alcance | OE | HBEFA | Wilcoxon / "Desarrollar" |
 |---|---|---|---|---|---|---|
@@ -84,3 +84,11 @@ A pedido del usuario ("hazlo en ambos con todas las actualizaciones y correccion
 **Datos reales incorporados**: GAD Cuenca (11-jul-2023): 240 semáforos aislados + 100 centralizados (84 del tranvía) — no menciona SCATS; ciclo fijo de referencia de 90 s (42/6/42) y red SUMO de Cuenca de 114 km²/361 semáforos (Pérez Vargas 2025); **"Conteos de Movilidad 2023"** (Dirección de Movilidad–EMOV EP, datos abiertos de Cuenca en Datos, 49 archivos de intersecciones, ene–nov 2023) como insumo de OE3.
 
 **Pendientes derivados**: verificar con EMOV-EP que SCATS opera en Cuenca; confirmar soporte de HBEFA 4.2 en la versión de SUMO; título/autores de `quito2025gemelos` (tres listas distintas); FI 6,8/2,7 sin verificar; firmas/fechas de la Declaración sin tocar.
+
+## Ronda 4 (2026-09-19): las dos rondas de correcciones aplicadas sobre MCIE (4)
+
+El usuario preguntó si `protocolo-v4/formato-corregido.pdf` era el resultado de `MCIE___Efrain_Alvarado_Final (4)` con las correcciones de `correcciones_ggg.pdf` e `informe_correcciones.pdf`. **No lo es:** con secuencias literales de 8 palabras, MCIE (4) conserva 87 % en `sd_tmp` (ronda 1) pero solo 15 % en v4; la línea `corregido` (22-jul) comparte apenas ~19 % con la línea de la ronda 1 (fue una reescritura, aunque con la misma estructura de secciones), y v4 desciende de ella (54 % de `corregido_v2`). `correcciones_ggg.pdf` es el registro de cambios de esa línea, no un documento de comentarios sobre MCIE (4).
+
+Verificación de v4 contra los 58 puntos: sin puntos sin aplicar salvo una **laguna real**: GGG 26 pide una nota aclaratoria en el cuerpo sobre la conservación del OE1, y v4 no la tiene (solo mantiene el OE1). Salvedades ya conocidas: diagrama PRISMA como plantilla, bibliografía reconstruida, STGCN/DCRNN sigue como estimador principal (no como "extensión futura").
+
+Como MCIE (4) no tiene fuente LaTeX, se tomó `ronda-1/fuente-latex/sombra_digital.tex` (misma plantilla; 87 % del texto de MCIE (4) + ronda 1) y se aplicaron las 58 correcciones punto por punto en [`correcciones/MCIE4_con_correcciones_ronda2/`](<../../tesis/sombra digital/correcciones/MCIE4_con_correcciones_ronda2/LEEME.md>) (`MCIE_Efrain_Alvarado_Final_4_corregido.tex/.pdf`, 31 págs.; 39 % del texto de MCIE (4) sigue literal; cada cambio etiquetado `[AST-n]`/`[GGG-n]`). Se **desviaron** deliberadamente del informe: no se reintrodujeron las 7 referencias "verificadas" que no existen, ni las cifras 100→43→45→15 del diagrama PRISMA (plantilla `n = …`, la búsqueda del OE1 no se ha hecho). Pendiente de confirmar: la frase "exigido por el reglamento de la MCIE" (GGG 26) y los FI 6,8/2,7.

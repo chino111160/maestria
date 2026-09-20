@@ -26,7 +26,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Protocolo](tesis/protocolo.md) — título, pregunta de investigación, objetivos OE1-OE5, metodología en 5 fases, recursos, riesgos. **Completo** (fuente: "Denuncia del Tema de Tesis" firmada 13-jul-2026).
 - [Estado del arte](tesis/estado-del-arte.md) — 3 ejes de la revisión PRISMA, tabla comparativa vs. 7 trabajos previos, papers del propio grupo (metadatos verificados) y advertencia de integridad bibliográfica. **Completo** (reescrito 2026-09-18).
 - [Cronograma](tesis/cronograma.md) — 3 semestres (jul 2026 – dic 2027), riesgos y mitigaciones. **Completo.**
-- [Correcciones al protocolo](tesis/correcciones-protocolo.md) — rondas 1-3: 9 comentarios (3-jul), 18 de fondo + 40 de forma (22-jul), y v4 (18-sep) con verificación de la bibliografía. **Completo** (2026-09-18)
+- [Correcciones al protocolo](tesis/correcciones-protocolo.md) — rondas 1-3: 9 comentarios (3-jul), 18 de fondo + 40 de forma (22-jul), y v4 (18-sep) con verificación de la bibliografía, y ronda 4 (19-sep): correcciones aplicadas sobre MCIE (4). **Completo** (2026-09-18)
 - [Material de difusión](tesis/material-difusion.md) — póster y presentación PPTX (guion en notas del orador); cifras del dashboard son ilustraciones. **Completo** (2026-09-18)
 - [Bitácora de avance](tesis/bitacora.md) — evolución Gemelo Digital → Sombra Digital, reconstruida de metadatos de archivo. **Completo** (reconstruida, no narrada por el usuario aún).
 

@@ -270,3 +270,10 @@ Se comparó, con 8 realizaciones de la planta térmica simulada (deriva media 1.
 Límites: es simulación con una sola planta (τ = 40 s); con la planta real la deriva y su efecto pueden ser distintos. Para el informe, reportar el FIT con la tendencia quitada y mencionar cuánta deriva había.
 
 Actualizado: `M7Modelado e identificacion/practica2_ape/p2_avance_proyecto.m`. La plantilla `Informe_Practica2_APE_plantilla.docx` no necesita cambios (ya incluye la fila "Eliminación de media o tendencia").
+
+## [2026-09-19] ingest | Correcciones de la ronda 2 aplicadas sobre MCIE (4)
+
+El usuario pidió aplicar `correcciones_ggg.pdf` e `informe_correcciones.pdf` a `MCIE___Efrain_Alvarado_Final (4)` y recibir `.tex` y `.pdf`. Antes verifiqué `protocolo-v4/formato-corregido.pdf` contra los dos informes (sin puntos sin aplicar salvo GGG 26, nota sobre el OE1) y medí el parentesco de versiones: v4 no desciende de MCIE (4) de forma directa (15 % de texto literal). MCIE (4) no tiene fuente LaTeX; se usó `ronda-1/fuente-latex/sombra_digital.tex` como base y se aplicaron los 58 puntos (`% [AST-n]`/`% [GGG-n]` en el `.tex`). No se reintrodujeron referencias inexistentes ni cifras PRISMA sin búsqueda real.
+
+Actualizado: [tesis/correcciones-protocolo.md](tesis/correcciones-protocolo.md) (sección Ronda 4 y nota sobre archivos restaurados desde `reciclaje/`), [index.md](index.md). Nuevo entregable en `tesis/sombra digital/correcciones/MCIE4_con_correcciones_ronda2/`.
+
