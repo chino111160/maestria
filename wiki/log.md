@@ -289,3 +289,7 @@ El usuario pidió alinear el póster y la presentación con v4. Los PPTX eran im
 
 Actualizado: [tesis/material-difusion.md](tesis/material-difusion.md), [tesis/bitacora.md](tesis/bitacora.md), [estudio/pendientes.md](estudio/pendientes.md).
 
+## [2026-09-19] lint | Originales del póster y del PPTX movidos a reciclaje
+
+A pedido del usuario se movieron a `reciclaje/` (misma ruta relativa, sin borrar): `tesis/poster/poster_sombra_digital.tex/.pdf` y `tesis/sombra digital/SynchroCity_Digital_Shadow_EyC.pptx`; además `SynchroCity_Digital_Shadow.pptx` (mención antigua, restaurado antes) volvió a `reciclaje/`. Se añadieron 3 filas al manifiesto, se corrigió el LEEME de `reciclaje/` (sección nueva, contadores, «vigente») y los enlaces de [tesis/material-difusion.md](tesis/material-difusion.md). Motivo: sustituidos por las versiones v4; los originales contienen cifras de resultados inventadas.
+
