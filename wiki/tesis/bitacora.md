@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-09-19] Correcciones de la ronda 2 aplicadas sobre MCIE (4) y `reciclaje/` conciliado
+
+Se verificó `protocolo-v4/formato-corregido.pdf` contra los informes de la ronda 2 (todo aplicado salvo la nota del OE1, GGG 26) y se comprobó que v4 no desciende directamente de `MCIE___Efrain_Alvarado_Final (4)`. Se produjo `tesis/sombra digital/Final/MCIE_Efrain_Alvarado_Final_4_corregido.tex/.pdf` (31 págs.): MCIE (4) + ronda 1 como base y las 58 correcciones punto por punto, con bibliografía verificada y anexo PRISMA como plantilla; incluye `_reconstruccion/` con la base y el script que regenera el `.tex`. Detalle en [[correcciones-protocolo]] (Ronda 4). El usuario restauró desde `reciclaje/` 34 de los 65 elementos retirados el 18-sep; el manifiesto, el LEEME y los enlaces del wiki se actualizaron.
+
 ## [2026-09-18] Depuración del vault: material retirado a `reciclaje/`
 
 A pedido del usuario se retiraron 65 elementos (954 MB) desactualizados o duplicados a `reciclaje/`, conservando rutas y sin borrar nada (guía: `reciclaje/LEEME.md`; manifiesto `reciclaje/_manifiesto.tsv`; script `reciclaje/restaurar.py`). En la tesis: las líneas anteriores del protocolo (`corregido`, `actualizado_v2/v3`, `MCIE_Efrain_v7_logo/`, `sd_tmp.*`, `sombra_digital.*`), el PPTX original, tres zips de instantáneas antiguas, `tesis_protocolo*` (borradores de mayo) y dos duplicados voluminosos (`federated learning frameworks.pdf`, `carga vehiculos electricos.pdf`). Fuera de la tesis: `M2/respaldo/`, el `Presentacion.mp4` duplicado de M5 y 6 zips cuyo contenido existe idéntico fuera, y basura temporal (`~$*`, `~WRL*.tmp`, `.DS_Store`, `__MACOSX`). Las rutas citadas en el wiki se actualizaron; las entradas históricas de esta bitácora y de `log.md` conservan las rutas de entonces.

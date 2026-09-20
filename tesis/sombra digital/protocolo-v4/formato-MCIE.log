@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.23)  18 SEP 2026 14:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.23)  19 SEP 2026 20:44
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1121,7 +1121,7 @@ Package pgfplots notification 'compat/show suggested version=true': document ha
 s been generated with the most recent feature set (\pgfplotsset{compat=1.18}).
 
 LaTeX Info: Redefining \% on input line 57.
-(portada.tex) (cuerpo.tex
+(portada.tex (datos_personales.tex)) (cuerpo.tex
 LaTeX Font Info:    Trying to load font information for U+msa on input line 30.
 
 
@@ -1177,92 +1177,82 @@ Package pdftex.def Info: logo.png  used on input line 472.
  [6]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 531.
+Package pdftex.def Info: logo.png  used on input line 539.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [7]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 584.
+Package pdftex.def Info: logo.png  used on input line 580.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [8]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 650.
+Package pdftex.def Info: logo.png  used on input line 647.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [9]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 717.
+Package pdftex.def Info: logo.png  used on input line 715.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [10]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 784.
+Package pdftex.def Info: logo.png  used on input line 782.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [11]
-Underfull \hbox (badness 10000) in paragraph at lines 797--799
+Underfull \hbox (badness 10000) in paragraph at lines 805--807
 []\T1/cmr/bx/n/12 Servidor re-mo-to de al-tas pres-ta-cio-nes (DEET): \T1/cmr/m
 /n/12 pro-ce-sa-dor
  []
 
 
-Overfull \hbox (0.8522pt too wide) in paragraph at lines 830--830
+Overfull \hbox (0.8522pt too wide) in paragraph at lines 838--838
 []|\T1/cmr/bx/n/12 F.| 
  []
 
 
-Overfull \hbox (0.8522pt too wide) in paragraph at lines 836--836
+Overfull \hbox (0.8522pt too wide) in paragraph at lines 844--844
 []|\T1/cmr/bx/n/12 F.| 
  []
 
 
-Overfull \hbox (3.08586pt too wide) in paragraph at lines 842--842
+Overfull \hbox (3.08586pt too wide) in paragraph at lines 850--850
 []|\T1/cmr/m/n/12 OE1| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 842--843
+Underfull \hbox (badness 10000) in paragraph at lines 850--851
 []|\T1/cmr/m/n/12 Revisión sis-te-má-ti-ca PRIS-
  []
 
 
-Overfull \hbox (3.08586pt too wide) in paragraph at lines 845--846
+Overfull \hbox (3.08586pt too wide) in paragraph at lines 853--854
 []|[]| 
  []
 
 
-Underfull \hbox (badness 3612) in paragraph at lines 848--850
+Underfull \hbox (badness 3612) in paragraph at lines 856--858
 []|\T1/cmr/m/n/12 Adquisición de vi-deo, ano-ni-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 848--850
+Underfull \hbox (badness 10000) in paragraph at lines 856--858
 \T1/cmr/m/n/12 mi-za-ción y cons-truc-ción de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 851--853
+Underfull \hbox (badness 10000) in paragraph at lines 859--861
 []|\T1/cmr/m/n/12 Entrenamiento y com-pa-ra-
  []
 
 
-Underfull \hbox (badness 2856) in paragraph at lines 851--853
+Underfull \hbox (badness 2856) in paragraph at lines 859--861
 \T1/cmr/m/n/12 ción de de-tec-to-res (YO-LOv8
  []
 
 
-Underfull \hbox (badness 2384) in paragraph at lines 851--853
+Underfull \hbox (badness 2384) in paragraph at lines 859--861
 \T1/cmr/m/n/12 / YOLO-NAS / RF-DETR);
- []
-
-
-Overfull \hbox (3.08586pt too wide) in paragraph at lines 857--858
-[]|[]| 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 862--863
-[]|\T1/cmr/m/n/12 Validación espacio-temporal
  []
 
 
@@ -1271,13 +1261,8 @@ Overfull \hbox (3.08586pt too wide) in paragraph at lines 865--866
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 868--869
-[]|\T1/cmr/m/n/12 Implementación MDP RL
- []
-
-
-Underfull \hbox (badness 1540) in paragraph at lines 868--869
-\T1/cmr/m/n/12 (PPO/DQN) con res-tric-cio-nes
+Underfull \hbox (badness 10000) in paragraph at lines 870--871
+[]|\T1/cmr/m/n/12 Validación espacio-temporal
  []
 
 
@@ -1286,65 +1271,77 @@ Overfull \hbox (3.08586pt too wide) in paragraph at lines 873--874
  []
 
 
-Overfull \hbox (3.08586pt too wide) in paragraph at lines 879--880
+Underfull \hbox (badness 10000) in paragraph at lines 876--877
+[]|\T1/cmr/m/n/12 Implementación MDP RL
+ []
+
+
+Underfull \hbox (badness 1540) in paragraph at lines 876--877
+\T1/cmr/m/n/12 (PPO/DQN) con res-tric-cio-nes
+ []
+
+
+Overfull \hbox (3.08586pt too wide) in paragraph at lines 881--882
 []|[]| 
  []
 
-ignored error: Infinite glue shrinkage found in box being split
+
+Overfull \hbox (3.08586pt too wide) in paragraph at lines 887--888
+[]|[]| 
+ []
+
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 884.
+Package pdftex.def Info: logo.png  used on input line 892.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
- [12]
-Underfull \hbox (badness 10000) in paragraph at lines 908--908
+[12]
+Underfull \hbox (badness 10000) in paragraph at lines 916--916
 []|\T1/cmr/m/n/12 Datos his-tó-ri-cos
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 908--908
+Underfull \hbox (badness 10000) in paragraph at lines 916--916
 \T1/cmr/m/n/12 EMOV-EP in-com-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 910--910
+Underfull \hbox (badness 10000) in paragraph at lines 918--918
 []|\T1/cmr/m/n/12 Costo compu-tacio-nal
  []
 
 
-Underfull \hbox (badness 5893) in paragraph at lines 912--912
+Underfull \hbox (badness 5893) in paragraph at lines 920--920
 []|\T1/cmr/m/n/12 Error de ho-mo-gra-fía
  []
 
 
-Underfull \hbox (badness 3158) in paragraph at lines 914--914
+Underfull \hbox (badness 3158) in paragraph at lines 922--922
 []|\T1/cmr/m/n/12 Generalización a cla-
  []
 
 
-Underfull \hbox (badness 2197) in paragraph at lines 914--914
+Underfull \hbox (badness 2197) in paragraph at lines 922--922
 \T1/cmr/m/n/12 ses mi-no-ri-ta-rias (mo-
  []
 
-ignored error: Infinite glue shrinkage found in box being split
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 916.
+Package pdftex.def Info: logo.png  used on input line 924.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
- [13]
+[13]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 947.
+Package pdftex.def Info: logo.png  used on input line 951.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [14]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 953.
+Package pdftex.def Info: logo.png  used on input line 961.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
-
-[15]
+ [15]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 982.
+Package pdftex.def Info: logo.png  used on input line 990.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [16] (formato-MCIE.bbl
 File: logo.png Graphic file (type png)
@@ -1359,45 +1356,45 @@ Package pdftex.def Info: logo.png  used on input line 137.
  [18])
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 990.
+Package pdftex.def Info: logo.png  used on input line 998.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [19]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 1057.
+Package pdftex.def Info: logo.png  used on input line 1065.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [20]
-Underfull \hbox (badness 2277) in paragraph at lines 1062--1062
+Underfull \hbox (badness 2277) in paragraph at lines 1070--1070
 []|\T1/cmr/bx/n/12 Término en cas-te-
  []
 
 
-Underfull \hbox (badness 2277) in paragraph at lines 1068--1068
+Underfull \hbox (badness 2277) in paragraph at lines 1076--1076
 []|\T1/cmr/bx/n/12 Término en cas-te-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1075--1076
+Underfull \hbox (badness 10000) in paragraph at lines 1083--1084
 []|\T1/cmr/m/n/12 Cyber-physical sys-
  []
 
 
-Underfull \hbox (badness 1087) in paragraph at lines 1076--1077
+Underfull \hbox (badness 1087) in paragraph at lines 1084--1085
 []|\T1/cmr/m/n/12 Adaptive sig-nal con-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1080--1081
+Underfull \hbox (badness 10000) in paragraph at lines 1088--1089
 []|\T1/cmr/m/n/12 Microscopic si-mu-la-
  []
 
 
-Underfull \hbox (badness 1509) in paragraph at lines 1081--1082
+Underfull \hbox (badness 1509) in paragraph at lines 1089--1090
 []|\T1/cmr/m/n/12 Deep RL / PPO /
  []
 
 
-Underfull \hbox (badness 7081) in paragraph at lines 1082--1082
+Underfull \hbox (badness 7081) in paragraph at lines 1090--1090
 []|\T1/cmr/m/n/12 Intersección se-ma-fo-ri-
  []
 
@@ -1406,61 +1403,46 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 1175.
+Package pdftex.def Info: logo.png  used on input line 1183.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
 [21]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 1176.
+Package pdftex.def Info: logo.png  used on input line 1184.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [22]
-Overfull \hbox (2.92113pt too wide) in paragraph at lines 1181--1181
+Overfull \hbox (2.92113pt too wide) in paragraph at lines 1189--1189
 []|\T1/cmr/bx/n/12 N.| 
  []
 
 
-Overfull \hbox (4.52164pt too wide) in paragraph at lines 1181--1181
+Overfull \hbox (4.52164pt too wide) in paragraph at lines 1189--1189
 []|\T1/cmr/bx/n/12 Año| 
  []
 
 
-Underfull \hbox (badness 1189) in paragraph at lines 1183--1184
+Underfull \hbox (badness 1189) in paragraph at lines 1191--1192
 []|\T1/cmr/bx/n/12 Resultados / Ob-ser-va-
  []
 
 
-Overfull \hbox (2.92113pt too wide) in paragraph at lines 1188--1188
+Overfull \hbox (2.92113pt too wide) in paragraph at lines 1196--1196
 []|\T1/cmr/bx/n/12 N.| 
  []
 
 
-Overfull \hbox (4.52164pt too wide) in paragraph at lines 1188--1188
+Overfull \hbox (4.52164pt too wide) in paragraph at lines 1196--1196
 []|\T1/cmr/bx/n/12 Año| 
  []
 
 
-Underfull \hbox (badness 1189) in paragraph at lines 1190--1191
+Underfull \hbox (badness 1189) in paragraph at lines 1198--1199
 []|\T1/cmr/bx/n/12 Resultados / Ob-ser-va-
  []
 
 
-Underfull \hbox (badness 6741) in paragraph at lines 1195--1195
+Underfull \hbox (badness 6741) in paragraph at lines 1203--1203
 []|\T1/cmr/m/n/12 Pérez Pe-ral-ta
- []
-
-
-Overfull \hbox (3.57742pt too wide) in paragraph at lines 1195--1196
-[]|\T1/cmr/m/n/12 2025| 
- []
-
-
-Underfull \hbox (badness 1715) in paragraph at lines 1197--1200
-[]|\T1/cmr/m/n/12 DQN so-bre una in-ter-sec-ción
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1203--1203
-[]|\T1/cmr/m/n/12 Pérez Var-gas
  []
 
 
@@ -1469,201 +1451,216 @@ Overfull \hbox (3.57742pt too wide) in paragraph at lines 1203--1204
  []
 
 
-Underfull \hbox (badness 2181) in paragraph at lines 1204--1205
-\T1/cmr/m/n/12 nal Con-trol: En-han-cing
+Underfull \hbox (badness 1715) in paragraph at lines 1205--1208
+[]|\T1/cmr/m/n/12 DQN so-bre una in-ter-sec-ción
  []
 
 
-Overfull \hbox (3.57742pt too wide) in paragraph at lines 1213--1214
+Underfull \hbox (badness 10000) in paragraph at lines 1211--1211
+[]|\T1/cmr/m/n/12 Pérez Var-gas
+ []
+
+
+Overfull \hbox (3.57742pt too wide) in paragraph at lines 1211--1212
 []|\T1/cmr/m/n/12 2025| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1214--1216
-\T1/cmr/m/n/12 Deep Re-in-for-ce-ment
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1214--1216
-\T1/cmr/m/n/12 Lear-ning and SU-MO
- []
-
-
-Underfull \hbox (badness 5260) in paragraph at lines 1218--1220
-[]|\T1/cmr/m/n/12 Error re-la-ti-vo me-dio de
+Underfull \hbox (badness 2181) in paragraph at lines 1212--1213
+\T1/cmr/m/n/12 nal Con-trol: En-han-cing
  []
 
 
 Overfull \hbox (3.57742pt too wide) in paragraph at lines 1221--1222
-[]|\T1/cmr/m/n/12 2022| 
+[]|\T1/cmr/m/n/12 2025| 
  []
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
+\T1/cmr/m/n/12 Deep Re-in-for-ce-ment
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
+\T1/cmr/m/n/12 Lear-ning and SU-MO
+ []
+
+
+Underfull \hbox (badness 5260) in paragraph at lines 1226--1228
+[]|\T1/cmr/m/n/12 Error re-la-ti-vo me-dio de
+ []
+
+
+Overfull \hbox (3.57742pt too wide) in paragraph at lines 1229--1230
+[]|\T1/cmr/m/n/12 2022| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1230--1232
 []|\T1/cmr/m/n/12 Privacy-Aware Vehi-cle
  []
 
 
-Underfull \hbox (badness 3118) in paragraph at lines 1222--1224
+Underfull \hbox (badness 3118) in paragraph at lines 1230--1232
 \T1/cmr/m/n/12 Emis-sions Con-trol Sys-
  []
 
 
-Underfull \hbox (badness 8000) in paragraph at lines 1222--1224
+Underfull \hbox (badness 8000) in paragraph at lines 1230--1232
 \T1/cmr/m/n/12 tem for Traf-fic Light
  []
 
 
-Underfull \hbox (badness 6876) in paragraph at lines 1224--1226
+Underfull \hbox (badness 6876) in paragraph at lines 1232--1234
 []|\T1/cmr/m/n/12 Agente PPO a bor-do del
  []
 
 
-Overfull \hbox (3.57742pt too wide) in paragraph at lines 1228--1229
+Overfull \hbox (3.57742pt too wide) in paragraph at lines 1236--1237
 []|\T1/cmr/m/n/12 2023| 
  []
 
 
-Underfull \hbox (badness 1742) in paragraph at lines 1232--1235
+Underfull \hbox (badness 1742) in paragraph at lines 1240--1243
 []|\T1/cmr/m/n/12 Actualizar ru-tas: $\OMS/cmsy/m/n/12 ^^@\OT1/cmr/m/n/12 7[]43
 $\T1/cmr/m/n/12 %
  []
 
 
-Overfull \hbox (3.57742pt too wide) in paragraph at lines 1236--1237
+Overfull \hbox (3.57742pt too wide) in paragraph at lines 1244--1245
 []|\T1/cmr/m/n/12 2026| 
  []
 
 
-Underfull \hbox (badness 3407) in paragraph at lines 1237--1239
+Underfull \hbox (badness 3407) in paragraph at lines 1245--1247
 \T1/cmr/m/n/12 me-works for In-te-lli-gent
  []
 
 
-Underfull \hbox (badness 1721) in paragraph at lines 1237--1239
+Underfull \hbox (badness 1721) in paragraph at lines 1245--1247
 \T1/cmr/m/n/12 Trans-por-ta-tion Sys-tems:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1244--1244
+Underfull \hbox (badness 10000) in paragraph at lines 1252--1252
 []|\T1/cmr/m/n/12 Noaeen et
  []
 
 
-Overfull \hbox (3.57742pt too wide) in paragraph at lines 1244--1245
+Overfull \hbox (3.57742pt too wide) in paragraph at lines 1252--1253
 []|\T1/cmr/m/n/12 2022| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1249--1250
+Underfull \hbox (badness 10000) in paragraph at lines 1257--1258
 []|\T1/cmr/m/n/12 Referencia me-to-do-ló-gi-ca
  []
 
 
-Overfull \hbox (3.57742pt too wide) in paragraph at lines 1251--1252
+Overfull \hbox (3.57742pt too wide) in paragraph at lines 1259--1260
 []|\T1/cmr/m/n/12 2018| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1252--1254
+Underfull \hbox (badness 10000) in paragraph at lines 1260--1262
 []|\T1/cmr/m/n/12 Spatio-Temporal Graph
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1252--1254
+Underfull \hbox (badness 10000) in paragraph at lines 1260--1262
 \T1/cmr/m/n/12 Con-vo-lu-tio-nal Net-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1252--1254
+Underfull \hbox (badness 10000) in paragraph at lines 1260--1262
 \T1/cmr/m/n/12 Fra-me-work for Traf-fic
  []
 
 
-Overfull \hbox (3.57742pt too wide) in paragraph at lines 1258--1259
+Overfull \hbox (3.57742pt too wide) in paragraph at lines 1266--1267
 []|\T1/cmr/m/n/12 2018| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1259--1261
+Underfull \hbox (badness 10000) in paragraph at lines 1267--1269
 []|\T1/cmr/m/n/12 Diffusion Con-vo-lu-tio-nal
  []
 
 
-Underfull \hbox (badness 6236) in paragraph at lines 1259--1261
+Underfull \hbox (badness 6236) in paragraph at lines 1267--1269
 \T1/cmr/m/n/12 Re-cu-rrent Neu-ral Net-
  []
 
 
-Underfull \hbox (badness 5008) in paragraph at lines 1261--1263
+Underfull \hbox (badness 5008) in paragraph at lines 1269--1271
 []|\T1/cmr/m/n/12 Difusión so-bre gra-fo di-ri-gi-
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1261--1263
+Underfull \hbox (badness 10000) in paragraph at lines 1269--1271
 \T1/cmr/m/n/12 do y uni-da-des re-cu-rren-tes
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1261--1263
+Underfull \hbox (badness 10000) in paragraph at lines 1269--1271
 \T1/cmr/m/n/12 (DCRNN) pa-ra pro-nós-ti-co
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1266--1266
+Underfull \hbox (badness 10000) in paragraph at lines 1274--1274
 []|\T1/cmr/m/n/12 Pradhananga
  []
 
 
-Overfull \hbox (3.57742pt too wide) in paragraph at lines 1266--1267
+Overfull \hbox (3.57742pt too wide) in paragraph at lines 1274--1275
 []|\T1/cmr/m/n/12 2025| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1273--1273
+Underfull \hbox (badness 10000) in paragraph at lines 1281--1281
 []|\T1/cmr/m/n/12 Mishra et
  []
 
 
-Overfull \hbox (3.57742pt too wide) in paragraph at lines 1273--1274
+Overfull \hbox (3.57742pt too wide) in paragraph at lines 1281--1282
 []|\T1/cmr/m/n/12 2018| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1274--1276
+Underfull \hbox (badness 10000) in paragraph at lines 1282--1284
 []|\T1/cmr/m/n/12 Congestion Adap-ti-ve
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1281--1281
+Underfull \hbox (badness 10000) in paragraph at lines 1289--1289
 []|\T1/cmr/m/n/12 García-
  []
 
 
-Overfull \hbox (3.57742pt too wide) in paragraph at lines 1281--1282
+Overfull \hbox (3.57742pt too wide) in paragraph at lines 1289--1290
 []|\T1/cmr/m/n/12 2020| 
  []
 
 
-Underfull \hbox (badness 1122) in paragraph at lines 1282--1284
+Underfull \hbox (badness 1122) in paragraph at lines 1290--1292
 \T1/cmr/m/n/12 Goo-gle Traf-fic Da-ta: A
  []
 
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 1288.
+Package pdftex.def Info: logo.png  used on input line 1296.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
 [23
 
 ]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 1288.
+Package pdftex.def Info: logo.png  used on input line 1296.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [24]
 File: logo.png Graphic file (type png)
 <use logo.png>
-Package pdftex.def Info: logo.png  used on input line 1289.
+Package pdftex.def Info: logo.png  used on input line 1297.
 (pdftex.def)             Requested size: 85.35826pt x 18.49556pt.
  [25])
 File: logo.png Graphic file (type png)
@@ -1684,13 +1681,13 @@ Package rerunfilecheck Info: File `formato-MCIE.out' has not changed.
 (rerunfilecheck)             Checksum: 0F3048E5752867E1F59C71B8C765CB42;5608.
  ) 
 Here is how much of TeX's memory you used:
- 37113 strings out of 467871
- 862738 string characters out of 5418376
- 1416612 words of memory out of 5000000
- 65255 multiletter control sequences out of 15000+600000
+ 37123 strings out of 467871
+ 863038 string characters out of 5418376
+ 1416636 words of memory out of 5000000
+ 65262 multiletter control sequences out of 15000+600000
  653223 words of font info for 96 fonts, out of 8000000 for 9000
  1153 hyphenation exceptions out of 8191
- 99i,15n,108p,731b,865s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,14n,108p,731b,865s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\chino\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\ecbx
 1000.pk> <C:\Users\chino\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi60
 0\ecbi1200.pk> <C:\Users\chino\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec
@@ -1725,7 +1722,7 @@ public/amsfonts/cm/cmr8.pfb><C:/Users/chino/AppData/Local/Programs/MiKTeX/fonts
 /type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/chino/AppData/Local/Programs/MiK
 TeX/fonts/type1/public/amsfonts/cm/cmsy6.pfb><C:/Users/chino/AppData/Local/Prog
 rams/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy8.pfb>
-Output written on formato-MCIE.pdf (26 pages, 522362 bytes).
+Output written on formato-MCIE.pdf (26 pages, 522427 bytes).
 PDF statistics:
  1263 PDF objects out of 1440 (max. 8388607)
  101 named destinations out of 1000 (max. 500000)

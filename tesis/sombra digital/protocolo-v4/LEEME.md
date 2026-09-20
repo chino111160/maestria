@@ -7,7 +7,7 @@ Las dos líneas del protocolo (`sombra_digital_corregido` y `actualizado_v3`/for
 | `formato-corregido.pdf` (`.tex`) | El de `sombra_digital_corregido` (logo `logo_ucuenca`, márgenes 3/4/2,5 cm) | 26 |
 | `formato-MCIE.pdf` (`.tex`) | El de `MCIE_Efrain_v7_logo` (logo `logo.png` en el encabezado, márgenes 2/2,5/2,5 cm) | 26 |
 
-Estructura: `portada.tex` + `cuerpo.tex` (contenido común, **edita solo estos dos**) + un envoltorio por formato + `referencias.bib`. Para recompilar: `pdflatex` → `bibtex` → `pdflatex` ×2 sobre cada `formato-*.tex`. Los archivos originales (`sombra_digital_corregido.*`, `MCIE_Efrain_v7_logo/`, `actualizado_v3.pdf`) **no se modificaron** y ahora están en `reciclaje/tesis/sombra digital/` (ver `reciclaje/LEEME.md`).
+Estructura: `portada.tex` + `cuerpo.tex` (contenido común, **edita solo estos dos**) + un envoltorio por formato + `referencias.bib`. Para recompilar: `pdflatex` → `bibtex` → `pdflatex` ×2 sobre cada `formato-*.tex`. Los archivos originales (`sombra_digital_corregido.*`, `MCIE_Efrain_v7_logo/`, `actualizado_v3.pdf`) **no se modificaron**; se retiraron a `reciclaje/` el 18-sep y se restauraron el 19-sep a `tesis/sombra digital/` (ver `reciclaje/LEEME.md`).
 
 ## Qué se hizo
 

@@ -277,3 +277,9 @@ El usuario pidió aplicar `correcciones_ggg.pdf` e `informe_correcciones.pdf` a 
 
 Actualizado: [tesis/correcciones-protocolo.md](tesis/correcciones-protocolo.md) (sección Ronda 4 y nota sobre archivos restaurados desde `reciclaje/`), [index.md](index.md). Entregable en `tesis/sombra digital/Final/` (`.tex`, `.pdf`, `LEEME.md`, `referencias.bib` y `_reconstruccion/` con la base, los bloques verificados de v4 y el script que regenera el `.tex`; movido ahí el 19-sep a pedido del usuario).
 
+## [2026-09-19] lint | Reciclaje conciliado tras la restauración de archivos y pendientes de la ronda 4
+
+El usuario restauró desde `reciclaje/` 34 de los 65 elementos (los 31 de «Tesis: versión anterior», dos zips y `_duplicados-verificados`); quedan 31 (926 MB). Se añadió la columna `estado` a `reciclaje/_manifiesto.tsv`, se actualizaron `reciclaje/LEEME.md` (elementos marcados ↩) y `restaurar.py` (`--listar` muestra el estado), se eliminaron las carpetas vacías de `reciclaje/tesis/sombra digital/` y se corrigieron los enlaces rotos del wiki (`protocolo`, `cronograma`, `material-difusion`) y de las guías de `correcciones/` y `protocolo-v4/`. Se añadió a `protocolo-v4/cuerpo.tex` la nota del OE1 (GGG 26): `formato-MCIE.pdf` recompilado; `formato-corregido.pdf` quedó sin actualizar por estar bloqueado. Se comprobó en la documentación de SUMO que existen clases `HBEFA4/…`.
+
+Actualizado: [tesis/correcciones-protocolo.md](tesis/correcciones-protocolo.md), [tesis/bitacora.md](tesis/bitacora.md), [estudio/pendientes.md](estudio/pendientes.md), [tesis/protocolo.md](tesis/protocolo.md), [tesis/cronograma.md](tesis/cronograma.md), [tesis/material-difusion.md](tesis/material-difusion.md).
+

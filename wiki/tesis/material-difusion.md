@@ -9,7 +9,7 @@ estado: activo
 
 # Material de difusión de SynchroCity (póster y presentación)
 
-Fuentes crudas: [`poster/poster_sombra_digital.pdf`/`.tex`](<../../tesis/poster/poster_sombra_digital.tex>) (póster A-serie vertical, beamer `I6pd2`, compilado con **XeLaTeX**), [`sombra digital/SynchroCity_Digital_Shadow.pptx`](<../../reciclaje/tesis/sombra digital/SynchroCity_Digital_Shadow.pptx>) (14 diapositivas) y [`poster/SynchroCity_Urban_Digital_Shadow.pptx`](<../../tesis/poster/SynchroCity_Urban_Digital_Shadow.pptx>) (10-jun; no examinada en esta ingesta). Ambos productos derivan de la línea **v3** (no de la v4 vigente) del protocolo ([[protocolo]]) y **no reflejan** las correcciones de [[correcciones-protocolo]].
+Fuentes crudas: [`poster/poster_sombra_digital.pdf`/`.tex`](<../../tesis/poster/poster_sombra_digital.tex>) (póster A-serie vertical, beamer `I6pd2`, compilado con **XeLaTeX**), [`sombra digital/SynchroCity_Digital_Shadow.pptx`](<../../tesis/sombra digital/SynchroCity_Digital_Shadow.pptx>) (14 diapositivas) y [`poster/SynchroCity_Urban_Digital_Shadow.pptx`](<../../tesis/poster/SynchroCity_Urban_Digital_Shadow.pptx>) (10-jun; no examinada en esta ingesta). Ambos productos derivan de la línea **v3** (no de la v4 vigente) del protocolo ([[protocolo]]) y **no reflejan** las correcciones de [[correcciones-protocolo]].
 
 ## Póster ("Sesión de Posters · MCIE Cohorte IV 2026")
 
@@ -30,7 +30,7 @@ Cada diapositiva es **una imagen completa** (NotebookLM) sin texto editable; el 
 
 Divergencias con la versión corregida: "5 o más intersecciones" (vs. 2 instrumentadas + 5 nodos), "PRISMA simplificado" (vs. PRISMA 2020), IF de *Smart Cities* 7,6 (vs. 6,8), Google Maps/Waze (vs. OSM), `cv2.findHomography` nombrado (vs. lenguaje descriptivo).
 
-> **Nota (2026-09-18)**: el `SynchroCity_Digital_Shadow.pptx` original (con la mención antigua) y las versiones anteriores del `.tex` citadas aquí están en `reciclaje/tesis/sombra digital/`; el PPTX vigente es `SynchroCity_Digital_Shadow_EyC.pptx`.
+> **Nota (2026-09-18)**: el `SynchroCity_Digital_Shadow.pptx` original (con la mención antigua) y las versiones anteriores del `.tex` citadas aquí se retiraron a `reciclaje/` el 18-sep y se restauraron el 19-sep a `tesis/sombra digital/` (siguen siendo versiones anteriores); el PPTX vigente es `SynchroCity_Digital_Shadow_EyC.pptx`.
 
 ## Corrección de mención (2026-09-18)
 
