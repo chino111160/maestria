@@ -10,7 +10,7 @@ estado: activo
 
 # SynchroCity — algoritmos de M5 aplicados como soporte de la tesis
 
-Serie de informes individuales (Efraín Adolfo Alvarado Plascencia, director **Ph.D. Pablo Andrés Barbecho Bautista** — el mismo profesor de [[../../M8_Informatica Industrial/../entidades/pablo-barbecho|M8]]) que reutilizan **cada algoritmo de M5** directamente como pieza de soporte de la tesis, en vez de un ejercicio genérico. Cada uno sigue la misma plantilla (Universidad de Cuenca, mismo contexto/introducción, implementado en Julia 1.10+): es la evidencia más directa y detallada de la arquitectura de tesis encontrada hasta ahora en el vault — **más completa que lo que hay en `tesis/protocolo.md`/`estado-del-arte.md` (aún sin ingerir)**.
+Serie de informes individuales (Efraín Adolfo Alvarado Plascencia, director **Ph.D. Pablo Andrés Barbecho Bautista** — el mismo profesor de [[pablo-barbecho|M8]]) que reutilizan **cada algoritmo de M5** directamente como pieza de soporte de la tesis, en vez de un ejercicio genérico. Cada uno sigue la misma plantilla (Universidad de Cuenca, mismo contexto/introducción, implementado en Julia 1.10+): es la evidencia más directa y detallada de la arquitectura de tesis encontrada hasta ahora en el vault — **más completa que lo que hay en `tesis/protocolo.md`/`estado-del-arte.md` (aún sin ingerir)**.
 
 ## Arquitectura de la tesis: SynchroCity (revelada por estos informes)
 
