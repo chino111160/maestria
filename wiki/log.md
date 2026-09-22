@@ -363,3 +363,13 @@ El usuario pidió repetir sobre M7 y M8 el mismo lint amplio (más allá de enla
 **Resto del lint** (huérfanas, conceptos repetidos, vencimientos): sin novedades adicionales a las ya cubiertas en el barrido de M1-M6 de esta misma sesión — M7 y M8 no tienen páginas huérfanas ni contradicciones nuevas.
 
 Actualizado: [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md) (`**Conexión con M8**`, `fuentes` sin cambio), [modulos/m8-informatica-industrial.md](modulos/m8-informatica-industrial.md) (horario re-ingerido como fuente #4, `**Conexión con M7**`), [entidades/pablo-barbecho.md](entidades/pablo-barbecho.md) (columna Fecha en la hoja de ruta, nueva fuente), [entidades/banco-de-control-ot-lab.md](entidades/banco-de-control-ot-lab.md) (nota de hardware compartido), [estudio/pendientes.md](estudio/pendientes.md) (fecha confirmada + alerta de vencimiento en la fila de Prueba U1).
+
+## [2026-09-22] query | Re-chequeo de `tesis/sombra digital/` a pedido del usuario
+
+El usuario pidió revisar de nuevo la carpeta `tesis/`, en especial `tesis/sombra digital/`. Se comparó el listado completo de archivos y sus fechas de modificación contra lo ya documentado en [[tesis/bitacora]], [[tesis/correcciones-protocolo]], [[tesis/protocolo]] y [[tesis/material-difusion]] (última ingesta real: 2026-09-19).
+
+**Sin novedad de contenido**: ningún archivo de `tesis/sombra digital/` (ni del resto de `tesis/`) tiene fecha de modificación posterior al 2026-09-19 — no hay fuente nueva que ingerir.
+
+**Hallazgo de estado (no de contenido)**: se confirmó que `protocolo-v4/formato-corregido.pdf` sigue **desactualizado** respecto a su propia fuente — `cuerpo.tex` se corrigió el 19-sep a las 20:44 (nota GGG-26 sobre el OE1) pero el PDF quedó con timestamp del 18-sep 14:59, es decir de antes de esa corrección; `formato-MCIE.pdf` sí se recompiló el 19-sep y ya la incluye. Esto coincide exactamente con lo que ya señalaba `estudio/pendientes.md` (ítem "urgente antes de sustentar" #8: "recompilar formato-corregido.pdf, bloqueado por otro programa el 19-sep") — se verifica que el bloqueo sigue sin resolverse, no es necesario cambiar la redacción.
+
+No se generaron páginas nuevas ni se modificó contenido existente: la revisión confirma que el wiki ya refleja el estado real de la carpeta. Detalle de la respuesta dada al usuario: estructura de la carpeta (versión vigente `protocolo-v4/` + `Final/` como reconstrucción de MCIE (4) con las 58 correcciones), y los 6 puntos aún abiertos (recompilar `formato-corregido.pdf`; decidir v3 vs. v4 como línea oficial; STGCN/DCRNN como núcleo o extensión; HBEFA 4.2 vs. 3.1; ejecutar la búsqueda PRISMA real de OE1; verificar FI y SCATS con EMOV-EP).
