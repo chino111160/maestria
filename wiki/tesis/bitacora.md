@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, bitacora, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-18
+fecha_actualizacion: 2026-09-22
 estado: activo
 ---
 
@@ -13,6 +13,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 **Nota**: las entradas hasta ahora son **reconstruidas** a partir de fechas de modificación de archivos y contenido de `tesis/` — no son un relato en primera persona del usuario. Reemplazar/ampliar con las entradas reales conforme el usuario las dicte.
 
 ---
+
+## [2026-09-22] `formato-corregido.pdf` recompilado — se instaló MiKTeX
+
+El usuario pidió cerrar y recompilar `protocolo-v4/formato-corregido.pdf` (pendiente desde el 19-sep). La máquina no tenía ninguna distribución LaTeX instalada; se instaló MiKTeX vía `winget` y se recompiló con `pdflatex` → `bibtex` → `pdflatex` ×2: 26 págs., bibtex sin advertencias (34 entradas), sin referencias sin resolver ni avisos de "rerun" pendiente. El archivo ya incluye la nota GGG-26 sobre el OE1 que se había añadido a `cuerpo.tex` el 19-sep. `formato-corregido.pdf` y `formato-MCIE.pdf` quedan ahora sincronizados con el mismo `cuerpo.tex`. Detalle en [[correcciones-protocolo]] (seguimiento 22-sep); cerrado en [[../estudio/pendientes]].
 
 ## [2026-09-19] Póster y presentación alineados con v4
 

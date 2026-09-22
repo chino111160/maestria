@@ -3,7 +3,7 @@ tipo: tesis
 modulo: [M5]
 tags: [tesis, protocolo, correcciones, revision, synchrocity]
 fecha_creacion: 2026-09-18
-fecha_actualizacion: 2026-09-19
+fecha_actualizacion: 2026-09-22
 fuentes: 3
 estado: activo
 ---
@@ -94,4 +94,6 @@ Verificación de v4 contra los 58 puntos: sin puntos sin aplicar salvo una **lag
 Como MCIE (4) no tiene fuente LaTeX, se tomó `ronda-1/fuente-latex/sombra_digital.tex` (misma plantilla; 87 % del texto de MCIE (4) + ronda 1) y se aplicaron las 58 correcciones punto por punto en [`Final/`](<../../tesis/sombra digital/Final/LEEME.md>) (`MCIE_Efrain_Alvarado_Final_4_corregido.tex/.pdf`, 31 págs.; los archivos de reconstrucción, incluido el script que regenera el `.tex`, están en `Final/_reconstruccion/`; 39 % del texto de MCIE (4) sigue literal; cada cambio etiquetado `[AST-n]`/`[GGG-n]`). Se **desviaron** deliberadamente del informe: no se reintrodujeron las 7 referencias "verificadas" que no existen, ni las cifras 100→43→45→15 del diagrama PRISMA (plantilla `n = …`, la búsqueda del OE1 no se ha hecho). Pendiente de confirmar: la frase "exigido por el reglamento de la MCIE" (GGG 26) y los FI 6,8/2,7.
 
 **Seguimiento (2026-09-19).** La laguna de v4 (GGG 26) se cerró en `protocolo-v4/cuerpo.tex` con la misma nota que lleva `Final/`; `formato-MCIE.pdf` se recompiló (26 págs., sin errores) pero `formato-corregido.pdf` **no se pudo sobrescribir** porque otro programa lo tenía abierto: el `.tex` ya está corregido y basta recompilarlo con el PDF cerrado. HBEFA 4.2 en SUMO: la documentación oficial lista clases `HBEFA4/…`, pero no dice desde qué versión ni si incluye corrección por altitud (sigue siendo corrección propia del proyecto). Los archivos de `sombra digital/` que estaban en `reciclaje/` se restauraron; el manifiesto de `reciclaje/` ahora lleva una columna `estado`.
+
+**Seguimiento (2026-09-22).** La máquina no tenía ninguna distribución LaTeX instalada (ni siquiera para recompilar bloqueando el archivo); se instaló MiKTeX (`winget install MiKTeX.MiKTeX`) y se recompiló `formato-corregido.pdf` (`pdflatex` → `bibtex` → `pdflatex` ×2), ya no estaba bloqueado. 26 págs., 0 referencias sin resolver, sin avisos de "rerun" pendiente — el PDF ya incluye la nota GGG-26 sobre el OE1. Con esto, `formato-corregido.pdf` y `formato-MCIE.pdf` (recompilado el 19-sep) quedan **al día con el mismo `cuerpo.tex`**.
 
