@@ -50,7 +50,7 @@ Aplicar los pasos de una revisión sistemática al **tema/línea de investigaci�
 
 ## Fuentes
 
-- [`M1 Sistemas de Investigacion/C5_Protocolo de Investigación Revisión Sistemática.pdf`](<../../M1 Sistemas de Investigacion/C5_Protocolo de Investigación Revisión Sistemática.pdf>)
+- [`M1_Sistemas de Investigacion/C5_Protocolo de Investigación Revisión Sistemática.pdf`](<../../M1_Sistemas de Investigacion/C5_Protocolo de Investigación Revisión Sistemática.pdf>)
 
 ## Ver también
 

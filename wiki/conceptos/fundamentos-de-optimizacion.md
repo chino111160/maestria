@@ -53,8 +53,8 @@ Parametrizar el problema por `θ∈Rˢ` (ej. `A(θ)x=b(θ)`) y calcular las deri
 
 ## Fuentes
 
-- [`M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap1.pptx`](<../../M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap1.pptx>) (35 slides)
-- [`M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap2.pptx`](<../../M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap2.pptx>) (132 slides)
+- [`M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap1.pptx`](<../../M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap1.pptx>) (35 slides)
+- [`M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap2.pptx`](<../../M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap2.pptx>) (132 slides)
 
 ## Ver también
 

@@ -36,7 +36,7 @@ Este es el aparato formal detrás de la sección de [[calidad-del-modelo-y-disen
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/02_LTI_systems.pdf`](<../../M7Modelado e identificacion/02_LTI_systems.pdf>) (slides 78–95)
+- [`M7_Modelado e identificacion/02_LTI_systems.pdf`](<../../M7_Modelado e identificacion/02_LTI_systems.pdf>) (slides 78–95)
 
 ## Ver también
 

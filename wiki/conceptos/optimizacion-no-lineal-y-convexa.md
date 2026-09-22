@@ -61,8 +61,8 @@ Un problema es **convexo** si minimiza (o maximiza el negativo de) una función 
 
 ## Fuentes
 
-- [`M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap6.pptx`](<../../M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap6.pptx>) (35 slides)
-- [`M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap7.pptx`](<../../M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap7.pptx>) (22 slides)
+- [`M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap6.pptx`](<../../M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap6.pptx>) (35 slides)
+- [`M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap7.pptx`](<../../M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap7.pptx>) (22 slides)
 
 ## Ver también
 

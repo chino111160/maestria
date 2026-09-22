@@ -61,7 +61,7 @@ Por qué se necesitan variables aleatorias (ejemplo: lanzar una moneda 500 veces
 
 ## Fuentes
 
-- [`M2 Procesos Estocasticos/e-mails/01_Intro.pdf`](<../../M2 Procesos Estocasticos/e-mails/01_Intro.pdf>)
+- [`M2_Procesos Estocasticos/e-mails/01_Intro.pdf`](<../../M2_Procesos Estocasticos/e-mails/01_Intro.pdf>)
 
 ## Ver también
 

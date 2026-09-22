@@ -33,12 +33,12 @@ Proyecto aplicado de M5 sobre el **IEEE 24-bus Reliability Test System (RTS)**, 
 
 ## Relevancia para el enfoque del usuario
 
-Ejemplo directo de aplicación de teoría de redes complejas (BFS, centralidad de Brandes) a **sistemas eléctricos de potencia** — el dominio profesional original del usuario — combinada con optimización clásica (MILP, ver [[../../M3 Matematicas Avanzadas/conceptos/programacion-entera-y-modelado-logico|PLEM de M3]]) y análisis de contingencias N-1/N-2, estándar en planificación de redes de transmisión. Metodológicamente es un precursor directo de análisis de robustez aplicable a la red de semáforos/tráfico de la tesis (mismo patrón: grafo + contingencias + centralidad + optimización de refuerzo), y comparable en rigor al [[proyecto-red-ucuenca|proyecto de la red UCuenca]] del mismo módulo.
+Ejemplo directo de aplicación de teoría de redes complejas (BFS, centralidad de Brandes) a **sistemas eléctricos de potencia** — el dominio profesional original del usuario — combinada con optimización clásica (MILP, ver [[../../M3_Matematicas Avanzadas/conceptos/programacion-entera-y-modelado-logico|PLEM de M3]]) y análisis de contingencias N-1/N-2, estándar en planificación de redes de transmisión. Metodológicamente es un precursor directo de análisis de robustez aplicable a la red de semáforos/tráfico de la tesis (mismo patrón: grafo + contingencias + centralidad + optimización de refuerzo), y comparable en rigor al [[proyecto-red-ucuenca|proyecto de la red UCuenca]] del mismo módulo.
 
 ## Fuentes
 
-- `M5 Redes Complejas/IEEE 24-bus/README.md`
-- `M5 Redes Complejas/IEEE 24-bus/documentos/informe bfs.pdf`, `Presentacion_BFS_IEEE24.pptx`
+- `M5_Redes Complejas/IEEE 24-bus/README.md`
+- `M5_Redes Complejas/IEEE 24-bus/documentos/informe bfs.pdf`, `Presentacion_BFS_IEEE24.pptx`
 
 ## Ver también
 

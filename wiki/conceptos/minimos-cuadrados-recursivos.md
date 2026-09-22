@@ -50,13 +50,13 @@ Si el ruido no es blanco, ARX (`A(q⁻¹)y=B(q⁻¹)u+e`) da estimaciones **sesg
 
 ## Implementaciones resueltas en el vault
 
-- `M7Modelado e identificacion/choi3 simulaciones/minimos_recursivos.m`: **implementación completa y autocontenida** del algoritmo RLS con factor de olvido (`γ=0.8`) — genera datos sintéticos excitando 3 funciones de transferencia ARX(2,2) conocidas con una secuencia PRBS de 255 muestras (ver [[senales-de-excitacion-para-identificacion]]), corre RLS sobre ellas y grafica la convergencia de `a1,a2,b1,b2` hacia los valores verdaderos — buena demostración de que el algoritmo converge correctamente.
+- `M7_Modelado e identificacion/choi3 simulaciones/minimos_recursivos.m`: **implementación completa y autocontenida** del algoritmo RLS con factor de olvido (`γ=0.8`) — genera datos sintéticos excitando 3 funciones de transferencia ARX(2,2) conocidas con una secuencia PRBS de 255 muestras (ver [[senales-de-excitacion-para-identificacion]]), corre RLS sobre ellas y grafica la convergencia de `a1,a2,b1,b2` hacia los valores verdaderos — buena demostración de que el algoritmo converge correctamente.
 - `choi3 simulaciones/ler.m`: variante que hace LS por lotes primero y luego RLS a partir de ahí, leyendo datos de una prueba PRBS — **el código referencia `data2.txt`, que no existe en la carpeta** (solo hay `data.txt`); revisar/corregir la ruta antes de reusar este script.
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/03_parametricModeling.pdf`](<../../M7Modelado e identificacion/03_parametricModeling.pdf>) (slides 16–43)
-- [`choi3 simulaciones/minimos_recursivos.m`](<../../M7Modelado e identificacion/choi3 simulaciones/minimos_recursivos.m>), [`ler.m`](<../../M7Modelado e identificacion/choi3 simulaciones/ler.m>)
+- [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 16–43)
+- [`choi3 simulaciones/minimos_recursivos.m`](<../../M7_Modelado e identificacion/choi3 simulaciones/minimos_recursivos.m>), [`ler.m`](<../../M7_Modelado e identificacion/choi3 simulaciones/ler.m>)
 
 ## Ver también
 

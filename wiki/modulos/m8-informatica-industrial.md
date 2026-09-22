@@ -10,7 +10,7 @@ estado: activo
 
 # M8 — Informática Industrial
 
-Fuente cruda: [`../../M8 Informatica Industrial/`](<../../M8 Informatica Industrial/>)
+Fuente cruda: [`../../M8_Informatica Industrial/`](<../../M8_Informatica Industrial/>)
 
 Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de control vs. redes de datos, contenedores Docker para un laboratorio OT completo. Profesor: [[pablo-barbecho]]. Curso muy orientado a práctica: banco de control físico + laboratorio OT en Docker (ver [[banco-de-control-ot-lab]]).
 

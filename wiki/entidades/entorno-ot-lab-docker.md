@@ -44,7 +44,7 @@ Cuando el profesor publique el `docker-compose.yml` completo del `ot-lab`, los d
 
 ## Fuentes
 
-- [`M8 Informatica Industrial/docker/Instalacion Docker y WSL2 - OT-Lab (registro).docx`](<../../M8 Informatica Industrial/docker/Instalacion Docker y WSL2 - OT-Lab (registro).docx>)
+- [`M8_Informatica Industrial/docker/Instalacion Docker y WSL2 - OT-Lab (registro).docx`](<../../M8_Informatica Industrial/docker/Instalacion Docker y WSL2 - OT-Lab (registro).docx>)
 
 Nota técnica: `docker/Docker y WSL2 para el OT-Lab.html` (y su carpeta `_files/`) es un guardado roto de un Artifact de Claude (shell de la app, sin contenido real) — igual que el `Calendario Modelado e identificación.html` de M7. El contenido real está en el `.docx` de arriba.
 

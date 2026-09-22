@@ -42,7 +42,7 @@ Objetivo: obtener conclusiones sobre un parámetro poblacional `θ` a partir de 
 
 ## Fuentes
 
-- [`M1 Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf`](<../../M1 Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf>) (sesiones 7-9)
+- [`M1_Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf`](<../../M1_Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf>) (sesiones 7-9)
 
 ## Ver también
 

@@ -50,7 +50,7 @@ Tipos de variable: **dependientes, independientes, extrañas, intra e inter, dis
 
 ## Fuentes
 
-- [`M1 Sistemas de Investigacion/C3_Etapas de la Comunicación Científica.pdf`](<../../M1 Sistemas de Investigacion/C3_Etapas de la Comunicación Científica.pdf>)
+- [`M1_Sistemas de Investigacion/C3_Etapas de la Comunicación Científica.pdf`](<../../M1_Sistemas de Investigacion/C3_Etapas de la Comunicación Científica.pdf>)
 
 ## Ver también
 

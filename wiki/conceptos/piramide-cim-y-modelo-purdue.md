@@ -75,7 +75,7 @@ La IDMZ materializa la regla de que planta y red corporativa **nunca se hablan d
 
 ## Fuentes
 
-- [`M8 Informatica Industrial/Clase 2 - Piramide CIM y redes de control vs datos.pdf`](<../../M8 Informatica Industrial/Clase 2 - Piramide CIM y redes de control vs datos.pdf>) (bloques I-II)
+- [`M8_Informatica Industrial/Clase 2 - Piramide CIM y redes de control vs datos.pdf`](<../../M8_Informatica Industrial/Clase 2 - Piramide CIM y redes de control vs datos.pdf>) (bloques I-II)
 
 ## Ver también
 

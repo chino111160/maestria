@@ -38,7 +38,7 @@ Solo se puede diseñar un controlador por realimentación de estado (asignación
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/04_StateSpace.pdf`](<../../M7Modelado e identificacion/04_StateSpace.pdf>) (slides 28–41)
+- [`M7_Modelado e identificacion/04_StateSpace.pdf`](<../../M7_Modelado e identificacion/04_StateSpace.pdf>) (slides 28–41)
 
 ## Ver también
 

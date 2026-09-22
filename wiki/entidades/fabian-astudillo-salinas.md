@@ -10,7 +10,7 @@ estado: activo
 
 # Fabián Astudillo-Salinas
 
-Profesor del módulo [[../modulos/m5-redes-complejas|M5 Redes Complejas]], Universidad de Cuenca. Autor de las 9 páginas teóricas interactivas del curso (formato Gamma/web) que cubren teoría de grafos aplicada — búsqueda (BFS/DFS), caminos mínimos (Dijkstra, Floyd-Warshall), flujo máximo (Ford-Fulkerson/Edmonds-Karp), K-means sobre grafos, detección de comunidades (Louvain) y teoría de percolación — cada una con implementación completa en Julia. Mantiene el repositorio fuente del curso en `github.com/fabianastudillo/ComplexNetworks` (clonado en `M5 Redes Complejas/julia/ComplexNetworks/`, no recorrido en detalle).
+Profesor del módulo [[../modulos/m5-redes-complejas|M5 Redes Complejas]], Universidad de Cuenca. Autor de las 9 páginas teóricas interactivas del curso (formato Gamma/web) que cubren teoría de grafos aplicada — búsqueda (BFS/DFS), caminos mínimos (Dijkstra, Floyd-Warshall), flujo máximo (Ford-Fulkerson/Edmonds-Karp), K-means sobre grafos, detección de comunidades (Louvain) y teoría de percolación — cada una con implementación completa en Julia. Mantiene el repositorio fuente del curso en `github.com/fabianastudillo/ComplexNetworks` (clonado en `M5_Redes Complejas/julia/ComplexNetworks/`, no recorrido en detalle).
 
 Su módulo tiene la conexión más directa y explícita del vault con la tesis del usuario: 6 de los algoritmos del curso fueron aplicados directamente como estudios de factibilidad de la arquitectura **SynchroCity** — ver [[synchrocity-algoritmos-m5]].
 

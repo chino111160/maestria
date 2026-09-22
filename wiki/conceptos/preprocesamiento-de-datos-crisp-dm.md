@@ -76,7 +76,7 @@ Mapea un atributo continuo o categórico a una o más variables binarias (usado 
 
 ## Fuentes
 
-- [`M4 Ciencia de Datos/4a-e. Preprocesamiento Datos - parte1-5.pdf`](<../../M4 Ciencia de Datos/4a. Preprocesamiento Datos - parte1.pdf>)
+- [`M4_Ciencia de Datos/4a-e. Preprocesamiento Datos - parte1-5.pdf`](<../../M4_Ciencia de Datos/4a. Preprocesamiento Datos - parte1.pdf>)
 
 ## Ver también
 

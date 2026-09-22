@@ -37,7 +37,7 @@ Serie temporal de potencia de salida de una granja solar (24h) — ver [[luis-is
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/01_Intro.pdf`](<../../M7Modelado e identificacion/01_Intro.pdf>) (slides 28–31)
+- [`M7_Modelado e identificacion/01_Intro.pdf`](<../../M7_Modelado e identificacion/01_Intro.pdf>) (slides 28–31)
 
 ## Ver también
 

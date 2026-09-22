@@ -52,7 +52,7 @@ Red de control y red de datos **no compiten**: se especializan por nivel de la [
 
 ## Fuentes
 
-- [`M8 Informatica Industrial/Clase 2 - Piramide CIM y redes de control vs datos.pdf`](<../../M8 Informatica Industrial/Clase 2 - Piramide CIM y redes de control vs datos.pdf>) (bloque III)
+- [`M8_Informatica Industrial/Clase 2 - Piramide CIM y redes de control vs datos.pdf`](<../../M8_Informatica Industrial/Clase 2 - Piramide CIM y redes de control vs datos.pdf>) (bloque III)
 
 ## Ver también
 

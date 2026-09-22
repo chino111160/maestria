@@ -44,7 +44,7 @@ Un modelo puede ser deficiente porque: el procedimiento numérico no encontró e
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/01_Intro.pdf`](<../../M7Modelado e identificacion/01_Intro.pdf>) (slides 1–9, 53–54)
+- [`M7_Modelado e identificacion/01_Intro.pdf`](<../../M7_Modelado e identificacion/01_Intro.pdf>) (slides 1–9, 53–54)
 
 ## Ver también
 

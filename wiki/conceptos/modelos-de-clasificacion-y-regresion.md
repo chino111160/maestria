@@ -94,7 +94,7 @@ Operador Altair: `Modeling/Segmentation → K-means` (variante `k-means++` dispo
 
 ## Fuentes
 
-- [`M4 Ciencia de Datos/5a-e. Modelos Clasificación...pdf`](<../../M4 Ciencia de Datos>) (partes: Introducción al modelado, Árboles de Decisión, Vecinos Cercanos KNN, Regresión Lineal, Regresión Logística, Agrupamiento K-means)
+- [`M4_Ciencia de Datos/5a-e. Modelos Clasificación...pdf`](<../../M4 Ciencia de Datos>) (partes: Introducción al modelado, Árboles de Decisión, Vecinos Cercanos KNN, Regresión Lineal, Regresión Logística, Agrupamiento K-means)
 
 ## Ver también
 

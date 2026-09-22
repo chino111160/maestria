@@ -55,7 +55,7 @@ Para problemas con muchas variables/restricciones que se dividen en bloques inde
 
 ## Fuentes
 
-- [`M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap4.pptx`](<../../M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap4.pptx>) (119 slides)
+- [`M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap4.pptx`](<../../M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap4.pptx>) (119 slides)
 
 ## Ver también
 

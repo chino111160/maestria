@@ -64,7 +64,7 @@ Este trabajo es, en la práctica, un **estudio de estado del arte ya hecho** par
 
 ## Fuentes
 
-- [`M1 Sistemas de Investigacion/proyecto final/Alavarado_Efrain_SI_TF.pdf`](<../../M1 Sistemas de Investigacion/proyecto final/Alavarado_Efrain_SI_TF.pdf>) (23 páginas, documento final entregado)
+- [`M1_Sistemas de Investigacion/proyecto final/Alavarado_Efrain_SI_TF.pdf`](<../../M1_Sistemas de Investigacion/proyecto final/Alavarado_Efrain_SI_TF.pdf>) (23 páginas, documento final entregado)
 - Carpeta `proyecto final/` contiene además múltiples borradores intermedios (`1.1`, `2.1`-`2.4`, revisiones sistemáticas parciales por sub-tema — Procesamiento Digital de Señales y Ciencia de Datos), listas de papers en Excel (14/28/52 papers) — no ingeridos en detalle, el documento final los consolida.
 
 ## Ver también

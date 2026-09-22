@@ -46,7 +46,7 @@ Ejemplo compacto y completo de todo el flujo clásico de reconocimiento de patro
 
 ## Fuentes
 
-- [`M2 Procesos Estocasticos/vocalIdentification_proyecto/main.ipynb`](<../../M2 Procesos Estocasticos/vocalIdentification_proyecto/main.ipynb>) (30 celdas)
+- [`M2_Procesos Estocasticos/vocalIdentification_proyecto/main.ipynb`](<../../M2_Procesos Estocasticos/vocalIdentification_proyecto/main.ipynb>) (30 celdas)
 - `README.TXT`, `presentacion_vocales_final.pptx`
 
 ## Ver también

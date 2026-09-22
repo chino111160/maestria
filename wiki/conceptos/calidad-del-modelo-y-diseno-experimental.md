@@ -49,8 +49,8 @@ El objetivo al diseñar la señal de entrada `u` es hacer `R̄⁻¹` lo más peq
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/01_Intro.pdf`](<../../M7Modelado e identificacion/01_Intro.pdf>) (slides 24–27)
-- [`M7Modelado e identificacion/03_parametricModeling.pdf`](<../../M7Modelado e identificacion/03_parametricModeling.pdf>) (slides 10–15, ejemplo de la resistencia)
+- [`M7_Modelado e identificacion/01_Intro.pdf`](<../../M7_Modelado e identificacion/01_Intro.pdf>) (slides 24–27)
+- [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 10–15, ejemplo de la resistencia)
 
 ## Ver también
 

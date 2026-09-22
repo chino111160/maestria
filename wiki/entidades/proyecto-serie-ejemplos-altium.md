@@ -10,7 +10,7 @@ estado: activo
 
 # Proyecto: serie de 8 ejemplos progresivos de Altium Designer
 
-Currículo propio (no asignado por el profesor, construido por el usuario con Claude en sesiones previas) en [`M6 .../ejemplos/`](<../../M6 Diseno electronico y sistemas embebidos/ejemplos/>): 8 ejemplos independientes, cada uno agrega exactamente un concepto de diseño y una o dos herramientas nuevas de Altium, de lo más simple a un capstone integrador. No atado a una familia de MCU específica hasta el ejemplo 07 (STM32).
+Currículo propio (no asignado por el profesor, construido por el usuario con Claude en sesiones previas) en [`M6 .../ejemplos/`](<../../M6_Diseno electronico y sistemas embebidos/Practicas/ejemplos/>): 8 ejemplos independientes, cada uno agrega exactamente un concepto de diseño y una o dos herramientas nuevas de Altium, de lo más simple a un capstone integrador. No atado a una familia de MCU específica hasta el ejemplo 07 (STM32).
 
 ## Roadmap
 
@@ -56,7 +56,7 @@ Los archivos `.PrjPcb`/`.SchDoc`/`.PcbDoc` son binarios propietarios de Altium �
 
 ## Automatización relacionada
 
-[`altium-365-sync/`](<../../M6 Diseno electronico y sistemas embebidos/ejemplos/altium-365-sync/>) — script Python (extensión Altium Developer de VS Code) que sincroniza metadata del workspace de Altium 365 a la carpeta local. Queda pendiente montar ese flujo en Docker.
+[`altium-365-sync/`](<../../M6_Diseno electronico y sistemas embebidos/Practicas/ejemplos/altium-365-sync/>) — script Python (extensión Altium Developer de VS Code) que sincroniza metadata del workspace de Altium 365 a la carpeta local. Queda pendiente montar ese flujo en Docker.
 
 ## Conexión con enfoque IA+automatización
 
@@ -64,7 +64,7 @@ El capstone (08) es un sistema embebido de instrumentación/control completo (en
 
 ## Fuentes
 
-- [`M6 .../ejemplos/README.md`](<../../M6 Diseno electronico y sistemas embebidos/ejemplos/README.md>), [`Serie de ejemplos de Altium.txt`](<../../M6 Diseno electronico y sistemas embebidos/ejemplos/Serie de ejemplos de Altium.txt>)
+- [`M6 .../ejemplos/README.md`](<../../M6_Diseno electronico y sistemas embebidos/Practicas/ejemplos/README.md>), [`Serie de ejemplos de Altium.txt`](<../../M6_Diseno electronico y sistemas embebidos/Practicas/ejemplos/Serie de ejemplos de Altium.txt>)
 
 ## Ver también
 

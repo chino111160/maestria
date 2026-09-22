@@ -69,7 +69,7 @@ Con `n` binarias hay `2ⁿ` combinaciones — inviable por fuerza bruta para `n`
 
 ## Fuentes
 
-- [`M3 Matematicas Avanzadas/Cuaderno de Estudio · Cap. 5 — Programación Entera y Modelado Lógico (PLEM).html`](<../../M3 Matematicas Avanzadas/Cuaderno de Estudio · Cap. 5 — Programación Entera y Modelado Lógico (PLEM).html>)
+- [`M3_Matematicas Avanzadas/Cuaderno de Estudio · Cap. 5 — Programación Entera y Modelado Lógico (PLEM).html`](<../../M3_Matematicas Avanzadas/Cuaderno de Estudio · Cap. 5 — Programación Entera y Modelado Lógico (PLEM).html>)
 
 ## Ver también
 

@@ -50,7 +50,7 @@ Un sistema embebido es un sistema computacional basado en un micro(procesador/co
 
 ## Fuentes
 
-- [`M6 Diseno electronico y sistemas embebidos/Capitulo1.pdf`](<../../M6 Diseno electronico y sistemas embebidos/Capitulo1.pdf>)
+- [`M6_Diseno electronico y sistemas embebidos/Capitulo1.pdf`](<../../M6_Diseno electronico y sistemas embebidos/Capitulo1.pdf>)
 
 ## Ver también
 

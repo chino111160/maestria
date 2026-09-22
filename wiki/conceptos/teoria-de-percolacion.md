@@ -60,7 +60,7 @@ Resiliencia de Internet (routers/sistemas autónomos), infraestructura crítica 
 
 ## Fuentes
 
-- `M5 Redes Complejas/teoria/Teoría de Percolación — Redes Complejas — Universidad de Cuenca.html`
+- `M5_Redes Complejas/teoria/Teoría de Percolación — Redes Complejas — Universidad de Cuenca.html`
 
 ## Ver también
 

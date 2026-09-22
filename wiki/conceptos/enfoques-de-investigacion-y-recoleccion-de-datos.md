@@ -56,7 +56,7 @@ Factores que afectan la confiabilidad: improvisación, instrumentos no validados
 
 ## Fuentes
 
-- [`M1 Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf`](<../../M1 Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf>) (sesión 6)
+- [`M1_Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf`](<../../M1_Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf>) (sesión 6)
 
 ## Ver también
 

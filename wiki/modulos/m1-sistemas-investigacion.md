@@ -10,7 +10,7 @@ estado: activo
 
 # M1 — Sistemas de Investigación
 
-Fuente cruda: [`../../M1 Sistemas de Investigacion/`](<../../M1 Sistemas de Investigacion/>)
+Fuente cruda: [`../../M1_Sistemas de Investigacion/`](<../../M1_Sistemas de Investigacion/>)
 
 Metodología de investigación científica aplicada a ingeniería: fundamentos, redacción y comunicación científica (LaTeX), tipos y enfoques de investigación (estadística), protocolo de revisión sistemática (PRISMA). Profesor: [[santiago-gonzalez]]. El tema elegido por el usuario para todas sus evaluaciones — **IoT/comunicaciones para Smart Cities** — culminó en un [[proyecto-final-iot-ciudades-inteligentes|proyecto final]] con fuerte solapamiento con la línea de tesis.
 

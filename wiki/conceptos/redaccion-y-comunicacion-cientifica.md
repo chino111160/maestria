@@ -57,7 +57,7 @@ Revistas se clasifican por **factor de impacto** (JCR — de pago; **SJR** — l
 
 ## Fuentes
 
-- [`M1 Sistemas de Investigacion/C2_Redacción y Comunicación Científica.pdf`](<../../M1 Sistemas de Investigacion/C2_Redacción y Comunicación Científica.pdf>)
+- [`M1_Sistemas de Investigacion/C2_Redacción y Comunicación Científica.pdf`](<../../M1_Sistemas de Investigacion/C2_Redacción y Comunicación Científica.pdf>)
 
 ## Ver también
 

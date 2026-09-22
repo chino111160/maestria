@@ -10,7 +10,7 @@ estado: activo
 
 # SynchroCity — algoritmos de M5 aplicados como soporte de la tesis
 
-Serie de informes individuales (Efraín Adolfo Alvarado Plascencia, director **Ph.D. Pablo Andrés Barbecho Bautista** — el mismo profesor de [[../../M8 Informatica Industrial/../entidades/pablo-barbecho|M8]]) que reutilizan **cada algoritmo de M5** directamente como pieza de soporte de la tesis, en vez de un ejercicio genérico. Cada uno sigue la misma plantilla (Universidad de Cuenca, mismo contexto/introducción, implementado en Julia 1.10+): es la evidencia más directa y detallada de la arquitectura de tesis encontrada hasta ahora en el vault — **más completa que lo que hay en `tesis/protocolo.md`/`estado-del-arte.md` (aún sin ingerir)**.
+Serie de informes individuales (Efraín Adolfo Alvarado Plascencia, director **Ph.D. Pablo Andrés Barbecho Bautista** — el mismo profesor de [[../../M8_Informatica Industrial/../entidades/pablo-barbecho|M8]]) que reutilizan **cada algoritmo de M5** directamente como pieza de soporte de la tesis, en vez de un ejercicio genérico. Cada uno sigue la misma plantilla (Universidad de Cuenca, mismo contexto/introducción, implementado en Julia 1.10+): es la evidencia más directa y detallada de la arquitectura de tesis encontrada hasta ahora en el vault — **más completa que lo que hay en `tesis/protocolo.md`/`estado-del-arte.md` (aún sin ingerir)**.
 
 ## Arquitectura de la tesis: SynchroCity (revelada por estos informes)
 
@@ -50,13 +50,13 @@ Cada informe sigue el patrón formal de un mini-paper de tesis: contexto, pregun
 
 ## Fuentes
 
-- `M5 Redes Complejas/Djikstra sombras digitales/djikstra sombras digitales.docx`
-- `M5 Redes Complejas/Floyd Warshall sombra digital/FLOYD_~1.docx`
-- `M5 Redes Complejas/Ford-Fulkerson vs. Edmonds-Karp/Informe_FlujoMaximo_FF_EK.docx`
-- `M5 Redes Complejas/K means sombra digital/k means sombra digital.docx`
-- `M5 Redes Complejas/louvain sombras digitales/louvain sombras digitales.docx`
-- `M5 Redes Complejas/louvain sombra digital/RESUME~1.docx`
-- `M5 Redes Complejas/teoria de la percolacion/Percolacion_SynchroCity.docx`
+- `M5_Redes Complejas/Djikstra sombras digitales/djikstra sombras digitales.docx`
+- `M5_Redes Complejas/Floyd Warshall sombra digital/FLOYD_~1.docx`
+- `M5_Redes Complejas/Ford-Fulkerson vs. Edmonds-Karp/Informe_FlujoMaximo_FF_EK.docx`
+- `M5_Redes Complejas/K means sombra digital/k means sombra digital.docx`
+- `M5_Redes Complejas/louvain sombras digitales/louvain sombras digitales.docx`
+- `M5_Redes Complejas/louvain sombra digital/RESUME~1.docx`
+- `M5_Redes Complejas/teoria de la percolacion/Percolacion_SynchroCity.docx`
 
 ## Ver también
 

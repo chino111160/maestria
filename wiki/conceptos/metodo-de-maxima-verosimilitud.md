@@ -49,8 +49,8 @@ Derivando e igualando a cero: `-5/θ + 15/θ² = 0` → **θ̂ = 3** (coincide c
 
 ## Fuentes
 
-- [`M1 Sistemas de Investigacion/Alvarado_Efrain_SI_T3.pdf`](<../../M1 Sistemas de Investigacion/Alvarado_Efrain_SI_T3.pdf>) (entrega del usuario, 12 slides)
-- [`M1 Sistemas de Investigacion/Metodo_Maxima_Verosimilitud.pptx`](<../../M1 Sistemas de Investigacion/Metodo_Maxima_Verosimilitud.pptx>) (fuente editable)
+- [`M1_Sistemas de Investigacion/Alvarado_Efrain_SI_T3.pdf`](<../../M1_Sistemas de Investigacion/Alvarado_Efrain_SI_T3.pdf>) (entrega del usuario, 12 slides)
+- [`M1_Sistemas de Investigacion/Metodo_Maxima_Verosimilitud.pptx`](<../../M1_Sistemas de Investigacion/Metodo_Maxima_Verosimilitud.pptx>) (fuente editable)
 
 ## Ver también
 

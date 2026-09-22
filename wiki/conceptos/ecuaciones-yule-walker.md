@@ -37,7 +37,7 @@ p(f) = σ²_a / |1 - φ1·e^{-i2πf} - ... - φp·e^{-i2πpf}|²,   0 ≤ f ≤ 
 
 ## Ejemplo resuelto en el vault (1er y 2º orden)
 
-`M7Modelado e identificacion/choi3 simulaciones/yuleWalker_fo.m` y `yuleWalker_so.m` implementan exactamente este método (código casi idéntico al de las slides 6-7):
+`M7_Modelado e identificacion/choi3 simulaciones/yuleWalker_fo.m` y `yuleWalker_so.m` implementan exactamente este método (código casi idéntico al de las slides 6-7):
 
 - **`yuleWalker_fo.m`**: simula dos procesos AR(1) sintéticos — uno de "baja frecuencia" (`φ=0.8`) y otro de "alta frecuencia" (`φ=-0.8`) — estima `φ` vía Yule-Walker de orden 1 a partir de la ACF, reconstruye la serie y compara.
 - **`yuleWalker_so.m`**: generaliza a orden `n` arbitrario (pide `n` al usuario), simula un AR(2) verdadero (`φ1=0.75, φ2=-0.5`), resuelve el sistema Yule-Walker por inversión de matriz, calcula el error cuadrático medio entre la serie real y la sintetizada, y grafica el diagnóstico normal de residuos (`normplot`).
@@ -46,8 +46,8 @@ Nota: la **Activity no. 1** de `03_parametricModeling.pdf` pide explícitamente 
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/03_parametricModeling.pdf`](<../../M7Modelado e identificacion/03_parametricModeling.pdf>) (slides 3–8)
-- [`M7Modelado e identificacion/choi3 simulaciones/yuleWalker_fo.m`](<../../M7Modelado e identificacion/choi3 simulaciones/yuleWalker_fo.m>), [`yuleWalker_so.m`](<../../M7Modelado e identificacion/choi3 simulaciones/yuleWalker_so.m>)
+- [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 3–8)
+- [`M7_Modelado e identificacion/choi3 simulaciones/yuleWalker_fo.m`](<../../M7_Modelado e identificacion/choi3 simulaciones/yuleWalker_fo.m>), [`yuleWalker_so.m`](<../../M7_Modelado e identificacion/choi3 simulaciones/yuleWalker_so.m>)
 
 ## Ver también
 

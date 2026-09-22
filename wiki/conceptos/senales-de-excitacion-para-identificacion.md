@@ -40,7 +40,7 @@ Señal de dos niveles (±1), periódica y determinística, que se ve como ruido 
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/03_parametricModeling.pdf`](<../../M7Modelado e identificacion/03_parametricModeling.pdf>) (slides 44–53)
+- [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 44–53)
 
 ## Ver también
 

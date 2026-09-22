@@ -10,7 +10,7 @@ estado: activo
 
 # M6 — Diseño Electrónico y Sistemas Embebidos
 
-Fuente cruda: [`../../M6 Diseno electronico y sistemas embebidos/`](<../../M6 Diseno electronico y sistemas embebidos/>)
+Fuente cruda: [`../../M6_Diseno electronico y sistemas embebidos/`](<../../M6_Diseno electronico y sistemas embebidos/>)
 
 Diseño de PCB y esquemáticos con Altium Designer, ejemplos jerárquicos, práctica de librerías de esquemático/PCB propias. Profesor: [[juan-diego-belesaca]]. Módulo con actividad reciente.
 

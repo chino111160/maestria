@@ -65,7 +65,7 @@ Postura del curso: **construir**, con hardware abierto y protocolos estándar �
 
 ## Fuentes
 
-- [`M8 Informatica Industrial/Clase 1 - Redes industriales e Industria 4.0.pdf`](<../../M8 Informatica Industrial/Clase 1 - Redes industriales e Industria 4.0.pdf>)
+- [`M8_Informatica Industrial/Clase 1 - Redes industriales e Industria 4.0.pdf`](<../../M8_Informatica Industrial/Clase 1 - Redes industriales e Industria 4.0.pdf>)
 
 ## Ver también
 

@@ -49,7 +49,7 @@ Linealidad, corrimiento en el tiempo (`x[n-nd] ↔ e^{-jωnd}X(e^{jω})`), modul
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/02_LTI_systems.pdf`](<../../M7Modelado e identificacion/02_LTI_systems.pdf>) (slides 38–77)
+- [`M7_Modelado e identificacion/02_LTI_systems.pdf`](<../../M7_Modelado e identificacion/02_LTI_systems.pdf>) (slides 38–77)
 
 ## Ver también
 

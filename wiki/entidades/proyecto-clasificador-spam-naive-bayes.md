@@ -47,7 +47,7 @@ Naive Bayes multinomial es eficaz y computacionalmente simple para detección de
 
 ## Fuentes
 
-- [`e-mails/Proyecto1_PE_HenryMaldonado_EfraínAlvarado/Reporte_Proyecto1_PE_HenryMaldoando_EfrainAlvarado.pdf`](<../../M2 Procesos Estocasticos/e-mails/Proyecto1_PE_HenryMaldonado_EfraínAlvarado/Reporte_Proyecto1_PE_HenryMaldoando_EfrainAlvarado.pdf>) (15 páginas, reporte completo con resultados)
+- [`e-mails/Proyecto1_PE_HenryMaldonado_EfraínAlvarado/Reporte_Proyecto1_PE_HenryMaldoando_EfrainAlvarado.pdf`](<../../M2_Procesos Estocasticos/e-mails/Proyecto1_PE_HenryMaldonado_EfraínAlvarado/Reporte_Proyecto1_PE_HenryMaldoando_EfrainAlvarado.pdf>) (15 páginas, reporte completo con resultados)
 - `e-mails/p1/reporte_spam.txt`, `e-mails/MATLAB/tarea1_solucion.m` (versión individual, plantilla)
 
 ## Ver también

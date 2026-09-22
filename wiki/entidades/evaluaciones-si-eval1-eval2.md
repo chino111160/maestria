@@ -24,8 +24,8 @@ Aplica [[planteamiento-del-problema-e-hipotesis]] al mismo tema: formulación de
 
 ## Fuentes
 
-- [`M1 Sistemas de Investigacion/Alvarado_Efrain_SI_Eval1.pdf`](<../../M1 Sistemas de Investigacion/Alvarado_Efrain_SI_Eval1.pdf>)
-- [`M1 Sistemas de Investigacion/Alvarado_Efrain_SI_Eval2.pdf`](<../../M1 Sistemas de Investigacion/Alvarado_Efrain_SI_Eval2.pdf>)
+- [`M1_Sistemas de Investigacion/Alvarado_Efrain_SI_Eval1.pdf`](<../../M1_Sistemas de Investigacion/Alvarado_Efrain_SI_Eval1.pdf>)
+- [`M1_Sistemas de Investigacion/Alvarado_Efrain_SI_Eval2.pdf`](<../../M1_Sistemas de Investigacion/Alvarado_Efrain_SI_Eval2.pdf>)
 
 ## Ver también
 

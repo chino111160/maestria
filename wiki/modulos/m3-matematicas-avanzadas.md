@@ -10,7 +10,7 @@ estado: activo
 
 # M3 — Matemáticas Avanzadas (Optimización Matemática)
 
-Fuente cruda: [`../../M3 Matematicas Avanzadas/`](<../../M3 Matematicas Avanzadas/>)
+Fuente cruda: [`../../M3_Matematicas Avanzadas/`](<../../M3_Matematicas Avanzadas/>)
 
 Curso completo de optimización matemática (profesor Santiago Torres, PhD): fundamentos → programación lineal (simplex, dualidad) → programación entera y modelado lógico → programación no lineal/convexa (KKT) → metaheurísticas. Cierra con un proyecto comparativo de 5 algoritmos evolutivos.
 

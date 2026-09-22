@@ -85,8 +85,8 @@ y(k) = CGᵏx(0) + Σ_{j=0}^{k-1} CG^{k-j-1}Hu(j) + Du(k)
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/04_StateSpace.pdf`](<../../M7Modelado e identificacion/04_StateSpace.pdf>) (slides 1–27)
-- [`choi3 simulaciones/rlc_diffEq.m`](<../../M7Modelado e identificacion/choi3 simulaciones/rlc_diffEq.m>)
+- [`M7_Modelado e identificacion/04_StateSpace.pdf`](<../../M7_Modelado e identificacion/04_StateSpace.pdf>) (slides 1–27)
+- [`choi3 simulaciones/rlc_diffEq.m`](<../../M7_Modelado e identificacion/choi3 simulaciones/rlc_diffEq.m>)
 
 ## Ver también
 

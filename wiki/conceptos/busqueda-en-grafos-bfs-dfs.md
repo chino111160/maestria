@@ -91,8 +91,8 @@ end
 
 ## Fuentes
 
-- `M5 Redes Complejas/teoria/BFS — Redes Complejas — Universidad de Cuenca.html`
-- `M5 Redes Complejas/teoria/DFS — Redes Complejas — Universidad de Cuenca.html`
+- `M5_Redes Complejas/teoria/BFS — Redes Complejas — Universidad de Cuenca.html`
+- `M5_Redes Complejas/teoria/DFS — Redes Complejas — Universidad de Cuenca.html`
 
 ## Ver también
 

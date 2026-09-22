@@ -10,7 +10,7 @@ estado: completo
 
 # M5 — Redes Complejas
 
-Fuente cruda: [`../../M5 Redes Complejas/`](<../../M5 Redes Complejas/>)
+Fuente cruda: [`../../M5_Redes Complejas/`](<../../M5_Redes Complejas/>)
 
 Curso del **Dr. Fabián Astudillo-Salinas**. Teoría de grafos aplicada mediante 9 páginas teóricas interactivas (formato Gamma/web, Universidad de Cuenca) con implementaciones completas en Julia: BFS/DFS, Dijkstra/Floyd-Warshall, Ford-Fulkerson/Edmonds-Karp, K-means sobre grafos, Louvain, teoría de percolación. Módulo con la conexión más directa y explícita con la tesis del usuario: 6 de los algoritmos fueron aplicados **directamente como estudios de factibilidad de la arquitectura de tesis SynchroCity**, y el proyecto final analiza la robustez de la red de datos real de la universidad.
 

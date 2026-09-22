@@ -117,8 +117,8 @@ end
 
 ## Fuentes
 
-- `M5 Redes Complejas/teoria/Algoritmo de Ford-Fulkerson — Redes Complejas — Universidad de Cuenca.html`
-- `M5 Redes Complejas/teoria/Algoritmo de Edmonds-Karp — Redes Complejas — Universidad de Cuenca.html`
+- `M5_Redes Complejas/teoria/Algoritmo de Ford-Fulkerson — Redes Complejas — Universidad de Cuenca.html`
+- `M5_Redes Complejas/teoria/Algoritmo de Edmonds-Karp — Redes Complejas — Universidad de Cuenca.html`
 
 ## Ver también
 

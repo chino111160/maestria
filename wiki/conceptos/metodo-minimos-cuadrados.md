@@ -81,8 +81,8 @@ Ejercicio de `03_parametricModeling.pdf`: estimar `R` en `u(t)=R·i(t)` (Ley de 
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/01_Intro.pdf`](<../../M7Modelado e identificacion/01_Intro.pdf>) (slides 9–12)
-- [`M7Modelado e identificacion/03_parametricModeling.pdf`](<../../M7Modelado e identificacion/03_parametricModeling.pdf>) (slides 9–29)
+- [`M7_Modelado e identificacion/01_Intro.pdf`](<../../M7_Modelado e identificacion/01_Intro.pdf>) (slides 9–12)
+- [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 9–29)
 
 ## Ver también
 

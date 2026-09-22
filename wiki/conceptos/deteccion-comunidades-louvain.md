@@ -55,7 +55,7 @@ Twitter/X (echo chambers, grupos políticos), proteómica (módulos funcionales 
 
 ## Fuentes
 
-- `M5 Redes Complejas/teoria/Algoritmo de Louvain — Redes Complejas — Universidad de Cuenca.html`
+- `M5_Redes Complejas/teoria/Algoritmo de Louvain — Redes Complejas — Universidad de Cuenca.html`
 
 ## Ver también
 

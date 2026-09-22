@@ -62,7 +62,7 @@ Ilustra por qué la selección de sensores (qué variables medir, no solo cuánt
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/06_Observers.pdf`](<../../M7Modelado e identificacion/06_Observers.pdf>)
+- [`M7_Modelado e identificacion/06_Observers.pdf`](<../../M7_Modelado e identificacion/06_Observers.pdf>)
 
 ## Ver también
 

@@ -32,7 +32,7 @@ Este flujo de 3 capas es exactamente el que sigue la [[proyecto-serie-ejemplos-a
 
 ## Fuentes
 
-- [`M6 Diseno electronico y sistemas embebidos/Capitulo1.pdf`](<../../M6 Diseno electronico y sistemas embebidos/Capitulo1.pdf>)
+- [`M6_Diseno electronico y sistemas embebidos/Capitulo1.pdf`](<../../M6_Diseno electronico y sistemas embebidos/Capitulo1.pdf>)
 
 ## Ver también
 

@@ -53,7 +53,7 @@ Esta es exactamente la forma que toman los modelos ARX/ARMAX/etc. de [[modelos-l
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/02_LTI_systems.pdf`](<../../M7Modelado e identificacion/02_LTI_systems.pdf>) (slides 1–37)
+- [`M7_Modelado e identificacion/02_LTI_systems.pdf`](<../../M7_Modelado e identificacion/02_LTI_systems.pdf>) (slides 1–37)
 
 ## Ver también
 

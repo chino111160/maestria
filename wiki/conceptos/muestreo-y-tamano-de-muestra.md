@@ -46,7 +46,7 @@ Con 100+ elementos, la muestra tiende a distribución normal (Teorema del Límit
 
 ## Fuentes
 
-- [`M1 Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf`](<../../M1 Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf>) (sesión 7)
+- [`M1_Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf`](<../../M1_Sistemas de Investigacion/C4_Tipos y Enfoques de Investigación.pdf>) (sesión 7)
 
 ## Ver también
 

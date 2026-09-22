@@ -46,7 +46,7 @@ Separa **contenido de estilo** — el documento se puede re-estilar sin tocar el
 
 ## Fuentes
 
-- [`M1 Sistemas de Investigacion/C2_Edición de Documentos Científicos.pdf`](<../../M1 Sistemas de Investigacion/C2_Edición de Documentos Científicos.pdf>)
+- [`M1_Sistemas de Investigacion/C2_Edición de Documentos Científicos.pdf`](<../../M1_Sistemas de Investigacion/C2_Edición de Documentos Científicos.pdf>)
 
 ## Ver también
 

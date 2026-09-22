@@ -50,7 +50,7 @@ Este ejemplo es exactamente el tipo de cálculo que reproducen los [[proyecto-al
 
 ## Fuentes
 
-- [`M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap8_v2.pptx`](<../../M3 Matematicas Avanzadas/Matemáticas Avanzadas_Cap8_v2.pptx>) (31 slides)
+- [`M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap8_v2.pptx`](<../../M3_Matematicas Avanzadas/Matemáticas Avanzadas_Cap8_v2.pptx>) (31 slides)
 
 ## Ver también
 

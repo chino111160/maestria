@@ -33,4 +33,4 @@ Profesor de **[M7 — Modelado e Identificación](../modulos/m7-modelado-identif
 
 ## Fuentes ingeridas
 
-- [`01_Intro.pdf`](<../../M7Modelado e identificacion/01_Intro.pdf>) (2026-09-16)
+- [`01_Intro.pdf`](<../../M7_Modelado e identificacion/01_Intro.pdf>) (2026-09-16)

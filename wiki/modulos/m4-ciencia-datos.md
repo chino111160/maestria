@@ -10,7 +10,7 @@ estado: completo
 
 # M4 — Ciencia de Datos
 
-Fuente cruda: [`../../M4 Ciencia de Datos/`](<../../M4 Ciencia de Datos/>)
+Fuente cruda: [`../../M4_Ciencia de Datos/`](<../../M4_Ciencia de Datos/>)
 
 Curso del profesor [[../entidades/mauricio-espinoza|Mauricio Espinoza Mejía]], estructurado en 6 bloques (17 lecturas, ~510 páginas) siguiendo estrictamente **CRISP-DM** aplicado a un único caso de estudio recurrente: consumo eléctrico doméstico (dataset UCI *Individual Household Electric Power Consumption*). Todas las prácticas se ejecutan en **Altair AI Studio** (antes RapidMiner). Este módulo es la base metodológica de ML/estadística del enfoque del usuario en automatización + IA.
 

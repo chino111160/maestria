@@ -50,8 +50,8 @@ Familia de estructuras de modelo para [[identificacion-de-sistemas]], todas expr
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/01_Intro.pdf`](<../../M7Modelado e identificacion/01_Intro.pdf>) (slides 30–41)
-- [`M7Modelado e identificacion/02_LTI_systems.pdf`](<../../M7Modelado e identificacion/02_LTI_systems.pdf>) (slides 96–111, formalización π/ψ e invertibilidad)
+- [`M7_Modelado e identificacion/01_Intro.pdf`](<../../M7_Modelado e identificacion/01_Intro.pdf>) (slides 30–41)
+- [`M7_Modelado e identificacion/02_LTI_systems.pdf`](<../../M7_Modelado e identificacion/02_LTI_systems.pdf>) (slides 96–111, formalización π/ψ e invertibilidad)
 
 ## Ver también
 

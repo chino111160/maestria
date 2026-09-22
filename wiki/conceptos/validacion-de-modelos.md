@@ -61,7 +61,7 @@ Esta tarea es la **continuación directa** del ítem 3 del Assignment no. 2 de `
 
 ## Fuentes
 
-- [`M7Modelado e identificacion/07_ModelValidation.pdf`](<../../M7Modelado e identificacion/07_ModelValidation.pdf>)
+- [`M7_Modelado e identificacion/07_ModelValidation.pdf`](<../../M7_Modelado e identificacion/07_ModelValidation.pdf>)
 
 ## Ver también
 

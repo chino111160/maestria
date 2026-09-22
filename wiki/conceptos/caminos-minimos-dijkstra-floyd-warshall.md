@@ -87,8 +87,8 @@ Regla práctica: **pesos uniformes** → BFS; **pesos ≥0, una fuente** → Dij
 
 ## Fuentes
 
-- `M5 Redes Complejas/teoria/Algoritmo de Dijkstra — Redes Complejas — Universidad de Cuenca.html`
-- `M5 Redes Complejas/teoria/Algoritmo de Floyd-Warshall — Redes Complejas — Universidad de Cuenca.html`
+- `M5_Redes Complejas/teoria/Algoritmo de Dijkstra — Redes Complejas — Universidad de Cuenca.html`
+- `M5_Redes Complejas/teoria/Algoritmo de Floyd-Warshall — Redes Complejas — Universidad de Cuenca.html`
 
 ## Ver también
 

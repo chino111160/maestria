@@ -56,9 +56,9 @@ Informe técnico completo en LaTeX (`informe/informe.tex`/`.pdf`, ~2600 líneas)
 
 ## Fuentes
 
-- `M5 Redes Complejas/ProyectoFinal/README.md`
-- `M5 Redes Complejas/ProyectoFinal/informe/informe.tex` (introducción, sección P11, conclusiones)
-- `M5 Redes Complejas/baseProyectoFinal/` — misma base de datos/plantilla del proyecto (carpeta previa/paralela)
+- `M5_Redes Complejas/ProyectoFinal/README.md`
+- `M5_Redes Complejas/ProyectoFinal/informe/informe.tex` (introducción, sección P11, conclusiones)
+- `M5_Redes Complejas/baseProyectoFinal/` — misma base de datos/plantilla del proyecto (carpeta previa/paralela)
 
 ## Ver también
 

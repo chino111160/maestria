@@ -45,8 +45,8 @@ Este examen integra en un solo caso todo el pipeline CRISP-DM del curso: limpiez
 
 ## Fuentes
 
-- `M4 Ciencia de Datos/Practica-8a.rmp`, `proceso 6a.rmp`, `proceso 7a.rmp`, `proceso 7b.rmp`, `Prueba 1/Prueba-1a-d.rmp`
-- `M4 Ciencia de Datos/Practica 6 Respuestas.docx`, `Practica 7 respuestas.docx`, `Taller 2c.docx`, `taller n4.docx`, `taller 21 de abril.docx`, `Examen-Practica CCDD.docx`
+- `M4_Ciencia de Datos/Practica-8a.rmp`, `proceso 6a.rmp`, `proceso 7a.rmp`, `proceso 7b.rmp`, `Prueba 1/Prueba-1a-d.rmp`
+- `M4_Ciencia de Datos/Practica 6 Respuestas.docx`, `Practica 7 respuestas.docx`, `Taller 2c.docx`, `taller n4.docx`, `taller 21 de abril.docx`, `Examen-Practica CCDD.docx`
 
 ## Ver también
 

@@ -10,7 +10,7 @@ estado: activo
 
 # M7 — Modelado e Identificación de Sistemas
 
-Fuente cruda: [`../../M7Modelado e identificacion/`](<../../M7Modelado e identificacion/>)
+Fuente cruda: [`../../M7_Modelado e identificacion/`](<../../M7_Modelado e identificacion/>)
 
 Temario según numeración de clases: introducción, sistemas LTI, modelado paramétrico, espacio de estados, filtro de Kalman, observadores, validación de modelos. Módulo con actividad muy reciente (varias carpetas de simulaciones `choi1/2/3`, script `modeloValvula_v2.m`, `.mat` de modelos de válvula proporcional).
 
@@ -33,21 +33,21 @@ Con esto, **la serie completa de 7 clases de M7 está ingerida** (01–07), junt
 
 `Manual de Laboratorios ape.pdf` (36 págs., Minchala, 17-sep-2026): 5 prácticas de taller (10-nov a 1-dic-2026) con MATLAB + NI myDAQ + Entrenador de Planta de Control (EPC, DataLights), cada una con Parte A (simulación) y Parte B (hardware) y cada una cierra un entregable de avance del proyecto final (identificación de un sistema dinámico con datos reales). **Leído en detalle**: prefacio, cap. 1 (equipo, mapeo de canales, seguridad, calendario, ponderación) y **Práctica 1** completa (adquisición y caracterización de series temporales de la planta térmica). **Práctica 2** también leída completa (motor DC: caracterización estática voltaje-velocidad, Yule-Walker AR/ARMA, Reto del freno, avance de proyecto). **Solo índice**: Prácticas 3–5 y anexo pendientes de lectura. Fechas y estado en [estudio/pendientes](../estudio/pendientes.md).
 
-Trabajo derivado para la Práctica 1 (2026-09-19): carpeta `M7Modelado e identificacion/practica1_ape/` con 4 scripts MATLAB (`p1_prueba_de_vida.m`, `p1_adquisicion.m`, `p1_analisis.m`, `p1_reto_ventilador.m`; análisis y lógica de adquisición se probaron en MATLAB R2025b contra una myDAQ y una planta térmica simuladas; **no se han probado con el equipo real**) y `Informe_Practica1_APE_plantilla.docx`. Discrepancias detectadas en el manual: el código de la Parte A carga `valve.txt`, pero el archivo del vault es `valveProp.txt`, y su columna 1 es el voltaje de control (entrada), no una salida.
+Trabajo derivado para la Práctica 1 (2026-09-19): carpeta `M7_Modelado e identificacion/Practicas/practica1_ape/` con 4 scripts MATLAB (`p1_prueba_de_vida.m`, `p1_adquisicion.m`, `p1_analisis.m`, `p1_reto_ventilador.m`; análisis y lógica de adquisición se probaron en MATLAB R2025b contra una myDAQ y una planta térmica simuladas; **no se han probado con el equipo real**) y `Informe_Practica1_APE_plantilla.docx`. Discrepancias detectadas en el manual: el código de la Parte A carga `valve.txt`, pero el archivo del vault es `valveProp.txt`, y su columna 1 es el voltaje de control (entrada), no una salida.
 
-Trabajo derivado para la Práctica 2 (2026-09-19): carpeta `M7Modelado e identificacion/practica2_ape/` con 8 archivos MATLAB (`velocidad_encoder.m`, `ajustar_ar_arma.m`, `p2_prueba_de_vida.m`, `p2_barrido_estatico.m`, `p2_respuesta_escalon.m`, `p2_modelos_ar_arma.m`, `p2_reto_freno.m`, `p2_avance_proyecto.m`) y `Informe_Practica2_APE_plantilla.docx`. Análisis probado con datos sintéticos; la adquisición no se pudo probar (la myDAQ figura en Windows como no conectada). Decisiones que se apartan del manual: (a) la velocidad se obtiene **contando flancos** del encoder, porque el Listing 3.2 usa `mean(abs(y))*(2*pi*10)` y la media de un tren de pulsos con ciclo de trabajo fijo no depende de la velocidad; (b) muestreo de adquisición de 10 kHz en vez de 1 kHz, porque a 36 ppr una frecuencia de pulsos alta se aliasaría; (c) `readwrite` (entrada y salida sincronizadas) en lugar de `write` + `read` sueltos; (d) `compare` con horizonte explícito (1 y 10 pasos), ya que el valor por defecto simula en lazo libre y un modelo de serie temporal pura decae a la media.
+Trabajo derivado para la Práctica 2 (2026-09-19): carpeta `M7_Modelado e identificacion/Practicas/practica2_ape/` con 8 archivos MATLAB (`velocidad_encoder.m`, `ajustar_ar_arma.m`, `p2_prueba_de_vida.m`, `p2_barrido_estatico.m`, `p2_respuesta_escalon.m`, `p2_modelos_ar_arma.m`, `p2_reto_freno.m`, `p2_avance_proyecto.m`) y `Informe_Practica2_APE_plantilla.docx`. Análisis probado con datos sintéticos; la adquisición no se pudo probar (la myDAQ figura en Windows como no conectada). Decisiones que se apartan del manual: (a) la velocidad se obtiene **contando flancos** del encoder, porque el Listing 3.2 usa `mean(abs(y))*(2*pi*10)` y la media de un tren de pulsos con ciclo de trabajo fijo no depende de la velocidad; (b) muestreo de adquisición de 10 kHz en vez de 1 kHz, porque a 36 ppr una frecuencia de pulsos alta se aliasaría; (c) `readwrite` (entrada y salida sincronizadas) en lugar de `write` + `read` sueltos; (d) `compare` con horizonte explícito (1 y 10 pasos), ya que el valor por defecto simula en lazo libre y un modelo de serie temporal pura decae a la media.
 
 ## Material de estudio derivado (español, 2026-09-17)
 
 A partir de las 7 fuentes ya ingeridas arriba, se generaron 7 documentos Word (.docx) en español, como material de estudio detallado y ampliado pedagógicamente — no son traducciones literales de las diapositivas, sino desarrollos completos de cada derivación, con notas "para principiantes", ejemplos resueltos paso a paso, tablas comparativas y enlaces explícitos entre documentos (cada uno referencia en qué sección de los anteriores se apoya). Pensados para quien está construyendo su base en identificación de sistemas desde cero, en paralelo a las páginas de concepto de este wiki (que son más un mapa de referencia rápida que un desarrollo pedagógico completo).
 
-- [`01_Intro_Identificacion_Sistemas_ES.docx`](<../../M7Modelado e identificacion/01_Intro_Identificacion_Sistemas_ES.docx>) — corresponde a `01_Intro.pdf`.
-- [`02_LTI_Systems_ES.docx`](<../../M7Modelado e identificacion/02_LTI_Systems_ES.docx>) — corresponde a `02_LTI_systems.pdf`.
-- [`03_ParametricModeling_ES.docx`](<../../M7Modelado e identificacion/03_ParametricModeling_ES.docx>) — corresponde a `03_parametricModeling.pdf`.
-- [`04_StateSpace_ES.docx`](<../../M7Modelado e identificacion/04_StateSpace_ES.docx>) — corresponde a `04_StateSpace.pdf`.
-- [`05_Kalman_Filter_ES.docx`](<../../M7Modelado e identificacion/05_Kalman_Filter_ES.docx>) — corresponde a `05_Kalman_Filter.pdf`.
-- [`06_Observers_ES.docx`](<../../M7Modelado e identificacion/06_Observers_ES.docx>) — corresponde a `06_Observers.pdf`.
-- [`07_ModelValidation_ES.docx`](<../../M7Modelado e identificacion/07_ModelValidation_ES.docx>) — corresponde a `07_ModelValidation.pdf`.
+- [`01_Intro_Identificacion_Sistemas_ES.docx`](<../../M7_Modelado e identificacion/01_Intro_Identificacion_Sistemas_ES.docx>) — corresponde a `01_Intro.pdf`.
+- [`02_LTI_Systems_ES.docx`](<../../M7_Modelado e identificacion/02_LTI_Systems_ES.docx>) — corresponde a `02_LTI_systems.pdf`.
+- [`03_ParametricModeling_ES.docx`](<../../M7_Modelado e identificacion/03_ParametricModeling_ES.docx>) — corresponde a `03_parametricModeling.pdf`.
+- [`04_StateSpace_ES.docx`](<../../M7_Modelado e identificacion/04_StateSpace_ES.docx>) — corresponde a `04_StateSpace.pdf`.
+- [`05_Kalman_Filter_ES.docx`](<../../M7_Modelado e identificacion/05_Kalman_Filter_ES.docx>) — corresponde a `05_Kalman_Filter.pdf`.
+- [`06_Observers_ES.docx`](<../../M7_Modelado e identificacion/06_Observers_ES.docx>) — corresponde a `06_Observers.pdf`.
+- [`07_ModelValidation_ES.docx`](<../../M7_Modelado e identificacion/07_ModelValidation_ES.docx>) — corresponde a `07_ModelValidation.pdf`.
 
 Estos 7 archivos están gitignoreados (como todo `.docx` del vault, ver `.gitignore`) — este wiki es el único registro versionado de que existen y de su alcance.
 

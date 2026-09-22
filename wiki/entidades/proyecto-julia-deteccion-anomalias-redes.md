@@ -36,9 +36,9 @@ Ejercicio de aplicación práctica de [[../conceptos/busqueda-en-grafos-bfs-dfs|
 
 ## Fuentes
 
-- `M5 Redes Complejas/julia/Proyecto_Unidad2/proyecto_redes5.jl` (versión base, íntegramente leída)
-- `M5 Redes Complejas/julia/Proyecto_Unidad2/proyecto_redes6.jl` … `proyecto_redes15.jl` (progresión incremental, secciones identificadas por encabezado)
-- `M5 Redes Complejas/julia/ejemplos_1/informe_red_social.md`
+- `M5_Redes Complejas/julia/Proyecto_Unidad2/proyecto_redes5.jl` (versión base, íntegramente leída)
+- `M5_Redes Complejas/julia/Proyecto_Unidad2/proyecto_redes6.jl` … `proyecto_redes15.jl` (progresión incremental, secciones identificadas por encabezado)
+- `M5_Redes Complejas/julia/ejemplos_1/informe_red_social.md`
 
 ## Ver también
 

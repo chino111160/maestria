@@ -19,7 +19,7 @@ Primera fuente ingerida del wiki. Deck de 55 slides (Luis Ismael Minchala Ávila
 
 Páginas creadas: [[identificacion-de-sistemas]], [[metodo-minimos-cuadrados]], [[identificacion-grafica]], [[modelos-lineales-de-series-temporales]], [[calidad-del-modelo-y-diseno-experimental]], [[procesos-estocasticos-y-ruido-blanco]], [[luis-ismael-minchala]]. Actualizado: [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md), [index.md](index.md).
 
-Hallazgo relevante: el ejemplo guía de identificación gráfica (válvula de control proporcional, `valveProp.txt`) ya está resuelto en el vault dos veces — `M7Modelado e identificacion/valve_id_matlab/` (con informe, presentación y resumen ejecutivo) y `valve_id_julia/` — quedan como próxima fuente candidata a ingerir. También aparece `choi2/choi3 simulaciones/` con mínimos cuadrados recursivos y estimación AR vía Yule-Walker, que corresponde a contenido de clases 02–04 aún no ingeridas.
+Hallazgo relevante: el ejemplo guía de identificación gráfica (válvula de control proporcional, `valveProp.txt`) ya está resuelto en el vault dos veces — `M7_Modelado e identificacion/Practicas/valve_id_matlab/` (con informe, presentación y resumen ejecutivo) y `valve_id_julia/` — quedan como próxima fuente candidata a ingerir. También aparece `choi2/choi3 simulaciones/` con mínimos cuadrados recursivos y estimación AR vía Yule-Walker, que corresponde a contenido de clases 02–04 aún no ingeridas.
 
 Nota técnica de flujo: `01_Intro.pdf` es un deck LaTeX Beamer con overlays (156 páginas PDF para 55 slides reales). Se extrajo texto con `pdftotext -layout` y se dedupitó por número de slide (regex `N / 55` en el pie de página, quedándose con la última — más completa — repetición de cada slide) antes de leer el contenido. Vale la pena repetir este mismo enfoque para el resto de los PDFs de clase con overlays en vez de usar Read con imágenes (mucho más barato en tokens).
 
@@ -161,7 +161,7 @@ Actualizado: `tesis/protocolo.md`, `tesis/estado-del-arte.md`, `tesis/cronograma
 
 El usuario pidió el documento de `01_Intro.pdf` en español, detallado y explicado para alguien nuevo en la materia, en formato Word — y luego pidió extender lo mismo a los 7 PDFs del módulo. Como M7 ya estaba completamente ingerido en el wiki desde la sesión del 2026-09-16 (ver entradas anteriores), esta sesión no repitió la ingesta: en su lugar, a partir de cada PDF (extraído con `pdftotext -layout` + deduplicación de overlays por número de slide, según la técnica de este CLAUDE.md) se redactaron 7 documentos Word independientes (`skill:docx`, librería `docx` de Node), cada uno ampliando pedagógicamente el contenido original — no traducción literal sino desarrollo completo de cada derivación matemática, con notas "para principiantes", ejemplos resueltos paso a paso, tablas comparativas, glosario y referencias — y con enlaces cruzados explícitos entre los 7 documentos (cada uno cita en qué sección de los anteriores se apoya un resultado).
 
-Los 7 archivos (`01_Intro_Identificacion_Sistemas_ES.docx` … `07_ModelValidation_ES.docx`) se guardaron en `M7Modelado e identificacion/` junto a los PDF originales. Se documentaron en una nueva sección de [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md); no se creó ninguna página de concepto nueva (el contenido ya estaba cubierto por las 17 páginas de concepto existentes de M7) ni se tocó `index.md` (los conceptos y fuentes que indexa no cambiaron, solo se añadió un derivado en español del mismo material).
+Los 7 archivos (`01_Intro_Identificacion_Sistemas_ES.docx` … `07_ModelValidation_ES.docx`) se guardaron en `M7_Modelado e identificacion/` junto a los PDF originales. Se documentaron en una nueva sección de [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md); no se creó ninguna página de concepto nueva (el contenido ya estaba cubierto por las 17 páginas de concepto existentes de M7) ni se tocó `index.md` (los conceptos y fuentes que indexa no cambiaron, solo se añadió un derivado en español del mismo material).
 
 **M7 sigue completo; se añadió material de estudio complementario en español.**
 
@@ -231,9 +231,9 @@ Tras reescribir el historial, el commit anterior a la limpieza seguia accesible 
 
 ## [2026-09-19] ingest | M7 — Manual de Laboratorios APE (lectura parcial) y kit de la Práctica 1
 
-A pedido del usuario ("¿qué tengo que hacer en la Práctica 1?") se leyó `M7Modelado e identificacion/Manual de Laboratorios ape.pdf` (`pdftotext`, sin overlays): prefacio, cap. 1 y Práctica 1 completos, más el inicio de la Práctica 2; las Prácticas 3–5 y el anexo quedan sin leer en detalle. Se cruzó con el sílabo (`ModeladoEIdentificacionSistemas-...pdf`): el proyecto final es "identificación de un sistema dinámico a partir de datos reales", y APE pesa 30 %.
+A pedido del usuario ("¿qué tengo que hacer en la Práctica 1?") se leyó `M7_Modelado e identificacion/Manual de Laboratorios ape.pdf` (`pdftotext`, sin overlays): prefacio, cap. 1 y Práctica 1 completos, más el inicio de la Práctica 2; las Prácticas 3–5 y el anexo quedan sin leer en detalle. Se cruzó con el sílabo (`ModeladoEIdentificacionSistemas-...pdf`): el proyecto final es "identificación de un sistema dinámico a partir de datos reales", y APE pesa 30 %.
 
-Se generó el kit de trabajo en `M7Modelado e identificacion/practica1_ape/`: 4 scripts MATLAB (prueba de vida del EPC, adquisición, análisis, Reto del ventilador — **no probados con el hardware**) y una plantilla de informe `.docx` con campos por completar (sin resultados inventados), tablas de la rúbrica y propuesta inicial para el documento de dataset/alcance del proyecto final.
+Se generó el kit de trabajo en `M7_Modelado e identificacion/Practicas/practica1_ape/`: 4 scripts MATLAB (prueba de vida del EPC, adquisición, análisis, Reto del ventilador — **no probados con el hardware**) y una plantilla de informe `.docx` con campos por completar (sin resultados inventados), tablas de la rúbrica y propuesta inicial para el documento de dataset/alcance del proyecto final.
 
 Hallazgo sobre el manual: el Listing 2.1 carga `valve.txt`, inexistente en el vault (el archivo es `valveProp.txt`), y usa la columna 1, que es el voltaje de control (entrada) y no una salida; se usó la columna 3 (flujo) en `p1_analisis.m`.
 
@@ -241,7 +241,7 @@ Actualizado: [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identif
 
 ## [2026-09-19] ingest | M7 — Práctica 2 del Manual APE: kit de trabajo, y pruebas del kit de la Práctica 1
 
-A pedido del usuario ("¿qué tengo que hacer en la Práctica 2?") se leyó completa la Práctica 2 del `Manual de Laboratorios ape.pdf` (motor DC del EPC: caracterización estática, Yule-Walker AR/ARMA, Reto del freno, avance de proyecto) y se generó `M7Modelado e identificacion/practica2_ape/`: 8 archivos MATLAB y `Informe_Practica2_APE_plantilla.docx` (campos por completar, sin resultados inventados).
+A pedido del usuario ("¿qué tengo que hacer en la Práctica 2?") se leyó completa la Práctica 2 del `Manual de Laboratorios ape.pdf` (motor DC del EPC: caracterización estática, Yule-Walker AR/ARMA, Reto del freno, avance de proyecto) y se generó `M7_Modelado e identificacion/Practicas/practica2_ape/`: 8 archivos MATLAB y `Informe_Practica2_APE_plantilla.docx` (campos por completar, sin resultados inventados).
 
 Hallazgos del manual (detalle en [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md)): el Listing 3.2 calcula la velocidad como `mean(abs(y))*(2*pi*10)`, pero la media de un tren de pulsos de ciclo de trabajo fijo no depende de la velocidad, así que el kit cuenta flancos; y el Listing 3.1 usa `compare` sin horizonte, cuyo valor por defecto simula en lazo libre (verificado: FIT 4.1 % frente a 80.0 % a un paso sobre datos sintéticos).
 
@@ -253,7 +253,7 @@ Actualizado: [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identif
 
 ## [2026-09-19] lint | Verificación de la Práctica 1 contra una myDAQ y una planta simuladas
 
-A pedido del usuario se verificó el kit de `M7Modelado e identificacion/practica1_ape/` con datos sintéticos. Se construyó (fuera del vault, en el scratchpad) una myDAQ simulada (`daq`, `daqlist`) y una planta térmica de primer orden (τ = 40 s, τ = 20 s con ventilador, lógica inversa, ruido AR(1) y 60 Hz de red) para ejecutar de punta a punta `p1_prueba_de_vida.m`, `p1_adquisicion.m` (con y sin ventilador), `p1_analisis.m` y `p1_reto_ventilador.m`. Pasaron las comprobaciones de muestras (18000), instante y valor del pico, lógica inversa del LED, guardado, τ recuperada (40.0 y 19.9 s) y pico del periodograma en 40 Hz (los 60 Hz de red aliasados a 100 Hz de muestreo).
+A pedido del usuario se verificó el kit de `M7_Modelado e identificacion/Practicas/practica1_ape/` con datos sintéticos. Se construyó (fuera del vault, en el scratchpad) una myDAQ simulada (`daq`, `daqlist`) y una planta térmica de primer orden (τ = 40 s, τ = 20 s con ventilador, lógica inversa, ruido AR(1) y 60 Hz de red) para ejecutar de punta a punta `p1_prueba_de_vida.m`, `p1_adquisicion.m` (con y sin ventilador), `p1_analisis.m` y `p1_reto_ventilador.m`. Pasaron las comprobaciones de muestras (18000), instante y valor del pico, lógica inversa del LED, guardado, τ recuperada (40.0 y 19.9 s) y pico del periodograma en 40 Hz (los 60 Hz de red aliasados a 100 Hz de muestreo).
 
 Hallazgo de método, corregido: con τ ≈ 40 s, los últimos 30 s del enfriamiento **no son estacionarios** (deriva 1.6 °C; varianza cruda 0.2517 frente a 0.0244 sin tendencia) y la comparación del Reto sin quitar la deriva daba una conclusión invertida (varianza 4.63 sin ventilador frente a 0.14 con él). `p1_analisis.m` y `p1_reto_ventilador.m` ahora reportan la varianza cruda y la varianza sin tendencia y calculan ACF y periodograma sin tendencia. Si la planta real tiene una τ mucho menor, el problema desaparecerá por sí solo; hay que comprobarlo con la deriva medida.
 
@@ -269,7 +269,7 @@ Se comparó, con 8 realizaciones de la planta térmica simulada (deriva media 1.
 
 Límites: es simulación con una sola planta (τ = 40 s); con la planta real la deriva y su efecto pueden ser distintos. Para el informe, reportar el FIT con la tendencia quitada y mencionar cuánta deriva había.
 
-Actualizado: `M7Modelado e identificacion/practica2_ape/p2_avance_proyecto.m`. La plantilla `Informe_Practica2_APE_plantilla.docx` no necesita cambios (ya incluye la fila "Eliminación de media o tendencia").
+Actualizado: `M7_Modelado e identificacion/Practicas/practica2_ape/p2_avance_proyecto.m`. La plantilla `Informe_Practica2_APE_plantilla.docx` no necesita cambios (ya incluye la fila "Eliminación de media o tendencia").
 
 ## [2026-09-19] ingest | Correcciones de la ronda 2 aplicadas sobre MCIE (4)
 
@@ -298,3 +298,13 @@ A pedido del usuario se movieron a `reciclaje/` (misma ruta relativa, sin borrar
 El usuario capturó el capstone (ejemplo 08 de la serie Altium de M6) en Altium fuera de esta sesión (`PCB8.PcbDoc` con fecha 20/21-09-2026) y pidió revisar qué quedó pendiente. Se leyó el DRC generado (`Project Outputs for 08-placa-integradora/Design Rule Check - PCB8.drc`): 344 violaciones. Diagnóstico entregado al usuario: 6 nets con salto de capa sin vía (NRST ×2, GND, BTN3, OSC_OUT ×2), uno de los tramos de OSC_OUT además causa 3 short-circuits + 4 clearance por cruzarse con otras dos pistas sin conexión real, 12 net antennae (consecuencia de lo anterior más un stub suelto cerca del room DRIVER), y 315 violaciones cosméticas de silk (designadores solapados, concentrados en POWER y en los 4 canales repetidos de INPUT). Como `.PcbDoc` es binario propietario de Altium (restricción ya documentada en [[proyecto-serie-ejemplos-altium]]), no se editó el archivo — se dio un punch list priorizado para que el usuario lo resuelva en Altium.
 
 Actualizado: [entidades/proyecto-serie-ejemplos-altium.md](entidades/proyecto-serie-ejemplos-altium.md) (estado del roadmap fila 08, nueva sección "Estado del PCB de 08").
+
+## [2026-09-22] lint | Enlaces a fuentes crudas rotos en todo el wiki (renombrado de carpetas M1–M8)
+
+El usuario pidió revisar `M7_Modelado e identificacion/`. Todo el contenido ya estaba ingerido y al día (solo `p2_avance_proyecto.m` tocado desde el 19-sep, ya reflejado en el log), pero **los 50 enlaces del wiki a esa carpeta apuntaban a `M7Modelado e identificacion/` (sin guion bajo)** — roto, porque la carpeta real es `M7_Modelado e identificacion/`. Se comprobó que el mismo patrón (`M<n> Nombre` → `M<n>_Nombre`) afecta **las 8 carpetas de módulo**: en algún momento se renombraron todas fuera de esta conversación, sin actualizar el wiki.
+
+Corregido con reemplazo dirigido (solo ocurrencias seguidas de `/`, para no tocar texto de alias tipo `[[...|M4 Ciencia de Datos]]`) en las 23+ páginas afectadas de `conceptos/`, `entidades/`, `modulos/`, `estudio/pendientes.md` y este log. Además, dos reorganizaciones internas quedaron expuestas por el mismo chequeo: en M7, `valve_id_matlab/`, `valve_id_julia/`, `practica1_ape/` y `practica2_ape/` ahora viven bajo `Practicas/`; en M6, `ejemplos/` (serie Altium) también se movió bajo `Practicas/`. Se insertó el prefijo correspondiente en los enlaces afectados. Verificado programáticamente (extracción de todos los enlaces `../../M\d.../` del wiki + resolución contra el filesystem) que no queda ningún enlace roto de este tipo; los 3 falsos positivos del chequeo (nombres de archivo con paréntesis que confundían la regex) se comprobaron manualmente y sí existen.
+
+No se ingirió `modelado e identificacion.pdf` (horario oficial de M7, firmado 22-jul-2025, confirma que las 5 fechas de "tutorías" del calendario coinciden con los 5 Talleres APE ya en [estudio/pendientes.md](estudio/pendientes.md)) — el usuario prefirió dejarlo fuera del wiki por ahora.
+
+Actualizado: 23 páginas de `wiki/conceptos/`, `wiki/entidades/`, `wiki/modulos/` y `wiki/estudio/pendientes.md` (solo rutas, sin cambios de contenido).

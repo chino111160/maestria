@@ -51,4 +51,4 @@ Este pipeline (Laplaciano → eigenvectores → K-means) es el método estándar
 
 ## Fuentes
 
-- `M5 Redes Complejas/teoria/Algoritmo K-means — Redes Complejas — Universidad de Cuenca.html`
+- `M5_Redes Complejas/teoria/Algoritmo K-means — Redes Complejas — Universidad de Cuenca.html`

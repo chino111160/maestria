@@ -67,7 +67,7 @@ TM = N·Z²·p·(1-p) / [c²·(N-1) + Z²·p·q]
 
 ## Fuentes
 
-- [`M4 Ciencia de Datos/1. Introducción.pdf`](<../../M4 Ciencia de Datos/1. Introducción.pdf>), [`2. Herramientas para Ciencia de Datos.pdf`](<../../M4 Ciencia de Datos/2. Herramientas para Ciencia de Datos.pdf>), [`3a-c. Estadistica Descriptiva...pdf`](<../../M4 Ciencia de Datos/3a. Estadistica Descriptiva para Ciencia de Datos - parte1.pdf>)
+- [`M4_Ciencia de Datos/1. Introducción.pdf`](<../../M4_Ciencia de Datos/1. Introducción.pdf>), [`2. Herramientas para Ciencia de Datos.pdf`](<../../M4_Ciencia de Datos/2. Herramientas para Ciencia de Datos.pdf>), [`3a-c. Estadistica Descriptiva...pdf`](<../../M4_Ciencia de Datos/3a. Estadistica Descriptiva para Ciencia de Datos - parte1.pdf>)
 
 ## Ver también
 

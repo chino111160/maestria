@@ -50,7 +50,7 @@ Motivación (precio justo de un juego, medir dispersión, centrar con la media),
 
 ## Fuentes
 
-- [`M2 Procesos Estocasticos/e-mails/02_DesDist.pdf`](<../../M2 Procesos Estocasticos/e-mails/02_DesDist.pdf>)
+- [`M2_Procesos Estocasticos/e-mails/02_DesDist.pdf`](<../../M2_Procesos Estocasticos/e-mails/02_DesDist.pdf>)
 
 ## Ver también
 

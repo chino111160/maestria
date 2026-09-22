@@ -48,8 +48,8 @@ Cinco implementaciones completas y comparables de metaheurísticas poblacionales
 
 ## Fuentes
 
-- [`M3 Matematicas Avanzadas/algoritmos trabajo final/`](<../../M3 Matematicas Avanzadas/algoritmos trabajo final/>) (4 reportes grupales: DE, PBIL, ACO, PSO)
-- [`M3 Matematicas Avanzadas/trabajos/Trabajo Final/Trabajo Final.docx`](<../../M3 Matematicas Avanzadas/trabajos/Trabajo Final/Trabajo Final.docx>) (trabajo individual del usuario: BBO)
+- [`M3_Matematicas Avanzadas/algoritmos trabajo final/`](<../../M3_Matematicas Avanzadas/algoritmos trabajo final/>) (4 reportes grupales: DE, PBIL, ACO, PSO)
+- [`M3_Matematicas Avanzadas/trabajos/Trabajo Final/Trabajo Final.docx`](<../../M3_Matematicas Avanzadas/trabajos/Trabajo Final/Trabajo Final.docx>) (trabajo individual del usuario: BBO)
 
 ## Ver también
 
