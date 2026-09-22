@@ -53,7 +53,7 @@ El plan de prueba (fase "Generar Plan de Prueba" del modelado, ver [[modelos-de-
 
 ## Fuentes
 
-- [`M4_Ciencia de Datos/6a-b. Evaluación y Despliegue de Datos.pdf`](<../../M4 Ciencia de Datos>)
+- [`M4_Ciencia de Datos/6a-b. Evaluación y Despliegue de Datos.pdf`](<../../M4_Ciencia de Datos/>)
 
 ## Ver también
 
