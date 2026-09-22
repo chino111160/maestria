@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M1]
 tags: [metodologia, redaccion-cientifica, prisma]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-09-22
 fuentes: 10
 estado: activo
 ---
@@ -16,7 +16,7 @@ Metodología de investigación científica aplicada a ingeniería: fundamentos, 
 
 ## Fuentes ingeridas
 
-- [x] `C1_Fundamentos Introductorios a la Investigación.pdf` (2026-09-16) — conocimiento, ciencia, investigación científica. Ver [[identificacion-de-sistemas|conceptos M7 relacionados]]... *(concepto propio: ver módulo)*. Nota: sin página de concepto dedicada — contenido introductorio de bajo valor de síntesis (definiciones de sentido común), cubierto en el resumen de esta página.
+- [x] `C1_Fundamentos Introductorios a la Investigación.pdf` (2026-09-16) — conocimiento, ciencia, investigación científica. Sin página de concepto dedicada — contenido introductorio de bajo valor de síntesis (definiciones de sentido común), cubierto en el resumen de esta página.
 - [x] `C2_Edición de Documentos Científicos.pdf` (2026-09-16) — LaTeX/Overleaf. Ver [[latex-para-documentos-cientificos]].
 - [x] `C2_Redacción y Comunicación Científica.pdf` (2026-09-16) — cualidades de redacción, estructura de artículo, formatos de referencia, tipos de publicación. Ver [[redaccion-y-comunicacion-cientifica]].
 - [x] `C3_Etapas de la Comunicación Científica.pdf` (2026-09-16) — planteamiento del problema, hipótesis, variables. Ver [[planteamiento-del-problema-e-hipotesis]].
@@ -45,3 +45,5 @@ Metodología de investigación científica aplicada a ingeniería: fundamentos, 
 ## Conexión con tesis / enfoque IA+automatización
 
 El protocolo PRISMA es directamente reutilizable para la revisión sistemática del estado del arte de la tesis — ver [tesis/estado-del-arte.md](../tesis/estado-del-arte.md). Más fuerte aún: el [[proyecto-final-iot-ciudades-inteligentes|proyecto final]] es casi un estudio de estado del arte ya hecho para la capa de sensado/comunicaciones de SynchroCity, la sombra digital de tráfico urbano en Cuenca de la tesis (su plan de despliegue Fase 1 es literalmente el "Corredor del Tranvía").
+
+**Conexión con M2**: [[enfoques-de-investigacion-y-recoleccion-de-datos]] y [[estadistica-descriptiva-e-inferencial]] cubren, a nivel metodológico y con vocabulario de investigación científica (muestreo, tipos de estudio, inferencia), el mismo terreno que [[../modulos/m2-procesos-estocasticos|M2]] cubre con vocabulario de probabilidad ([[../conceptos/estadistica-descriptiva-y-momentos]], [[../conceptos/fundamentos-de-probabilidad]]). M1 responde "¿qué diseño de estudio y qué tamaño de muestra necesito?"; M2 da la maquinaria matemática (distribuciones, momentos, independencia) que sostiene esas respuestas.

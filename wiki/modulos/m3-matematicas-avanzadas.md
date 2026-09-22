@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M3]
 tags: [optimizacion, programacion-lineal, metaheuristicas]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-09-22
 fuentes: 8
 estado: activo
 ---
@@ -43,3 +43,7 @@ Curso completo de optimización matemática (profesor Santiago Torres, PhD): fun
 ## Conexión con tesis / enfoque IA+automatización
 
 Optimización (PL/algoritmos evolutivos) es la base matemática de esquemas de control de semáforos adaptativos — cruce directo con [tesis/estado-del-arte.md](../tesis/estado-del-arte.md). Las metaheurísticas poblacionales (PSO, DE, BBO, ACO) son herramientas directamente aplicables para ajustar parámetros de controladores o resolver problemas de ruteo en SynchroCity, la sombra digital de tráfico de la tesis. KKT y programación cuadrática conectan con el diseño de controladores óptimos (LQR) que podrían complementar el [[sintonia-pid|PID]] de M7.
+
+**Conexión con M5**: [[../entidades/proyecto-ieee-24-bus]] de [[../modulos/m5-redes-complejas|M5]] combina teoría de grafos (centralidad de Brandes) con optimización MILP — resuelto explícitamente con [[programacion-entera-y-modelado-logico|PLEM]] de este módulo. Es el puente más concreto del vault entre "optimizar sobre un grafo" (M5) y "formular ese problema como programa entero" (M3).
+
+**Conexión con M7**: mínimos cuadrados ([[../modulos/m7-modelado-identificacion|M7]]) es, formalmente, un problema de optimización convexa cuadrática sin restricciones — exactamente el terreno de [[optimizacion-no-lineal-y-convexa]] (KKT, gradiente, Newton) de este módulo. Los mínimos cuadrados recursivos (RLS) de M7 son la versión "online"/secuencial del mismo problema de optimización que aquí se resuelve en forma cerrada/batch.

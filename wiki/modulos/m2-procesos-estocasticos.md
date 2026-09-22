@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M2]
 tags: [probabilidad, procesos-estocasticos, naive-bayes]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-09-22
 fuentes: 4
 estado: activo
 ---
@@ -33,6 +33,8 @@ Fundamentos de probabilidad, estadística descriptiva y momentos, hasta llegar a
 
 [[fundamentos-de-probabilidad]], [[estadistica-descriptiva-y-momentos]]
 
+Además, 3 páginas generadas durante la ingesta de M7 (mismo profesor, [[luis-ismael-minchala]]) están etiquetadas como teoría de M2 por tratar procesos estocásticos puros, no identificación de sistemas: [[../conceptos/procesos-estocasticos-y-ruido-blanco]], [[../conceptos/autocorrelacion-y-espectro-de-procesos-estacionarios]], [[../conceptos/modelos-lineales-de-series-temporales]] (AR/MA/ARMA como generalización de lo que M2 cubre con variables aleatorias independientes).
+
 ## Entidades relacionadas
 
 [[luis-ismael-minchala]] (M7), [[proyecto-identificacion-vocal]], [[proyecto-clasificador-spam-naive-bayes]]
@@ -40,3 +42,7 @@ Fundamentos de probabilidad, estadística descriptiva y momentos, hasta llegar a
 ## Conexión con tesis / enfoque IA+automatización
 
 Procesos estocásticos es la base teórica para modelar variables aleatorias en tráfico vehicular (llegadas de vehículos, demanda) — relevante para [tesis/estado-del-arte.md](../tesis/estado-del-arte.md). El teorema de Bayes y Naive Bayes de este módulo conectan directo con el filtro de Kalman de M7 (ver [[filtro-de-kalman]]) — ambos son estimación bayesiana, uno estático (clasificación) y otro dinámico (seguimiento de estado).
+
+**Conexión con M1**: [[fundamentos-de-probabilidad]] y [[estadistica-descriptiva-y-momentos]] son la maquinaria matemática detrás de lo que [[../modulos/m1-sistemas-investigacion|M1]] presenta con vocabulario de metodología de investigación ([[../conceptos/estadistica-descriptiva-e-inferencial]], [[../conceptos/muestreo-y-tamano-de-muestra]]).
+
+**Conexión con M7**: los conceptos de procesos estocásticos puros de este módulo ([[../conceptos/procesos-estocasticos-y-ruido-blanco]], [[../conceptos/autocorrelacion-y-espectro-de-procesos-estacionarios]]) son el prerrequisito directo de la identificación de sistemas de [[../modulos/m7-modelado-identificacion|M7]]: un modelo ARX/ARMA de M7 es, formalmente, un proceso estocástico de M2 al que se le agrega estructura dinámica (entrada-salida) y se le estima por mínimos cuadrados. El profesor es el mismo ([[luis-ismael-minchala]]) y buena parte del vocabulario (ruido blanco, estacionariedad, autocorrelación) se reutiliza sin cambios entre ambos módulos.

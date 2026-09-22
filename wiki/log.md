@@ -328,3 +328,26 @@ Encontró 2 enlaces rotos **preexistentes, no relacionados con el renombrado de 
 **Con esto, el wiki completo (M1–M8 + tesis + estudio) quedó verificado sin enlaces rotos reales.**
 
 Actualizado: [conceptos/evaluacion-y-despliegue-modelos.md](conceptos/evaluacion-y-despliegue-modelos.md), [conceptos/modelos-de-clasificacion-y-regresion.md](conceptos/modelos-de-clasificacion-y-regresion.md).
+
+## [2026-09-22] lint | M1–M6 — resto de pendientes de lint (huérfanas, contradicciones, referencias cruzadas)
+
+El usuario pidió revisar el resto de módulos por otros pendientes de lint (más allá de enlaces rotos), siguiendo la lista de la sección Lint de `CLAUDE.md`.
+
+**Páginas huérfanas**: script Perl adicional (`orphans.pl`, scratchpad) que construye el grafo de enlaces entrantes de las 89 páginas. Solo [estudio/repaso.md](estudio/repaso.md) queda sin enlaces entrantes fuera de `index.md` — esperado, es una lista funcional de repaso, no una página de concepto. Todas las páginas de módulo tienen ≥1 referencia entrante desde `conceptos/`/`entidades/`. Sin huérfanas reales.
+
+**Contradicción/artefacto de redacción**: en [modulos/m1-sistemas-investigacion.md](modulos/m1-sistemas-investigacion.md), la entrada de `C1_Fundamentos...pdf` tenía un wikilink colgante sin sentido (`Ver [[identificacion-de-sistemas|conceptos M7 relacionados]]... *(concepto propio: ver módulo)*`) inmediatamente seguido de la nota "sin página de concepto dedicada" — se contradecía a sí misma. Corregido, se quitó el fragmento.
+
+**Conceptos mencionados 2+ veces sin página propia**: barrido de términos en negrita repetidos ≥4 veces en `conceptos/`+`entidades/`+`modulos/` sin resultados relevantes — el wiki ya está bien cubierto en este eje.
+
+**Referencias cruzadas faltantes entre módulos afines**: el barrido anterior (19-sep) solo había cubierto M4↔M7 y M5↔M8. Se identificaron y documentaron 5 pares más, todos con evidencia concreta (páginas de concepto compartidas o proyectos que ya cruzan ambos módulos), añadiendo un párrafo `**Conexión con M<n>**` en ambas páginas de módulo de cada par:
+- **M1↔M2**: mismo terreno (estadística descriptiva/muestreo) con vocabulario de metodología de investigación vs. probabilidad.
+- **M2↔M7**: 3 páginas de concepto ([[procesos-estocasticos-y-ruido-blanco]], [[autocorrelacion-y-espectro-de-procesos-estacionarios]], [[modelos-lineales-de-series-temporales]]) ya estaban etiquetadas `modulo: [M7, M2]` pero no aparecían en la sección "Conceptos generados" de M2 — se añadieron ahí también. Mismo profesor ([[entidades/luis-ismael-minchala]]) en ambos módulos.
+- **M3↔M5**: puente ya evidenciado por [[entidades/proyecto-ieee-24-bus]] (centralidad de grafos + PLEM/MILP).
+- **M3↔M7**: mínimos cuadrados y RLS como caso particular de optimización convexa cuadrática.
+- **M6↔M7**: circuito RLC en espacio de estados y el proyecto de la válvula (M7) son planta física real, el mismo tipo de sistema que M6 lleva a PCB/hardware; reforzado por `espol tesis.pdf` (ya detectada en M6, combina control de M7 con hardware embebido).
+
+**Vencimientos en `estudio/pendientes.md`**: todas las fechas conocidas (Talleres APE, hitos de tesis) son futuras respecto a hoy (2026-09-22) — nada que archivar todavía.
+
+**Pendiente ya señalado y aún sin resolver** (no es responsabilidad del wiki, es limpieza de fuente cruda): `M6_Diseno electronico y sistemas embebidos/Practicas/ejemplos/06-esquema-jerarquico/README6.md` y `.../08-placa-entrenamiento-integradora/README8.md` siguen presentes (duplicados/exportaciones accidentales, ya señalados en `m6-diseno-electronico-sistemas-embebidos.md` el 16-sep) — el usuario los puede borrar cuando quiera, el wiki no los toca.
+
+Actualizado: [modulos/m1-sistemas-investigacion.md](modulos/m1-sistemas-investigacion.md), [modulos/m2-procesos-estocasticos.md](modulos/m2-procesos-estocasticos.md), [modulos/m3-matematicas-avanzadas.md](modulos/m3-matematicas-avanzadas.md), [modulos/m5-redes-complejas.md](modulos/m5-redes-complejas.md), [modulos/m6-diseno-electronico-sistemas-embebidos.md](modulos/m6-diseno-electronico-sistemas-embebidos.md), [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md).
