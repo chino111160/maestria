@@ -3,8 +3,8 @@ tipo: entidad
 modulo: [M8]
 tags: [profesor]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
-fuentes: 2
+fecha_actualizacion: 2026-09-22
+fuentes: 3
 estado: activo
 ---
 
@@ -22,26 +22,29 @@ Profesor de **[M8 — Informática Industrial](../modulos/m8-informatica-industr
 
 ## Hoja de ruta (16 sesiones)
 
-| S | Unidad | Tema | Lab físico | Lab Docker |
-|---|---|---|---|---|
-| 1 | U1 | Redes industriales e Industria 4.0, OT vs IT | L0 | D0 |
-| 2 | U1 | Madurez, pirámide CIM, control vs datos (**cierra U1: prueba + informe L1**) | L1 | D0 |
-| 3 | U2 | Control centralizado/distribuido, SCADA | L2 | D1 |
-| 4 | U2 | Buses de campo, RS-485 | L3 | — |
-| 5 | U2 | Modelo OSI aplicado | L3 (taller) | — |
-| 6 | U2 | Wireshark y GNS3 | L4 | D2 |
-| 7 | U2 | Sinetplan (PROFINET) | L5 | D3 |
-| 8 | U3 | Evaluación de buses | L6 | X1 |
-| 9 | U3 | Selección de bus (IEC 61158) | L6 | — |
-| 10 | U4 | Modbus RTU/TCP, HART | L7 | D4, X1 |
-| 11 | U4 | Profibus, PROFINET | L8 | — |
-| 12 | U4 | DNP3, IEC 61850, OPC UA | taller D5 | X5 |
-| 13 | U5 | Wireless industrial, MQTT | L9 | D6, W1, X3 |
-| 14 | U5 | Seguridad WiFi, LoRaWAN | L10 | D7, W2 |
-| 15 | U6 | Seguridad OT, IEC 62443 | taller D8 | X6 |
-| 16 | — | Proyecto integrador | X3 | — |
+Fechas confirmadas por el horario oficial (`formato_horario_profesores Pablo Barbecho-signed.pdf`, firmado 22-jul-2025): S1 = 9-sep-2026, S2 = 16-sep-2026. El calendario oficial solo lista 15 fechas (9/16/23/26-sep, 30-sep, 7/14/21/24-oct, 28-oct, 4/11/18/21/25-nov-2026) para 16 sesiones, así que el mapeo S3 en adelante **no está confirmado** — no se completó la columna Fecha más allá de S2 para no inventar una correspondencia.
+
+| S | Unidad | Tema | Lab físico | Lab Docker | Fecha |
+|---|---|---|---|---|---|
+| 1 | U1 | Redes industriales e Industria 4.0, OT vs IT | L0 | D0 | 9-sep-2026 |
+| 2 | U1 | Madurez, pirámide CIM, control vs datos (**cierra U1: prueba + informe L1**) | L1 | D0 | **16-sep-2026** |
+| 3 | U2 | Control centralizado/distribuido, SCADA | L2 | D1 | sin confirmar |
+| 4 | U2 | Buses de campo, RS-485 | L3 | — | sin confirmar |
+| 5 | U2 | Modelo OSI aplicado | L3 (taller) | — | sin confirmar |
+| 6 | U2 | Wireshark y GNS3 | L4 | D2 | sin confirmar |
+| 7 | U2 | Sinetplan (PROFINET) | L5 | D3 | sin confirmar |
+| 8 | U3 | Evaluación de buses | L6 | X1 | sin confirmar |
+| 9 | U3 | Selección de bus (IEC 61158) | L6 | — | sin confirmar |
+| 10 | U4 | Modbus RTU/TCP, HART | L7 | D4, X1 | sin confirmar |
+| 11 | U4 | Profibus, PROFINET | L8 | — | sin confirmar |
+| 12 | U4 | DNP3, IEC 61850, OPC UA | taller D5 | X5 | sin confirmar |
+| 13 | U5 | Wireless industrial, MQTT | L9 | D6, W1, X3 | sin confirmar |
+| 14 | U5 | Seguridad WiFi, LoRaWAN | L10 | D7, W2 | sin confirmar |
+| 15 | U6 | Seguridad OT, IEC 62443 | taller D8 | X6 | sin confirmar |
+| 16 | — | Proyecto integrador | X3 | — | sin confirmar |
 
 ## Fuentes ingeridas
 
 - `Clase 1 - Redes industriales e Industria 4.0.pdf` (2026-09-16) — ver [[redes-industriales-fundamentos]], [[industria-4-0]]
 - `Clase 2 - Piramide CIM y redes de control vs datos.pdf` (2026-09-16) — ver [[piramide-cim-y-modelo-purdue]], [[redes-de-control-vs-redes-de-datos]]
+- `formato_horario_profesores Pablo Barbecho-signed.pdf` (2026-09-22) — horario oficial firmado, usado para fechar S1 y S2 de la hoja de ruta arriba

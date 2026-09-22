@@ -3,8 +3,8 @@ tipo: modulo
 modulo: [M8]
 tags: [redes-industriales, industria-4.0, docker, scada]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
-fuentes: 3
+fecha_actualizacion: 2026-09-22
+fuentes: 4
 estado: activo
 ---
 
@@ -19,10 +19,10 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 - [x] `Clase 1 - Redes industriales e Industria 4.0.pdf` (2026-09-16, 56 slides) — presentación del módulo, motivación (casos DataLights Cuenca), qué es una red industrial (controladores, SCADA/DCS, modelos de conexión, tipos de tráfico, topologías), Industria 4.0 (4 revoluciones, CPS, tecnologías habilitadoras, arquitectura IIoT), OT vs IT, aterrizaje en el banco de control. Ver [[redes-industriales-fundamentos]], [[industria-4-0]].
 - [x] `Clase 2 - Piramide CIM y redes de control vs datos.pdf` (2026-09-16, 74 slides) — modelo de madurez (4 etapas, con el mismo banco de control como hilo conductor), pirámide CIM (5 niveles) vs. modelo Purdue (0-5 + IDMZ 3.5), actualización 2026 (NAMUR NOA), redes de control vs. redes de datos, cierre de Unidad 1 con quiz de 5 preguntas. Ver [[piramide-cim-y-modelo-purdue]], [[redes-de-control-vs-redes-de-datos]].
 - [x] `docker/Instalacion Docker y WSL2 - OT-Lab (registro).docx` (2026-09-16) — registro propio de instalación del entorno OT-Lab (WSL2+Docker+Ubuntu), 100% operativo, con 2 problemas reales resueltos. Ver [[entorno-ot-lab-docker]].
+- [x] `formato_horario_profesores Pablo Barbecho-signed.pdf` (2026-09-22) — **horario oficial de clases** de M8 (no es solo "horario del profesor" como se había catalogado antes — corregido). Firmado electrónicamente el 22-jul-2025 por Fabián Astudillo Salinas, PhD., director de la maestría (mismo firmante que el horario de [[../modulos/m7-modelado-identificacion|M7]] — ver [[../entidades/fabian-astudillo-salinas]]). 15 sesiones del 9-sep al 25-nov-2026 (miércoles 18h00–21h00, salvo 3 sábados 08h00–12h00), 49 horas totales. Cruzado con la hoja de ruta de [[../entidades/pablo-barbecho]] (16 sesiones numeradas S1-S16): S1 = 9-sep, **S2 = 16-sep** — es decir que **"cierra U1: prueba + informe L1" (fila S2 de la hoja de ruta) cayó el 16-sep-2026, antes de hoy** — ver nota urgente en [estudio/pendientes.md](../estudio/pendientes.md). Mapeo de S3 en adelante no confirmado (el calendario tiene 15 fechas para 16 sesiones, posible que alguna S no tenga clase presencial propia).
 
 ## Fuentes de referencia (no ingeridas en detalle)
 
-- `formato_horario_profesores Pablo Barbecho-signed.pdf` — horario del profesor, 1 página, sin contenido de curso.
 - `docker/Docker y WSL2 para el OT-Lab.html` (+ `_files/`) — guardado roto de un Artifact (sin contenido real); el registro real está en el `.docx` ya ingerido.
 
 ## Conceptos generados
@@ -38,3 +38,5 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 La pirámide CIM formaliza dónde encaja un sistema de control de tráfico inteligente (nivel de control vs. nivel de datos/supervisión) — marco útil para justificar la arquitectura de SynchroCity, la sombra digital de la tesis. La arquitectura IIoT de 4 eslabones (cosas→edge→premisas→nube) es prácticamente un plano reutilizable para cualquier proyecto de sensado urbano/tráfico: sensores de tráfico como "cosas", un gateway/edge que filtra localmente, y la nube con modelos de IA — el mismo patrón que ya usa DataLights en sus casos de Cuenca (fugas de agua + IA).
 
 **Conexión con M5**: [[../conceptos/redes-de-control-vs-redes-de-datos]] distingue OT/IT a nivel de arquitectura física; [[../conceptos/teoria-de-percolacion]] de M5 da el marco matemático para responder, sobre esa misma red OT, qué tan degradada puede estar (qué fracción de nodos/enlaces caídos) antes de perder funcionalidad — directamente relevante para argumentar la resiliencia de cualquier despliegue industrial o de SynchroCity ante fallos de sensores/comunicación.
+
+**Conexión con M7** (hardware compartido, no solo temática): el EPC del [[../entidades/banco-de-control-ot-lab|banco de control]] (motor DC + encoder de 36 pulsos/rev) es el mismo "Entrenador de Planta de Control (EPC, DataLights)" que usan las Prácticas 2-5 del Manual de Laboratorios APE de [[../modulos/m7-modelado-identificacion|M7]] — confirmado por la resolución de encoder (36 ppr) coincidente en ambas fuentes, ingeridas por separado. M8 pone esa planta en contexto de arquitectura (nivel de campo/control de la [[../conceptos/piramide-cim-y-modelo-purdue|pirámide CIM]], supervisada por SCADA vía Modbus/OPC UA); M7 la identifica y modela (AR/ARMA, espacio de estados, Kalman).

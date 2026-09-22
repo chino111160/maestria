@@ -18,7 +18,7 @@ Infraestructura de laboratorio de [M8 — Informática Industrial](../modulos/m8
 - **Controllino Mega** (PLC 1) — ATmega2560, PLC industrial open-source compatible Arduino. E/S a 24V, RS-485 (borneras A/B), relés SPST/SPDT, 9 LEDs (D0-D14), 3 botones (I16-I18).
 - **ESP32 PLC 14** (PLC 2, Industrial Shields) — RS-485, Ethernet, WiFi, LoRa. Esclavo Modbus TCP, maestro RTU, cliente MQTT. Entradas I0.1-I0.6, salidas Q0.0-Q0.3, relé REL-A/REL-B.
 - **HMI Stone STWC050WT-01** — 5", 800×480px, táctil, RS232, fuente propia 12V.
-- **EPC (Entrenador de Planta de Control)** — motor DC + encoder (36 pulsos/rev), usado para el lazo PID de velocidad de ejemplo.
+- **EPC (Entrenador de Planta de Control)** — motor DC + encoder (36 pulsos/rev), usado para el lazo PID de velocidad de ejemplo. Mismo modelo (DataLights) que el EPC de las Prácticas 2-5 del Manual de Laboratorios APE de [[../modulos/m7-modelado-identificacion|M7]] — confirmado por la resolución de encoder (36 ppr) coincidente entre ambas fuentes.
 - **Módulo LoRa** RN2903, antena 915MHz.
 - **Switch de red Ethernet**, fuente propia.
 - **Arduino Opta** — relé lógico programable IEC 61131-3/C++ (referencia complementaria).
