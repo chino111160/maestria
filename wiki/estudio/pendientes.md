@@ -2,13 +2,15 @@
 tipo: estudio
 tags: [pendientes]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-19
+fecha_actualizacion: 2026-09-22
 estado: activo
 ---
 
 # Pendientes
 
 Prácticas, exámenes, entregas y hitos de tesis con fecha conocida. Se actualiza al ingerir un enunciado (`Enunciado Practica-N.pdf`, `Enunciado Examen-*.pdf`) o al mencionar una fecha en conversación.
+
+Las 5 fechas de los Talleres APE de M7 (filas de abajo) están confirmadas por el horario oficial de módulo (`M7_Modelado e identificacion/modelado e identificacion.pdf`, firmado 22-jul-2025 por el director de la maestría) — ahí figuran como los 5 bloques de "tutorías" del curso (10, 14, 17, 24-nov y 1-dic-2026), es decir que el componente práctico se dicta dentro de esas sesiones y no aparte.
 
 | Fecha | Módulo | Ítem | Estado |
 |---|---|---|---|

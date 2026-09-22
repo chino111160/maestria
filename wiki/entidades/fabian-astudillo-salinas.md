@@ -16,6 +16,8 @@ Su módulo tiene la conexión más directa y explícita del vault con la tesis d
 
 **Revisor del protocolo de tesis**: firma como revisor el `informe_correcciones` (22-jul-2026) con 18 observaciones de fondo al protocolo de SynchroCity (sobre-alcance, nodos para STGCN, línea base SCATS, HBEFA, Webster x<0,85, especificación del MDP, bibliografía, PRISMA, ética, ToS de Google Maps). Ver [[../tesis/correcciones-protocolo]].
 
+**Director de la Maestría en Ciencias de la Ingeniería Eléctrica IV Cohorte**: en esa función (no como docente) firma electrónicamente los horarios oficiales de módulo — p. ej. el de [[../modulos/m7-modelado-identificacion|M7]] (`modelado e identificacion.pdf`, 22-jul-2025).
+
 ## Ver también
 
 [[../modulos/m5-redes-complejas]], [[../conceptos/busqueda-en-grafos-bfs-dfs]], [[../conceptos/caminos-minimos-dijkstra-floyd-warshall]], [[../conceptos/flujo-maximo-ford-fulkerson-edmonds-karp]], [[../conceptos/deteccion-comunidades-louvain]], [[../conceptos/k-means-para-comunidades-redes]], [[../conceptos/teoria-de-percolacion]], [[proyecto-red-ucuenca]], [[synchrocity-algoritmos-m5]]

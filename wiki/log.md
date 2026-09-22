@@ -305,6 +305,10 @@ El usuario pidió revisar `M7_Modelado e identificacion/`. Todo el contenido ya 
 
 Corregido con reemplazo dirigido (solo ocurrencias seguidas de `/`, para no tocar texto de alias tipo `[[...|M4 Ciencia de Datos]]`) en las 23+ páginas afectadas de `conceptos/`, `entidades/`, `modulos/`, `estudio/pendientes.md` y este log. Además, dos reorganizaciones internas quedaron expuestas por el mismo chequeo: en M7, `valve_id_matlab/`, `valve_id_julia/`, `practica1_ape/` y `practica2_ape/` ahora viven bajo `Practicas/`; en M6, `ejemplos/` (serie Altium) también se movió bajo `Practicas/`. Se insertó el prefijo correspondiente en los enlaces afectados. Verificado programáticamente (extracción de todos los enlaces `../../M\d.../` del wiki + resolución contra el filesystem) que no queda ningún enlace roto de este tipo; los 3 falsos positivos del chequeo (nombres de archivo con paréntesis que confundían la regex) se comprobaron manualmente y sí existen.
 
-No se ingirió `modelado e identificacion.pdf` (horario oficial de M7, firmado 22-jul-2025, confirma que las 5 fechas de "tutorías" del calendario coinciden con los 5 Talleres APE ya en [estudio/pendientes.md](estudio/pendientes.md)) — el usuario prefirió dejarlo fuera del wiki por ahora.
-
 Actualizado: 23 páginas de `wiki/conceptos/`, `wiki/entidades/`, `wiki/modulos/` y `wiki/estudio/pendientes.md` (solo rutas, sin cambios de contenido).
+
+## [2026-09-22] ingest | M7 — horario oficial de clases (`modelado e identificacion.pdf`)
+
+El usuario aclaró que la respuesta "no por ahora" a ingerir este PDF en la entrada anterior fue un error de selección — sí se quería ingerir. Se añadió como 11ª fuente de M7: horario de clases firmado electrónicamente el 22-jul-2025 por Fabián Astudillo Salinas, PhD. (director de la maestría, no docente de M7 — ver [[entidades/fabian-astudillo-salinas]]), 15 sesiones del 8-sep al 1-dic-2026, 49 horas totales. Confirma que las últimas 5 fechas (etiquetadas "tutorías" en el horario oficial) son exactamente los 5 Talleres APE ya registrados en `estudio/pendientes.md`.
+
+Actualizado: [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md) (nueva fuente ingerida, `fuentes: 11`, nota reemplaza al `Calendario ....html` roto), [entidades/fabian-astudillo-salinas.md](entidades/fabian-astudillo-salinas.md) (rol administrativo de director), [estudio/pendientes.md](estudio/pendientes.md) (nota de confirmación de fechas de los Talleres APE).

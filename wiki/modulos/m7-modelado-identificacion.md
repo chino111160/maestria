@@ -3,8 +3,8 @@ tipo: modulo
 modulo: [M7]
 tags: [modelado, identificacion-de-sistemas, control, filtro-de-kalman]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-19
-fuentes: 10
+fecha_actualizacion: 2026-09-22
+fuentes: 11
 estado: activo
 ---
 
@@ -28,6 +28,8 @@ Temario según numeración de clases: introducción, sistemas LTI, modelado para
 - [x] `choi2 simulaciones/` (2026-09-16) — práctica de `02_LTI_systems.pdf` (no de modelado paramétrico, corrección de una nota anterior): convolución animada, filtro de media móvil (coautoría real del profesor), periodograma (reproduce el ejemplo de temperaturas de Inglaterra del deck), análisis Fourier de audio. Ver [[practica-choi2-lti-dsp]].
 
 Con esto, **la serie completa de 7 clases de M7 está ingerida** (01–07), junto con todos los proyectos/prácticas resueltas encontradas en el vault (`valve_id_matlab/julia`, `choi1/2/3`).
+
+- [x] `modelado e identificacion.pdf` (2026-09-22) — **horario oficial de clases** de M7, firmado electrónicamente el 22-jul-2025 por Fabián Astudillo Salinas, PhD., director de la maestría (ver [[fabian-astudillo-salinas]]). 15 sesiones del 8-sep al 1-dic-2026 (martes 18h00–21h00 salvo 3 sábados 08h00–12h00), 49 horas totales. Las últimas 5 fechas (10, 14, 17, 24-nov y 1-dic) están etiquetadas "tutorías" en el horario oficial — **confirma** que coinciden exactamente con los 5 Talleres APE de `estudio/pendientes.md`, es decir que el componente práctico (30 % de la nota) se dicta dentro de esos bloques de tutoría, no en sesiones aparte. Reemplaza como fuente a `Calendario Modelado e identificación.html` (guardado roto, ver abajo).
 
 ## Manual de Laboratorios APE (componente práctico, 30 % de la nota) — lectura parcial
 
@@ -55,7 +57,7 @@ Estos 7 archivos están gitignoreados (como todo `.docx` del vault, ver `.gitign
 
 - Ljung — System Identification: Theory for the User; Box/Jenkins/Reinsel/Ljung — Time Series Analysis; Landau — Digital Control Systems (libros de referencia completos — se citan puntualmente desde las páginas de concepto, no se ingieren como libro)
 - `airquality.csv`, `SeriesF.txt` (datasets de práctica, ya referenciados indirectamente vía los ejemplos de R/MATLAB de las clases)
-- `Calendario Modelado e identificación.html` — revisado: es un guardado roto de una página web dinámica (parece un shell de una app, no un calendario real), sin contenido de fechas extraíble
+- `Calendario Modelado e identificación.html` — guardado roto de una página web dinámica, sin contenido de fechas extraíble; superado por `modelado e identificacion.pdf` (ver arriba), que sí tiene el horario oficial completo
 - `lsr_motor_simulink.slx` — modelo de motor en Simulink (RLS), no se puede leer como texto
 
 ## Conceptos generados
