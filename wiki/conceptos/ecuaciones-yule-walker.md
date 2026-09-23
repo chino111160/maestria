@@ -48,7 +48,7 @@ p(f) = σ²_a / |1 - φ1·e^{-i2πf} - ... - φp·e^{-i2πpf}|²,   0 ≤ f ≤ 
 
 - [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 3–8)
 - [`M7_Modelado e identificacion/choi3 simulaciones/yuleWalker_fo.m`](<../../M7_Modelado e identificacion/choi3 simulaciones/yuleWalker_fo.m>), [`yuleWalker_so.m`](<../../M7_Modelado e identificacion/choi3 simulaciones/yuleWalker_so.m>)
-- [`M7_Modelado e identificacion/Practicas/Actividad 1 Yule Walker/actividad1_yulewalker.m`](<../../M7_Modelado e identificacion/Practicas/Actividad 1 Yule Walker/actividad1_yulewalker.m>), [`actividad1_yulewalker.jl`](<../../M7_Modelado e identificacion/Practicas/Actividad 1 Yule Walker/actividad1_yulewalker.jl>)
+- [`M7_Modelado e identificacion/Practicas/Actividad 1 Yule Walker/matlab/actividad1_yulewalker.m`](<../../M7_Modelado e identificacion/Practicas/Actividad 1 Yule Walker/matlab/actividad1_yulewalker.m>), [`julia/actividad1_yulewalker.jl`](<../../M7_Modelado e identificacion/Practicas/Actividad 1 Yule Walker/julia/actividad1_yulewalker.jl>) (cada uno con su propia copia de `ar.txt`)
 
 ## Ver también
 
