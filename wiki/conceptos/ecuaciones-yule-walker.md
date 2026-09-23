@@ -130,6 +130,12 @@ Misma síntesis del punto 3(i) limitada a `N∈{5,10,15}` (**Figura 6**, `06_hor
 
 El MSE **no crece monótonamente** con N en ninguno de los dos lenguajes — artefacto esperado de promediar sobre pocos puntos (5, 10) de una sola realización aleatoria, no evidencia de que el modelo "mejore" con horizontes más largos. Para una estimación estable del MSE por horizonte haría falta promediar sobre muchas realizaciones de Monte Carlo (fuera del alcance de esta actividad).
 
+## Informe entregable (Word, 2026-09-22)
+
+`Practicas/Actividad 1 Yule Walker/Informe_Actividad1_YuleWalker.docx` (14 páginas, generado con la librería `docx` de Node.js, verificado visualmente página por página con LibreOffice antes de entregarlo): portada, introducción, objetivos, **marco teórico extendido para principiantes** (12 subsecciones: procesos estocásticos, estacionariedad, ACF, AR(p), derivación completa de Yule-Walker, PACF y Levinson-Durbin, raíces características, varianza/espectro, síntesis, periodograma, asimetría/curtosis, y la explicación teórica de por qué el error de síntesis no es blanco), metodología, los 5 puntos de resultados con las 6 figuras y todas las tablas de esta página, discusión/conclusiones, referencias y anexo. Usa la corrida de MATLAB como referencia numérica principal (Julia se cita en las tablas comparativas de ACF y MSE).
+
+Dependencias que no estaban instaladas en el equipo y se instalaron con permiso explícito del usuario para poder generarlo y verificarlo: **Node.js** (`winget install OpenJS.NodeJS.LTS`, para la librería `docx`) y **LibreOffice** (`winget install TheDocumentFoundation.LibreOffice`, para renderizar el `.docx` a PDF/imágenes y revisarlo antes de entregarlo — el mismo patrón ya usado con MiKTeX y Julia en sesiones anteriores).
+
 ## Fuentes
 
 - [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 3–8)
