@@ -457,3 +457,11 @@ Se escribieron `assignment1.m` y `assignment1.jl`, cubriendo los 9 problemas en 
 Ambos scripts probados de punta a punta (`matlab -batch` y `julia --project=`), 11 figuras generadas y revisadas visualmente por lenguaje (PACF/dispersión de P1, ACF de P2, propiedades P3 solo texto, escalón P4, LCCDE P5, periodicidad P6, respuesta en frecuencia P7, ventanas P8-P9).
 
 Actualizado: [conceptos/sistemas-lti-discretos.md](conceptos/sistemas-lti-discretos.md) (nueva sección "Assignment no. 1 resuelto" con resumen de las 9 respuestas), [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md) (nueva entrada de trabajo derivado), [estudio/pendientes.md](estudio/pendientes.md) (Assignment no. 1 → resuelto).
+
+## [2026-09-22] ingest | Informe Word del Assignment no. 1 (marco teórico + 9 resultados)
+
+El usuario pidió el informe de este assignment también. Se generó `Informe_Assignment1_LTI.docx` (13 páginas) con el mismo flujo que el informe de Yule-Walker (skill `docx` + verificación visual página por página con LibreOffice): portada, introducción, objetivos, marco teórico de 9 subsecciones, metodología, resultados de los 9 problemas con las 11 figuras y todas las tablas, discusión/conclusiones, referencias, anexo.
+
+**Corrección de estilo tras la primera revisión visual** (no un bug de renderizado, sino una elección de notación pobre): varias fórmulas usaban sintaxis tipo LaTeX cruda copiada mentalmente del enunciado (`Σ_{k=0}^{N}`, `e^{jω}`), que Word muestra tal cual como texto con llaves y guiones bajos — se ve como código, no como una fórmula tipeada. Se reescribieron todas: sumatorias sin límites explícitos en el símbolo (el rango se describe en la prosa o entre paréntesis junto al símbolo, p. ej. "Σ(zₜ-z̄)(zₜ₊ₖ-z̄)  (t=1,…,N-k)"), y exponentes entre paréntesis en vez de llaves (`e^(jω)` en vez de `e^{jω}`) — mismo criterio de notación ya usado en el informe de Yule-Walker, aplicado esta vez de forma sistemática con un `sed` sobre el script antes de la corrida final.
+
+Actualizado: [conceptos/sistemas-lti-discretos.md](conceptos/sistemas-lti-discretos.md) (nueva sección "Informe entregable"), [estudio/pendientes.md](estudio/pendientes.md) (menciona el informe).

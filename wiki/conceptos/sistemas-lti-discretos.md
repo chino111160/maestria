@@ -67,6 +67,12 @@ Esta es exactamente la forma que toman los modelos ARX/ARMAX/etc. de [[modelos-l
 
 **Bug real encontrado y corregido** durante la verificación (P9, MATLAB): la función anónima `Rfun = @(w) arrayfun(@(wi) evalR(wi,M9), w9freq)` capturaba `w9freq` del scope exterior en vez de usar su propio argumento `w` — daba una diferencia de 5.0 en vez de ~1e-15 hasta corregirlo a `arrayfun(@(wi) evalR(wi,M9), w)`. Clásico error de captura de variable en funciones anónimas de MATLAB.
 
+## Informe entregable (Word, 2026-09-22)
+
+`Practicas/Assignment no. 1/Informe_Assignment1_LTI.docx` (13 páginas, mismo flujo de generación/verificación visual que el informe de Yule-Walker): portada, introducción, objetivos, marco teórico de 9 subsecciones (señales discretas básicas, autocovarianza/autocorrelación muestral, propiedades de sistemas, convolución y respuesta al impulso, LCCDE, periodicidad, respuesta en frecuencia, DTFT y ventanas espectrales, simulación AR(2)), metodología, resultados de los 9 problemas con las 11 figuras y todas las tablas de esta página, discusión/conclusiones, referencias y anexo.
+
+Corrección de estilo aplicada tras la primera revisión visual: las fórmulas usaban notación tipo LaTeX cruda (`Σ_{k=0}^{N}`, `e^{jω}`) que se veía como código en vez de una fórmula tipeada; se reescribieron con Σ sin límites explícitos (rango descrito en el texto) y exponentes entre paréntesis (`e^(jω)`), mismo criterio ya usado en el informe de Yule-Walker.
+
 ## Fuentes
 
 - [`M7_Modelado e identificacion/02_LTI_systems.pdf`](<../../M7_Modelado e identificacion/02_LTI_systems.pdf>) (slides 1–37)
