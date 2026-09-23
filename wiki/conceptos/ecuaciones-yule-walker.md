@@ -136,6 +136,10 @@ El MSE **no crece monótonamente** con N en ninguno de los dos lenguajes — art
 
 Dependencias que no estaban instaladas en el equipo y se instalaron con permiso explícito del usuario para poder generarlo y verificarlo: **Node.js** (`winget install OpenJS.NodeJS.LTS`, para la librería `docx`) y **LibreOffice** (`winget install TheDocumentFoundation.LibreOffice`, para renderizar el `.docx` a PDF/imágenes y revisarlo antes de entregarlo — el mismo patrón ya usado con MiKTeX y Julia en sesiones anteriores).
 
+### Versión en formato IEEE (mismo día)
+
+`Practicas/Actividad 1 Yule Walker/Informe_Actividad1_YuleWalker_IEEE.docx` (4 páginas, doble columna, Times New Roman 10pt) — mismo contenido reestructurado al formato estándar de paper IEEE (Resumen/Índice de Términos, secciones numeradas I-V con subsecciones A-K en el marco teórico, tablas "TABLE n" con título arriba, figuras "Fig. n" con caption abajo, referencias numeradas `[n]` con sangría francesa). Motivo: varios entregables APE del programa (M7, M8) piden explícitamente "formato IEEE doble columna" — es el estándar de facto de la maestría. Reutiliza las mismas 6 figuras (a ancho de columna, ~3.5in) y las mismas tablas — la de ACF (12 columnas) tuvo el mismo problema de valores cortados que en la versión Word por el espacio aún más angosto de una columna IEEE, resuelto con la misma tabla transpuesta.
+
 ## Fuentes
 
 - [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 3–8)
