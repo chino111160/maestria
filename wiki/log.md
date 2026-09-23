@@ -475,3 +475,13 @@ Se generó `Informe_Assignment1_LTI_IEEE.docx` (4 páginas, doble columna) reuti
 Se aprovechó para corregir la portada de **ambos** informes IEEE (este y el de Yule-Walker) con el nombre completo y el correo, regenerando y reverificando la portada del de Yule-Walker (`Informe_Actividad1_YuleWalker_IEEE.docx`) antes de reenviarlo.
 
 Actualizado: [conceptos/sistemas-lti-discretos.md](conceptos/sistemas-lti-discretos.md) (nueva subsección "Versión en formato IEEE"), [conceptos/ecuaciones-yule-walker.md](conceptos/ecuaciones-yule-walker.md) (nota de corrección de autor), [estudio/pendientes.md](estudio/pendientes.md) (menciona ambos informes del Assignment no. 1).
+
+## [2026-09-22] ingest | Ambos informes en LaTeX real (IEEEtran) + hallazgo: los .docx largos desaparecieron
+
+El usuario pidió los dos informes (Yule-Walker y Assignment no. 1) en LaTeX. Se escribieron `Informe_Actividad1_YuleWalker.tex` e `Informe_Assignment1_LTI.tex` (clase `IEEEtran`, mismo contenido que las versiones IEEE en Word pero con matemática LaTeX real vía `amsmath` — ecuaciones numeradas, referenciables con `\eqref`, sin el paso de corrección de notación que hizo falta en Word). Compilados con `pdflatex` (MiKTeX, ya instalado en sesiones previas), 2 pasadas cada uno para resolver referencias cruzadas.
+
+**Un ajuste real tras la primera compilación** del Assignment no. 1: la ecuación de $W(e^{j\omega})$ generaba un *overfull hbox* (línea demasiado larga para la columna angosta de IEEEtran) — se partió en dos líneas con el entorno `multline`. La tabla de ACF de 11 rezagos (que en Word necesitó una tabla transpuesta para no verse cortada) se resolvió más simple en LaTeX con el entorno `table*` (que ocupa las dos columnas), sin perder precisión ni necesitar reformatear.
+
+**Hallazgo al revisar las carpetas antes de limpiar los archivos auxiliares de LaTeX**: en ambas carpetas, el `.docx` largo (no-IEEE) ya no está — en su lugar hay un `.odt` con el mismo nombre base, con fecha anterior a esta sesión (22:31 para Yule-Walker). Todo indica que el usuario abrió esos `.docx` en LibreOffice Writer (instalado en esta misma sesión para verificar los informes) y los guardó, quedando convertidos a ODT. No se tocaron esos archivos ni se intentó "recuperar" el `.docx` — se le avisó al usuario para que decida.
+
+Actualizado: [conceptos/ecuaciones-yule-walker.md](conceptos/ecuaciones-yule-walker.md) (nueva sección "Versión en LaTeX real" + nota del `.odt`), [conceptos/sistemas-lti-discretos.md](conceptos/sistemas-lti-discretos.md) (misma estructura).

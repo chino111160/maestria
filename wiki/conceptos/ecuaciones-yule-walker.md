@@ -142,6 +142,12 @@ Dependencias que no estaban instaladas en el equipo y se instalaron con permiso 
 
 **Actualizado (2026-09-22, mismo día)**: el usuario dio su nombre completo y correo institucional — **Efraín Adolfo Alvarado Plasencia**, `efrain.alvarado@ucuenca.edu.ec` — se corrigió la portada (antes solo "Efraín Alvarado", sin correo) y se regeneró/verificó de nuevo. Mismo dato aplicado también al informe IEEE del Assignment no. 1 (ver [[sistemas-lti-discretos]]).
 
+### Versión en LaTeX real (mismo día)
+
+`Practicas/Actividad 1 Yule Walker/Informe_Actividad1_YuleWalker.tex` (clase `IEEEtran`, compilado con MiKTeX/`pdflatex` a `Informe_Actividad1_YuleWalker.pdf`, 4 páginas). A diferencia de las versiones `.docx` (donde las fórmulas son texto en cursiva aproximado, sin tipografía matemática real), aquí las ecuaciones usan `amsmath` con numeración automática y referencias cruzadas (`\eqref`), y la tabla de ACF de 11 rezagos se resolvió con el entorno `table*` (span de las dos columnas) en vez de la tabla transpuesta que hizo falta en Word — más simple y sin perder precisión. Compilado limpio en la segunda pasada (sin warnings de overfull/underfull).
+
+**Nota sobre el `.docx` original**: al momento de escribir esto, `Informe_Actividad1_YuleWalker.docx` (la versión larga no-IEEE) ya no está en la carpeta — apareció `Informe_Actividad1_YuleWalker.odt` en su lugar (fecha 22:31, antes de la sesión de LaTeX). Parece que el usuario lo abrió y guardó en LibreOffice Writer, que lo convirtió a ODT. No se tocó ese archivo; el usuario decide si lo recupera desde el `.tex`/`.pdf` o restaura el `.docx` por su cuenta.
+
 ## Fuentes
 
 - [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 3–8)
