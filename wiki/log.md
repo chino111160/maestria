@@ -465,3 +465,13 @@ El usuario pidió el informe de este assignment también. Se generó `Informe_As
 **Corrección de estilo tras la primera revisión visual** (no un bug de renderizado, sino una elección de notación pobre): varias fórmulas usaban sintaxis tipo LaTeX cruda copiada mentalmente del enunciado (`Σ_{k=0}^{N}`, `e^{jω}`), que Word muestra tal cual como texto con llaves y guiones bajos — se ve como código, no como una fórmula tipeada. Se reescribieron todas: sumatorias sin límites explícitos en el símbolo (el rango se describe en la prosa o entre paréntesis junto al símbolo, p. ej. "Σ(zₜ-z̄)(zₜ₊ₖ-z̄)  (t=1,…,N-k)"), y exponentes entre paréntesis en vez de llaves (`e^(jω)` en vez de `e^{jω}`) — mismo criterio de notación ya usado en el informe de Yule-Walker, aplicado esta vez de forma sistemática con un `sed` sobre el script antes de la corrida final.
 
 Actualizado: [conceptos/sistemas-lti-discretos.md](conceptos/sistemas-lti-discretos.md) (nueva sección "Informe entregable"), [estudio/pendientes.md](estudio/pendientes.md) (menciona el informe).
+
+## [2026-09-22] ingest | Versión IEEE del Assignment no. 1 + corrección de datos de autor en ambos informes IEEE
+
+El usuario pidió la versión IEEE del informe del Assignment no. 1 y, en el mismo mensaje, dio su nombre completo y correo institucional (Efraín Adolfo Alvarado Plasencia, `efrain.alvarado@ucuenca.edu.ec`) — hasta ahora la portada de los informes solo tenía "Efraín Alvarado" sin correo.
+
+Se generó `Informe_Assignment1_LTI_IEEE.docx` (4 páginas, doble columna) reutilizando las funciones auxiliares del script IEEE de Yule-Walker, esta vez escribiendo las fórmulas con paréntesis desde el inicio (sin necesitar el paso de corrección de notación de la versión Word). Verificado visualmente página por página, sin bugs nuevos.
+
+Se aprovechó para corregir la portada de **ambos** informes IEEE (este y el de Yule-Walker) con el nombre completo y el correo, regenerando y reverificando la portada del de Yule-Walker (`Informe_Actividad1_YuleWalker_IEEE.docx`) antes de reenviarlo.
+
+Actualizado: [conceptos/sistemas-lti-discretos.md](conceptos/sistemas-lti-discretos.md) (nueva subsección "Versión en formato IEEE"), [conceptos/ecuaciones-yule-walker.md](conceptos/ecuaciones-yule-walker.md) (nota de corrección de autor), [estudio/pendientes.md](estudio/pendientes.md) (menciona ambos informes del Assignment no. 1).

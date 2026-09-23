@@ -140,6 +140,8 @@ Dependencias que no estaban instaladas en el equipo y se instalaron con permiso 
 
 `Practicas/Actividad 1 Yule Walker/Informe_Actividad1_YuleWalker_IEEE.docx` (4 páginas, doble columna, Times New Roman 10pt) — mismo contenido reestructurado al formato estándar de paper IEEE (Resumen/Índice de Términos, secciones numeradas I-V con subsecciones A-K en el marco teórico, tablas "TABLE n" con título arriba, figuras "Fig. n" con caption abajo, referencias numeradas `[n]` con sangría francesa). Motivo: varios entregables APE del programa (M7, M8) piden explícitamente "formato IEEE doble columna" — es el estándar de facto de la maestría. Reutiliza las mismas 6 figuras (a ancho de columna, ~3.5in) y las mismas tablas — la de ACF (12 columnas) tuvo el mismo problema de valores cortados que en la versión Word por el espacio aún más angosto de una columna IEEE, resuelto con la misma tabla transpuesta.
 
+**Actualizado (2026-09-22, mismo día)**: el usuario dio su nombre completo y correo institucional — **Efraín Adolfo Alvarado Plasencia**, `efrain.alvarado@ucuenca.edu.ec` — se corrigió la portada (antes solo "Efraín Alvarado", sin correo) y se regeneró/verificó de nuevo. Mismo dato aplicado también al informe IEEE del Assignment no. 1 (ver [[sistemas-lti-discretos]]).
+
 ## Fuentes
 
 - [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 3–8)

@@ -73,6 +73,10 @@ Esta es exactamente la forma que toman los modelos ARX/ARMAX/etc. de [[modelos-l
 
 Corrección de estilo aplicada tras la primera revisión visual: las fórmulas usaban notación tipo LaTeX cruda (`Σ_{k=0}^{N}`, `e^{jω}`) que se veía como código en vez de una fórmula tipeada; se reescribieron con Σ sin límites explícitos (rango descrito en el texto) y exponentes entre paréntesis (`e^(jω)`), mismo criterio ya usado en el informe de Yule-Walker.
 
+### Versión en formato IEEE (mismo día)
+
+`Practicas/Assignment no. 1/Informe_Assignment1_LTI_IEEE.docx` (4 páginas, doble columna) — mismo contenido reestructurado al formato IEEE, con datos de autor completos: **Efraín Adolfo Alvarado Plasencia**, `efrain.alvarado@ucuenca.edu.ec`. Escrito con la notación entre paréntesis desde el inicio (sin el paso de corrección de la versión Word), reutilizando las funciones auxiliares ya depuradas del informe IEEE de Yule-Walker.
+
 ## Fuentes
 
 - [`M7_Modelado e identificacion/02_LTI_systems.pdf`](<../../M7_Modelado e identificacion/02_LTI_systems.pdf>) (slides 1–37)
