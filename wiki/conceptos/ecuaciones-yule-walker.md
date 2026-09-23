@@ -3,8 +3,8 @@ tipo: concepto
 modulo: [M7]
 tags: [yule-walker, procesos-ar, estimacion-de-parametros]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
-fuentes: 1
+fecha_actualizacion: 2026-09-22
+fuentes: 2
 estado: activo
 ---
 
@@ -42,12 +42,13 @@ p(f) = σ²_a / |1 - φ1·e^{-i2πf} - ... - φp·e^{-i2πpf}|²,   0 ≤ f ≤ 
 - **`yuleWalker_fo.m`**: simula dos procesos AR(1) sintéticos — uno de "baja frecuencia" (`φ=0.8`) y otro de "alta frecuencia" (`φ=-0.8`) — estima `φ` vía Yule-Walker de orden 1 a partir de la ACF, reconstruye la serie y compara.
 - **`yuleWalker_so.m`**: generaliza a orden `n` arbitrario (pide `n` al usuario), simula un AR(2) verdadero (`φ1=0.75, φ2=-0.5`), resuelve el sistema Yule-Walker por inversión de matriz, calcula el error cuadrático medio entre la serie real y la sintetizada, y grafica el diagnóstico normal de residuos (`normplot`).
 
-Nota: la **Activity no. 1** de `03_parametricModeling.pdf` pide explícitamente usar el archivo `ar.txt` (presente en la misma carpeta) en vez de datos sintéticos — los scripts actuales generan sus propios datos con `randn`, así que **queda pendiente re-ejecutar el método sobre `ar.txt` real** para completar formalmente la actividad tal como se pidió. Ver [estudio/pendientes.md](../estudio/pendientes.md).
+**Activity no. 1 resuelta (2026-09-22)**: `Practicas/Actividad 1 Yule Walker/actividad1_yulewalker.m` (probado contra el `ar.txt` real) y `actividad1_yulewalker.jl` (equivalente en Julia, sin ejecutar). Añade selección de orden `p` por PACF vía recursión de Levinson-Durbin (banda de confianza 95%, ±1.96/√N) en vez de asumir un orden fijo — la slide no especifica `p`. Sobre `ar.txt` (N=100): selecciona `p=2`, `φ=[0.898,-0.614]` (estacionario, raíces complejas con |raíz|≈1.28>1), `σ²_a≈0.00915`. Implementa las 5 partes de la actividad: estimación, varianza/espectro teóricos del modelo, síntesis con condiciones iniciales iguales/distintas, análisis del error (estadística descriptiva/ACF/espectro), y barrido de horizontes N=5,10,15.
 
 ## Fuentes
 
 - [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 3–8)
 - [`M7_Modelado e identificacion/choi3 simulaciones/yuleWalker_fo.m`](<../../M7_Modelado e identificacion/choi3 simulaciones/yuleWalker_fo.m>), [`yuleWalker_so.m`](<../../M7_Modelado e identificacion/choi3 simulaciones/yuleWalker_so.m>)
+- [`M7_Modelado e identificacion/Practicas/Actividad 1 Yule Walker/actividad1_yulewalker.m`](<../../M7_Modelado e identificacion/Practicas/Actividad 1 Yule Walker/actividad1_yulewalker.m>), [`actividad1_yulewalker.jl`](<../../M7_Modelado e identificacion/Practicas/Actividad 1 Yule Walker/actividad1_yulewalker.jl>)
 
 ## Ver también
 
