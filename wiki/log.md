@@ -421,3 +421,9 @@ El usuario pidió terminar de redactar el resto de la actividad (ya se había he
 Se redactaron los puntos 1 (estimación AR(p) + verificación de estacionariedad por raíces complejas), 2 (varianza y espectro del modelo, con la coincidencia numérica entre el ángulo de las raíces y la frecuencia del pico espectral como chequeo de consistencia), 3 (síntesis con dos condiciones iniciales, descripción cualitativa de las Figuras 3) y 5 (tabla de MSE por horizonte en MATLAB y Julia, con la misma explicación de no-monotonicidad ya dada para el punto 4). Reestructurada la página en `## Resultados de la Activity no. 1, por punto` con subsecciones `### 1`–`### 5` (el punto 4 se re-anidó de `##` a `###` para mantener jerarquía consistente, y sus sub-secciones de `###` a `####`).
 
 Actualizado: [conceptos/ecuaciones-yule-walker.md](conceptos/ecuaciones-yule-walker.md) — página ahora cubre los 5 puntos de la actividad con valores numéricos exactos y verificados en ambos lenguajes.
+
+## [2026-09-22] lint | Activity no. 1 de M7 marcada completa en pendientes.md
+
+Con los 5 puntos ya redactados y documentados, se actualizó la fila de `estudio/pendientes.md` de "resuelto (falta revisar p y redactar informe)" a "completa" — el texto del informe ya está escrito y solo falta que el usuario lo pegue en su entrega y confirme el orden p=2.
+
+Actualizado: [estudio/pendientes.md](estudio/pendientes.md).
