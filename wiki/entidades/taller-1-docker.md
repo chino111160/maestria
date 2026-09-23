@@ -53,7 +53,7 @@ Fallos típicos que documenta la guía: `exec format error` en imágenes solo am
 
 Hecho en `~/taller1-compose` (WSL) y copiado a [`M8_Informatica Industrial/Taller1_entrega/`](<../../M8_Informatica Industrial/Taller1_entrega/>):
 
-- **Imagen** `ubuntu_ot:v1`: 120 MB en disco (30.4 MB de contenido), capas `ubuntu:24.04` (87.6 MB) + `RUN apt-get` (2.45 MB) + `WORKDIR` + `CMD`. **Falta `docker push`**: requiere `docker login` con la cuenta del usuario.
+- **Imagen** `ubuntu_ot:v1`: 120 MB en disco (30.4 MB de contenido), capas `ubuntu:24.04` (87.6 MB) + `RUN apt-get` (2.45 MB) + `WORKDIR` + `CMD`. **Publicada (23-sep)** como [`chino111160/ubuntu_ot:v1`](https://hub.docker.com/r/chino111160/ubuntu_ot) (repo público, digest `sha256:1dbe389e…`); verificada borrando la copia local y bajándola de Hub.
 - **Ejercicio 1**: ub1–ub5 en `172.18.0.2–.6`, `ping ub5` con 0 % de pérdida (por nombre y por IP). **Reto A**: al sacar ub5 de la red, el ping por nombre falla con `No address associated with hostname`; el DNS interno ya no tiene el nombre. **Reto B**: `ubX` en la bridge por defecto (`172.17.0.2`) no se resuelve por nombre, y por IP da **100 % de pérdida**; las redes bridge distintas están aisladas entre sí, no solo sin DNS.
 - **Ejercicio 2/3**: `bitacora.sh` genera 00–08 + `99_sesion.log`; `T1_evidencias.tgz` pesa 7.4 KB.
   - **Hallazgo**: con `command: sleep infinity`, tal cual la diapositiva, `07_compose.log` queda **vacío**, porque `sleep` no escribe nada en stdout y `docker compose logs` solo ve stdout/stderr (la lección de la diapositiva 20). Se cambió el comando a `bash -c 'echo "nodo $(hostname) listo en red_ot"; exec sleep infinity'` para que el log tenga marcas de tiempo, como pide la diapositiva 22.

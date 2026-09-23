@@ -496,3 +496,7 @@ El usuario pidió revisar Docker y WSL. Se encontró que el entorno del registro
 - Entregables y nota para el profesor en `M8_Informatica Industrial/Taller1_entrega/`. **Falta el `docker push`**, que requiere la cuenta del usuario. No se pudo crear la nota como Claude Doc (se denegó el permiso para escribir en el servicio externo); quedó como `.md` local.
 
 Páginas creadas: [[taller-1-docker]], [[contenedores-docker]]. Actualizadas: [entidades/entorno-ot-lab-docker.md](entidades/entorno-ot-lab-docker.md) (reescrita con el estado actual y la historia), [entidades/banco-de-control-ot-lab.md](entidades/banco-de-control-ot-lab.md) (Conpot simula un S7-200, no un S7-300), [modulos/m8-informatica-industrial.md](modulos/m8-informatica-industrial.md), [index.md](index.md), [estudio/pendientes.md](estudio/pendientes.md).
+
+## [2026-09-23] ingest | Taller 1 de M8: imagen publicada en Docker Hub
+
+`docker push` de `chino111160/ubuntu_ot:v1` (ya había sesión iniciada en Docker Desktop). Se verificó borrando la etiqueta local y volviéndola a bajar de Hub; el repositorio es público. Se agregó `04_push.log` a las evidencias y se re-empaquetó `T1_evidencias.tgz` (también copiado a `Taller1_entrega/`). Actualizado: [[taller-1-docker]], [index.md](index.md), [estudio/pendientes.md](estudio/pendientes.md).
