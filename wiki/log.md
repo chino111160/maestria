@@ -445,3 +445,15 @@ El usuario pidió el mismo informe también en formato IEEE. Se generó `Informe
 Se reutilizó el patrón de verificación visual (build → PDF con LibreOffice → JPEG por página → revisión) y **reapareció el mismo bug de la tabla ACF** (12 columnas) que en la versión Word — la columna IEEE es aún más angosta (~3.5in) así que el problema era peor. Se resolvió con la misma solución (tabla transpuesta, rezago por fila) ya usada antes, reutilizada tal cual.
 
 Actualizado: [conceptos/ecuaciones-yule-walker.md](conceptos/ecuaciones-yule-walker.md) (nueva subsección "Versión en formato IEEE"), [estudio/pendientes.md](estudio/pendientes.md) (menciona ambas versiones).
+
+## [2026-09-22] ingest | Assignment no. 1 de `02_LTI_systems.pdf` resuelto (MATLAB + Julia)
+
+El usuario mostró las 3 slides del Assignment no. 1 (9 problemas: autocorrelación manual, simulación AR(2), propiedades de sistemas, convolución/respuesta al escalón, LCCDE, periodicidad, respuesta en frecuencia, transformadas de Fourier de dos ventanas) y pidió resolverlo en MATLAB y Julia, en `Practicas/Assignment no. 1/{matlab,julia}/`.
+
+Se escribieron `assignment1.m` y `assignment1.jl`, cubriendo los 9 problemas en orden: los numéricos (1,2,4,5,7,8,9) con simulación/cálculo directo más verificación cerrada-vs-numérica donde aplica; los puramente analíticos (3, 6) resueltos en `disp`/`println` con la justificación completa. **Discrepancia detectada en el enunciado del problema 2**: pide simular N=300 en (a) pero comparar contra N=200 en (b) sin haberlo generado — se generaron N=70, N=200 y N=300 para que la comparación tenga sentido tal como está escrita.
+
+**2 bugs reales encontrados y corregidos durante el desarrollo/verificación en MATLAB** (antes de tocar Julia): (1) dos funciones locales (`simulateAR2`, `acfEst`) quedaron definidas en medio del script, violando la regla de MATLAB de que las funciones locales de un script deben ir todas al final — se movieron a la sección de funciones auxiliares; (2) en el problema 9, la función anónima `Rfun = @(w) arrayfun(@(wi) evalR(wi,M9), w9freq)` capturaba `w9freq` del scope exterior en vez de usar su propio parámetro `w` — dio una diferencia de 5.0 respecto al cálculo directo (en vez de ~1e-15) hasta corregirla a `arrayfun(@(wi) evalR(wi,M9), w)`. La traducción a Julia corrió sin errores a la primera (reutilizando el entorno de paquetes ya instalado en `Actividad 1 Yule Walker/julia/` vía `--project=`), con el mismo patrón de verificación numérica dando ~1e-15 en todos los problemas.
+
+Ambos scripts probados de punta a punta (`matlab -batch` y `julia --project=`), 11 figuras generadas y revisadas visualmente por lenguaje (PACF/dispersión de P1, ACF de P2, propiedades P3 solo texto, escalón P4, LCCDE P5, periodicidad P6, respuesta en frecuencia P7, ventanas P8-P9).
+
+Actualizado: [conceptos/sistemas-lti-discretos.md](conceptos/sistemas-lti-discretos.md) (nueva sección "Assignment no. 1 resuelto" con resumen de las 9 respuestas), [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md) (nueva entrada de trabajo derivado), [estudio/pendientes.md](estudio/pendientes.md) (Assignment no. 1 → resuelto).
