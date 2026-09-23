@@ -500,3 +500,7 @@ Páginas creadas: [[taller-1-docker]], [[contenedores-docker]]. Actualizadas: [e
 ## [2026-09-23] ingest | Taller 1 de M8: imagen publicada en Docker Hub
 
 `docker push` de `chino111160/ubuntu_ot:v1` (ya había sesión iniciada en Docker Desktop). Se verificó borrando la etiqueta local y volviéndola a bajar de Hub; el repositorio es público. Se agregó `04_push.log` a las evidencias y se re-empaquetó `T1_evidencias.tgz` (también copiado a `Taller1_entrega/`). Actualizado: [[taller-1-docker]], [index.md](index.md), [estudio/pendientes.md](estudio/pendientes.md).
+
+## [2026-09-23] ingest | Taller 1 de M8: ingreso a Ignition y capturas
+
+Ingreso a Ignition automatizado con Playwright (contenedor `mcr.microsoft.com/playwright/python` en la red `ot-lab_ot-lab`). Tres ajustes hasta que funcionó: Ignition nunca queda con la red inactiva (conexiones abiertas), así que hubo que esperar a `load`; el "Log In" de la cabecera es un enlace, no un botón; y el login es de dos pasos, además de que un patrón `log ?in` coincidió con "EXIT LOGIN". Resultado: sesión `admin` en Ignition standard 8.3.9, gateway vacío. En esta versión **no aparece el diálogo de Quick Start** que describe la diapositiva 32. Capturas reales de Windows Terminal hechas con `PrintWindow`, porque las ventanas lanzadas desde segundo plano abren minimizadas. Entregable del Taller 1 completo, solo falta subirlo. Actualizado: [[taller-1-docker]], [estudio/pendientes.md](estudio/pendientes.md).

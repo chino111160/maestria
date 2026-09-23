@@ -59,6 +59,8 @@ Hecho en `~/taller1-compose` (WSL) y copiado a [`M8_Informatica Industrial/Talle
   - **Hallazgo**: con `command: sleep infinity`, tal cual la diapositiva, `07_compose.log` queda **vacío**, porque `sleep` no escribe nada en stdout y `docker compose logs` solo ve stdout/stderr (la lección de la diapositiva 20). Se cambió el comando a `bash -c 'echo "nodo $(hostname) listo en red_ot"; exec sleep infinity'` para que el log tenga marcas de tiempo, como pide la diapositiva 22.
 - **Diferencia con Docker 29**: `docker inspect -f '{{.NetworkSettings.IPAddress}}'` ya no existe para contenedores en la bridge por defecto; hay que usar `.NetworkSettings.Networks.bridge.IPAddress`.
 - **ot-lab**: 9/9 en *Up* y 4/4 comprobaciones superadas, además del pub/sub MQTT y las webs con HTTP 200. Ver [[entorno-ot-lab-docker]] para los 3 arreglos del compose.
+- **Ingreso a Ignition** (quinta comprobación): automatizado con Playwright desde un contenedor en la red `ot-lab_ot-lab`. El login de Ignition 8.3 tiene dos pasos (usuario → *Continue* → contraseña). Entró como `admin` a un gateway vacío. **En 8.3.9 no apareció el diálogo de *Quick Start***, así que no hubo que rechazarlo: el gateway ya está "from scratch".
+- **Capturas**: `Taller1_entrega/capturas/` tiene capturas reales de ventanas de Windows Terminal (`docker compose ps` y `./verificar.sh`) y la del gateway de Ignition con la sesión iniciada.
 
 ## Conexión con IA + automatización / tesis
 
