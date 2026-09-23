@@ -3,8 +3,8 @@ tipo: entidad
 modulo: [M8]
 tags: [hardware, plc, docker, ot-lab]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
-fuentes: 1
+fecha_actualizacion: 2026-09-23
+fuentes: 2
 estado: activo
 ---
 
@@ -37,18 +37,19 @@ Réplica en contenedores de una planta completa, idéntica en macOS/Windows/Linu
 | OpenPLC | S3, S10, L7 | PLC virtual IEC 61131-3 (maestro y esclavo Modbus) |
 | Ignition | S3, L2 | SCADA comercial real (Inductive Automation) sobre Modbus TCP/OPC UA/MQTT |
 | FUXA | — | SCADA open source, contraste con Ignition |
-| Conpot | S15, U6 | Honeypot ICS — simula S7-300 (S7comm, Modbus, SNMP, HTTP) para el taller de seguridad |
+| Conpot | S15, U6 | Honeypot ICS: la plantilla `default` se presenta como un Siemens S7-200 (S7comm, Modbus, SNMP, HTTP, BACnet, IPMI, FTP, TFTP) para el taller de seguridad |
 | Mosquitto | D6 | Broker MQTT |
 | Node-RED | D6 | Flujo/orquestación, simula el nivel MES |
 
 ## Entorno de desarrollo verificado en este equipo
 
-Ver [[entorno-ot-lab-docker]] para el registro completo de instalación (WSL2 + Docker Desktop + Ubuntu 22.04), problemas encontrados y resueltos, y hábitos de trabajo recomendados para el semestre.
+Ver [[entorno-ot-lab-docker]] para el registro completo de instalación (WSL2 + Docker Desktop + Ubuntu 26.04 desde la reinstalación del 23-sep-2026), los problemas encontrados y resueltos, y los hábitos de trabajo para el semestre. La tabla de los 9 servicios con IPs y puertos, y las 4 comprobaciones, están en [[taller-1-docker]].
 
 ## Fuentes
 
 - `Clase 1 - Redes industriales e Industria 4.0.pdf`, `Clase 2 - Piramide CIM...pdf`
+- `Taller1_Docker_otlab_INI.pdf` (cap. 4 de la guía de ot-lab)
 
 ## Ver también
 
-[[redes-industriales-fundamentos]], [[piramide-cim-y-modelo-purdue]], [[entorno-ot-lab-docker]], [[pablo-barbecho]]
+[[redes-industriales-fundamentos]], [[piramide-cim-y-modelo-purdue]], [[entorno-ot-lab-docker]], [[taller-1-docker]], [[contenedores-docker]], [[pablo-barbecho]]

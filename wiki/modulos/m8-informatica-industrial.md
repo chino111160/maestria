@@ -3,8 +3,8 @@ tipo: modulo
 modulo: [M8]
 tags: [redes-industriales, industria-4.0, docker, scada]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-22
-fuentes: 4
+fecha_actualizacion: 2026-09-23
+fuentes: 5
 estado: activo
 ---
 
@@ -21,17 +21,20 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 - [x] `docker/Instalacion Docker y WSL2 - OT-Lab (registro).docx` (2026-09-16) — registro propio de instalación del entorno OT-Lab (WSL2+Docker+Ubuntu), 100% operativo, con 2 problemas reales resueltos. Ver [[entorno-ot-lab-docker]].
 - [x] `formato_horario_profesores Pablo Barbecho-signed.pdf` (2026-09-22) — **horario oficial de clases** de M8 (no es solo "horario del profesor" como se había catalogado antes — corregido). Firmado electrónicamente el 22-jul-2025 por Fabián Astudillo Salinas, PhD., director de la maestría (mismo firmante que el horario de [[../modulos/m7-modelado-identificacion|M7]] — ver [[../entidades/fabian-astudillo-salinas]]). 15 sesiones del 9-sep al 25-nov-2026 (miércoles 18h00–21h00, salvo 3 sábados 08h00–12h00), 49 horas totales. Cruzado con la hoja de ruta de [[../entidades/pablo-barbecho]] (16 sesiones numeradas S1-S16): S1 = 9-sep, **S2 = 16-sep** — es decir que **"cierra U1: prueba + informe L1" (fila S2 de la hoja de ruta) cayó el 16-sep-2026, antes de hoy** — ver nota urgente en [estudio/pendientes.md](../estudio/pendientes.md). Mapeo de S3 en adelante no confirmado (el calendario tiene 15 fechas para 16 sesiones, posible que alguna S no tenga clase presencial propia).
 
+- [x] `Taller1_Docker_otlab_INI.pdf` (2026-09-23, 35 diapositivas) — **Taller 1: gestión y despliegue de contenedores Docker** (17 y 21-sep). Cubre conceptos, Dockerfile, volúmenes, redes, Compose, bitácora de evidencias y el cap. 4 de la guía (instalación de ot-lab: 9 servicios y 4 comprobaciones). Se resolvió completo en la misma sesión, salvo el `docker push`; entregables en [`Taller1_entrega/`](<../../M8_Informatica Industrial/Taller1_entrega/>). Ver [[taller-1-docker]], [[contenedores-docker]].
+
 ## Fuentes de referencia (no ingeridas en detalle)
 
 - `docker/Docker y WSL2 para el OT-Lab.html` (+ `_files/`) — guardado roto de un Artifact (sin contenido real); el registro real está en el `.docx` ya ingerido.
+- `taller 1 Gestion de contenedores de docker.pdf` — mismo Taller 1 (mismo título interno, 35 págs.) sin capa de texto; se usó la versión `_INI` de arriba.
 
 ## Conceptos generados
 
-[[redes-industriales-fundamentos]], [[industria-4-0]], [[piramide-cim-y-modelo-purdue]], [[redes-de-control-vs-redes-de-datos]]
+[[redes-industriales-fundamentos]], [[industria-4-0]], [[piramide-cim-y-modelo-purdue]], [[redes-de-control-vs-redes-de-datos]], [[contenedores-docker]]
 
 ## Entidades relacionadas
 
-[[pablo-barbecho]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]]
+[[pablo-barbecho]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]], [[taller-1-docker]]
 
 ## Conexión con tesis / enfoque IA+automatización
 

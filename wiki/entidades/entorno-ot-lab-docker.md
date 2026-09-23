@@ -3,51 +3,73 @@ tipo: entidad
 modulo: [M8]
 tags: [docker, wsl2, instalacion, ot-lab]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
-fuentes: 1
+fecha_actualizacion: 2026-09-23
+fuentes: 2
 estado: activo
 ---
 
 # Registro de instalación: Docker + WSL2 para el OT-Lab
 
-Documento propio del usuario (9 de septiembre de 2026, equipo ASUS Vivobook, Windows 11 build 26200), registrando la puesta a punto completa del entorno usado por [[banco-de-control-ot-lab|el laboratorio OT en Docker]] de M8. **Estado final: 100% operativo** — Ubuntu-22.04 + Docker Desktop + Mosquitto + Node-RED, verificado en vivo.
+Registro de cómo quedó armado, en el equipo del usuario (ASUS Vivobook, i7-13700H, Windows 11 build 26200), el entorno de [[banco-de-control-ot-lab|el laboratorio OT en Docker]] de M8. **Estado al 23-sep-2026: los 9 servicios de ot-lab en *Up* y las 4 comprobaciones del Taller 1 superadas** (ver [[taller-1-docker]]).
 
-## Qué se instaló
+## Estado actual (23-sep-2026)
 
-1. Verificación de requisitos (build Windows, RAM, virtualización VT-x) — todos OK sin tocar BIOS.
-2. WSL2 + Ubuntu-22.04 (usuario `chino`).
-3. Docker Desktop (con "Use WSL2 instead of Hyper-V").
-4. Integración WSL↔Docker (Settings → Resources → WSL Integration).
-5. Verificación con `hello-world`.
-6. Primer stack real del ot-lab: **Mosquitto** (MQTT, puerto 1883) + **Node-RED** (puerto 1880) vía `docker-compose.yml`, con publicación/suscripción MQTT probada de extremo a extremo.
+| Pieza | Valor |
+|---|---|
+| WSL | 2.7.14, kernel 6.18; distro **Ubuntu 26.04.1 LTS** (usuario `chino111160`), marcada como predeterminada |
+| Docker Desktop | 29.8.0, instalado por usuario en `%LOCALAPPDATA%\Programs\DockerDesktop\` (no en `Program Files`) |
+| Integración WSL | Activada para Ubuntu en `%APPDATA%\Docker\settings-store.json` (`IntegratedWslDistros: ["Ubuntu"]`); respaldo en `settings-store.json.bak` |
+| ot-lab | `~/ot-lab` dentro de Ubuntu, commit `5d225b1` (7-sep-2026), levantado con `docker-compose.windows.yml` + 2 arreglos locales (abajo) |
+| Taller 1 | `~/taller1-compose` (Dockerfile, compose.yaml, bitacora.sh); copia de entrega en [`M8_Informatica Industrial/Taller1_entrega/`](<../../M8_Informatica Industrial/Taller1_entrega/>) |
 
-## Dos problemas reales resueltos
+## Reinstalación del 23-sep-2026
 
-1. **Node-RED no arrancaba (`EACCES: permission denied`)** — Docker creó el volumen `./nodered-data` como propietario `root:root`, pero Node-RED corre como UID 1000 dentro del contenedor sin permiso de escritura. Solución: `chown -R 1000:1000` sobre la carpeta montada. Anotado como "primer sospechoso" para cualquier `EACCES` futuro con volúmenes.
-2. **Docker dejó de responder en Ubuntu tras aplicar `.wslconfig`** — `wsl --shutdown` también apaga la distro interna `docker-desktop`, que tarda 1-2 min en reconectar. No hay pérdida de configuración, solo hay que esperar.
+El entorno del registro original (9-sep, Ubuntu 22.04, usuario `chino`, ver abajo) **ya no existía**: WSL no tenía ninguna distro, y los componentes *Plataforma de máquina virtual* y *Subsistema de Windows para Linux* estaban deshabilitados. Docker Desktop respondía con error 500 porque el motor no podía arrancar. No se averiguó la causa (¿restablecimiento de Windows o actualización?). Pasos que lo resolvieron:
 
-## Ajuste de recursos
+1. `wsl --install --no-distribution` como administrador y reinicio. La virtualización ya estaba activa en la BIOS (VT-x/SLAT), así que no hubo que tocarla.
+2. **Después del reinicio Docker Desktop no arranca solo**: los errores `dockerDesktopLinuxEngine: The system cannot find the file specified` solo significaban que la app estaba cerrada.
+3. `wsl --install -d Ubuntu` (interactivo: crear usuario y contraseña).
+4. **Docker no aparecía dentro de Ubuntu** (`The command 'docker' could not be found in this WSL 2 distro`). Con solo cambiar la distro predeterminada no bastó; hubo que activar la integración en `settings-store.json` y reiniciar Docker Desktop.
 
-`.wslconfig`: `memory=8GB, processors=4, swap=4GB` (ajustado proporcionalmente para un equipo de 15.6GB/20 núcleos, frente al `4GB` que sugiere la guía base del curso para equipos de 8GB).
+## Problemas del compose de ot-lab (resueltos en la copia local)
 
-## Extensiones de VS Code
+1. **Puerto 50000 reservado por Windows.** `netsh interface ipv4 show excludedportrange protocol=tcp` muestra el rango 50000–50059 reservado por Hyper-V/WSL. Se cambió el mapeo de OPC PLC a `"4850:50000"` (en UaExpert: `opc.tcp://localhost:4850`). La guía ya preveía este caso.
+2. **Los puertos de Conpot no apuntaban a nada** (error del repositorio, presente en los 3 compose). Se publicaban `502/102/80/161`, pero `docker logs conpot` muestra que escucha en **5020 (Modbus), 10201 (S7comm), 8800 (HTTP) y 16100 (SNMP)**. Corregido a `"10502:5020", "10102:10201", "10080:8800", "10161:16100/udp"`. Ahora `localhost:10080` muestra la web falsa del S7-200.
+3. **La red se llama `ot-lab_ot-lab`, no `ot-lab`.** Compose antepone el nombre del proyecto, así que los `docker run --network ot-lab` de la diapositiva 31 y de `docs/guia-lab-redes-industriales.md` fallan con `network ot-lab not found`. Mientras el repositorio no fije `name: ot-lab` en la red, hay que usar `--network ot-lab_ot-lab`.
 
-WSL (`ms-vscode-remote.remote-wsl`), Docker (`ms-azuretools.vscode-docker`), Dev Containers (`ms-vscode-remote.remote-containers`, uso futuro opcional).
+Los puntos 2 y 3 se documentaron en una nota para el profesor (`Taller1_entrega/Nota_ot-lab_para_profesor.md`), acompañada del diff `ot-lab_cambios_windows.diff`.
 
-## Tres hábitos para el semestre
+## Operación diaria
 
-1. **Trabajar siempre dentro de Linux** (`~/ot-lab` en Ubuntu), nunca en `/mnt/c/Users/...` — cruzar el límite Windows↔WSL es más lento y da problemas de permisos.
-2. **Apagar lo que no se usa**: `docker compose down` al terminar, `wsl --shutdown` si se usa batería.
-3. **Cuatro comandos bastan** para el 90% de las prácticas: `docker ps`, `docker logs -f`, `docker exec -it ... bash`, `docker compose up -d`/`down`.
+```bash
+wsl                       # entra directo a Ubuntu
+cd ~/ot-lab
+docker compose -f docker-compose.windows.yml stop    # al terminar
+docker compose -f docker-compose.windows.yml start   # al retomar
+./verificar.sh            # las 4 comprobaciones + MQTT + webs (script propio)
+```
 
-Cuando el profesor publique el `docker-compose.yml` completo del `ot-lab`, los diez servicios de la sesión S1 (OpenPLC, Ignition, FUXA, Node-RED, Mosquitto, modbus-sim, Conpot, herramientas de captura) quedarán operativos con un solo `docker compose up -d`.
+**Nunca `down -v`**: borra los volúmenes con nombre (`ignition-data`, `fuxa-data`, `nodered-data`) y con ellos el gateway de Ignition y los flujos de Node-RED. Docker Desktop hay que abrirlo antes de usar `docker`, salvo que se active *Start Docker Desktop when you sign in*.
+
+## Registro original (9-sep-2026, documento del usuario)
+
+Primera puesta a punto: WSL2 + Ubuntu-22.04 (usuario `chino`), Docker Desktop con backend WSL2, integración WSL↔Docker, `hello-world`, y un primer stack propio de **Mosquitto (1883) + Node-RED (1880)** con pub/sub MQTT probado de extremo a extremo. Problemas resueltos en esa sesión:
+
+1. **Node-RED con `EACCES: permission denied`.** El bind mount `./nodered-data` quedaba como `root:root`, pero Node-RED corre con UID 1000. Solución: `chown -R 1000:1000`. El compose de Windows de ot-lab evita este problema con volúmenes con nombre.
+2. **Docker deja de responder tras `wsl --shutdown`.** También se apaga la distro `docker-desktop`, que tarda 1-2 min en volver. Solo hay que esperar.
+
+`.wslconfig` usado entonces: `memory=8GB, processors=4, swap=4GB`. No se volvió a verificar en la reinstalación. Extensiones de VS Code: WSL, Docker, Dev Containers.
+
+Hábitos que siguen vigentes: trabajar dentro de Linux (`~/…`, no `/mnt/c/…`); apagar lo que no se usa (`stop`, `wsl --shutdown` con batería); y los comandos básicos `docker ps`, `docker logs -f`, `docker exec -it`, `docker compose up -d`/`stop`.
 
 ## Fuentes
 
-- [`M8_Informatica Industrial/docker/Instalacion Docker y WSL2 - OT-Lab (registro).docx`](<../../M8_Informatica Industrial/docker/Instalacion Docker y WSL2 - OT-Lab (registro).docx>)
+- [`M8_Informatica Industrial/docker/Instalacion Docker y WSL2 - OT-Lab (registro).docx`](<../../M8_Informatica Industrial/docker/Instalacion Docker y WSL2 - OT-Lab (registro).docx>) — registro del 9-sep
+- [`M8_Informatica Industrial/Taller1_Docker_otlab_INI.pdf`](<../../M8_Informatica Industrial/Taller1_Docker_otlab_INI.pdf>) — cap. 4 de la guía (instalación de ot-lab), ver [[taller-1-docker]]
+- Sesión con Claude del 23-sep-2026 (reinstalación y verificación en vivo)
 
-Nota técnica: `docker/Docker y WSL2 para el OT-Lab.html` (y su carpeta `_files/`) es un guardado roto de un Artifact de Claude (shell de la app, sin contenido real) — igual que el `Calendario Modelado e identificación.html` de M7. El contenido real está en el `.docx` de arriba.
+Nota técnica: `docker/Docker y WSL2 para el OT-Lab.html` (y su carpeta `_files/`) es un guardado roto de un Artifact de Claude, sin contenido real.
 
 ## Ver también
 
-[[banco-de-control-ot-lab]], [[pablo-barbecho]]
+[[banco-de-control-ot-lab]], [[taller-1-docker]], [[contenedores-docker]], [[pablo-barbecho]]

@@ -19,7 +19,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [M5 — Redes Complejas](modulos/m5-redes-complejas.md) — BFS/DFS, Dijkstra/Floyd-Warshall, flujo máximo, Louvain, K-means, percolación; proyecto SynchroCity (tesis) y red IEEE 24-bus. **Completo.**
 - [M6 — Diseño Electrónico y Sistemas Embebidos](modulos/m6-diseno-electronico-sistemas-embebidos.md) — Altium, PCB, esquemáticos jerárquicos, sistemas embebidos ESP32. **Completo** (sílabo, Capítulo 1, serie de 8 ejemplos, práctica 1).
 - [M7 — Modelado e Identificación](modulos/m7-modelado-identificacion.md) — sistemas LTI, modelado paramétrico, espacio de estados, filtro de Kalman, observadores, validación de modelos. **Completo: las 7 clases + todos los proyectos aplicados del vault ingeridos.**
-- [M8 — Informática Industrial](modulos/m8-informatica-industrial.md) — redes industriales, Industria 4.0, pirámide CIM/Purdue, control vs. datos, laboratorio OT en Docker. **Completo** (Clase 1, Clase 2, registro de instalación OT-Lab).
+- [M8 — Informática Industrial](modulos/m8-informatica-industrial.md) — redes industriales, Industria 4.0, pirámide CIM/Purdue, control vs. datos, laboratorio OT en Docker. **Completo** (Clase 1, Clase 2, registro de instalación OT-Lab, Taller 1 Docker).
 
 ## Tesis — SynchroCity (sombra digital de tráfico, Cuenca)
 
@@ -53,6 +53,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Industria 4.0 e IIoT](conceptos/industria-4-0.md) — 4 revoluciones, CPS, edge/nube, arquitectura IIoT (M8)
 - [Pirámide CIM y modelo Purdue](conceptos/piramide-cim-y-modelo-purdue.md) — 5 niveles CIM vs. 0-5+IDMZ Purdue, IEC 62443 (M8)
 - [Redes de control vs. redes de datos](conceptos/redes-de-control-vs-redes-de-datos.md) — determinismo, modelos de conexión (M8)
+- [Contenedores Docker](conceptos/contenedores-docker.md) — VM vs. contenedor, imágenes/capas, volúmenes, redes bridge, Compose (M8, 2026-09-23)
 - [Identificación de sistemas](conceptos/identificacion-de-sistemas.md) — proceso de 4 pasos, formulación regresor/parámetros, caja negra vs. gris (M7)
 - [Método de mínimos cuadrados (LS)](conceptos/metodo-minimos-cuadrados.md) — función de costo, ecuaciones normales, ejemplos ARX y calentador (M7)
 - [Identificación gráfica (FOPDT)](conceptos/identificacion-grafica.md) — Ziegler-Nichols, Miller, Analítico; ejemplo de válvula de control (M7)
@@ -95,7 +96,8 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Práctica 1: fuente dual 7805/7812](entidades/practica-1-fuente-dual-7805-7812.md) — tarea real de clase (M6)
 - [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
-- [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado, problemas resueltos (M8)
+- [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado (reinstalado 23-sep, Ubuntu 26.04), 3 arreglos al compose de ot-lab (M8)
+- [Taller 1 — Contenedores Docker y ot-lab](entidades/taller-1-docker.md) — 3 ejercicios + ot-lab con 9 servicios; resuelto salvo `docker push` (M8, 2026-09-23)
 - [Luis Ismael Minchala Ávila](entidades/luis-ismael-minchala.md) — profesor M7, control y energías renovables
 - [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)
