@@ -44,11 +44,41 @@ p(f) = σ²_a / |1 - φ1·e^{-i2πf} - ... - φp·e^{-i2πpf}|²,   0 ≤ f ≤ 
 
 **Activity no. 1 resuelta (2026-09-22)**: `Practicas/Actividad 1 Yule Walker/matlab/actividad1_yulewalker.m` y `julia/actividad1_yulewalker.jl`, **ambos probados contra el `ar.txt` real** (el `.jl` se verificó el mismo día, tras instalar Julia 1.13.0 vía VSCode). Añade selección de orden `p` por PACF vía recursión de Levinson-Durbin (banda de confianza 95%, ±1.96/√N) en vez de asumir un orden fijo — la slide no especifica `p`. Sobre `ar.txt` (N=100): selecciona `p=2`, `φ=[0.898,-0.614]` (estacionario, raíces complejas con |raíz|≈1.28>1), `σ²_a≈0.00915` — **idéntico en ambos lenguajes** (la parte determinística del modelo coincide exactamente; las estadísticas del error y el MSE por horizonte difieren porque cada lenguaje usa su propio generador de números aleatorios para el ruido sintético). Implementa las 5 partes de la actividad: estimación, varianza/espectro teóricos del modelo, síntesis con condiciones iniciales iguales/distintas, análisis del error (estadística descriptiva/ACF/espectro), y barrido de horizontes N=5,10,15. Ver detalle numérico y hallazgos en la sección siguiente.
 
-## Análisis del error de síntesis (punto 4 de la actividad)
+## Resultados de la Activity no. 1, por punto
+
+Valores exactos de la corrida de referencia (MATLAB, `rng(1)`; Julia con `MersenneTwister(1)` donde se indica). N=100 muestras de `ar.txt`.
+
+### 1. Estimación de los parámetros del modelo AR(p)
+
+La actividad no especifica `p`; se eligió por PACF (Levinson-Durbin, banda 95% = ±1.96/√N = ±0.196, **Figura 1**, `01_pacf.png`): la PACF corta abruptamente tras el rezago 2 (rezagos 1 y 2 muy fuera de banda; el resto dentro, salvo un repunte aislado en el rezago 9, esperable por azar). Se elige **p=2**.
+
+Yule-Walker (inversión de la matriz de Toeplitz) da:
+
+```
+φ1 = 0.898208
+φ2 = -0.613929
+```
+
+**Estacionariedad**: raíces de `1 - φ1·x - φ2·x² = 0` = par complejo conjugado `0.7315 ± 1.0458i`, `|raíz| = 1.2763 > 1` (fuera del círculo unitario) → modelo estacionario.
+
+### 2. Varianza y espectro de potencia del modelo
+
+```
+σ²_z (varianza del proceso)         = 0.021272
+σ²_a (varianza del ruido blanco)    = 0.009149
+```
+
+Espectro teórico (**Figura 2**, `02_espectro.png`): un único pico resonante en `f=0.150`, `S_z(0.15)=0.0914` — coherente con el ángulo de las raíces complejas (`atan(1.0458/0.7315)/(2π) ≈ 0.153` ciclos/muestra, prácticamente el mismo lugar del pico).
+
+### 3. Síntesis de la serie con dos condiciones iniciales
+
+Con `φ` y `σ²_a` se generó `ze_t` (N=100) vía la recursión AR(2), partiendo de (i) los 2 primeros valores reales `z_1,z_2`, y (ii) valores aleatorios `~N(0,σ_z)`. **Figura 3** (`03_series_sintetizadas.png`): en ambos casos `ze_t` sigue a `z_t` solo ~10-15 pasos y luego se desacopla (misma dinámica AR(2), ruido blanco independiente) — mismo período de oscilación (~6.7 muestras, coherente con el pico espectral) y amplitud típica, aunque no la misma trayectoria punto a punto. El error de cada caso se analiza en el punto 4.
+
+### 4. Análisis del error de síntesis
 
 **Corrección aplicada (2026-09-22)**: la primera versión de `analyzeError`/`analyze_error` calculaba estadística descriptiva y ACF del error pero **omitía el espectro de potencia**, que el punto 4-iii de la actividad pide explícitamente. Se añadió un periodograma manual (`S(f_k) = (1/N)|Σ e_n·e^{-i2πf_k n}|²`, sin toolbox/paquete extra) como tercer panel de las figuras `04_error_*.png`/`05_error_*.png` en ambos lenguajes. Al implementarlo apareció un segundo bug menor: el punto `f=0` (componente DC, ≈0 tras centrar la señal) distorsionaba la escala logarítmica del gráfico — se excluye de la vista (`freqs(2:end)` / `freqs[2:end]`).
 
-### Estadística descriptiva y ACF — MATLAB
+#### Estadística descriptiva y ACF — MATLAB
 
 | | Mismas C.I. | C.I. distintas |
 |---|---|---|
@@ -65,7 +95,7 @@ ACF (banda 95% = ±0.196; **negrita** = fuera de banda):
 | Mismas C.I. | 1.000 | **0.519** | -0.137 | **-0.377** | **-0.257** | -0.077 | -0.042 | -0.032 | 0.013 | -0.029 | -0.034 |
 | C.I. distintas | 1.000 | **0.618** | -0.026 | **-0.444** | **-0.425** | -0.172 | 0.021 | 0.083 | 0.073 | 0.062 | 0.078 |
 
-### Estadística descriptiva y ACF — Julia
+#### Estadística descriptiva y ACF — Julia
 
 | | Mismas C.I. | C.I. distintas |
 |---|---|---|
@@ -84,11 +114,21 @@ ACF (banda 95% = ±0.196):
 
 En Julia salen significativos también los rezagos 6-7(-8) además de 1/3/4 — **no es una discrepancia entre lenguajes**, es variabilidad muestral normal de una ACF estimada sobre una sola realización de ruido (N=100); cada semilla de RNG excita distinto el mismo AR(2) subyacente. Si acaso, refuerza el hallazgo de abajo: el error sale no-blanco con cualquier realización de ruido, porque la causa es estructural, no un accidente de una corrida.
 
-### Hallazgo: el "error de síntesis" no debe salir blanco
+#### Hallazgo: el "error de síntesis" no debe salir blanco
 
 En ambos lenguajes y ambas condiciones iniciales, la ACF del error `e_t = z_t - ze_t` sale **significativamente fuera de la banda de 95%**, sobre todo en los rezagos 1, 3 y 4 — y el periodograma del error muestra un patrón no plano (más potencia en frecuencias bajas que en altas), coherente con la ACF. Esto no es un fallo del ajuste: como `z_t` y `ze_t` son dos realizaciones **independientes del mismo proceso AR(2)** (comparten `φ`, difieren solo en el ruido blanco que las excita), su diferencia obedece la misma recurrencia lineal — `e_t` hereda la estructura AR(2), no es ruido blanco por construcción. Distinto es el caso del **error de predicción a un paso** (el que pide [[validacion-de-modelos|`07_ModelValidation.pdf`]]), que sí debería salir blanco si el modelo es bueno. Punto explicitado en el informe de la actividad para no interpretar la autocorrelación del error como un mal ajuste.
 
-También se observó que el MSE por horizonte de predicción (N=5,10,15) **no crece monótonamente** con N en ninguno de los dos lenguajes — artefacto esperado de promediar sobre pocos puntos (5, 10) de una sola realización aleatoria, no evidencia de que el modelo "mejore" con horizontes más largos.
+### 5. Horizontes de predicción variables (N=5, 10, 15)
+
+Misma síntesis del punto 3(i) limitada a `N∈{5,10,15}` (**Figura 6**, `06_horizontes.png`):
+
+| N | MSE (MATLAB) | MSE (Julia) |
+|---|---|---|
+| 5 | 0.01942 | 0.02860 |
+| 10 | 0.02610 | 0.01869 |
+| 15 | 0.01912 | 0.04683 |
+
+El MSE **no crece monótonamente** con N en ninguno de los dos lenguajes — artefacto esperado de promediar sobre pocos puntos (5, 10) de una sola realización aleatoria, no evidencia de que el modelo "mejore" con horizontes más largos. Para una estimación estable del MSE por horizonte haría falta promediar sobre muchas realizaciones de Monte Carlo (fuera del alcance de esta actividad).
 
 ## Fuentes
 
