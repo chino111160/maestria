@@ -44,6 +44,12 @@ p(f) = σ²_a / |1 - φ1·e^{-i2πf} - ... - φp·e^{-i2πpf}|²,   0 ≤ f ≤ 
 
 **Activity no. 1 resuelta (2026-09-22)**: `Practicas/Actividad 1 Yule Walker/matlab/actividad1_yulewalker.m` y `julia/actividad1_yulewalker.jl`, **ambos probados contra el `ar.txt` real** (el `.jl` se verificó el mismo día, tras instalar Julia 1.13.0 vía VSCode). Añade selección de orden `p` por PACF vía recursión de Levinson-Durbin (banda de confianza 95%, ±1.96/√N) en vez de asumir un orden fijo — la slide no especifica `p`. Sobre `ar.txt` (N=100): selecciona `p=2`, `φ=[0.898,-0.614]` (estacionario, raíces complejas con |raíz|≈1.28>1), `σ²_a≈0.00915` — **idéntico en ambos lenguajes** (la parte determinística del modelo coincide exactamente; las estadísticas del error y el MSE por horizonte difieren porque cada lenguaje usa su propio generador de números aleatorios para el ruido sintético). Implementa las 5 partes de la actividad: estimación, varianza/espectro teóricos del modelo, síntesis con condiciones iniciales iguales/distintas, análisis del error (estadística descriptiva/ACF/espectro), y barrido de horizontes N=5,10,15.
 
+## Hallazgo al revisar las figuras: el "error de síntesis" no debe salir blanco
+
+Al inspeccionar las 6 figuras generadas por `actividad1_yulewalker.m`/`.jl` (2026-09-22, mismo resultado en ambos lenguajes con RNG distinto): la ACF del error `e_t = z_t - ze_t` sale **significativamente fuera de la banda de 95%** en el rezago 1 (≈0.5-0.6) y de nuevo en los rezagos 3-4, en ambas condiciones iniciales. Esto no es un fallo del ajuste: como `z_t` y `ze_t` son dos realizaciones **independientes del mismo proceso AR(2)** (comparten `φ`, difieren solo en el ruido blanco que las excita), su diferencia obedece la misma recurrencia lineal — `e_t` hereda la estructura AR(2), no es ruido blanco por construcción. Distinto es el caso del **error de predicción a un paso** (el que pide [[validacion-de-modelos|`07_ModelValidation.pdf`]]), que sí debería salir blanco si el modelo es bueno. Punto a explicitar en el informe de la actividad para no interpretar la autocorrelación del error como un mal ajuste.
+
+También se observó que el MSE por horizonte de predicción (N=5,10,15) **no crece monótonamente** con N en ninguno de los dos lenguajes — artefacto esperado de promediar sobre pocos puntos (5, 10) de una sola realización aleatoria, no evidencia de que el modelo "mejore" con horizontes más largos.
+
 ## Fuentes
 
 - [`M7_Modelado e identificacion/03_parametricModeling.pdf`](<../../M7_Modelado e identificacion/03_parametricModeling.pdf>) (slides 3–8)
