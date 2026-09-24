@@ -3,8 +3,8 @@ tipo: entidad
 modulo: [M8]
 tags: [docker, compose, ot-lab, taller, entregable]
 fecha_creacion: 2026-09-23
-fecha_actualizacion: 2026-09-23
-fuentes: 2
+fecha_actualizacion: 2026-09-24
+fuentes: 3
 estado: activo
 ---
 
@@ -78,6 +78,18 @@ El usuario pidió recorrer este PDF "paso a paso, muy detallado", explícitament
 
 Lección de proceso para el propio wiki: **un archivo `docker-compose*.yml` corregido no basta** — si el servicio ya estaba corriendo con la versión vieja, hay que recrearlo explícitamente (`--force-recreate <servicio>`) para que tome el cambio. Vale la pena revisarlo la próxima vez que se edite cualquier mapeo de puertos de ot-lab.
 
+## Capítulo 5 — prácticas explicadas paso a paso (24-sep-2026)
+
+Continuación natural del recorrido anterior: el propio cierre del PDF (lámina 36) anuncia el capítulo 5 como "prácticas de Modbus TCP, OPC UA, SCADA, captura de tráfico y honeypot" — el usuario pidió explorarlas todas, ya, sobre el laboratorio en marcha, explicado paso a paso por ser nuevo en el tema. Detalle técnico de protocolos en [[../conceptos/protocolos-modbus-opcua-practica]]; de seguridad en [[../conceptos/seguridad-en-redes-ot]]. Resumen operativo:
+
+**1. Modbus/OPC UA a fondo**: lectura y escritura reales (`Tanque1.Valvula` aceptada, `Tanque1.Nivel` rechazada con `BadUserAccessDenied`; un `write_register` a mano sobre `modbus-sim` aceptado sin ninguna verificación — la lección central de por qué Modbus necesita seguridad externa). Petición Modbus armada a mano en bytes crudos (sin librería) desde un socket TCP en PowerShell.
+
+**2. SCADA con Ignition — primera pantalla construida de punta a punta**: se instaló el Designer (vía `designer://` + Ignition Designer Launcher, que no venía instalado), se creó el proyecto `TanqueLab`, una conexión OPC UA nueva (`opcua-py-lab`, autodescubierta correctamente por el asistente con seguridad None/None), un tag `Nivel` y una `Numeric Label` en una ventana `TanqueView` mostrando el valor en vivo. Dos errores reales resueltos en el camino: el tag quedó en `Error_Configuration` la primera vez por no completar la navegación al nodo OPC (faltaba seleccionar y confirmar en el árbol, no solo abrirlo); y un intento de arrastrar el tag falló por tener 2 tags seleccionados a la vez con tipos de dato distintos (`Alarm Metrics` + `Nivel`). Se guió únicamente con capturas de pantalla del usuario, sin acceso directo a esa aplicación de escritorio.
+
+**3. Wireshark**: instalado en Windows vía `winget` (Wireshark 4.6.8), pero **el instalador silencioso se saltó Npcap** (el driver de captura) — hubo que descargarlo aparte de `npcap.com` e instalarlo a mano (el intento de automatizarlo con `Start-Process -Verb RunAs` no funcionó, el UAC no se puede automatizar a ciegas). **Hallazgo de red real**: el tráfico a `localhost` en WSL2 no pasa por ninguna tarjeta de red capturable (ni siquiera por la interfaz de loopback especial de Npcap sin reiniciar el equipo) — Windows lo reenvía por un mecanismo interno invisible a nivel de paquete. Se resolvió capturando **dentro** de la red Docker con un contenedor `nicolaka/netshoot` + `tcpdump`, con dos intentos fallidos antes de dar con la técnica correcta: hace falta compartir la red de uno de los dos extremos de la conversación (`--network container:modbus-sim`), no solo estar en la misma red bridge — un capturador con su propia interfaz en la misma red bridge **no ve tráfico entre otros dos contenedores**. El `.pcap` resultante se abrió en el Wireshark recién instalado; con "Decode As → MBTCP" (necesario porque el puerto 5020 no es el 502 estándar) se vieron los 10 paquetes de la conversación completa (handshake TCP, petición/respuesta Modbus, cierre) ya decodificados con nombre.
+
+**4. Seguridad con Conpot**: `nmap -sV` desde un contenedor de la propia red `ot-lab` (usando los puertos **internos** de Conpot — 5020/8800/10201 — no los publicados al host, primer error real del ejercicio) encontró los puertos pero no identificó el servicio con certeza. El escaneo dejó conexiones Modbus/S7comm a medio terminar que **colgaron por completo el servicio HTTP** de Conpot (arquitectura de un solo hilo cooperativo) — recuperado con `docker compose restart conpot`, sin afectar los otros 8 servicios. El log de Conpot quedó como evidencia clara de la firma de un escaneo automatizado (HTTP/1.0 sin ningún header, frente al `curl` legítimo con `User-Agent` y HTTP/1.1).
+
 ## Conexión con IA + automatización / tesis
 
 Compose como **descripción declarativa y versionada de una planta** es el mismo patrón que necesita [[../tesis/protocolo|SynchroCity]] para un entorno reproducible (SUMO/TraCI + broker + servicio de fusión + dashboard) en el OE6 ("repositorio reproducible"). Además, ot-lab ya trae Mosquitto + Node-RED, que sirven directamente como bus de telemetría y orquestador para prototipar la ingesta de datos heterogéneos de la sombra digital.
@@ -87,8 +99,9 @@ Compose como **descripción declarativa y versionada de una planta** es el mismo
 - [`M8_Informatica Industrial/Taller1_Docker_otlab_INI.pdf`](<../../M8_Informatica Industrial/Taller1_Docker_otlab_INI.pdf>) (35 diapositivas; se extrajo el texto)
 - `M8_Informatica Industrial/taller 1 Gestion de contenedores de docker.pdf`: mismo documento (mismo título interno y número de páginas), pero sin capa de texto; no se leyó aparte
 - [`M8_Informatica Industrial/Taller4_otlab_puesta_en_marcha_INI.pdf`](<../../M8_Informatica Industrial/Taller4_otlab_puesta_en_marcha_INI.pdf>) (36 diapositivas; guía del docente ampliada del mismo cap. 4, con la comprobación 5 de Ignition)
+- Sesión con Claude del 24-sep-2026 (prácticas de capítulo 5: Modbus/OPC UA, SCADA en Ignition, Wireshark, seguridad con Conpot)
 - Repositorio: https://github.com/Pbarbecho/ot-lab
 
 ## Ver también
 
-[[contenedores-docker]], [[entorno-ot-lab-docker]], [[banco-de-control-ot-lab]], [[pablo-barbecho]]
+[[contenedores-docker]], [[entorno-ot-lab-docker]], [[banco-de-control-ot-lab]], [[pablo-barbecho]], [[../conceptos/protocolos-modbus-opcua-practica]], [[../conceptos/seguridad-en-redes-ot]]

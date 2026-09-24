@@ -3,8 +3,8 @@ tipo: entidad
 modulo: [M8]
 tags: [docker, wsl2, instalacion, ot-lab]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-23
-fuentes: 3
+fecha_actualizacion: 2026-09-24
+fuentes: 4
 estado: activo
 ---
 
@@ -21,6 +21,15 @@ Registro de cómo quedó armado, en el equipo del usuario (ASUS Vivobook, i7-137
 | Integración WSL | Activada para Ubuntu en `%APPDATA%\Docker\settings-store.json` (`IntegratedWslDistros: ["Ubuntu"]`); respaldo en `settings-store.json.bak` |
 | ot-lab | `~/ot-lab` dentro de Ubuntu, commit `5d225b1` (7-sep-2026), levantado con `docker-compose.windows.yml` + 2 arreglos locales (abajo) |
 | Taller 1 | `~/taller1-compose` (Dockerfile, compose.yaml, bitacora.sh); copia de entrega en [`M8_Informatica Industrial/Taller1_entrega/`](<../../M8_Informatica Industrial/Taller1_entrega/>) |
+| Wireshark | 4.6.8, instalado 24-sep vía `winget` en `C:\Program Files\Wireshark`. Su instalador silencioso **no incluyó Npcap** (el driver de captura) — se instaló aparte, a mano, desde `npcap.com` |
+| Ignition Designer | Instalado 24-sep vía "Ignition Designer Launcher" (protocolo `designer://`, requiere su propio instalador; no viene con Docker) |
+
+## Captura de tráfico en Windows/WSL2: qué funciona y qué no (24-sep-2026)
+
+- **El tráfico a `localhost` es invisible para cualquier captura del lado Windows**, incluida la interfaz especial de loopback de Npcap (al menos sin reiniciar el equipo tras instalarlo) — WSL2 reenvía ese tráfico por un mecanismo interno que nunca se convierte en un paquete de red capturable. `vEthernet (WSL (Hyper-V firewall))` tampoco lo ve, porque esa interfaz solo lleva tráfico Windows↔VM por IP real, no conexiones a `localhost`.
+- **La captura real hay que hacerla dentro de la red Docker** (`nicolaka/netshoot` + `tcpdump`), tal como recomienda la guía del taller para Windows/macOS (lámina 6). Requiere `--cap-add=NET_ADMIN --cap-add=NET_RAW` (sin eso, tcpdump falla en silencio, 0 paquetes).
+- **Un contenedor de captura en la misma red bridge no ve tráfico entre otros dos contenedores** — cada uno tiene su propia interfaz virtual y solo ve lo suyo. Hace falta compartir la red de uno de los dos extremos: `--network container:<nombre_del_contenedor>`.
+- Detalle completo y ejemplo con Modbus en [[../conceptos/protocolos-modbus-opcua-practica]].
 
 ## Reinstalación del 23-sep-2026
 
@@ -69,9 +78,10 @@ Hábitos que siguen vigentes: trabajar dentro de Linux (`~/…`, no `/mnt/c/…`
 - [`M8_Informatica Industrial/Taller1_Docker_otlab_INI.pdf`](<../../M8_Informatica Industrial/Taller1_Docker_otlab_INI.pdf>) — cap. 4 de la guía (instalación de ot-lab), ver [[taller-1-docker]]
 - [`M8_Informatica Industrial/Taller4_otlab_puesta_en_marcha_INI.pdf`](<../../M8_Informatica Industrial/Taller4_otlab_puesta_en_marcha_INI.pdf>) — versión ampliada del mismo cap. 4, origen del segundo fix del puerto de Conpot
 - Sesión con Claude del 23-sep-2026 (reinstalación y verificación en vivo)
+- Sesión con Claude del 24-sep-2026 (Wireshark/Npcap, Ignition Designer, captura de tráfico en WSL2)
 
 Nota técnica: `docker/Docker y WSL2 para el OT-Lab.html` (y su carpeta `_files/`) es un guardado roto de un Artifact de Claude, sin contenido real.
 
 ## Ver también
 
-[[banco-de-control-ot-lab]], [[taller-1-docker]], [[contenedores-docker]], [[pablo-barbecho]]
+[[banco-de-control-ot-lab]], [[taller-1-docker]], [[contenedores-docker]], [[pablo-barbecho]], [[../conceptos/protocolos-modbus-opcua-practica]]

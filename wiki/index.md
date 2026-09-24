@@ -54,6 +54,8 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Pirámide CIM y modelo Purdue](conceptos/piramide-cim-y-modelo-purdue.md) — 5 niveles CIM vs. 0-5+IDMZ Purdue, IEC 62443 (M8)
 - [Redes de control vs. redes de datos](conceptos/redes-de-control-vs-redes-de-datos.md) — determinismo, modelos de conexión (M8)
 - [Contenedores Docker](conceptos/contenedores-docker.md) — VM vs. contenedor, imágenes/capas, volúmenes, redes bridge, Compose (M8, 2026-09-23)
+- [Modbus y OPC UA en la práctica](conceptos/protocolos-modbus-opcua-practica.md) — trama Modbus byte a byte, offset 0-based vs. 4xxxx, nodos OPC UA con permisos (M8, 2026-09-24)
+- [Seguridad en redes OT](conceptos/seguridad-en-redes-ot.md) — honeypot Conpot, escaneo nmap, firma de un escaneo en logs, incidente real (M8, 2026-09-24)
 - [Identificación de sistemas](conceptos/identificacion-de-sistemas.md) — proceso de 4 pasos, formulación regresor/parámetros, caja negra vs. gris (M7)
 - [Método de mínimos cuadrados (LS)](conceptos/metodo-minimos-cuadrados.md) — función de costo, ecuaciones normales, ejemplos ARX y calentador (M7)
 - [Identificación gráfica (FOPDT)](conceptos/identificacion-grafica.md) — Ziegler-Nichols, Miller, Analítico; ejemplo de válvula de control (M7)
@@ -97,7 +99,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
 - [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado (reinstalado 23-sep, Ubuntu 26.04), 3 arreglos al compose de ot-lab (M8)
-- [Taller 1 — Contenedores Docker y ot-lab](entidades/taller-1-docker.md) — 3 ejercicios + ot-lab con 9 servicios y 5 comprobaciones (incluye Ignition); resuelto, imagen en Docker Hub (M8, 2026-09-23)
+- [Taller 1 — Contenedores Docker y ot-lab](entidades/taller-1-docker.md) — 3 ejercicios + ot-lab con 9 servicios y 5 comprobaciones; más prácticas de cap. 5 (SCADA, Wireshark, seguridad) (M8, 2026-09-24)
 - [Luis Ismael Minchala Ávila](entidades/luis-ismael-minchala.md) — profesor M7, control y energías renovables
 - [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)
