@@ -72,7 +72,9 @@ El usuario pidió recorrer este PDF "paso a paso, muy detallado", explícitament
 - **Comprobación 2** (Modbus): `[25, 72, 0]` de nuevo. Se explicó con calma el desfase de uno entre `server.json` (claves `"0","1","2"` = `1234,25,72`) y lo que realmente devuelve el offset 0 (`25`, es decir la clave `"1"`) — la misma trampa histórica del prefijo `4xxxx` (offset 1-based) frente a las librerías modernas (offset 0-based).
 - **Comprobación 3** (OPC UA): `Tanque1.Nivel = 75.81` (dentro de 20-80). Se explicó la diferencia conceptual con Modbus: OPC UA navega por nombre (`Objects → Tanque1 → Nivel`) con tipo de dato, Modbus son casillas numeradas sin contexto.
 - **Comprobación 4** (Conpot honeypot): **hallazgo real** — el archivo `docker-compose.windows.yml` ya tenía el mapeo correcto de la guía (`"18800:8800"`, con comentario explicando el bloqueo `ERR_UNSAFE_PORT` de Chrome en el 10080), pero el contenedor *corriendo* seguía con el mapeo viejo (`10080:8800`) de antes de esa corrección — nunca se había recreado tras editar el archivo. Se corrigió con `docker compose -f docker-compose.windows.yml up -d --force-recreate conpot` (sin tocar los otros 8 servicios) y se reverificó: la web falsa "Siemens, SIMATIC, S7-200" responde y ahora sí es visible en `localhost:18800` desde Chrome. Ver [[entorno-ot-lab-docker]] para el detalle técnico del fix.
-- **Comprobación 5** (Ignition, nueva en este PDF): instrucciones dadas al usuario para hacerla él mismo en su navegador (`localhost:8088`, `admin/lab1234!`, rechazar Quick Start, confirmar el contador `Trial Mode`) — pendiente de su confirmación.
+- **Comprobación 5** (Ignition, nueva en este PDF): **confirmada por el usuario** — entró a `localhost:8088` con `admin/lab1234!` sin problema.
+
+**Las 5 comprobaciones de la lámina 27 quedan superadas.**
 
 Lección de proceso para el propio wiki: **un archivo `docker-compose*.yml` corregido no basta** — si el servicio ya estaba corriendo con la versión vieja, hay que recrearlo explícitamente (`--force-recreate <servicio>`) para que tome el cambio. Vale la pena revisarlo la próxima vez que se edite cualquier mapeo de puertos de ot-lab.
 

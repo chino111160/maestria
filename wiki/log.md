@@ -514,3 +514,5 @@ El usuario pidió "desarrollar este PDF paso a paso, explicado muy detalladament
 Comprobaciones reverificadas: (1) 9/9 `Up`; (2) Modbus `[25, 72, 0]`, con explicación del desfase de offsets 0-based vs. la convención histórica `4xxxx`; (3) OPC UA `Tanque1.Nivel = 75.81`; (4) Conpot responde y ahora es visible en el navegador vía `localhost:18800`. La (5), Ignition, quedó con instrucciones dadas al usuario para confirmarla él mismo en su navegador — pendiente de confirmación.
 
 Actualizado: [[taller-1-docker]] (nueva sección del recorrido), [[entorno-ot-lab-docker]] (detalle técnico del segundo fix de Conpot), [modulos/m8-informatica-industrial.md](modulos/m8-informatica-industrial.md), [index.md](index.md).
+
+**Cierre same-day**: el usuario confirmó la comprobación 5 (entró a `localhost:8088` con `admin/lab1234!`) — las 5 comprobaciones de la lámina 27 del PDF quedan superadas. Actualizado: [[taller-1-docker]], [estudio/pendientes.md](estudio/pendientes.md).
