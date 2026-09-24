@@ -97,7 +97,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
 - [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado (reinstalado 23-sep, Ubuntu 26.04), 3 arreglos al compose de ot-lab (M8)
-- [Taller 1 — Contenedores Docker y ot-lab](entidades/taller-1-docker.md) — 3 ejercicios + ot-lab con 9 servicios; resuelto, imagen en Docker Hub (M8, 2026-09-23)
+- [Taller 1 — Contenedores Docker y ot-lab](entidades/taller-1-docker.md) — 3 ejercicios + ot-lab con 9 servicios y 5 comprobaciones (incluye Ignition); resuelto, imagen en Docker Hub (M8, 2026-09-23)
 - [Luis Ismael Minchala Ávila](entidades/luis-ismael-minchala.md) — profesor M7, control y energías renovables
 - [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)

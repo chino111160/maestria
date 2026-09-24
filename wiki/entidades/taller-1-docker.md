@@ -4,13 +4,15 @@ modulo: [M8]
 tags: [docker, compose, ot-lab, taller, entregable]
 fecha_creacion: 2026-09-23
 fecha_actualizacion: 2026-09-23
-fuentes: 1
+fuentes: 2
 estado: activo
 ---
 
 # Taller 1 — Gestión y despliegue de contenedores Docker (M8)
 
 Primer taller de [M8](../modulos/m8-informatica-industrial.md) ([[pablo-barbecho]]). Dos sesiones de 60 min (jueves 17 y lunes 21 de septiembre de 2026), en parejas. Lleva de una imagen propia al laboratorio `ot-lab` completo ([[banco-de-control-ot-lab]]). La teoría que usa está en [[contenedores-docker]].
+
+**`Taller4_otlab_puesta_en_marcha_INI.pdf`** (36 diapositivas) es una guía del docente distinta pero sobre el **mismo cap. 4** (mismo laboratorio, mismos 9 servicios): más detallada, pensada para explicar paso a paso a alguien nuevo, y con una comprobación que el Taller 1 no tenía formalmente (comprobación 5, Ignition). Se trata como la misma fuente ampliada, no como un taller aparte.
 
 ## Estructura (4 bloques, 35 diapositivas)
 
@@ -45,7 +47,7 @@ Red bridge `172.28.0.0/24`, IP fija por servicio:
 | mosquitto | eclipse-mosquitto:2 | .60 | 1883 |
 | conpot | honeynet/conpot (solo amd64), honeypot que simula un S7-200 | .90 | 10502/10102/10080/10161 (ver arreglo) |
 
-Las 4 comprobaciones: (1) los 9 en *Up*, con ignition y node-red *healthy*; (2) Modbus devuelve `[25, 72, 0]`; (3) OPC UA da `Tanque1.Nivel` entre 20 y 80; (4) Conpot sirve la web "Siemens, SIMATIC, S7-200".
+Las comprobaciones: (1) los 9 en *Up*, con ignition y node-red *healthy*; (2) Modbus devuelve `[25, 72, 0]`; (3) OPC UA da `Tanque1.Nivel` entre 20 y 80; (4) Conpot sirve la web "Siemens, SIMATIC, S7-200"; (5, según `Taller4_otlab_puesta_en_marcha_INI.pdf`) entrar a Ignition (`localhost:8088`, `admin/lab1234!`, rechazar Quick Start) y ver el contador de **Trial Mode** (2 h, con módulos completos; al llegar a 0 se detienen los módulos —no el Gateway— y "Reset Trial" los devuelve sin límite de veces).
 
 Fallos típicos que documenta la guía: `exec format error` en imágenes solo amd64 (Mac ARM); `conpot` no está en PATH (usar la ruta completa y `-f`); `modbus-sim KeyError: 'logging'` porque la imagen `latest` cambió de esquema (**fijar versiones**); bind mount vacío sobre `/data` de Ignition (usar un volumen con nombre). Particularidades de Windows: clonar dentro de WSL, `mosquitto.conf` con fin de línea LF y el puerto 50000 reservado.
 
@@ -62,6 +64,18 @@ Hecho en `~/taller1-compose` (WSL) y copiado a [`M8_Informatica Industrial/Talle
 - **Ingreso a Ignition** (quinta comprobación): automatizado con Playwright desde un contenedor en la red `ot-lab_ot-lab`. El login de Ignition 8.3 tiene dos pasos (usuario → *Continue* → contraseña). Entró como `admin` a un gateway vacío. **En 8.3.9 no apareció el diálogo de *Quick Start***, así que no hubo que rechazarlo: el gateway ya está "from scratch".
 - **Capturas**: `Taller1_entrega/capturas/` tiene capturas reales de ventanas de Windows Terminal (`docker compose ps` y `./verificar.sh`) y la del gateway de Ignition con la sesión iniciada.
 
+## Recorrido explicado del cap. 4 con `Taller4_otlab_puesta_en_marcha_INI.pdf` (23-sep-2026)
+
+El usuario pidió recorrer este PDF "paso a paso, muy detallado", explícitamente como alguien nuevo en el tema — sobre el laboratorio que ya estaba en marcha desde la sesión anterior (9/9 contenedores llevaban 5-10 h `Up`). En vez de reinstalar, se usó el PDF para reverificar y explicar en vivo cada comprobación:
+
+- **Comprobación 1** (`docker compose ps`): 9/9 `Up`, `ignition` y `node-red` con `(healthy)`; se aprovechó para explicar qué es un healthcheck.
+- **Comprobación 2** (Modbus): `[25, 72, 0]` de nuevo. Se explicó con calma el desfase de uno entre `server.json` (claves `"0","1","2"` = `1234,25,72`) y lo que realmente devuelve el offset 0 (`25`, es decir la clave `"1"`) — la misma trampa histórica del prefijo `4xxxx` (offset 1-based) frente a las librerías modernas (offset 0-based).
+- **Comprobación 3** (OPC UA): `Tanque1.Nivel = 75.81` (dentro de 20-80). Se explicó la diferencia conceptual con Modbus: OPC UA navega por nombre (`Objects → Tanque1 → Nivel`) con tipo de dato, Modbus son casillas numeradas sin contexto.
+- **Comprobación 4** (Conpot honeypot): **hallazgo real** — el archivo `docker-compose.windows.yml` ya tenía el mapeo correcto de la guía (`"18800:8800"`, con comentario explicando el bloqueo `ERR_UNSAFE_PORT` de Chrome en el 10080), pero el contenedor *corriendo* seguía con el mapeo viejo (`10080:8800`) de antes de esa corrección — nunca se había recreado tras editar el archivo. Se corrigió con `docker compose -f docker-compose.windows.yml up -d --force-recreate conpot` (sin tocar los otros 8 servicios) y se reverificó: la web falsa "Siemens, SIMATIC, S7-200" responde y ahora sí es visible en `localhost:18800` desde Chrome. Ver [[entorno-ot-lab-docker]] para el detalle técnico del fix.
+- **Comprobación 5** (Ignition, nueva en este PDF): instrucciones dadas al usuario para hacerla él mismo en su navegador (`localhost:8088`, `admin/lab1234!`, rechazar Quick Start, confirmar el contador `Trial Mode`) — pendiente de su confirmación.
+
+Lección de proceso para el propio wiki: **un archivo `docker-compose*.yml` corregido no basta** — si el servicio ya estaba corriendo con la versión vieja, hay que recrearlo explícitamente (`--force-recreate <servicio>`) para que tome el cambio. Vale la pena revisarlo la próxima vez que se edite cualquier mapeo de puertos de ot-lab.
+
 ## Conexión con IA + automatización / tesis
 
 Compose como **descripción declarativa y versionada de una planta** es el mismo patrón que necesita [[../tesis/protocolo|SynchroCity]] para un entorno reproducible (SUMO/TraCI + broker + servicio de fusión + dashboard) en el OE6 ("repositorio reproducible"). Además, ot-lab ya trae Mosquitto + Node-RED, que sirven directamente como bus de telemetría y orquestador para prototipar la ingesta de datos heterogéneos de la sombra digital.
@@ -70,6 +84,7 @@ Compose como **descripción declarativa y versionada de una planta** es el mismo
 
 - [`M8_Informatica Industrial/Taller1_Docker_otlab_INI.pdf`](<../../M8_Informatica Industrial/Taller1_Docker_otlab_INI.pdf>) (35 diapositivas; se extrajo el texto)
 - `M8_Informatica Industrial/taller 1 Gestion de contenedores de docker.pdf`: mismo documento (mismo título interno y número de páginas), pero sin capa de texto; no se leyó aparte
+- [`M8_Informatica Industrial/Taller4_otlab_puesta_en_marcha_INI.pdf`](<../../M8_Informatica Industrial/Taller4_otlab_puesta_en_marcha_INI.pdf>) (36 diapositivas; guía del docente ampliada del mismo cap. 4, con la comprobación 5 de Ignition)
 - Repositorio: https://github.com/Pbarbecho/ot-lab
 
 ## Ver también
