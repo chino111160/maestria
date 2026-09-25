@@ -12,12 +12,17 @@ __MACOSX/
 *.ppt
 *.doc
 *.docx
+*.odt
 *.mp4
 *.mp3
 *.avi
 *.mov
 *.wav
 *.m4a
+
+# Archivos temporales / locks de LibreOffice y editores (nunca versionar)
+*.tmp
+.~lock.*#
 
 # Archivos comprimidos de descarga (labs, datasets empaquetados)
 *.zip

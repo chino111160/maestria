@@ -1,0 +1,266 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+
+\title{Sistemas LTI Discretos: Autocorrelación, Propiedades,\\Convolución, Ecuaciones en Diferencias,\\Periodicidad y Respuesta en Frecuencia}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se resuelven nueve problemas sobre sistemas lineales e invariantes en el tiempo (LTI) discretos: autocorrelación muestral de una serie real, simulación de un proceso AR(2) y efecto del tamaño muestral sobre la ACF estimada, clasificación de dos sistemas por sus propiedades, respuesta al escalón por convolución, solución de una ecuación en diferencias, periodicidad de exponenciales complejas, respuesta en frecuencia ante una entrada sinusoidal, y la transformada de Fourier de tiempo discreto (DTFT) de una ventana rectangular y su relación con una ventana coseno-realzada. Cada resultado con solución cerrada se verificó numéricamente, con errores del orden de $10^{-14}$--$10^{-15}$. Los resultados se validaron de forma cruzada en MATLAB y Julia.
+\end{abstract}
+
+\begin{IEEEkeywords}
+sistemas LTI, autocorrelación, convolución, ecuaciones en diferencias, periodicidad, respuesta en frecuencia, transformada de Fourier de tiempo discreto.
+\end{IEEEkeywords}
+
+\section{Introducción}
+El curso de Modelado e Identificación de Sistemas dedica su segunda unidad a los sistemas LTI en tiempo discreto, base matemática de toda la teoría de identificación posterior. El Assignment no.~1 reúne nueve problemas que cubren, de forma práctica, los conceptos centrales de esa unidad.
+
+\section{Marco Teórico}
+
+\subsection{Señales Discretas Básicas}
+El impulso unitario $\delta[n]$ vale 1 en $n=0$, 0 en el resto; toda secuencia es suma de impulsos desplazados y escalados. El escalón $u[n]=1$ para $n\ge0$ es la suma acumulada del impulso: $u[n]=\sum_{k\le n}\delta[k]$.
+
+\subsection{Autocovarianza y Autocorrelación Muestral}
+Para una serie $\{z_1,\ldots,z_N\}$:
+\begin{equation}
+c_k = \frac{1}{N}\sum_{t=1}^{N-k}(z_t-\bar{z})(z_{t+k}-\bar{z}), \qquad r_k = c_k/c_0
+\label{eq:acf}
+\end{equation}
+Un valor $r_k$ cercano a cero indica poca dependencia lineal entre observaciones separadas $k$ pasos. Para una serie sin autocorrelación real, $r_k$ debería caer, con probabilidad $\sim$95\%, dentro de $\pm2/\sqrt{N}$.
+
+\subsection{Propiedades de un Sistema Discreto}
+Dado $T\{\cdot\}$ con $y[n]=T\{x[n]\}$: \emph{sin memoria} ($y[n]$ depende solo de $x[n]$); \emph{lineal} ($T\{ax_1+bx_2\}=aT\{x_1\}+bT\{x_2\}$, de donde $T\{0\}=0$); \emph{invariante en el tiempo} (un corrimiento en la entrada produce el mismo corrimiento en la salida); \emph{causal} ($y[n]$ no depende de $x$ futuro); \emph{estable BIBO} (entrada acotada $\Rightarrow$ salida acotada).
+
+\subsection{Convolución y Respuesta al Impulso}
+Para un sistema LTI con respuesta al impulso $h[n]$:
+\begin{equation}
+y[n] = \sum_{k=-\infty}^{\infty} x[k]\cdot h[n-k] = x[n]*h[n]
+\label{eq:conv}
+\end{equation}
+Estable sii $\sum_k|h[k]|<\infty$. La respuesta al escalón es $s[n]=h[n]*u[n]=\sum_{k\le n}h[k]$.
+
+\subsection{Ecuaciones en Diferencias (LCCDE)}
+Subclase de sistemas LTI descrita implícitamente por:
+\begin{equation}
+\sum_{k=0}^{N} a_k y[n-k] = \sum_{m=0}^{M} b_m x[n-m]
+\label{eq:lccde}
+\end{equation}
+Con condiciones de reposo, se resuelve por recursión directa o vía transformada $Z$ y fracciones parciales (cada polo $z=p$ aporta $A\cdot p^n\cdot u[n]$).
+
+\subsection{Periodicidad de Exponenciales Complejas}
+$x[n]=e^{j\omega_0 n}$ es periódica con periodo $N$ sii $\omega_0/(2\pi)=p/q$ es racional; el periodo fundamental es el denominador $q$ ya reducido.
+
+\subsection{Respuesta en Frecuencia}
+$H(e^{j\omega})$, la DTFT de $h[n]$, describe cómo el sistema afecta amplitud y fase de cada frecuencia. Ante $x[n]=A\sin(\omega_0 n)$:
+\begin{equation}
+y[n] = A\cdot|H(e^{j\omega_0})|\cdot\sin\big(\omega_0 n + \angle H(e^{j\omega_0})\big)
+\label{eq:freqresp}
+\end{equation}
+
+\subsection{DTFT y Ventanas Espectrales}
+Para la ventana rectangular $r[n]=1$ ($0\le n\le M$):
+\begin{equation}
+R(e^{j\omega}) = \sum_{n=0}^{M} e^{-j\omega n} = e^{-j\omega M/2}\frac{\sin(\omega(M+1)/2)}{\sin(\omega/2)}
+\label{eq:rect}
+\end{equation}
+Por linealidad y desplazamiento en frecuencia, la ventana Hann $w[n]=0.5(1-\cos(2\pi n/M))r[n]$ se expresa vía Euler como combinación de $r[n]$ y $r[n]e^{\pm j2\pi n/M}$:
+\begin{multline}
+W(e^{j\omega}) = 0.5R(e^{j\omega}) - 0.25R\big(e^{j(\omega-2\pi/M)}\big) \\ - 0.25R\big(e^{j(\omega+2\pi/M)}\big)
+\label{eq:hann}
+\end{multline}
+
+\subsection{Simulación de un Proceso AR(2)}
+$z_t=\varphi_1 z_{t-1}+\varphi_2 z_{t-2}+a_t$ ($a_t$ ruido blanco) se simula recursivamente, descartando un tramo inicial (``burn-in'') para eliminar el sesgo de las condiciones iniciales arbitrarias.
+
+\section{Metodología}
+Los nueve problemas se implementaron en MATLAB y Julia con lógica idéntica. Los analíticos (3, 6) se documentan con su justificación completa; el resto se verifica numéricamente contra su solución cerrada cuando existe. Resultados de referencia: MATLAB.
+
+\section{Resultados}
+
+\subsection{Autocorrelación de una Serie Real (P1)}
+Serie de 39 temperaturas (Fig.~\ref{fig:p1a}). $z_{t+1}$ vs. $z_t$ muestra tendencia diagonal clara; $z_{t+2}$ vs. $z_t$ es más disperso.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/P1a_serie.png}
+\caption{Serie de tiempo de temperaturas del reactor.}
+\label{fig:p1a}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Autocovarianza y autocorrelación muestral, P1}
+\centering
+\begin{tabular}{lcccc}
+\hline
+$k$ & 0 & 1 & 2 & 3 \\
+\hline
+$c_k$ & 10.743 & 5.021 & 1.279 & -1.459 \\
+$r_k$ & 1.000 & 0.467 & 0.119 & -0.136 \\
+\hline
+\end{tabular}
+\label{tab:p1}
+\end{table}
+
+Con $N=39$, banda $\pm2/\sqrt{N}=\pm0.320$. $r_1=0.467$ la excede: serie autocorrelacionada en el rezago 1; $r_2$, $r_3$ dentro de banda.
+
+\subsection{Simulación AR(2) y Tamaño Muestral (P2)}
+$z_t=-0.35z_{t-1}+0.20z_{t-2}+a_t$. El enunciado pide $N=300$ en (a) pero compara con $N=200$ en (b) sin generarlo --se generaron $N=70$, 200 y 300.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/P2b_acf_N70_N200.png}
+\caption{ACF con $N=70$ (arriba) y $N=200$ (abajo).}
+\label{fig:p2b}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Efecto del tamaño muestral sobre la ACF, P2}
+\centering
+\begin{tabular}{lccc}
+\hline
+$N$ & $r_1$ & $r_2$ & Banda 95\% \\
+\hline
+70 & -0.327 & 0.222 & $\pm0.234$ \\
+200 & -0.450 & 0.339 & $\pm0.139$ \\
+300 & -0.363 & 0.297 & $\pm0.113$ \\
+\hline
+\end{tabular}
+\label{tab:p2}
+\end{table}
+
+Con $N=70$ la ACF es visiblemente más ruidosa que con $N=200$/300, mismo proceso generador.
+
+\subsection{Propiedades de Dos Sistemas (P3)}
+\begin{table}[htbp]
+\caption{Propiedades de los sistemas (a) y (b), P3}
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Propiedad} & \textbf{(a) $g[n]x[n]$} & \textbf{(b) $x[n]+3u[n+1]$} \\
+\hline
+Lineal & Sí & No \\
+Invariante en $t$ & No\textsuperscript{a} & No \\
+Causal & Sí & Sí \\
+Sin memoria & Sí & Sí \\
+Estable (BIBO) & Sí\textsuperscript{b} & Sí \\
+\hline
+\multicolumn{3}{l}{\footnotesize\textsuperscript{a}salvo $g[n]$ constante. \textsuperscript{b}sii $g[n]$ acotada.}
+\end{tabular}
+\label{tab:p3}
+\end{table}
+
+(a) $T\{x[n]\}=g[n]x[n]$ es lineal porque $T\{ax_1+bx_2\}=g[n](ax_1+bx_2)=aT\{x_1\}+bT\{x_2\}$; no es invariante en el tiempo salvo $g[n]$ constante; causal y sin memoria porque $y[n]$ depende solo de $x[n]$; estable sii $g[n]$ está acotada.
+
+(b) $T\{x[n]\}=x[n]+3u[n+1]$ no es lineal porque $T\{0\}[n]=3u[n+1]\ne0$ para $n\ge-1$ (viola $T\{0\}=0$, es afín); no es invariante en el tiempo porque $3u[n+1]$ no se desplaza junto con la entrada; es causal, sin memoria y estable por las mismas razones que (a).
+
+\subsection{Respuesta al Escalón por Convolución (P4)}
+$h[n]=a^{-n}u[-n]$, $0<a<1$. Suma geométrica separada para $n\ge0$ y $n<0$:
+\begin{equation}
+s[n] = \begin{cases} 1/(1-a), & n\ge0 \\ a^{-n}/(1-a), & n<0 \end{cases}
+\label{eq:p4}
+\end{equation}
+Con $a=0.6$: $1/(1-a)=2.5$. Verificado (suma truncada), diferencia máx. $7.4\times10^{-14}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/P4_step_response.png}
+\caption{$h[n]$ y respuesta al escalón $s[n]$.}
+\label{fig:p4}
+\end{figure}
+
+\subsection{Ecuación en Diferencias (P5)}
+$y[n]-0.75y[n-1]+0.125y[n-2]=2x[n-1]$, $x[n]=\delta[n]$. Fracciones parciales (polos $z=0.5,0.25$):
+\begin{equation}
+y[n] = 8(0.5^n - 0.25^n), \quad n\ge0
+\label{eq:p5}
+\end{equation}
+Recursión y fórmula cerrada coinciden exactamente (diferencia 0).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/P5_lccde.png}
+\caption{$y[n]$: recursión vs. fórmula cerrada.}
+\label{fig:p5}
+\end{figure}
+
+\subsection{Periodicidad (P6)}
+\begin{table}[htbp]
+\caption{Periodo de las señales del problema P6}
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Señal} & $\omega_0/(2\pi)$ & \textbf{Periodo $N$} \\
+\hline
+$e^{j\pi n/6}$ & 1/12 & 12 \\
+$e^{j3\pi n/4}$ & 3/8 & 8 \\
+\hline
+\end{tabular}
+\label{tab:p6}
+\end{table}
+Verificado: $|x[n+N]-x[n]|_{\max}\sim10^{-15}$ en ambos casos.
+
+\subsection{Respuesta en Frecuencia (P7)}
+$H(e^{j\omega})=(1-e^{-j2\omega})/(1+0.5e^{-j4\omega})$, $\omega_0=\pi/4$:
+\begin{equation}
+H(e^{j\pi/4}) = 2+2j = 2\sqrt{2}\,e^{j\pi/4}
+\label{eq:p7}
+\end{equation}
+$|H|=2\sqrt{2}$, $\angle H=\pi/4 \Rightarrow y[n]=2\sqrt{2}\sin(\pi n/4+\pi/4)$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/P7_respuesta_frecuencia.png}
+\caption{Entrada $x[n]$ y salida $y[n]$.}
+\label{fig:p7}
+\end{figure}
+
+\subsection{DTFT de Dos Ventanas (P8-P9)}
+Ventana rectangular $M=10$ (Fig.~\ref{fig:p8}): suma directa vs. núcleo de Dirichlet, diferencia máx. $4.5\times10^{-15}$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/P8_ventana_rectangular.png}
+\caption{Ventana rectangular y $|R(e^{j\omega})|$.}
+\label{fig:p8}
+\end{figure}
+
+Ventana Hann, mismo $M$ (Fig.~\ref{fig:p9}): DTFT directa vs. expresión en función de $R(e^{j\omega})$ desplazada, diferencia máx. $2.7\times10^{-15}$ --confirma la derivación. Lóbulo principal más ancho, laterales mucho más bajos que la rectangular.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/P9_ventana_coseno.png}
+\caption{Ventana coseno-realzada y $|W(e^{j\omega})|$.}
+\label{fig:p9}
+\end{figure}
+
+\section{Discusión y Conclusiones}
+\begin{itemize}
+\item La autocorrelación muestral confirmó cuantitativamente la dependencia visual observada en los diagramas de dispersión: autocorrelación en el rezago 1, no en rezagos mayores.
+\item La comparación $N=70/200/300$ ilustra que la ACF estimada con pocos datos es una estimación de alta varianza, aunque el proceso generador sea el mismo.
+\item Causalidad/memoria y linealidad/invarianza en el tiempo son propiedades independientes, no una jerarquía (Problema 3).
+\item Los problemas con solución cerrada (4, 5, 8, 9) verificaron con error $\sim10^{-14}$--$10^{-15}$, validando derivación e implementación.
+\item La relación $R\leftrightarrow W$ (Problema 9) ejemplifica cómo linealidad y desplazamiento en frecuencia derivan el espectro de una ventana nueva sin recalcular la suma.
+\end{itemize}
+
+\begin{thebibliography}{3}
+\bibitem{minchala2026}
+L. I. Minchala, ``02\_LTI\_systems.pdf,'' Modelado e Identificación de Sistemas, Maestría en Ciencias de la Ingeniería Eléctrica, Universidad de Cuenca, 2026.
+\bibitem{oppenheim2010}
+A. V. Oppenheim and R. W. Schafer, \emph{Discrete-Time Signal Processing}, 3rd ed. Upper Saddle River, NJ, USA: Pearson, 2010.
+\bibitem{box2015}
+G. E. P. Box, G. M. Jenkins, G. C. Reinsel, and G. M. Ljung, \emph{Time Series Analysis: Forecasting and Control}, 5th ed. Hoboken, NJ, USA: Wiley, 2015.
+\end{thebibliography}
+
+\end{document}

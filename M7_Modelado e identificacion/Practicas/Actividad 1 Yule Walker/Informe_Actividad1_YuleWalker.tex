@@ -1,0 +1,246 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+
+\title{Estimación de Parámetros de un Modelo Autorregresivo\\Mediante las Ecuaciones de Yule-Walker}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se estima un modelo autorregresivo AR($p$) a partir de una serie de tiempo real (\texttt{ar.txt}, $N=100$ muestras) mediante las ecuaciones de Yule-Walker. El orden del modelo se determina con la función de autocorrelación parcial (PACF), calculada vía la recursión de Levinson-Durbin. Se verifica la estacionariedad del modelo a través de sus raíces características, se obtienen su varianza y espectro de potencia teóricos, y se valida sintetizando nuevas realizaciones bajo dos condiciones iniciales. Se demuestra teórica y empíricamente que el error de síntesis resultante no es ruido blanco --por ser la diferencia de dos realizaciones independientes del mismo proceso lineal-- y se analiza su estadística descriptiva, autocorrelación y espectro. Los resultados numéricos se validaron de forma cruzada en dos lenguajes de programación (MATLAB y Julia).
+\end{abstract}
+
+\begin{IEEEkeywords}
+Yule-Walker, modelos autorregresivos, identificación de sistemas, autocorrelación parcial, estacionariedad, espectro de potencia, ruido blanco.
+\end{IEEEkeywords}
+
+\section{Introducción}
+En el modelado de sistemas dinámicos es común disponer únicamente de una secuencia de mediciones tomadas en el tiempo, sin un modelo físico explícito del proceso que las genera. Cuando esa serie presenta un componente aleatorio, los modelos autorregresivos (AR) son una herramienta estándar para capturar su estructura de dependencia temporal. Este trabajo aplica el método de Yule-Walker para estimar un modelo AR($p$) a partir del conjunto de datos real \texttt{ar.txt}, lo valida mediante simulación, y analiza en detalle la señal de error resultante.
+
+\section{Marco Teórico}
+
+\subsection{Procesos Estocásticos y Estacionariedad}
+Un proceso estocástico es una colección de variables aleatorias indexadas por el tiempo, $\{\tilde{z}_t\}$; una serie de tiempo observada es una realización concreta de dicho proceso. Un proceso es (débilmente) estacionario si su media y varianza son constantes y su autocovarianza depende únicamente del rezago $k$, no del instante $t$. La estacionariedad es condición necesaria para que la función de autocorrelación esté bien definida.
+
+\subsection{Función de Autocorrelación (ACF)}
+La ACF mide la similitud entre la serie y una versión desplazada $k$ pasos:
+\begin{equation}
+\rho_k = \gamma_k/\gamma_0, \qquad \gamma_k = E[\tilde{z}_t \cdot \tilde{z}_{t-k}]
+\label{eq:acf}
+\end{equation}
+En la práctica $\rho_k$ se reemplaza por su estimador muestral $r_k$.
+
+\subsection{Modelos Autorregresivos AR($p$)}
+Un modelo AR($p$) expresa el valor actual como combinación lineal de los $p$ valores pasados más ruido blanco $a_t$ (media cero, varianza $\sigma_a^2$, no autocorrelacionado):
+\begin{equation}
+\tilde{z}_t = \varphi_1\tilde{z}_{t-1} + \varphi_2\tilde{z}_{t-2} + \cdots + \varphi_p\tilde{z}_{t-p} + a_t
+\label{eq:ar}
+\end{equation}
+
+\subsection{Ecuaciones de Yule-Walker}
+Multiplicando \eqref{eq:ar} por $\tilde{z}_{t-k}$ y tomando esperanza, el término de ruido se anula (por ser blanco) y se obtiene la recurrencia de autocovarianzas $\gamma_k=\varphi_1\gamma_{k-1}+\cdots+\varphi_p\gamma_{k-p}$, que dividida por $\gamma_0$ da la misma relación en $\rho_k$. Evaluando para $k=1,\ldots,p$ resulta el sistema lineal (ecuaciones de Yule-Walker), en forma matricial:
+\begin{equation}
+\boldsymbol{\rho} = P\boldsymbol{\varphi} \quad\Longrightarrow\quad \hat{\boldsymbol{\varphi}} = P^{-1}\boldsymbol{\rho}
+\label{eq:yw}
+\end{equation}
+donde $P$ es la matriz de Toeplitz de autocorrelaciones y $\boldsymbol{\rho}=[\rho_1,\ldots,\rho_p]^T$. En la práctica se reemplaza $\rho_k$ por $r_k$, obteniendo así $\hat{\boldsymbol{\varphi}}$.
+
+\subsection{Autocorrelación Parcial (PACF) y Selección de $p$}
+La PACF mide la correlación entre $\tilde{z}_t$ y $\tilde{z}_{t-k}$ eliminando el efecto de los rezagos intermedios. Para un AR($p$) verdadero, la PACF es no nula hasta el rezago $p$ y corta abruptamente a cero después --propiedad que se usa para seleccionar el orden cuando este no se conoce de antemano, como ocurre en este trabajo. La recursión de Levinson-Durbin resuelve \eqref{eq:yw} de forma incremental y entrega la PACF como subproducto (coeficientes de reflexión), evaluada contra una banda de confianza del 95\%:
+\begin{equation}
+IC_{95\%} = \pm 1.96/\sqrt{N}
+\label{eq:ci}
+\end{equation}
+
+\subsection{Estacionariedad del Modelo: Raíces Características}
+El modelo estimado es estacionario si y solo si todas las raíces del polinomio característico $1-\varphi_1 x-\cdots-\varphi_p x^p=0$ caen fuera del círculo unitario ($|x|>1$). Raíces complejas producen comportamiento oscilatorio/resonante, análogo a un sistema realimentado estable con polos complejos.
+
+\subsection{Varianza y Espectro de Potencia}
+A partir de \eqref{eq:yw} evaluado en $k=0$ se obtiene la varianza del proceso, y de ella la del ruido blanco:
+\begin{equation}
+\sigma_z^2 = \frac{\sigma_a^2}{1-\varphi_1\rho_1-\cdots-\varphi_p\rho_p}
+\label{eq:varz}
+\end{equation}
+El espectro de potencia describe la distribución de la varianza entre frecuencias:
+\begin{equation}
+S_z(f) = \frac{\sigma_a^2}{\left|1-\sum_{k=1}^{p}\varphi_k e^{-j2\pi kf}\right|^2}, \quad 0\le f\le 0.5
+\label{eq:spec}
+\end{equation}
+
+\subsection{Síntesis de Series Temporales}
+El modelo estimado puede usarse para generar una nueva realización $ze_t$ mediante la misma recursión, excitada con una secuencia de ruido blanco independiente. La comparación entre $ze_t$ y la serie real $z_t$, bajo distintas condiciones iniciales, sirve para validar el modelo.
+
+\subsection{Periodograma}
+El periodograma estima el espectro de una señal directamente por su Transformada Discreta de Fourier, sin asumir estructura paramétrica:
+\begin{equation}
+S(f_k) = \frac{1}{N}\left|\sum_{n} (e_n-\bar{e})\,e^{-j2\pi f_k n}\right|^2, \quad f_k=k/N
+\label{eq:periodogram}
+\end{equation}
+
+\subsection{Asimetría y Curtosis}
+La asimetría (skewness) mide la simetría de una distribución respecto a su media (cero si es simétrica); la curtosis mide qué tan apuntada o achatada es respecto a la normal, que tiene curtosis$=3$.
+
+\subsection{¿Por Qué el Error de Síntesis No Es Ruido Blanco?}
+Sean $z_t$ y $ze_t$ dos realizaciones independientes del mismo AR($p$) (mismos $\varphi_i$, ruidos $a_t$ y $a_t'$ independientes). Por linealidad, su diferencia $e_t=z_t-ze_t$ satisface la misma recursión homogénea, con $(a_t-a_t')$ como su propio término de ruido:
+\begin{equation}
+e_t = \varphi_1 e_{t-1} + \varphi_2 e_{t-2} + \cdots + \varphi_p e_{t-p} + (a_t-a_t')
+\label{eq:error}
+\end{equation}
+Es decir, $e_t$ hereda la estructura AR($p$) del modelo --su ACF y espectro no deberían ser los de un ruido blanco puro. Esto difiere del error de predicción a un paso, que sí debería ser blanco si el modelo es adecuado.
+
+\section{Metodología}
+El procedimiento se implementó en MATLAB y Julia con lógica idéntica, para verificación cruzada. Los resultados de referencia corresponden a la corrida en MATLAB. Pasos: (1) cargar y centrar los $N=100$ datos; (2) estimar la ACF muestral hasta el rezago 10; (3) calcular la PACF (Levinson-Durbin) y seleccionar $p$; (4) resolver Yule-Walker para $\hat{\boldsymbol{\varphi}}$; (5) calcular $\sigma_z^2$, $\sigma_a^2$ y verificar estacionariedad (raíces); (6) evaluar el espectro teórico; (7) sintetizar dos realizaciones (condiciones iniciales reales y aleatorias); (8) analizar el error (estadística, ACF, periodograma); (9) repetir la síntesis para $N=5,10,15$ y calcular el MSE.
+
+\section{Resultados}
+
+\subsection{Estimación de los Parámetros del Modelo AR($p$)}
+La PACF (Fig.~\ref{fig:pacf}) corta abruptamente después del rezago 2 (valores $0.559$ y $-0.611$, fuera de la banda $\pm 0.196$); el resto permanece dentro, salvo un repunte aislado en el rezago 9 (esperable por azar). Se selecciona $p=2$. Resolviendo Yule-Walker: $\varphi_1=0.898208$, $\varphi_2=-0.613929$. Las raíces características son el par complejo $0.7315\pm1.0458j$, con $|\text{raíz}|=1.2763>1$ --el modelo es estacionario.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/01_pacf.png}
+\caption{PACF estimada por Levinson-Durbin y banda de confianza del 95\%.}
+\label{fig:pacf}
+\end{figure}
+
+\subsection{Varianza y Espectro de Potencia}
+\begin{table}[htbp]
+\caption{Varianza del proceso y del ruido blanco}
+\centering
+\begin{tabular}{lc}
+\hline
+\textbf{Parámetro} & \textbf{Valor} \\
+\hline
+$\sigma_z^2$ (proceso) & 0.021272 \\
+$\sigma_a^2$ (ruido blanco) & 0.009149 \\
+\hline
+\end{tabular}
+\label{tab:var}
+\end{table}
+
+El espectro teórico (Fig.~\ref{fig:spec}) presenta un único pico en $f=0.150$, $S_z(0.15)=0.0914$ --consistente con el ángulo de las raíces complejas, $\arctan(1.0458/0.7315)/(2\pi)\approx 0.153$ ciclos/muestra.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/02_espectro.png}
+\caption{Espectro de potencia teórico del modelo AR(2) estimado.}
+\label{fig:spec}
+\end{figure}
+
+\subsection{Síntesis con Dos Condiciones Iniciales}
+Se generó $ze_t$ ($N=100$) partiendo de (i) los valores reales $z_1,z_2$, y (ii) valores aleatorios $\sim N(0,\sigma_z)$. En ambos casos (Fig.~\ref{fig:series}), $ze_t$ sigue a $z_t$ solo $\sim$10--15 pasos antes de desacoplarse, conservando el mismo carácter estadístico (período $\sim$6.7 muestras, amplitud comparable).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/03_series_sintetizadas.png}
+\caption{Serie real vs. sintetizada, ambas condiciones iniciales.}
+\label{fig:series}
+\end{figure}
+
+\subsection{Análisis del Error de Síntesis}
+
+\begin{table}[htbp]
+\caption{Estadística descriptiva del error}
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{Estadístico} & \textbf{Mismas C.I.} & \textbf{C.I. dist.} \\
+\hline
+Media & 0.00887 & 0.00950 \\
+Varianza & 0.03709 & 0.04788 \\
+Desv. estándar & 0.19258 & 0.21882 \\
+Skewness & 0.21324 & 0.27796 \\
+Kurtosis & 2.49307 & 2.64908 \\
+\hline
+\end{tabular}
+\label{tab:errstats}
+\end{table}
+
+\begin{table*}[t]
+\caption{ACF del error (banda 95\% $=\pm0.196$; negrita = fuera de banda)}
+\centering
+\begin{tabular}{lccccccccccc}
+\hline
+\textbf{$k$} & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\hline
+Mismas C.I. & 1.000 & \textbf{0.519} & -0.137 & \textbf{-0.377} & \textbf{-0.257} & -0.077 & -0.042 & -0.032 & 0.013 & -0.029 & -0.034 \\
+C.I. distintas & 1.000 & \textbf{0.618} & -0.026 & \textbf{-0.444} & \textbf{-0.425} & -0.172 & 0.021 & 0.083 & 0.073 & 0.062 & 0.078 \\
+\hline
+\end{tabular}
+\label{tab:acferr}
+\end{table*}
+
+En ambos escenarios, los rezagos 1, 3 y 4 salen significativamente fuera de la banda de confianza --y el periodograma del error (Fig.~\ref{fig:err1}--\ref{fig:err2}) muestra un patrón no plano (más potencia en frecuencias bajas que en altas), coherente con la ACF.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/04_error_mismasCI.png}
+\caption{Error, ACF y periodograma --mismas condiciones iniciales.}
+\label{fig:err1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/05_error_CIdistintas.png}
+\caption{Error, ACF y periodograma --condiciones iniciales distintas.}
+\label{fig:err2}
+\end{figure}
+
+Tal como predice la Sección II-K, el error de síntesis no es ruido blanco: hereda la dinámica AR(2) del modelo por ser diferencia de dos realizaciones independientes del mismo proceso lineal --no es una falla de ajuste.
+
+\subsection{Horizontes de Predicción Variables}
+Repitiendo la síntesis (i) limitada a $N\in\{5,10,15\}$ (Fig.~\ref{fig:horiz}):
+
+\begin{table}[htbp]
+\caption{MSE por horizonte de predicción}
+\centering
+\begin{tabular}{lcc}
+\hline
+\textbf{$N$} & \textbf{MSE (MATLAB)} & \textbf{MSE (Julia)} \\
+\hline
+5 & 0.01942 & 0.02860 \\
+10 & 0.02610 & 0.01869 \\
+15 & 0.01912 & 0.04683 \\
+\hline
+\end{tabular}
+\label{tab:mse}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/06_horizontes.png}
+\caption{Serie real vs. sintetizada, horizontes $N=5,10,15$.}
+\label{fig:horiz}
+\end{figure}
+
+El MSE no crece monótonamente con $N$ --con tan pocos puntos por promedio, es una estimación de alta varianza sobre una sola realización aleatoria, no evidencia de mejora del modelo a horizontes largos.
+
+\section{Discusión y Conclusiones}
+\begin{itemize}
+\item La PACF vía Levinson-Durbin permitió justificar objetivamente el orden del modelo ($p=2$), no especificado en el enunciado.
+\item El AR(2) estimado es estacionario (raíces complejas, $|\text{raíz}|=1.276$) y captura un pico espectral en $f\approx0.15$, consistente con el ángulo de esas raíces.
+\item Las series sintetizadas reproducen el carácter estadístico de los datos reales, no su trayectoria exacta más allá de $\sim$10--15 pasos --comportamiento esperado de cualquier simulación estocástica excitada por ruido nuevo.
+\item El error de síntesis no es blanco por razones estructurales (diferencia de dos realizaciones independientes del mismo sistema lineal), confirmado en dos lenguajes con dos realizaciones de ruido distintas --no es un artefacto de una corrida particular.
+\item El MSE por horizonte no debe leerse como tendencia monótona dado el tamaño muestral pequeño; una conclusión robusta requeriría Monte Carlo.
+\end{itemize}
+
+\begin{thebibliography}{3}
+\bibitem{minchala2026}
+L. I. Minchala, ``03\_parametricModeling.pdf,'' Modelado e Identificación de Sistemas, Maestría en Ciencias de la Ingeniería Eléctrica, Universidad de Cuenca, 2026.
+\bibitem{box2015}
+G. E. P. Box, G. M. Jenkins, G. C. Reinsel, and G. M. Ljung, \emph{Time Series Analysis: Forecasting and Control}, 5th ed. Hoboken, NJ, USA: Wiley, 2015.
+\bibitem{ljung1999}
+L. Ljung, \emph{System Identification: Theory for the User}, 2nd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1999.
+\end{thebibliography}
+
+\end{document}
