@@ -1,0 +1,430 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">12/09/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">09:47:35 p. m.</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc" class="file"><acronym title="C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc">C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">30</td></tr>
+</table>
+</td>
+</table><a name="IDQEW0GKRPZWXGCVXCXAHHE2VEWDI5LNXUPOBNVKMDH1U4V0K0JXXG"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDPT5RAUREPUNRJMFY2VMINJJ2RCA4UYDO2ER4ZDM1CBGXFSXFBG4D">Clearance Constraint (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDOZFJ0MDH0SIPGQEQ1YKHIZOP4CDSHC4UAYHTPKJK10O0JJ0B4AJL">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID1IVUGDC2L5X1DUOU2N5HVISQYGBXNIS2CX2ZUXJ0G0X12VGFTYFK">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">16</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDI0TTVGY204TKBADIDJDB0A1VWPITPKYTLH5NM3FVPWQ1H0WWINJD">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDHOVV2Z4LHON0JIFXJ4WJH4OEIOK3TGWKRTMG1DCER5XVXJI55KCP">Width Constraint (Min=10mil) (Max=10mil) (Preferred=10mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDUD0KGYQUNOQMGQM5TEWI5MOXUNSURTUJ5WTRC5MR0YIO10YR1RZI">Width Constraint (Min=25mil) (Max=25mil) (Preferred=25mil) (InNetClass('Power'))</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVRMYSPQZG1J4DFLZXVBZXIA3MPUMCTHPZZMUYYGFW5KYCFO3JKUC">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDXU0120HIKWLXLR4TTS0AUNJTAFEEY4LIMPHIATGD35JWOYJVD1KN">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTFRT42KUE5JKFIHVMVEELEGSQJVM33BVSL1A1PGOFQCLN0UJZJRF">Hole Size Constraint (Min=1mil) (Max=100mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDASGVTW4VP3KTDAW130EKDDVANPFDWSFMUB4S2KEXC2HNIBU2P4GG">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5KAPZYVQWRJJHHRXLMB0JXC0ECIYEXSYVUHHJMKPJMTO2RPL30CB">Minimum Solder Mask Sliver (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#ID52WPJ5L24SYEBGWNBQCEKMIFEDGVXFUPPZ505WLIBRSKTJBACZJB">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</a></td>
+<td class="column2">14</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID41XVE4XRA013JHSU3YUJB0J5HFLXU1UDIN3C3OBR10BALQMWH4GJ">Silk to Silk (Clearance=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDLE0U3JRL0HBBOQML5USAHS3KBHRZ4BHTZSIWJG2JTCDXASKEL">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDUXW3TLQE1QZPDBMHL1BS0GUJVLW4143WIVUGVZMW0GI1TQVYICHI">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">30</td>
+</tr>
+</table><br><a name="ID1IVUGDC2L5X1DUOU2N5HVISQYGBXNIS2CX2ZUXJ0G0X12VGFTYFK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8009.606mil|Location2.X=8232.126mil|Location1.Y=1814.409mil|Location2.Y=1865.591mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8009.606mil|Location2.X=8232.126mil|Location1.Y=1814.409mil|Location2.Y=1865.591mil|Absolute=True">Un-Routed Net Constraint: Net NetC1_1 Between Pad C1-1(8024.567mil,1840mil) on Top Layer And Pad C2-1(8222.283mil,1840mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7852.52mil|Location2.X=8039.528mil|Location1.Y=1673.976mil|Location2.Y=1865.591mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7852.52mil|Location2.X=8039.528mil|Location1.Y=1673.976mil|Location2.Y=1865.591mil|Absolute=True">Un-Routed Net Constraint: Net NetC1_1 Between Pad D1-1(7885mil,1706.457mil) on Multi-Layer And Pad C1-1(8024.567mil,1840mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8080.079mil|Location2.X=8267.559mil|Location1.Y=1814.409mil|Location2.Y=1865.591mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8080.079mil|Location2.X=8267.559mil|Location1.Y=1814.409mil|Location2.Y=1865.591mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C1-2(8095.039mil,1840mil) on Top Layer And Pad C2-2(8257.717mil,1840mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7625.748mil|Location2.X=8110mil|Location1.Y=1814.409mil|Location2.Y=1985.079mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7625.748mil|Location2.X=8110mil|Location1.Y=1814.409mil|Location2.Y=1985.079mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad J1-2(7649.37mil,1961.457mil) on Multi-Layer And Pad C1-2(8095.039mil,1840mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8212.441mil|Location2.X=8533.661mil|Location1.Y=1674.961mil|Location2.Y=1850.827mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8212.441mil|Location2.X=8533.661mil|Location1.Y=1674.961mil|Location2.Y=1850.827mil|Absolute=True">Un-Routed Net Constraint: Net NetC1_1 Between Pad C2-1(8222.283mil,1840mil) on Top Layer And Pad U1-1(8493.622mil,1715mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8247.874mil|Location2.X=8533.661mil|Location1.Y=1774.961mil|Location2.Y=1855.039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8247.874mil|Location2.X=8533.661mil|Location1.Y=1774.961mil|Location2.Y=1855.039mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C2-2(8257.717mil,1840mil) on Top Layer And Pad U1-2(8493.622mil,1815mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8712.441mil|Location2.X=9019.528mil|Location1.Y=1774.409mil|Location2.Y=1825.591mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8712.441mil|Location2.X=9019.528mil|Location1.Y=1774.409mil|Location2.Y=1825.591mil|Absolute=True">Un-Routed Net Constraint: Net NetC3_1 Between Pad C3-1(8722.283mil,1805mil) on Top Layer And Pad C4-1(9004.567mil,1800mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8453.583mil|Location2.X=8732.126mil|Location1.Y=1794.173mil|Location2.Y=1955.039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8453.583mil|Location2.X=8732.126mil|Location1.Y=1794.173mil|Location2.Y=1955.039mil|Absolute=True">Un-Routed Net Constraint: Net NetC3_1 Between Pad U1-3(8493.622mil,1915mil) on Multi-Layer And Pad C3-1(8722.283mil,1805mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8747.874mil|Location2.X=9090mil|Location1.Y=1774.409mil|Location2.Y=1825.591mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8747.874mil|Location2.X=9090mil|Location1.Y=1774.409mil|Location2.Y=1825.591mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C3-2(8757.717mil,1805mil) on Top Layer And Pad C4-2(9075.039mil,1800mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8453.583mil|Location2.X=8767.559mil|Location1.Y=1774.961mil|Location2.Y=1855.039mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8453.583mil|Location2.X=8767.559mil|Location1.Y=1774.961mil|Location2.Y=1855.039mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-2(8493.622mil,1815mil) on Multi-Layer And Pad C3-2(8757.717mil,1805mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8989.606mil|Location2.X=9304.252mil|Location1.Y=1774.409mil|Location2.Y=1955.079mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8989.606mil|Location2.X=9304.252mil|Location1.Y=1774.409mil|Location2.Y=1955.079mil|Absolute=True">Un-Routed Net Constraint: Net NetC3_1 Between Pad C4-1(9004.567mil,1800mil) on Top Layer And Pad J2-1(9280.63mil,1931.457mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8900.591mil|Location2.X=9090mil|Location1.Y=1774.409mil|Location2.Y=2094.528mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8900.591mil|Location2.X=9090mil|Location1.Y=1774.409mil|Location2.Y=2094.528mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad D2-1(8930.118mil,2065mil) on Multi-Layer And Pad C4-2(9075.039mil,1800mil) on Top Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9060.079mil|Location2.X=9382.992mil|Location1.Y=1774.409mil|Location2.Y=1955.079mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9060.079mil|Location2.X=9382.992mil|Location1.Y=1774.409mil|Location2.Y=1955.079mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad C4-2(9075.039mil,1800mil) on Top Layer And Pad J2-2(9359.37mil,1931.457mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7547.008mil|Location2.X=7917.48mil|Location1.Y=1937.835mil|Location2.Y=2046.024mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=7547.008mil|Location2.X=7917.48mil|Location1.Y=1937.835mil|Location2.Y=2046.024mil|Absolute=True">Un-Routed Net Constraint: Net NetD1_2 Between Pad J1-1(7570.63mil,1961.457mil) on Multi-Layer And Pad D1-2(7885mil,2013.543mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8672.874mil|Location2.X=9049.409mil|Location1.Y=2035.473mil|Location2.Y=2120.827mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8672.874mil|Location2.X=9049.409mil|Location1.Y=2035.473mil|Location2.Y=2120.827mil|Absolute=True">Un-Routed Net Constraint: Net NetD2_2 Between Pad R1-2(8682.717mil,2110mil) on Top Layer And Pad D2-2(9019.882mil,2065mil) on Multi-Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8453.583mil|Location2.X=8657.126mil|Location1.Y=1874.961mil|Location2.Y=2120.827mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8453.583mil|Location2.X=8657.126mil|Location1.Y=1874.961mil|Location2.Y=2120.827mil|Absolute=True">Un-Routed Net Constraint: Net NetC3_1 Between Pad U1-3(8493.622mil,1915mil) on Multi-Layer And Pad R1-1(8647.283mil,2110mil) on Top Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID52WPJ5L24SYEBGWNBQCEKMIFEDGVXFUPPZ505WLIBRSKTJBACZJB"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8036.76mil|Location2.X=8048.01mil|Location1.Y=1812.59mil|Location2.Y=1823.84mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8036.76mil|Location2.X=8048.01mil|Location1.Y=1812.59mil|Location2.Y=1823.84mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.707mil &lt; 10mil) Between Pad C1-1(8024.567mil,1840mil) on Top Layer And Track (8048.189mil,1818.347mil)(8071.811mil,1818.347mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.707mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8036.76mil|Location2.X=8048.01mil|Location1.Y=1856.16mil|Location2.Y=1867.41mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8036.76mil|Location2.X=8048.01mil|Location1.Y=1856.16mil|Location2.Y=1867.41mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.707mil &lt; 10mil) Between Pad C1-1(8024.567mil,1840mil) on Top Layer And Track (8048.189mil,1861.654mil)(8071.811mil,1861.654mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.707mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8071.794mil|Location2.X=8083.044mil|Location1.Y=1812.588mil|Location2.Y=1823.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8071.794mil|Location2.X=8083.044mil|Location1.Y=1812.588mil|Location2.Y=1823.838mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.313mil &lt; 10mil) Between Pad C1-2(8095.039mil,1840mil) on Top Layer And Track (8048.189mil,1818.347mil)(8071.811mil,1818.347mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.313mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8071.794mil|Location2.X=8083.044mil|Location1.Y=1856.162mil|Location2.Y=1867.412mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8071.794mil|Location2.X=8083.044mil|Location1.Y=1856.162mil|Location2.Y=1867.412mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.313mil &lt; 10mil) Between Pad C1-2(8095.039mil,1840mil) on Top Layer And Track (8048.189mil,1861.654mil)(8071.811mil,1861.654mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.313mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8228.962mil|Location2.X=8240.212mil|Location1.Y=1826.501mil|Location2.Y=1837.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8228.962mil|Location2.X=8240.212mil|Location1.Y=1826.501mil|Location2.Y=1837.751mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.921mil &lt; 10mil) Between Pad C2-1(8222.283mil,1840mil) on Top Layer And Track (8240mil,1832.126mil)(8240mil,1847.874mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.921mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8239.788mil|Location2.X=8251.038mil|Location1.Y=1826.501mil|Location2.Y=1837.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8239.788mil|Location2.X=8251.038mil|Location1.Y=1826.501mil|Location2.Y=1837.751mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.921mil &lt; 10mil) Between Pad C2-2(8257.717mil,1840mil) on Top Layer And Track (8240mil,1832.126mil)(8240mil,1847.874mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.921mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8728.962mil|Location2.X=8740.212mil|Location1.Y=1791.501mil|Location2.Y=1802.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8728.962mil|Location2.X=8740.212mil|Location1.Y=1791.501mil|Location2.Y=1802.751mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.921mil &lt; 10mil) Between Pad C3-1(8722.283mil,1805mil) on Top Layer And Track (8740mil,1797.126mil)(8740mil,1812.874mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.921mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8739.788mil|Location2.X=8751.038mil|Location1.Y=1791.501mil|Location2.Y=1802.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8739.788mil|Location2.X=8751.038mil|Location1.Y=1791.501mil|Location2.Y=1802.751mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.921mil &lt; 10mil) Between Pad C3-2(8757.717mil,1805mil) on Top Layer And Track (8740mil,1797.126mil)(8740mil,1812.874mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.921mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9016.76mil|Location2.X=9028.01mil|Location1.Y=1772.59mil|Location2.Y=1783.84mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9016.76mil|Location2.X=9028.01mil|Location1.Y=1772.59mil|Location2.Y=1783.84mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.707mil &lt; 10mil) Between Pad C4-1(9004.567mil,1800mil) on Top Layer And Track (9028.189mil,1778.347mil)(9051.811mil,1778.347mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.707mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9016.76mil|Location2.X=9028.01mil|Location1.Y=1816.16mil|Location2.Y=1827.41mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9016.76mil|Location2.X=9028.01mil|Location1.Y=1816.16mil|Location2.Y=1827.41mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.707mil &lt; 10mil) Between Pad C4-1(9004.567mil,1800mil) on Top Layer And Track (9028.189mil,1821.654mil)(9051.811mil,1821.654mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.707mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9051.794mil|Location2.X=9063.044mil|Location1.Y=1772.588mil|Location2.Y=1783.838mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9051.794mil|Location2.X=9063.044mil|Location1.Y=1772.588mil|Location2.Y=1783.838mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.313mil &lt; 10mil) Between Pad C4-2(9075.039mil,1800mil) on Top Layer And Track (9028.189mil,1778.347mil)(9051.811mil,1778.347mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.313mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9051.794mil|Location2.X=9063.044mil|Location1.Y=1816.162mil|Location2.Y=1827.412mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=9051.794mil|Location2.X=9063.044mil|Location1.Y=1816.162mil|Location2.Y=1827.412mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.313mil &lt; 10mil) Between Pad C4-2(9075.039mil,1800mil) on Top Layer And Track (9028.189mil,1821.654mil)(9051.811mil,1821.654mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [5.313mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8653.962mil|Location2.X=8665.212mil|Location1.Y=2096.501mil|Location2.Y=2107.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8653.962mil|Location2.X=8665.212mil|Location1.Y=2096.501mil|Location2.Y=2107.751mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.921mil &lt; 10mil) Between Pad R1-1(8647.283mil,2110mil) on Top Layer And Track (8665mil,2102.126mil)(8665mil,2117.874mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.921mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8664.788mil|Location2.X=8676.038mil|Location1.Y=2096.501mil|Location2.Y=2107.751mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\chino\Documents\maestria\M6 Diseno electronico y sistemas embebidos\ejemplos\03-fuente-lineal-regulada\PCB3.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=8664.788mil|Location2.X=8676.038mil|Location1.Y=2096.501mil|Location2.Y=2107.751mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (4.921mil &lt; 10mil) Between Pad R1-2(8682.717mil,2110mil) on Top Layer And Track (8665mil,2102.126mil)(8665mil,2117.874mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [4.921mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>
