@@ -1,0 +1,6 @@
+NAME                    IMAGE          COMMAND                   SERVICE   CREATED        STATUS                  PORTS
+taller1-compose-ub1-1   ubuntu_ot:v1   "bash -c 'echo \"nodo…"   ub1       1 second ago   Up Less than a second   
+taller1-compose-ub2-1   ubuntu_ot:v1   "bash -c 'echo \"nodo…"   ub2       1 second ago   Up Less than a second   
+taller1-compose-ub3-1   ubuntu_ot:v1   "bash -c 'echo \"nodo…"   ub3       1 second ago   Up Less than a second   
+taller1-compose-ub4-1   ubuntu_ot:v1   "bash -c 'echo \"nodo…"   ub4       1 second ago   Up Less than a second   
+taller1-compose-ub5-1   ubuntu_ot:v1   "bash -c 'echo \"nodo…"   ub5       1 second ago   Up Less than a second   

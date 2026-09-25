@@ -1,0 +1,8 @@
+PING ub5 (172.18.0.4) 56(84) bytes of data.
+64 bytes from taller1-compose-ub5-1.taller1-compose_red_ot (172.18.0.4): icmp_seq=1 ttl=64 time=0.097 ms
+64 bytes from taller1-compose-ub5-1.taller1-compose_red_ot (172.18.0.4): icmp_seq=2 ttl=64 time=0.064 ms
+64 bytes from taller1-compose-ub5-1.taller1-compose_red_ot (172.18.0.4): icmp_seq=3 ttl=64 time=0.160 ms
+
+--- ub5 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.064/0.107/0.160/0.039 ms

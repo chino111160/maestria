@@ -1,0 +1,15 @@
+CONTAINER ID   NAME                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+94094aaa5821   taller1-compose-ub1-1   0.00%     2.492MiB / 7.571GiB   0.03%     2.63kB / 462B     1.68MB / 0B       1
+3c1ce1c5a716   taller1-compose-ub2-1   0.00%     1.066MiB / 7.571GiB   0.01%     1.94kB / 126B     0B / 0B           1
+299f98df3f88   taller1-compose-ub3-1   0.00%     976KiB / 7.571GiB     0.01%     1.73kB / 126B     0B / 0B           1
+ce90a493f1d8   taller1-compose-ub4-1   0.00%     772KiB / 7.571GiB     0.01%     1.77kB / 126B     0B / 0B           1
+231ae503d07f   taller1-compose-ub5-1   0.00%     1.078MiB / 7.571GiB   0.01%     2.19kB / 462B     0B / 0B           1
+86c930e03113   conpot                  0.81%     90.81MiB / 7.571GiB   1.17%     15.2kB / 3.57kB   5.5MB / 20.5kB    2
+362b241440c2   fuxa                    0.02%     96.93MiB / 7.571GiB   1.25%     18.6kB / 135kB    99.3MB / 557kB    11
+0f6ebe096765   node-red                0.00%     64.72MiB / 7.571GiB   0.83%     17.3kB / 4.72kB   77.3MB / 61.4kB   12
+731305a625e1   opc-plc                 1.80%     230.8MiB / 7.571GiB   2.98%     17.1kB / 126B     88.8MB / 172kB    49
+8fe2a6087f29   mosquitto               0.05%     5.93MiB / 7.571GiB    0.08%     17.1kB / 126B     7.76MB / 0B       1
+e5d8c7bd48a4   modbus-sim              0.00%     48.42MiB / 7.571GiB   0.62%     16.7kB / 455B     14.4MB / 0B       1
+48876c12474d   opcua-py                0.09%     83.11MiB / 7.571GiB   1.07%     18.5kB / 2.23kB   0B / 774kB        2
+d38f226d4300   ignition                1.52%     1.088GiB / 7.571GiB   14.37%    19kB / 31.9kB     98.3MB / 346MB    201
+65cffc06187b   openplc                 0.02%     23.25MiB / 7.571GiB   0.30%     21.1kB / 14.5kB   17.9MB / 160kB    2

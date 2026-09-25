@@ -1,0 +1,10 @@
+NAME         IMAGE                                      STATUS
+conpot       honeynet/conpot:latest                     Up 12 minutes
+fuxa         frangoteam/fuxa:latest                     Up 14 minutes
+ignition     inductiveautomation/ignition:latest        Up 14 minutes (healthy)
+modbus-sim   oitc/modbus-server:latest                  Up 14 minutes
+mosquitto    eclipse-mosquitto:2                        Up 14 minutes
+node-red     nodered/node-red:latest                    Up 14 minutes (healthy)
+opc-plc      mcr.microsoft.com/iotedge/opc-plc:latest   Up 14 minutes
+opcua-py     ot-lab-opcua-py                            Up 14 minutes
+openplc      tuttas/openplc_v3                          Up 14 minutes

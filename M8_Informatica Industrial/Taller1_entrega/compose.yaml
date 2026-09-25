@@ -1,0 +1,16 @@
+# Ejercicio 2 — el Ejercicio 1 declarado en un solo archivo
+services:
+  ub1: &nodo
+    image: ubuntu_ot:v1      # &nodo define la plantilla
+    # Una línea a stdout al arrancar (si no, "compose logs" queda vacío: sleep no escribe nada)
+    # y luego sleep infinity como PID 1 que no termina
+    command: ["bash", "-c", "echo \"nodo $$(hostname) listo en red_ot\"; exec sleep infinity"]
+    networks: [red_ot]       # *nodo la reutiliza
+  ub2: *nodo
+  ub3: *nodo
+  ub4: *nodo
+  ub5: *nodo
+
+networks:
+  red_ot:
+    driver: bridge

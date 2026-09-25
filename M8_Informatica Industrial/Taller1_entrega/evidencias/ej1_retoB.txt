@@ -1,0 +1,11 @@
+# Reto B: ubX creado sin --network (bridge por defecto); ub1 en red_ot
+$ ping -c 2 ubX   (desde ub1)
+ping: ubX: Name or service not known
+
+IP de ubX en la bridge por defecto: 172.17.0.2
+$ ping -c 2 -W 2 172.17.0.2   (desde ub1)
+PING 172.17.0.2 (172.17.0.2) 56(84) bytes of data.
+
+--- 172.17.0.2 ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1008ms
+

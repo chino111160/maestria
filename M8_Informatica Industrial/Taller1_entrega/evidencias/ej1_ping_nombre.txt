@@ -1,0 +1,8 @@
+PING ub5 (172.18.0.6) 56(84) bytes of data.
+64 bytes from ub5.red_ot (172.18.0.6): icmp_seq=1 ttl=64 time=0.114 ms
+64 bytes from ub5.red_ot (172.18.0.6): icmp_seq=2 ttl=64 time=0.225 ms
+64 bytes from ub5.red_ot (172.18.0.6): icmp_seq=3 ttl=64 time=0.079 ms
+
+--- ub5 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2006ms
+rtt min/avg/max/mdev = 0.079/0.139/0.225/0.062 ms

@@ -1,0 +1,80 @@
+[
+    {
+        "Name": "red_ot",
+        "Id": "0abdf351bf390f4c67652c9e2e4498279a80f50f9652294ff3cfe385541735dc",
+        "Created": "2026-09-23T15:33:17.395554498Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {},
+        "Containers": {
+            "486c3b946ea8980c199572b9d3d40e1e00cf0888e058bc6e81d83c35b9d72e3c": {
+                "Name": "ub2",
+                "EndpointID": "1d8a5127b22c8c18b4749ec73eef025baa34d5c3a8333651f8fa31d0e8d13907",
+                "MacAddress": "ea:7f:e8:c5:0b:58",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            },
+            "49eec7cfb4de8e0be84e9792469c9c7fa884b0dca379c8d19989189933f5817b": {
+                "Name": "ub4",
+                "EndpointID": "f606f213741e873e94f5a2d07a86860acadd9178c763d7f5c7927d22cf23c1cf",
+                "MacAddress": "ce:f3:29:bd:71:5e",
+                "IPv4Address": "172.18.0.5/16",
+                "IPv6Address": ""
+            },
+            "a0fdaa4b463dd5a603cd7aa3b8119a4744a1c055dd656c73a44cbca9afb0e152": {
+                "Name": "ub1",
+                "EndpointID": "3ac06dcf9e96119c0f5e5992fcebba78f75795cb538b876de6a8ee9fb2e9eeed",
+                "MacAddress": "9a:25:1b:9c:a6:f6",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "ab736a451243d14c2021921d8a41172ee3866acb7efb237c6b8ad4e5e35dde49": {
+                "Name": "ub3",
+                "EndpointID": "a20b61cbee4dbfea2e36ac740d5c8ff5d17896fa35057431fd45fda88bf64950",
+                "MacAddress": "da:bb:44:ed:2f:27",
+                "IPv4Address": "172.18.0.4/16",
+                "IPv6Address": ""
+            },
+            "f1cbf9998e5555e37d1adf0e860dc8aea777d639dc4cb58d458fec38ff27d889": {
+                "Name": "ub5",
+                "EndpointID": "a223af9e329b462a40d1a142860aba2b8cf62295def89085356b6f1be2862bf9",
+                "MacAddress": "a6:b9:78:b4:ac:bb",
+                "IPv4Address": "172.18.0.6/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 8,
+                        "DynamicIPsAvailable": 65528
+                    }
+                }
+            }
+        }
+    }
+]

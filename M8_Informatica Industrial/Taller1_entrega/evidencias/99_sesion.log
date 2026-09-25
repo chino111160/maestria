@@ -1,0 +1,13 @@
++ EV=evidencias
++ mkdir -p evidencias
++ docker version
++ docker images
++ docker ps -a
++ docker compose up -d
++ docker compose ps
++ docker compose exec -T ub1 ping -c 3 ub5
+++ docker network ls -q -f name=red_ot
++ docker network inspect 154cf9639725
++ docker compose logs --no-color -t
++ docker stats --no-stream
++ tar czf T1_evidencias.tgz evidencias

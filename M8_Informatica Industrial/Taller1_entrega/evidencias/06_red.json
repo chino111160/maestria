@@ -1,0 +1,85 @@
+[
+    {
+        "Name": "taller1-compose_red_ot",
+        "Id": "154cf9639725326a63353305d1b93dab7cb22eb26f37c679b195a4f0df6602b9",
+        "Created": "2026-09-23T15:35:00.616732022Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "172.18.0.0/16",
+                    "Gateway": "172.18.0.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {
+            "com.docker.network.enable_ipv4": "true",
+            "com.docker.network.enable_ipv6": "false"
+        },
+        "Labels": {
+            "com.docker.compose.config-hash": "23438a4ef7b1c4c75ed80e25f3bede724144705dd27c12e8c6752fa27a3a256f",
+            "com.docker.compose.network": "red_ot",
+            "com.docker.compose.project": "taller1-compose",
+            "com.docker.compose.version": "5.5.1"
+        },
+        "Containers": {
+            "231ae503d07f4eea1fef5c32da819cf4838f59a2e1e6fa9949717c7bf2a5f394": {
+                "Name": "taller1-compose-ub5-1",
+                "EndpointID": "5f1faa04e77c052c488cea78398a44bcca608ae95c388539a8b8eae54dafb274",
+                "MacAddress": "2e:48:60:97:46:b5",
+                "IPv4Address": "172.18.0.4/16",
+                "IPv6Address": ""
+            },
+            "299f98df3f8853250a57fe67211cee568fffe0d1ea862ff51c5d39e408b85c66": {
+                "Name": "taller1-compose-ub3-1",
+                "EndpointID": "083fdbe66c9b7674b420ece4a27d5384ee63c2e99dafb8d14b74baf5e75da551",
+                "MacAddress": "02:4b:09:94:85:99",
+                "IPv4Address": "172.18.0.6/16",
+                "IPv6Address": ""
+            },
+            "3c1ce1c5a71605816e4eada4dd4328828371fede6d94250d2f2e2d23b564af8d": {
+                "Name": "taller1-compose-ub2-1",
+                "EndpointID": "85f11f6435022c2d0e1f28cd3c0be19624ea65762c22cf968c1ad5ab941d79eb",
+                "MacAddress": "62:a4:62:c1:24:42",
+                "IPv4Address": "172.18.0.3/16",
+                "IPv6Address": ""
+            },
+            "94094aaa5821f75933338cdef9372766480a6f17ee5bd3e2ec0a95d818d814d6": {
+                "Name": "taller1-compose-ub1-1",
+                "EndpointID": "097927c48919faceb6bc38cb1a079fe61c6d5d031954a9fc17ed153140521e8a",
+                "MacAddress": "c6:6e:8b:0a:a2:52",
+                "IPv4Address": "172.18.0.2/16",
+                "IPv6Address": ""
+            },
+            "ce90a493f1d87dd2ae9cccd615693b1911aa43cf0fce0fd940bde760ee570487": {
+                "Name": "taller1-compose-ub4-1",
+                "EndpointID": "4bb1f219243e1510aec0997b6c6a895a72dccb7214e37db343d8bf8426205236",
+                "MacAddress": "1e:dc:e7:62:c3:31",
+                "IPv4Address": "172.18.0.5/16",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "172.18.0.0/16": {
+                        "IPsInUse": 8,
+                        "DynamicIPsAvailable": 65528
+                    }
+                }
+            }
+        }
+    }
+]

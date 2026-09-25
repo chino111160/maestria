@@ -1,0 +1,1 @@
+ping: ub5: No address associated with hostname

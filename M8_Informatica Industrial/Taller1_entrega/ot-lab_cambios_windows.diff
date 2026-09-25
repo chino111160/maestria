@@ -1,0 +1,22 @@
+diff --git a/docker-compose.windows.yml b/docker-compose.windows.yml
+index 40ce284..52d6ad0 100644
+--- a/docker-compose.windows.yml
++++ b/docker-compose.windows.yml
+@@ -67,7 +67,7 @@ services:
+     command: >
+       --pn=50000 --autoaccept --sph --sn=5 --sr=10 --st=uint
+       --fn=5 --fr=1 --ft=uint --gn=5 --ut --dca
+-    ports: ["50000:50000"]      # si el puerto está reservado en Windows: "4850:50000"
++    ports: ["4850:50000"]      # si el puerto está reservado en Windows: "4850:50000"
+     networks:
+       ot-lab: { ipv4_address: 172.28.0.20 }
+ 
+@@ -120,7 +120,7 @@ services:
+     restart: unless-stopped
+     # La imagen no tiene ENTRYPOINT y el binario no está en PATH: ruta completa y -f (foreground)
+     command: ["/home/conpot/.local/bin/conpot", "--template", "default", "--logfile", "/var/log/conpot/conpot.log", "-f", "--temp_dir", "/tmp"]
+-    ports: ["10502:502", "10102:102", "10080:80", "10161:161/udp"]
++    ports: ["10502:5020", "10102:10201", "10080:8800", "10161:16100/udp"]   # conpot escucha en puertos altos (ver docker logs conpot)
+     networks:
+       ot-lab: { ipv4_address: 172.28.0.90 }
+ 

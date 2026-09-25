@@ -1,0 +1,14 @@
+IMAGE                                      ID             DISK USAGE   CONTENT SIZE   EXTRA
+curlimages/curl:latest                     58adaa4e8dca       35.4MB         10.7MB        
+eclipse-mosquitto:2                        38c0da4f2ef8       41.8MB         13.6MB   U    
+frangoteam/fuxa:latest                     aa5002fd927b        899MB          210MB   U    
+hello-world:latest                         5e2309035332       25.9kB         9.49kB        
+honeynet/conpot:latest                     cd93e88d9e44        383MB         75.4MB   U    
+inductiveautomation/ignition:latest        28bd6b320157       4.46GB         2.11GB   U    
+mcr.microsoft.com/iotedge/opc-plc:latest   fa926a6fc4a5        356MB          100MB   U    
+nodered/node-red:latest                    a649dd711d55       1.02GB          232MB   U    
+oitc/modbus-server:latest                  32bfe144512e       94.4MB         24.2MB   U    
+ot-lab-opcua-py:latest                     d01a40bcd9a7        265MB         56.6MB   U    
+python:3.12-slim                           2f17fc044b57        179MB         45.4MB        
+tuttas/openplc_v3:latest                   94fb9e838734       1.17GB          281MB   U    
+ubuntu_ot:v1                               1dbe389e7d85        120MB         30.4MB        
