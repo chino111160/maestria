@@ -96,6 +96,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Juan Diego Belesaca Mendieta](entidades/juan-diego-belesaca.md) — profesor M6, sílabo completo
 - [Proyecto: serie de 8 ejemplos Altium](entidades/proyecto-serie-ejemplos-altium.md) — roadmap didáctico + diseño del capstone STM32 (M6)
 - [Práctica 1: fuente dual 7805/7812](entidades/practica-1-fuente-dual-7805-7812.md) — tarea real de clase (M6)
+- [Práctica 2: shield Arduino con buck TPS562201](entidades/practica-2-shield-arduino-tps562201.md) — tarea real de clase, en construcción (M6, 2026-09-29)
 - [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
 - [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado (reinstalado 23-sep, Ubuntu 26.04), 3 arreglos al compose de ot-lab (M8)
