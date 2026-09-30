@@ -3,8 +3,8 @@ tipo: concepto
 modulo: [M8]
 tags: [redes-industriales, modbus, opc-ua, scada, protocolos]
 fecha_creacion: 2026-09-24
-fecha_actualizacion: 2026-09-24
-fuentes: 1
+fecha_actualizacion: 2026-09-30
+fuentes: 2
 estado: activo
 ---
 
@@ -55,6 +55,17 @@ Esa es la diferencia estructural entre los dos protocolos: en Modbus el control 
 
 Se construyó de punta a punta la cadena `sensor simulado (servidor OPC UA propio en Python, asyncua) → conexión OPC UA en Ignition → tag del proyecto → componente visual (Numeric Label) en una pantalla` — ver el recorrido completo, con los errores reales encontrados (`Error_Configuration` por ruta OPC vacía, selección múltiple de tags al arrastrar), en [[../entidades/taller-1-docker]].
 
+La misma cadena se repitió con Modbus en el [[../entidades/taller-5-practicas-guiadas-otlab|Taller 5]]: `Device Connection` (Modbus TCP) → **servidor OPC UA interno de Ignition**, que actúa de traductor universal de protocolos → tag con sintaxis `[NombreDispositivo]Dirección` → componente en una vista Perspective. El dato clave: aunque `ModbusSim` se conecta por Modbus (no OPC UA), Ignition expone *todos* sus dispositivos — sin importar el protocolo real — a través de ese servidor OPC UA interno; por eso el tag se crea eligiendo "Ignition OPC UA Server", no el nombre del dispositivo Modbus directamente.
+
+## Cifrado real en OPC UA: verlo en la captura, no solo leerlo
+
+Con dos capturas de Wireshark sobre la misma variable (`Tanque1.Nivel` de `opcua-py`), se comparó `None/None` contra `Basic256Sha256`/`SignAndEncrypt`:
+
+- **Sin cifrar**: el filtro `opcua` de Wireshark reconoce `PublishRequest`/`PublishResponse`; inspeccionando un paquete se lee el valor real en texto plano: `Double: 76.8887457065281`.
+- **Cifrado**: el mismo filtro no encuentra nada — Wireshark ni siquiera etiqueta el protocolo, solo `TCP` genérico. En el volcado hexadecimal solo son legibles 4 bytes (`MSGF`, la cabecera "es un mensaje OPC UA completo"); todo lo demás es ruido sin patrón. Un atacante sabe que hay una conversación OPC UA (el "sobre" es visible), pero no puede leer ni un valor (el "contenido" está sellado).
+
+Es la demostración con bytes reales de por qué OPC UA puede ser "seguro por diseño" y Modbus, estructuralmente, no — Modbus nunca tuvo esta opción desde su diseño original.
+
 ## Ver también
 
-[[redes-industriales-fundamentos]], [[seguridad-en-redes-ot]], [[contenedores-docker]], [[../entidades/taller-1-docker]], [[../entidades/banco-de-control-ot-lab]]
+[[redes-industriales-fundamentos]], [[seguridad-en-redes-ot]], [[contenedores-docker]], [[../entidades/taller-1-docker]], [[../entidades/taller-5-practicas-guiadas-otlab]], [[../entidades/banco-de-control-ot-lab]]

@@ -3,8 +3,8 @@ tipo: entidad
 modulo: [M8]
 tags: [hardware, plc, docker, ot-lab]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-23
-fuentes: 2
+fecha_actualizacion: 2026-09-30
+fuentes: 3
 estado: activo
 ---
 
@@ -43,13 +43,14 @@ Réplica en contenedores de una planta completa, idéntica en macOS/Windows/Linu
 
 ## Entorno de desarrollo verificado en este equipo
 
-Ver [[entorno-ot-lab-docker]] para el registro completo de instalación (WSL2 + Docker Desktop + Ubuntu 26.04 desde la reinstalación del 23-sep-2026), los problemas encontrados y resueltos, y los hábitos de trabajo para el semestre. La tabla de los 9 servicios con IPs y puertos, y las 4 comprobaciones, están en [[taller-1-docker]].
+Ver [[entorno-ot-lab-docker]] para el registro completo de instalación (WSL2 + Docker Desktop + Ubuntu 26.04 desde la reinstalación del 23-sep-2026), los problemas encontrados y resueltos, y los hábitos de trabajo para el semestre. La tabla de los 9 servicios con IPs y puertos, y las 4 comprobaciones, están en [[taller-1-docker]]. Las prácticas guiadas completas de los 5 protocolos/capas (Modbus, OPC UA, SCADA, tráfico, honeypot) están en [[taller-5-practicas-guiadas-otlab]].
 
 ## Fuentes
 
 - `Clase 1 - Redes industriales e Industria 4.0.pdf`, `Clase 2 - Piramide CIM...pdf`
 - `Taller1_Docker_otlab_INI.pdf` (cap. 4 de la guía de ot-lab)
+- `Taller2_Practicas_guiadas_otlab_INI.pdf` (Taller 5, prácticas sobre los 9 servicios)
 
 ## Ver también
 
-[[redes-industriales-fundamentos]], [[piramide-cim-y-modelo-purdue]], [[entorno-ot-lab-docker]], [[taller-1-docker]], [[contenedores-docker]], [[pablo-barbecho]]
+[[redes-industriales-fundamentos]], [[piramide-cim-y-modelo-purdue]], [[entorno-ot-lab-docker]], [[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]], [[contenedores-docker]], [[pablo-barbecho]]

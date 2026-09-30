@@ -19,7 +19,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [M5 — Redes Complejas](modulos/m5-redes-complejas.md) — BFS/DFS, Dijkstra/Floyd-Warshall, flujo máximo, Louvain, K-means, percolación; proyecto SynchroCity (tesis) y red IEEE 24-bus. **Completo.**
 - [M6 — Diseño Electrónico y Sistemas Embebidos](modulos/m6-diseno-electronico-sistemas-embebidos.md) — Altium, PCB, esquemáticos jerárquicos, sistemas embebidos ESP32. **Completo** (sílabo, Capítulo 1, serie de 8 ejemplos, práctica 1).
 - [M7 — Modelado e Identificación](modulos/m7-modelado-identificacion.md) — sistemas LTI, modelado paramétrico, espacio de estados, filtro de Kalman, observadores, validación de modelos. **Completo: las 7 clases + todos los proyectos aplicados del vault ingeridos.**
-- [M8 — Informática Industrial](modulos/m8-informatica-industrial.md) — redes industriales, Industria 4.0, pirámide CIM/Purdue, control vs. datos, laboratorio OT en Docker. **Completo** (Clase 1, Clase 2, registro de instalación OT-Lab, Taller 1 Docker).
+- [M8 — Informática Industrial](modulos/m8-informatica-industrial.md) — redes industriales, Industria 4.0, pirámide CIM/Purdue, control vs. datos, laboratorio OT en Docker. **Completo** (Clase 1, Clase 2, registro de instalación OT-Lab, Talleres 1 y 5 Docker).
 
 ## Tesis — SynchroCity (sombra digital de tráfico, Cuenca)
 
@@ -54,8 +54,8 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Pirámide CIM y modelo Purdue](conceptos/piramide-cim-y-modelo-purdue.md) — 5 niveles CIM vs. 0-5+IDMZ Purdue, IEC 62443 (M8)
 - [Redes de control vs. redes de datos](conceptos/redes-de-control-vs-redes-de-datos.md) — determinismo, modelos de conexión (M8)
 - [Contenedores Docker](conceptos/contenedores-docker.md) — VM vs. contenedor, imágenes/capas, volúmenes, redes bridge, Compose (M8, 2026-09-23)
-- [Modbus y OPC UA en la práctica](conceptos/protocolos-modbus-opcua-practica.md) — trama Modbus byte a byte, offset 0-based vs. 4xxxx, nodos OPC UA con permisos (M8, 2026-09-24)
-- [Seguridad en redes OT](conceptos/seguridad-en-redes-ot.md) — honeypot Conpot, escaneo nmap, firma de un escaneo en logs, incidente real (M8, 2026-09-24)
+- [Modbus y OPC UA en la práctica](conceptos/protocolos-modbus-opcua-practica.md) — trama Modbus byte a byte, offset 0-based vs. 4xxxx, nodos OPC UA con permisos, cifrado real en captura (M8, 2026-09-30)
+- [Seguridad en redes OT](conceptos/seguridad-en-redes-ot.md) — honeypot Conpot, escaneo nmap, firma de un escaneo en logs, correlación forense byte a byte (M8, 2026-09-30)
 - [Identificación de sistemas](conceptos/identificacion-de-sistemas.md) — proceso de 4 pasos, formulación regresor/parámetros, caja negra vs. gris (M7)
 - [Método de mínimos cuadrados (LS)](conceptos/metodo-minimos-cuadrados.md) — función de costo, ecuaciones normales, ejemplos ARX/calentador, Actividad 2 resuelta (M7)
 - [Identificación gráfica (FOPDT)](conceptos/identificacion-grafica.md) — Ziegler-Nichols, Miller, Analítico; ejemplo de válvula de control (M7)
@@ -101,6 +101,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
 - [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado, 9/9 servicios Up tras corregir un incidente real (compose equivocado, 30-sep) (M8)
 - [Taller 1 — Contenedores Docker y ot-lab](entidades/taller-1-docker.md) — 3 ejercicios + ot-lab con 9 servicios y 5 comprobaciones; más prácticas de cap. 5 (SCADA, Wireshark, seguridad) (M8, 2026-09-24)
+- [Taller 5 — Prácticas guiadas (Modbus, OPC UA, SCADA, tráfico, honeypot)](entidades/taller-5-practicas-guiadas-otlab.md) — los 5 bloques resueltos por el usuario mismo, paso a paso (M8, 2026-09-30)
 - [Luis Ismael Minchala Ávila](entidades/luis-ismael-minchala.md) — profesor M7, control y energías renovables
 - [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)

@@ -1,0 +1,99 @@
+---
+tipo: entidad
+modulo: [M8]
+tags: [docker, ot-lab, modbus, opc-ua, scada, ignition, wireshark, honeypot, taller]
+fecha_creacion: 2026-09-30
+fecha_actualizacion: 2026-09-30
+fuentes: 1
+estado: activo
+---
+
+# Taller 5 — Prácticas guiadas del laboratorio: Modbus, OPC UA, SCADA, tráfico y honeypot (M8)
+
+Guía del docente para una sesión de 4 horas (+2h extra), sobre el laboratorio `ot-lab` ya instalado ([[taller-1-docker]]). El archivo se llama `Taller2_Practicas_guiadas_otlab_INI.pdf` pero internamente es **"Taller 5"** — mismo desajuste nombre/título interno que ya se vio con `Taller4_otlab_puesta_en_marcha_INI.pdf` (era el cap. 4, no un taller aparte). Recorre la cadena completa **campo → control → SCADA → tráfico → seguridad**, con teoría breve antes de cada práctica (clases 3, 6, 10, 12, 13, 15). Resuelto por el usuario mismo, tecleando cada comando y cada clic, con explicación paso a paso por ser nuevo en el tema — no ejecutado automáticamente.
+
+## Estructura (5 bloques + extra, 70 diapositivas)
+
+| Bloque | Tiempo | Contenido |
+|---|---|---|
+| 0 — Arranque | 15 min | `docker compose ps`, las 5 marcas del Taller 4 |
+| 1 — Modbus TCP | 50 min | Teoría MBAP/PDU a fondo, prácticas 1a (script) y 1b (OpenPLC maestro+esclavo) |
+| 2 — OPC UA | 40 min | OPC clásico vs. UA, los 2 servidores, UaExpert (sustituido por cliente en contenedor), Ignition como cliente |
+| 3 — SCADA | 50 min | Teoría del SCADA por dentro, Device Connections, tags, vista Perspective |
+| 4 — Tráfico | 45 min | Captura con `netshoot`, cifrado vs. claro, estadísticas, `nmap` |
+| 5 — Honeypot | 20 min | Reconocimiento y ataque simulado contra Conpot, correlación de logs |
+| Extra — FUXA/Node-RED | +2h | MQTT, SCADA alternativo — **no hecho en esta sesión** |
+
+## Bloque 1 — Modbus TCP
+
+**Práctica 1a**: configuración del "PLC del ejemplo" (pulsador, LED, ventilador, temperatura, CO2, consigna, umbral) en `modbus/server.json`, verificada por lectura/escritura manual con `pymodbus` en una consola Python interactiva dentro de un contenedor efímero. Los dos retos de la guía resueltos completos:
+
+- **Reto de bits** (4 entradas + 5 salidas): lectura en bloque, arranque de un actuador aislado (`write_coil`), y **parada de emergencia en una sola trama** (`write_coils`, FC 15) — con la reflexión de por qué una escritura atómica es indispensable en una emergencia real (una secuencia de 5 escrituras sueltas puede quedar a medias si la red falla a mitad de camino, dejando el proceso en un estado peligroso).
+- **Reto de palabras** (4 medidas + 5 parámetros): lectura en bloque, ajuste de un parámetro aislado, "modo verano" con `write_registers` (FC 16), y la pregunta de cierre resuelta con evidencia real: `write_register(2, 70000)` y `write_register(0, -5)` los rechaza **pymodbus antes de enviar nada** (`struct.error`), mientras que escribir 5 valores desbordando más allá de los registros declarados **sí se acepta sin queja** — Modbus no valida nada en el servidor.
+
+**Práctica 1b**: programa `monito.st` (copiado exacto de la lámina 28) subido a OpenPLC vía su API HTTP (`upload-program` → `upload-program-action` → `compile-program`, sesión autenticada con `curl`, sin usar el diálogo de archivo del navegador), compilado sin errores, lanzado y configurado como maestro del `Slave Device` `ModbusSim` con el mapeo exacto de la lámina 27. Confirmado con `docker logs` en modo `DEBUG` que OpenPLC sondea cada 100 ms. Dos pruebas dinámicas de escritura de vuelta (write-back): apagar el pulsador apaga el LED solo; subir el CO2 sobre el umbral enciende el ventilador solo — ambas verificadas leyendo directamente el coil real de `modbus-sim`, no solo el valor interno de OpenPLC.
+
+**Hallazgo real — interferencia de dos maestros simultáneos**: al reconfigurar `server.json` para el reto de bits/palabras sin detener antes el programa `monito` de OpenPLC (que seguía sondeando cada 100 ms), una lectura de coils mostró `[True, False]` en vez del `[False, False]` declarado — porque OpenPLC, con su lógica `led := pulsador`, reescribió el coil casi al instante después de que `modbus-sim` arrancara con la nueva configuración. Lección real y no buscada de cómo compiten varios maestros por el mismo esclavo — se resolvió deteniendo el PLC (`Stop PLC`) antes de cada reto.
+
+## Bloque 2 — OPC UA
+
+**Práctica 2a**: verificados los dos servidores con el cliente mínimo en contenedor (alternativa que la propia guía ofrece a UaExpert, que exige cuenta): `opcua-py` (propio, `Tanque1.Nivel/Temperatura/Valvula`) y `opc-plc` (simulador oficial de Microsoft, árbol de 9 nodos bajo `Objects` — mucho más rico, confirma su rol de "estresar" con volumen).
+
+**Práctica 2b**: `Valvula` confirmada como la única variable escribible (`write_value(True)`/`write_value(False)`, verificado por lectura posterior) — `Nivel` y `Temperatura` son de solo lectura por diseño del servidor.
+
+**Práctica 2c**: agregada la conexión `OPC_PLC` en Ignition (`opc.tcp://opc-plc:50000`, seguridad `None/None`, autenticación `Anonymous`, certificado confiado) usando el asistente completo paso a paso; reutilizada `opcua-py-lab` (ya existente de la sesión del 24-sep) en vez de duplicarla. Resultado: **3/3 Connected Servers**.
+
+## Bloque 3 — SCADA con Ignition
+
+**Práctica 3a**: dos Device Connections Modbus TCP creadas — `OpenPLC` (172.28.0.10:502) y `ModbusSim` (172.28.0.30:5020), ambas `CONNECTED`.
+
+**Práctica 3b**: proyecto nuevo `Practica_Modbus` creado en el Designer; tres tags OPC creados a mano (`HR1`/`HR2`/`HR3` → `[ModbusSim]HR1..3`), leyendo en vivo. Se explicó la ruta completa: `modbus-sim` (esclavo) → Device Connection (Práctica 3a) → servidor OPC UA interno de Ignition (traductor universal de protocolos) → tag con nombre (Práctica 3b).
+
+**Práctica 3c**: vista Perspective `PRINCIPAL` creada, con los 3 tags arrastrados como componentes `Label` (equivalente en Perspective al "Numeric Label" de Vision que menciona la guía). Verificado en una **sesión web real** (`localhost:8088/data/perspective/client/Practica_Modbus`, en el navegador, sin el Designer de por medio) que los tres valores se actualizan solos — incluida una escritura en vivo desde Python (`write_register(1, 999)`) que se reflejó en la pantalla sin refrescar, el criterio de éxito exacto de la lámina 43.
+
+**Incidente durante el bloque**: el módulo de prueba de Ignition (`Trial Mode`) expiró dos veces durante la sesión (cada ventana dura 2h) — resuelto ambas veces con "Log In to Reset" desde el panel web.
+
+## Bloque 4 — Captura de tráfico
+
+**Práctica 4a**: capturado el tráfico Modbus de OpenPLC hacia `modbus-sim` con `netshoot --net container:openplc` + `tshark -d tcp.port==5020,mbtcp` (mismo fix de puerto/disector que documenta la guía, ya visto también en la sesión del 24-sep). Confirmada la "firma" de sondeo: transacciones cada ~100 ms exactos, alternando FC 2/3/4.
+
+**Práctica 4b**: comparación cifrado vs. claro con dos capturas reales (no con UaExpert, con Ignition):
+- **Sin cifrar** (conexión `opcua-py-lab`, `None/None`): filtro `-Y opcua` reconoce `PublishRequest`/`PublishResponse`; inspección de un paquete (`-V`) muestra el valor real en texto plano: `Double: 76.8887457065281`.
+- **Cifrado** (conexión nueva `OPC_PLC_cifrado`, `Basic256Sha256`/`SignAndEncrypt`, con `OPC_PLC` deshabilitada temporalmente para no mezclar tráfico): el filtro `-Y opcua` no reconoce nada; Wireshark ni siquiera etiqueta el protocolo como `OpcUa` en el resumen, solo `TCP` genérico. El volcado hexadecimal (`-x`) muestra las 4 letras legibles `MSGF` (cabecera del mensaje: "es un mensaje OPC UA completo") seguidas de bytes sin ningún patrón reconocible — ni un solo valor legible.
+
+**Práctica 4c**: en el Wireshark real de Windows (no `tshark`), **Statistics → Conversations** confirmó una sola conversación TCP persistente (a diferencia de Modbus, que abre/cierra conexiones); **Statistics → I/O Graph** mostró dos fases claras: un pico inicial (handshake: Hello, OpenSecureChannel, CreateSession...) y un patrón ondulado estable después (el sondeo periódico de 1 s) — la "línea base" contra la que se compararía cualquier anomalía en una red real.
+
+**Práctica 4d**: `nmap -sT` sobre `172.28.0.0/24` identificó los 9 servicios correctamente por nombre DNS y puerto. Dos hallazgos reales:
+1. **Node-RED aparece "sin puertos abiertos"** — no porque esté caído, sino porque la lista de puertos de la guía (`502,5020,102,4840,50000,8080,1881,8088,1883`) **nunca incluyó el 1880** real de Node-RED.
+2. El host `172.28.0.1` con casi todos los puertos "abiertos" no es un contenedor — es la **puerta de enlace del bridge de Docker**, un artefacto del mecanismo NAT que usa Docker para publicar puertos al host.
+
+Los scripts NSE (`modbus-discover` contra `openplc`) devolvieron `ILLEGAL FUNCTION`: el servidor Modbus interno de OpenPLC solo implementa las 8 funciones básicas del curso, no la función de diagnóstico 17 (Report Server ID) que usa el script para identificar fabricante/modelo — a diferencia de un PLC real de marca, que normalmente sí la soporta (y por eso revela su identidad a cualquier escaneo).
+
+## Bloque 5 — Honeypot Conpot
+
+**Práctica 5**: `nmap --script modbus-discover,s7-info` contra Conpot en sus puertos **internos reales** (5020 Modbus, 10201 S7comm — no los estándar 502/102 que sugiere la guía, mismo ajuste de puerto que en el resto del taller) encontró los puertos abiertos pero los scripts no imprimieron resultado — el log de Conpot reveló por qué: `Connection reset by peer`, la conexión de `nmap` se cortó a medio protocolo. El log igual registró la sesión completa (IP origen, hora, tipo de error) — la lección: **aunque el atacante no saque nada útil, el defensor ya tiene una huella**.
+
+**Práctica 6**: "ataque" real con un script Python (`pymodbus` instalado nativo en WSL con `pip3 install pymodbus --break-system-packages`, corriendo **fuera** de la red de contenedores, como pide la guía) contra el puerto publicado al host (`127.0.0.1:10502`). Resultado: `ExceptionResponse(function_code=134, exception_code=2)` — exactamente `128+6` (función ilegal sobre FC 06) y "dirección de datos ilegal". Correlacionado byte a byte con el log de Conpot (`request: 0001000000060106000004d2`, desglosado campo por campo contra la teoría del MBAP del Bloque 1 — el valor `04d2` hex = 1234 decimal, el mismo que se mandó).
+
+**Hallazgo que conecta con la Práctica 4d**: el origen registrado en el log de Conpot es `172.28.0.1` (la puerta de enlace del bridge), no la IP real del script — mismo mecanismo de NAT que ya se había visto como "host fantasma" en el escaneo de `nmap`, ahora entendido en contexto: cualquier conexión que entra desde fuera de la red de contenedores (el host) hacia un puerto publicado aparece, del lado del contenedor, como si viniera de esa puerta de enlace.
+
+## Lo que falta
+
+El bloque extra (+2h, FUXA y Node-RED con MQTT) no se hizo en esta sesión — queda pendiente para una sesión futura.
+
+## Entregable
+
+Evidencia completa (scripts, salidas de comandos, capturas de pantalla, archivos `.pcap`) guardada en [`M8_Informatica Industrial/Taller_2_entrega/`](<../../M8_Informatica Industrial/Taller_2_entrega/>).
+
+## Conexión con IA + automatización / tesis
+
+Los mismos patrones de este taller — captura y comparación cifrado/claro, correlación de logs de un honeypot, inventario de red con `nmap` — son exactamente el tipo de datos heterogéneos (tráfico de red, logs de eventos, telemetría de protocolos industriales) que [[../tesis/protocolo|SynchroCity]] necesita fusionar para su sombra digital. La lección de "un solo maestro compitiendo con otro por el mismo esclavo" (Bloque 1) es además un caso concreto y ya vivido de un problema de consistencia entre fuentes de datos heterogéneas — relevante para el diseño de la capa de fusión bayesiana de la tesis.
+
+## Fuentes
+
+- [`M8_Informatica Industrial/Taller2_Practicas_guiadas_otlab_INI.pdf`](<../../M8_Informatica Industrial/Taller2_Practicas_guiadas_otlab_INI.pdf>) (70 diapositivas; título interno "Taller 5")
+- Sesión con Claude del 30-sep-2026 (recorrido completo, hecho por el usuario mismo con guía paso a paso)
+
+## Ver también
+
+[[contenedores-docker]], [[entorno-ot-lab-docker]], [[banco-de-control-ot-lab]], [[taller-1-docker]], [[pablo-barbecho]], [[../conceptos/protocolos-modbus-opcua-practica]], [[../conceptos/seguridad-en-redes-ot]]

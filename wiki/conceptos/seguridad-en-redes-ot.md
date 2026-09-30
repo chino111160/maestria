@@ -3,8 +3,8 @@ tipo: concepto
 modulo: [M8]
 tags: [redes-industriales, seguridad, honeypot, nmap, ot]
 fecha_creacion: 2026-09-24
-fecha_actualizacion: 2026-09-24
-fuentes: 1
+fecha_actualizacion: 2026-09-30
+fuentes: 2
 estado: activo
 ---
 
@@ -46,6 +46,25 @@ Tras el escaneo, el puerto HTTP de `conpot` dejó de responder por completo (`cu
 
 Reconocimiento → efecto colateral → detección (vía log) → respuesta (restart) → verificación. Es la versión en miniatura de cualquier incidente de seguridad real.
 
+## Correlación forense byte a byte ([[../entidades/taller-5-practicas-guiadas-otlab|Taller 5]])
+
+Un "ataque" real con un script Python (`pymodbus`, corriendo fuera de la red de contenedores, como un atacante externo de verdad) contra el puerto Modbus publicado de Conpot devolvió `ExceptionResponse(function_code=134, exception_code=2)`. El log del honeypot, revisado en el mismo instante, mostró la transacción completa en hexadecimal:
+
+```
+request:  0001000000060106000004d2
+response: 8602
+```
+
+Desglosado contra la teoría del MBAP ([[protocolos-modbus-opcua-practica]]): Transaction ID `0001`, Function Code `06` (Write Single Register), dirección `0000`, valor `04d2` (hex) = **1234** en decimal — el mismo número que mandó el script. La respuesta `86` (`0x06+0x80`) `02` (excepción "dirección de datos ilegal") coincide byte por byte con lo que vio el atacante. Es la prueba de que **ambos lados ven la misma transacción**, solo que uno la interpreta como "mi escritura falló" y el otro como "alguien intentó escribir algo que no existe en mi mapa".
+
+### El IP que no es real: el efecto del NAT de Docker
+
+El origen que registró Conpot fue `172.28.0.1` — no la IP real de la máquina que lanzó el ataque. Es la **puerta de enlace del bridge de Docker**: cualquier conexión que entra desde fuera de la red de contenedores (el host) hacia un puerto publicado llega al contenedor destino como si viniera de esa puerta de enlace, por el mecanismo de NAT que usa Docker para publicar puertos. El mismo patrón ya había aparecido como un "host fantasma" con casi todos los puertos abiertos en un escaneo de `nmap` sobre toda la red — dos síntomas distintos del mismo mecanismo.
+
+### Reconocimiento que no completa el protocolo, igual deja huella
+
+Un escaneo de `nmap --script modbus-discover,s7-info` contra los puertos reales de Conpot no imprimió ningún resultado de los scripts — pero el log reveló por qué: `Connection reset by peer`, la conexión se cortó a medio protocolo antes de que los scripts terminaran su diálogo. Aun así, el honeypot registró IP origen, hora exacta y tipo de error. Lección: **aunque el atacante no obtenga nada útil, el defensor ya tiene una huella que analizar** — un reconocimiento fallido sigue siendo reconocimiento.
+
 ## Ver también
 
-[[protocolos-modbus-opcua-practica]], [[redes-industriales-fundamentos]], [[../conceptos/teoria-de-percolacion]], [[../entidades/taller-1-docker]]
+[[protocolos-modbus-opcua-practica]], [[redes-industriales-fundamentos]], [[../conceptos/teoria-de-percolacion]], [[../entidades/taller-1-docker]], [[../entidades/taller-5-practicas-guiadas-otlab]]

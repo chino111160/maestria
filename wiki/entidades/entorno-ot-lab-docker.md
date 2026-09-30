@@ -23,6 +23,8 @@ Registro de cómo quedó armado, en el equipo del usuario (ASUS Vivobook, i7-137
 | Taller 1 | `~/taller1-compose` (Dockerfile, compose.yaml, bitacora.sh); copia de entrega en [`M8_Informatica Industrial/Taller1_entrega/`](<../../M8_Informatica Industrial/Taller1_entrega/>) |
 | Wireshark | 4.6.8, instalado 24-sep vía `winget` en `C:\Program Files\Wireshark`. Su instalador silencioso **no incluyó Npcap** (el driver de captura) — se instaló aparte, a mano, desde `npcap.com` |
 | Ignition Designer | Instalado 24-sep vía "Ignition Designer Launcher" (protocolo `designer://`, requiere su propio instalador; no viene con Docker) |
+| Python nativo en WSL | Python 3.14.4 (venía con Ubuntu 26.04) + `pymodbus` instalado 30-sep con `pip3 install pymodbus --break-system-packages` (Ubuntu moderno bloquea `pip` directo sobre el Python del sistema, PEP 668) — usado para el "ataque" de la [[taller-5-practicas-guiadas-otlab|Práctica 6 del Taller 5]], corriendo **fuera** de la red de contenedores a propósito |
+| Taller 5 | [`M8_Informatica Industrial/Taller_2_entrega/`](<../../M8_Informatica Industrial/Taller_2_entrega/>) (el nombre de carpeta sigue el del PDF, `Taller2_...`, aunque el taller es internamente el 5) |
 
 ## Incidente del 30-sep-2026: 3/9 servicios caídos por usar el compose equivocado
 
@@ -104,9 +106,10 @@ Hábitos que siguen vigentes: trabajar dentro de Linux (`~/…`, no `/mnt/c/…`
 - Sesión con Claude del 23-sep-2026 (reinstalación y verificación en vivo)
 - Sesión con Claude del 24-sep-2026 (Wireshark/Npcap, Ignition Designer, captura de tráfico en WSL2)
 - Sesión con Claude del 30-sep-2026 (repaso completo de [[taller-1-docker|Bloques A-D del Taller 1]] explicado paso a paso, y diagnóstico/corrección en vivo de 3 servicios caídos por compose equivocado)
+- [`M8_Informatica Industrial/Taller2_Practicas_guiadas_otlab_INI.pdf`](<../../M8_Informatica Industrial/Taller2_Practicas_guiadas_otlab_INI.pdf>) — Taller 5 completo (Modbus, OPC UA, SCADA, tráfico, honeypot), ver [[taller-5-practicas-guiadas-otlab]]
 
 Nota técnica: `docker/Docker y WSL2 para el OT-Lab.html` (y su carpeta `_files/`) es un guardado roto de un Artifact de Claude, sin contenido real.
 
 ## Ver también
 
-[[banco-de-control-ot-lab]], [[taller-1-docker]], [[contenedores-docker]], [[pablo-barbecho]], [[../conceptos/protocolos-modbus-opcua-practica]]
+[[banco-de-control-ot-lab]], [[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]], [[contenedores-docker]], [[pablo-barbecho]], [[../conceptos/protocolos-modbus-opcua-practica]]

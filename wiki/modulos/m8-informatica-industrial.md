@@ -3,8 +3,8 @@ tipo: modulo
 modulo: [M8]
 tags: [redes-industriales, industria-4.0, docker, scada]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-24
-fuentes: 5
+fecha_actualizacion: 2026-09-30
+fuentes: 6
 estado: activo
 ---
 
@@ -24,6 +24,7 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 - [x] `Taller1_Docker_otlab_INI.pdf` (2026-09-23, 35 diapositivas) — **Taller 1: gestión y despliegue de contenedores Docker** (17 y 21-sep). Cubre conceptos, Dockerfile, volúmenes, redes, Compose, bitácora de evidencias y el cap. 4 de la guía (instalación de ot-lab: 9 servicios y 4 comprobaciones). Se resolvió completo en la misma sesión, salvo el `docker push`; entregables en [`Taller1_entrega/`](<../../M8_Informatica Industrial/Taller1_entrega/>). Ver [[taller-1-docker]], [[contenedores-docker]].
 - [x] `Taller4_otlab_puesta_en_marcha_INI.pdf` (2026-09-23, 36 diapositivas) — **guía del docente ampliada del mismo cap. 4** (puesta en marcha de ot-lab): mismo contenido técnico que la sección D del Taller 1, pero mucho más detallado y con una **quinta comprobación** que el Taller 1 no tenía (ingreso a Ignition + modo trial explicado). Recorrida en vivo, explicada paso a paso para alguien nuevo en Docker/redes industriales, sobre el laboratorio ya en marcha del Taller 1: confirmó 9/9 servicios `Up`, Modbus `[25,72,0]`, OPC UA `Tanque1.Nivel`, y de paso destapó que el contenedor `conpot` corría con un mapeo de puerto (`10080`) anterior a la corrección ya presente en el archivo (`18800`, el que evita el bloqueo `ERR_UNSAFE_PORT` de Chrome) — se recreó solo ese servicio (`--force-recreate`) sin tocar los demás. Ver [[taller-1-docker]].
 - [x] Prácticas de "capítulo 5" (24-sep-2026, sesión propia, sin PDF nuevo) — a pedido explícito del usuario, recorrido práctico de las 4 áreas que el propio Taller 4 anuncia como siguientes: Modbus/OPC UA a fondo (lectura/escritura/permisos), primera pantalla SCADA construida en Ignition Designer, Wireshark + captura real de tráfico Modbus dentro de Docker, y seguridad con `nmap` contra Conpot (incluido un incidente real: el escaneo tumbó el HTTP del honeypot). Ver [[protocolos-modbus-opcua-practica]], [[seguridad-en-redes-ot]], [[taller-1-docker]].
+- [x] `Taller2_Practicas_guiadas_otlab_INI.pdf` (2026-09-30, 70 diapositivas) — **Taller 5: prácticas guiadas del laboratorio** (título interno distinto del nombre de archivo, mismo patrón que `Taller4_...`). Cubre los 5 bloques campo→control→SCADA→tráfico→seguridad: Modbus (con 2 retos completos), OPC UA (incluida Ignition como cliente), SCADA con Ignition (Device Connections, tags, vista Perspective), captura de tráfico (cifrado vs. claro, estadísticas, `nmap`) y honeypot Conpot (ataque simulado + correlación forense). Resuelto por el usuario mismo, tecleando cada paso, con guía detallada por ser nuevo en el tema. Falta el bloque extra (FUXA/Node-RED con MQTT). Ver [[taller-5-practicas-guiadas-otlab]].
 
 ## Fuentes de referencia (no ingeridas en detalle)
 
@@ -36,7 +37,7 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 
 ## Entidades relacionadas
 
-[[pablo-barbecho]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]], [[taller-1-docker]]
+[[pablo-barbecho]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]], [[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]]
 
 ## Conexión con tesis / enfoque IA+automatización
 
