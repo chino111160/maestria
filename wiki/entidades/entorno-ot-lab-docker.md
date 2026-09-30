@@ -3,14 +3,14 @@ tipo: entidad
 modulo: [M8]
 tags: [docker, wsl2, instalacion, ot-lab]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-24
-fuentes: 4
+fecha_actualizacion: 2026-09-30
+fuentes: 5
 estado: activo
 ---
 
 # Registro de instalación: Docker + WSL2 para el OT-Lab
 
-Registro de cómo quedó armado, en el equipo del usuario (ASUS Vivobook, i7-13700H, Windows 11 build 26200), el entorno de [[banco-de-control-ot-lab|el laboratorio OT en Docker]] de M8. **Estado al 23-sep-2026: los 9 servicios de ot-lab en *Up* y las 4 comprobaciones del Taller 1 superadas, más el puerto de Conpot vuelto a corregir a `18800` (ver [[taller-1-docker]] para la comprobación 5, Ignition, pendiente de confirmación del usuario)**.
+Registro de cómo quedó armado, en el equipo del usuario (ASUS Vivobook, i7-13700H, Windows 11 build 26200), el entorno de [[banco-de-control-ot-lab|el laboratorio OT en Docker]] de M8. **Estado al 30-sep-2026: los 9 servicios de ot-lab en *Up* (ignition y node-red *healthy*) tras corregir un incidente real de 3 servicios caídos — ver más abajo**.
 
 ## Estado actual (23-sep-2026)
 
@@ -23,6 +23,30 @@ Registro de cómo quedó armado, en el equipo del usuario (ASUS Vivobook, i7-137
 | Taller 1 | `~/taller1-compose` (Dockerfile, compose.yaml, bitacora.sh); copia de entrega en [`M8_Informatica Industrial/Taller1_entrega/`](<../../M8_Informatica Industrial/Taller1_entrega/>) |
 | Wireshark | 4.6.8, instalado 24-sep vía `winget` en `C:\Program Files\Wireshark`. Su instalador silencioso **no incluyó Npcap** (el driver de captura) — se instaló aparte, a mano, desde `npcap.com` |
 | Ignition Designer | Instalado 24-sep vía "Ignition Designer Launcher" (protocolo `designer://`, requiere su propio instalador; no viene con Docker) |
+
+## Incidente del 30-sep-2026: 3/9 servicios caídos por usar el compose equivocado
+
+El usuario pidió verificar si el laboratorio seguía instalado. Docker sí estaba corriendo, pero `docker compose ps` mostró solo 6/9 servicios sanos:
+
+| Servicio | Estado encontrado | Causa real |
+|---|---|---|
+| `mosquitto` | `Exited (127)` | Referencia de bind mount interna de Docker Desktop/WSL2 colgada (el archivo `mosquitto.conf` en disco estaba intacto; el error era `mount ... not a directory`, típico de una referencia cacheada que quedó inválida tras algún reinicio de Docker Desktop o de WSL) |
+| `modbus-sim` | `Exited (127)` | Mismo tipo de referencia de bind mount colgada, sobre `modbus/server.json` |
+| `node-red` | `Restarting` en bucle (**96 reinicios**) | `EACCES` al copiar `settings.js` a `/data` — la carpeta `nodered-data` la había creado Docker como propietaria `root:root`, pero Node-RED corre como UID 1000 dentro del contenedor |
+| `fuxa` | `Up`, pero mal configurado | Igual que `node-red`: montado como bind mount en vez de volumen con nombre (no crasheaba porque FUXA sí tolera esa carpeta) |
+
+**Causa raíz común, encontrada con `docker inspect`**: en algún momento alrededor del 26-sep, `node-red` y `fuxa` se recrearon usando `docker-compose.yml` (la versión para Linux/macOS, que monta `./nodered-data` y `./fuxa-data` como **bind mount**) en vez de `docker-compose.windows.yml` (la versión correcta para este equipo, que usa **volúmenes con nombre** `ot-lab_nodered-data` / `ot-lab_fuxa-data` precisamente para evitar el problema de permisos de UID en Windows/WSL2). Confirmado comparando fechas de creación de contenedores (`ignition`/`mosquitto`/`modbus-sim` del 23-sep, `node-red`/`fuxa` del 26-sep) y tipos de mount (`docker inspect --format '{{range .Mounts}}...'`).
+
+**Verificación de que no había trabajo real en riesgo antes de corregir**: se comparó el contenido de la carpeta bind `fuxa-data/` (creada 26-sep) contra el volumen con nombre `ot-lab_fuxa-data` (creado 23-sep, sin usar desde entonces) — mismos archivos, tamaños casi idénticos (176 KB) y marcas de tiempo a menos de 2 horas de distancia el mismo día: ambos eran proyectos FUXA recién inicializados de fábrica, sin dashboards creados por el usuario. `nodered-data` (bind) estaba vacía salvo por la carpeta raíz. Con eso confirmado, se corrigió sin riesgo de pérdida de datos:
+
+```bash
+cd ~/ot-lab
+docker compose -f docker-compose.windows.yml up -d --force-recreate mosquitto modbus-sim node-red fuxa
+```
+
+Resultado verificado: 9/9 en *Up*, `ignition` y `node-red` en `(healthy)` a los ~30 s de arrancar.
+
+**Lección de proceso, reforzando la ya anotada el 23-sep con Conpot**: cualquier `docker compose up`/`down`/`stop` sobre este proyecto debe llevar siempre `-f docker-compose.windows.yml` explícito — omitir el flag hace que Compose caiga al `docker-compose.yml` por defecto (la versión Linux/macOS), que usa bind mounts donde debería usar volúmenes con nombre, reintroduciendo el mismo problema de permisos. Quedaron dos carpetas huérfanas y vacías (`nodered-data/`, `fuxa-data/`, las bind mount viejas) sin usar — no se borraron, el usuario decide si limpiarlas.
 
 ## Captura de tráfico en Windows/WSL2: qué funciona y qué no (24-sep-2026)
 
@@ -79,6 +103,7 @@ Hábitos que siguen vigentes: trabajar dentro de Linux (`~/…`, no `/mnt/c/…`
 - [`M8_Informatica Industrial/Taller4_otlab_puesta_en_marcha_INI.pdf`](<../../M8_Informatica Industrial/Taller4_otlab_puesta_en_marcha_INI.pdf>) — versión ampliada del mismo cap. 4, origen del segundo fix del puerto de Conpot
 - Sesión con Claude del 23-sep-2026 (reinstalación y verificación en vivo)
 - Sesión con Claude del 24-sep-2026 (Wireshark/Npcap, Ignition Designer, captura de tráfico en WSL2)
+- Sesión con Claude del 30-sep-2026 (repaso completo de [[taller-1-docker|Bloques A-D del Taller 1]] explicado paso a paso, y diagnóstico/corrección en vivo de 3 servicios caídos por compose equivocado)
 
 Nota técnica: `docker/Docker y WSL2 para el OT-Lab.html` (y su carpeta `_files/`) es un guardado roto de un Artifact de Claude, sin contenido real.
 
