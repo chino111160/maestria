@@ -3,8 +3,8 @@ tipo: concepto
 modulo: [M7]
 tags: [minimos-cuadrados, estimacion-de-parametros]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
-fuentes: 2
+fecha_actualizacion: 2026-09-29
+fuentes: 3
 estado: activo
 ---
 
@@ -71,9 +71,26 @@ J = e_Nᵀ·W_N·e_N,   con w_k = (1-λ)·λ^{N-k},  0<λ<1
 
 Es el puente directo hacia [[minimos-cuadrados-recursivos]] (RLS), que es exactamente esta misma ponderación calculada de forma incremental en vez de recalculando la matriz completa en cada paso.
 
-## Ejemplo: modelo no lineal en la variable, lineal en los parámetros
+## Ejemplo: modelo no lineal en la variable, lineal en los parámetros — Actividad no. 2 (resuelta)
 
-`idEx.m` (`choi3 simulaciones/`) resuelve la **Activity no. 2** de `03_parametricModeling.pdf`: dado `y0 = tan(u0·0.9·π/2)` (no lineal en `u`), se ajusta `ŷ(t) = Σθᵢ·u0(t)ⁱ` (polinomio de grado `n`) — el modelo es no lineal en la entrada `u` pero **lineal en los parámetros `θ`**, así que sigue resolviéndose con LS ordinario (`θ_N = (Φ_Nᵀ·Φ_N)⁻¹·Φ_Nᵀ·y0`, con `Φ_N` las potencias de `u0`). Ilustra que la aplicabilidad de LS depende de la linealidad en los parámetros, no en las variables — la misma idea que permite ajustar modelos de caja gris no lineales (ver [[identificacion-de-sistemas]]).
+`idEx.m` (`choi3 simulaciones/`) prefigura la **Activity no. 2** de `03_parametricModeling.pdf` (slides 26–27), resuelta en detalle en [`Practicas/actividad 2/`](<../../M7_Modelado e identificacion/Practicas/actividad 2/>) (scripts en `matlab/` y `julia/`, informe IEEE en LaTeX `Informe_Actividad2_MinimosCuadrados.tex`/`.pdf`): dado `y0 = tan(u0·0.9·π/2)` con `u0 = linspace(0,1,N=100)` (no lineal en `u0`), se ajusta `ŷ(t) = Σθᵢ·u0(t)ⁱ` (polinomio de grado `n`) — el modelo es no lineal en la entrada `u0` pero **lineal en los parámetros `θ`**, así que sigue resolviéndose con LS ordinario (`θ_N = Φ_N\Y_N` vía QR, con `Φ_N` las potencias de `u0`). Ilustra que la aplicabilidad de LS depende de la linealidad en los parámetros, no en las variables — la misma idea que permite ajustar modelos de caja gris no lineales (ver [[identificacion-de-sistemas]]).
+
+**Resultados** (n resaltados en el enunciado, `2,3,5`, más un barrido `n=1..8`):
+
+| n | ECM |
+|---|---|
+| 1 | 0.4384 |
+| 2 | 0.1314 |
+| 3 | 0.03678 |
+| 4 | 0.01039 |
+| 5 | 0.00290 |
+| 6 | 0.00081 |
+| 7 | 0.00022 |
+| 8 | 0.0000618 |
+
+El ECM decae de forma prácticamente **geométrica** (casi lineal en escala log) al aumentar `n`, sin estancamiento — a diferencia de [[ecuaciones-yule-walker]] (sistema con ruido, donde más parámetros que el orden verdadero produce sobreajuste), aquí `y0` es determinística: cada término adicional solo reduce sesgo de aproximación, sin costo de varianza. La explicación de fondo es que `tan(x)` es analítica en el dominio evaluado (`x∈[0, 1.414]` rad, lejos de la asíntota en `π/2`) y admite serie de Taylor convergente — el polinomio LS actúa como un truncamiento reajustado de esa serie. El error se concentra sistemáticamente cerca de `u0≈1` (mayor curvatura local de `tan` ahí). Verificado de forma cruzada MATLAB/Julia: coeficientes `θ̂` y ECM idénticos hasta la precisión reportada, figuras coincidentes.
+
+Nota de entorno: en este equipo, Julia no puede compilar paquetes gráficos externos (`Plots.jl`) por una política de *Windows Smart App Control*; el script de Julia usa solo biblioteca estándar y exporta CSV, graficado aparte con un script en Python — el cálculo numérico (que es lo que se verifica) no se ve afectado.
 
 ## Ejemplo: estimación de una resistencia (validación del error 1/N)
 

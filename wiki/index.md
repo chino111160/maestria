@@ -57,7 +57,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Modbus y OPC UA en la práctica](conceptos/protocolos-modbus-opcua-practica.md) — trama Modbus byte a byte, offset 0-based vs. 4xxxx, nodos OPC UA con permisos (M8, 2026-09-24)
 - [Seguridad en redes OT](conceptos/seguridad-en-redes-ot.md) — honeypot Conpot, escaneo nmap, firma de un escaneo en logs, incidente real (M8, 2026-09-24)
 - [Identificación de sistemas](conceptos/identificacion-de-sistemas.md) — proceso de 4 pasos, formulación regresor/parámetros, caja negra vs. gris (M7)
-- [Método de mínimos cuadrados (LS)](conceptos/metodo-minimos-cuadrados.md) — función de costo, ecuaciones normales, ejemplos ARX y calentador (M7)
+- [Método de mínimos cuadrados (LS)](conceptos/metodo-minimos-cuadrados.md) — función de costo, ecuaciones normales, ejemplos ARX/calentador, Actividad 2 resuelta (M7)
 - [Identificación gráfica (FOPDT)](conceptos/identificacion-grafica.md) — Ziegler-Nichols, Miller, Analítico; ejemplo de válvula de control (M7)
 - [Familia de modelos lineales de series temporales](conceptos/modelos-lineales-de-series-temporales.md) — AR, MA, ARMA, ARX, ARMAX, OE, Box-Jenkins (M7, M2)
 - [Calidad del modelo y diseño experimental](conceptos/calidad-del-modelo-y-diseno-experimental.md) — sesgo, covarianza, matriz R̄ (M7)
