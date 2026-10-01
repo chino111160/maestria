@@ -1,9 +1,9 @@
 ---
 tipo: entidad
 modulo: [M8]
-tags: [docker, ot-lab, modbus, opc-ua, scada, ignition, wireshark, honeypot, taller]
+tags: [docker, ot-lab, modbus, opc-ua, scada, ignition, wireshark, honeypot, mqtt, node-red, fuxa, taller]
 fecha_creacion: 2026-09-30
-fecha_actualizacion: 2026-09-30
+fecha_actualizacion: 2026-10-01
 fuentes: 1
 estado: activo
 ---
@@ -22,7 +22,7 @@ Guía del docente para una sesión de 4 horas (+2h extra), sobre el laboratorio 
 | 3 — SCADA | 50 min | Teoría del SCADA por dentro, Device Connections, tags, vista Perspective |
 | 4 — Tráfico | 45 min | Captura con `netshoot`, cifrado vs. claro, estadísticas, `nmap` |
 | 5 — Honeypot | 20 min | Reconocimiento y ataque simulado contra Conpot, correlación de logs |
-| Extra — FUXA/Node-RED | +2h | MQTT, SCADA alternativo — **no hecho en esta sesión** |
+| Extra — FUXA/Node-RED | +2h | MQTT, SCADA alternativo |
 
 ## Bloque 1 — Modbus TCP
 
@@ -77,9 +77,17 @@ Los scripts NSE (`modbus-discover` contra `openplc`) devolvieron `ILLEGAL FUNCTI
 
 **Hallazgo que conecta con la Práctica 4d**: el origen registrado en el log de Conpot es `172.28.0.1` (la puerta de enlace del bridge), no la IP real del script — mismo mecanismo de NAT que ya se había visto como "host fantasma" en el escaneo de `nmap`, ahora entendido en contexto: cualquier conexión que entra desde fuera de la red de contenedores (el host) hacia un puerto publicado aparece, del lado del contenedor, como si viniera de esa puerta de enlace.
 
-## Lo que falta
+## Bloque Extra — FUXA y Node-RED con MQTT
 
-El bloque extra (+2h, FUXA y Node-RED con MQTT) no se hizo en esta sesión — queda pendiente para una sesión futura.
+Hecho en una sesión aparte (01-oct-2026), tras un reinicio del equipo a mitad de camino — los 9 servicios de `ot-lab` se recuperaron solos salvo `modbus-sim` y `mosquitto` (quedaron `Exited`, recuperados con `docker compose -f docker-compose.windows.yml up -d`); el resto de la configuración (FUXA, Node-RED) sobrevivió intacta porque vive en volúmenes Docker.
+
+**FUXA** (`localhost:1881`, SCADA open-source alternativo a Ignition): conexión ModbusTCP añadida vía Settings → Connections, tag `Nivel` enlazado a un componente Circular Gauge (insertado con doble clic porque el arrastre no respondía), probado en la vista `/lab` en vivo leyendo `72` directo del simulador.
+
+**Node-RED** (`localhost:1880`, pasarela/orquestación): paquetes `node-red-contrib-modbus` y `node-red-contrib-opcua` instalados vía Manage palette. Construida la cadena completa **Modbus/OPC UA → Node-RED → MQTT → suscriptor**, documentada en detalle (incluido el hallazgo real sobre el nodo `OpcUa-Client` y sus 3 salidas sin conectar) en [[../conceptos/mqtt-publicar-suscribir]].
+
+Por la fricción del editor visual de Node-RED (nombres de nodo duplicados, confusión de tipo de campo `payload` vs. `topic`, una pérdida accidental de un nodo), la parte final (duplicar lecturas para Temperatura/Valvula, nodo `function` de consolidación, nodos `mqtt out`/`mqtt in`) se completó con Claude operando el navegador directamente — a pedido explícito del usuario tras varios intentos fallidos a mano — vía la API HTTP de administración de Node-RED (`POST /flows`), con verificación final por un suscriptor MQTT externo (`mosquitto_sub` contra el contenedor `mosquitto`, fuera del propio flujo) que confirmó el JSON `{"nivel":..., "temperatura":..., "valvula":...}` llegando real al tópico `ot/nodered/tanque1`.
+
+No se hizo la comparativa final de frecuencia de sondeo entre Ignition/FUXA/Node-RED por Wireshark (I/O Graph, filtro `mbtcp`) — la guía la marca como tarea autónoma opcional.
 
 ## Entregable
 
@@ -92,8 +100,9 @@ Los mismos patrones de este taller — captura y comparación cifrado/claro, cor
 ## Fuentes
 
 - [`M8_Informatica Industrial/Taller2_Practicas_guiadas_otlab_INI.pdf`](<../../M8_Informatica Industrial/Taller2_Practicas_guiadas_otlab_INI.pdf>) (70 diapositivas; título interno "Taller 5")
-- Sesión con Claude del 30-sep-2026 (recorrido completo, hecho por el usuario mismo con guía paso a paso)
+- Sesión con Claude del 30-sep-2026 (Bloques 1-5, recorrido completo, hecho por el usuario mismo con guía paso a paso)
+- Sesión con Claude del 01-oct-2026 (Bloque Extra, FUXA + Node-RED + MQTT)
 
 ## Ver también
 
-[[contenedores-docker]], [[entorno-ot-lab-docker]], [[banco-de-control-ot-lab]], [[taller-1-docker]], [[pablo-barbecho]], [[../conceptos/protocolos-modbus-opcua-practica]], [[../conceptos/seguridad-en-redes-ot]]
+[[contenedores-docker]], [[entorno-ot-lab-docker]], [[banco-de-control-ot-lab]], [[taller-1-docker]], [[pablo-barbecho]], [[../conceptos/protocolos-modbus-opcua-practica]], [[../conceptos/seguridad-en-redes-ot]], [[../conceptos/mqtt-publicar-suscribir]]

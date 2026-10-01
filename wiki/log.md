@@ -594,3 +594,17 @@ Nueva fuente: `Taller2_Practicas_guiadas_otlab_INI.pdf` (70 diapositivas; títul
 **Queda pendiente**: el bloque extra (+2h, FUXA y Node-RED con MQTT).
 
 Página creada: [[entidades/taller-5-practicas-guiadas-otlab]]. Actualizado: [[conceptos/protocolos-modbus-opcua-practica]] (SCADA con Modbus, cifrado OPC UA en captura), [[conceptos/seguridad-en-redes-ot]] (correlación forense, hallazgo del NAT), [[entidades/entorno-ot-lab-docker]] (Python nativo + pymodbus instalados), [[entidades/banco-de-control-ot-lab]], [modulos/m8-informatica-industrial.md](modulos/m8-informatica-industrial.md), [index.md](index.md). Evidencia (scripts, salidas, capturas de pantalla, `.pcap`) en `M8_Informatica Industrial/Taller_2_entrega/`.
+
+## [2026-10-01] ingest | M8 — Taller 5, bloque extra (FUXA + Node-RED + MQTT)
+
+Completado el bloque extra del Taller 5 (`Taller2_Practicas_guiadas_otlab_INI.pdf`), que había quedado pendiente de la sesión del 30-sep. Sesión interrumpida a mitad de camino por un reinicio del equipo: Docker Desktop no arrancó solo, 2 de 9 servicios (`modbus-sim`, `mosquitto`) quedaron `Exited` y se recuperaron con `docker compose -f docker-compose.windows.yml up -d`; la configuración de FUXA y Node-RED sobrevivió intacta en sus volúmenes.
+
+**FUXA** (SCADA open-source, `localhost:1881`): conexión ModbusTCP, tag `Nivel` enlazado a un Circular Gauge, probado en vivo en la vista `/lab` leyendo `72` directo del simulador.
+
+**Node-RED** (`localhost:1880`): instalados `node-red-contrib-modbus` y `node-red-contrib-opcua`. Construida la cadena Modbus/OPC UA → Node-RED → MQTT → suscriptor externo. Hallazgo real documentado en detalle: el nodo `OpcUa-Client` lee el Node-ID desde `msg.topic` (no `msg.payload`, aunque sea lo intuitivo) y trae 3 salidas — con ninguna conectada a un `debug`, el nodo lee con éxito en silencio, sin error ni resultado visible (diagnosticado exportando el flujo a JSON para inspeccionar los `wires` reales en vez de confiar en el canvas visual). Los 3 Node-IDs de `Tanque1` (`ns=2;i=2/3/4` para Nivel/Temperatura/Valvula) se descubrieron navegando el árbol con un nodo `OpcUa-Browser` dedicado, no vienen documentados de antemano. Segundo hallazgo: la `Temperatura` del simulador oscila en un ciclo periódico (no es ruido aleatorio) — relevante como fuente de datos realista para pruebas de control/detección de anomalías.
+
+Tras fricción repetida con el editor visual de Node-RED (nombres de nodo duplicados, confusión payload/topic, pérdida accidental de un nodo), el usuario pidió explícitamente que Claude tomara el control del navegador para terminar la parte final (duplicar lecturas de Temperatura/Valvula, nodo `function` de consolidación a JSON, nodos `mqtt out`/`mqtt in`) — hecho vía la API HTTP de administración de Node-RED (`POST /flows`) en vez de arrastrar nodos a mano, con verificación final por un suscriptor MQTT externo (`mosquitto_sub` contra el contenedor `mosquitto`, fuera del propio flujo de Node-RED) que confirmó el JSON `{"nivel":..., "temperatura":..., "valvula":...}` llegando real al tópico `ot/nodered/tanque1`.
+
+No se hizo la comparativa final de frecuencia de sondeo por Wireshark (I/O Graph) entre Ignition/FUXA/Node-RED — la guía la marca como tarea autónoma opcional.
+
+Página creada: [[conceptos/mqtt-publicar-suscribir]]. Actualizado: [[entidades/taller-5-practicas-guiadas-otlab]] (nueva sección Bloque Extra, reemplaza "Lo que falta"), [modulos/m8-informatica-industrial.md](modulos/m8-informatica-industrial.md), [index.md](index.md).
