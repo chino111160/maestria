@@ -1,0 +1,11 @@
+--- LECTURA INICIAL (una sola peticion cada tabla) ---
+4 entradas (Marcha,Paro,Emergencia,Puerta): [True, False, False, True]
+5 salidas (verde,rojo,ventilador,bomba,sirena): [True, False, False, False, False]
+
+--- Arrancar la bomba sola (FC05 sobre coil 3) ---
+5 salidas ahora: [True, False, False, True, False]
+
+--- PARADA DE EMERGENCIA (FC15 desde el coil 0): verde OFF, rojo ON, ventilador ON, bomba OFF, sirena ON ---
+Prediccion (bits): [0, 1, 1, 0, 1]
+5 salidas tras la emergencia: [False, True, True, False, True]
+Coincide con la prediccion: True

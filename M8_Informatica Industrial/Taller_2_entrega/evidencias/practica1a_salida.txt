@@ -1,0 +1,17 @@
+--- LECTURA INICIAL ---
+Pulsador (discrete input, FC02): True
+LED, Ventilador (coils, FC01):   [False, False]
+Temp, CO (input reg, FC04):      [235, 612]
+Consigna, Umbral (holding, FC03): [260, 800]
+
+--- ESCRITURA (FC05): encender LED ---
+LED, Ventilador ahora: [True, False]
+
+--- ESCRITURA (FC15): LED y ventilador ON juntos ---
+LED, Ventilador ahora: [True, True]
+
+--- ESCRITURA (FC06): subir consigna a 28.0 C ---
+Consigna, Umbral ahora: [280, 800]
+
+--- ESCRITURA (FC16): consigna 26.0C + umbral 1000ppm juntos ---
+Consigna, Umbral ahora: [260, 1000]

@@ -1,0 +1,32 @@
+# Analisis de la captura mqtt_publish_1883_claro.pcap (25 s, puerto 1883, tomada en el espacio de red de mosquitto)
+
+## Primer PUBLISH completo (tshark -V, paquete 1): Node-RED 172.28.0.52 -> mosquitto 172.28.0.60
+MQ Telemetry Transport Protocol, Publish Message
+    [Expert Info (Note/Protocol): Unknown version (missing the CONNECT packet?)]
+        [Unknown version (missing the CONNECT packet?)]
+        [Severity level: Note]
+        [Group: Protocol]
+    Header Flags: 0x30, Message Type: Publish Message, QoS Level: At most once delivery (Fire and Forget)
+        0011 .... = Message Type: Publish Message (3)
+        .... 0... = DUP Flag: Not set
+        .... .00. = QoS Level: At most once delivery (Fire and Forget) (0)
+        .... ...0 = Retain: Not set
+    Msg Len: 96
+    Topic Length: 18
+    Topic: ot/nodered/tanque1
+    Message: 7b2274656d7065726174757261223a31382e3139333330393532313037313838352c2276616c76756c61223a66616c73652c226e6976656c223a37302e38363538363439353036363136337d
+
+
+## Volcado hexadecimal del paquete 1 (-x)
+0040  8f 00 30 60 00 12 6f 74 2f 6e 6f 64 65 72 65 64   ..0`..ot/nodered
+0050  2f 74 61 6e 71 75 65 31 7b 22 74 65 6d 70 65 72   /tanque1{"temper
+0060  61 74 75 72 61 22 3a 31 38 2e 31 39 33 33 30 39   atura":18.193309
+0070  35 32 31 30 37 31 38 38 35 2c 22 76 61 6c 76 75   521071885,"valvu
+0080  6c 61 22 3a 66 61 6c 73 65 2c 22 6e 69 76 65 6c   la":false,"nivel
+0090  22 3a 37 30 2e 38 36 35 38 36 34 39 35 30 36 36   ":70.86586495066
+00a0  31 36 33 7d                                       163}
+
+
+## Resumen: PUBLISH por origen/destino (mqtt.msgtype 3 = PUBLISH)
+      9 172.28.0.52	172.28.0.60
+      9 172.28.0.60	172.28.0.52

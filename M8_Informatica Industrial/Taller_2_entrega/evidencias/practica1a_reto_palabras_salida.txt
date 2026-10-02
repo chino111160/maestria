@@ -1,0 +1,19 @@
+--- LECTURA INICIAL ---
+4 medidas (Temp,Humedad,CO,Presion): [235, 480, 612, 1013] -> 23.5C, 48.0%, 612ppm, 1013hPa
+5 parametros (ConsignaT,ConsignaH,UmbralCO,Ventilador%,Modo): [260, 500, 800, 40, 0]
+
+--- Subir solo el ventilador a 75% (FC06 sobre HR3) ---
+5 parametros ahora: [260, 500, 800, 75, 0]
+
+--- MODO VERANO (FC16 desde HR0): 24.0C, 55.0%, 1000ppm, 60%, modo auto ---
+Prediccion: bytes de datos = 2*5 = 10 bytes; longitud PDU = 1+4+1+2*5 = 16
+5 parametros tras modo verano: [240, 550, 1000, 60, 1]
+Coincide con la prediccion: True
+
+--- Pregunta de cierre: valores fuera de rango ---
+write_register(2, 70000) fallo en pymodbus ANTES de enviar: error 'H' format requires 0 <= number <= 65535
+write_register(0, -5) fallo en pymodbus ANTES de enviar: error 'H' format requires 0 <= number <= 65535
+
+--- Escribir 5 valores desde HR3 (desborda mas alla de HR4 declarado) ---
+Resultado: aceptado WriteMultipleRegistersResponse(dev_id=1, transaction_id=9, address=3, count=5, bits=[], registers=[], status=1, retries=0)
+Lectura HR0..HR7: [240, 550, 1000, 1, 2, 3, 4, 5]

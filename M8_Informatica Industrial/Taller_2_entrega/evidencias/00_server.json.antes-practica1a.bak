@@ -1,0 +1,22 @@
+{
+  "server": {
+    "listenerAddress": "0.0.0.0",
+    "listenerPort": 5020,
+    "protocol": "TCP",
+    "tlsParams": { "privateKey": null, "certificate": null },
+    "logging": {
+      "format": "%(asctime)-15s %(levelname)-8s %(message)s",
+      "logLevel": "DEBUG"
+    }
+  },
+  "persistence": { "enabled": false, "file": "/data/modbus_registers.json", "saveInterval": 30 },
+  "metrics": { "enabled": false, "address": "0.0.0.0", "port": 9090, "path": "/metrics" },
+  "registers": {
+    "description": "Claves = offset de protocolo (0-based). HR 0..2 -> [1234, 25, 72]; IR 0 -> 999",
+    "initializeUndefinedRegisters": true,
+    "discreteInput":   { "1": true, "0": false },
+    "coils":           { "1": false, "2": false,"3": true, "4": true },
+    "holdingRegister": { "1": 235, "2": 612 },
+    "inputRegister":   { "1": 260, "2": 800 }
+  }
+}

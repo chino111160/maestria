@@ -1,0 +1,10 @@
+NAME         STATUS
+conpot       Up 3 hours
+fuxa         Up About an hour
+ignition     Up 3 hours (healthy)
+modbus-sim   Up About a minute
+mosquitto    Up About an hour
+node-red     Up About an hour (healthy)
+opc-plc      Up 3 hours
+opcua-py     Up 3 hours
+openplc      Up 3 hours
