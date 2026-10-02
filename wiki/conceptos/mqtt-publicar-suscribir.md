@@ -3,7 +3,7 @@ tipo: concepto
 modulo: [M8]
 tags: [redes-industriales, mqtt, iiot, protocolos, node-red]
 fecha_creacion: 2026-10-01
-fecha_actualizacion: 2026-10-01
+fecha_actualizacion: 2026-10-02
 fuentes: 1
 estado: activo
 ---
@@ -31,6 +31,16 @@ Usando Node-RED (`localhost:1880`) como pasarela/traductor:
 3. **Consolidación**: un nodo `function` acumula en contexto de flujo (`flow.set`/`flow.get`) el último valor de cada una de las 3 lecturas (llegan en mensajes separados, no de una vez) y arma un único JSON `{"nivel":..., "temperatura":..., "valvula":...}`.
 4. **Publicación**: nodo `mqtt out` hacia el bróker `mosquitto` (172.28.0.60:1883), tópico `ot/nodered/tanque1`.
 5. **Verificación independiente**: un suscriptor **fuera** del propio flujo de Node-RED (`mosquitto_sub -t 'ot/nodered/#'` ejecutado directo contra el contenedor `mosquitto`) recibió el JSON completo — confirma que el mensaje de verdad pasó por el bróker como un tercero cualquiera lo vería, no solo que Node-RED "cree" haberlo publicado.
+
+## MQTT en el 1883 va en claro
+
+Capturando el puerto 1883 en el espacio de red de `mosquitto` (25 s), un `PUBLISH` se ve con su cabecera `0x30` (tipo 3, QoS 0, sin retención), el tópico `ot/nodered/tanque1` y el contenido completo legible en el volcado: `{"temperatura":18.19…,"valvula":false,"nivel":70.86…}`. No hace falta ninguna herramienta especial; cualquier equipo del segmento que vea el tráfico lee el valor de proceso. Además el bróker aceptó la conexión de Node-RED sin credenciales, así que también cualquiera podría publicar. Las mitigaciones habituales: TLS (8883), autenticación y listas de acceso por tópico. Es el mismo contraste que con OPC UA ([[protocolos-modbus-opcua-practica]]): allí el cifrado deja visible solo el "sobre" (`MSGF`); aquí, con la configuración por defecto del laboratorio, no hay sobre que valga.
+
+Cada lectura publicada aparece dos veces en la captura: de Node-RED al bróker y del bróker de vuelta, porque el propio flujo tiene un `mqtt in` suscrito a `ot/nodered/#`. 18 `PUBLISH` en 25 s = 3 lecturas × 3 ciclos de 10 s × 2 sentidos.
+
+## Lección: un editor con copia vieja sobrescribe lo desplegado por otra vía
+
+Los flujos de Node-RED se pueden modificar por la API HTTP (`POST /flows`) además de por el editor. Si el editor del navegador sigue abierto con una copia anterior y se pulsa "Instanciar", despliega esa copia y borra en silencio lo hecho por la API: así se perdió la cadena MQTT el 02-oct y hubo que restaurarla. Antes de editar un flujo tocado por otra vía, recargar la página.
 
 ## Hallazgo real: el nodo OPC UA Client no lee de `msg.payload`
 

@@ -73,7 +73,7 @@ Los scripts NSE (`modbus-discover` contra `openplc`) devolvieron `ILLEGAL FUNCTI
 
 **Práctica 5**: `nmap --script modbus-discover,s7-info` contra Conpot en sus puertos **internos reales** (5020 Modbus, 10201 S7comm — no los estándar 502/102 que sugiere la guía, mismo ajuste de puerto que en el resto del taller) encontró los puertos abiertos pero los scripts no imprimieron resultado — el log de Conpot reveló por qué: `Connection reset by peer`, la conexión de `nmap` se cortó a medio protocolo. El log igual registró la sesión completa (IP origen, hora, tipo de error) — la lección: **aunque el atacante no saque nada útil, el defensor ya tiene una huella**.
 
-**Práctica 6**: "ataque" real con un script Python (`pymodbus` instalado nativo en WSL con `pip3 install pymodbus --break-system-packages`, corriendo **fuera** de la red de contenedores, como pide la guía) contra el puerto publicado al host (`127.0.0.1:10502`). Resultado: `ExceptionResponse(function_code=134, exception_code=2)` — exactamente `128+6` (función ilegal sobre FC 06) y "dirección de datos ilegal". Correlacionado byte a byte con el log de Conpot (`request: 0001000000060106000004d2`, desglosado campo por campo contra la teoría del MBAP del Bloque 1 — el valor `04d2` hex = 1234 decimal, el mismo que se mandó).
+**Práctica 6**: "ataque" real con un script Python (`pymodbus` instalado nativo en WSL con `pip3 install pymodbus --break-system-packages`, corriendo **fuera** de la red de contenedores, como pide la guía) contra el puerto publicado al host (`127.0.0.1:10502`). Resultado: `ExceptionResponse(function_code=134, exception_code=2)` — exactamente `128+6` (excepción sobre la función 06) y "dirección de datos ilegal". Correlacionado byte a byte con el log de Conpot (`request: 0001000000060106000004d2`, desglosado campo por campo contra la teoría del MBAP del Bloque 1 — el valor `04d2` hex = 1234 decimal, el mismo que se mandó).
 
 **Hallazgo que conecta con la Práctica 4d**: el origen registrado en el log de Conpot es `172.28.0.1` (la puerta de enlace del bridge), no la IP real del script — mismo mecanismo de NAT que ya se había visto como "host fantasma" en el escaneo de `nmap`, ahora entendido en contexto: cualquier conexión que entra desde fuera de la red de contenedores (el host) hacia un puerto publicado aparece, del lado del contenedor, como si viniera de esa puerta de enlace.
 
@@ -86,6 +86,10 @@ Hecho en una sesión aparte (01-oct-2026), tras un reinicio del equipo a mitad d
 **Node-RED** (`localhost:1880`, pasarela/orquestación): paquetes `node-red-contrib-modbus` y `node-red-contrib-opcua` instalados vía Manage palette. Construida la cadena completa **Modbus/OPC UA → Node-RED → MQTT → suscriptor**, documentada en detalle (incluido el hallazgo real sobre el nodo `OpcUa-Client` y sus 3 salidas sin conectar) en [[../conceptos/mqtt-publicar-suscribir]].
 
 Por la fricción del editor visual de Node-RED (nombres de nodo duplicados, confusión de tipo de campo `payload` vs. `topic`, una pérdida accidental de un nodo), la parte final (duplicar lecturas para Temperatura/Valvula, nodo `function` de consolidación, nodos `mqtt out`/`mqtt in`) se completó con Claude operando el navegador directamente — a pedido explícito del usuario tras varios intentos fallidos a mano — vía la API HTTP de administración de Node-RED (`POST /flows`), con verificación final por un suscriptor MQTT externo (`mosquitto_sub` contra el contenedor `mosquitto`, fuera del propio flujo) que confirmó el JSON `{"nivel":..., "temperatura":..., "valvula":...}` llegando real al tópico `ot/nodered/tanque1`.
+
+**Entregable extra: MQTT en claro (02-oct-2026).** Capturados 25 s del puerto 1883 en el espacio de red de `mosquitto`: `PUBLISH` con cabecera `0x30` (QoS 0, sin retención) hacia `ot/nodered/tanque1` y el JSON del tanque legible tal cual en el volcado hexadecimal (`{"temperatura":18.19…,"valvula":false,"nivel":70.86…}`); 18 `PUBLISH` en total (9 de Node-RED al bróker y 9 devueltos a su propio suscriptor). La guía propone el tópico `ot/nodered/nivel`; aquí se publicó el objeto consolidado, de ahí la diferencia. Cierra el argumento de seguridad: el 1883 va sin TLS y el bróker aceptó a Node-RED sin credenciales.
+
+**Incidente: la cadena MQTT se perdió y se restauró.** Al reactivar "Lectura Tanque" en la mañana del 02-oct, el editor de Node-RED del navegador tenía una copia anterior a los cambios hechos por la API y, al desplegar, sobrescribió la función de consolidación, el bróker, `mqtt out/in` y las lecturas de Temperatura y Valvula. Se detectó al ver que la captura de MQTT salía vacía; se listaron los tipos de nodo con `GET /flows`, se reaplicó la cadena sobre el flujo actual y se verificó la reconexión al bróker. Lección: recargar el editor antes de tocar un flujo que se haya modificado por otra vía.
 
 ### Comparativa de frecuencia de sondeo (02-oct-2026)
 
@@ -110,7 +114,7 @@ Dos incidentes de proceso: `tshark` no puede escribir en una carpeta montada tra
 
 ## Entregable
 
-Evidencia completa (scripts, salidas de comandos, capturas de pantalla, archivos `.pcap`) guardada en [`M8_Informatica Industrial/Taller_2_entrega/`](<../../M8_Informatica Industrial/Taller_2_entrega/>).
+Evidencia completa (scripts, salidas de comandos, capturas de pantalla, archivos `.pcap`) guardada en [`M8_Informatica Industrial/Taller_2_entrega/`](<../../M8_Informatica Industrial/Taller_2_entrega/>), junto con el informe de la entrega, `Informe_Taller5_OT-Lab.docx` (8 páginas: los 5 bloques, el extra, tabla de problemas y conclusiones). El informe declara qué tramos ejecutó Claude directamente (final de Node-RED y gráfica por cliente) en vez de a mano.
 
 ## Conexión con IA + automatización / tesis
 

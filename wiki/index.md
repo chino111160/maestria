@@ -56,7 +56,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Contenedores Docker](conceptos/contenedores-docker.md) — VM vs. contenedor, imágenes/capas, volúmenes, redes bridge, Compose (M8, 2026-09-23)
 - [Modbus y OPC UA en la práctica](conceptos/protocolos-modbus-opcua-practica.md) — trama Modbus byte a byte, offset 0-based vs. 4xxxx, nodos OPC UA con permisos, cifrado real en captura, frecuencia de sondeo por cliente (M8, 2026-10-02)
 - [Seguridad en redes OT](conceptos/seguridad-en-redes-ot.md) — honeypot Conpot, escaneo nmap, firma de un escaneo en logs, correlación forense byte a byte (M8, 2026-09-30)
-- [MQTT: publicar/suscribir](conceptos/mqtt-publicar-suscribir.md) — modelo pub/sub vs. cliente-servidor, cadena OPC UA→Node-RED→MQTT verificada con suscriptor externo (M8, 2026-10-01)
+- [MQTT: publicar/suscribir](conceptos/mqtt-publicar-suscribir.md) — modelo pub/sub vs. cliente-servidor, cadena OPC UA→Node-RED→MQTT verificada con suscriptor externo, `PUBLISH` legible en el 1883 (M8, 2026-10-02)
 - [Identificación de sistemas](conceptos/identificacion-de-sistemas.md) — proceso de 4 pasos, formulación regresor/parámetros, caja negra vs. gris (M7)
 - [Método de mínimos cuadrados (LS)](conceptos/metodo-minimos-cuadrados.md) — función de costo, ecuaciones normales, ejemplos ARX/calentador, Actividad 2 resuelta (M7)
 - [Identificación gráfica (FOPDT)](conceptos/identificacion-grafica.md) — Ziegler-Nichols, Miller, Analítico; ejemplo de válvula de control (M7)
