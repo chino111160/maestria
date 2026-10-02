@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [docker, ot-lab, modbus, opc-ua, scada, ignition, wireshark, honeypot, mqtt, node-red, fuxa, taller]
 fecha_creacion: 2026-09-30
-fecha_actualizacion: 2026-10-01
+fecha_actualizacion: 2026-10-02
 fuentes: 1
 estado: activo
 ---
@@ -61,7 +61,7 @@ Guía del docente para una sesión de 4 horas (+2h extra), sobre el laboratorio 
 - **Sin cifrar** (conexión `opcua-py-lab`, `None/None`): filtro `-Y opcua` reconoce `PublishRequest`/`PublishResponse`; inspección de un paquete (`-V`) muestra el valor real en texto plano: `Double: 76.8887457065281`.
 - **Cifrado** (conexión nueva `OPC_PLC_cifrado`, `Basic256Sha256`/`SignAndEncrypt`, con `OPC_PLC` deshabilitada temporalmente para no mezclar tráfico): el filtro `-Y opcua` no reconoce nada; Wireshark ni siquiera etiqueta el protocolo como `OpcUa` en el resumen, solo `TCP` genérico. El volcado hexadecimal (`-x`) muestra las 4 letras legibles `MSGF` (cabecera del mensaje: "es un mensaje OPC UA completo") seguidas de bytes sin ningún patrón reconocible — ni un solo valor legible.
 
-**Práctica 4c**: en el Wireshark real de Windows (no `tshark`), **Statistics → Conversations** confirmó una sola conversación TCP persistente (a diferencia de Modbus, que abre/cierra conexiones); **Statistics → I/O Graph** mostró dos fases claras: un pico inicial (handshake: Hello, OpenSecureChannel, CreateSession...) y un patrón ondulado estable después (el sondeo periódico de 1 s) — la "línea base" contra la que se compararía cualquier anomalía en una red real.
+**Práctica 4c**: en el Wireshark real de Windows (no `tshark`), **Statistics → Conversations** confirmó una sola conversación TCP persistente (se suele decir que Modbus, a diferencia de OPC UA, abre y cierra conexiones, pero la comparativa del bloque extra mostró que Ignition, FUXA y Node-RED también mantienen una conexión TCP persistente contra Modbus: es una decisión del cliente, no del protocolo); **Statistics → I/O Graph** mostró dos fases claras: un pico inicial (handshake: Hello, OpenSecureChannel, CreateSession...) y un patrón ondulado estable después (el sondeo periódico de 1 s) — la "línea base" contra la que se compararía cualquier anomalía en una red real.
 
 **Práctica 4d**: `nmap -sT` sobre `172.28.0.0/24` identificó los 9 servicios correctamente por nombre DNS y puerto. Dos hallazgos reales:
 1. **Node-RED aparece "sin puertos abiertos"** — no porque esté caído, sino porque la lista de puertos de la guía (`502,5020,102,4840,50000,8080,1881,8088,1883`) **nunca incluyó el 1880** real de Node-RED.
@@ -87,7 +87,26 @@ Hecho en una sesión aparte (01-oct-2026), tras un reinicio del equipo a mitad d
 
 Por la fricción del editor visual de Node-RED (nombres de nodo duplicados, confusión de tipo de campo `payload` vs. `topic`, una pérdida accidental de un nodo), la parte final (duplicar lecturas para Temperatura/Valvula, nodo `function` de consolidación, nodos `mqtt out`/`mqtt in`) se completó con Claude operando el navegador directamente — a pedido explícito del usuario tras varios intentos fallidos a mano — vía la API HTTP de administración de Node-RED (`POST /flows`), con verificación final por un suscriptor MQTT externo (`mosquitto_sub` contra el contenedor `mosquitto`, fuera del propio flujo) que confirmó el JSON `{"nivel":..., "temperatura":..., "valvula":...}` llegando real al tópico `ot/nodered/tanque1`.
 
-No se hizo la comparativa final de frecuencia de sondeo entre Ignition/FUXA/Node-RED por Wireshark (I/O Graph, filtro `mbtcp`) — la guía la marca como tarea autónoma opcional.
+### Comparativa de frecuencia de sondeo (02-oct-2026)
+
+Captura de 60 s (`netshoot` pegado a la red de `modbus-sim`, `tshark`) con los tres clientes sondeando a la vez, analizada con `tshark` y con el Wireshark de Windows (`Decode As… TCP 5020 → Modbus/TCP`, filtro `mbtcp`, I/O Graphs):
+
+| Cliente | Peticiones/60 s | Periodo | Unit ID |
+|---|---|---|---|
+| Ignition (172.28.0.50) | 60 | 1.00 s | 0 |
+| FUXA (172.28.0.51) | 21 | 3.00 s | 1 |
+| Node-RED (172.28.0.52) | 6 | 10.00 s | 1 |
+| OpenPLC (172.28.0.10) | 0 | — (sigue en "Stop PLC") | — |
+
+Hallazgos:
+- **El periodo es configuración del cliente, no del protocolo**: tres herramientas distintas contra el mismo esclavo y la misma función (FC 3) generan 1, 1/3 y 1/10 lecturas por segundo. Con mínimo = máximo = media al centésimo, no hay variación visible: son temporizadores de reloj.
+- **Patrón compuesto de 30 s**: en el I/O Graph los tres relojes se superponen y el tráfico total se repite cada 30 s (mínimo común múltiplo de 1, 3 y 10). En los segundos 9 y 39 coinciden los tres y el gráfico marca el máximo (6 paquetes Modbus por segundo). Es la "línea base" de este banco: cualquier lectura fuera de ese ritmo sería un cliente nuevo o una anomalía.
+- **Conexión persistente**: 0 `SYN` en 60 s y 3 conversaciones TCP en total, una por cliente. Matiza lo observado en la Práctica 4c.
+- **Unit ID distinto por cliente**: Ignition usa 0 y FUXA 1, y `modbus-sim` responde igual a ambos — confirmación real de que un servidor Modbus TCP puro no filtra por Unit ID.
+- **Transaction ID como huella**: cada cliente lleva su propio contador (Ignition ~10 118, FUXA ~41 al inicio de la captura); como cuenta peticiones de esa conexión, delata cuánto lleva conectado cada uno.
+- **OpenPLC ausente**: por seguir detenido desde el Bloque 1, no aparece; su sondeo de 100 ms (Práctica 4a) generaría ~600 peticiones por minuto, 10 veces el de Ignition.
+
+Dos incidentes de proceso: `tshark` no puede escribir en una carpeta montada tras soltar privilegios (se capturó en `/tmp` y se copió con `cp`), y la tabla de la ventana I/O Graphs de Wireshark resultó incómoda de editar (la ventana se cerró varias veces al intentar separar las tres series), por lo que la gráfica por cliente se generó con Python/matplotlib a partir de los mismos tiempos. Evidencia en `Taller_2_entrega/` (`COMPARATIVA_sondeo_resultado.md`, `capturas/sondeo_modbus_3_clientes.pcap` y `_grafica.png`).
 
 ## Entregable
 
@@ -102,6 +121,7 @@ Los mismos patrones de este taller — captura y comparación cifrado/claro, cor
 - [`M8_Informatica Industrial/Taller2_Practicas_guiadas_otlab_INI.pdf`](<../../M8_Informatica Industrial/Taller2_Practicas_guiadas_otlab_INI.pdf>) (70 diapositivas; título interno "Taller 5")
 - Sesión con Claude del 30-sep-2026 (Bloques 1-5, recorrido completo, hecho por el usuario mismo con guía paso a paso)
 - Sesión con Claude del 01-oct-2026 (Bloque Extra, FUXA + Node-RED + MQTT)
+- Sesión con Claude del 02-oct-2026 (comparativa de frecuencia de sondeo, captura y análisis)
 
 ## Ver también
 

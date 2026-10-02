@@ -54,7 +54,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Pirámide CIM y modelo Purdue](conceptos/piramide-cim-y-modelo-purdue.md) — 5 niveles CIM vs. 0-5+IDMZ Purdue, IEC 62443 (M8)
 - [Redes de control vs. redes de datos](conceptos/redes-de-control-vs-redes-de-datos.md) — determinismo, modelos de conexión (M8)
 - [Contenedores Docker](conceptos/contenedores-docker.md) — VM vs. contenedor, imágenes/capas, volúmenes, redes bridge, Compose (M8, 2026-09-23)
-- [Modbus y OPC UA en la práctica](conceptos/protocolos-modbus-opcua-practica.md) — trama Modbus byte a byte, offset 0-based vs. 4xxxx, nodos OPC UA con permisos, cifrado real en captura (M8, 2026-09-30)
+- [Modbus y OPC UA en la práctica](conceptos/protocolos-modbus-opcua-practica.md) — trama Modbus byte a byte, offset 0-based vs. 4xxxx, nodos OPC UA con permisos, cifrado real en captura, frecuencia de sondeo por cliente (M8, 2026-10-02)
 - [Seguridad en redes OT](conceptos/seguridad-en-redes-ot.md) — honeypot Conpot, escaneo nmap, firma de un escaneo en logs, correlación forense byte a byte (M8, 2026-09-30)
 - [MQTT: publicar/suscribir](conceptos/mqtt-publicar-suscribir.md) — modelo pub/sub vs. cliente-servidor, cadena OPC UA→Node-RED→MQTT verificada con suscriptor externo (M8, 2026-10-01)
 - [Identificación de sistemas](conceptos/identificacion-de-sistemas.md) — proceso de 4 pasos, formulación regresor/parámetros, caja negra vs. gris (M7)
@@ -102,7 +102,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
 - [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado, 9/9 servicios Up tras corregir un incidente real (compose equivocado, 30-sep) (M8)
 - [Taller 1 — Contenedores Docker y ot-lab](entidades/taller-1-docker.md) — 3 ejercicios + ot-lab con 9 servicios y 5 comprobaciones; más prácticas de cap. 5 (SCADA, Wireshark, seguridad) (M8, 2026-09-24)
-- [Taller 5 — Prácticas guiadas (Modbus, OPC UA, SCADA, tráfico, honeypot, MQTT)](entidades/taller-5-practicas-guiadas-otlab.md) — los 5 bloques + extra FUXA/Node-RED/MQTT, resueltos por el usuario mismo paso a paso (M8, 2026-09-30/10-01)
+- [Taller 5 — Prácticas guiadas (Modbus, OPC UA, SCADA, tráfico, honeypot, MQTT)](entidades/taller-5-practicas-guiadas-otlab.md) — los 5 bloques + extra FUXA/Node-RED/MQTT + comparativa de sondeo, resueltos paso a paso (M8, 2026-09-30/10-02)
 - [Luis Ismael Minchala Ávila](entidades/luis-ismael-minchala.md) — profesor M7, control y energías renovables
 - [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)

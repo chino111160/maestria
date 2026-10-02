@@ -3,7 +3,7 @@ tipo: concepto
 modulo: [M8]
 tags: [redes-industriales, modbus, opc-ua, scada, protocolos]
 fecha_creacion: 2026-09-24
-fecha_actualizacion: 2026-09-30
+fecha_actualizacion: 2026-10-02
 fuentes: 2
 estado: activo
 ---
@@ -65,6 +65,20 @@ Con dos capturas de Wireshark sobre la misma variable (`Tanque1.Nivel` de `opcua
 - **Cifrado**: el mismo filtro no encuentra nada — Wireshark ni siquiera etiqueta el protocolo, solo `TCP` genérico. En el volcado hexadecimal solo son legibles 4 bytes (`MSGF`, la cabecera "es un mensaje OPC UA completo"); todo lo demás es ruido sin patrón. Un atacante sabe que hay una conversación OPC UA (el "sobre" es visible), pero no puede leer ni un valor (el "contenido" está sellado).
 
 Es la demostración con bytes reales de por qué OPC UA puede ser "seguro por diseño" y Modbus, estructuralmente, no — Modbus nunca tuvo esta opción desde su diseño original.
+
+## Quién sondea y cada cuánto: Modbus es "pregunta y respuesta", el ritmo lo pone el cliente
+
+Modbus es puramente de sondeo (*polling*): el servidor nunca avisa de nada, el cliente tiene que preguntar. Por eso la **frecuencia de lectura no es una propiedad del protocolo sino de cada cliente**. Midiendo 60 s de tráfico real hacia el mismo simulador (`modbus-sim`), tres herramientas distintas leyendo la misma función (FC 3) se comportaron así: Ignition cada 1.00 s, FUXA cada 3.00 s y Node-RED cada 10.00 s, con variación imperceptible (temporizadores de reloj). Antes, OpenPLC como maestro había mostrado un sondeo de 100 ms.
+
+Lo que se aprende de esa comparativa ([[../entidades/taller-5-practicas-guiadas-otlab|Taller 5, bloque extra]]):
+
+- **Costo de red proporcional al ritmo**: a 100 ms, un cliente genera ~600 peticiones por minuto; a 1 s, 60; a 10 s, 6. Elegir el periodo de sondeo es dimensionar el tráfico de la red, no un detalle cosmético.
+- **Los relojes se superponen**: tres clientes con periodos de 1, 3 y 10 s producen un patrón total que se repite cada 30 s (mínimo común múltiplo). Es la "línea base" de la red: un cliente nuevo o una lectura fuera de ese ritmo se nota en el I/O Graph de Wireshark.
+- **La conexión TCP es persistente en los tres** (0 conexiones nuevas en 60 s): abrir y cerrar por lectura es una decisión del cliente, no una exigencia de Modbus.
+- **Unit ID distinto por cliente** (Ignition 0, FUXA 1) y el servidor responde igual a todos: refuerza lo dicho arriba, el servidor Modbus TCP no valida quién pregunta.
+- **Transaction ID como huella**: es un contador por conexión y por cliente (Ignition iba por ~10 118, FUXA por ~41), así que delata cuántas peticiones lleva cada uno y, por tanto, desde cuándo está conectado.
+
+Contraste con la cadena MQTT de [[mqtt-publicar-suscribir]]: allí el bróker empuja los datos a los suscriptores en cuanto se publican, sin que nadie tenga que sondear.
 
 ## Ver también
 

@@ -608,3 +608,13 @@ Tras fricción repetida con el editor visual de Node-RED (nombres de nodo duplic
 No se hizo la comparativa final de frecuencia de sondeo por Wireshark (I/O Graph) entre Ignition/FUXA/Node-RED — la guía la marca como tarea autónoma opcional.
 
 Página creada: [[conceptos/mqtt-publicar-suscribir]]. Actualizado: [[entidades/taller-5-practicas-guiadas-otlab]] (nueva sección Bloque Extra, reemplaza "Lo que falta"), [modulos/m8-informatica-industrial.md](modulos/m8-informatica-industrial.md), [index.md](index.md).
+
+## [2026-10-02] ingest | M8 — Taller 5, comparativa de frecuencia de sondeo (Ignition vs. FUXA vs. Node-RED)
+
+Cierre de la tarea opcional que la guía del Taller 5 deja al final del bloque extra. Captura de 60 s en el espacio de red de `modbus-sim` (`netshoot` + `tshark`, con los tres clientes sondeando a la vez; OpenPLC sigue detenido) y análisis con `tshark` y con el Wireshark de Windows (`Decode As… TCP 5020 → Modbus/TCP`, `mbtcp`, I/O Graphs).
+
+Resultado: Ignition cada 1.00 s (60 peticiones), FUXA cada 3.00 s (21), Node-RED cada 10.00 s (6), todas FC 3 y sin variación al centésimo. El tráfico total se repite cada 30 s (mínimo común múltiplo). Conexión TCP persistente en los tres (0 `SYN` en 60 s), lo que matiza una frase de la Práctica 4c ("Modbus abre/cierra conexiones": es decisión del cliente, no del protocolo — corregida en la entidad). Cada cliente usa un Unit ID distinto (Ignition 0, FUXA 1) y el servidor responde igual: confirma que un Modbus TCP puro no filtra por Unit ID. El Transaction ID (Ignition ~10 118, FUXA ~41) delata cuánto lleva conectado cada cliente.
+
+Incidentes de proceso: `tshark` no escribe en una carpeta montada tras soltar privilegios (se capturó en `/tmp` y se copió); la tabla de la ventana I/O Graphs resultó incómoda de editar (la ventana se cerró varias veces), así que la gráfica separada por cliente se generó con Python/matplotlib desde los mismos tiempos. Por indicación del usuario, Claude terminó esta parte (gráfica, copia de la captura a la carpeta de entrega, documentación y commit) tras la fase guiada de captura y análisis, que el usuario hizo a mano.
+
+Actualizado: [[entidades/taller-5-practicas-guiadas-otlab]] (nueva subsección de la comparativa y corrección de la Práctica 4c), [[conceptos/protocolos-modbus-opcua-practica]] (sección sobre quién sondea y cada cuánto), [index.md](index.md). Evidencia en `M8_Informatica Industrial/Taller_2_entrega/` (`COMPARATIVA_sondeo_resultado.md`, `capturas/sondeo_modbus_3_clientes.pcap` y `_grafica.png`).
