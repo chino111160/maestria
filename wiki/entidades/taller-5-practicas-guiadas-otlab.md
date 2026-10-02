@@ -114,7 +114,7 @@ Dos incidentes de proceso: `tshark` no puede escribir en una carpeta montada tra
 
 ## Entregable
 
-Evidencia completa (scripts, salidas de comandos, capturas de pantalla, archivos `.pcap`) guardada en [`M8_Informatica Industrial/Taller_2_entrega/`](<../../M8_Informatica Industrial/Taller_2_entrega/>), junto con el informe de la entrega, `Informe_Taller5_OT-Lab.docx` (8 páginas: los 5 bloques, el extra, tabla de problemas y conclusiones). El informe declara qué tramos ejecutó Claude directamente (final de Node-RED y gráfica por cliente) en vez de a mano.
+Evidencia completa (scripts, salidas de comandos, capturas de pantalla, archivos `.pcap`) guardada en [`M8_Informatica Industrial/Taller_2_entrega/`](<../../M8_Informatica Industrial/Taller_2_entrega/>), junto con el informe de la entrega, `Informe_Taller5_OT-Lab.docx` (8 páginas: los 5 bloques, el extra, tabla de problemas y conclusiones). El informe declara qué tramos ejecutó Claude directamente (final de Node-RED y gráfica por cliente) en vez de a mano. Versión para entregar en **formato IEEE** (`IEEEtran`, dos columnas, 4 páginas, en español): `Informe_Taller5_OT-Lab_IEEE.pdf`, con su fuente LaTeX en `Taller_2_entrega/informe_ieee/`.
 
 ## Conexión con IA + automatización / tesis
 

@@ -628,3 +628,7 @@ La guía pedía además, como entregable extra, una captura de MQTT con un `PUBL
 Corregida una imprecisión propia en la entidad: la respuesta `134/2` del honeypot es la excepción sobre la función 06 (0x80+6) con código "dirección de datos ilegal", no una "función ilegal".
 
 Actualizado: [[entidades/taller-5-practicas-guiadas-otlab]] (entregable extra de MQTT, incidente de la cadena, mención del informe), [[conceptos/mqtt-publicar-suscribir]] (MQTT en claro y lección del editor desactualizado).
+
+## [2026-10-02] ingest | M8 — Taller 5: informe en formato IEEE (PDF para entregar)
+
+A pedido del usuario, el informe del Taller 5 se rehízo en formato IEEE: `Taller_2_entrega/Informe_Taller5_OT-Lab_IEEE.pdf` (clase `IEEEtran` en modo conferencia, dos columnas, español, 4 páginas, 14 referencias), con la fuente en `Taller_2_entrega/informe_ieee/Informe_Taller5_IEEE.tex` y las figuras en `img/`. Misma plantilla que el informe de la válvula de M7. Autor y correo según datos del usuario (Efraín Adolfo Alvarado Plasencia, efrain.alvarado@ucuenca.edu.ec). Contenido condensado del Word: se mantienen los bytes predichos, la correlación del honeypot, el MQTT en claro y la comparativa de sondeo, y la tabla de problemas pasó a una lista. Conserva la declaración de qué tramos ejecutó Claude directamente. El PDF y el `.tex` quedan fuera de git (`.gitignore` excluye PDF; la carpeta `Taller_2_entrega/` no está versionada).
