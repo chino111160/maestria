@@ -57,3 +57,20 @@ reciclaje/
 tesis/sombra digital/protocolo-v4/datos_personales.tex
 
 tesis/sombra digital/Final/datos_personales.tex
+
+# Artefactos de compilacion de LaTeX en la tesis y en entregas (regenerables; los ya versionados siguen versionados)
+tesis/**/*.aux
+tesis/**/*.bbl
+tesis/**/*.blg
+tesis/**/*.log
+tesis/**/*.out
+tesis/**/*.synctex.gz
+**/informe_ieee/*.log
+
+# Firma del estudiante (dato personal): solo local
+**/firma.png
+
+# Paginas web guardadas desde el navegador (recursos de la pagina; no son fuente)
+M7_Modelado e identificacion/Practicas/Cableado EPC*myDAQ*
+M8_Informatica Industrial/Taller_2_entrega/FUXA.html
+M8_Informatica Industrial/Taller_2_entrega/FUXA_files/

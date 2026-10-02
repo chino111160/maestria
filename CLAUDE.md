@@ -119,6 +119,8 @@ Todas estas páginas deben enlazar hacia atrás a los conceptos técnicos releva
 
 Solo `wiki/*.md`, `CLAUDE.md` y `.obsidian/app.json` se versionan de forma rutinaria (las fuentes crudas ya están gitignoreadas por tipo — ver `.gitignore`). Crear commits automáticamente al terminar cada tarea que modifique esos archivos, con un mensaje descriptivo y sin esperar a que el usuario lo pida. No hacer push salvo que el usuario lo pida explícitamente.
 
+Además se versionan, con commits por grupo y a petición, las carpetas de entrega y los proyectos propios de cada módulo (p. ej. `Taller1_entrega/`, `Taller_2_entrega/`, las fuentes LaTeX de la tesis). Quedan siempre fuera, y por eso están en `.gitignore`: los artefactos de compilación de LaTeX (`.aux`, `.log`, `.out`, `.bbl`, `.blg`, `.synctex.gz`), las imágenes de firma y datos personales, y las páginas web guardadas desde el navegador. Al commitear, usar siempre rutas explícitas (`git commit -- <rutas>`), porque este repo suele tener cambios de otras sesiones en el índice.
+
 ## Carpeta `reciclaje/`
 
 `reciclaje/` (raíz del vault) guarda el material retirado por estar desactualizado o duplicado, **con la misma ruta relativa que tenía** y un manifiesto (`_manifiesto.tsv`, `LEEME.md`, `restaurar.py`). No es fuente ni se ingiere en el wiki; el usuario la revisa y decide qué recuperar o borrar. Al retirar material nuevo: mover (nunca borrar), añadir a ese manifiesto y actualizar las rutas citadas en el wiki.
