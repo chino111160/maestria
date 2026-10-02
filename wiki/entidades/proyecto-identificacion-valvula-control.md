@@ -13,7 +13,7 @@ estado: activo
 Resolución completa (dos veces, en paralelo) del ejercicio guía de [[identificacion-grafica]] del curso M7 (*"Example. Graphical identification of a control valve"*, `01_Intro.pdf` slides 22–23): identificar el flujo de salida y la posición de una válvula de control a partir de `valveProp.txt/xlsx`, y diseñar el lazo de control PID de la posición.
 
 - **Implementación MATLAB**: [`M7_Modelado e identificacion/Practicas/valve_id_matlab/`](<../../M7_Modelado e identificacion/Practicas/valve_id_matlab/>) — con informe, presentación y resumen ejecutivo (`Informe_valvula_control_MATLAB.docx`, `Presentacion_valvula_control.pptx`, `Resumen_ejecutivo_valvula_control.docx`), corre también en GNU Octave.
-- **Implementación Julia**: [`M7_Modelado e identificacion/Practicas/valve_id_julia/`](<../../M7_Modelado e identificacion/Practicas/valve_id_julia/>) — mismo pipeline en Julia/VSCode.
+- **Implementación Julia**: [`M7_Modelado e identificacion/Practicas/Valve/valve_id_julia/`](<../../M7_Modelado e identificacion/Practicas/Valve/valve_id_julia/>) — mismo pipeline en Julia/VSCode.
 - **Versión previa/inicial**: `M7_Modelado e identificacion/choi1 simulaciones/` (`modeloValvula_v2.m`, `modelos_valvulaProporcional.mat`).
 
 Ambas implementaciones (MATLAB y Julia) llegan a **resultados numéricos casi idénticos** — sirve como validación cruzada independiente del método.

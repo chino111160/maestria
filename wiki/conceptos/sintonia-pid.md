@@ -39,7 +39,7 @@ Ver [[proyecto-identificacion-valvula-control]] — comparación numérica compl
 
 ## Fuentes
 
-- [`M7_Modelado e identificacion/Practicas/valve_id_matlab/`](<../../M7_Modelado e identificacion/Practicas/valve_id_matlab/>) y [`valve_id_julia/`](<../../M7_Modelado e identificacion/Practicas/valve_id_julia/>) (`s04_posicion_y_control.m` / `04_posicion_y_control.jl`)
+- [`M7_Modelado e identificacion/Practicas/valve_id_matlab/`](<../../M7_Modelado e identificacion/Practicas/valve_id_matlab/>) y [`valve_id_julia/`](<../../M7_Modelado e identificacion/Practicas/Valve/valve_id_julia/>) (`s04_posicion_y_control.m` / `04_posicion_y_control.jl`)
 
 ## Ver también
 

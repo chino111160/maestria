@@ -1,0 +1,171 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+
+\title{Estimación de Modelos Paramétricos No Lineales en la Entrada Mediante Mínimos Cuadrados}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se aproxima la función no lineal $y_0=\tan(u_0\cdot 0.9\cdot \pi/2)$, evaluada sobre $u_0=\mathrm{linspace}(0,1,N{=}100)$, mediante un modelo polinomial $\hat{y}(t)=\sum_{i=0}^{n}\theta_i u_0^i(t)$ que es lineal en los parámetros $\theta_i$ aunque no lo sea en la entrada $u_0$. Los parámetros se estiman por mínimos cuadrados ordinarios para $n=2,3,5$ y se realiza un barrido adicional $n=1,\ldots,8$. El error cuadrático medio (ECM) decae de forma prácticamente geométrica al aumentar $n$ (de $0.438$ a $6.2\times10^{-5}$), consistente con la suavidad analítica de la tangente en el dominio evaluado. Los resultados se verificaron de forma cruzada en MATLAB y Julia, con coincidencia exacta hasta la precisión reportada.
+\end{abstract}
+
+\begin{IEEEkeywords}
+mínimos cuadrados, regresión polinomial, modelos lineales en los parámetros, identificación de sistemas, error cuadrático medio.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Un problema recurrente en identificación de sistemas es aproximar la relación entrada-salida de un proceso del cual solo se dispone de mediciones, sin conocer su expresión analítica exacta. Cuando esa relación es no lineal, una estrategia habitual es proponer un modelo compuesto por una combinación de funciones base de la entrada --por ejemplo, potencias sucesivas-- cuyos pesos sí se combinan de forma lineal. Esta actividad ejercita esa idea de manera controlada: se conoce de antemano la función real ($\tan$), lo que permite validar objetivamente la calidad de la aproximación polinomial en función de su orden.
+
+\section{Marco Teórico}
+
+\subsection{Modelos Lineales en los Parámetros}
+Un modelo es lineal en los parámetros si su salida estimada puede escribirse como el producto interno entre un vector de parámetros $\theta$ y un vector de regresores $\varphi(t)$ construido a partir de la entrada, aunque $\varphi(t)$ contenga transformaciones no lineales de esta:
+\begin{equation}
+\hat{y}(t) = \varphi(t)^T\theta
+\label{eq:modelo}
+\end{equation}
+\begin{equation}
+\varphi(t)=\begin{bmatrix}1 & u_0(t) & u_0^2(t) & \cdots & u_0^n(t)\end{bmatrix}^T
+\label{eq:phi}
+\end{equation}
+Esta propiedad --no la linealidad respecto a la entrada-- es la única condición necesaria para que el problema de estimación se resuelva con álgebra lineal directa.
+
+\subsection{Formulación Matricial y Función de Costo}
+Apilando las $N$ muestras disponibles:
+\begin{equation}
+Y_N = \Phi_N\theta_N + e_N
+\label{eq:matricial}
+\end{equation}
+donde $Y_N\in\mathbb{R}^N$ contiene las salidas medidas, $\Phi_N\in\mathbb{R}^{N\times(n+1)}$ es la matriz de regresores (cada fila es $\varphi(t)^T$) y $e_N$ es el error de modelado. El criterio de mínimos cuadrados busca $\hat\theta_N$ que minimiza la suma de errores al cuadrado:
+\begin{equation}
+J=\sum_{i=1}^{N}e_i^2=e_N^Te_N=(Y_N-\Phi_N\theta_N)^T(Y_N-\Phi_N\theta_N)
+\label{eq:costo}
+\end{equation}
+
+\subsection{Solución de Mínimos Cuadrados}
+Expandiendo \eqref{eq:costo} y derivando respecto a $\theta_N$ e igualando a cero se obtienen las ecuaciones normales:
+\begin{equation}
+\frac{\partial J}{\partial\theta_N}=-2\Phi_N^TY_N+2\Phi_N^T\Phi_N\theta_N=0 \;\Rightarrow\; \Phi_N^T\Phi_N\theta_N=\Phi_N^TY_N
+\label{eq:normales}
+\end{equation}
+cuya solución, si $\Phi_N^T\Phi_N$ es invertible, es
+\begin{equation}
+\hat\theta_N=(\Phi_N^T\Phi_N)^{-1}\Phi_N^TY_N
+\label{eq:solucion}
+\end{equation}
+Geométricamente, $\hat\theta_N$ proyecta $Y_N$ sobre el espacio columna de $\Phi_N$. En la práctica \eqref{eq:solucion} no se calcula invirtiendo la matriz explícitamente, sino resolviendo el sistema lineal \eqref{eq:normales} mediante factorización QR (operador \texttt{`}\texttt{\textbackslash}\texttt{'} en MATLAB y Julia), numéricamente más estable.
+
+\subsection{Modelo del Sistema en Estudio}
+El sistema real es $y_0=\tan(u_0\cdot 0.9\cdot\pi/2)$, evaluado con $u_0=\mathrm{linspace}(0,1,N)$. Al restringir el argumento a $[0,\,0.9\pi/2]\approx[0,\,1.414]$ rad ($81^\circ$), la función se mantiene finita y suave (no se aproxima a la asíntota en $\pi/2$), por lo que es un buen candidato para aproximación polinomial: en ese intervalo $\tan(x)$ es analítica y admite una expansión en serie de potencias convergente, y el modelo \eqref{eq:modelo} es, en esencia, un truncamiento de esa expansión con coeficientes reajustados por mínimos cuadrados sobre los $N$ puntos muestreados.
+
+\section{Metodología}
+Implementado en MATLAB y Julia con lógica idéntica (verificación cruzada); los resultados de referencia son la corrida en MATLAB.
+\begin{enumerate}
+\item Generar $u_0=\mathrm{linspace}(0,1,N{=}100)$ y $y_0=\tan(u_0\cdot0.9\cdot\pi/2)$.
+\item Para cada orden $n$, construir $\Phi_N=[u_0^0\;u_0^1\;\cdots\;u_0^n]$ ($N\times(n{+}1)$).
+\item Resolver $\hat\theta_N=\Phi_N\backslash Y_N$ (mínimos cuadrados vía QR).
+\item Reconstruir $\hat{y}=\Phi_N\hat\theta_N$ y el error $e=y_0-\hat{y}$; calcular $\mathrm{ECM}=\frac{1}{N}\sum e_i^2$.
+\item Repetir para $n=2,3,5$ (resaltados en el enunciado) y para un barrido $n=1,\ldots,8$.
+\end{enumerate}
+En Julia, el entorno de este equipo bloquea la compilación de paquetes gráficos externos (\emph{Windows Smart App Control}); el script numérico usa únicamente la biblioteca estándar y exporta los resultados a CSV, graficados con un script auxiliar en Python. Esto no afecta el cálculo de $\hat\theta$, que se verificó idéntico al de MATLAB.
+
+\section{Resultados}
+
+\subsection{Coeficientes Estimados}
+\begin{table}[htbp]
+\caption{Parámetros estimados $\hat\theta$ y ECM por orden $n$}
+\centering
+\begin{tabular}{lccc}
+\hline
+\textbf{$\theta_i$} & \textbf{$n=2$} & \textbf{$n=3$} & \textbf{$n=5$} \\
+\hline
+$\theta_0$ & 0.4853  & -0.2812 & -0.0873 \\
+$\theta_1$ & -3.191  & 6.245   & 4.978   \\
+$\theta_2$ & 7.287   & -16.42  & -31.28  \\
+$\theta_3$ & --      & 15.81   & 103.1   \\
+$\theta_4$ & --      & --      & -139.6  \\
+$\theta_5$ & --      & --      & 68.98   \\
+\hline
+\textbf{ECM} & 0.13142 & 0.03678 & 0.00290 \\
+\hline
+\end{tabular}
+\label{tab:theta}
+\end{table}
+
+\subsection{Ajuste del Modelo}
+La Fig.~\ref{fig:ajuste} compara $y_0$ con $\hat{y}$ para $n=2,3,5$. Con $n=2$ el polinomio subestima la curvatura cerca de $u_0=1$ y sobreestima cerca de $u_0=0$; con $n=5$ la coincidencia es prácticamente visual.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/actividad2_ajuste_matlab.png}
+\caption{Salida real $y_0$ vs. estimada $\hat y$, para $n=2,3,5$.}
+\label{fig:ajuste}
+\end{figure}
+
+\subsection{Señal de Error}
+La Fig.~\ref{fig:error} muestra $e(t)=y_0(t)-\hat y(t)$ para cada orden. El error se concentra sistemáticamente cerca de los extremos del dominio ($u_0\approx0$ y, más marcadamente, $u_0\approx1$), donde la curvatura de $\tan$ es mayor; en el resto del intervalo el error oscila alrededor de cero con amplitud mucho menor. Al aumentar $n$ el error no solo disminuye en magnitud, sino que el número de oscilaciones (cruces por cero) aumenta --patrón típico de una aproximación polinomial que va capturando derivadas de orden cada vez más alto de la función objetivo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/actividad2_error_matlab.png}
+\caption{Señal de error $e(t)=y_0-\hat y$ para $n=2,3,5$.}
+\label{fig:error}
+\end{figure}
+
+\subsection{Convergencia del Error con el Orden del Modelo}
+\begin{table*}[t]
+\caption{ECM en función del orden $n$ (barrido completo)}
+\centering
+\begin{tabular}{lcccccccc}
+\hline
+\textbf{$n$} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\hline
+ECM ($\times10^{-2}$) & 43.8 & 13.1 & 3.68 & 1.04 & 0.290 & 0.081 & 0.022 & 0.006 \\
+\hline
+\end{tabular}
+\label{tab:ecm}
+\end{table*}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{matlab/figs/actividad2_ecm_vs_n_matlab.png}
+\caption{ECM vs. orden del modelo $n$, escala logarítmica.}
+\label{fig:ecmvsn}
+\end{figure}
+
+Como se aprecia en la Fig.~\ref{fig:ecmvsn}, el ECM decae de forma casi lineal en escala logarítmica al aumentar $n$ --es decir, aproximadamente geométrica en escala natural--, sin ningún indicio de estancamiento hasta $n=8$.
+
+\section{Análisis y Discusión}
+El comportamiento observado tiene una explicación directa desde la teoría de aproximación: dado que $\tan(x)$ es una función analítica en el intervalo evaluado ($x\in[0,1.414]$, lejos de su asíntota en $\pi/2\approx1.5708$), admite una serie de Taylor convergente en ese dominio. El modelo \eqref{eq:modelo} es, en efecto, un polinomio truncado cuyos coeficientes se reajustan por mínimos cuadrados --no son los de Taylor exactos, pero cumplen un rol equivalente-- por lo que añadir un término más reduce el error de truncamiento de manera sistemática. Esto contrasta con la Actividad 1 (estimación AR vía Yule-Walker), donde el sistema real incluye una componente estocástica: ahí, agregar parámetros más allá del orden verdadero del proceso no mejora el ajuste sobre datos nuevos, porque el modelo empieza a ajustar ruido (sobreajuste). Aquí, al ser $y_0$ una función determinística sin ruido, no existe ese límite práctico dentro del rango de $n$ explorado: cada orden adicional es estrictamente beneficioso porque solo reduce el sesgo de aproximación, sin ningún costo de varianza asociado a la presencia de ruido en los datos.
+
+La concentración del error cerca de $u_0=1$ es consistente con que ahí la derivada de $\tan$ es más grande (mayor curvatura local), por lo que un polinomio de orden fijo necesita más términos para seguirla con la misma precisión que en la región casi lineal cercana a $u_0=0$.
+
+La verificación cruzada MATLAB/Julia --coeficientes $\hat\theta$ y ECM idénticos hasta la precisión reportada, con las tres figuras coincidentes punto a punto-- descarta que la convergencia observada sea un artefacto de una implementación particular.
+
+\section{Conclusiones}
+\begin{itemize}
+\item El modelo $\hat y(t)=\sum_i\theta_iu_0^i(t)$ es lineal en los parámetros pese a ser no lineal en la entrada, lo que permite resolver su estimación con la misma maquinaria de mínimos cuadrados que un modelo lineal clásico.
+\item El ECM decae de forma prácticamente geométrica con el orden $n$ (de $0.438$ a $6.2\times10^{-5}$ entre $n=1$ y $n=8$), reflejo directo de la suavidad analítica de $\tan(x)$ en el dominio evaluado.
+\item El error se concentra en los extremos del intervalo, en particular cerca de $u_0=1$, donde la curvatura de la función real es mayor.
+\item A diferencia de un escenario con datos ruidosos, aquí no se observa sobreajuste dentro del rango de $n$ probado, porque no hay componente estocástica que un modelo de mayor orden pueda empezar a memorizar.
+\end{itemize}
+
+\begin{thebibliography}{2}
+\bibitem{minchala2026}
+L. I. Minchala, ``03\_parametricModeling.pdf,'' Modelado e Identificación de Sistemas, Maestría en Ciencias de la Ingeniería Eléctrica, Universidad de Cuenca, 2026.
+\bibitem{ljung1999}
+L. Ljung, \emph{System Identification: Theory for the User}, 2nd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1999.
+\end{thebibliography}
+
+\end{document}

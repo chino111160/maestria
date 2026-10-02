@@ -1,0 +1,303 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{cite}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={,}}
+\graphicspath{{img/}}
+
+\begin{document}
+
+\title{Identificación gráfica y control PID de una válvula de control proporcional mediante MATLAB}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: Introducción a la identificación de sistemas --- Docente: Ing. Luis Ismael Minchala A.\\
+Septiembre de 2026\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+Se identifica un modelo dinámico de una válvula de control proporcional a partir de datos experimentales de voltaje de control, flujo de salida y posición del vástago. Se aplican tres métodos gráficos de identificación (Miller, analítico de dos puntos y Ziegler-Nichols) para obtener modelos de primer orden con tiempo muerto (FOPDT), y se validan contra la serie completa de 501 muestras. El método de Miller resulta el mejor en ambos casos, con un ajuste FIT de 56,6~\% para el flujo y 72,2~\% para la posición. Con el modelo de posición se diseña un lazo cerrado con PID (filtro derivativo, saturación y anti-windup) y se comparan cinco sintonías; la sintonía IMC-PID, con $\lambda=\SI{2,66}{s}$, logra un sobreimpulso de 3,9~\%, un tiempo de establecimiento de \SI{33}{s} y error estacionario nulo. El análisis de la característica estática revela saturación e histéresis, y el de la posición, una limitación de velocidad (\emph{slew rate}), lo que acota la validez del modelo lineal. Toda la implementación usa MATLAB base, sin toolboxes.
+\end{abstract}
+
+\begin{IEEEkeywords}
+identificación de sistemas, FOPDT, método de Miller, Ziegler-Nichols, sintonía IMC, PID, anti-windup, válvula de control.
+\end{IEEEkeywords}
+
+\section{Introducción}
+El modelado de caja negra permite describir un proceso a partir de su respuesta medida, sin conocer sus parámetros internos~\cite{ljung}. La identificación gráfica es su variante más sencilla: se aplica un escalón a la entrada y se leen unos pocos valores sobre la respuesta para calcular los parámetros de un modelo FOPDT, el más usado en control de procesos~\cite{astrom}.
+
+El objetivo de este trabajo es obtener un modelo de una válvula de control proporcional a partir de datos de laboratorio y usarlo para diseñar un controlador de su posición. Se registran tres señales: el voltaje de control $u$ (V), que es la entrada; el flujo de salida $q$ (l/min) y la posición angular del vástago $x$ (rad), que son las salidas. El trabajo comprende la selección de la entrada y la respuesta, la identificación con tres métodos gráficos, la validación sobre toda la serie y el diseño de un lazo cerrado.
+
+\section{Marco teórico}
+\subsection{Variables de desviación y modelo FOPDT}
+Las herramientas de función de transferencia suponen un sistema que parte del reposo. Por ello se trabaja con desviaciones respecto al punto de operación $(u_0,y_0)$: $\bar u=u-u_0$, $\bar y=y-y_0$. El modelo FOPDT es
+\begin{equation}
+\tau\,\dot{\bar y}(t)+\bar y(t)=K\,\bar u(t-\theta),\qquad G(s)=\frac{K e^{-\theta s}}{\tau s+1},
+\end{equation}
+donde $K$ es la ganancia estática, $\tau$ la constante de tiempo y $\theta$ el tiempo muerto (Fig.~\ref{fig:fopdt}). Ante un escalón $\Delta u$, la solución es $\bar y(t)=K\Delta u\,[1-e^{-(t-\theta)/\tau}]$ para $t\ge\theta$ y cero antes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image1.png}
+\caption{Respuesta ideal de un FOPDT a un escalón, con la ganancia $K$, la constante de tiempo $\tau$ y el tiempo muerto $\theta$.}
+\label{fig:fopdt}
+\end{figure}
+
+\subsection{Puntos característicos}
+Con $t'=t-\theta$, la respuesta normalizada es $F(t')=1-e^{-t'/\tau}$. Se cumple $F(\tau)=0{,}632$ y $F(\tau/3)=0{,}283$, de modo que
+\begin{equation}
+t_{63,2}=\theta+\tau,\qquad t_{28,3}=\theta+\tau/3.
+\end{equation}
+
+\subsection{Métodos gráficos}
+En los tres métodos la ganancia es $K=\Delta y/\Delta u=(y_\infty-y_0)/(u_1-u_0)$; difieren en cómo obtienen $\tau$ y $\theta$.
+
+\emph{Ziegler-Nichols (tangente)}~\cite{zn}: se traza la tangente en el punto de inflexión. $\theta$ es el corte con la línea base y $\tau$ la distancia entre los cortes con la línea base y con el valor final; equivale a $\tau=\Delta y/\text{pendiente máxima}$. En procesos de orden superior la pendiente máxima es menor que la de un primer orden ideal y el método sobreestima $\tau$.
+
+\emph{Miller}: conserva el $\theta$ de la tangente y calcula $\tau=t_{63,2}-\theta$.
+
+\emph{Analítico (dos puntos)}~\cite{smith}: resolviendo (2), $\tau=1{,}5\,(t_{63,2}-t_{28,3})$ y $\theta=t_{63,2}-\tau$. Es el menos sensible al ruido.
+
+\subsection{Simulación y métricas}
+Con retenedor de orden cero y periodo $T_s$, la discretización exacta es
+\begin{equation}
+\begin{split}
+y[k{+}1]&=a\,y[k]+(1-a)\,K\,u[k-d],\\
+a&=e^{-T_s/\tau},\quad d=\mathrm{round}(\theta/T_s).
+\end{split}
+\end{equation}
+La calidad del ajuste se mide con el residuo $e=y-\hat y$, el RMSE, el MAE, el índice
+\begin{equation}
+\mathrm{FIT}=100\left(1-\frac{\lVert y-\hat y\rVert}{\lVert y-\bar y\rVert}\right)
+\end{equation}
+y el coeficiente $R^2=1-\sum e_k^2/\sum(y_k-\bar y)^2$.
+
+\subsection{Control PID y reglas de sintonía}
+Se usa la forma ISA, $u=u_0+K_c\left[e+\frac{1}{T_i}\!\int\! e\,dt+T_d\frac{de}{dt}\right]$. La implementación incluye filtro derivativo ($T_f=T_d/N$, $N=10$), derivada sobre la medida para evitar el \emph{derivative kick}, saturación del actuador (0--\SI{10}{V}) y anti-windup por \emph{back-calculation}:
+\begin{align}
+v(k)&=u_0+K_c e(k)+I(k{-}1)+D(k),\nonumber\\
+u(k)&=\mathrm{sat}\,(v(k),\,u_{min},\,u_{max}),\\
+I(k)&=I(k{-}1)+\tfrac{K_cT_s}{T_i}e(k)+\tfrac{T_s}{T_t}\,(u(k)-v(k)).\nonumber
+\end{align}
+Se comparan tres familias de reglas. Ziegler-Nichols (curva de reacción)~\cite{zn}: $K_c=1{,}2\tau/(K\theta)$, $T_i=2\theta$, $T_d=0{,}5\theta$. IMC~\cite{imc}:
+\begin{equation}
+K_c=\frac{2\tau+\theta}{2K(\lambda+\theta)},\; T_i=\tau+\frac{\theta}{2},\; T_d=\frac{\tau\theta}{2\tau+\theta},
+\end{equation}
+con $\lambda=\max(0{,}5\theta;\,0{,}2\tau)$. Y Cohen-Coon~\cite{cc}, pensadas para $\theta/\tau$ elevado. El desempeño se evalúa con sobreimpulso (OS), tiempo de subida, tiempo de establecimiento al 2~\% ($t_s$), error estacionario e integral del error absoluto (IAE).
+
+\section{Datos experimentales}
+El archivo contiene 501 muestras con $T_s=\SI{1}{s}$ (ensayo de \SI{500}{s}). El voltaje toma cinco niveles (2 a \SI{6}{V}); el flujo varía entre 1,18 y \SI{2,83}{l/min} y la posición entre 1,82 y \SI{5,89}{rad} (Fig.~\ref{fig:series}). El flujo es ruidoso, mientras que la posición es limpia y sus transiciones parecen rampas.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image2.png}
+\caption{Series temporales completas: flujo de salida, posición de la válvula y voltaje de control.}
+\label{fig:series}
+\end{figure}
+
+El programa detecta diez escalones de voltaje. Para identificar se eligió el n.º~3 (2~V $\to$ 6~V en $t=\SI{130}{s}$), pues está precedido de casi \SI{60}{s} de régimen estacionario, es un salto grande (buena relación señal-ruido) y dura \SI{56}{s}, suficiente para alcanzar un nuevo estado estacionario.
+
+\section{Implementación en MATLAB}
+La lógica reutilizable está en el paquete \texttt{+valveid} (carga de datos, detección de escalones, media móvil, análisis gráfico, modelos FOPDT, simulación, métricas, sintonía, lazo cerrado e índices de desempeño), y cuatro guiones resuelven cada tarea; \texttt{run\_all} los ejecuta en orden. No se usa ningún toolbox: el modelo y el lazo se simulan con la ecuación en diferencias (3), que es lo que ejecutaría un microcontrolador. Para el flujo se suaviza el tramo con media móvil de 9 muestras y para la posición de 5.
+
+\section{Resultados}
+\subsection{Modelo del flujo}
+La Tabla~\ref{tab:flujo_lect} resume las lecturas sobre el escalón elegido (Fig.~\ref{fig:flujo_graf}), con $K=0{,}9037/4=\SI{0,2259}{(l/min)/V}$.
+
+\begin{table}[t]
+\centering
+\caption{Lecturas gráficas sobre el escalón del flujo}
+\label{tab:flujo_lect}
+\begin{tabular}{lrl}
+\toprule
+Magnitud & Valor & Unidad\\
+\midrule
+$y_0$ & 1,8379 & l/min\\
+$y_\infty$ & 2,7416 & l/min\\
+Pendiente máxima & 0,0714 & (l/min)/s\\
+Corte tangente con $y_0$ & 4,59 & s\\
+Corte tangente con $y_\infty$ & 17,25 & s\\
+$t_{28,3}$ & 7,74 & s\\
+$t_{63,2}$ & 13,11 & s\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image3.png}
+\caption{Construcción gráfica sobre el escalón del flujo: señal medida y suavizada, tangente en el punto de inflexión y niveles de 28,3~\% y 63,2~\%.}
+\label{fig:flujo_graf}
+\end{figure}
+
+Los modelos resultantes son:
+\begin{align}
+G_{\text{Miller}}&=\frac{0{,}2259\,e^{-4{,}590s}}{8{,}522s+1},\\
+G_{\text{Anal.}}&=\frac{0{,}2259\,e^{-5{,}053s}}{8{,}059s+1},\\
+G_{\text{ZN}}&=\frac{0{,}2259\,e^{-4{,}590s}}{12{,}662s+1}.
+\end{align}
+Ziegler-Nichols estima una $\tau$ cerca de 50~\% mayor, porque la respuesta no es de primer orden puro. La Fig.~\ref{fig:flujo_esc} compara los tres modelos con el escalón medido.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image4.png}
+\caption{Respuesta al escalón medida frente a la de los tres modelos.}
+\label{fig:flujo_esc}
+\end{figure}
+
+\subsection{Validación del flujo}
+Cada modelo se simula con el voltaje completo, incluidos los nueve escalones no usados para identificar (Tabla~\ref{tab:flujo_met}, Fig.~\ref{fig:flujo_val}). Miller es el mejor (FIT 56,6~\%). La desviación estándar del ruido es \SI{0,038}{l/min}, mientras que el RMSE del modelo es \SI{0,166}{l/min}, unas cuatro veces mayor: existe error de modelado real, atribuible a la no linealidad (Sección~\ref{sec:disc}). El residuo (Fig.~\ref{fig:flujo_res}) tiene media \SI{0,074}{l/min} y desviación \SI{0,148}{l/min}; el sesgo se concentra en los niveles intermedios de 3, 4 y 5~V.
+
+\begin{table}[t]
+\centering
+\caption{Métricas de ajuste del flujo (serie completa)}
+\label{tab:flujo_met}
+\begin{tabular}{lrrrrr}
+\toprule
+Método & $\tau$ [s] & $\theta$ [s] & RMSE & FIT [\%] & $R^2$\\
+\midrule
+Miller & 8,522 & 4,590 & 0,1659 & 56,59 & 0,8116\\
+Analítico & 8,059 & 5,053 & 0,1664 & 56,46 & 0,8105\\
+Ziegler-Nichols & 12,662 & 4,590 & 0,1758 & 54,00 & 0,7884\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image5.png}
+\caption{Validación de los tres modelos del flujo frente a las 501 muestras.}
+\label{fig:flujo_val}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image6.png}
+\caption{Residuo del mejor modelo del flujo (Miller).}
+\label{fig:flujo_res}
+\end{figure}
+
+\subsection{Modelo de la posición}
+Con el mismo procedimiento (ruido de \SI{0,006}{rad}, casi siete veces menor que el del flujo) se obtiene $x_0=\SI{1,9246}{rad}$, $x_\infty=\SI{5,8734}{rad}$, $K=\SI{0,9872}{rad/V}$, pendiente máxima \SI{0,1873}{rad/s}, cortes de la tangente en 3,00 y \SI{24,08}{s}, $t_{28,3}=\SI{8,81}{s}$ y $t_{63,2}=\SI{16,32}{s}$. La Tabla~\ref{tab:pos_met} y la Fig.~\ref{fig:pos_val} muestran la validación. El ajuste es notablemente mejor (FIT 72,2~\% para Miller, $R^2=0{,}92$) y Ziegler-Nichols cae a 52~\%. El modelo de diseño es
+\begin{equation}
+G_x(s)=\frac{0{,}9872\,e^{-3{,}003s}}{13{,}321s+1}\quad[\text{rad/V}].
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{Métricas de ajuste de la posición (serie completa)}
+\label{tab:pos_met}
+\begin{tabular}{lrrrrr}
+\toprule
+Método & $\tau$ [s] & $\theta$ [s] & RMSE & FIT [\%] & $R^2$\\
+\midrule
+Miller & 13,321 & 3,003 & 0,4152 & 72,15 & 0,9225\\
+Analítico & 11,265 & 5,059 & 0,4260 & 71,43 & 0,9184\\
+Ziegler-Nichols & 21,080 & 3,003 & 0,7136 & 52,14 & 0,7710\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image7.png}
+\caption{Validación de los tres modelos de la posición.}
+\label{fig:pos_val}
+\end{figure}
+
+\subsection{Control en lazo cerrado}
+El esquema (Fig.~\ref{fig:lazo}) compara la referencia con la posición medida; el PID calcula el voltaje, que se satura entre 0 y \SI{10}{V} antes de entrar a la válvula. Con el modelo de diseño, $\lambda=\max(1{,}50;\,2{,}66)=\SI{2,66}{s}$ y, según (6), $K_c=2{,}650$, $T_i=\SI{14,82}{s}$, $T_d=\SI{1,35}{s}$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image8.png}
+\caption{Esquema de control en lazo cerrado del servomecanismo de posición.}
+\label{fig:lazo}
+\end{figure}
+
+Se simularon cinco sintonías frente a una referencia de tres escalones (1,92 $\to$ 4,00 $\to$ 5,50 $\to$ 2,50~rad); los índices se calculan sobre el primero (Tabla~\ref{tab:lazo}, Fig.~\ref{fig:cinco}).
+
+\begin{table}[t]
+\centering
+\caption{Parámetros e índices de desempeño de las sintonías}
+\label{tab:lazo}
+\begin{tabular}{lrrrrrr}
+\toprule
+Sintonía & $K_c$ & $T_i$ & $T_d$ & OS [\%] & $t_s$ [s] & IAE\\
+\midrule
+IMC-PID & 2,650 & 14,82 & 1,35 & 3,9 & 33 & 15,1\\
+IMC-PI & 2,381 & 13,32 & --- & 12,5 & 20 & 15,5\\
+ZN PID & 5,393 & 6,01 & 1,50 & 19,7 & 62 & 17,9\\
+ZN PI & 4,045 & 10,00 & --- & 48,1 & 47 & 22,0\\
+Cohen-Coon & 6,340 & 6,91 & 1,06 & 21,7 & 109 & 31,8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image9.png}
+\caption{Comparación de las cinco sintonías: posición controlada y señal de control.}
+\label{fig:cinco}
+\end{figure}
+
+La sintonía IMC-PID logra el menor IAE con sólo 3,9~\% de sobreimpulso y es la recomendada. IMC-PI se establece antes pero con un sobreimpulso tres veces mayor, lo que ilustra el aporte del término derivativo. Las dos sintonías de Ziegler-Nichols y la de Cohen-Coon son oscilatorias y su señal de control golpea repetidamente los límites de saturación. Con la sintonía recomendada (Fig.~\ref{fig:final}) el lazo sigue los tres escalones sin oscilaciones apreciables, con error estacionario de \SI{-0,0001}{rad}; la señal sólo satura brevemente al inicio de cada escalón y el anti-windup evita el sobreimpulso posterior.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image10.png}
+\caption{Lazo cerrado con la sintonía IMC-PID frente al perfil de referencia completo.}
+\label{fig:final}
+\end{figure}
+
+\section{Discusión}\label{sec:disc}
+\subsection{No linealidad e histéresis}
+La característica estática (Fig.~\ref{fig:estatica}) satura con el voltaje: la ganancia entre 2 y 3~V es de aproximadamente \SI{0,51}{(l/min)/V}, frente a \SI{0,23}{(l/min)/V} entre 2 y 6~V, el rango de identificación. Además, a 4~V el flujo se estabiliza en \SI{2,45}{l/min} al subir desde 2~V y en \SI{2,57}{l/min} al bajar desde 6~V, lo que evidencia histéresis (fricción y holguras del vástago). El modelo lineal es, por tanto, una aproximación local alrededor del punto de operación identificado.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{image11.png}
+\caption{Característica estática: flujo estacionario por nivel de voltaje; el desdoblamiento en 4~V revela histéresis.}
+\label{fig:estatica}
+\end{figure}
+
+\subsection{Limitación de velocidad del servomecanismo}
+La posición sube con pendiente casi constante de \SI{0,18}{rad/s}, independiente del tamaño del escalón: corresponde a un \emph{slew rate} y no a una exponencial. Esto explica el mal desempeño de Ziegler-Nichols en la posición: la pendiente medida es mucho menor que $K\Delta u/\tau$ y al calcular $\tau=\Delta y/\text{pendiente}$ el resultado se dispara (\SI{21,08}{s} frente a \SI{13,32}{s} de Miller). En consecuencia, no tiene sentido exigir al lazo una rapidez que el actuador no puede entregar.
+
+\subsection{Sintonías clásicas}
+Ziegler-Nichols y Cohen-Coon buscan respuestas rápidas con oscilaciones. Aquí se suman dos factores: con $T_s=\SI{1}{s}$ y $\theta=\SI{3}{s}$ el retardo equivale a sólo tres muestras, y con $K_c>5$ el controlador satura ante cualquier cambio de referencia, donde las tablas lineales dejan de ser válidas. IMC tiene menos de la mitad de ganancia y permite ajustar el compromiso rapidez-robustez con $\lambda$.
+
+\subsection{Limitaciones}
+El modelo es lineal y local; el de posición aproxima con una exponencial un comportamiento de velocidad limitada; la identificación gráfica usa un solo escalón (los mínimos cuadrados aprovecharían todos los datos); y el lazo se validó sólo en simulación sobre el propio modelo de diseño.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item Para el flujo se obtuvo, con el método de Miller, $K=\SI{0,2259}{(l/min)/V}$, $\tau=\SI{8,52}{s}$ y $\theta=\SI{4,59}{s}$, con FIT de 56,6~\%.
+\item Para la posición, $K=\SI{0,9872}{rad/V}$, $\tau=\SI{13,32}{s}$ y $\theta=\SI{3,00}{s}$, con FIT de 72,2~\%, por el menor ruido y la mayor linealidad de la señal.
+\item Miller fue el mejor método en ambos casos y Ziegler-Nichols el peor, pues la pendiente máxima medida no corresponde a la de un primer orden ideal.
+\item La validación sobre la serie completa fue más informativa que la comparación en el escalón de identificación y permitió detectar la no linealidad.
+\item La sintonía IMC-PID ($K_c=2{,}650$, $T_i=\SI{14,82}{s}$, $T_d=\SI{1,35}{s}$) logra en simulación 3,9~\% de sobreimpulso, $t_s=\SI{33}{s}$ y error estacionario nulo, superando a las sintonías clásicas en todos los índices.
+\item La válvula presenta saturación e histéresis, lo que acota el modelo lineal al entorno de su punto de operación.
+\end{enumerate}
+
+\section*{Reproducibilidad}
+Todos los valores y figuras proceden del proyecto de MATLAB que acompaña al informe; se reproducen ejecutando \texttt{run\_all}. Los parámetros configurables son el escalón de identificación, la ventana de suavizado, $\lambda$, los límites del actuador y el perfil de referencia.
+
+\begin{thebibliography}{1}
+\bibitem{ljung} L. Ljung, \emph{System Identification: Theory for the User}, 2nd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1999.
+\bibitem{astrom} K. J. {\AA}str{\"o}m and T. H{\"a}gglund, \emph{Advanced PID Control}. Research Triangle Park, NC, USA: ISA, 2006.
+\bibitem{zn} J. G. Ziegler and N. B. Nichols, ``Optimum settings for automatic controllers,'' \emph{Trans. ASME}, vol. 64, pp. 759--768, 1942.
+\bibitem{smith} C. A. Smith and A. B. Corripio, \emph{Principles and Practice of Automatic Process Control}, 2nd ed. New York, NY, USA: Wiley, 1997.
+\bibitem{imc} D. E. Rivera, M. Morari, and S. Skogestad, ``Internal model control: PID controller design,'' \emph{Ind. Eng. Chem. Process Des. Dev.}, vol. 25, no. 1, pp. 252--265, 1986.
+\bibitem{cc} G. H. Cohen and G. A. Coon, ``Theoretical consideration of retarded control,'' \emph{Trans. ASME}, vol. 75, pp. 827--834, 1953.
+\end{thebibliography}
+
+\end{document}
