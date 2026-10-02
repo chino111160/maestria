@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.5.23)  18 SEP 2026 14:59
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.22)  22 SEP 2026 14:09
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1124,7 +1124,7 @@ or computadora para detecci^^Son,
 
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 531.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 539.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (55.0pt): 
@@ -1136,7 +1136,7 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 [7]
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 584.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 579.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 
@@ -1149,7 +1149,7 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 [8]
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 639.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 644.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 
@@ -1160,15 +1160,11 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.25552pt}.
 
 [9]
-Underfull \hbox (badness 883) in paragraph at lines 701--706
-[]\OT1/cmr/bx/n/12 Funci^^Son de recompensa $\OML/cmm/m/it/12 R$\OT1/cmr/bx/n/1
-2 : \OT1/cmr/m/n/12 recompensa negativa proporcional al retraso
- []
-
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 706.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 708.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
+
 
 Package fancyhdr Warning: \headheight is too small (55.0pt): 
 (fancyhdr)                Make it at least 61.25552pt, for example:
@@ -1177,20 +1173,26 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.25552pt}.
 
 [10]
-Underfull \hbox (badness 1259) in paragraph at lines 734--744
+Underfull \hbox (badness 883) in paragraph at lines 709--714
+[]\OT1/cmr/bx/n/12 Funci^^Son de recompensa $\OML/cmm/m/it/12 R$\OT1/cmr/bx/n/1
+2 : \OT1/cmr/m/n/12 recompensa negativa proporcional al retraso
+ []
+
+
+Underfull \hbox (badness 1259) in paragraph at lines 742--752
 []\OT1/cmr/m/it/12 Algoritmo cl^^Sasico | Webster din^^Samico adaptativo \OT1/c
 mr/m/n/12 [[]]: tiempo de ciclo y
  []
 
 
-Underfull \hbox (badness 870) in paragraph at lines 754--762
+Underfull \hbox (badness 870) in paragraph at lines 762--770
 \OT1/cmr/m/it/12 Transport\OT1/cmr/m/n/12 ) \OT1/cmr/bx/n/12 4.2 \OT1/cmr/m/n/1
 2 [[]] integrado en SUMO, con las siguientes correcciones para las
  []
 
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 774.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 778.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (55.0pt): 
@@ -1200,84 +1202,59 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.25552pt}.
 
 [11]
-Underfull \hbox (badness 10000) in paragraph at lines 797--799
+Underfull \hbox (badness 10000) in paragraph at lines 805--807
 []\OT1/cmr/bx/n/12 Servidor remoto de altas prestaciones (DEET): \OT1/cmr/m/n/1
 2 procesador
  []
 
 
-Overfull \hbox (0.8552pt too wide) in paragraph at lines 830--830
+Overfull \hbox (0.8552pt too wide) in paragraph at lines 838--838
 []|\OT1/cmr/bx/n/12 F.| 
  []
 
 
-Overfull \hbox (0.8552pt too wide) in paragraph at lines 836--836
+Overfull \hbox (0.8552pt too wide) in paragraph at lines 844--844
 []|\OT1/cmr/bx/n/12 F.| 
  []
 
 
-Overfull \hbox (3.09126pt too wide) in paragraph at lines 842--842
+Overfull \hbox (3.09126pt too wide) in paragraph at lines 850--850
 []|\OT1/cmr/m/n/12 OE1| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 842--843
+Underfull \hbox (badness 10000) in paragraph at lines 850--851
 []|\OT1/cmr/m/n/12 Revisi^^Son sistem^^Satica
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 842--843
+Underfull \hbox (badness 10000) in paragraph at lines 850--851
 \OT1/cmr/m/n/12 PRISMA 2020 (SD, fusi^^Son,
  []
 
 
-Overfull \hbox (3.09126pt too wide) in paragraph at lines 845--846
+Overfull \hbox (3.09126pt too wide) in paragraph at lines 853--854
 []|[]| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 848--850
+Underfull \hbox (badness 10000) in paragraph at lines 856--858
 []|\OT1/cmr/m/n/12 Adquisici^^Son de video,
  []
 
 
-Underfull \hbox (badness 1917) in paragraph at lines 851--853
+Underfull \hbox (badness 1917) in paragraph at lines 859--861
 []|\OT1/cmr/m/n/12 Entrenamiento y comparaci^^Son
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 851--853
+Underfull \hbox (badness 10000) in paragraph at lines 859--861
 \OT1/cmr/m/n/12 de detectores (YOLOv8 /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 851--853
+Underfull \hbox (badness 10000) in paragraph at lines 859--861
 \OT1/cmr/m/n/12 YOLO-NAS / RF-DETR);
- []
-
-
-Overfull \hbox (3.09126pt too wide) in paragraph at lines 857--858
-[]|[]| 
- []
-
-
-Underfull \hbox (badness 4341) in paragraph at lines 858--859
-[]|\OT1/cmr/m/n/12 Integraci^^Son OSM, EMOV-EP
- []
-
-
-Underfull \hbox (badness 1102) in paragraph at lines 858--859
-\OT1/cmr/m/n/12 y estructuraci^^Son del grafo de
- []
-
-
-Underfull \hbox (badness 5847) in paragraph at lines 860--861
-[]|\OT1/cmr/m/it/12 Pipeline \OT1/cmr/m/n/12 ETL y dise~no del
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 862--863
-[]|\OT1/cmr/m/n/12 Validaci^^Son espacio-temporal
  []
 
 
@@ -1286,13 +1263,23 @@ Overfull \hbox (3.09126pt too wide) in paragraph at lines 865--866
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 868--869
-[]|\OT1/cmr/m/n/12 Implementaci^^Son MDP RL
+Underfull \hbox (badness 4341) in paragraph at lines 866--867
+[]|\OT1/cmr/m/n/12 Integraci^^Son OSM, EMOV-EP
  []
 
 
-Underfull \hbox (badness 1521) in paragraph at lines 868--869
-\OT1/cmr/m/n/12 (PPO/DQN) con restricciones
+Underfull \hbox (badness 1102) in paragraph at lines 866--867
+\OT1/cmr/m/n/12 y estructuraci^^Son del grafo de
+ []
+
+
+Underfull \hbox (badness 5847) in paragraph at lines 868--869
+[]|\OT1/cmr/m/it/12 Pipeline \OT1/cmr/m/n/12 ETL y dise~no del
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 870--871
+[]|\OT1/cmr/m/n/12 Validaci^^Son espacio-temporal
  []
 
 
@@ -1301,13 +1288,28 @@ Overfull \hbox (3.09126pt too wide) in paragraph at lines 873--874
  []
 
 
-Overfull \hbox (3.09126pt too wide) in paragraph at lines 879--880
+Underfull \hbox (badness 10000) in paragraph at lines 876--877
+[]|\OT1/cmr/m/n/12 Implementaci^^Son MDP RL
+ []
+
+
+Underfull \hbox (badness 1521) in paragraph at lines 876--877
+\OT1/cmr/m/n/12 (PPO/DQN) con restricciones
+ []
+
+
+Overfull \hbox (3.09126pt too wide) in paragraph at lines 881--882
+[]|[]| 
+ []
+
+
+Overfull \hbox (3.09126pt too wide) in paragraph at lines 887--888
 []|[]| 
  []
 
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 884.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 892.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (55.0pt): 
@@ -1317,78 +1319,78 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.25552pt}.
 
 [12]
-Underfull \hbox (badness 10000) in paragraph at lines 903--903
+Underfull \hbox (badness 10000) in paragraph at lines 911--911
 []|\OT1/cmr/m/n/12 Red vial OSM
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 903--903
+Underfull \hbox (badness 10000) in paragraph at lines 911--911
 \OT1/cmr/m/n/12 incompleta o
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 904--905
+Underfull \hbox (badness 10000) in paragraph at lines 912--913
 []|\OT1/cmr/m/n/12 Completar manualmente
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 904--905
+Underfull \hbox (badness 10000) in paragraph at lines 912--913
 \OT1/cmr/m/n/12 con levantamiento GPS y
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 905--905
+Underfull \hbox (badness 10000) in paragraph at lines 913--913
 []|\OT1/cmr/m/n/12 Waze for Cities:
  []
 
 
-Underfull \hbox (badness 1048) in paragraph at lines 906--908
+Underfull \hbox (badness 1048) in paragraph at lines 914--916
 \OT1/cmr/m/n/12 + EMOV-EP son las fuentes
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 908--908
+Underfull \hbox (badness 10000) in paragraph at lines 916--916
 []|\OT1/cmr/m/n/12 Datos hist^^Soricos
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 908--908
+Underfull \hbox (badness 10000) in paragraph at lines 916--916
 \OT1/cmr/m/n/12 EMOV-EP
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 909--910
+Underfull \hbox (badness 10000) in paragraph at lines 917--918
 []|\OT1/cmr/m/n/12 Cruzar m^^Sultiples fuentes;
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 910--910
+Underfull \hbox (badness 10000) in paragraph at lines 918--918
 []|\OT1/cmr/m/n/12 Costo computacional
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 911--912
+Underfull \hbox (badness 10000) in paragraph at lines 919--920
 []|\OT1/cmr/m/n/12 Webster din^^Samico como
  []
 
 
-Underfull \hbox (badness 5862) in paragraph at lines 912--912
+Underfull \hbox (badness 5862) in paragraph at lines 920--920
 []|\OT1/cmr/m/n/12 Error de homograf^^S^^Pa
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 913--914
+Underfull \hbox (badness 10000) in paragraph at lines 921--922
 []|\OT1/cmr/m/n/12 Adoptar calibraci^^Son PnP
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 914--914
+Underfull \hbox (badness 10000) in paragraph at lines 922--922
 \OT1/cmr/m/n/12 minoritarias (motoc.,
  []
 
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 916.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 924.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (55.0pt): 
@@ -1398,20 +1400,20 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.25552pt}.
 
 [13]
-Underfull \hbox (badness 1082) in paragraph at lines 929--931
+Underfull \hbox (badness 1082) in paragraph at lines 937--939
 []\OT1/cmr/m/it/12 Pipeline \OT1/cmr/m/n/12 de visi^^Son con $[] \OMS/cmsy/m/n/
 12 ^^T \OT1/cmr/m/n/12 5 %$ en horas pico en las 2 intersecciones
  []
 
 
-Underfull \hbox (badness 3965) in paragraph at lines 931--934
+Underfull \hbox (badness 3965) in paragraph at lines 939--942
 \OT1/cmr/m/n/12 (validaci^^Son LOO) y comportamiento de degradaci^^Son controla
 da verificado
  []
 
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 943.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 951.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (55.0pt): 
@@ -1423,7 +1425,7 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 [14]
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 953.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 961.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 
@@ -1436,7 +1438,7 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 [15]
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 982.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 990.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 
@@ -1507,7 +1509,7 @@ echo,
 )
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 990.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 998.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 
@@ -1518,32 +1520,32 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.25552pt}.
 
 [19]
-Underfull \hbox (badness 1237) in paragraph at lines 1039--1043
+Underfull \hbox (badness 1237) in paragraph at lines 1047--1051
 [] []\OT1/cmr/bx/n/12 Formulaci^^Son de la pregunta.[] Enfoque de la pregunta. 
 \OT1/cmr/m/n/12 Caracterizar las
  []
 
 
-Underfull \hbox (badness 1210) in paragraph at lines 1039--1043
+Underfull \hbox (badness 1210) in paragraph at lines 1047--1051
 \OT1/cmr/m/n/12 arquitecturas de sombras digitales para tr^^Safico urbano y las
  t^^Secnicas de control
  []
 
 
-Underfull \hbox (badness 1215) in paragraph at lines 1039--1043
+Underfull \hbox (badness 1215) in paragraph at lines 1047--1051
 \OT1/cmr/m/n/12 semaf^^Sorico adaptativo que emplean visi^^Son por computadora 
 y/o fusi^^Son de datos
  []
 
 
-Underfull \hbox (badness 3884) in paragraph at lines 1052--1057
+Underfull \hbox (badness 3884) in paragraph at lines 1060--1065
 [] []\OT1/cmr/bx/n/12 Protocolo de selecci^^Son.[] \OT1/cmr/m/n/12 B^^Susqueda 
 en IEEE Xplore, Scopus, ACM DL y
  []
 
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1057.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1065.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (55.0pt): 
@@ -1553,52 +1555,52 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.25552pt}.
 
 [20]
-Underfull \hbox (badness 10000) in paragraph at lines 1062--1062
+Underfull \hbox (badness 10000) in paragraph at lines 1070--1070
 []|\OT1/cmr/bx/n/12 T^^Sermino en
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1068--1068
+Underfull \hbox (badness 10000) in paragraph at lines 1076--1076
 []|\OT1/cmr/bx/n/12 T^^Sermino en
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1075--1076
+Underfull \hbox (badness 10000) in paragraph at lines 1083--1084
 []|\OT1/cmr/m/n/12 Cyber-physical
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1076--1077
+Underfull \hbox (badness 10000) in paragraph at lines 1084--1085
 []|\OT1/cmr/m/n/12 Adaptive signal
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1077--1077
+Underfull \hbox (badness 10000) in paragraph at lines 1085--1085
 []|\OT1/cmr/m/n/12 Visi^^Son por
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1080--1081
+Underfull \hbox (badness 10000) in paragraph at lines 1088--1089
 []|\OT1/cmr/m/n/12 Microscopic
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1081--1081
+Underfull \hbox (badness 10000) in paragraph at lines 1089--1089
 []|\OT1/cmr/m/n/12 Aprendizaje por
  []
 
 
-Underfull \hbox (badness 1502) in paragraph at lines 1081--1082
+Underfull \hbox (badness 1502) in paragraph at lines 1089--1090
 []|\OT1/cmr/m/n/12 Deep RL / PPO /
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1082--1082
+Underfull \hbox (badness 10000) in paragraph at lines 1090--1090
 []|\OT1/cmr/m/n/12 Intersecci^^Son
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1083--1083
+Underfull \hbox (badness 10000) in paragraph at lines 1091--1091
 []|\OT1/cmr/m/n/12 Intelligent transport
  []
 
@@ -1607,7 +1609,7 @@ LaTeX Warning: `h' float specifier changed to `ht'.
 
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1175.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1183.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (55.0pt): 
@@ -1619,7 +1621,7 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 [21]
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1176.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1184.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 
@@ -1630,78 +1632,38 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 (fancyhdr)                \addtolength{\topmargin}{-6.25552pt}.
 
 [22]
-Overfull \hbox (2.92465pt too wide) in paragraph at lines 1181--1181
+Overfull \hbox (2.92465pt too wide) in paragraph at lines 1189--1189
 []|\OT1/cmr/bx/n/12 N.| 
  []
 
 
-Overfull \hbox (4.5276pt too wide) in paragraph at lines 1181--1181
+Overfull \hbox (4.5276pt too wide) in paragraph at lines 1189--1189
 []|\OT1/cmr/bx/n/12 A~no| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1183--1184
+Underfull \hbox (badness 10000) in paragraph at lines 1191--1192
 []|\OT1/cmr/bx/n/12 Resultados /
  []
 
 
-Overfull \hbox (2.92465pt too wide) in paragraph at lines 1188--1188
+Overfull \hbox (2.92465pt too wide) in paragraph at lines 1196--1196
 []|\OT1/cmr/bx/n/12 N.| 
  []
 
 
-Overfull \hbox (4.5276pt too wide) in paragraph at lines 1188--1188
+Overfull \hbox (4.5276pt too wide) in paragraph at lines 1196--1196
 []|\OT1/cmr/bx/n/12 A~no| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1190--1191
+Underfull \hbox (badness 10000) in paragraph at lines 1198--1199
 []|\OT1/cmr/bx/n/12 Resultados /
  []
 
 
-Underfull \hbox (badness 5908) in paragraph at lines 1195--1195
+Underfull \hbox (badness 5908) in paragraph at lines 1203--1203
 []|\OT1/cmr/m/n/12 P^^Serez Peralta
- []
-
-
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1195--1196
-[]|\OT1/cmr/m/n/12 2025| 
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1196--1197
-[]|\OT1/cmr/m/n/12 AI-Powered Traffic
- []
-
-
-Underfull \hbox (badness 1701) in paragraph at lines 1197--1200
-[]|\OT1/cmr/m/n/12 DQN sobre una intersecci^^Son
- []
-
-
-Underfull \hbox (badness 6842) in paragraph at lines 1197--1200
-\OT1/cmr/m/n/12 (fases); recompensas lineal,
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1197--1200
-\OT1/cmr/m/n/12 cuadr^^Satica y exponencial;
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1200--1202
-[]|\OT1/cmr/m/n/12 La recompensa lineal
- []
-
-
-Underfull \hbox (badness 4084) in paragraph at lines 1200--1202
-\OT1/cmr/m/n/12 de espera en hora pico
- []
-
-
-Underfull \hbox (badness 10000) in paragraph at lines 1203--1203
-[]|\OT1/cmr/m/n/12 P^^Serez Vargas
  []
 
 
@@ -1711,448 +1673,488 @@ Overfull \hbox (3.58292pt too wide) in paragraph at lines 1203--1204
 
 
 Underfull \hbox (badness 10000) in paragraph at lines 1204--1205
+[]|\OT1/cmr/m/n/12 AI-Powered Traffic
+ []
+
+
+Underfull \hbox (badness 1701) in paragraph at lines 1205--1208
+[]|\OT1/cmr/m/n/12 DQN sobre una intersecci^^Son
+ []
+
+
+Underfull \hbox (badness 6842) in paragraph at lines 1205--1208
+\OT1/cmr/m/n/12 (fases); recompensas lineal,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1205--1208
+\OT1/cmr/m/n/12 cuadr^^Satica y exponencial;
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1208--1210
+[]|\OT1/cmr/m/n/12 La recompensa lineal
+ []
+
+
+Underfull \hbox (badness 4084) in paragraph at lines 1208--1210
+\OT1/cmr/m/n/12 de espera en hora pico
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1211--1211
+[]|\OT1/cmr/m/n/12 P^^Serez Vargas
+ []
+
+
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1211--1212
+[]|\OT1/cmr/m/n/12 2025| 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 1212--1213
 []|\OT1/cmr/m/n/12 Gap-Fuzzy Adaptive
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1204--1205
+Underfull \hbox (badness 10000) in paragraph at lines 1212--1213
 \OT1/cmr/m/n/12 Signal Control:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1205--1209
+Underfull \hbox (badness 10000) in paragraph at lines 1213--1217
 []|\OT1/cmr/m/n/12 Controlador difuso tipo
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1205--1209
+Underfull \hbox (badness 10000) in paragraph at lines 1213--1217
 \OT1/cmr/m/n/12 Mamdani con \OT1/cmr/m/it/12 gap-out\OT1/cmr/m/n/12 ;
  []
 
 
-Underfull \hbox (badness 1888) in paragraph at lines 1205--1209
+Underfull \hbox (badness 1888) in paragraph at lines 1213--1217
 \OT1/cmr/m/n/12 red de Cuenca a escala de
  []
 
 
-Underfull \hbox (badness 940) in paragraph at lines 1205--1209
+Underfull \hbox (badness 940) in paragraph at lines 1213--1217
 \OT1/cmr/m/n/12 ciudad en SUMO (114 km$[]$,
  []
 
 
-Underfull \hbox (badness 3428) in paragraph at lines 1209--1212
+Underfull \hbox (badness 3428) in paragraph at lines 1217--1220
 []|\OT1/cmr/m/n/12 Espera $\OMS/cmsy/m/n/12 ^^@\OT1/cmr/m/n/12 60$ a $\OMS/cmsy
 /m/n/12 ^^@\OT1/cmr/m/n/12 75$% y
  []
 
 
-Underfull \hbox (badness 7468) in paragraph at lines 1209--1212
+Underfull \hbox (badness 7468) in paragraph at lines 1217--1220
 \OT1/cmr/m/n/12 con demanda muy alta
  []
 
 
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1213--1214
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1221--1222
 []|\OT1/cmr/m/n/12 2025| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1214--1216
+Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
 []|\OT1/cmr/m/n/12 RUTGe: Realistic
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1214--1216
+Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
 \OT1/cmr/m/n/12 Urban Traffic
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1214--1216
+Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
 \OT1/cmr/m/n/12 Generator for Urban
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1214--1216
+Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
 \OT1/cmr/m/n/12 Environments Using
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1214--1216
+Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
 \OT1/cmr/m/n/12 Deep Reinforcement
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1214--1216
+Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
 \OT1/cmr/m/n/12 Learning and SUMO
  []
 
 
-Underfull \hbox (badness 2809) in paragraph at lines 1216--1218
+Underfull \hbox (badness 2809) in paragraph at lines 1224--1226
 []|\OT1/cmr/m/n/12 Agente PPO que ajusta la
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1216--1218
+Underfull \hbox (badness 10000) in paragraph at lines 1224--1226
 \OT1/cmr/m/n/12 inyecci^^Son de veh^^S^^Pculos en
  []
 
 
-Underfull \hbox (badness 5231) in paragraph at lines 1218--1220
+Underfull \hbox (badness 5231) in paragraph at lines 1226--1228
 []|\OT1/cmr/m/n/12 Error relativo medio de
  []
 
 
-Underfull \hbox (badness 3679) in paragraph at lines 1218--1220
+Underfull \hbox (badness 3679) in paragraph at lines 1226--1228
 \OT1/cmr/m/n/12 5,5% frente a 8,5% de
  []
 
 
-Overfull \hbox (17.5642pt too wide) in paragraph at lines 1221--1221
+Overfull \hbox (17.5642pt too wide) in paragraph at lines 1229--1229
 []|\OT1/cmr/m/n/12 Barbecho Bautista
  []
 
 
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1221--1222
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1229--1230
 []|\OT1/cmr/m/n/12 2022| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
+Underfull \hbox (badness 10000) in paragraph at lines 1230--1232
 []|\OT1/cmr/m/n/12 Privacy-Aware Vehicle
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1222--1224
+Underfull \hbox (badness 10000) in paragraph at lines 1230--1232
 \OT1/cmr/m/n/12 Emissions Control
  []
 
 
-Underfull \hbox (badness 6842) in paragraph at lines 1224--1226
+Underfull \hbox (badness 6842) in paragraph at lines 1232--1234
 []|\OT1/cmr/m/n/12 Agente PPO a bordo del
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1224--1226
+Underfull \hbox (badness 10000) in paragraph at lines 1232--1234
 \OT1/cmr/m/n/12 veh^^S^^Pculo que modera su
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1224--1226
+Underfull \hbox (badness 10000) in paragraph at lines 1232--1234
 \OT1/cmr/m/n/12 velocidad seg^^Sun la fase
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1224--1226
+Underfull \hbox (badness 10000) in paragraph at lines 1232--1234
 \OT1/cmr/m/n/12 que difunde el sem^^Saforo
  []
 
 
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1228--1229
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1236--1237
 []|\OT1/cmr/m/n/12 2023| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1229--1230
+Underfull \hbox (badness 10000) in paragraph at lines 1237--1238
 \OT1/cmr/m/n/12 emissions control
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1229--1230
+Underfull \hbox (badness 10000) in paragraph at lines 1237--1238
 \OT1/cmr/m/n/12 strategies for smart
  []
 
 
-Underfull \hbox (badness 5622) in paragraph at lines 1230--1232
+Underfull \hbox (badness 5622) in paragraph at lines 1238--1240
 \OT1/cmr/m/n/12 rutas, l^^S^^Pmites de velocidad
  []
 
 
-Underfull \hbox (badness 6380) in paragraph at lines 1230--1232
+Underfull \hbox (badness 6380) in paragraph at lines 1238--1240
 \OT1/cmr/m/n/12 y penetraci^^Son de veh^^S^^Pculos
  []
 
 
-Underfull \hbox (badness 1776) in paragraph at lines 1232--1235
+Underfull \hbox (badness 1776) in paragraph at lines 1240--1243
 \OT1/cmr/m/n/12 de CO; sin evidencia de
  []
 
 
-Underfull \hbox (badness 2951) in paragraph at lines 1232--1235
+Underfull \hbox (badness 2951) in paragraph at lines 1240--1243
 \OT1/cmr/m/n/12 reducci^^Son con l^^S^^Pmites de
  []
 
 
-Underfull \hbox (badness 5696) in paragraph at lines 1232--1235
+Underfull \hbox (badness 5696) in paragraph at lines 1240--1243
 \OT1/cmr/m/n/12 velocidad; con 30% de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1232--1235
+Underfull \hbox (badness 10000) in paragraph at lines 1240--1243
 \OT1/cmr/m/n/12 veh^^S^^Pculos el^^Sectricos se
  []
 
 
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1236--1237
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1244--1245
 []|\OT1/cmr/m/n/12 2026| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1237--1239
+Underfull \hbox (badness 10000) in paragraph at lines 1245--1247
 []|\OT1/cmr/m/n/12 Federated Learning
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1237--1239
+Underfull \hbox (badness 10000) in paragraph at lines 1245--1247
 \OT1/cmr/m/n/12 Frameworks
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1237--1239
+Underfull \hbox (badness 10000) in paragraph at lines 1245--1247
 \OT1/cmr/m/n/12 for Intelligent
  []
 
 
-Underfull \hbox (badness 1688) in paragraph at lines 1237--1239
+Underfull \hbox (badness 1688) in paragraph at lines 1245--1247
 \OT1/cmr/m/n/12 Transportation Systems:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1237--1239
+Underfull \hbox (badness 10000) in paragraph at lines 1245--1247
 \OT1/cmr/m/n/12 A Comparative
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1239--1241
+Underfull \hbox (badness 10000) in paragraph at lines 1247--1249
 \OT1/cmr/m/n/12 federado; comparaci^^Son
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1239--1241
+Underfull \hbox (badness 10000) in paragraph at lines 1247--1249
 \OT1/cmr/m/n/12 conceptual de FedGRU,
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1241--1243
+Underfull \hbox (badness 10000) in paragraph at lines 1249--1251
 []|\OT1/cmr/m/n/12 Las arquitecturas
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1241--1243
+Underfull \hbox (badness 10000) in paragraph at lines 1249--1251
 \OT1/cmr/m/n/12 jer^^Sarquicas asistidas por
  []
 
 
-Underfull \hbox (badness 4673) in paragraph at lines 1241--1243
+Underfull \hbox (badness 4673) in paragraph at lines 1249--1251
 \OT1/cmr/m/n/12 borde encajan mejor en
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1241--1243
+Underfull \hbox (badness 10000) in paragraph at lines 1249--1251
 \OT1/cmr/m/n/12 escalabilidad y latencia
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1241--1243
+Underfull \hbox (badness 10000) in paragraph at lines 1249--1251
 \OT1/cmr/m/n/12 (an^^Salisis conceptual, sin
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1244--1244
+Underfull \hbox (badness 10000) in paragraph at lines 1252--1252
 []|\OT1/cmr/m/n/12 Noaeen et
  []
 
 
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1244--1245
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1252--1253
 []|\OT1/cmr/m/n/12 2022| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1245--1247
+Underfull \hbox (badness 10000) in paragraph at lines 1253--1255
 []|\OT1/cmr/m/n/12 Reinforcement learning
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1245--1247
+Underfull \hbox (badness 10000) in paragraph at lines 1253--1255
 \OT1/cmr/m/n/12 in urban network
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1245--1247
+Underfull \hbox (badness 10000) in paragraph at lines 1253--1255
 \OT1/cmr/m/n/12 traffic signal control:
  []
 
 
-Underfull \hbox (badness 3333) in paragraph at lines 1245--1247
+Underfull \hbox (badness 3333) in paragraph at lines 1253--1255
 \OT1/cmr/m/n/12 A systematic literature
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1247--1249
+Underfull \hbox (badness 10000) in paragraph at lines 1255--1257
 []|\OT1/cmr/m/n/12 Revisi^^Son sistem^^Satica de
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1247--1249
+Underfull \hbox (badness 10000) in paragraph at lines 1255--1257
 \OT1/cmr/m/n/12 aprendizaje por refuerzo
  []
 
 
-Underfull \hbox (badness 6380) in paragraph at lines 1247--1249
+Underfull \hbox (badness 6380) in paragraph at lines 1255--1257
 \OT1/cmr/m/n/12 para control semaf^^Sorico en
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1249--1250
+Underfull \hbox (badness 10000) in paragraph at lines 1257--1258
 []|\OT1/cmr/m/n/12 Referencia metodol^^Sogica
  []
 
 
-Underfull \hbox (badness 954) in paragraph at lines 1249--1250
+Underfull \hbox (badness 954) in paragraph at lines 1257--1258
 \OT1/cmr/m/n/12 para OE1 y OE5 (no se
  []
 
 
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1251--1252
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1259--1260
 []|\OT1/cmr/m/n/12 2018| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1252--1254
+Underfull \hbox (badness 10000) in paragraph at lines 1260--1262
 []|\OT1/cmr/m/n/12 Spatio-Temporal Graph
  []
 
 
-Underfull \hbox (badness 1221) in paragraph at lines 1252--1254
+Underfull \hbox (badness 1221) in paragraph at lines 1260--1262
 \OT1/cmr/m/n/12 Convolutional Networks:
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1252--1254
+Underfull \hbox (badness 10000) in paragraph at lines 1260--1262
 \OT1/cmr/m/n/12 A Deep Learning
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1252--1254
+Underfull \hbox (badness 10000) in paragraph at lines 1260--1262
 \OT1/cmr/m/n/12 Framework for Traffic
  []
 
 
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1258--1259
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1266--1267
 []|\OT1/cmr/m/n/12 2018| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1259--1261
+Underfull \hbox (badness 10000) in paragraph at lines 1267--1269
 []|\OT1/cmr/m/n/12 Diffusion Convolutional
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1259--1261
+Underfull \hbox (badness 10000) in paragraph at lines 1267--1269
 \OT1/cmr/m/n/12 Recurrent Neural
  []
 
 
-Underfull \hbox (badness 6396) in paragraph at lines 1259--1261
+Underfull \hbox (badness 6396) in paragraph at lines 1267--1269
 \OT1/cmr/m/n/12 Network: Data-Driven
  []
 
 
-Underfull \hbox (badness 1117) in paragraph at lines 1261--1263
+Underfull \hbox (badness 1117) in paragraph at lines 1269--1271
 []|\OT1/cmr/m/n/12 Difusi^^Son sobre grafo dirigido
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1261--1263
+Underfull \hbox (badness 10000) in paragraph at lines 1269--1271
 \OT1/cmr/m/n/12 y unidades recurrentes
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1261--1263
+Underfull \hbox (badness 10000) in paragraph at lines 1269--1271
 \OT1/cmr/m/n/12 (DCRNN) para pron^^Sostico
  []
 
 
-Underfull \hbox (badness 958) in paragraph at lines 1263--1265
+Underfull \hbox (badness 958) in paragraph at lines 1271--1273
 \OT1/cmr/m/n/12 15% sobre las referencias
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1266--1266
+Underfull \hbox (badness 10000) in paragraph at lines 1274--1274
 []|\OT1/cmr/m/n/12 Pradhananga
  []
 
 
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1266--1267
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1274--1275
 []|\OT1/cmr/m/n/12 2025| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1267--1268
+Underfull \hbox (badness 10000) in paragraph at lines 1275--1276
 []|\OT1/cmr/m/n/12 Digital Twin-Aided
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1270--1272
+Underfull \hbox (badness 10000) in paragraph at lines 1278--1280
 []|\OT1/cmr/m/n/12 Los autores reportan
  []
 
 
-Underfull \hbox (badness 1635) in paragraph at lines 1270--1272
+Underfull \hbox (badness 1635) in paragraph at lines 1278--1280
 \OT1/cmr/m/n/12 n^^Sumero de intersecciones)
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1270--1272
+Underfull \hbox (badness 10000) in paragraph at lines 1278--1280
 \OT1/cmr/m/n/12 no especificado en el
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1273--1273
+Underfull \hbox (badness 10000) in paragraph at lines 1281--1281
 []|\OT1/cmr/m/n/12 Mishra et
  []
 
 
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1273--1274
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1281--1282
 []|\OT1/cmr/m/n/12 2018| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1274--1276
+Underfull \hbox (badness 10000) in paragraph at lines 1282--1284
 []|\OT1/cmr/m/n/12 Congestion Adaptive
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1276--1278
+Underfull \hbox (badness 10000) in paragraph at lines 1284--1286
 []|\OT1/cmr/m/n/12 Datos de congesti^^Son
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1276--1278
+Underfull \hbox (badness 10000) in paragraph at lines 1284--1286
 \OT1/cmr/m/n/12 colaborativos de Google
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1281--1281
+Underfull \hbox (badness 10000) in paragraph at lines 1289--1289
 []|\OT1/cmr/m/n/12 Garc^^S^^Pa-
  []
 
 
-Overfull \hbox (3.58292pt too wide) in paragraph at lines 1281--1282
+Overfull \hbox (3.58292pt too wide) in paragraph at lines 1289--1290
 []|\OT1/cmr/m/n/12 2020| 
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 1282--1284
+Underfull \hbox (badness 10000) in paragraph at lines 1290--1292
 []|\OT1/cmr/m/n/12 Developing a Traffic
  []
 
 
-Underfull \hbox (badness 8113) in paragraph at lines 1286--1288
+Underfull \hbox (badness 8113) in paragraph at lines 1294--1296
 []|\OT1/cmr/m/n/12 Las ecuaciones permiten
  []
 
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1288.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1296.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 Package fancyhdr Warning: \headheight is too small (55.0pt): 
@@ -2166,7 +2168,7 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 ]
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1288.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1296.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 
@@ -2179,7 +2181,7 @@ Package fancyhdr Warning: \headheight is too small (55.0pt):
 [24]
 File: logo_ucuenca.pdf Graphic file (type pdf)
 <use logo_ucuenca.pdf>
-Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1289.
+Package pdftex.def Info: logo_ucuenca.pdf  used on input line 1297.
 (pdftex.def)             Requested size: 89.6251pt x 42.67912pt.
 
 
@@ -2214,12 +2216,12 @@ Package rerunfilecheck Info: File `formato-corregido.out' has not changed.
  ) 
 Here is how much of TeX's memory you used:
  25924 strings out of 467871
- 504433 string characters out of 5418376
+ 504533 string characters out of 5418376
  961664 words of memory out of 5000000
  54245 multiletter control sequences out of 15000+600000
  641430 words of font info for 91 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 84i,16n,94p,636b,859s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 84i,17n,94p,636b,859s stack positions out of 10000i,1000n,20000p,200000b,200000s
  <C:\Users\chino\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm
 1200.pk><C:/Users/chino/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfon
 ts/cm/cmbx10.pfb><C:/Users/chino/AppData/Local/Programs/MiKTeX/fonts/type1/publ
@@ -2247,7 +2249,7 @@ s/cm/cmsy6.pfb><C:/Users/chino/AppData/Local/Programs/MiKTeX/fonts/type1/public
 1/public/amsfonts/cm/cmti10.pfb><C:/Users/chino/AppData/Local/Programs/MiKTeX/f
 onts/type1/public/amsfonts/cm/cmti12.pfb><C:/Users/chino/AppData/Local/Programs
 /MiKTeX/fonts/type1/public/amsfonts/cm/cmtt12.pfb>
-Output written on formato-corregido.pdf (26 pages, 447329 bytes).
+Output written on formato-corregido.pdf (26 pages, 447653 bytes).
 PDF statistics:
  505 PDF objects out of 1000 (max. 8388607)
  101 named destinations out of 1000 (max. 500000)
