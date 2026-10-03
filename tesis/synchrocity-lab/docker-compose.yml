@@ -1,0 +1,89 @@
+name: synchrocity-lab
+
+# Parte comun de todos los servicios que usan la imagen de la aplicacion Python
+x-app: &app
+  build: ./app
+  image: synchrocity-app:0.1
+  networks: [lab]
+  depends_on:
+    mosquitto:
+      condition: service_healthy
+
+services:
+  mosquitto:
+    build: ./broker
+    image: synchrocity-mosquitto:0.1
+    ports:
+      - "127.0.0.1:1884:1883"   # 1884 para no chocar con el mosquitto de ot-lab (1883)
+    volumes:
+      - broker-data:/mosquitto/data
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_pub -h localhost -t salud -m ok || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks: [lab]
+
+  # --- Fuentes simuladas ---------------------------------------------------
+  vision-americas-ordonez:      # camara + YOLOv8 en el borde, muy precisa
+    <<: *app
+    command: ["python", "publicador.py"]
+    environment:
+      FUENTE_ID: vision-americas-ordonez
+      TIPO: vision
+      INTERSECCIONES: americas-ordonez
+      PERIODO_S: "5"
+      SIGMA: "1.0"
+
+  vision-huayna-capac:
+    <<: *app
+    command: ["python", "publicador.py"]
+    environment:
+      FUENTE_ID: vision-huayna-capac
+      TIPO: vision
+      INTERSECCIONES: huayna-capac
+      PERIODO_S: "5"
+      SIGMA: "1.2"
+
+  # La capa de trafico ya no publica por MQTT directamente: es una API externa en formato
+  # propio y la pasarela Node-RED la consulta, la traduce y la publica (fuente_id capa-trafico)
+  api-externa:
+    <<: *app
+    command: ["python", "api_externa.py"]
+    ports:
+      - "127.0.0.1:8085:8080"   # para ver la respuesta cruda y provocar fallos desde el equipo
+
+  pasarela:
+    build: ./pasarela
+    image: synchrocity-pasarela:0.1
+    ports:
+      - "127.0.0.1:1885:1880"   # editor de Node-RED (1885 para no chocar con el de ot-lab)
+    networks: [lab]
+    depends_on:
+      mosquitto:
+        condition: service_healthy
+
+  historico-emov:               # promedio historico: no sabe como va hoy, por eso sigma alta
+    <<: *app
+    command: ["python", "publicador.py"]
+    environment:
+      FUENTE_ID: historico-emov
+      TIPO: historico
+      INTERSECCIONES: americas-ordonez,huayna-capac
+      PERIODO_S: "15"
+      SIGMA: "7.0"
+      RUIDO: "1.0"
+
+  # --- Fusion -------------------------------------------------------------
+  fusion:
+    <<: *app
+    command: ["python", "fusion.py"]
+    environment:
+      FUSION_PERIODO_S: "5"
+      TOLERANCIA_PERIODOS: "3"
+
+networks:
+  lab:
+
+volumes:
+  broker-data:

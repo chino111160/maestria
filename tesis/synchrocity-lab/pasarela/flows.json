@@ -1,0 +1,253 @@
+[
+  {
+    "id": "tab_pasarela",
+    "type": "tab",
+    "label": "Pasarela capa de trafico",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "broker_mosquitto",
+    "type": "mqtt-broker",
+    "name": "mosquitto",
+    "broker": "mosquitto",
+    "port": "1883",
+    "clientid": "pasarela-capa-trafico",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "10",
+    "cleansession": true,
+    "autoUnsubscribe": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthRetain": "false",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closeRetain": "false",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "synchrocity/v1/estado/capa-trafico",
+    "willQos": "1",
+    "willRetain": "true",
+    "willPayload": "offline",
+    "willMsg": {},
+    "userProps": "",
+    "sessionExpiry": ""
+  },
+  {
+    "id": "nota",
+    "type": "comment",
+    "z": "tab_pasarela",
+    "name": "Que hace esta pasarela",
+    "info": "Cada 10 s consulta la API externa (formato ajeno: vehiculos por hora, nombres de interseccion propios), lo traduce al esquema de SynchroCity (veh/min, id normalizado, sigma, periodo) y lo publica en MQTT. Si la API falla marca la fuente como offline (retenido); si Node-RED muere, el testamento del broker hace lo mismo.",
+    "x": 200,
+    "y": 40,
+    "wires": []
+  },
+  {
+    "id": "iny",
+    "type": "inject",
+    "z": "tab_pasarela",
+    "name": "Cada 10 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "10",
+    "crontab": "",
+    "once": true,
+    "onceDelay": "2",
+    "topic": "",
+    "payload": "",
+    "payloadType": "date",
+    "x": 130,
+    "y": 120,
+    "wires": [
+      [
+        "tiempo"
+      ]
+    ]
+  },
+  {
+    "id": "tiempo",
+    "type": "change",
+    "z": "tab_pasarela",
+    "name": "Limite de espera 3 s",
+    "rules": [
+      {
+        "t": "set",
+        "p": "requestTimeout",
+        "pt": "msg",
+        "to": "3000",
+        "tot": "num"
+      }
+    ],
+    "action": "",
+    "property": "",
+    "from": "",
+    "to": "",
+    "reg": false,
+    "x": 340,
+    "y": 120,
+    "wires": [
+      [
+        "http"
+      ]
+    ]
+  },
+  {
+    "id": "http",
+    "type": "http request",
+    "z": "tab_pasarela",
+    "name": "GET segmentos",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://api-externa:8080/v1/segmentos",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": false,
+    "headers": [],
+    "x": 540,
+    "y": 120,
+    "wires": [
+      [
+        "valida"
+      ]
+    ]
+  },
+  {
+    "id": "valida",
+    "type": "switch",
+    "z": "tab_pasarela",
+    "name": "Respuesta 200?",
+    "property": "statusCode",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "eq",
+        "v": "200",
+        "vt": "num"
+      },
+      {
+        "t": "else"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2,
+    "x": 720,
+    "y": 120,
+    "wires": [
+      [
+        "normalizar"
+      ],
+      [
+        "caida"
+      ]
+    ]
+  },
+  {
+    "id": "normalizar",
+    "type": "function",
+    "z": "tab_pasarela",
+    "name": "Normalizar al esquema SynchroCity",
+    "func": "const FUENTE_ID = \"capa-trafico\";\nconst SIGMA = 3.0;      // incertidumbre declarada de esta fuente (veh/min)\nconst PERIODO_S = 10;   // cada cuanto se consulta la API\nconst MAPA = {\n    \"AMERICAS/ORDONEZ\": \"americas-ordonez\",\n    \"HUAYNA CAPAC/GRAN COLOMBIA\": \"huayna-capac\"\n};\n\nconst segmentos = (msg.payload && msg.payload.segmentos) || [];\nconst datos = [];\nfor (const s of segmentos) {\n    const inter = MAPA[s.interseccion_ref];\n    if (!inter) {\n        node.warn(\"Segmento sin equivalencia: \" + s.interseccion_ref);\n        continue;\n    }\n    datos.push({\n        topic: \"synchrocity/v1/\" + inter + \"/capa/conteo\",\n        qos: 1,\n        retain: false,\n        payload: {\n            fuente_id: FUENTE_ID,\n            tipo: \"capa\",\n            interseccion: inter,\n            ts: msg.payload.generado,\n            flujo_veh_min: Math.round(s.vph / 60 * 100) / 100,\n            sigma: SIGMA,\n            periodo_s: PERIODO_S\n        }\n    });\n}\n\n// El estado solo se publica cuando cambia (la fuente vuelve a estar disponible)\nlet aviso = null;\nif (flow.get(\"estado\") !== \"online\") {\n    flow.set(\"estado\", \"online\");\n    aviso = { topic: \"synchrocity/v1/estado/\" + FUENTE_ID, qos: 1, retain: true, payload: \"online\" };\n}\nreturn [datos, aviso];",
+    "outputs": 2,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 960,
+    "y": 120,
+    "wires": [
+      [
+        "mqtt",
+        "dbg"
+      ],
+      [
+        "mqtt"
+      ]
+    ]
+  },
+  {
+    "id": "captura",
+    "type": "catch",
+    "z": "tab_pasarela",
+    "name": "Falla de la API",
+    "scope": [
+      "http"
+    ],
+    "uncaught": false,
+    "x": 130,
+    "y": 240,
+    "wires": [
+      [
+        "caida"
+      ]
+    ]
+  },
+  {
+    "id": "caida",
+    "type": "function",
+    "z": "tab_pasarela",
+    "name": "Marcar fuente como caida",
+    "func": "const FUENTE_ID = \"capa-trafico\";\nconst motivo = msg.error ? msg.error.message : (\"HTTP \" + msg.statusCode);\nnode.warn(\"API externa no disponible: \" + motivo);\n\nif (flow.get(\"estado\") === \"offline\") {\n    return null;   // ya estaba marcada como caida, no se repite\n}\nflow.set(\"estado\", \"offline\");\nreturn { topic: \"synchrocity/v1/estado/\" + FUENTE_ID, qos: 1, retain: true, payload: \"offline\" };",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 400,
+    "y": 240,
+    "wires": [
+      [
+        "mqtt"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt",
+    "type": "mqtt out",
+    "z": "tab_pasarela",
+    "name": "Publicar en MQTT",
+    "topic": "",
+    "qos": "",
+    "retain": "",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker_mosquitto",
+    "x": 1250,
+    "y": 160,
+    "wires": []
+  },
+  {
+    "id": "dbg",
+    "type": "debug",
+    "z": "tab_pasarela",
+    "name": "Mensajes normalizados",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": false,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "",
+    "statusType": "auto",
+    "x": 1260,
+    "y": 80,
+    "wires": []
+  }
+]
