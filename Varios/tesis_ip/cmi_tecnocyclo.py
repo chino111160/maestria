@@ -100,6 +100,9 @@ def pagina_inicio():
    objetivo, KPI, estrategia y presupuesto) más el plan estratégico y su cronograma.
 4. **Corto plazo y POA** — objetivos anuales y el Plan Operativo Anual con su cronograma mensual.
 5. **Gestión de mediciones** — registrar, editar, importar o vaciar las series de datos.
+6. **Diagnóstico y parámetros** — editar metas, líneas base y horizontes (todo el tablero
+   se recalcula), revisar las verificaciones de calidad de la base y auditar las fórmulas
+   y consultas SQL con las que se obtiene cada número.
 
 **Semáforo.** Cada indicador se compara con el avance que debería tener a la fecha de corte:
 :green[**En meta**] ≥ 95 % de lo planificado · :orange[**En riesgo**] entre 80 % y 95 % ·
@@ -119,8 +122,9 @@ mapa = st.Page("p_mapa.py", title="Mapa estratégico", icon=":material/account_t
 tablero = st.Page("p_tablero.py", title="Tablero de control", icon=":material/table_chart:")
 poa = st.Page("p_poa.py", title="Corto plazo y POA", icon=":material/event_note:")
 datos = st.Page("p_datos.py", title="Gestión de mediciones", icon=":material/edit_note:")
+diag = st.Page("p_diagnostico.py", title="Diagnóstico y parámetros", icon=":material/rule:")
 
-pg = st.navigation([inicio, resumen, mapa, tablero, poa, datos])
+pg = st.navigation([inicio, resumen, mapa, tablero, poa, datos, diag])
 
 with st.sidebar:
     st.markdown("### CMI · Tecnocyclo S.A.")

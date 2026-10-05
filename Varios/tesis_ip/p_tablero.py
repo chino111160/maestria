@@ -1,4 +1,4 @@
-﻿# ============================================================================
+# ============================================================================
 # TABLERO DE CONTROL Y PLAN ESTRATÉGICO (Tablas 10 y 11 de la tesis)
 # ============================================================================
 
@@ -26,14 +26,13 @@ with tab1:
     vista = df[df["perspectiva"].isin(filtro)]
 
     for _, r in vista.iterrows():
-        obj = D.OBJ_POR_ID[r["id"]]
         color = r["color"]
         with st.container(border=True):
             enc, est = st.columns([4, 1])
             with enc:
                 st.markdown(
                     f'{C.etiqueta_perspectiva(r["perspectiva"], color)} '
-                    f'&nbsp;<b>{r["id"]} · {obj.tema_critico}</b>',
+                    f'&nbsp;<b>{r["id"]} · {r["tema_critico"]}</b>',
                     unsafe_allow_html=True)
             with est:
                 st.markdown(
@@ -43,19 +42,19 @@ with tab1:
             a, b = st.columns([1.25, 1])
             with a:
                 st.markdown(f'<div class="cita" style="border-color:{color}">'
-                            f'{obj.objetivo}</div>', unsafe_allow_html=True)
-                st.markdown(f"**Asunto crítico.** {obj.asunto_critico}")
-                st.markdown(f"**Estrategia integral de valor.** {obj.estrategia}")
+                            f'{r["objetivo"]}</div>', unsafe_allow_html=True)
+                st.markdown(f"**Asunto crítico.** {r['asunto_critico']}")
+                st.markdown(f"**Estrategia integral de valor.** {r['estrategia']}")
                 st.markdown(
-                    f"**Indicador clave de desempeño.** {obj.kpi} &nbsp;·&nbsp; "
-                    f"**Presupuesto referencial.** {C.fmt_usd(obj.presupuesto)}")
-                if obj.nota:
-                    st.markdown(f'<div class="nota">{obj.nota}</div>',
+                    f"**Indicador clave de desempeño.** {r['kpi']} &nbsp;·&nbsp; "
+                    f"**Presupuesto referencial.** {C.fmt_usd(float(r['presupuesto']))}")
+                if r["nota"]:
+                    st.markdown(f'<div class="nota">{r["nota"]}</div>',
                                 unsafe_allow_html=True)
             with b:
                 m1, m2, m3 = st.columns(3)
-                m1.metric("Actual", C.fmt(float(r["valor_actual"]), obj.unidad))
-                m2.metric("Meta", f"{obj.meta:g} {obj.unidad}")
+                m1.metric("Actual", C.fmt(float(r["valor_actual"]), r["unidad"]))
+                m2.metric("Meta", f"{r['meta']:g} {r['unidad']}")
                 m3.metric("Avance", f"{r['avance']:.0f} %",
                           f"{r['avance'] - r['avance_plan']:+.0f} pp vs. plan")
                 st.plotly_chart(C.grafico_tendencia(r["id"], alto=210),
@@ -69,28 +68,27 @@ with tab2:
         "horizonte declarado del objetivo que la estrategia sostiene.")
 
     filas = []
-    for obj in D.TABLERO:
-        persp = D.PERSP_POR_ID[obj.perspectiva]
-        texto = obj.estrategia if len(obj.estrategia) <= 70 else obj.estrategia[:67] + "…"
+    for _, r in df.iterrows():
+        texto = r["estrategia"] if len(r["estrategia"]) <= 70 else r["estrategia"][:67] + "…"
         filas.append(dict(
-            etiqueta=f"{obj.id} · {obj.tema_critico}",
-            inicio=obj.trimestre_inicio, fin=obj.trimestre_fin,
-            color=persp["color"], detalle=texto))
+            etiqueta=f"{r['id']} · {r['tema_critico']}",
+            inicio=int(r["trimestre_inicio"]), fin=int(r["trimestre_fin"]),
+            color=r["color"], detalle=texto))
     st.plotly_chart(C.gantt(filas, alto=330, titulo_x="Trimestre"),
                     width="stretch")
 
     C.encabezado("Matriz del plan estratégico")
     plan = pd.DataFrame([{
-        "ID": o.id,
-        "Estrategia integral de valor": o.estrategia,
-        "Recursos de personal": o.recursos_personal,
-        "Recursos físicos": o.recursos_fisicos,
-        "Presupuesto": o.presupuesto,
-        "Responsable primario": o.responsable_primario,
-        "De apoyo": o.responsable_apoyo,
-        "Objetivo estratégico": o.objetivo,
-        "Evidencia": o.evidencia,
-    } for o in D.TABLERO])
+        "ID": r["id"],
+        "Estrategia integral de valor": r["estrategia"],
+        "Recursos de personal": r["recursos_personal"],
+        "Recursos físicos": r["recursos_fisicos"],
+        "Presupuesto": float(r["presupuesto"]),
+        "Responsable primario": r["responsable_primario"],
+        "De apoyo": r["responsable_apoyo"],
+        "Objetivo estratégico": r["objetivo"],
+        "Evidencia": r["evidencia"],
+    } for _, r in df.iterrows()])
     st.dataframe(plan, width="stretch", hide_index=True,
                  column_config={"Presupuesto": st.column_config.NumberColumn(format="$ %.2f")})
     st.download_button("Descargar el plan estratégico en CSV",
@@ -119,13 +117,18 @@ with tab3:
         fig.update_xaxes(range=[0, float(pb["presupuesto"].max()) * 1.22])
         st.plotly_chart(C._layout(fig, 330), width="stretch")
 
+    total = float(df["presupuesto"].sum())
+    mayor = df.loc[df["presupuesto"].idxmax()]
     c1, c2, c3 = st.columns(3)
-    c1.metric("Plan estratégico (5 años)", C.fmt_usd(D.PRESUPUESTO_PLAN))
+    c1.metric("Plan estratégico (5 años)", C.fmt_usd(total))
     c2.metric("Plan operativo anual (año 1)", C.fmt_usd(D.PRESUPUESTO_POA))
-    c3.metric("Mayor asignación", "OE4 · Calidad", C.fmt_usd(15000), delta_color="off")
-    st.markdown(
-        '<div class="nota">El 34,7 % del presupuesto del plan se concentra en el objetivo '
-        'de calidad (producto no conforme), coherente con la calidad como fuerza impulsora '
-        'de la estrategia empresarial.</div>', unsafe_allow_html=True)
+    c3.metric("Mayor asignación", f"{mayor['id']} · {mayor['tema_critico']}",
+              C.fmt_usd(float(mayor["presupuesto"])), delta_color="off")
+    if total:
+        st.markdown(
+            f'<div class="nota">El {float(mayor["presupuesto"])/total*100:.1f} % del presupuesto '
+            f'del plan se concentra en {mayor["tema_critico"].lower()}, coherente con la calidad '
+            f'como fuerza impulsora de la estrategia empresarial.</div>',
+            unsafe_allow_html=True)
 
 C.pie_pagina()
