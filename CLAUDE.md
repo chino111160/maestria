@@ -10,7 +10,7 @@ Al sintetizar contenido, prioriza siempre la pregunta: **¿cómo conecta esto co
 
 ## Las tres capas
 
-1. **Fuentes crudas (inmutables)** — todo lo que ya existe en `M1 Sistemas de Investigacion/` … `M8 Informatica Industrial/`, `tesis/` y `Varios/`: diapositivas, PDFs, enunciados, entregas, datasets, proyectos de código. Nunca se editan ni se mueven al ingerir — se leen y se citan. Están gitignoreados en su mayoría (PDF/PPTX/DOC/zip/datasets pesados, ver `.gitignore`), así que **solo el wiki queda versionado en git**; trátalas igual de en serio aunque no vayan al historial.
+1. **Fuentes crudas (inmutables)** — todo lo que ya existe en `M1_Sistemas de Investigacion/` … `M8_Informatica Industrial/` (las carpetas de módulo llevan guion bajo tras el número; el resto del nombre conserva los espacios), `tesis/` y `Varios/`: diapositivas, PDFs, enunciados, entregas, datasets, proyectos de código. Nunca se editan ni se mueven al ingerir — se leen y se citan. Están gitignoreados en su mayoría (PDF/PPTX/DOC/zip/datasets pesados, ver `.gitignore`), así que **solo el wiki queda versionado en git**; trátalas igual de en serio aunque no vayan al historial.
 2. **El wiki** (`wiki/`) — páginas markdown generadas y mantenidas por Claude. Esta es la capa que se lee, se enlaza en el graph view de Obsidian, y la que evoluciona con cada ingesta.
 3. **Este esquema** (`CLAUDE.md`) — se co-evoluciona con el usuario. Si en una sesión se acuerda una convención nueva (una carpeta nueva, un formato de frontmatter distinto, un flujo de ingesta diferente), esa convención se documenta aquí antes de terminar la sesión.
 
@@ -45,7 +45,7 @@ Cada carpeta `M<N> ...` del vault tiene su página espejo en `wiki/modulos/m<n>-
 - m7-modelado-identificacion.md
 - m8-informatica-industrial.md
 
-Cada página de módulo enlaza a la carpeta cruda correspondiente (ruta relativa, p.ej. `../../M7Modelado e identificacion/`), lista sus fuentes ya ingeridas vs. pendientes, y enlaza a los conceptos/entidades que ha generado.
+Cada página de módulo enlaza a la carpeta cruda correspondiente (ruta relativa, p.ej. `../../M7_Modelado e identificacion/`), lista sus fuentes ya ingeridas vs. pendientes, y enlaza a los conceptos/entidades que ha generado.
 
 ### Frontmatter de páginas
 
@@ -79,7 +79,7 @@ El usuario prefiere ingerir **una fuente a la vez y conversar sobre ella** antes
 
 **PDFs de diapositivas (Beamer/overlays):** buena parte del material de clase son PDFs exportados de LaTeX Beamer con overlays — cada "slide" real aparece repetido varias veces en el PDF (una vez por cada viñeta que se revela). Leer esto con la herramienta `Read` (que rasteriza página por página) es carísimo en tokens y mayormente redundante. En vez de eso: extraer texto con `pdftotext -layout archivo.pdf -`, dividir por form-feed (`\f`), y deduplicar quedándose con la última ocurrencia de cada número de slide (se identifica con el pie de página tipo `N / TOTAL`). Guardar el resultado deduplicado en el scratchpad y leerlo desde ahí. Solo recurrir a `Read` con imágenes para las páginas con contenido gráfico/diagramas que el texto no capture.
 
-**Evita recorrer/globbear árboles de dependencias vendorizadas** dentro de subcarpetas de proyecto (`.venv`, `node_modules`, `__pycache__`, `.git` — aparecen dentro de `M2 Procesos Estocasticos/e-mails/Jupiter_proyectos`, `M3 Matematicas Avanzadas/algoritmos trabajo final/work`, `M5 Redes Complejas/Deteccion de Anomalias`, entre otros). Lee el archivo específico que necesitas en vez de listar/globbear toda la carpeta del módulo.
+**Evita recorrer/globbear árboles de dependencias vendorizadas** dentro de subcarpetas de proyecto (`.venv`, `node_modules`, `__pycache__`, `.git` — aparecen dentro de `M2_Procesos Estocasticos/e-mails/Jupiter_proyectos`, `M3_Matematicas Avanzadas/algoritmos trabajo final/work`, `M5_Redes Complejas/Deteccion de Anomalias`, entre otros). Lee el archivo específico que necesitas en vez de listar/globbear toda la carpeta del módulo.
 
 ### Query
 
@@ -121,6 +121,8 @@ Solo `wiki/*.md`, `CLAUDE.md` y `.obsidian/app.json` se versionan de forma rutin
 
 Además se versionan, con commits por grupo y a petición, las carpetas de entrega y los proyectos propios de cada módulo (p. ej. `Taller1_entrega/`, `Taller_2_entrega/`, las fuentes LaTeX de la tesis). Quedan siempre fuera, y por eso están en `.gitignore`: los artefactos de compilación de LaTeX (`.aux`, `.log`, `.out`, `.bbl`, `.blg`, `.synctex.gz`), las imágenes de firma y datos personales, y las páginas web guardadas desde el navegador. Al commitear, usar siempre rutas explícitas (`git commit -- <rutas>`), porque este repo suele tener cambios de otras sesiones en el índice.
 
+Ubicación del vault: `C:\Users\chino\Documents\maestria` (movido desde `Documents\Documents\maestria`; en Obsidian se abre esa carpeta como bóveda). Dentro hay repositorios anidados con su propio remoto que este repo ignora o no versiona: `Varios/msig` (`chino111160/edcee`, rama `master`) y los proyectos listados en `.gitignore` como «con su propio repo».
+
 ## Carpeta `reciclaje/`
 
-`reciclaje/` (raíz del vault) guarda el material retirado por estar desactualizado o duplicado, **con la misma ruta relativa que tenía** y un manifiesto (`_manifiesto.tsv`, `LEEME.md`, `restaurar.py`). No es fuente ni se ingiere en el wiki; el usuario la revisa y decide qué recuperar o borrar. Al retirar material nuevo: mover (nunca borrar), añadir a ese manifiesto y actualizar las rutas citadas en el wiki.
+`reciclaje/` (raíz del vault) guarda el material retirado por estar desactualizado o duplicado, **con la misma ruta relativa que tenía** (con los nombres actuales de carpeta, p. ej. `M5_Redes Complejas/...`) y un manifiesto (`_manifiesto.tsv`, `LEEME.md`, `restaurar.py`). No es fuente ni se ingiere en el wiki; el usuario la revisa y decide qué recuperar o borrar. Al retirar material nuevo: mover (nunca borrar), añadir a ese manifiesto y actualizar las rutas citadas en el wiki.
