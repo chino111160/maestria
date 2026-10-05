@@ -1,4 +1,4 @@
-# ============================================================================
+﻿# ============================================================================
 # TABLERO EJECUTIVO - estado global del CMI
 # ============================================================================
 
@@ -35,8 +35,7 @@ c1.metric("Avance global del CMI", f"{avance_global:.1f} %",
 c2.metric("Objetivos en meta", n_verde, f"de {len(df)} objetivos", delta_color="off")
 c3.metric("En riesgo", n_ambar, "requieren seguimiento", delta_color="off")
 c4.metric("Fuera de meta", n_rojo, "requieren acción", delta_color="off")
-presupuesto_total = float(df["presupuesto"].sum())
-c5.metric("Presupuesto del plan", C.fmt_usd(presupuesto_total),
+c5.metric("Presupuesto del plan", C.fmt_usd(D.PRESUPUESTO_PLAN),
           f"POA año 1: {C.fmt_usd(D.PRESUPUESTO_POA)}", delta_color="off")
 
 st.divider()
@@ -51,17 +50,18 @@ filas = [vista.iloc[i:i + 4] for i in range(0, len(vista), 4)]
 for fila in filas:
     cols = st.columns(len(fila), gap="small")
     for col, (_, r) in zip(cols, fila.iterrows()):
+        obj = D.OBJ_POR_ID[r["id"]]
         color_estado = C.ESTADO[r["estado"]]
         ancho = min(float(r["avance"]), 100.0)
         with col:
             st.markdown(
                 f'<div class="bloque-cmi">'
                 f'{C.etiqueta_perspectiva(r["perspectiva"], r["color"])}'
-                f'<div class="kpi-titulo" style="margin-top:.55rem">{r["kpi"]}</div>'
+                f'<div class="kpi-titulo" style="margin-top:.55rem">{obj.kpi}</div>'
                 f'<div class="kpi-valor" style="color:{color_estado}">'
-                f'{C.fmt(float(r["valor_actual"]), r["unidad"])}</div>'
-                f'<div class="kpi-sub">Meta {r["meta"]:g} {r["unidad"]} · '
-                f'base {r["linea_base"]:g}</div>'
+                f'{C.fmt(float(r["valor_actual"]), obj.unidad)}</div>'
+                f'<div class="kpi-sub">Meta {obj.meta:g} {obj.unidad} · '
+                f'base {obj.linea_base:g}</div>'
                 f'<div class="barra-fondo"><div class="barra-valor" '
                 f'style="width:{ancho}%;background:{color_estado}"></div></div>'
                 f'<div class="kpi-sub"><b>{r["avance"]:.0f} %</b> de avance · '
@@ -70,7 +70,7 @@ for fila in filas:
                 f'</div>',
                 unsafe_allow_html=True)
             st.plotly_chart(C.grafico_tendencia(r["id"], alto=190),
-                            use_container_width=True,
+                            width="stretch",
                             key=f"tend_{r['id']}")
 
 st.divider()
@@ -81,14 +81,14 @@ izq, der = st.columns([1.45, 1])
 with izq:
     C.encabezado("Avance por objetivo frente al plan",
                  "La marca vertical indica el avance que correspondería a la fecha de corte.")
-    st.plotly_chart(C.grafico_avance(vista), use_container_width=True)
+    st.plotly_chart(C.grafico_avance(vista), width="stretch")
 
 with der:
     C.encabezado("Presupuesto referencial por perspectiva",
-                 f"Total del plan estratégico: {C.fmt_usd(presupuesto_total)}")
+                 f"Total del plan estratégico: {C.fmt_usd(D.PRESUPUESTO_PLAN)}")
     pres = (df.groupby(["perspectiva", "color"], as_index=False)["presupuesto"].sum()
               .sort_values("presupuesto", ascending=False))
-    st.plotly_chart(C.dona_presupuesto(pres), use_container_width=True)
+    st.plotly_chart(C.dona_presupuesto(pres), width="stretch")
 
 # --- tabla resumen -----------------------------------------------------------
 C.encabezado("Resumen de indicadores")
@@ -98,7 +98,7 @@ tabla = vista[["id", "perspectiva", "tema_critico", "kpi", "linea_base",
 tabla.columns = ["ID", "Perspectiva", "Tema crítico", "Indicador", "Línea base",
                  "Actual", "Meta", "Unidad", "Avance %", "Plan %", "Estado", "Presupuesto"]
 st.dataframe(
-    tabla, use_container_width=True, hide_index=True,
+    tabla, width="stretch", hide_index=True,
     column_config={
         "Avance %": st.column_config.ProgressColumn(
             "Avance %", format="%.0f %%", min_value=0, max_value=100),
@@ -120,12 +120,13 @@ riesgo = df[df["estado"] != "verde"].sort_values("ratio")
 if not riesgo.empty:
     C.encabezado("Objetivos que requieren atención")
     for _, r in riesgo.iterrows():
+        obj = D.OBJ_POR_ID[r["id"]]
         brecha = float(r["avance_plan"]) - float(r["avance"])
-        with st.expander(f"{r['id']} · {r['kpi']} — {r['estado_etiqueta']} "
+        with st.expander(f"{r['id']} · {obj.kpi} — {r['estado_etiqueta']} "
                          f"({brecha:.0f} pp por debajo del plan)"):
-            st.markdown(f"**Objetivo estratégico.** {r['objetivo']}")
-            st.markdown(f"**Estrategia integral de valor.** {r['estrategia']}")
-            st.markdown(f"**Responsable primario.** {r['responsable_primario']}")
+            st.markdown(f"**Objetivo estratégico.** {obj.objetivo}")
+            st.markdown(f"**Estrategia integral de valor.** {obj.estrategia}")
+            st.markdown(f"**Responsable primario.** {obj.responsable_primario}")
             st.markdown(f"**Acción del POA vinculada.** "
                         + next((a["accion"] for a in D.POA if a["objetivo"] == r["id"]), "—"))
 

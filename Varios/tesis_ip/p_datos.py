@@ -1,4 +1,4 @@
-# ============================================================================
+﻿# ============================================================================
 # GESTIÓN DE MEDICIONES - registrar, editar y sustituir los datos del CMI
 # ============================================================================
 
@@ -26,11 +26,11 @@ with tab1:
         col1, col2 = st.columns(2)
         etiqueta = col1.selectbox("Objetivo", list(etiquetas.keys()))
         obj_id = etiquetas[etiqueta]
-        par = C.parametros(obj_id)
+        obj = D.OBJ_POR_ID[obj_id]
         periodo = col2.text_input("Periodo (AAAA-MM)", value=D.etiquetas_meses()[-1])
         col3, col4 = st.columns(2)
-        valor = col3.number_input(f"Valor medido ({par['unidad']})",
-                                  value=float(par["linea_base"]), step=0.1, format="%.2f")
+        valor = col3.number_input(f"Valor medido ({obj.unidad})", value=float(obj.linea_base),
+                                  step=0.1, format="%.2f")
         observacion = col4.text_input("Observación", value="")
         if st.form_submit_button("Guardar medición", type="primary"):
             try:
@@ -46,7 +46,7 @@ with tab1:
                     (obj_id, periodo, indice, float(valor), observacion))
                 conn.commit()
                 C.limpiar_cache()
-                st.success(f"Medición guardada: {obj_id} · {periodo} = {valor:.2f} {par['unidad']}")
+                st.success(f"Medición guardada: {obj_id} · {periodo} = {valor:.2f} {obj.unidad}")
             except Exception as exc:
                 st.error(f"No se pudo guardar: {exc}")
 
@@ -54,16 +54,16 @@ with tab1:
 with tab2:
     etiqueta = st.selectbox("Objetivo a editar", list(etiquetas.keys()), key="editar")
     obj_id = etiquetas[etiqueta]
-    par = C.parametros(obj_id)
+    obj = D.OBJ_POR_ID[obj_id]
     serie = C.cargar_mediciones(obj_id)[["periodo", "mes", "valor", "observacion"]]
 
-    st.markdown(f'<div class="cita">{par["objetivo"]}</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="cita">{obj.objetivo}</div>', unsafe_allow_html=True)
     editado = st.data_editor(
-        serie, use_container_width=True, hide_index=True, num_rows="dynamic",
+        serie, width="stretch", hide_index=True, num_rows="dynamic",
         column_config={
             "periodo": st.column_config.TextColumn("Periodo", required=True),
             "mes": st.column_config.NumberColumn("Mes del plan", min_value=1, step=1),
-            "valor": st.column_config.NumberColumn(f"Valor ({par['unidad']})", format="%.2f"),
+            "valor": st.column_config.NumberColumn(f"Valor ({obj.unidad})", format="%.2f"),
             "observacion": st.column_config.TextColumn("Observación"),
         })
 
@@ -83,7 +83,7 @@ with tab2:
         except Exception as exc:
             st.error(f"No se pudo guardar: {exc}")
 
-    st.plotly_chart(C.grafico_tendencia(obj_id, alto=320), use_container_width=True)
+    st.plotly_chart(C.grafico_tendencia(obj_id, alto=320), width="stretch")
 
 # ---------------------------------------------------------------------------
 with tab3:
@@ -98,7 +98,7 @@ with tab3:
             if faltan:
                 st.error(f"Faltan columnas: {', '.join(sorted(faltan))}")
             else:
-                st.dataframe(nuevo.head(12), use_container_width=True, hide_index=True)
+                st.dataframe(nuevo.head(12), width="stretch", hide_index=True)
                 if st.button(f"Importar {len(nuevo)} filas", type="primary"):
                     for _, r in nuevo.iterrows():
                         anio, mes = str(r["periodo"]).split("-")

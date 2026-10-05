@@ -51,12 +51,7 @@ def q(sql: str, params: tuple = ()) -> pd.DataFrame:
 
 @st.cache_data(ttl=10)
 def cargar_objetivos() -> pd.DataFrame:
-    """Objetivos + última medición + evaluación (avance, ratio, semáforo).
-
-    Todos los parámetros del cálculo — tipo, línea base, meta y horizonte — se
-    leen de cmi.db, no del código: editarlos en la página de diagnóstico y
-    parámetros recalcula el tablero completo.
-    """
+    """Objetivos + última medición + evaluación (avance, ratio, semáforo)."""
     df = q("""
         SELECT o.*, p.nombre AS perspectiva, p.nivel, p.color,
                u.valor AS valor_actual, u.periodo, u.mes
@@ -70,20 +65,13 @@ def cargar_objetivos() -> pd.DataFrame:
 
     evals = []
     for _, r in df.iterrows():
-        valor = r["valor_actual"] if pd.notna(r["valor_actual"]) else r["linea_base"]
+        obj = D.OBJ_POR_ID[r["id"]]
+        valor = r["valor_actual"] if pd.notna(r["valor_actual"]) else obj.linea_base
         mes = int(r["mes"]) if pd.notna(r["mes"]) else 1
-        evals.append(D.evaluar_v(r["tipo"], float(r["linea_base"]), float(r["meta"]),
-                                 int(r["meses_horizonte"]), float(valor), mes))
+        evals.append(D.evaluar(obj, float(valor), mes))
     ev = pd.DataFrame(evals, index=df.index)
     cols = ["esperado", "avance", "avance_plan", "ratio", "estado", "estado_etiqueta"]
     return pd.concat([df, ev[cols]], axis=1)
-
-
-@st.cache_data(ttl=10)
-def parametros(objetivo_id: str) -> dict:
-    """Parámetros vigentes de un objetivo, tal como están guardados en la base."""
-    df = q("SELECT * FROM objetivos WHERE id = ?", (objetivo_id,))
-    return {} if df.empty else df.iloc[0].to_dict()
 
 
 @st.cache_data(ttl=10)
@@ -97,7 +85,6 @@ def limpiar_cache():
     q.clear()
     cargar_objetivos.clear()
     cargar_mediciones.clear()
-    parametros.clear()
 
 
 # ---------------------------------------------------------------------------
@@ -183,34 +170,30 @@ def _layout(fig: go.Figure, alto: int = 300, leyenda: bool = False) -> go.Figure
 
 def grafico_tendencia(obj_id: str, alto: int = 300) -> go.Figure:
     """Serie mensual del KPI con la trayectoria planificada y la meta."""
-    p = parametros(obj_id)
-    if not p:
-        return _layout(go.Figure(), alto)
+    obj = D.OBJ_POR_ID[obj_id]
     med = cargar_mediciones(obj_id)
-    color = D.PERSP_POR_ID[p["perspectiva_id"]]["color"]
-    meta, base = float(p["meta"]), float(p["linea_base"])
-    horizonte, unidad = int(p["meses_horizonte"]), p["unidad"]
+    color = D.PERSP_POR_ID[obj.perspectiva]["color"]
 
     fig = go.Figure()
 
-    if p["tipo"] == "limite":
-        fig.add_hline(y=meta, line=dict(color=ESTADO["rojo"], width=2, dash="dash"),
-                      annotation_text=f"Límite {meta:g} {unidad}",
+    if obj.tipo == "limite":
+        fig.add_hline(y=obj.meta, line=dict(color=ESTADO["rojo"], width=2, dash="dash"),
+                      annotation_text=f"Límite {obj.meta:g} {obj.unidad}",
                       annotation_position="top left",
                       annotation_font=dict(color=ESTADO["rojo"], size=11))
     else:
-        plan = [D.meta_esperada_v(p["tipo"], base, meta, horizonte, int(m)) for m in med["mes"]]
+        plan = [D.meta_esperada(obj, int(m)) for m in med["mes"]]
         fig.add_trace(go.Scatter(
             x=med["periodo"], y=plan, name="Trayectoria planificada",
             mode="lines", line=dict(color=TINTA_MUTE, width=2, dash="dot"),
             hovertemplate="Plan %{x}: %{y:.2f}<extra></extra>"))
-        fig.add_hline(y=meta, line=dict(color=TINTA_MUTE, width=1),
-                      annotation_text=f"Meta {meta:g} {unidad}",
+        fig.add_hline(y=obj.meta, line=dict(color=TINTA_MUTE, width=1),
+                      annotation_text=f"Meta {obj.meta:g} {obj.unidad}",
                       annotation_position="top left",
                       annotation_font=dict(color=TINTA_2, size=11))
 
     fig.add_trace(go.Scatter(
-        x=med["periodo"], y=med["valor"], name=p["kpi"],
+        x=med["periodo"], y=med["valor"], name=obj.kpi,
         mode="lines", line=dict(color=color, width=2.5),
         hovertemplate="%{x}: <b>%{y:.2f}</b><extra></extra>"))
 
@@ -224,7 +207,7 @@ def grafico_tendencia(obj_id: str, alto: int = 300) -> go.Figure:
             hovertemplate="Último %{x}: <b>%{y:.2f}</b><extra></extra>"))
 
     fig.update_layout(hovermode="x unified")
-    return _layout(fig, alto, leyenda=(p["tipo"] != "limite"))
+    return _layout(fig, alto, leyenda=(obj.tipo != "limite"))
 
 
 def grafico_avance(df: pd.DataFrame, alto: int = 330) -> go.Figure:

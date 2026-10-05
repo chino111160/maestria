@@ -1,4 +1,4 @@
-# ============================================================================
+﻿# ============================================================================
 # MAPA ESTRATÉGICO - relaciones causa-efecto entre las cuatro perspectivas
 # ============================================================================
 
@@ -19,7 +19,6 @@ df = C.cargar_objetivos()
 estados = dict(zip(df["id"], df["estado"]))
 avances = dict(zip(df["id"], df["avance"]))
 valores = dict(zip(df["id"], df["valor_actual"]))
-filas = {r["id"]: r for _, r in df.iterrows()}
 
 colorear = st.toggle("Colorear por estado de cumplimiento", value=True,
                      help="Apagado: cada objetivo toma el color de su perspectiva.")
@@ -75,7 +74,7 @@ for obj in D.TABLERO:
                        y0=y - ALTO / 2, y1=y + ALTO / 2,
                        fillcolor=color, line=dict(width=0), layer="above"))
 
-    texto = filas[obj.id]["objetivo"] if obj.id in filas else obj.objetivo
+    texto = obj.objetivo
     if len(texto) > 108:
         texto = texto[:105].rsplit(" ", 1)[0] + "…"
     # salto de línea cada ~34 caracteres
@@ -102,10 +101,9 @@ for obj in D.TABLERO:
 fig.add_trace(go.Scatter(
     x=[POS[o.id][0] for o in D.TABLERO], y=[POS[o.id][1] for o in D.TABLERO],
     mode="markers", marker=dict(size=1, opacity=0), showlegend=False,
-    hovertext=[f"<b>{o.id} · {filas[o.id]['kpi']}</b><br>{filas[o.id]['objetivo']}<br>"
-               f"Valor actual: {valores.get(o.id, 0):.2f} {filas[o.id]['unidad']}<br>"
-               f"Meta: {filas[o.id]['meta']:g} {filas[o.id]['unidad']} · "
-               f"Avance: {avances.get(o.id, 0):.0f} %"
+    hovertext=[f"<b>{o.id} · {o.kpi}</b><br>{o.objetivo}<br>"
+               f"Valor actual: {valores.get(o.id, 0):.2f} {o.unidad}<br>"
+               f"Meta: {o.meta:g} {o.unidad} · Avance: {avances.get(o.id, 0):.0f} %"
                for o in D.TABLERO],
     hovertemplate="%{hovertext}<extra></extra>"))
 
@@ -117,7 +115,7 @@ fig.update_layout(
     xaxis=dict(visible=False, range=[-0.15, 1.02], fixedrange=True),
     yaxis=dict(visible=False, range=[-0.05, 4.05], fixedrange=True),
 )
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.markdown("#### Lectura de las perspectivas")
 cols = st.columns(4)

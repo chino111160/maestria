@@ -495,36 +495,26 @@ ESTADOS = {
 }
 
 
-def meta_esperada_v(tipo: str, linea_base: float, meta: float,
-                    meses_horizonte: int, mes: int) -> float:
-    """Valor que debería alcanzarse en el mes `mes` (avance lineal)."""
-    if tipo == "limite":
-        return meta
-    t = min(mes / meses_horizonte, 1.0) if meses_horizonte else 1.0
-    return linea_base + (meta - linea_base) * t
-
-
 def meta_esperada(obj: Objetivo, mes: int) -> float:
-    return meta_esperada_v(obj.tipo, obj.linea_base, obj.meta, obj.meses_horizonte, mes)
+    """Valor que el objetivo debería tener en el mes `mes` (avance lineal)."""
+    t = min(mes / obj.meses_horizonte, 1.0)
+    if obj.tipo == "limite":
+        return obj.meta
+    return obj.linea_base + (obj.meta - obj.linea_base) * t
 
 
-def evaluar_v(tipo: str, linea_base: float, meta: float, meses_horizonte: int,
-              valor: float, mes: int) -> dict:
-    """Avance, cumplimiento frente a lo esperado y semáforo, a partir de valores sueltos.
+def evaluar(obj: Objetivo, valor: float, mes: int) -> dict:
+    """Devuelve avance, cumplimiento frente a lo esperado y semáforo."""
+    esperado = meta_esperada(obj, mes)
 
-    Es la única función de cálculo: las páginas la alimentan con los parámetros
-    almacenados en cmi.db, de modo que editar una meta recalcula todo el tablero.
-    """
-    esperado = meta_esperada_v(tipo, linea_base, meta, meses_horizonte, mes)
-
-    if tipo == "limite":
-        avance = 100.0 if valor <= meta else round(meta / valor * 100, 1)
+    if obj.tipo == "limite":
+        avance = 100.0 if valor <= obj.meta else round(obj.meta / valor * 100, 1)
         avance_plan = 100.0
-        ratio = 1.0 if valor <= meta else (meta / valor if valor else 1.0)
+        ratio = 1.0 if valor <= obj.meta else obj.meta / valor
     else:
-        rango = meta - linea_base
-        avance = round((valor - linea_base) / rango * 100, 1) if rango else 0.0
-        avance_plan = round((esperado - linea_base) / rango * 100, 1) if rango else 0.0
+        rango = obj.meta - obj.linea_base
+        avance = round((valor - obj.linea_base) / rango * 100, 1) if rango else 0.0
+        avance_plan = round((esperado - obj.linea_base) / rango * 100, 1) if rango else 0.0
         ratio = (avance / avance_plan) if avance_plan > 0 else 1.0
 
     estado = "verde" if ratio >= UMBRAL_VERDE else ("ambar" if ratio >= UMBRAL_AMBAR else "rojo")
@@ -538,11 +528,6 @@ def evaluar_v(tipo: str, linea_base: float, meta: float, meses_horizonte: int,
         "estado_etiqueta": ESTADOS[estado]["etiqueta"],
         "color": ESTADOS[estado]["color"],
     }
-
-
-def evaluar(obj: Objetivo, valor: float, mes: int) -> dict:
-    """Compatibilidad: evalúa usando los parámetros del objetivo en código."""
-    return evaluar_v(obj.tipo, obj.linea_base, obj.meta, obj.meses_horizonte, valor, mes)
 
 
 FUENTE = (

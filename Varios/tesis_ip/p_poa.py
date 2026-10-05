@@ -1,4 +1,4 @@
-# ============================================================================
+﻿# ============================================================================
 # PLANIFICACIÓN A CORTO PLAZO - objetivos anuales y Plan Operativo Anual
 # (Tablas 12 y 13 de la tesis)
 # ============================================================================
@@ -36,7 +36,7 @@ puente = pd.DataFrame([{
     "Objetivo estratégico (3-5 años)": o.objetivo,
     "Objetivo a corto plazo (1 año)": o.objetivo_corto_plazo,
 } for o in D.TABLERO])
-st.dataframe(puente, use_container_width=True, hide_index=True)
+st.dataframe(puente, width="stretch", hide_index=True)
 
 notas = [o for o in D.TABLERO if "Discrepancia" in o.nota]
 if notas:
@@ -60,7 +60,7 @@ for a in D.POA:
         inicio=a["mes_inicio"], fin=a["mes_fin"],
         color=persp["color"],
         detalle=f"{corto}<br>Presupuesto: $ {a['presupuesto']:,.2f}"))
-st.plotly_chart(C.gantt(filas, alto=330, titulo_x="Mes"), use_container_width=True)
+st.plotly_chart(C.gantt(filas, alto=330, titulo_x="Mes"), width="stretch")
 
 izq, der = st.columns([1.3, 1])
 
@@ -78,7 +78,7 @@ with izq:
         "De apoyo": a["apoyo"],
         "Evidencia": a["evidencia"],
     } for a in D.POA])
-    st.dataframe(poa, use_container_width=True, hide_index=True,
+    st.dataframe(poa, width="stretch", hide_index=True,
                  column_config={"Presupuesto": st.column_config.NumberColumn(format="$ %.2f")})
     st.download_button("Descargar el POA en CSV",
                        poa.to_csv(index=False).encode("utf-8-sig"),
@@ -97,6 +97,6 @@ with der:
         hovertemplate="<b>%{y}</b><br>%{customdata}<br>$ %{x:,.2f}<extra></extra>"))
     fig.update_layout(xaxis_title="USD")
     fig.update_xaxes(range=[0, float(d["presupuesto"].max()) * 1.25])
-    st.plotly_chart(C._layout(fig, 330), use_container_width=True)
+    st.plotly_chart(C._layout(fig, 330), width="stretch")
 
 C.pie_pagina()

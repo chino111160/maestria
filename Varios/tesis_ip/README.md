@@ -40,7 +40,6 @@ La app abre en `http://localhost:8501`.
 | **Tablero de control** | Tabla 10 completa (tema crítico → asunto crítico → objetivo → KPI → estrategia → presupuesto) + plan estratégico y cronograma trimestral |
 | **Corto plazo y POA** | Objetivos anuales (Tabla 12) y Plan Operativo Anual (Tabla 13) con cronograma mensual, recursos, responsables y presupuesto |
 | **Gestión de mediciones** | Registrar, editar, importar por CSV, exportar o vaciar las series de datos |
-| **Diagnóstico y parámetros** | Editar metas, líneas base, horizontes y presupuestos (recalcula todo el tablero), verificaciones de calidad de la base y auditoría de las fórmulas y consultas SQL |
 
 ---
 
@@ -108,16 +107,11 @@ p_mapa.py             mapa estratégico
 p_tablero.py          tablero de control, plan estratégico y presupuesto
 p_poa.py              corto plazo y plan operativo anual
 p_datos.py            gestión de mediciones
-p_diagnostico.py      parámetros editables, diagnóstico de la base y fórmulas
 comun.py              conexión, caché, paleta y componentes de gráfico
 datos_cmi.py          todo el contenido estratégico de la tesis
 crear_bd_cmi.py       DDL y población de cmi.db
 cmi.db                base SQLite (5 tablas, 2 vistas, 3 índices)
 ```
-
-Las metas, líneas base, horizontes y presupuestos que usa el cálculo se leen **siempre de
-`cmi.db`**, nunca del código: editarlos en la página de diagnóstico recalcula el tablero
-completo, y el botón «Restablecer los valores de la tesis» los devuelve al documento original.
 
 ## Modelo de datos
 
