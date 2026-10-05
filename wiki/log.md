@@ -640,3 +640,14 @@ Revisión de los 136 cambios pendientes que otras sesiones habían dejado en el 
 Comprobación de enlaces del wiki (rutas y `[[enlaces]]`, 96 páginas): sin enlaces rotos reales tras corregir 4 enlaces a `valve_id_julia/` en `sintonia-pid`, `identificacion-grafica` y `proyecto-identificacion-valvula-control`; las coincidencias que quedan son ejemplos de sintaxis en este mismo log y barras de escape de tablas.
 
 Quedaron fuera de git, y ahora en `.gitignore`: artefactos de compilación de LaTeX de la tesis (25), la imagen de firma, la página guardada `Cableado EPC–myDAQ.html` (1,5 MB de código de ejecución de un artefacto de Claude) y la página guardada de FUXA (9 MB). La convención quedó anotada en `CLAUDE.md`.
+
+## [2026-10-05] query | M6 Práctica 2: contorno corregido, informe y ZIP rehechos, y revisión contra el PCB real
+
+El usuario notó que el borde de la placa en Altium no coincidía con el dibujo de la guía. Era cierto: el contorno del 27-sep (hexágono con chaflanes en las esquinas derechas) venía de leer mal una cota; el correcto es un octágono `(0,0)→(2600,0)→(2600,50)→(2700,150)→(2700,1500)→(2600,1600)→(2600,2100)→(0,2100)`, con la esquina superior derecha recta y el borde derecho saliente hasta 2700 mil. Se midió ampliando el PDF a 600 DPI. Redefinirlo dentro de Altium falló varias veces (líneas viejas bloqueadas en Mechanical 1, máscara de resaltado, importación DXF mezclada), así que se editó el `.PcbDoc` directamente (contenedor OLE: vértices como texto en `Board6/Data`, pistas en `Tracks6/Data`) sobre una copia; Altium abrió el archivo sin problemas y el DRC dio 0 violaciones eléctricas y las mismas 4 cosméticas de silk.
+
+Revisión del entregable contra el `.PcbDoc` real: el informe afirmaba dos clases de ancho de pista de 30 mil y vías por la capa inferior, pero el PCB tiene las 112 pistas en la capa superior, de 10 mil, sin vías; y los footprints genéricos incluyen también capacitores, resistencias y P1. Se corrigió el texto del informe (con las limitaciones reales: el tronco de 12 V de ≈1,9 A necesitaría ≈29 mil según IPC-2221 y con 10 mil subiría ≈57 °C) y se cambiaron las capturas 2D/3D. El ZIP de entrega se rehízo con el PCB y el DRC finales (el primer intento llevaba un `.PcbDoc` anterior al último guardado y un DRC del 28-sep). El usuario eliminó la carpeta duplicada `practica_21`, que nunca estuvo en git.
+
+Pendiente del usuario: exportar el informe a PDF, decidir si repite la Fig. 1 con la placa completa, confirmar la fecha con el profesor, y (opcional) ensanchar las pistas de potencia en Altium y repetir DRC y ZIP.
+
+Actualizado: [[practica-2-shield-arduino-tps562201]] (contorno corregido, técnica de edición del `.PcbDoc`, estado y limitaciones reales).
+
