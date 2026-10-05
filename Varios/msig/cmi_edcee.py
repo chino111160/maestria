@@ -9,7 +9,7 @@
 # ============================================================================
 
 import sqlite3
-from datetime import date
+from datetime import date, timedelta
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -42,14 +42,17 @@ TINTA, TINTA_2, MUTE, GRID = "#15181c", "#4e555d", "#878d94", "#e1e0d9"
 # Metas por defecto. Son valores de gestión editables, NO límites regulatorios:
 # la Regulación ARCERNNR 002/20 fija los límites de FMIK y TTIK según el nivel de
 # voltaje y el tipo de zona, y deben tomarse de ahí para un caso real.
+# P1 (SAIDI) y P2 (SAIFI) se expresan como meta MENSUAL: se multiplican por los meses de la ventana
+# evaluada. Equivalen a la meta anterior (4,0 h y 2,0 int. acumulados) repartida en ~6 meses de datos.
 METAS_DEFECTO = {
     "F1": 95.0, "F2": 10.0,
     "C1": 90.0, "C2": 5.0,
-    "P1": 4.0, "P2": 2.0, "P3": 20.0, "P4": 100.0,
+    "P1": 0.75, "P2": 0.25, "P3": 20.0, "P4": 100.0,
     "A1": 60.0, "A2": 3.0,
 }
 
 MESES_CALIBRACION = 24   # ciclo de calibración considerado vigente
+PRORRATEA = {"P1", "P2"}  # metas mensuales: se escalan por los meses de la ventana
 
 
 # ---------------------------------------------------------------------------
@@ -72,8 +75,8 @@ def q(sql, params=()):
         return pd.DataFrame()
 
 
-def escalar(sql, defecto=0.0):
-    df = q(sql)
+def escalar(sql, defecto=0.0, params=()):
+    df = q(sql, params)
     if df.empty or pd.isna(df.iloc[0, 0]):
         return defecto
     return float(df.iloc[0, 0])
@@ -83,33 +86,48 @@ def escalar(sql, defecto=0.0):
 # INDICADORES — cada uno con su fórmula SQL a la vista
 # ---------------------------------------------------------------------------
 
+# Parámetros de cada consulta:
+#   :desde, :hasta  ventana de evaluación [desde, hasta) sobre la fecha del evento de cada tabla
+#   :ref            fecha de referencia (fin de la ventana, tope hoy) para los indicadores "a una fecha"
+#   :dias_cal       ciclo de calibración en días
 SQL = {
     "F1": """SELECT ROUND(100.0 * SUM(monto_pagado) / SUM(monto_facturado), 2)
-             FROM facturas""",
+             FROM facturas
+             WHERE date(fecha) >= :desde AND date(fecha) < :hasta""",
     "F2": """SELECT ROUND(100.0 * SUM(CASE WHEN estado = 'Atrasada' THEN monto_facturado ELSE 0 END)
                           / SUM(monto_facturado), 2)
-             FROM facturas""",
+             FROM facturas
+             WHERE date(fecha) >= :desde AND date(fecha) < :hasta""",
     "C1": """SELECT ROUND(100.0 * SUM(CASE WHEN estado = 'Cerrado' THEN 1 ELSE 0 END)
                           / COUNT(*), 2)
-             FROM reclamos""",
+             FROM reclamos
+             WHERE date(fecha_registro) >= :desde AND date(fecha_registro) < :hasta""",
     "C2": """SELECT ROUND(AVG(julianday(fecha_resolucion) - julianday(fecha_registro)), 2)
              FROM reclamos
              WHERE fecha_resolucion IS NOT NULL
-               AND julianday(fecha_resolucion) >= julianday(fecha_registro)""",
-    "P1": """SELECT ROUND((SELECT SUM(duracion_minutos * clientes_afectados) FROM incidentes) / 60.0
-                          / (SELECT SUM(usuarios_conectados) FROM empresas), 3)""",
-    "P2": """SELECT ROUND(1.0 * (SELECT SUM(clientes_afectados) FROM incidentes)
-                          / (SELECT SUM(usuarios_conectados) FROM empresas), 3)""",
+               AND julianday(fecha_resolucion) >= julianday(fecha_registro)
+               AND date(fecha_resolucion) >= :desde AND date(fecha_resolucion) < :hasta""",
+    "P1": """SELECT ROUND(COALESCE(SUM(duracion_minutos * clientes_afectados), 0) / 60.0
+                          / (SELECT SUM(usuarios_conectados) FROM empresas), 3)
+             FROM incidentes
+             WHERE date(fecha_inicio) >= :desde AND date(fecha_inicio) < :hasta""",
+    "P2": """SELECT ROUND(COALESCE(SUM(clientes_afectados), 0) * 1.0
+                          / (SELECT SUM(usuarios_conectados) FROM empresas), 3)
+             FROM incidentes
+             WHERE date(fecha_inicio) >= :desde AND date(fecha_inicio) < :hasta""",
     "P3": """SELECT ROUND(100.0 * SUM(CASE WHEN severidad = 'Crítica' THEN 1 ELSE 0 END)
                           / COUNT(*), 2)
-             FROM incidentes""",
-    "P4": """SELECT ROUND(100.0 * SUM(CASE WHEN julianday('now') - julianday(fecha_calibracion)
-                                           <= 30.44 * :meses THEN 1 ELSE 0 END) / COUNT(*), 2)
-             FROM medidores""",
+             FROM incidentes
+             WHERE date(fecha_inicio) >= :desde AND date(fecha_inicio) < :hasta""",
+    "P4": """SELECT ROUND(100.0 * SUM(CASE WHEN julianday(:ref) - julianday(fecha_calibracion)
+                                           <= :dias_cal THEN 1 ELSE 0 END) / COUNT(*), 2)
+             FROM medidores
+             WHERE date(fecha_instalacion) <= :ref""",
     "A1": """SELECT ROUND(1.0 * SUM(usuarios_conectados) / SUM(personal_total), 1)
              FROM empresas""",
-    "A2": """SELECT ROUND(AVG(julianday('now') - julianday(fecha_ingreso)) / 365.25, 2)
-             FROM empleados WHERE estado = 'Activo'""",
+    "A2": """SELECT ROUND(AVG(julianday(:ref) - julianday(fecha_ingreso)) / 365.25, 2)
+             FROM empleados
+             WHERE estado = 'Activo' AND date(fecha_ingreso) <= :ref""",
 }
 
 # id, perspectiva, objetivo estratégico, indicador, unidad, sentido, fuente
@@ -144,7 +162,7 @@ RELACIONES = [("A1", "P1"), ("A2", "P4"), ("A1", "P3"),
 def evaluar(valor, meta, sentido):
     """Ratio de cumplimiento y semáforo."""
     if valor is None or pd.isna(valor):
-        return 0.0, "rojo"
+        return 0.0, "sin_dato"
     if sentido == "max":
         ratio = (valor / meta) if meta else 0.0
     else:
@@ -153,26 +171,81 @@ def evaluar(valor, meta, sentido):
     return round(ratio * 100, 1), estado
 
 
-COLOR_ESTADO = {"verde": VERDE, "ambar": AMBAR, "rojo": ROJO}
-TXT_ESTADO = {"verde": "● En meta", "ambar": "◐ En riesgo", "rojo": "○ Fuera de meta"}
+COLOR_ESTADO = {"verde": VERDE, "ambar": AMBAR, "rojo": ROJO, "sin_dato": MUTE}
+TXT_ESTADO = {"verde": "● En meta", "ambar": "◐ En riesgo", "rojo": "○ Fuera de meta",
+              "sin_dato": "· Sin datos en el periodo"}
+
+
+def con_alpha(color_hex, alpha):
+    """'#rrggbb' -> 'rgba(r,g,b,alpha)'. Plotly < 7 no acepta hex de 8 dígitos (#rrggbbaa)."""
+    h = color_hex.lstrip("#")
+    return f"rgba({int(h[0:2], 16)},{int(h[2:4], 16)},{int(h[4:6], 16)},{alpha})"
+
+
+def meta_efectiva(iid, meta, meses):
+    """SAIDI/SAIFI: la meta es mensual y se escala por los meses de la ventana."""
+    return meta * meses if iid in PRORRATEA else meta
 
 
 @st.cache_data(ttl=30)
-def calcular(metas: dict) -> pd.DataFrame:
+def calcular(metas: dict, desde: str, hasta: str, ref: str, meses: int) -> pd.DataFrame:
+    """Evalúa los 10 indicadores sobre la ventana [desde, hasta) y a la fecha de referencia `ref`."""
+    par = dict(desde=desde, hasta=hasta, ref=ref, dias_cal=30.44 * MESES_CALIBRACION)
     filas = []
     for iid, persp, objetivo, kpi, unidad, sentido, fuente in INDICADORES:
-        if iid == "P4":
-            df = q(SQL["P4"].replace(":meses", str(MESES_CALIBRACION)))
-            valor = float(df.iloc[0, 0]) if not df.empty and pd.notna(df.iloc[0, 0]) else 0.0
-        else:
-            valor = escalar(SQL[iid], defecto=float("nan"))
-        meta = metas[iid]
+        valor = escalar(SQL[iid], defecto=float("nan"), params=par)
+        meta = meta_efectiva(iid, metas[iid], meses)
         ratio, estado = evaluar(valor, meta, sentido)
         filas.append(dict(id=iid, perspectiva=PERSPECTIVAS[persp]["nombre"], persp=persp,
                           color=PERSPECTIVAS[persp]["color"], objetivo=objetivo, kpi=kpi,
                           unidad=unidad, sentido=sentido, valor=valor, meta=meta,
                           cumplimiento=ratio, estado=estado, fuente=fuente))
     return pd.DataFrame(filas)
+
+
+def prom_cumpl(df):
+    """Cumplimiento promedio (tope 100) de los indicadores con dato."""
+    v = df[df["estado"] != "sin_dato"]["cumplimiento"].clip(upper=100)
+    return "—" if v.empty else f"{v.mean():.0f} %"
+
+
+def delta_html(r):
+    """Variación frente al periodo anterior, verde si mejora y rojo si empeora."""
+    if pd.isna(r["valor"]) or pd.isna(r.get("previo", float("nan"))):
+        return ""
+    d = r["valor"] - r["previo"]
+    if abs(d) < 1e-9:
+        return f'<div class="sub">= sin cambio vs periodo anterior</div>'
+    mejora = (d > 0) == (r["sentido"] == "max")
+    return (f'<div class="sub" style="color:{VERDE if mejora else ROJO};font-weight:600">'
+            f'{"▲" if d > 0 else "▼"} {d:+.2f} vs periodo anterior</div>')
+
+
+# ---------------------------------------------------------------------------
+# PERIODO DE EVALUACIÓN
+# ---------------------------------------------------------------------------
+
+def primer_dia(ym):
+    return date(int(ym[:4]), int(ym[5:7]), 1)
+
+
+def sumar_meses(d, n):
+    m = d.month - 1 + n
+    return date(d.year + m // 12, m % 12 + 1, 1)
+
+
+@st.cache_data(ttl=30)
+def cobertura():
+    """Primer mes, último mes y último mes común a todas las tablas de eventos."""
+    tablas = {"facturas": "fecha", "reclamos": "fecha_registro", "incidentes": "fecha_inicio",
+              "consumos_energia": "fecha_lectura"}
+    a, b = [], []
+    for t, col in tablas.items():
+        df = q(f"SELECT substr(MIN({col}), 1, 7) AS a, substr(MAX({col}), 1, 7) AS b FROM {t}")
+        if not df.empty and df.iloc[0]["a"]:
+            a.append(df.iloc[0]["a"])
+            b.append(df.iloc[0]["b"])
+    return (min(a), max(b), min(b)) if a else None
 
 
 # ---------------------------------------------------------------------------
@@ -216,9 +289,46 @@ def _layout(fig, alto=300, leyenda=False):
 # ENCABEZADO Y METAS
 # ---------------------------------------------------------------------------
 
+cob = cobertura()
+if cob is None:
+    st.warning("La base no tiene eventos con fecha: no hay periodo que evaluar.", icon=":material/warning:")
+    st.stop()
+primero, ultimo, comun = cob
+meses_disp = []
+_d = primer_dia(primero)
+while _d <= primer_dia(ultimo):
+    meses_disp.append(_d.strftime("%Y-%m"))
+    _d = sumar_meses(_d, 1)
+
+with st.sidebar:
+    st.markdown("#### Periodo de evaluación")
+    modo = st.radio("Ventana", ["Histórico completo", "Un mes", "3 meses móviles"], index=0,
+                    help="Los indicadores se calculan solo con los eventos de la ventana. SAIDI y SAIFI "
+                         "comparan contra su meta mensual × los meses de la ventana.")
+    if modo == "Histórico completo":
+        n_meses = len(meses_disp)
+        desde, hasta = primer_dia(primero), sumar_meses(primer_dia(ultimo), 1)
+        previo = None
+    else:
+        n_meses = 1 if modo == "Un mes" else 3
+        opciones = meses_disp[::-1]
+        corte = st.selectbox("Mes de corte", opciones,
+                             index=opciones.index(comun) if comun in opciones else 0,
+                             help="Por defecto, el último mes con datos en todas las fuentes "
+                                  "(cada tabla termina en una fecha distinta).")
+        hasta = sumar_meses(primer_dia(corte), 1)
+        desde = sumar_meses(hasta, -n_meses)
+        previo = (sumar_meses(desde, -n_meses), desde)
+    # fecha de referencia de los indicadores "a una fecha" (P4, A2): fin de la ventana, nunca futura
+    REF = min(hasta - timedelta(days=1), HOY)
+    DESCRIPCION_PERIODO = (f"{desde.isoformat()} → {(hasta - timedelta(days=1)).isoformat()} "
+                           f"({n_meses} {'mes' if n_meses == 1 else 'meses'})")
+    st.caption(f"Ventana: {DESCRIPCION_PERIODO}. Fecha de referencia (P4, A2): {REF.isoformat()}.")
+
 st.title(":material/donut_large: Cuadro de Mando Integral · EDCEE")
 st.caption("Las cuatro perspectivas del CMI calculadas en vivo sobre la base relacional "
-           "del sector eléctrico. Cada indicador declara su fórmula SQL y sus tablas de origen.")
+           "del sector eléctrico. Cada indicador declara su fórmula SQL y sus tablas de origen. "
+           f"**Periodo: {DESCRIPCION_PERIODO}.**")
 
 if "metas_cmi" not in st.session_state:
     st.session_state.metas_cmi = dict(METAS_DEFECTO)
@@ -233,28 +343,36 @@ with st.sidebar:
     metas_actuales = {}
     for iid, _, _, kpi, unidad, sentido, _ in INDICADORES:
         metas_actuales[iid] = st.number_input(
-            f"{iid} · {kpi} ({unidad})",
+            f"{iid} · {kpi} ({unidad}{'/mes' if iid in PRORRATEA else ''})",
             value=float(st.session_state.metas_cmi[iid]),
-            min_value=0.0, step=0.5, format="%.2f",
+            min_value=0.0, step=0.05 if iid in PRORRATEA else 0.5, format="%.2f",
             help=("Meta mínima a alcanzar" if sentido == "max" else "Límite máximo admitido"),
             key=f"meta_{iid}_{v}")
     st.session_state.metas_cmi = metas_actuales
-    if st.button("Restablecer metas", use_container_width=True):
+    if st.button("Restablecer metas", width="stretch"):
         st.session_state.metas_cmi = dict(METAS_DEFECTO)
         st.session_state.metas_version += 1
         st.rerun()
 
-datos = calcular(dict(st.session_state.metas_cmi))
+metas_vig = dict(st.session_state.metas_cmi)
+datos = calcular(metas_vig, desde.isoformat(), hasta.isoformat(), REF.isoformat(), n_meses)
+if previo:
+    ant = calcular(metas_vig, previo[0].isoformat(), previo[1].isoformat(),
+                   (previo[1] - timedelta(days=1)).isoformat(), n_meses)
+    datos["previo"] = datos["id"].map(ant.set_index("id")["valor"])
+else:
+    datos["previo"] = float("nan")
 
 # --- indicadores globales ---------------------------------------------------
 verde = int((datos["estado"] == "verde").sum())
 ambar = int((datos["estado"] == "ambar").sum())
 rojo = int((datos["estado"] == "rojo").sum())
-global_cmi = float(datos["cumplimiento"].clip(upper=100).mean())
+con_dato = datos[datos["estado"] != "sin_dato"]
+global_cmi = float(con_dato["cumplimiento"].clip(upper=100).mean()) if not con_dato.empty else float("nan")
 
 c1, c2, c3, c4, c5 = st.columns(5)
-c1.metric("Cumplimiento global", f"{global_cmi:.1f} %")
-c2.metric("En meta", verde, f"de {len(datos)} indicadores", delta_color="off")
+c1.metric("Cumplimiento global", "—" if pd.isna(global_cmi) else f"{global_cmi:.1f} %")
+c2.metric("En meta", verde, f"de {len(con_dato)} con dato en el periodo", delta_color="off")
 c3.metric("En riesgo", ambar, "seguimiento", delta_color="off")
 c4.metric("Fuera de meta", rojo, "acción correctiva", delta_color="off")
 c5.metric("Usuarios conectados", f"{escalar('SELECT SUM(usuarios_conectados) FROM empresas'):,.0f}",
@@ -271,7 +389,7 @@ for clave, p in sorted(PERSPECTIVAS.items(), key=lambda kv: -kv[1]["nivel"]):
     st.markdown(
         f'<span class="etq" style="background:{p["color"]}">{p["nombre"]}</span>'
         f'&nbsp;&nbsp;<span class="sub">cumplimiento promedio '
-        f'{sub["cumplimiento"].clip(upper=100).mean():.0f} %</span>',
+        f'{prom_cumpl(sub)}</span>',
         unsafe_allow_html=True)
     cols = st.columns(len(sub))
     for col, (_, r) in zip(cols, sub.iterrows()):
@@ -279,6 +397,8 @@ for clave, p in sorted(PERSPECTIVAS.items(), key=lambda kv: -kv[1]["nivel"]):
         ancho = min(100.0, max(2.0, r["cumplimiento"]))
         valor = "sin dato" if pd.isna(r["valor"]) else f'{r["valor"]:,.2f}'.replace(",", " ")
         comparador = "≥" if r["sentido"] == "max" else "≤"
+        cumpl_txt = ("sin dato en el periodo" if r["estado"] == "sin_dato"
+                     else f'{r["cumplimiento"]:.0f} % de cumplimiento')
         with col:
             st.markdown(
                 f'<div class="tarjeta" style="border-top-color:{r["color"]}">'
@@ -287,7 +407,8 @@ for clave, p in sorted(PERSPECTIVAS.items(), key=lambda kv: -kv[1]["nivel"]):
                 f'<div class="kpi" style="color:{ce}">{valor}<small>{r["unidad"]}</small></div>'
                 f'<div class="sub">meta {comparador} {r["meta"]:g} {r["unidad"]}</div>'
                 f'<div class="rail"><i style="width:{ancho}%;background:{ce}"></i></div>'
-                f'<div class="sub"><b>{r["cumplimiento"]:.0f} %</b> de cumplimiento</div>'
+                f'<div class="sub"><b>{cumpl_txt}</b></div>'
+                f'{delta_html(r)}'
                 f'<div style="margin-top:.5rem"><span class="chip" '
                 f'style="color:{ce};background:{ce}1f">{TXT_ESTADO[r["estado"]]}</span></div>'
                 f'</div>', unsafe_allow_html=True)
@@ -318,7 +439,7 @@ shapes, anots = [], []
 for clave, p in PERSPECTIVAS.items():
     y = NIVEL_Y[p["nivel"]]
     shapes.append(dict(type="rect", x0=-0.02, x1=1.02, y0=y - 0.5, y1=y + 0.5,
-                       fillcolor=p["color"] + "12", line=dict(width=0), layer="below"))
+                       fillcolor=con_alpha(p["color"], 0.07), line=dict(width=0), layer="below"))
     anots.append(dict(x=-0.015, y=y + 0.40, xanchor="left", yanchor="middle", showarrow=False,
                       text=f"<b>{p['nombre'].upper()}</b>",
                       font=dict(size=10.5, color=p["color"])))
@@ -354,7 +475,9 @@ for _, r in datos.iterrows():
                       font=dict(size=9.5, color=TINTA), align="center"))
     anots.append(dict(x=x, y=y - ALTO_C / 2 + 0.06, xanchor="center", yanchor="middle",
                       showarrow=False,
-                      text=f"<span style='color:{ce}'><b>{r['cumplimiento']:.0f} %</b></span>",
+                      text=(f"<span style='color:{ce}'><b>"
+                          + ("sin dato" if r["estado"] == "sin_dato" else f"{r['cumplimiento']:.0f} %")
+                          + "</b></span>"),
                       font=dict(size=10)))
 
 fig = go.Figure()
@@ -370,13 +493,56 @@ fig.update_layout(shapes=shapes, annotations=anots, height=640,
                   paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
                   xaxis=dict(visible=False, range=[-0.03, 1.03], fixedrange=True),
                   yaxis=dict(visible=False, range=[-0.05, 4.05], fixedrange=True))
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.divider()
 
 # ---------------------------------------------------------------------------
 # TENDENCIAS
 # ---------------------------------------------------------------------------
+
+st.header(":material/timeline: Evolución mensual de los indicadores")
+st.caption("Cada indicador recalculado para cada mes (ventana de 1 mes) frente a su meta mensual. "
+           "Los meses sin eventos de la fuente quedan en blanco: no se confunden con un incumplimiento.")
+
+serie = []
+for ym in meses_disp:
+    d0 = primer_dia(ym)
+    h0 = sumar_meses(d0, 1)
+    s = calcular(metas_vig, d0.isoformat(), h0.isoformat(),
+                 min(h0 - timedelta(days=1), HOY).isoformat(), 1).copy()
+    s["mes"] = ym
+    serie.append(s)
+serie = pd.concat(serie)
+
+ev1, ev2 = st.columns([3, 2])
+with ev1:
+    kpi_ids = [x[0] for x in INDICADORES]
+    kpi_sel = st.selectbox("Indicador", kpi_ids, key="kpi_evolucion",
+                           format_func=lambda i: f"{i} · " + next(x[3] for x in INDICADORES if x[0] == i))
+    sk = serie[serie["id"] == kpi_sel]
+    unidad_k = sk["unidad"].iloc[0]
+    f = go.Figure()
+    f.add_trace(go.Scatter(x=sk["mes"], y=sk["valor"], name="Valor", mode="lines+markers",
+                           line=dict(color="#2a78d6", width=2.5), marker=dict(size=8),
+                           hovertemplate="%{x}<br>%{y:,.2f} " + unidad_k + "<extra></extra>"))
+    f.add_trace(go.Scatter(x=sk["mes"], y=sk["meta"], name="Meta (mensual)", mode="lines",
+                           line=dict(color=ROJO, width=1.5, dash="dash"),
+                           hovertemplate="meta %{y:,.2f}<extra></extra>"))
+    f.update_layout(yaxis_title=unidad_k)
+    st.plotly_chart(_layout(f, 300, True), width="stretch")
+with ev2:
+    st.markdown("**Cumplimiento por mes (%, tope 100)**")
+    z = serie.assign(cumpl=serie["cumplimiento"].clip(upper=100).where(serie["estado"] != "sin_dato"))
+    piv = z.pivot(index="id", columns="mes", values="cumpl").reindex(kpi_ids)
+    hm = go.Figure(go.Heatmap(z=piv.values, x=list(piv.columns), y=list(piv.index), zmin=0, zmax=100,
+                              colorscale=[[0, ROJO], [0.8, AMBAR], [0.95, VERDE], [1, VERDE]],
+                              hoverongaps=False, xgap=2, ygap=2, colorbar=dict(title="%"),
+                              hovertemplate="%{y} · %{x}<br>%{z:.0f} %<extra></extra>"))
+    hm.update_yaxes(autorange="reversed")
+    st.plotly_chart(_layout(hm, 330), width="stretch")
+
+st.divider()
 
 st.header(":material/trending_up: Tendencias de los inductores")
 
@@ -397,7 +563,7 @@ with t1:
                            marker=dict(color="#2a78d6", line=dict(color="#fcfcfb", width=2)),
                            hovertemplate="%{x}<br>Recaudado $ %{y:,.2f}<extra></extra>"))
         f.update_layout(barmode="overlay", bargap=0.35, yaxis_title="USD")
-        st.plotly_chart(_layout(f, 300, True), use_container_width=True)
+        st.plotly_chart(_layout(f, 300, True), width="stretch")
 
 with t2:
     st.markdown("**Incidentes por mes y severidad**")
@@ -415,7 +581,7 @@ with t2:
                                marker=dict(color=cols_sev[sev], line=dict(color="#fcfcfb", width=2)),
                                hovertemplate=f"%{{x}}<br>{sev}: %{{y}}<extra></extra>"))
         f.update_layout(barmode="stack", bargap=0.35, yaxis_title="Incidentes")
-        st.plotly_chart(_layout(f, 300, True), use_container_width=True)
+        st.plotly_chart(_layout(f, 300, True), width="stretch")
 
 t3, t4 = st.columns(2)
 
@@ -431,7 +597,7 @@ with t3:
                                              line=dict(color="#fcfcfb", width=2)),
                                  hovertemplate="%{x}<br>%{y:,.0f} kWh<extra></extra>"))
         f.update_layout(yaxis_title="kWh")
-        st.plotly_chart(_layout(f, 290), use_container_width=True)
+        st.plotly_chart(_layout(f, 290), width="stretch")
 
 with t4:
     st.markdown("**Reclamos por tipo y estado**")
@@ -447,7 +613,7 @@ with t4:
                                marker=dict(color=cols_est[est], line=dict(color="#fcfcfb", width=2)),
                                hovertemplate=f"%{{y}}<br>{est}: %{{x}}<extra></extra>"))
         f.update_layout(barmode="stack", bargap=0.4, xaxis_title="Reclamos")
-        st.plotly_chart(_layout(f, 290, True), use_container_width=True)
+        st.plotly_chart(_layout(f, 290, True), width="stretch")
 
 st.divider()
 
@@ -460,11 +626,11 @@ st.header(":material/table_chart: Tablero de control")
 tabla = datos[["id", "perspectiva", "objetivo", "kpi", "valor", "meta", "unidad",
                "cumplimiento", "estado", "fuente"]].copy()
 tabla["estado"] = tabla["estado"].map({"verde": "En meta", "ambar": "En riesgo",
-                                       "rojo": "Fuera de meta"})
+                                       "rojo": "Fuera de meta", "sin_dato": "Sin dato"})
 tabla.columns = ["ID", "Perspectiva", "Objetivo estratégico", "Indicador", "Valor", "Meta",
                  "Unidad", "Cumplimiento", "Estado", "Tablas de origen"]
 tope = float(max(100.0, tabla["Cumplimiento"].max()))
-st.dataframe(tabla, use_container_width=True, hide_index=True,
+st.dataframe(tabla, width="stretch", hide_index=True,
              column_config={
                  "Cumplimiento": st.column_config.ProgressColumn(
                      "Cumplimiento", format="%.0f %%", min_value=0, max_value=tope),
@@ -477,6 +643,9 @@ st.download_button("Descargar el tablero en CSV",
                    file_name=f"cmi_edcee_{HOY.isoformat()}.csv", mime="text/csv")
 
 with st.expander("Definición y fórmula de cada indicador", icon=":material/function:"):
+    st.caption("Parámetros: :desde y :hasta son la ventana [desde, hasta) sobre la fecha del evento; "
+               ":ref es la fecha de referencia (fin de la ventana, nunca futura); :dias_cal es el ciclo de "
+               "calibración en días.")
     for iid, persp, objetivo, kpi, unidad, sentido, fuente in INDICADORES:
         st.markdown(f"**{iid} · {kpi}** ({unidad}) — {objetivo}. "
                     f"Sentido: {'mayor es mejor' if sentido == 'max' else 'menor es mejor'}. "
@@ -494,6 +663,11 @@ st.caption("Un CMI sólo vale lo que valen sus datos. Estas verificaciones corre
            "que se abre la página.")
 
 hallazgos = []
+
+sin_d = [r["id"] for _, r in datos.iterrows() if r["estado"] == "sin_dato"]
+if sin_d:
+    hallazgos.append(("info", f"Sin eventos en la ventana elegida para: {', '.join(sin_d)}. Se muestran como "
+                              "«sin dato» y no cuentan en el cumplimiento global."))
 
 n_inv = escalar("""SELECT COUNT(*) FROM reclamos
                    WHERE fecha_resolucion IS NOT NULL
@@ -514,14 +688,14 @@ rango_f = q("SELECT MIN(fecha) a, MAX(fecha) b FROM facturas")
 if not rango_c.empty and not rango_f.empty:
     hallazgos.append(("info", f"Cobertura temporal: consumos {rango_c.iloc[0]['a']} → "
                               f"{rango_c.iloc[0]['b']}; facturas {rango_f.iloc[0]['a']} → "
-                              f"{rango_f.iloc[0]['b']}. Los indicadores son acumulados de todo "
-                              "el periodo disponible, no de un año calendario."))
+                              f"{rango_f.iloc[0]['b']}. Cada tabla termina en una fecha distinta; el mes de corte por defecto es el último con datos de todas las fuentes. "
+                              "Ventana activa: " + DESCRIPCION_PERIODO + "."))
 
 venc = escalar(f"""SELECT COUNT(*) FROM medidores
-                   WHERE julianday('now') - julianday(fecha_calibracion) > 30.44 * {MESES_CALIBRACION}""")
+                   WHERE julianday('{REF.isoformat()}') - julianday(fecha_calibracion) > 30.44 * {MESES_CALIBRACION}""")
 if venc:
     hallazgos.append(("warning", f"{venc:.0f} medidor(es) superan el ciclo de calibración de "
-                                 f"{MESES_CALIBRACION} meses. Es la causa del estado de P4."))
+                                 f"{MESES_CALIBRACION} meses al {REF.isoformat()}. Es la causa del estado de P4."))
 
 sin_pago = escalar("""SELECT COUNT(*) FROM facturas f
                       WHERE f.estado = 'Pagada'

@@ -1,22 +1,25 @@
 -- ============================================================================
--- DDL - CREACIÓN DE TABLAS CON RELACIONES
+-- DDL EDCEE (SQLite). Generado desde crear_tablas.py; no editar a mano.
+-- Ejecutar con: sqlite3 edcee.db < modelo_relacional_edcee.sql
 -- ============================================================================
 
--- Tabla: EMPRESAS
-CREATE TABLE empresas (
-    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+-- SQLite no aplica las claves foraneas salvo que se active en cada conexion
+PRAGMA foreign_keys = ON;
+
+-- ----------------------------- TABLAS -----------------------------------
+CREATE TABLE IF NOT EXISTS empresas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     nombre VARCHAR(100) UNIQUE NOT NULL,
     ubicacion VARCHAR(100),
     fecha_fundacion DATE,
     personal_total INTEGER,
     usuarios_conectados INTEGER,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Tabla: CLIENTES
-CREATE TABLE clientes (
-    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS clientes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     empresa_id INTEGER NOT NULL,
     nombre VARCHAR(150) NOT NULL,
     tipo VARCHAR(50),
@@ -25,14 +28,11 @@ CREATE TABLE clientes (
     estado VARCHAR(50),
     fecha_registro DATE,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT,
-    INDEX idx_empresa (empresa_id),
-    INDEX idx_estado (estado)
+    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT
 );
 
--- Tabla: FACTURAS
-CREATE TABLE facturas (
-    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS facturas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     cliente_id INTEGER NOT NULL,
     empresa_id INTEGER NOT NULL,
     fecha DATE NOT NULL,
@@ -43,15 +43,11 @@ CREATE TABLE facturas (
     concepto_pago VARCHAR(200),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE,
-    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT,
-    INDEX idx_cliente (cliente_id),
-    INDEX idx_empresa (empresa_id),
-    INDEX idx_fecha (fecha)
+    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT
 );
 
--- Tabla: PAGOS
-CREATE TABLE pagos (
-    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS pagos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     factura_id INTEGER NOT NULL,
     cliente_id INTEGER NOT NULL,
     fecha_pago DATE NOT NULL,
@@ -60,14 +56,11 @@ CREATE TABLE pagos (
     numero_comprobante VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (factura_id) REFERENCES facturas(id) ON DELETE CASCADE,
-    FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE,
-    INDEX idx_factura (factura_id),
-    INDEX idx_cliente (cliente_id)
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE
 );
 
--- Tabla: CONSUMOS_ENERGIA
-CREATE TABLE consumos_energia (
-    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS consumos_energia (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     cliente_id INTEGER NOT NULL,
     empresa_id INTEGER NOT NULL,
     fecha_lectura DATE NOT NULL,
@@ -77,14 +70,11 @@ CREATE TABLE consumos_energia (
     energia_reactiva DECIMAL(10,2),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE,
-    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT,
-    INDEX idx_cliente (cliente_id),
-    INDEX idx_fecha (fecha_lectura)
+    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT
 );
 
--- Tabla: INCIDENTES
-CREATE TABLE incidentes (
-    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS incidentes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     empresa_id INTEGER NOT NULL,
     tipo VARCHAR(100),
     descripcion TEXT,
@@ -94,14 +84,11 @@ CREATE TABLE incidentes (
     clientes_afectados INTEGER,
     severidad VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT,
-    INDEX idx_empresa (empresa_id),
-    INDEX idx_severidad (severidad)
+    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT
 );
 
--- Tabla: RECLAMOS
-CREATE TABLE reclamos (
-    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS reclamos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     cliente_id INTEGER NOT NULL,
     empresa_id INTEGER NOT NULL,
     tipo VARCHAR(100),
@@ -112,14 +99,11 @@ CREATE TABLE reclamos (
     resolucion TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE,
-    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT,
-    INDEX idx_cliente (cliente_id),
-    INDEX idx_estado (estado)
+    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT
 );
 
--- Tabla: EMPLEADOS
-CREATE TABLE empleados (
-    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS empleados (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     empresa_id INTEGER NOT NULL,
     nombre VARCHAR(150) NOT NULL,
     puesto VARCHAR(100),
@@ -128,14 +112,11 @@ CREATE TABLE empleados (
     fecha_ingreso DATE,
     estado VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT,
-    INDEX idx_empresa (empresa_id),
-    INDEX idx_departamento (departamento)
+    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT
 );
 
--- Tabla: MEDIDORES
-CREATE TABLE medidores (
-    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS medidores (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     cliente_id INTEGER NOT NULL,
     numero_serie VARCHAR(50) UNIQUE NOT NULL,
     tipo_medidor VARCHAR(50),
@@ -145,14 +126,11 @@ CREATE TABLE medidores (
     fecha_calibracion DATE,
     estado VARCHAR(50),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE,
-    INDEX idx_cliente (cliente_id),
-    INDEX idx_numero_serie (numero_serie)
+    FOREIGN KEY (cliente_id) REFERENCES clientes(id) ON DELETE CASCADE
 );
 
--- Tabla: TASAS_TARIFARIAS
-CREATE TABLE tasas_tarifarias (
-    id INTEGER PRIMARY KEY AUTO_INCREMENT,
+CREATE TABLE IF NOT EXISTS tasas_tarifarias (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     empresa_id INTEGER NOT NULL,
     tipo_cliente VARCHAR(50),
     tarifa_basica DECIMAL(6,4),
@@ -161,28 +139,47 @@ CREATE TABLE tasas_tarifarias (
     fecha_vigencia DATE,
     observaciones TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT,
-    INDEX idx_empresa (empresa_id)
+    FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE RESTRICT
 );
 
--- ============================================================================
--- VISTAS ÚTILES
--- ============================================================================
+-- ----------------------------- INDICES ----------------------------------
+CREATE INDEX IF NOT EXISTS idx_clientes_empresa ON clientes(empresa_id);
+CREATE INDEX IF NOT EXISTS idx_clientes_estado ON clientes(estado);
+CREATE INDEX IF NOT EXISTS idx_facturas_cliente ON facturas(cliente_id);
+CREATE INDEX IF NOT EXISTS idx_facturas_empresa ON facturas(empresa_id);
+CREATE INDEX IF NOT EXISTS idx_facturas_fecha ON facturas(fecha);
+CREATE INDEX IF NOT EXISTS idx_facturas_estado ON facturas(estado);
+CREATE INDEX IF NOT EXISTS idx_pagos_factura ON pagos(factura_id);
+CREATE INDEX IF NOT EXISTS idx_pagos_cliente ON pagos(cliente_id);
+CREATE INDEX IF NOT EXISTS idx_consumos_cliente ON consumos_energia(cliente_id);
+CREATE INDEX IF NOT EXISTS idx_consumos_fecha ON consumos_energia(fecha_lectura);
+CREATE INDEX IF NOT EXISTS idx_incidentes_empresa ON incidentes(empresa_id);
+CREATE INDEX IF NOT EXISTS idx_incidentes_severidad ON incidentes(severidad);
+CREATE INDEX IF NOT EXISTS idx_incidentes_fecha ON incidentes(fecha_inicio);
+CREATE INDEX IF NOT EXISTS idx_reclamos_cliente ON reclamos(cliente_id);
+CREATE INDEX IF NOT EXISTS idx_reclamos_estado ON reclamos(estado);
+CREATE INDEX IF NOT EXISTS idx_reclamos_fecha ON reclamos(fecha_registro);
+CREATE INDEX IF NOT EXISTS idx_empleados_empresa ON empleados(empresa_id);
+CREATE INDEX IF NOT EXISTS idx_empleados_departamento ON empleados(departamento);
+CREATE INDEX IF NOT EXISTS idx_medidores_cliente ON medidores(cliente_id);
+CREATE INDEX IF NOT EXISTS idx_medidores_serie ON medidores(numero_serie);
+CREATE INDEX IF NOT EXISTS idx_tasas_empresa ON tasas_tarifarias(empresa_id);
 
-CREATE VIEW vw_facturacion_resumen AS
-SELECT 
+-- ----------------------------- VISTAS -----------------------------------
+CREATE VIEW IF NOT EXISTS vw_facturacion_resumen AS
+SELECT
     e.nombre as empresa,
     COUNT(f.id) as total_facturas,
     SUM(f.monto_facturado) as total_facturado,
     SUM(f.monto_pagado) as total_pagado,
     SUM(f.monto_facturado - f.monto_pagado) as cartera_vencida,
-    ROUND(SUM(f.monto_pagado) / SUM(f.monto_facturado) * 100, 2) as tasa_cobro
+    ROUND(CAST(SUM(f.monto_pagado) AS FLOAT) / CAST(SUM(f.monto_facturado) AS FLOAT) * 100, 2) as tasa_cobro
 FROM empresas e
 LEFT JOIN facturas f ON e.id = f.empresa_id
 GROUP BY e.id, e.nombre;
 
-CREATE VIEW vw_clientes_activos AS
-SELECT 
+CREATE VIEW IF NOT EXISTS vw_clientes_activos AS
+SELECT
     e.nombre as empresa,
     COUNT(c.id) as total_clientes,
     COUNT(CASE WHEN c.estado = 'Activo' THEN 1 END) as clientes_activos,
@@ -191,12 +188,26 @@ FROM empresas e
 LEFT JOIN clientes c ON e.id = c.empresa_id
 GROUP BY e.id, e.nombre;
 
--- ============================================================================
--- ÍNDICES PARA OPTIMIZACIÓN
--- ============================================================================
+CREATE VIEW IF NOT EXISTS vw_consumo_energetico AS
+SELECT
+    e.nombre as empresa,
+    c.nombre as cliente,
+    ce.fecha_lectura,
+    ce.kwh_consumidos,
+    ce.demanda_maxima_kw,
+    ce.kwh_consumidos * ce.tarifa_unitaria as costo_estimado
+FROM consumos_energia ce
+JOIN clientes c ON ce.cliente_id = c.id
+JOIN empresas e ON ce.empresa_id = e.id
+ORDER BY ce.fecha_lectura DESC;
 
-CREATE INDEX idx_facturas_estado ON facturas(estado);
-CREATE INDEX idx_clientes_tipo ON clientes(tipo);
-CREATE INDEX idx_consumos_kwh ON consumos_energia(kwh_consumidos);
-CREATE INDEX idx_incidentes_fecha ON incidentes(fecha_inicio);
-CREATE INDEX idx_reclamos_fecha ON reclamos(fecha_registro);
+CREATE VIEW IF NOT EXISTS vw_incidentes_por_severidad AS
+SELECT
+    e.nombre as empresa,
+    i.severidad,
+    COUNT(i.id) as cantidad_incidentes,
+    AVG(i.duracion_minutos) as duracion_promedio_min,
+    SUM(i.clientes_afectados) as clientes_totales_afectados
+FROM incidentes i
+JOIN empresas e ON i.empresa_id = e.id
+GROUP BY e.id, e.nombre, i.severidad;

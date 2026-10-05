@@ -6,6 +6,7 @@
 
 import sqlite3
 import sys
+import textwrap
 from datetime import datetime
 
 # ============================================================================
@@ -451,6 +452,36 @@ def obtener_estadisticas(conn):
 # FUNCIÓN PRINCIPAL
 # ============================================================================
 
+def ddl_sqlite():
+    """Script DDL completo (SQLite) construido desde TABLAS_SQL, INDICES_SQL y VISTAS_SQL.
+
+    Es la unica fuente del esquema: lo usan la pagina Modelo relacional (descarga) y
+    modelo_relacional_edcee.sql (se regenera con `python crear_tablas.py --ddl`).
+    """
+    def limpio(sql):
+        lineas = sql.strip().splitlines()
+        cuerpo = textwrap.dedent("\n".join(lineas[1:])).splitlines()
+        return "\n".join([lineas[0].rstrip()] + [l.rstrip() for l in cuerpo])
+
+    partes = [
+        "-- ============================================================================",
+        "-- DDL EDCEE (SQLite). Generado desde crear_tablas.py; no editar a mano.",
+        "-- Ejecutar con: sqlite3 edcee.db < modelo_relacional_edcee.sql",
+        "-- ============================================================================",
+        "",
+        "-- SQLite no aplica las claves foraneas salvo que se active en cada conexion",
+        "PRAGMA foreign_keys = ON;",
+        "",
+        "-- ----------------------------- TABLAS -----------------------------------",
+    ]
+    partes += [limpio(s) + ";\n" for s in TABLAS_SQL]
+    partes += ["-- ----------------------------- INDICES ----------------------------------"]
+    partes += [limpio(s) + ";" for s in INDICES_SQL]
+    partes += ["", "-- ----------------------------- VISTAS -----------------------------------"]
+    partes += [limpio(s) + ";\n" for s in VISTAS_SQL]
+    return "\n".join(partes).rstrip() + "\n"
+
+
 def main():
     """Función principal"""
     print("\n")
@@ -496,4 +527,9 @@ def main():
     conn.close()
 
 if __name__ == "__main__":
-    main()
+    if "--ddl" in sys.argv:
+        with open("modelo_relacional_edcee.sql", "w", encoding="utf-8", newline="\n") as f:
+            f.write(ddl_sqlite())
+        print("modelo_relacional_edcee.sql regenerado desde TABLAS_SQL/INDICES_SQL/VISTAS_SQL")
+    else:
+        main()

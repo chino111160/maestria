@@ -74,3 +74,6 @@ tesis/**/*.synctex.gz
 M7_Modelado e identificacion/Practicas/Cableado EPC*myDAQ*
 M8_Informatica Industrial/Taller_2_entrega/FUXA.html
 M8_Informatica Industrial/Taller_2_entrega/FUXA_files/
+
+# Varios/msig tiene su propio repositorio (github.com/chino111160/edcee): no se versiona aqui
+Varios/msig/

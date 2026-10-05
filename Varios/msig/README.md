@@ -87,7 +87,10 @@ Presenta el esquema de la base de datos con:
 - `gestion_bd.py`: módulo para registrar y consultar información.
 - `explorador_bd.py`: interfaz para explorar tablas y ejecutar SQL.
 - `modelo_relacional.py`: presentación del modelo relacional y su estructura.
-- `crear_tablas.py`: script para crear las tablas de la base de datos.
+- `crear_tablas.py`: script para crear las tablas de la base de datos. Es la **única fuente del esquema**: `ddl_sqlite()` genera el DDL que muestra y descarga `modelo_relacional.py`.
+- `modelo_relacional_edcee.sql`: DDL en dialecto SQLite, generado con `python crear_tablas.py --ddl` (no editar a mano; equivale exactamente al esquema de `edcee.db`).
+- `cmi_edcee.py`: cuadro de mando integral. Los indicadores se evalúan sobre una **ventana de tiempo** elegible (histórico completo, un mes o 3 meses móviles, con mes de corte), muestran la variación frente al periodo anterior y marcan «sin dato» los periodos sin eventos. P4 y A2 se calculan a la fecha de fin de la ventana; las metas de SAIDI/SAIFI son mensuales y se escalan por los meses de la ventana.
+- `live/`: versión del CMI en tiempo real con MQTT + TimescaleDB (ver `live/README.md`).
 - `poblar_relaciones.py`: script para insertar datos de ejemplo relacionados.
 - `verificar_bd.py`: utilidad para revisar tablas, vistas e índices.
 - `edcee.db`: base de datos SQLite persistente.
@@ -103,16 +106,19 @@ Presenta el esquema de la base de datos con:
 ## Requisitos
 
 Asegúrate de tener instalado:
-- Python 3.9 o superior
+- Python 3.11 o superior (pandas 3 lo exige; probado con 3.12)
 - pip
 
 ## Instalación
 
-Instala las dependencias necesarias con:
+Crea el entorno virtual e instala las dependencias fijadas en `requirements.txt`:
 
-```bash
-pip install streamlit pandas plotly
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
+
+> El `.venv` no se versiona. Si al abrir el proyecto falla con «did not find executable at…», es que el intérprete base con el que se creó ya no existe: bórralo y créalo de nuevo con los comandos anteriores.
 
 ## Ejecución
 
