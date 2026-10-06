@@ -680,3 +680,7 @@ Actualizados: [[practica-2-shield-arduino-tps562201]] (estado, anchos medidos, e
 ## [2026-10-06] lint | Práctica 2: restos de guardado de Altium movidos a reciclaje
 
 A pedido del usuario, con Altium ya cerrado, se movieron de `M6_Diseno electronico y sistemas embebidos/Practicas/practica_2/entrega/` a `reciclaje/` (misma ruta relativa, nada borrado) `Practica_2.$$$` (temporal del guardado fallido de las 5:08) y `Practica_21.PcbDoc` (copia que Altium encadenó al renombrar). Se comprobó el md5 de ambos tras el movimiento y se registraron en `reciclaje/_manifiesto.tsv` (categoría «Práctica 2: restos de guardado de Altium», estado «en reciclaje»); `restaurar.py --listar` los muestra y ahora hay 70 elementos registrados, 37 de ellos en la carpeta. `reciclaje/` está en `.gitignore`, así que no hay nada que versionar de ese movimiento. Siguen sin versionar `entrega/Practica_2_pistas_anchas.PcbDoc` (variante intermedia, superada por `Practica_2_Final.PcbDoc`) y las vistas previas `practica_3/__Previews/`.
+
+## [2026-10-06] lint | Práctica 2: variante intermedia movida a reciclaje
+
+A pedido del usuario se movió `practica_2/entrega/Practica_2_pistas_anchas.PcbDoc` (variante del 5-oct con pistas anchas pero J1/J2 todavía en su posición anterior, sin versionar) a `reciclaje/` con su misma ruta relativa y se registró en `_manifiesto.tsv` (md5 verificado). Es la última pieza sin versionar de la Práctica 2: la placa vigente es `Practica_2_Final.PcbDoc`, ya en git. Hay ahora 71 elementos registrados, 38 en la carpeta.
