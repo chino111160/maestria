@@ -3,8 +3,8 @@ tipo: concepto
 modulo: [M7]
 tags: [validacion, residuos, fit, whiteness-test]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
-fuentes: 1
+fecha_actualizacion: 2026-10-06
+fuentes: 2
 estado: activo
 ---
 
@@ -57,7 +57,20 @@ Los residuos `ε(t) = y(t) - ŷ(t|θ̂)` deben verse como ruido blanco si el mod
 3. Graficar `ρ̂(τ)` y `R̂_{εu}(τ)` para τ=1..20 con sus bandas de 95%. ¿Pasa las pruebas de blancura y correlación cruzada?
 4. Si no pasa, proponer y justificar un cambio estructural (¿mayor orden? ¿término `C(z)`? ¿otro retardo?) y mostrar que mejora el test de residuos.
 
-Esta tarea es la **continuación directa** del ítem 3 del Assignment no. 2 de `03_parametricModeling.pdf` (aplicar LS a `valve.txt`), que quedó abierto — ver [estudio/pendientes.md](../estudio/pendientes.md).
+Esta tarea es la **continuación directa** del ítem 3 del Assignment no. 2 de `03_parametricModeling.pdf` (aplicar LS a `valve.txt`), ya resuelto — ver [estudio/pendientes.md](../estudio/pendientes.md).
+
+## Resolución (2026-10-06): ARX de la válvula
+
+Hecha en `Practicas/Assignment validacion/` (`matlab/assignment_validacion.m`, `julia/assignment_validacion.jl` + `graficas_validacion.py`, informe `Informe_Validacion_ARX_Valvula.tex`/`.pdf`, IEEEtran, 3 págs.). División temporal 350/151 sobre `valveProp.csv` (3 columnas con encabezado; el enunciado dice `valve.txt`), ARX con constante, `na=nb=n`, retardo `d` elegido solo en estimación. Ljung-Box con `M=20` (crítico χ²₀.₉₅(20)=31.41) y banda ±0.160. MATLAB y Julia dan resultados idénticos.
+
+| Salida | n (d) | FIT est sim/pred | FIT val sim/pred | Q | fuera ρ | Q_xc | fuera xc |
+|---|---|---|---|---|---|---|---|
+| Posición x | 1 (1) | 78.4 / 96.5 | 65.2 / 95.1 | **308.0** | 9 | **94.5** | 11 |
+| Posición x | 2 (0) | 85.4 / 98.4 | 73.1 / 97.7 | 28.8 | 2 | 10.4 | 0 |
+| Flujo q | 1 (5) | 70.8 / 83.3 | 56.6 / 76.7 | 25.7 | 1 | 10.0 | 0 |
+| Flujo q | 2 (5) | 70.2 / 83.4 | 56.6 / 77.7 | 12.0 | 0 | 15.0 | 0 |
+
+Lecturas: (1) la brecha estimación→validación es de 12–14 puntos en simulación libre (acumula error, el rango de x en validación es menor —denominador del FIT— y los niveles de 5 V y 3 V solo aparecen en validación) pero mínima en predicción a un paso, sin señales de sobreajuste. (2) La posición con `n=1` falla ambas pruebas: residuos con autocorrelación positiva lenta y correlación con la entrada sistemática = dinámica entrada-salida mal especificada. Cambio propuesto: **subir a `n=2`** (no `C(z)`, que solo da color al ruido y no arregla la correlación con `u`); pasa ambas pruebas, y `n=3` no aporta más. (3) El flujo con `n=1` pasa la prueba global pero su primer rezago (−0.34) queda fuera de banda, típico de ruido de medición en el regresor `y_{k-1}` (sesgo de LS); no se pidió cambio. Con 151 muestras las pruebas tienen potencia limitada.
 
 ## Fuentes
 
