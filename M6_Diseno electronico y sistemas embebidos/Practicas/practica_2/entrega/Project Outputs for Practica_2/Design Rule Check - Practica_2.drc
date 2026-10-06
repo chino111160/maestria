@@ -1,7 +1,7 @@
 Protel Design System Design Rule Check
-PCB File : C:\Users\chino\Documents\Documents\maestria\M6_Diseno electronico y sistemas embebidos\Practicas\practica_2\entrega\Practica_2.PcbDoc
-Date     : 28/09/2026
-Time     : 01:31:34 p. m.
+PCB File : C:\Users\chino\Documents\maestria\M6_Diseno electronico y sistemas embebidos\Practicas\practica_2\entrega\Practica_2.PcbDoc
+Date     : 06/10/2026
+Time     : 04:46:07 a. m.
 
 Processing Rule : Clearance Constraint (Gap=10mil) (All),(All)
 Rule Violations :0
@@ -12,10 +12,10 @@ Rule Violations :0
 Processing Rule : Un-Routed Net Constraint ( (All) )
 Rule Violations :0
 
-Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Processing Rule : Slope - Falling Edge (Maximum = 0.000s) (All)
 Rule Violations :0
 
-Processing Rule : Width Constraint (Min=10mil) (Max=10mil) (Preferred=10mil) (All)
+Processing Rule : Width Constraint (Min=10mil) (Max=50mil) (Preferred=10mil) (All)
 Rule Violations :0
 
 Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
