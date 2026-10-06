@@ -651,3 +651,11 @@ Pendiente del usuario: exportar el informe a PDF, decidir si repite la Fig. 1 co
 
 Actualizado: [[practica-2-shield-arduino-tps562201]] (contorno corregido, técnica de edición del `.PcbDoc`, estado y limitaciones reales).
 
+
+## [2026-10-05] query | M6 Práctica 3: tres hojas de un esquemático jerárquico rehechas en Altium
+
+El usuario abrió `practica_3` sin enunciado y pidió «rehacer este esquemático en mi proyecto» a partir de tres PDF exportados de Altium (`Sch_Prac3-Part1/2/3.pdf`, hojas de un proyecto jerárquico de 5 hojas de referencia). Se recrearon como `Fuente_Sv_12v.SchDoc` (nombre elegido por el usuario; fuente con 7805/7812), `Amplificador.SchDoc` (dos canales con LM386N-1) y `Microcontrolador.SchDoc` (dsPIC30F4011 + DAC0808 + escalera R-2R + dos seguidores LM324, en A3 a pedido del usuario) dentro de `practica_3.PrjPcb`.
+
+Como Altium no se controla desde aquí, los `.SchDoc` se generaron escribiendo directamente el flujo `FileHeader` del contenedor OLE (registros `|RECORD=n|…`): se copiaron bloques de `practica_1/Sheet1.SchDoc` y se convirtieron los símbolos de `Miscellaneous Devices.IntLib` y `Miscellaneous Connectors.IntLib` (SchLib comprimido con zlib; pines binarios a texto; rotación y espejo aplicados a mano). El LM386, el LM324, el DAC0808 y el dsPIC se dibujaron como símbolos propios, sin huella. Se validó cada hoja con un script que reconstruye las redes y un render con matplotlib, y luego en Altium con el usuario: tres rondas de capturas detectaron y corrigieron una línea diagonal (vértices `X10+` de la resistencia sin desplazar), pines de potencia dibujados en naranja (tipo *Power* → *Passive*) y nombres de pin invisibles en el dsPIC (faltaba el bit `0x08`). Resultado: el proyecto compila con «Compile successful, no errors found»; solo quedan avisos (huellas de los símbolos propios, power-objects locales, redes sin fuente, etiqueta `DC1` fuera de rejilla, una línea sin conectar en el bus inferior).
+
+Creado: [[practica-3-fuente-amplificador-microcontrolador]]. Actualizados: [[m6-diseno-electronico-sistemas-embebidos]], `index.md` y `estudio/pendientes.md`. Pendiente del usuario: guardar el proyecto, mover la etiqueta `DC1` y confirmar con el profesor qué se entrega.

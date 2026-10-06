@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M6]
 tags: [electronica, pcb, altium, sistemas-embebidos]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-29
+fecha_actualizacion: 2026-10-05
 fuentes: 9
 estado: activo
 ---
@@ -21,6 +21,7 @@ Diseño de PCB y esquemáticos con Altium Designer, ejemplos jerárquicos, prác
 - [x] `ejemplos/` (2026-09-16) — serie propia de 8 ejemplos progresivos de Altium (01-02 armados en Altium, 03-08 con guía completa y capstone diseñado). Ver [[proyecto-serie-ejemplos-altium]].
 - [x] `practica_1/` (2026-09-16) — tarea real de clase: fuente dual regulada 5V/12V (7805+7812), en construcción en Altium. Ver [[practica-1-fuente-dual-7805-7812]].
 - [x] `practica_2/` (2026-09-29) — tarea real de clase: shield para Arduino Uno con regulador buck TPS562201 a 5V y banco de 2 LED de alta potencia a 12V, en construcción en Altium. Ver [[practica-2-shield-arduino-tps562201]].
+- [x] `practica_3/` (2026-10-05) — tarea real de clase sin enunciado: rehacer en Altium tres hojas de un esquemático jerárquico de referencia (fuente 5 V/12 V, amplificador de audio con LM386, circuito con dsPIC30F4011 + DAC0808); las tres compilan sin errores. Ver [[practica-3-fuente-amplificador-microcontrolador]].
 - [x] `DISEÑOELECTRÓNICOYSISTEMASEMBEBIDOS.pdf` (2026-09-16) — resultó ser un horario de profesores de 1 página (`formato_horario_profesores Juan Belesaca-signed.pdf`), sin contenido de curso; no genera página propia.
 
 ## Fuentes de referencia (no ingeridas en detalle — bajo valor relativo o material externo genérico)
@@ -41,7 +42,7 @@ Al revisar los archivos untracked `ejemplos/06-esquema-jerarquico/README6.md` y 
 
 ## Entidades relacionadas
 
-[[juan-diego-belesaca]], [[proyecto-serie-ejemplos-altium]], [[practica-1-fuente-dual-7805-7812]], [[practica-2-shield-arduino-tps562201]]
+[[juan-diego-belesaca]], [[proyecto-serie-ejemplos-altium]], [[practica-1-fuente-dual-7805-7812]], [[practica-2-shield-arduino-tps562201]], [[practica-3-fuente-amplificador-microcontrolador]]
 
 ## Conexión con tesis / enfoque IA+automatización
 
