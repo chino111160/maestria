@@ -694,3 +694,9 @@ Se estimó un ARX de primer orden para el flujo y la posición con dos variantes
 Julia se ejecutó solo con biblioteca estándar y los gráficos salieron de `graficas_assignment2.py` (patrón ya anotado por el bloqueo de Smart App Control). Archivos en `M7_Modelado e identificacion/Practicas/Assignment no. 2/`. Falta redactar el informe del assignment.
 
 Actualizado: [[conceptos/metodo-minimos-cuadrados]] (sección del ARX de la válvula), [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md), [estudio/pendientes.md](estudio/pendientes.md).
+
+## [2026-10-06] ingest | M7 — Assignment no. 2: informe IEEE en LaTeX (los tres ítems)
+
+A pedido del usuario se redactó `Practicas/Assignment no. 2/Informe_Assignment2_Estimacion_Parametrica.tex`/`.pdf` (IEEEtran, 4 páginas, compilado en dos pasadas, revisado visualmente): ítem 1 (AR(2) por Yule-Walker y error de síntesis), ítem 2 (aproximación polinomial de `tan`) e ítem 3 (ARX de la válvula), con las figuras de las carpetas de cada actividad copiadas a `img/`. Al preparar el informe se corrigió una lectura propia de la entrada anterior: el flujo no queda "mal identificado"; con el modelo que incluye término constante sus parámetros (ganancia 0.219, τ≈8.1 s, retardo 5) concuerdan con la identificación gráfica (0.226, 8.5 s, 4.6 s), y solo el modelo estricto falla (FIT −31 %). Se quitó del texto una conjetura sin comprobar sobre saturación de la posición.
+
+Actualizado: [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md), [estudio/pendientes.md](estudio/pendientes.md).
