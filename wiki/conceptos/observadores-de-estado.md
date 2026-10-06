@@ -3,7 +3,7 @@ tipo: concepto
 modulo: [M7]
 tags: [observadores, ackermann, pendulo-invertido]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-10-06
 fuentes: 1
 estado: activo
 ---
@@ -42,9 +42,13 @@ con `α(z)=(z-μ1)(z-μ2)...(z-μn)` el polinomio característico deseado para `
 
 Sistema discretizado (`T=0.1s`): `G=[1, 0.0952; 0, 0.9048]`, `H=[0.0048; 0.0952]`, `C=[1,0]`. Con polos deseados de Bessel normalizados para `Ts=1s` (`z=0.6486±j0.1546`): `Ke=[0.6076, 0.9544]`. Con polos *deadbeat* (`z=0,0`, convergencia en tiempo mínimo): `Ke=[1.9049, 8.5994]` — verificado numéricamente con `acker`.
 
-## Actividad de clase (pendiente)
+## Actividad de clase (resuelta 2026-10-06)
 
 Diseñar un sistema de control por asignación de polos con observador de estado para un motor DC con `T_s=50ms` y `H·Gp(z) = (26.29z⁻¹+31.58z⁻²)/(1-1.245z⁻¹+0.3448z⁻²)`. Ver [estudio/pendientes.md](../estudio/pendientes.md).
+
+Resolución en `Practicas/Class activity observadores/` (MATLAB y Julia idénticos; informe `Informe_Control_Polos_Observador.tex`/`.pdf`). La planta tiene polos reales 0.829 y 0.416, ganancia estática 579.9 y un **cero en z=−1.20** (fase no mínima discreta: no se cancela, la realimentación de estado solo mueve polos). Realización controlable `G=[0 1; −0.3448 1.245]`, `H=[0;1]`, `C=[31.58 26.29]`, rangos de controlabilidad y observabilidad 2. Ley `u=−K·x̃+N̄·r`. Especificaciones propias: controlador ζ=0.7, ts=0.4 s (polos `0.5293±0.2961j`), observador ζ=0.7, ts=0.15 s (`0.0551±0.2578j`) y variante deadbeat. Ganancias: `K=[0.02308, 0.18637]`, `Ke=[0.01898, 0.02036]ᵀ` (deadbeat `[0.02132, 0.02175]ᵀ`), `N̄=0.005344`; el principio de separación se verifica con los autovalores de `[G−HK, HK; 0, G−KeC]`.
+
+Resultados: con el estado real, sobreimpulso 4.5 % y ts 0.45 s; con observador arrancando con error, sobreimpulso 17.5 % — **no** es el cero de la planta sino el error de estimación inicial (la entrada arranca ~30 % más alta); el error de estimación se anula en 2 pasos (deadbeat) o en ~11 pasos (<1e-7, ζ=0.7). Con ruido de medición (σ=0.02, uniforme con LCG fijo) ambos observadores rinden casi igual: aquí el deadbeat no es notablemente más sensible, porque las ganancias de ambos son del mismo orden. Con ganancia de planta +20 % queda un error de régimen de 7.7 %: el prefiltro estático `N̄` no rechaza error de modelo, hace falta acción integral.
 
 ## Caso de estudio: péndulo invertido (cart-pole)
 
