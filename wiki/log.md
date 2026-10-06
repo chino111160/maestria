@@ -684,3 +684,13 @@ A pedido del usuario, con Altium ya cerrado, se movieron de `M6_Diseno electroni
 ## [2026-10-06] lint | Práctica 2: variante intermedia movida a reciclaje
 
 A pedido del usuario se movió `practica_2/entrega/Practica_2_pistas_anchas.PcbDoc` (variante del 5-oct con pistas anchas pero J1/J2 todavía en su posición anterior, sin versionar) a `reciclaje/` con su misma ruta relativa y se registró en `_manifiesto.tsv` (md5 verificado). Es la última pieza sin versionar de la Práctica 2: la placa vigente es `Practica_2_Final.PcbDoc`, ya en git. Hay ahora 71 elementos registrados, 38 en la carpeta.
+
+## [2026-10-06] ingest | M7 — Assignment no. 2, ítem 3: ARX por mínimos cuadrados sobre los datos de la válvula (MATLAB + Julia)
+
+Al retomar los pendientes se empezó por el único ítem abierto de M7 que desbloquea otros: el ítem 3 del Assignment no. 2 (`03_parametricModeling.pdf`, slide 55): aplicar LS a los datos de la válvula y reportar parámetros y síntesis para un escalón de 5 V y una senoidal de 2.5 V de amplitud, 5 V de offset y 0.1 Hz. El enunciado dice `valve.txt`; el archivo del vault es `valveProp` (el `.txt` tiene 4 columnas, el `.csv` de `valve_id_matlab/data/` las 3 con encabezado — se usó el `.csv`).
+
+Se estimó un ARX de primer orden para el flujo y la posición con dos variantes (A estricta con condiciones iniciales cero; B con constante y arranque desde el estacionario a 2 V), eligiendo el retardo por mínimo de `J`. Resultados idénticos en MATLAB y Julia en todos los dígitos impresos. En la posición, ganancia ≈0.99 rad/V y τ≈13–15 s, coherentes con la identificación gráfica (Miller) del proyecto de la válvula; en el flujo el modelo estricto da FIT −30.9 % y solo el B con constante llega a 67.4 %, porque la ganancia estática del flujo no pasa por el origen. La senoidal pedida llega a 7.5 V, fuera del rango medido (2–6 V): la síntesis es extrapolación.
+
+Julia se ejecutó solo con biblioteca estándar y los gráficos salieron de `graficas_assignment2.py` (patrón ya anotado por el bloqueo de Smart App Control). Archivos en `M7_Modelado e identificacion/Practicas/Assignment no. 2/`. Falta redactar el informe del assignment.
+
+Actualizado: [[conceptos/metodo-minimos-cuadrados]] (sección del ARX de la válvula), [modulos/m7-modelado-identificacion.md](modulos/m7-modelado-identificacion.md), [estudio/pendientes.md](estudio/pendientes.md).

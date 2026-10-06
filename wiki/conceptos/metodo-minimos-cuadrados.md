@@ -3,8 +3,8 @@ tipo: concepto
 modulo: [M7]
 tags: [minimos-cuadrados, estimacion-de-parametros]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-29
-fuentes: 3
+fecha_actualizacion: 2026-10-06
+fuentes: 4
 estado: activo
 ---
 
@@ -91,6 +91,19 @@ Es el puente directo hacia [[minimos-cuadrados-recursivos]] (RLS), que es exacta
 El ECM decae de forma prácticamente **geométrica** (casi lineal en escala log) al aumentar `n`, sin estancamiento — a diferencia de [[ecuaciones-yule-walker]] (sistema con ruido, donde más parámetros que el orden verdadero produce sobreajuste), aquí `y0` es determinística: cada término adicional solo reduce sesgo de aproximación, sin costo de varianza. La explicación de fondo es que `tan(x)` es analítica en el dominio evaluado (`x∈[0, 1.414]` rad, lejos de la asíntota en `π/2`) y admite serie de Taylor convergente — el polinomio LS actúa como un truncamiento reajustado de esa serie. El error se concentra sistemáticamente cerca de `u0≈1` (mayor curvatura local de `tan` ahí). Verificado de forma cruzada MATLAB/Julia: coeficientes `θ̂` y ECM idénticos hasta la precisión reportada, figuras coincidentes.
 
 Nota de entorno: en este equipo, Julia no puede compilar paquetes gráficos externos (`Plots.jl`) por una política de *Windows Smart App Control*; el script de Julia usa solo biblioteca estándar y exporta CSV, graficado aparte con un script en Python — el cálculo numérico (que es lo que se verifica) no se ve afectado.
+
+## Ejemplo: ARX sobre la válvula de control (Assignment no. 2, ítem 3)
+
+`Practicas/Assignment no. 2/` aplica la formulación ARX a `valveProp.csv` (`u`=voltaje, `q`=flujo, `x`=posición, `Ts=1 s`) con `y_k = a1·y_{k-1} + b1·u_{k-1-d} (+ c)`. Dos variantes: **A** (ARX estricto, condiciones iniciales cero) y **B** (con constante `c` que absorbe el offset de la válvula, arrancando del estacionario a 2 V). El retardo `d` se eligió por mínimo de `J` (`d=1` para `x`, `d=5` para `q`, aunque en `q` la curva de `J` es casi plana: 2.19–2.31).
+
+| Salida | Modelo | `a1` | `b1` | `c` | FIT sim. libre |
+|---|---|---|---|---|---|
+| Posición `x` (d=1) | A | 0.9291 | 0.0701 | – | 70.8 % |
+| Posición `x` (d=1) | B | 0.9352 | 0.0733 | −0.041 | 76.2 % |
+| Flujo `q` (d=5) | A | 0.9754 | 0.0145 | – | −30.9 % |
+| Flujo `q` (d=5) | B | 0.8839 | 0.0254 | 0.175 | 67.4 % |
+
+Lectura: en `x`, `Kdc = b1/(1−a1) ≈ 0.99 rad/V` y `τ ≈ −Ts/ln(a1) ≈ 13–15 s` coinciden con la identificación gráfica (Miller: 0.987 rad/V, 13.3 s). En `q` el modelo estricto falla porque la ganancia estática no pasa por el origen (el flujo solo varía entre ~2 y 2.8 l/min para 2–6 V): la constante `c` es indispensable. La senoidal pedida llega a 7.5 V, fuera del rango de los datos (2–6 V), así que esa síntesis es extrapolación. Verificado idéntico en MATLAB y Julia.
 
 ## Ejemplo: estimación de una resistencia (validación del error 1/N)
 
