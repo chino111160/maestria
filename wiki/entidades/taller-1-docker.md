@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [docker, compose, ot-lab, taller, entregable]
 fecha_creacion: 2026-09-23
-fecha_actualizacion: 2026-09-24
+fecha_actualizacion: 2026-10-07
 fuentes: 3
 estado: activo
 ---
@@ -89,6 +89,10 @@ Continuación natural del recorrido anterior: el propio cierre del PDF (lámina 
 **3. Wireshark**: instalado en Windows vía `winget` (Wireshark 4.6.8), pero **el instalador silencioso se saltó Npcap** (el driver de captura) — hubo que descargarlo aparte de `npcap.com` e instalarlo a mano (el intento de automatizarlo con `Start-Process -Verb RunAs` no funcionó, el UAC no se puede automatizar a ciegas). **Hallazgo de red real**: el tráfico a `localhost` en WSL2 no pasa por ninguna tarjeta de red capturable (ni siquiera por la interfaz de loopback especial de Npcap sin reiniciar el equipo) — Windows lo reenvía por un mecanismo interno invisible a nivel de paquete. Se resolvió capturando **dentro** de la red Docker con un contenedor `nicolaka/netshoot` + `tcpdump`, con dos intentos fallidos antes de dar con la técnica correcta: hace falta compartir la red de uno de los dos extremos de la conversación (`--network container:modbus-sim`), no solo estar en la misma red bridge — un capturador con su propia interfaz en la misma red bridge **no ve tráfico entre otros dos contenedores**. El `.pcap` resultante se abrió en el Wireshark recién instalado; con "Decode As → MBTCP" (necesario porque el puerto 5020 no es el 502 estándar) se vieron los 10 paquetes de la conversación completa (handshake TCP, petición/respuesta Modbus, cierre) ya decodificados con nombre.
 
 **4. Seguridad con Conpot**: `nmap -sV` desde un contenedor de la propia red `ot-lab` (usando los puertos **internos** de Conpot — 5020/8800/10201 — no los publicados al host, primer error real del ejercicio) encontró los puertos pero no identificó el servicio con certeza. El escaneo dejó conexiones Modbus/S7comm a medio terminar que **colgaron por completo el servicio HTTP** de Conpot (arquitectura de un solo hilo cooperativo) — recuperado con `docker compose restart conpot`, sin afectar los otros 8 servicios. El log de Conpot quedó como evidencia clara de la firma de un escaneo automatizado (HTTP/1.0 sin ningún header, frente al `curl` legítimo con `User-Agent` y HTTP/1.1).
+
+## Informe IEEE (7-oct-2026)
+
+La web del curso (`pbarbecho.com/docencia/informatica-industrial/`) ofrece, en la tarjeta de cada taller, un recuadro «Informe» con un PDF de máximo 15 MB. Se redactó el del Taller 1 en formato IEEE a dos columnas (`IEEEtran`, español, 3 páginas): `Taller1_entrega/Informe_Taller1_OT-Lab_IEEE.pdf`, con fuente LaTeX y figuras en `Taller1_entrega/informe_ieee/`. Cubre los cuatro bloques con las evidencias ya guardadas (Dockerfile y capas de la imagen, ping por nombre y por IP, retos A y B, `compose.yaml`, el hallazgo de `sleep` y el registro vacío, las 5 comprobaciones de ot-lab) y los dos defectos del repositorio comunicados al profesor. Todas las cifras se contrastaron con los archivos de `evidencias/`; se precisó el consumo mínimo de memoria de un nodo (772 KiB = 0,75 MiB) y que el contador de Trial Mode de 1:11:49 sale de la captura de Ignition. Las 4 referencias (Merkel, documentación de Docker, el repositorio de ot-lab y la especificación Modbus) están hechas de memoria y deben verificarse.
 
 ## Conexión con IA + automatización / tesis
 
