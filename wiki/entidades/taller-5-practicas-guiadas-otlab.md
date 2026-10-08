@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [docker, ot-lab, modbus, opc-ua, scada, ignition, wireshark, honeypot, mqtt, node-red, fuxa, taller]
 fecha_creacion: 2026-09-30
-fecha_actualizacion: 2026-10-02
+fecha_actualizacion: 2026-10-07
 fuentes: 1
 estado: activo
 ---
@@ -111,6 +111,15 @@ Hallazgos:
 - **OpenPLC ausente**: por seguir detenido desde el Bloque 1, no aparece; su sondeo de 100 ms (Práctica 4a) generaría ~600 peticiones por minuto, 10 veces el de Ignition.
 
 Dos incidentes de proceso: `tshark` no puede escribir en una carpeta montada tras soltar privilegios (se capturó en `/tmp` y se copió con `cp`), y la tabla de la ventana I/O Graphs de Wireshark resultó incómoda de editar (la ventana se cerró varias veces al intentar separar las tres series), por lo que la gráfica por cliente se generó con Python/matplotlib a partir de los mismos tiempos. Evidencia en `Taller_2_entrega/` (`COMPARATIVA_sondeo_resultado.md`, `capturas/sondeo_modbus_3_clientes.pcap` y `_grafica.png`).
+
+## Script de línea de comandos para leer o escribir un registro (07-oct-2026)
+
+[`Taller_2_entrega/evidencias/modbus_reg.py`](<../../M8_Informatica Industrial/Taller_2_entrega/evidencias/modbus_reg.py>) automatiza desde la terminal lo que en la Práctica 1a se hacía a mano en una consola de `pymodbus`: `python3 modbus_reg.py leer --dir 0 --cantidad 3` o `escribir --dir 1 --valor 999`, con `--tipo holding|input|coil|discrete`, `--host`, `--puerto` y `--unidad`. Valida antes de enviar (registro 0–65535, bobina 0/1, no escribir en tablas de solo lectura), relee tras escribir y devuelve código de salida 0/1/2. Compatible con `pymodbus` ≥ 3.10 (`device_id`) y anteriores (`slave`). Probado con un servidor de prueba (3.11.4) y contra `modbus-sim` real (3.15.0, lectura y escritura).
+
+**Hallazgos del uso real:**
+- **El estado de partida no era `[25, 72, 0]`.** `modbus/server.json` conserva la configuración del «reto de palabras» (`holdingRegister` `"1":260,"2":500,"3":800,"4":40,"5":0`), así que la lectura desde el offset 0 da `[260, 500, 800]` (el desfase de uno de siempre: claves desde 1, lectura desde 0). La instrucción de «restaurar» con `72` era errónea: el valor original de HR1 es **500** (el cambio vive solo en la memoria del simulador; el archivo no se tocó).
+- **Captura de una lectura del script** (9 s, `netshoot` en el espacio de red de `modbus-sim`): 10 paquetes en 0,86 ms desde `172.28.0.1` (la puerta de enlace del bridge, el mismo NAT de `nmap` y Conpot). Petición `0001 0000 0006 01 03 0000 0003` y respuesta `0001 0000 0009 01 03 06 0104 01f4 0320`. A diferencia de Ignition, FUXA y Node-RED, que mantienen su conexión, el script abre y cierra una TCP por ejecución (SYN … FIN) y su Transaction ID empieza en 1 (el de Ignition iba por ~1145). Quedó **sin capturar** la escritura; la predicción es FC 06 `0001 0000 0006 01 06 0001 01f4` con eco como respuesta.
+- `modbus-sim` aceptó escribir 999 en una consigna de humedad (99,9 %): el script solo valida el rango del tipo, y el protocolo no valida más.
 
 ## Entregable
 
