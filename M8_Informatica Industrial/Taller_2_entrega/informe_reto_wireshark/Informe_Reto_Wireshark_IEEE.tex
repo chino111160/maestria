@@ -1,0 +1,112 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+\def\UrlFont{\small\ttfamily}
+
+\begin{document}
+
+\title{Captura y análisis byte a byte de las funciones Modbus TCP sobre un laboratorio de tecnología operacional}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: M8 Informática Industrial --- Docente: Ph.D. Pablo Andrés Barbecho Bautista\\
+Octubre de 2026\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+Se capturan con Wireshark las nueve peticiones Modbus TCP que operan sobre dos tableros de un esclavo simulado (4 entradas y 5 salidas digitales, 4 medidas y 5 parámetros analógicos), ejecutadas en una sola sesión de Python. Para cada petición se identifican el código de función, el mensaje que transporta los datos, los bytes de la unidad de datos del protocolo (PDU) y el valor interpretado, y todo se contrasta con la salida del cliente. La sesión usó una única conexión TCP de 26 paquetes y 4,9~ms, y el identificador de transacción avanzó de 1 a 9. La última petición escribe más allá de los registros declarados y no provoca excepción, porque el simulador crea los registros no declarados; un servidor sin esa opción la rechaza con el código 0x90. Además se muestra que una captura debe estar activa antes del tráfico de interés, y que todo el contenido, incluidas las escrituras, viaja en claro y sin autenticación.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Modbus TCP, Wireshark, PDU, códigos de función, excepciones, seguridad en redes OT.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Modbus TCP encapsula en una conexión TCP el protocolo de petición y respuesta que nació para las redes seriales de los controladores programables~\cite{modbus_spec,modbus_tcp}. Es sencillo, pero esa sencillez tiene un costo: no hay autenticación ni cifrado, y el servidor ejecuta lo que se le pide. Verlo con bytes reales ayuda a entender qué viaja por la red y qué puede observar o alterar quien tenga acceso a ella.
+
+Este informe documenta el reto de captura completa del Taller 5 de Informática Industrial: repetir las peticiones de dos tableros con Wireshark~\cite{wireshark} abierto y completar, para cada una, el código de función (FC), el mensaje donde viajan los datos, los bytes de la PDU y el valor. Se responden además dos preguntas: cuántas conexiones TCP usó la sesión y cómo avanza el identificador de transacción.
+
+\section{Montaje y método}
+El esclavo es \code{modbus-sim} (\code{172.28.0.30:5020}) del laboratorio ot-lab, en contenedores Docker sobre Windows 11 y WSL~2. Sus dos tableros se declaran en \code{server.json}: entradas discretas \code{[1,0,0,1]}, bobinas \code{[1,0,0,0,0]}, registros de entrada \code{[235,480,612,1013]} y registros de retención \code{[260,500,800,40,0]}. Las claves del archivo empiezan en 1 y las lecturas se hacen desde la dirección 0, el desfase de uno habitual entre la numeración histórica de Modbus y las bibliotecas modernas. El programa del PLC virtual OpenPLC se mantuvo detenido, porque de lo contrario reescribiría las bobinas cada 100~ms.
+
+El cliente es un único guion de \code{pymodbus}~\cite{pymodbus} con las nueve peticiones sobre una misma conexión, con la unidad 1. El tráfico del anfitrión hacia \code{localhost} no se ve desde el Wireshark de Windows, de modo que la captura se hizo con \code{tshark} en un contenedor que comparte el espacio de red de \code{modbus-sim}, y el archivo se abrió después en Wireshark 4.6.9, con \emph{Decode As} \code{TCP 5020} $\rightarrow$ Modbus/TCP y el filtro \code{mbtcp \&\& ip.addr==172.28.0.1}. Un guion de \emph{shell} ejecuta, en este orden, el reinicio del simulador, la captura en segundo plano y las nueve peticiones, y espera a que la captura termine.
+
+Este orden importa. Los dos primeros intentos fallaron: el guion se ejecutó cuando la captura ya había terminado, y el archivo solo contenía el sondeo de Ignition, FUXA y Node-RED, que leen el mismo simulador. Una captura debe estar \emph{escuchando antes} del tráfico que se quiere ver. Se contó con Claude (Anthropic) como guía paso a paso y para verificar los bytes contra la captura con \code{tshark}; la lectura de cada paquete en Wireshark la hizo el autor.
+
+\section{Resultados}
+El Cuadro~\ref{tab:nueve} resume las nueve peticiones. Cada par ocupa los paquetes 36 a 55 de una captura de 140 paquetes, y los 18 mensajes Modbus se aíslan con el filtro anterior.
+
+\begin{table*}[t]
+\centering
+\caption{Las nueve peticiones: función, mensaje con datos, PDU y valor (bytes en hexadecimal).}
+\label{tab:nueve}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}r >{\raggedright\arraybackslash}p{4.3cm} r l >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.5cm} >{\raggedright\arraybackslash}p{3.2cm}@{}}
+\toprule
+N.º & Petición (\code{pymodbus}) & FC & Datos & PDU de la Query & PDU de la Response & Valor \\
+\midrule
+1 & \code{read\_discrete\_inputs(0,4)} & 02 & Response & \code{02 00 00 00 04} & \code{02 01 09} & \code{[1,0,0,1]} \\
+2 & \code{read\_coils(0,5)} & 01 & Response & \code{01 00 00 00 05} & \code{01 01 01} & \code{[1,0,0,0,0]} \\
+3 & \code{write\_coil(3,True)} & 05 & Query & \code{05 00 03 ff 00} & \code{05 00 03 ff 00} (eco) & bobina 3 = ON \\
+4 & \code{write\_coils(0,\allowbreak [F,T,T,F,T])} & 15 & Query & \code{0f 00 00 00 05 01 16} & \code{0f 00 00 00 05} & \code{[0,1,1,0,1]} \\
+5 & \code{read\_input\_registers(0,4)} & 04 & Response & \code{04 00 00 00 04} & \code{04 08 00eb 01e0 0264 03f5} & \code{[235,480,612,1013]} \\
+6 & \code{read\_holding\_registers(0,5)} & 03 & Response & \code{03 00 00 00 05} & \code{03 0a 0104 01f4 0320 0028 0000} & \code{[260,500,800,40,0]} \\
+7 & \code{write\_register(3,75)} & 06 & Query & \code{06 00 03 00 4b} & \code{06 00 03 00 4b} (eco) & HR3 = 75 \\
+8 & \code{write\_registers(0,\allowbreak [240,550,1000,60,1])} & 16 & Query & \code{10 00 00 00 05 0a 00f0 0226 03e8 003c 0001} & \code{10 00 00 00 05} & HR0--4 = \code{[240,550,\allowbreak 1000,60,1]} \\
+9 & \code{write\_registers(3,\allowbreak [1,2,3,4,5])} & 16 & Query & \code{10 00 03 00 05 0a 0001 0002 0003 0004 0005} & \code{10 00 03 00 05} & HR3--7 = \code{[1,2,3,4,5]}, \textbf{sin excepción} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.93\textwidth]{anatomia_tramas.png}
+\caption{Anatomía de una Query y de una Response, a partir de los bytes de los paquetes 44 y 49. TID: identificador de transacción; PID: identificador de protocolo; Long.: longitud; UID: unidad; FC: código de función; BC: contador de bytes de datos.}
+\label{fig:tramas}
+\end{figure*}
+
+\section{Análisis}
+\subsection{Cómo se lee una trama}
+Toda trama empieza con la cabecera MBAP, de 7 bytes (Fig.~\ref{fig:tramas}). El campo de longitud cuenta la unidad más la PDU, de modo que $\text{PDU}=\text{Long.}-1$, y la longitud de datos de TCP es $7+\text{PDU}$; sirve para comprobar cada paquete. De las nueve filas salen las reglas siguientes.
+\begin{itemize}
+\item En las \textbf{lecturas} (FC 01 a 04) la Query mide 5 bytes (FC, inicio y cantidad) y los datos viajan en la Response: FC, contador y datos, es decir, 2 bytes más los datos.
+\item Los \textbf{bits} se empaquetan con el primero en el bit menos significativo y se rellena con ceros hasta completar bytes. Así, el byte \code{09} de la fila 1 es \code{0000 1001}, o sea \code{[1,0,0,1]}, y el \code{16} de la fila 4 es \code{0001 0110}, o sea \code{[0,1,1,0,1]}.
+\item En las \textbf{escrituras simples} (FC 05 y 06) la Query y la Response miden 5 bytes y la respuesta es un eco. Una bobina encendida se escribe como \code{ff 00} y apagada como \code{00 00}.
+\item En las \textbf{escrituras múltiples} (FC 15 y 16) la Query lleva FC, inicio, cantidad, contador y datos, y la Response repite solo FC, inicio y cantidad, sin datos. Cinco bobinas en una sola trama de 7 bytes de PDU evitan cinco tramas sueltas y mantienen la operación atómica.
+\item Los \textbf{registros} son enteros de 16 bits con el byte alto primero: \code{01 04} es 260 y \code{03 20} es 800.
+\end{itemize}
+
+\subsection{Una conexión y un identificador por petición}
+El resumen de conversaciones TCP de Wireshark muestra una sola para la sesión, \code{172.28.0.1:36278} $\leftrightarrow$ \code{172.28.0.30:5020}, con 26 paquetes en 4,9~ms. Las otras tres, de 20 a 24~s de duración, son los clientes de fondo (Ignition, FUXA y Node-RED), que sondean con conexiones persistentes. El identificador de transacción avanza de uno en uno (1 a 9), y cada Response lo repite para emparejarse con su Query. En cambio, un guion que abra una conexión por ejecución empieza siempre en 1. La dirección de origen es \code{172.28.0.1}, la puerta de enlace del \emph{bridge} de Docker, y no la del equipo: es el efecto del NAT con que Docker publica puertos.
+
+\subsection{La excepción que no ocurre}
+La fila 9 escribe los registros 3 a 7, aunque el tablero declara solo del 0 al 4. La Response empieza con \code{10}, el FC 16 normal, y no con \code{90} (16 más 128), así que no hay excepción. La causa es la opción \code{initializeUndefinedRegisters} del simulador, que crea con valor cero los registros no declarados. Un servidor de prueba sin esa opción respondió a la misma petición con el código de función 144 (0x90) y la excepción 2, dirección de datos ilegal. Que una escritura fuera de rango se rechace es una decisión de cada dispositivo, no una garantía del protocolo.
+
+\subsection{Implicaciones de seguridad}
+En la captura se leen sin esfuerzo el origen, el destino, la función, la dirección y el valor de cada operación, y las escrituras no requieren ninguna credencial. Cualquiera que vea el segmento puede reconstruir el estado del proceso, y cualquiera que lo alcance puede modificarlo: el simulador aceptó, por ejemplo, un parámetro de 99,9~\% de humedad sin validarlo. La protección debe venir de fuera del protocolo: segmentación de red, listas de control de acceso y validación de consignas en el programa del controlador.
+
+\section{Conclusiones}
+Las nueve peticiones se pudieron reconstruir byte a byte y coinciden con la salida del cliente. El método de lectura se reduce a separar la cabecera de 7 bytes, identificar el FC, ubicar los datos (en la Response para las lecturas y en la Query para las escrituras) e interpretarlos según el tipo de tabla. La captura mostró además tres hechos que no se ven en el código del cliente: una única conexión con un identificador de transacción que avanza de uno en uno, la dependencia del dispositivo para rechazar escrituras fuera de rango, y la ausencia total de autenticación. La lección práctica es que una captura debe iniciarse antes del tráfico que se quiere observar, de preferencia automatizando el orden.
+
+\begin{thebibliography}{9}
+\bibitem{modbus_spec} Modbus Organization, ``MODBUS Application Protocol Specification V1.1b3,'' Apr. 2012.
+\bibitem{modbus_tcp} Modbus Organization, ``MODBUS Messaging on TCP/IP Implementation Guide V1.0b,'' Oct. 2006.
+\bibitem{wireshark} Wireshark Foundation, ``Wireshark.'' [Online]. Available: \url{https://www.wireshark.org}
+\bibitem{pymodbus} pymodbus-dev, ``pymodbus.'' [Online]. Available: \url{https://github.com/pymodbus-dev/pymodbus}
+\end{thebibliography}
+
+\end{document}
