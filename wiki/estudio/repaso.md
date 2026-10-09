@@ -41,13 +41,13 @@ El usuario pidió un repaso **desde el principio de las actividades de M7** (Mod
 
 | Bloque | Actividad | Idea central | Dónde está | Estado |
 |---|---|---|---|---|
-| A1 | Identificación gráfica de la válvula (Taller 1 de ENOVA) | Un sistema de primer orden con tiempo muerto se describe con K, τ y θ leídos de una curva de escalón | [[../conceptos/identificacion-grafica]], [[../entidades/proyecto-identificacion-valvula-control]] | **en curso** |
-| A2 | Sistemas LTI (Assignment no. 1, Tarea 1 de ENOVA) | Convolución, ecuaciones en diferencias, periodicidad y Fourier | [[../conceptos/sistemas-lti-discretos]] | pendiente |
-| A3 | Yule-Walker (Activity no. 1) | Un AR(p) se estima con la autocorrelación; el error de síntesis no es ruido blanco | [[../conceptos/ecuaciones-yule-walker]] | pendiente |
-| A4 | Mínimos cuadrados polinómicos (Activity no. 2) | Un modelo no lineal en la entrada puede ser lineal en los parámetros | [[../conceptos/metodo-minimos-cuadrados]] | pendiente |
-| A5 | ARX de la válvula (Assignment no. 2, ítem 3) | Armar Φ, estimar, simular y medir con el FIT; mínimos cuadrados recursivos | [[../conceptos/metodo-minimos-cuadrados]], [[../conceptos/minimos-cuadrados-recursivos]] | pendiente |
-| A6 | Validación (assignment de `07_ModelValidation`) | División 70/30, residuos, Ljung-Box | [[../conceptos/validacion-de-modelos]] | pendiente |
-| A7 | Class activity de observadores | Asignación de polos, Ackermann, principio de separación | [[../conceptos/observadores-de-estado]] | pendiente |
-| A8 | Talleres APE 1 y 2 (kits sin probar con equipo) | Adquisición y caracterización de la planta térmica y del motor DC | [[../modulos/m7-modelado-identificacion]] | pendiente |
+| A1 | Identificación gráfica de la válvula (Taller 1 de ENOVA) | Un sistema de primer orden con tiempo muerto se describe con K, τ y θ leídos de una curva de escalón | [[../conceptos/identificacion-grafica]], [[../entidades/proyecto-identificacion-valvula-control]] | repasado |
+| A2 | Sistemas LTI (Assignment no. 1, Tarea 1 de ENOVA) | Convolución, ecuaciones en diferencias, periodicidad y Fourier | [[../conceptos/sistemas-lti-discretos]] | repasado |
+| A3 | Yule-Walker (Activity no. 1) | Un AR(p) se estima con la autocorrelación; el error de síntesis no es ruido blanco | [[../conceptos/ecuaciones-yule-walker]] | repasado |
+| A4 | Mínimos cuadrados polinómicos (Activity no. 2) | Un modelo no lineal en la entrada puede ser lineal en los parámetros | [[../conceptos/metodo-minimos-cuadrados]] | repasado |
+| A5 | ARX de la válvula (Assignment no. 2, ítem 3) | Armar Φ, estimar, simular y medir con el FIT; mínimos cuadrados recursivos | [[../conceptos/metodo-minimos-cuadrados]], [[../conceptos/minimos-cuadrados-recursivos]] | repasado |
+| A6 | Validación (assignment de `07_ModelValidation`) | División 70/30, residuos, Ljung-Box | [[../conceptos/validacion-de-modelos]] | repasado |
+| A7 | Class activity de observadores | Asignación de polos, Ackermann, principio de separación | [[../conceptos/observadores-de-estado]] | repasado |
+| A8 | Talleres APE 1 y 2 (hechos con el equipo real, informes en borrador) | Medidas reales del EPC (25-sep): planta térmica y motor DC | [[../modulos/m7-modelado-identificacion]] | **en curso** |
 
 Preferencia del usuario para este repaso (2026-10-09): los ejemplos de código en **MATLAB**; Julia solo si lo pide. Cada bloque se apoya en los scripts reales del vault y, cuando conviene, se vuelve a ejecutar para mostrar la salida.

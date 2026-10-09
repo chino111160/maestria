@@ -764,3 +764,11 @@ Actualizado: [estudio/pendientes.md](estudio/pendientes.md).
 ## [2026-10-09] sintesis | Plan de repaso general de todas las actividades
 
 A pedido del usuario se organizó un repaso desde el principio de todas las actividades hechas, en bloques: hilo de M7 (A1–A8, de la identificación gráfica de la válvula hasta los observadores), M8 (B0–B8, ya planificado el 7-oct), M6 (C1–C3) y M1–M5 con la tesis (D). Plan guardado en [estudio/repaso.md](estudio/repaso.md); se empezó por el bloque A1.
+
+## [2026-10-09] query | M7 — repaso por bloques (A1–A8) y corrección: las prácticas APE 1 y 2 sí se hicieron con el equipo real
+
+Se inició un repaso de M7 en lenguaje sencillo y con ejemplos en MATLAB (carpeta `M7_Modelado e identificacion/Repaso/`, un `A#_ejemplo_simple.m` por bloque, todos ejecutados): A1 identificación gráfica de la válvula, A2 sistemas LTI, A3 Yule-Walker, A4 mínimos cuadrados, A5 ARX y RLS de la válvula, A6 validación, A7 control con observador, A8 prácticas APE. Los números de cada ejemplo coinciden con los de los informes. En A3 hubo que alinear la convención de la autocorrelación con la del curso (mismos datos para todos los rezagos) para reproducir φ₁=0.898 y φ₂=−0.614.
+
+Al preparar A8 se encontró que las páginas del wiki estaban desactualizadas: las Prácticas 1 y 2 del Manual APE **ya se midieron con la myDAQ y el EPC reales el 25-sep-2026** (datos `.mat`, decenas de figuras y los informes `Informe_Practica1_APE_LLENO.odt` e `Informe_Practica2_APE_LLENO.odt` con resultados), mientras `pendientes.md` seguía diciendo «en preparación, sin probar con el equipo». Se corrigieron las dos filas. Quedan en esos borradores: fechas de entrega, casillas de seguridad, la sección 6 de la Práctica 1 (dataset del proyecto), la calibración del encoder contra un cronómetro y confirmar la fecha del taller (el informe dice 18-sep y el calendario 10 y 14-nov). El wiki de M7 todavía no resume estos resultados en la página del módulo.
+
+Actualizado: [estudio/pendientes.md](estudio/pendientes.md), [estudio/repaso.md](estudio/repaso.md).
