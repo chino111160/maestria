@@ -3,7 +3,7 @@ tipo: concepto
 modulo: [M7]
 tags: [prbs, excitacion-persistente, diseno-experimental]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-10-09
 fuentes: 1
 estado: activo
 ---
@@ -36,7 +36,7 @@ Señal de dos niveles (±1), periódica y determinística, que se ve como ruido 
 
 ## Uso en el vault
 
-`choi3 simulaciones/minimos_recursivos.m` usa una PRBS de **255 muestras** (LFSR de 8 celdas, repetida y truncada) para excitar 3 plantas ARX conocidas antes de aplicar [[minimos-cuadrados-recursivos|RLS]] — ejemplo directo de por qué una buena señal de excitación es indispensable para que RLS converja rápido y de forma estable a los parámetros verdaderos.
+`choi3 simulaciones/minimos_recursivos.m` usa una PRBS de **63 muestras** (registro de desplazamiento de 6 bits, `2⁶−1=63`; está guardada en `data.txt`), repetida 5 veces y truncada a 255, para excitar 3 plantas ARX conocidas antes de aplicar [[minimos-cuadrados-recursivos|RLS]] — ejemplo directo de por qué una buena señal de excitación es indispensable para que RLS converja rápido y de forma estable a los parámetros verdaderos.
 
 ## Fuentes
 
