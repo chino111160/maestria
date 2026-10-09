@@ -51,3 +51,34 @@ El usuario pidió un repaso **desde el principio de las actividades de M7** (Mod
 | A8 | Talleres APE 1 y 2 (hechos con el equipo real, informes en borrador) | Medidas reales del EPC (25-sep): planta térmica y motor DC | [[../modulos/m7-modelado-identificacion]] | **en curso** |
 
 Preferencia del usuario para este repaso (2026-10-09): los ejemplos de código en **MATLAB**; Julia solo si lo pide. Cada bloque se apoya en los scripts reales del vault y, cuando conviene, se vuelve a ejecutar para mostrar la salida.
+
+## Lista de lo que conviene dominar antes de las tareas de ENOVA (2026-10-09)
+
+Ordenada por fecha de cierre. Cada punto es algo que debería poder explicarse con palabras propias; los ejemplos de `M7_Modelado e identificacion/Repaso/` (A1–A8) sirven para practicarlo.
+
+**1. Tarea 1 — Series temporales y sistemas LTI (cierra lunes 12-oct-2026 23:59; paquete listo en `Practicas/Assignment no. 1/Tarea1_entrega/`)** — bloques A2 y A3
+- Autocorrelación `r_k` y su banda de confianza (P1, P2): qué mide y por qué con N=70 sale más ruidosa que con N=300.
+- Propiedades de un sistema (P3): lineal, invariante, causal, sin memoria, estable; cómo se prueba cada una.
+- Convolución y respuesta al escalón (P4); ecuación en diferencias, recursión frente a fórmula cerrada (P5).
+- Periodicidad de exponenciales complejas (P6): periódica si `ω₀/2π` es racional (a: N=12, b: N=8).
+- Respuesta en frecuencia (P7): entra una sinusoide, sale otra de la misma frecuencia, escalada por `|H|` y desfasada.
+- Transformada de Fourier de las ventanas rectangular y de coseno realzado (P8, P9).
+
+**2. Tarea 2 — LS/RLS sobre valve.txt (cierra lunes 19-oct-2026 23:59; falta su ZIP)** — bloques A3, A4, A5, A6
+- Yule-Walker: cómo se elige `p` con la PACF, φ₁=0.898 y φ₂=−0.614, la estabilidad por las raíces (|raíz|=1.276), y por qué el error de síntesis no es ruido blanco.
+- Mínimos cuadrados: modelo lineal en los parámetros aunque no lo sea en la entrada; `Φ`, `θ = Φ\Y`; el ECM baja casi geométricamente con el grado porque `tan` es suave y no hay ruido.
+- ARX de la válvula: armar `Φ`, elegir el retardo por el mínimo de `J`, modelo A frente a B (la constante `c`), FIT en simulación libre frente a predicción a un paso, y por qué la senoidal de 7.5 V es extrapolación (datos de 2 a 6 V).
+- Opcional si el profesor lo espera (el título dice LS/RLS): RLS actualiza dato a dato y con λ=1 converge a lo mismo que LS por lotes.
+
+**3. Taller 1 — Identificación gráfica de la válvula (fecha de cierre no vista; ya resuelto)** — bloque A1
+- K, θ y τ; los tres métodos (Miller, analítico, Ziegler-Nichols) y por qué Miller ajusta mejor (FIT 56.6 % en flujo y 72.2 % en posición).
+- Punto débil: el informe muestra la construcción gráfica solo para el flujo; la de la posición se debería poder explicar y, mejor, añadir.
+
+**4. Si preguntan por lo demás (no hay tarea de ENOVA vista)** — bloques A6, A7
+- Validación: división 70/30, residuos, Ljung-Box (Q=308 falla y 28.8 pasa frente a 31.41), y que la mejora de segundo orden viene de la velocidad.
+- Observador: ubicar polos con Ackermann, principio de separación, y que el sobreimpulso del 17.5 % viene del error inicial del observador.
+
+**5. Para los talleres APE de noviembre** — bloque A8
+- Detrend antes de medir ruido, el alias de 60 Hz a 40 Hz, calibrar el encoder contra un cronómetro, elegir el orden por AIC.
+
+Sugerencia de orden: Tarea 1 primero (3 días), luego Tarea 2 (10 días). Para cada punto: explicarlo en voz alta en una frase, correr el `A#_ejemplo_simple.m` correspondiente y cambiar un parámetro.
