@@ -52,11 +52,24 @@ Altium no se puede manejar por script desde aquí, así que los `.SchDoc` se **g
 ## Estado y límites
 
 - Las cinco hojas se abrieron en Altium, se añadieron al proyecto y **compilan sin errores** (5-oct-2026). Las tres primeras dieron «Compile successful, no errors found»; al añadir la hoja superior aparecieron los dos errores de tipos de E/S descritos arriba, ya corregidos, y la lista de mensajes quedó solo con avisos.
-- Los símbolos del **LM386N-1, LM324N, DAC0808LCN, dsPIC30F4011 y MetricScrew** son propios (dibujados a mano, sin huella de PCB asociada) porque esas librerías no estaban en el equipo; eso genera avisos *Footprint … cannot be found* (PTH1–4, U1A, U1B, U2, U3, U4, U5). Para llegar a PCB habría que asignar huellas o sustituirlos por los componentes de la librería de la clase.
+- Los símbolos del **LM386N-1, LM324N, DAC0808LCN, dsPIC30F4011 y MetricScrew** son propios (dibujados a mano, sin huella de PCB asociada) porque esas librerías no estaban en el equipo; eso generaba avisos *Footprint … cannot be found* (PTH1–4, U1A, U1B, U2, U3, U4, U5); se resolvió asignándoles huellas propias (ver «Fase PCB»).
 - El LM324 está como dos componentes sueltos, U1A y U1B, no como dos partes de un mismo U1, para evitar designadores duplicados.
 - En la hoja del microcontrolador los puertos `DACA`/`DACB` van en horizontal (en el original son verticales) y los buses son líneas sin nombre, como en el original; la conectividad real va por las etiquetas de red. Queda un aviso *Unconnected line* sobre el bus horizontal inferior, inofensivo.
 - Los demás avisos (*Power-Object reduced to local level*, *Net has no driving source*) aparecen igual en el original y no afectan.
 - Quedaron pendientes menores del usuario: guardar el proyecto y mover la etiqueta `DC1` de la fuente a la rejilla. Además, `practica_3.PrjPcb` guardado antes del renombrado todavía listaba `Microcontrolador.SchDoc`; al guardar de nuevo desde Altium las rutas quedan al día.
+
+## Fase PCB (8-oct-2026)
+
+Se hizo el PCB de la **versión fiel** (la de la carpeta `practica_3/`; la variante `corregido/` queda pendiente). Esta vez sí se pudo manejar el Altium abierto: un script DelphiScript lanzado con `X2.EXE -RScriptingSystem:RunScript(ProjectName=…|ProcName=…)` se ejecuta dentro de la instancia en marcha. Flujo y hallazgos:
+
+1. **Contorno**: instalado desde `BoardShape.dxf` escribiendo `Board6/Data` (150 × 104,8 mm, esquina inferior izquierda en 1000,1000 mil, arcos reales, desviación máx. 0,002 mm).
+2. **Librería `practica_3.PcbLib`** (17 huellas): las estándar se copiaron intactas de las IntLib de [[practica-1-fuente-dual-7805-7812]] (hubo que añadirles `PrimitiveGuids` y `UniqueIDPrimitiveInformation` porque vienen en formato antiguo) y se generaron `DIP-40` (600 mil) y `MOUNT_M3` (taladro 3,2 mm, corona 6 mm). Altium la aceptó a la primera.
+3. **Huellas en el esquema**: LM386→`DIP-8`, LM324 (U1A/U1B)→`DIP-14`, dsPIC→`DIP-40`, DAC0808→`DIP-16`, tornillos→`MOUNT_M3`. Lección: añadir el modelo por API (`AddSchImplementation` + `AddDataFileLink`) dejó el enlace a un archivo vacío y el ECO fallaba al ejecutar (*Done* en rojo, sin mensaje); funcionó escribir en el `.SchDoc` los registros mínimos del profesor (`RECORD=44` + `45` con `MODELNAME`/`MODELTYPE=PCBLIB`, más `46` y `48`), sin enlace a archivo. D2 y P2 venían con *usar la librería del componente* bloqueado y daban *Footprint Not Found*; se les quitó ese bloqueo.
+4. **Colocación**: optimizador de recocido simulado (longitud de cableado + contorno + separaciones + orificios, 150 000 iteraciones × 4 semillas) → 55 componentes sin solapes; script `Comp.Rotation` + `MoveToXY` para aplicarla. Orificios M3 (local, mm): (12,26), (12,79), (140,19), (140,86).
+5. **Reglas**: ancho 10 mil general; 20 mil preferido (10–40) para GND, VCC, +12, DC1, AC1/AC2 y las redes de altavoz. Hole Size máx. 130 mil (los M3 de 3,2 mm superaban los 100 mil por defecto); desactivadas *Silk To Silk* y *Silk To Solder Mask*. Ensanchar a 40 mil **después** de rutear provocó 400 violaciones: las reglas hay que fijarlas antes de rutear.
+6. **Ruteo y DRC**: Situs «Default 2 Layer Board», 113/113 conexiones; DRC con 0 violaciones.
+
+Trampas del scripting de Altium: una constante llamada `OUT` es palabra reservada (el script no corre y no avisa); un error de compilación o de propiedad inexistente **deja el motor en pausa** y toda ejecución posterior da «Another script executing now» hasta usar *Run → Stop* (Ctrl+F3; el atajo por teclado no llegaba, hubo que hacer clic en el menú); cada lanzamiento fallido deja un proceso `X2.EXE` secundario colgado que también bloquea; `Rule.Priority` no es accesible por script (se resolvió acotando el ámbito de la regla general con `Not (...)`); `IServerDocument.DoFileSave` solo guarda si el documento figura como modificado.
 
 ## Conexión con automatización + IA
 
