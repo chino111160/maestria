@@ -49,6 +49,7 @@ El usuario pidió un repaso **desde el principio de las actividades de M7** (Mod
 | A6 | Validación (assignment de `07_ModelValidation`) | División 70/30, residuos, Ljung-Box | [[../conceptos/validacion-de-modelos]] | repasado |
 | A7 | Class activity de observadores | Asignación de polos, Ackermann, principio de separación | [[../conceptos/observadores-de-estado]] | repasado |
 | A8 | Talleres APE 1 y 2 (hechos con el equipo real, informes en borrador) | Medidas reales del EPC (25-sep): planta térmica y motor DC | [[../modulos/m7-modelado-identificacion]] | **en curso** |
+| A9 | Mínimos cuadrados recursivos con factor de olvido (artículo de Minchala, 2010) | Un estimador que se actualiza dato a dato puede seguir una planta que cambia; λ reparte entre rapidez y suavidad | [[../conceptos/minimos-cuadrados-recursivos]], `M7_Modelado e identificacion/Repaso/RLS_articulo_Minchala.m` | repasado |
 
 Preferencia del usuario para este repaso (2026-10-09): los ejemplos de código en **MATLAB**; Julia solo si lo pide. Cada bloque se apoya en los scripts reales del vault y, cuando conviene, se vuelve a ejecutar para mostrar la salida.
 
