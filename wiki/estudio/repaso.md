@@ -35,9 +35,9 @@ El usuario pidió repasar **desde el principio** todas las prácticas de M8 (Tal
 | 7 | Node-RED, MQTT y FUXA: publicar/suscribir, la cadena OPC UA → MQTT | [[../conceptos/mqtt-publicar-suscribir]] | pendiente |
 | 8 | Aportes propios: `modbus_reg.py` y el laboratorio `synchrocity-lab` de la tesis | [[../entidades/taller-5-practicas-guiadas-otlab]], [`tesis/synchrocity-lab/README.md`](<../../tesis/synchrocity-lab/README.md>) | pendiente |
 
-## Plan de repaso general de todas las actividades, iniciado el 2026-10-09
+## Plan de repaso de M7, iniciado el 2026-10-09
 
-El usuario pidió un repaso **desde el principio de todas las actividades realizadas**. Orden: primero el hilo de M7 (cada actividad se apoya en la anterior), luego M8 (ya planificado arriba, bloques 0–8), M6 y, al final, el trabajo de M1–M5 y la tesis, que se ingirió pero no se rehízo en estas sesiones. Cada bloque: idea en lenguaje sencillo, ver el código o el resultado real, y una pregunta de comprobación.
+El usuario pidió un repaso **desde el principio de las actividades de M7** (Modelado e Identificación), con explicaciones sencillas porque es nuevo en el tema y con ejemplos en MATLAB. M8, M6 y M1–M5 quedan **fuera de este repaso** (M8 conserva su plan propio de arriba). Orden: cada actividad se apoya en la anterior. Cada bloque: idea en lenguaje cotidiano, ver el código o el resultado real, y una pregunta de comprobación.
 
 | Bloque | Actividad | Idea central | Dónde está | Estado |
 |---|---|---|---|---|
@@ -49,8 +49,5 @@ El usuario pidió un repaso **desde el principio de todas las actividades realiz
 | A6 | Validación (assignment de `07_ModelValidation`) | División 70/30, residuos, Ljung-Box | [[../conceptos/validacion-de-modelos]] | pendiente |
 | A7 | Class activity de observadores | Asignación de polos, Ackermann, principio de separación | [[../conceptos/observadores-de-estado]] | pendiente |
 | A8 | Talleres APE 1 y 2 (kits sin probar con equipo) | Adquisición y caracterización de la planta térmica y del motor DC | [[../modulos/m7-modelado-identificacion]] | pendiente |
-| B0–B8 | M8 (ot-lab, Taller 1 y Taller 5) | Ver el plan de M8 de arriba | — | pendiente |
-| C1–C3 | M6: Práctica 1 (fuente 7805/7812), Práctica 2 (shield con buck TPS562201), Práctica 3 (jerárquico y PCB) | Del esquemático al PCB en Altium | [[../entidades/practica-1-fuente-dual-7805-7812]], [[../entidades/practica-2-shield-arduino-tps562201]], [[../entidades/practica-3-fuente-amplificador-microcontrolador]] | pendiente |
-| D | M1–M5 y tesis | Coursework ya ingerido; repaso más ligero | [[../modulos/m4-ciencia-datos]] y demás páginas de módulo | pendiente |
 
 Preferencia del usuario para este repaso (2026-10-09): los ejemplos de código en **MATLAB**; Julia solo si lo pide. Cada bloque se apoya en los scripts reales del vault y, cuando conviene, se vuelve a ejecutar para mostrar la salida.
