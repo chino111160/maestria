@@ -83,3 +83,5 @@ Ordenada por fecha de cierre. Cada punto es algo que debería poder explicarse c
 - Detrend antes de medir ruido, el alias de 60 Hz a 40 Hz, calibrar el encoder contra un cronómetro, elegir el orden por AIC.
 
 Sugerencia de orden: Tarea 1 primero (3 días), luego Tarea 2 (10 días). Para cada punto: explicarlo en voz alta en una frase, correr el `A#_ejemplo_simple.m` correspondiente y cambiar un parámetro.
+
+Estado al 2026-10-09: del repaso de la Tarea 1 de ENOVA se vieron solo los Problemas 1 y 2 (`Repaso/Tarea1_P1_P2.m`). Los Problemas 3 al 9 (propiedades de sistemas, convolución, ecuación en diferencias, periodicidad y Fourier) quedan **en pausa por indicación del usuario**: aún no llegan a esos temas en clase y él avisará cuándo retomarlos.
