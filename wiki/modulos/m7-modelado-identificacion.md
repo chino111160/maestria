@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M7]
 tags: [modelado, identificacion-de-sistemas, control, filtro-de-kalman]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-29
+fecha_actualizacion: 2026-10-09
 fuentes: 11
 estado: activo
 ---
