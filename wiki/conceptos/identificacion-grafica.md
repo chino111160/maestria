@@ -47,7 +47,7 @@ Ejercicio guía del curso (slide 22–23, `01_Intro.pdf`): dado `valveProp.txt` 
 ## Fuentes
 
 - [`M7_Modelado e identificacion/01_Intro.pdf`](<../../M7_Modelado e identificacion/01_Intro.pdf>) (slides 13–23)
-- [`M7_Modelado e identificacion/Practicas/valve_id_matlab/`](<../../M7_Modelado e identificacion/Practicas/valve_id_matlab/>), [`valve_id_julia/`](<../../M7_Modelado e identificacion/Practicas/Valve/valve_id_julia/>) (READMEs, resultados del ejercicio resuelto)
+- [`M7_Modelado e identificacion/Practicas/Valve/valve_id_matlab/`](<../../M7_Modelado e identificacion/Practicas/Valve/valve_id_matlab/>), [`valve_id_julia/`](<../../M7_Modelado e identificacion/Practicas/Valve/valve_id_julia/>) (READMEs, resultados del ejercicio resuelto)
 
 ## Ver también
 

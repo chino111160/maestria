@@ -752,3 +752,11 @@ Se diseñó el PCB de la versión fiel de la Práctica 3 (`Practicas/practica_3/
 ## [2026-10-08] ingest | Práctica 3 — PCB de la variante corregida
 
 Mismo flujo que la versión fiel (ver entrada anterior), en `Practicas/practica_3/corregido/`: `practica_3_corregida.PcbDoc` + `.PcbLib` (19 huellas), 73 componentes, ruteo Situs 150/150 y DRC con 0 violaciones. Cambio relevante: huella compacta `RB5-10.5` para las electrolíticas pequeñas porque con `RB7.6-15` no cabían en el contorno. Actualizado: [[entidades/practica-3-fuente-amplificador-microcontrolador]]. Pendiente: commit de los archivos de la práctica (a petición).
+
+## [2026-10-09] query | M7 — correspondencia con las tareas de ENOVA y paquete de entrega de la Tarea 1
+
+A partir de capturas de ENOVA, se identificó a qué tarea corresponde cada trabajo ya resuelto: el Taller 1 de identificación gráfica de la válvula (proyecto de septiembre), la **Tarea 1 — Series temporales y sistemas LTI** (= Assignment no. 1, cierre 12-oct-2026; el texto de la tarea dice 5-oct, el sistema 12-oct) y la **Tarea 2 — LS/RLS sobre valve.txt** (= Assignment no. 2, cierre 19-oct-2026). Cada tarea pide PDF + ZIP con código y datos. Se comprobó contra las rúbricas que los informes cubren los criterios, y se detectaron dos huecos: el informe de la válvula muestra la construcción gráfica solo para el flujo, y el `valve.txt` de «Datos · S06» no está descargado para compararlo con `valveProp`.
+
+Se armó el paquete de la Tarea 1 en `Practicas/Assignment no. 1/Tarea1_entrega/` (`Informe_Tarea1_LTI.pdf` y `Tarea1_LTI_codigo.zip` con scripts de MATLAB y Julia, 11 figuras y `LEEME.txt`). El ZIP se probó ejecutando MATLAB desde una copia limpia (sin errores, verificaciones ~1e-15). La Tarea 2 queda sin ZIP. Se corrigieron además rutas obsoletas a `Practicas/valve_id_matlab/` (ahora en `Practicas/Valve/valve_id_matlab/`) en [[conceptos/identificacion-grafica]], [[conceptos/sintonia-pid]] y [[entidades/proyecto-identificacion-valvula-control]].
+
+Actualizado: [estudio/pendientes.md](estudio/pendientes.md).
