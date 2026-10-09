@@ -760,3 +760,7 @@ A partir de capturas de ENOVA, se identificó a qué tarea corresponde cada trab
 Se armó el paquete de la Tarea 1 en `Practicas/Assignment no. 1/Tarea1_entrega/` (`Informe_Tarea1_LTI.pdf` y `Tarea1_LTI_codigo.zip` con scripts de MATLAB y Julia, 11 figuras y `LEEME.txt`). El ZIP se probó ejecutando MATLAB desde una copia limpia (sin errores, verificaciones ~1e-15). La Tarea 2 queda sin ZIP. Se corrigieron además rutas obsoletas a `Practicas/valve_id_matlab/` (ahora en `Practicas/Valve/valve_id_matlab/`) en [[conceptos/identificacion-grafica]], [[conceptos/sintonia-pid]] y [[entidades/proyecto-identificacion-valvula-control]].
 
 Actualizado: [estudio/pendientes.md](estudio/pendientes.md).
+
+## [2026-10-09] sintesis | Plan de repaso general de todas las actividades
+
+A pedido del usuario se organizó un repaso desde el principio de todas las actividades hechas, en bloques: hilo de M7 (A1–A8, de la identificación gráfica de la válvula hasta los observadores), M8 (B0–B8, ya planificado el 7-oct), M6 (C1–C3) y M1–M5 con la tesis (D). Plan guardado en [estudio/repaso.md](estudio/repaso.md); se empezó por el bloque A1.
