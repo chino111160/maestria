@@ -52,3 +52,5 @@ El usuario pidió un repaso **desde el principio de todas las actividades realiz
 | B0–B8 | M8 (ot-lab, Taller 1 y Taller 5) | Ver el plan de M8 de arriba | — | pendiente |
 | C1–C3 | M6: Práctica 1 (fuente 7805/7812), Práctica 2 (shield con buck TPS562201), Práctica 3 (jerárquico y PCB) | Del esquemático al PCB en Altium | [[../entidades/practica-1-fuente-dual-7805-7812]], [[../entidades/practica-2-shield-arduino-tps562201]], [[../entidades/practica-3-fuente-amplificador-microcontrolador]] | pendiente |
 | D | M1–M5 y tesis | Coursework ya ingerido; repaso más ligero | [[../modulos/m4-ciencia-datos]] y demás páginas de módulo | pendiente |
+
+Preferencia del usuario para este repaso (2026-10-09): los ejemplos de código en **MATLAB**; Julia solo si lo pide. Cada bloque se apoya en los scripts reales del vault y, cuando conviene, se vuelve a ejecutar para mostrar la salida.
