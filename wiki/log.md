@@ -790,3 +790,7 @@ Quedan abiertos: subir a ENOVA (cierre lunes 19-oct), confirmar que `valve.txt` 
 ## [2026-10-09] query | M7 — comprobación del archivo de la válvula descargado de ENOVA para la Tarea 2
 
 El archivo de datos de la Tarea 2 descargado de ENOVA llegó a Descargas con el nombre `valveProp.txt` (no `valve.txt`, como dice el enunciado): 501 filas, 19 038 bytes, idéntico byte a byte al `valveProp.txt` del vault y al de `choi1 simulaciones/`. Sus columnas 1, 3 y 4 (voltaje, flujo, posición; la 2 no se usa en el curso) coinciden con `valveProp.csv`, el que usan los scripts, en las 501 filas (diferencia máxima 0). Con eso, el ZIP de la Tarea 2 no necesita recalcularse y la afirmación de su `LEEME.txt` queda comprobada. Actualizado: [estudio/pendientes.md](estudio/pendientes.md).
+
+## [2026-10-10] sintesis | Repaso de M8: se reempieza desde la terminal
+
+El usuario pidió reempezar el repaso «desde el principio», declarándose principiante («no sé ni manejar PowerShell»). Se añadió al plan de [estudio/repaso.md](estudio/repaso.md) un **Bloque T (la terminal)** como prerrequisito y se actualizó el estado real de los Bloques 0 y 1: el 0 quedó explicado con el ejemplo de una planta lechera pero sin responder las preguntas de comprobación, y del 1 solo se ejecutó la Parte A (imagen, capas y contenedor con `--rm`). La demostración de Docker con `tesis/synchrocity-lab` se verificó (7 contenedores desde 3 imágenes, uno recreado en 1 s) y quedó apagada, pendiente de que el usuario la ejecute.
