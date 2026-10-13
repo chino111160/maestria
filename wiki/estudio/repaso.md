@@ -94,7 +94,7 @@ A pedido del usuario (nuevo en el tema): repaso desde el principio, con teoría 
 | Lección | Tema | Estado |
 |---|---|---|
 | L1 | ¿Qué es identificar un sistema? Los 4 pasos, caja negra y caja gris, un ejemplo completo | **dada** (`L1_que_es_identificar.m`) |
-| L2 | Señales y tiempo discreto: muestreo, secuencias, notación, ruido, media y varianza | pendiente |
+| L2 | Señales y tiempo discreto: muestreo, secuencias, notación, ruido, media y varianza | **dada** (`L2_senales_tiempo_discreto.m`) |
 | L3 | Sistemas LTI: lineal, invariante, causal, estable | pendiente |
 | L4 | Respuesta al impulso y convolución | pendiente |
 | L5 | Ecuaciones en diferencias | pendiente |
