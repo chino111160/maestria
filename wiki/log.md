@@ -802,3 +802,7 @@ Siguiendo el pedido de reempezar desde cero, el usuario ejecutó él mismo, con 
 ## [2026-10-12] ingest | Práctica 3 — PCB corregido en 4 capas (GND, 5 V, 12 V)
 
 A pedido del usuario se pasó la variante `corregido/` a un apilado de 4 capas con planos de GND y de potencia partido 5 V / 12 V; ruteo 90/90 y DRC con 0 violaciones. Detalle y método en [[entidades/practica-3-fuente-amplificador-microcontrolador]]. La versión fiel queda en 2 capas. Pendiente: commit de los archivos de la práctica (a petición).
+
+## [2026-10-12] ingest | Práctica 3 — paquete de entrega
+
+Se armó `Practicas/practica_3/entrega/` con el ZIP y la carpeta `Alvarado_Efrain_Practica_3` (versión fiel y corregida, PDF de Altium, BOM en CSV, DRC y LEEME). Detalle y trampas del Smart PDF en [[entidades/practica-3-fuente-amplificador-microcontrolador]]. Pendiente: confirmar con el profesor qué versión entregar y subirlo a ENOVA; commit de los archivos de la práctica (a petición).
