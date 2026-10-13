@@ -810,3 +810,7 @@ Se armó `Practicas/practica_3/entrega/` con el ZIP y la carpeta `Alvarado_Efrai
 ## [2026-10-12] ingest | Práctica 3 — informe según la guía, reglas de la Tabla 1 y limpieza
 
 Se leyó `Guia_Practica3.pdf`: PCB de 2 capas con polígono de GND, reglas mínimas (Tabla 1), informe en formato paper y ZIP con el nombre del estudiante. La entrega pasó a ser la versión fiel (2 capas); la corregida de 4 capas queda como extra fuera del ZIP. Se aplicaron las reglas de la guía, se recoló con zonas por etapa, se creó el polígono de GND y se reenrutó (81/81, DRC 0). Informe `Informe_Practica_3.pdf` (4 págs.) y ZIP en `Practicas/practica_3/entrega/`. Limpieza: 13 elementos de Altium y copias redundantes movidos a `reciclaje/` (ver su manifiesto). Detalle en [[entidades/practica-3-fuente-amplificador-microcontrolador]].
+
+## [2026-10-12] ingest | Práctica 3 — hojas renombradas según la guía y ZIP rehecho
+
+Se renombraron las hojas de la versión fiel a `Gerarquico`, `fuente` y `Microcontrolador` (con respaldo previo), se verificó en Altium (compila sin errores, ECO sin diferencias), se regeneró el PDF y se rehizo `entrega/Alvarado_Efrain_Practica_3.zip` con la lista de materiales, el informe y las figuras actualizadas. Detalle en [[entidades/practica-3-fuente-amplificador-microcontrolador]].
