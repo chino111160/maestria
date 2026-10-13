@@ -100,7 +100,7 @@ A pedido del usuario (nuevo en el tema): repaso desde el principio, con teoría 
 | L5 | Ecuaciones en diferencias | **dada** (`L5_ecuaciones_diferencias.m`) |
 | L6 | Frecuencia: sinusoides y transformada de Fourier | **dada** (`L6_frecuencia_fourier.m`) |
 | L7 | Procesos estocásticos, ruido blanco y autocorrelación | **dada** (`L7_ruido_autocorrelacion.m`) |
-| L8 | Modelos AR, MA, ARMA y Yule-Walker | pendiente |
+| L8 | Modelos AR, MA, ARMA y Yule-Walker | **dada** (`L8_modelos_AR_MA_ARMA.m`) |
 | L9 | Identificación gráfica (FOPDT) | pendiente |
 | L10 | Mínimos cuadrados desde cero | pendiente |
 | L11 | ARX, regresores, simulación y predicción | pendiente |
