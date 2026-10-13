@@ -798,3 +798,7 @@ El usuario pidió reempezar el repaso «desde el principio», declarándose prin
 ## [2026-10-10] sintesis | Repaso de M8: terminal y Docker completados desde cero
 
 Siguiendo el pedido de reempezar desde cero, el usuario ejecutó él mismo, con un ejemplo de planta lechera, la terminal (PowerShell frente a Ubuntu, `pwd`, `ls`, `cd`) y seis pasos de Docker: contenedores con `hello-world`, su propio Dockerfile con `build` (`planta-lechera:v1`/`v2`, capas y caché), `tag`/`push`/`pull` contra una bodega local (`registry:2`), redes y DNS por nombre, y Docker Compose. Hubo dos tropiezos que sirvieron de lección: `cd ot-lab` desde `/mnt/c/...` (otra carpeta que la de Linux) y ejecutar la v2 sin haberla construido (Docker busca primero local y luego en Docker Hub). Actualizado el plan en [estudio/repaso.md](estudio/repaso.md): quedan la demostración con `tesis/synchrocity-lab` y el Bloque 2 (Modbus).
+
+## [2026-10-12] ingest | Práctica 3 — PCB corregido en 4 capas (GND, 5 V, 12 V)
+
+A pedido del usuario se pasó la variante `corregido/` a un apilado de 4 capas con planos de GND y de potencia partido 5 V / 12 V; ruteo 90/90 y DRC con 0 violaciones. Detalle y método en [[entidades/practica-3-fuente-amplificador-microcontrolador]]. La versión fiel queda en 2 capas. Pendiente: commit de los archivos de la práctica (a petición).
