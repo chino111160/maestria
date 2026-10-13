@@ -86,3 +86,25 @@ Ordenada por fecha de cierre. Cada punto es algo que debería poder explicarse c
 Sugerencia de orden: Tarea 1 primero (3 días), luego Tarea 2 (10 días). Para cada punto: explicarlo en voz alta en una frase, correr el `A#_ejemplo_simple.m` correspondiente y cambiar un parámetro.
 
 Estado al 2026-10-09: del repaso de la Tarea 1 de ENOVA se vieron solo los Problemas 1 y 2 (`Repaso/Tarea1_P1_P2.m`). Los Problemas 3 al 9 (propiedades de sistemas, convolución, ecuación en diferencias, periodicidad y Fourier) quedan **en pausa por indicación del usuario**: aún no llegan a esos temas en clase y él avisará cuándo retomarlos.
+
+## Repaso detallado de M7 desde cero, iniciado el 2026-10-13
+
+A pedido del usuario (nuevo en el tema): repaso desde el principio, con teoría y ejemplos, paso a paso y muy detallado, una lección por vez, solo M7 y con ejemplos en MATLAB (`M7_Modelado e identificacion/Repaso/L#_*.m`). Sigue el orden del curso; los bloques A1–A9 de arriba quedan como resumen rápido.
+
+| Lección | Tema | Estado |
+|---|---|---|
+| L1 | ¿Qué es identificar un sistema? Los 4 pasos, caja negra y caja gris, un ejemplo completo | **dada** (`L1_que_es_identificar.m`) |
+| L2 | Señales y tiempo discreto: muestreo, secuencias, notación, ruido, media y varianza | pendiente |
+| L3 | Sistemas LTI: lineal, invariante, causal, estable | pendiente |
+| L4 | Respuesta al impulso y convolución | pendiente |
+| L5 | Ecuaciones en diferencias | pendiente |
+| L6 | Frecuencia: sinusoides y transformada de Fourier | pendiente |
+| L7 | Procesos estocásticos, ruido blanco y autocorrelación | pendiente |
+| L8 | Modelos AR, MA, ARMA y Yule-Walker | pendiente |
+| L9 | Identificación gráfica (FOPDT) | pendiente |
+| L10 | Mínimos cuadrados desde cero | pendiente |
+| L11 | ARX, regresores, simulación y predicción | pendiente |
+| L12 | Recursivo, factor de olvido y señales de excitación (PRBS) | pendiente |
+| L13 | Validación: FIT, residuos, Ljung-Box | pendiente |
+| L14 | Espacio de estados, controlabilidad y observabilidad | pendiente |
+| L15 | Observadores, control por polos y filtro de Kalman | pendiente |
