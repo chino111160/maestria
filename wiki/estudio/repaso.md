@@ -97,7 +97,7 @@ A pedido del usuario (nuevo en el tema): repaso desde el principio, con teoría 
 | L2 | Señales y tiempo discreto: muestreo, secuencias, notación, ruido, media y varianza | **dada** (`L2_senales_tiempo_discreto.m`) |
 | L3 | Sistemas LTI: lineal, invariante, causal, estable | **dada** (`L3_sistemas_LTI.m`) |
 | L4 | Respuesta al impulso y convolución | **dada** (`L4_impulso_convolucion.m`) |
-| L5 | Ecuaciones en diferencias | pendiente |
+| L5 | Ecuaciones en diferencias | **dada** (`L5_ecuaciones_diferencias.m`) |
 | L6 | Frecuencia: sinusoides y transformada de Fourier | pendiente |
 | L7 | Procesos estocásticos, ruido blanco y autocorrelación | pendiente |
 | L8 | Modelos AR, MA, ARMA y Yule-Walker | pendiente |
