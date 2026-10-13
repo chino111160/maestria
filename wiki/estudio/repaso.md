@@ -96,7 +96,7 @@ A pedido del usuario (nuevo en el tema): repaso desde el principio, con teoría 
 | L1 | ¿Qué es identificar un sistema? Los 4 pasos, caja negra y caja gris, un ejemplo completo | **dada** (`L1_que_es_identificar.m`) |
 | L2 | Señales y tiempo discreto: muestreo, secuencias, notación, ruido, media y varianza | **dada** (`L2_senales_tiempo_discreto.m`) |
 | L3 | Sistemas LTI: lineal, invariante, causal, estable | **dada** (`L3_sistemas_LTI.m`) |
-| L4 | Respuesta al impulso y convolución | pendiente |
+| L4 | Respuesta al impulso y convolución | **dada** (`L4_impulso_convolucion.m`) |
 | L5 | Ecuaciones en diferencias | pendiente |
 | L6 | Frecuencia: sinusoides y transformada de Fourier | pendiente |
 | L7 | Procesos estocásticos, ruido blanco y autocorrelación | pendiente |
