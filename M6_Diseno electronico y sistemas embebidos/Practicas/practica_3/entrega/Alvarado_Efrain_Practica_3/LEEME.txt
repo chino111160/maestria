@@ -1,0 +1,26 @@
+PRACTICA 3 - Diseno esquematico jerarquico y PCB con reglas de diseno (Altium Designer 26.10.1)
+Estudiante: Efrain Alvarado - Maestria en Ciencias de la Ingenieria Electrica, mencion Electronica y Control (Cohorte IV)
+Asignatura: Diseno Electronico y Sistemas Embebidos - Tutor: Ing. Juan Diego Belesaca, MsC.
+
+CONTENIDO
+
+Informe_Practica_3.pdf              Informe tecnico en formato paper (4 paginas, IEEEtran).
+Esquemas_y_PCB_practica_3.pdf       Las 5 hojas del esquema, la impresion del PCB y el reporte del apilado (generado con Altium).
+Lista_de_materiales_practica_3.csv  55 componentes agrupados en 22 lineas (sin numeros de parte ni proveedores).
+Reporte_DRC_practica_3.html         Design Rule Check: 0 violaciones en las reglas activas.
+proyecto/                           Proyecto Altium abrible: practica_3.PrjPcb
+    Gerarquico.SchDoc               Esquematico padre (jerarquico).
+    fuente.SchDoc                   Etapa de potencia.
+    Microcontrolador.SchDoc         dsPIC30F4011, DAC0808 y DAC R-2R con LM324.
+    Amplificador.SchDoc             Dos LM386.
+    MontajeScrew.SchDoc             Cuatro agujeros de montaje conectados a GND.
+    practica_3.PcbDoc, practica_3.PcbLib   PCB de 2 capas y libreria de huellas.
+    BoardShape.dxf                  Contorno entregado por el profesor.
+informe_fuente/                     Fuente LaTeX del informe y sus figuras.
+
+NOTAS
+- Los nombres de las hojas son los de la guia: Gerarquico, fuente, Amplificador, Microcontrolador y MontajeScrew. Dentro del PCB, la ruta jerarquica interna de los componentes conserva el nombre antiguo del padre (SCH_Padre); no afecta al diseno.
+- PCB de dos capas, todos los componentes en la capa superior, poligono de GND en la capa inferior, espesor 62 mil, reglas de la Tabla 1 aplicadas.
+- Las reglas de separacion serigrafia-pad y serigrafia-serigrafia estan desactivadas en el DRC y la serigrafia no se reviso a ojo.
+- La distancia al borde de 0,5 mm se comprobo por geometria para componentes y pistas; el reporte del DRC no la lista como comprobacion propia.
+- Las observaciones electricas sobre el circuito de la guia estan en la seccion V del informe.
