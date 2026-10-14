@@ -814,3 +814,9 @@ Se leyó `Guia_Practica3.pdf`: PCB de 2 capas con polígono de GND, reglas míni
 ## [2026-10-12] ingest | Práctica 3 — hojas renombradas según la guía y ZIP rehecho
 
 Se renombraron las hojas de la versión fiel a `Gerarquico`, `fuente` y `Microcontrolador` (con respaldo previo), se verificó en Altium (compila sin errores, ECO sin diferencias), se regeneró el PDF y se rehizo `entrega/Alvarado_Efrain_Practica_3.zip` con la lista de materiales, el informe y las figuras actualizadas. Detalle en [[entidades/practica-3-fuente-amplificador-microcontrolador]].
+
+## [2026-10-13] ingest | M7 — Activity No. 1 de `04_StateSpace` (intercambiador de calor): espacio de estados y control con dos válvulas en Simulink
+
+A pedido del usuario se resolvió la actividad de la lámina 16 de `04_StateSpace.pdf` con un modelo de Simulink que controla las dos entradas (válvula de vapor y de agua) a la vez con una sola salida (temperatura). Como las dos funciones de transferencia comparten el denominador, el modelo de estado tiene dos estados (`x1=y`, `x2=ẏ`) y `B` con dos columnas; las dos válvulas actúan en el mismo punto, así que son actuadores redundantes de distinta potencia (1 y 6.5 °C por 1 %). El control usa una fuerza equivalente (realimentación de estado más integrador, con un observador porque solo se mide la temperatura) y la reparte entre las válvulas. Resultados verificados en la simulación y en el modelo en lazo abierto; ver [estudio/pendientes.md](estudio/pendientes.md).
+
+Dos hechos del entorno aparecieron: la ruta `matlab` de esta sesión resolvía a R2026b, una instalación sin Simulink ni toolboxes, mientras que R2026a (ruta explícita) tiene Simulink y Control System Toolbox; y para que los `.slx` abran sin errores fuera del script hubo que escribir los valores numéricos dentro de cada bloque en vez de usar variables del espacio de trabajo.
