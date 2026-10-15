@@ -45,7 +45,7 @@ El `server.json` nuevo del profesor es un tablero **mínimo** (1 entrada discret
 
 ## Pendiente
 
-- Capturas de pantalla: la 3 (UaExpert), 4 (Explorador con Válvula ON) y 5 (propiedades de `Presion`) están en pantalla y falta guardarlas; faltan las 1 y 2 de Ignition (panel 4/4 y Quick Client).
+- Capturas de pantalla: las **1 y 2 de Ignition ya están guardadas** en `Taller_3_entrega/evidencias/capturas/` (panel 4/4 y Quick Client con 3 variables); la 3 (UaExpert), 4 (Explorador con Válvula ON) y 5 (propiedades de `Presion`) las tiene el usuario en pantalla y falta guardarlas como imágenes.
 - Opcional: repetir la conexión de UaExpert con `localhost:50000` (los 7 endpoints de `opc-plc`).
 - Informe de la práctica 2 (la tarea 7 y el CSV de la tarea 2 van en el informe, según la guía); no está redactado.
 - Avance del bloque 4 de la guía: conectar a `opc-plc` con Basic256Sha256 · SignAndEncrypt y comparar la pestaña Mensajes.
