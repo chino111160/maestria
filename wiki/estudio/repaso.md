@@ -108,3 +108,9 @@ A pedido del usuario (nuevo en el tema): repaso desde el principio, con teoría 
 | L13 | Validación: FIT, residuos, Ljung-Box | pendiente |
 | L14 | Espacio de estados, controlabilidad y observabilidad | pendiente |
 | L15 | Observadores, control por polos y filtro de Kalman | pendiente |
+
+## Repaso conceptual guiado del Taller 3 (OPC UA), 2026-10-15
+
+A pedido del usuario («volver a comenzar desde el inicio, más a fondo los conceptos»), tras terminar las tareas 1–7, se hizo un repaso en ocho capítulos, con la planta lechera como hilo, esquemas y simuladores en el chat: (1) el problema de los protocolos industriales y la diferencia dato/significado; (2) Modbus: las cuatro cajas de casillas; (3) OPC UA: nodos, NodeId, namespaces, atributos, tipos y propiedades; (4) servicios (`Browse`, `Read`, `Write`, `Call`), `StatusCode` y las tres capas de una conversación (transporte, canal seguro, sesión); (5) suscripción: muestreo, deadband, intervalo de publicación y el truco de los `PublishRequest` pendientes (60/30/10 avisos frente a 600 lecturas de Modbus); (6) seguridad: modos `None`/`Sign`/`SignAndEncrypt`, políticas, endpoints, certificados, identidad de aplicación y de usuario, permisos por dato; (7) Docker y la red: imagen, contenedor, Compose, red `ot-lab`, puertos publicados, `localhost`, volúmenes y montajes; (8) el recorrido del laboratorio tarea por tarea con sus conceptos.
+
+Estado: **explicado** los ocho capítulos. El usuario **no respondió por escrito las preguntas de comprobación** de ninguno (se dieron las respuestas para autocorrección), así que no hay evidencia de que los conceptos estén firmes. Propuesto y pendiente de elegir: un mini-examen final de unas 10 preguntas, la redacción del informe de la práctica 2 o una guía de estudio de una página. Relacionado: [[../entidades/taller-3-opcua-ot-lab]].

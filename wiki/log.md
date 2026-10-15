@@ -836,3 +836,7 @@ Se leyó `Taller3_OPCUA_INI.pdf` (29 págs.) y se creó [[entidades/taller-3-opc
 Las tareas 2, 3, 4, 6 y 7 las ejecutó Claude a petición, con evidencias en `Taller_3_entrega/evidencias/`: CSV de 30 mensajes, apertura de sesión de 8 mensajes (1 585 B), `GetEndpoints` 1 frente a 7 endpoints, suscripción **60 / 30 / 10** notificaciones en 60 s (muestreo por defecto, 2000 ms, deadband 5; sale del script propio porque el Explorador falla con Deadband: `TypeError ... datachange_filter`), Ignition 4/4 conectadas y reto `PLC1.Presion` con método `Reiniciar()`. Quedan la tarea 5 (UaExpert no está instalado), las capturas y el informe.
 
 También se repasó Modbus leyendo `tableros.pcapng` en Wireshark sin descifrar bytes, a petición del usuario, que se sentía perdido. El informe del Taller 5 fue entregado por el usuario ese día; no se verificó contra la guía web de 80 láminas. Actualizados `estudio/pendientes.md`, `estudio/repaso.md` y `index.md`.
+
+## [2026-10-15] sintesis | Repaso conceptual guiado del Taller 3 (OPC UA) en ocho capítulos
+
+Tras cerrar las siete tareas del [[entidades/taller-3-opcua-ot-lab]], el usuario pidió empezar de nuevo con más fondo en los conceptos. Se explicaron ocho capítulos, de los protocolos industriales y Modbus hasta la seguridad de OPC UA y Docker, con esquemas y dos simuladores en el chat (suscripción con muestreo y deadband, selector de direcciones `localhost`/nombre). Detalle y estado en [[estudio/repaso]]. Los comprobantes de cada capítulo quedaron sin responder por el usuario.
