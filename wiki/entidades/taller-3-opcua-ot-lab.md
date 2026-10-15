@@ -22,11 +22,11 @@ Teoría de la guía: de OPC clásico (COM/DCOM, solo Windows) a OPC UA (IEC 6254
 | 2 | Explorador: conectar con None/anónimo, atributos, escribir Válvula y LED | Claude, a petición | hecha; `WriteRequest` 100 B (Válvula) y 93 B (LED), `WriteResponse Good` 64 B; tabla de 30 mensajes en CSV |
 | 3 | Endpoints y apertura de sesión | Claude, a petición | hecha: 8 mensajes, 1 585 B, ≈7 ms; `opcua-py` 1 endpoint (None) frente a 7 de `opc-plc` |
 | 4 | Suscripción en `opc-plc` (FastUInt1 / SlowUInt1, Sampling, Deadband) | Claude, a petición | hecha: 60 / 30 / 10 notificaciones en 60 s (ver abajo) |
-| 5 | UaExpert | el usuario | **pendiente**: no está instalado (requiere cuenta gratuita de Unified Automation); la ejecución es del usuario |
+| 5 | UaExpert | el usuario | hecha (14-oct, ~21:45): instalado 2.0.2 (firma Unified Automation GmbH verificada), conectado a `localhost:4840/lab/`, 4 variables en Good, `Valvula ← true` Good, `Nivel` → `BadUserAccessDenied` (el servidor no cambió) |
 | 6 | Ignition como cliente OPC UA | Claude, con la sesión que abrió el usuario | hecha: 4/4 conectadas, Quick Client con Nivel, Temperatura y Presion en GOOD |
-| 7 | Reto: `PLC1.Presion` (bar, senoide 1 ± 0,5, 30 s, rango 0–2) y método `Reiniciar()` | Claude, a petición | hecha en el servidor (ver abajo); falta la lectura en UaExpert |
+| 7 | Reto: `PLC1.Presion` (bar, senoide 1 ± 0,5, 30 s, rango 0–2) y método `Reiniciar()` | Claude, a petición; lectura en UaExpert del usuario | hecha: UaExpert muestra `EngineeringUnits = bar` (String) y `EURange` Low 0 / High 2, y `Reiniciar` devuelve `Int32 = 1` |
 
-Evidencias (archivos, no versionados en git salvo petición): `M8_Informatica Industrial/Taller_3_entrega/evidencias/` → `tabla_mensajes_opcua_tarea2.csv`, `tarea3_apertura_sesion.md`, `tarea4_suscripcion_opc-plc.md`, `suscripcion_fastuint1.py`, `tarea6_ignition.md`, `tarea7_reto_presion.md`. **Faltan las capturas de pantalla**, que debe tomar el usuario (el navegador integrado no guarda imágenes como archivo).
+Evidencias (archivos, no versionados en git salvo petición): `M8_Informatica Industrial/Taller_3_entrega/evidencias/` → `tabla_mensajes_opcua_tarea2.csv`, `tarea3_apertura_sesion.md`, `tarea4_suscripcion_opc-plc.md`, `suscripcion_fastuint1.py`, `tarea5_uaexpert.md`, `tarea6_ignition.md`, `tarea7_reto_presion.md`. **Faltan las capturas de pantalla**, que debe tomar el usuario (el navegador integrado no guarda imágenes como archivo).
 
 ## Hallazgos que conviene recordar
 
@@ -45,7 +45,7 @@ El `server.json` nuevo del profesor es un tablero **mínimo** (1 entrada discret
 
 ## Pendiente
 
-- Instalar UaExpert (cuenta gratuita en unified-automation.com), conectar a `localhost:4840/lab/` y `localhost:50000`, Data Access View, escribir Válvula, ver `EngineeringUnits` y `EURange` de `Presion` (tareas 5 y 7).
-- Capturas de pantalla de las tareas 2, 5, 6 y 7.
+- Capturas de pantalla: la 3 (UaExpert), 4 (Explorador con Válvula ON) y 5 (propiedades de `Presion`) están en pantalla y falta guardarlas; faltan las 1 y 2 de Ignition (panel 4/4 y Quick Client).
+- Opcional: repetir la conexión de UaExpert con `localhost:50000` (los 7 endpoints de `opc-plc`).
 - Informe de la práctica 2 (la tarea 7 y el CSV de la tarea 2 van en el informe, según la guía); no está redactado.
 - Avance del bloque 4 de la guía: conectar a `opc-plc` con Basic256Sha256 · SignAndEncrypt y comparar la pestaña Mensajes.
