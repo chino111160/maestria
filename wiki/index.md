@@ -104,6 +104,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado, 9/9 servicios Up tras corregir un incidente real (compose equivocado, 30-sep) (M8)
 - [Taller 1 — Contenedores Docker y ot-lab](entidades/taller-1-docker.md) — 3 ejercicios + ot-lab con 9 servicios y 5 comprobaciones; más prácticas de cap. 5 (SCADA, Wireshark, seguridad) (M8, 2026-09-24)
 - [Taller 5 — Prácticas guiadas (Modbus, OPC UA, SCADA, tráfico, honeypot, MQTT)](entidades/taller-5-practicas-guiadas-otlab.md) — los 5 bloques + extra FUXA/Node-RED/MQTT + comparativa de sondeo, resueltos paso a paso (M8, 2026-09-30/10-02)
+- [Taller 3 — OPC UA, UaExpert e Ignition (Explorador OPC UA)](entidades/taller-3-opcua-ot-lab.md) — 7 tareas: terminal, Explorador, apertura de sesión, suscripción 60/30/10, Ignition 4/4, reto `Presion`; más la actualización de `ot-lab` tras el forced update del profesor (M8, 2026-10-14)
 - [Luis Ismael Minchala Ávila](entidades/luis-ismael-minchala.md) — profesor M7, control y energías renovables
 - [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)
