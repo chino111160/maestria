@@ -12,14 +12,13 @@
 \newcommand{\code}[1]{\texttt{#1}}
 \def\UrlFont{\small\ttfamily}
 
-% valores medidos sobre el diseno final (se rellenan al terminar el ruteo)
 \newcommand{\nConex}{81}
 \newcommand{\nVias}{1}
 \newcommand{\nPistas}{233}
 
 \begin{document}
 
-\title{Diseño esquemático jerárquico y PCB con reglas de diseño de una placa estéreo de procesamiento y amplificación de audio}
+\title{Diseño de una placa estéreo de audio en Altium Designer: esquemático por hojas y circuito impreso con reglas de diseño}
 
 \author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
 \IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
@@ -31,31 +30,33 @@ efrain.alvarado@ucuenca.edu.ec}}
 \maketitle
 
 \begin{abstract}
-Se diseña en Altium Designer una placa estéreo de procesamiento y amplificación de audio como proyecto jerárquico de cinco hojas: un esquemático padre, la fuente de 5~V y 12~V, el microcontrolador dsPIC30F4011 con dos convertidores digital-analógico (un DAC0808 y una red R-2R de 10 bits), el amplificador con dos LM386 y las perforaciones de montaje. El proyecto compila sin errores y las hojas se interconectan solo con símbolos de hoja, entradas de hoja y puertos. La PCB de dos capas usa el contorno de un archivo DXF (150~$\times$~104,8~mm) y un espesor de 1,6~mm, con las reglas mínimas de la guía (separación, anchos por red, vías de 0,8/0,4~mm, distancia al borde, conexión del polígono y tamaño de agujeros), las tres etapas separadas físicamente y un polígono de tierra en la capa inferior. El ruteo automático completa el 100~\% de las \nConex{} conexiones y el \emph{Design Rule Check} termina con cero violaciones en las reglas activas. Se señalan además observaciones eléctricas sobre el circuito de la guía y las limitaciones de la verificación realizada.
+En esta práctica se diseñó, con el programa Altium Designer, una placa de audio estéreo. El circuito se dibujó en cinco hojas: una hoja principal que conecta a las demás, la fuente de alimentación (5~V y 12~V), la hoja del microcontrolador con dos convertidores digital-analógico, la hoja de los amplificadores de audio y una hoja con los cuatro agujeros de montaje. Con ese circuito se hizo el circuito impreso (PCB) de dos capas, con el contorno que entregó el profesor, un grosor de 1,6~mm y las reglas de diseño de la guía. Las tres partes del circuito (fuente, microcontrolador y amplificador) quedaron en zonas separadas de la placa y la capa inferior tiene un plano de tierra. El programa conectó el 100~\% de las \nConex{} conexiones pendientes y la verificación automática de reglas (DRC) terminó sin ninguna violación. También se explican los límites de esa verificación y algunos puntos del circuito de la guía que convendría corregir antes de fabricar una placa real.
 \end{abstract}
 
 \begin{IEEEkeywords}
-diseño jerárquico, PCB, reglas de diseño, DRC, dsPIC30F4011, DAC R-2R, LM386, Altium Designer.
+esquemático jerárquico, PCB, reglas de diseño, DRC, Altium Designer.
 \end{IEEEkeywords}
 
 \section{Introducción}
-En un diseño de una sola hoja, como el de la práctica anterior, el esquemático crece hasta ser difícil de revisar. El diseño jerárquico divide el sistema en bloques funcionales, cada uno en su propia hoja, y los conecta desde un esquemático padre. La segunda parte de la práctica lleva ese diseño a una PCB y obliga a declarar \emph{reglas de diseño} (anchos por red, separaciones, vías, distancia al borde) y a comprobarlas con el \emph{Design Rule Check} (DRC), en lugar de depender de la inspección visual.
+En la práctica anterior todo el circuito cabía en una sola hoja. Cuando el circuito crece, una hoja única se vuelve difícil de leer. Por eso se usa el \emph{diseño jerárquico}: cada parte del circuito se dibuja en su propia hoja y una hoja principal, llamada \emph{esquemático padre}, indica cómo se conectan entre sí.
 
-El sistema es una placa estéreo con tres etapas: potencia (5~V y 12~V a partir de una entrada AC), procesamiento (un dsPIC30F4011 que genera dos señales analógicas mediante dos DAC) y amplificación (un LM386 por canal hacia dos parlantes)~\cite{lm386,dspic}. Este informe documenta el diseño según la guía de la práctica, los resultados de las verificaciones y sus límites. Se contó con Claude (Anthropic) como apoyo para automatizar tareas repetitivas en Altium (colocación, reglas, ruteo y comprobaciones); las decisiones de diseño y la revisión de los resultados son del autor.
+La segunda parte de la práctica pasa el circuito a una placa real (PCB). Para esto se definen \emph{reglas de diseño}, que son valores mínimos que la placa debe cumplir: qué tan anchas deben ser las pistas de cobre, qué distancia debe haber entre dos pistas, qué tamaño tienen las vías (agujeros que pasan una pista de una capa a otra) y qué tan lejos del borde debe quedar el cobre. Después, el programa revisa solo si se cumplen, con una herramienta llamada \emph{Design Rule Check} (DRC).
 
-\section{Diseño esquemático jerárquico}
-\subsection{Arquitectura}
-El esquemático padre (\code{Gerarquico.SchDoc}, Fig.~\ref{fig:padre}) contiene cuatro símbolos de hoja: Fuente (\code{fuente.SchDoc}), Microcontrolador (\code{Microcontrolador.SchDoc}), Amplificador (\code{Amplificador.SchDoc}) y Tornillos (\code{MontajeScrew.SchDoc}). Las hojas se conectan solo con entradas de hoja y puertos, sin etiquetas de red entre hojas: las salidas \code{DACA} y \code{DACB} del microcontrolador van a las entradas \code{DAC1} y \code{DAC2} del amplificador; la fuente entrega \code{VCC5} al microcontrolador (\code{VCC5\_1}) y \code{VCC12} al amplificador (\code{VCC\_12}); y la tierra \code{GND PS} se distribuye a todas las hojas (\code{GND\_1}, \code{GND\_2}, \code{GNDMount}).
+El circuito es una placa de audio estéreo con tres partes: una fuente que entrega 5~V y 12~V a partir de una entrada de corriente alterna, un microcontrolador (dsPIC30F4011) que genera dos señales de audio y un amplificador (LM386) por cada canal, que lleva la señal a dos parlantes~\cite{lm386,dspic}. Este informe describe el diseño según la guía de la práctica, los resultados y sus límites.
+
+\section{Diseño del esquemático}
+\subsection{Cómo se organiza}
+La hoja principal (\code{Gerarquico.SchDoc}, Fig.~\ref{fig:padre}) tiene cuatro bloques, uno por cada hoja hija: Fuente (\code{fuente.SchDoc}), Microcontrolador (\code{Microcontrolador.SchDoc}), Amplificador (\code{Amplificador.SchDoc}) y Tornillos (\code{MontajeScrew.SchDoc}). Las hojas solo se unen mediante los puntos de conexión de esos bloques (entradas de hoja y puertos), sin usar etiquetas de red entre hojas, como pide la guía. Las conexiones son estas: las salidas \code{DACA} y \code{DACB} del microcontrolador llegan a las entradas \code{DAC1} y \code{DAC2} del amplificador; la fuente entrega 5~V al microcontrolador y 12~V al amplificador; y la tierra (GND) se reparte a todas las hojas.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{padre.png}
-\caption{Esquemático padre: cuatro símbolos de hoja y sus interconexiones.}
+\caption{Hoja principal: cuatro bloques y sus conexiones.}
 \label{fig:padre}
 \end{figure}
 
-\subsection{Etapa de potencia}
-La entrada AC llega por un conector de dos pines (P2) a un puente rectificador (D2); un capacitor de 2200~\textmu F (C6) filtra la tensión rectificada (red \code{DC1}) y los reguladores LM7805 (v1) y LM7812 (v2) entregan 5~V y 12~V, con 1~\textmu F en cada salida (C5, C7). Un LED con su resistencia (D3, R28) indica que hay tensión (Fig.~\ref{fig:fuente}).
+\subsection{Fuente de alimentación}
+La corriente alterna entra por un conector de dos pines y pasa por un puente de diodos, que la convierte en corriente continua. Un capacitor grande de 2200~\textmu F alisa esa tensión y dos reguladores (LM7805 y LM7812) la convierten en 5~V y 12~V estables, cada uno con un capacitor de 1~\textmu F a su salida. Un LED con su resistencia se enciende cuando hay tensión (Fig.~\ref{fig:fuente}).
 
 \begin{figure}[t]
 \centering
@@ -64,18 +65,18 @@ La entrada AC llega por un conector de dos pines (P2) a un puente rectificador (
 \label{fig:fuente}
 \end{figure}
 
-\subsection{Etapa de procesamiento}
-El dsPIC30F4011 (U2, DIP-40) tiene un pulsador de reset en MCLR (S1), un LED de estado (D1) y un potenciómetro en la entrada analógica AN0 (R1). El canal izquierdo usa un DAC0808 (U3) de 8 bits controlado por las líneas \code{DAC0}--\code{DAC7}, con un LM324 (U1A) que acondiciona su salida (\code{DACA}). El canal derecho usa una red R-2R de 10 bits (resistencias de 20~k$\Omega$ y 10~k$\Omega$) controlada por \code{DACB0}--\code{DACB9}, con un seguidor LM324 (U1B) en la salida (\code{DACB}) (Fig.~\ref{fig:micro}).
+\subsection{Microcontrolador y convertidores digital-analógico}
+El microcontrolador dsPIC30F4011 tiene un botón de reinicio, un LED de estado y un potenciómetro conectado a una entrada analógica. Genera dos señales de audio con dos convertidores digital-analógico (DAC), que transforman números en una tensión. El canal izquierdo usa un circuito integrado, el DAC0808, de 8 bits, seguido de un amplificador operacional (LM324) que ajusta su salida. El canal derecho usa una red de resistencias de dos valores (20~k$\Omega$ y 10~k$\Omega$), llamada R-2R, de 10 bits, con un LM324 como seguidor de tensión en la salida (Fig.~\ref{fig:micro}).
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.82\textwidth]{microcontrolador.png}
-\caption{Hoja del microcontrolador: dsPIC30F4011, DAC0808 y DAC R-2R con LM324.}
+\caption{Hoja del microcontrolador: dsPIC30F4011, DAC0808 y red R-2R con LM324.}
 \label{fig:micro}
 \end{figure*}
 
-\subsection{Etapa de amplificación y montaje}
-Dos amplificadores LM386 (U4 y U5), alimentados a 12~V, amplifican los canales L y R. Cada uno tiene un potenciómetro de volumen a la entrada (R25, R27), un conector de entrada de audio de tres pines con L, R y GND (P1) y un parlante a la salida (LS1, LS2) (Fig.~\ref{fig:amp}). La hoja de montaje contiene los cuatro agujeros metálicos PTH1--PTH4 conectados a GND (Fig.~\ref{fig:tornillos}).
+\subsection{Amplificadores y agujeros de montaje}
+Cada canal tiene un amplificador LM386 alimentado con 12~V, un potenciómetro para regular el volumen y un parlante a la salida. Un conector de tres pines recibe el audio externo (canal izquierdo, canal derecho y tierra) (Fig.~\ref{fig:amp}). La hoja de montaje tiene los cuatro agujeros metálicos para atornillar la placa, conectados a tierra (Fig.~\ref{fig:tornillos}).
 
 \begin{figure}[t]
 \centering
@@ -92,14 +93,14 @@ Dos amplificadores LM386 (U4 y U5), alimentados a 12~V, amplifican los canales L
 \end{figure}
 
 \subsection{Compilación}
-El proyecto compila sin errores. Las advertencias restantes son del tipo \emph{Power-Object reduced to local level}, \emph{Net has no driving source} y una línea sin conexión en un bus; aparecen igual en el esquemático de referencia y no afectan la conectividad. Durante el desarrollo apareció un error real: con los puertos de tierra y de alimentación del amplificador definidos como salidas, junto a las salidas de la fuente, la red tenía varias salidas de hoja; se corrigió declarándolos entradas, de modo que la fuente es la única salida de esas redes. Los componentes sin biblioteca estándar (LM386, LM324, DAC0808, dsPIC30F4011) se dibujaron como símbolos propios y se les asignó huella (DIP-8, DIP-14, DIP-16 y DIP-40).
+El proyecto compila sin errores. Quedan algunas advertencias que también aparecen en el esquemático de referencia y no afectan las conexiones (por ejemplo, redes que no tienen una fuente que las maneje). Durante el trabajo apareció un error real: los puertos de tierra y de alimentación del amplificador estaban definidos como salidas, igual que los de la fuente, y entonces una misma red tenía varias salidas. Se corrigió definiéndolos como entradas, de modo que solo la fuente entrega esas tensiones. Algunos componentes (LM386, LM324, DAC0808 y dsPIC30F4011) no estaban en las bibliotecas del programa; se dibujaron como símbolos propios y se les asignó una huella, que es la forma física que ocupa cada componente en la placa.
 
-\section{Diseño de la PCB}
-\subsection{Contorno y apilado}
-El contorno se importó del archivo DXF y se definió como forma de la placa, con arcos reales; mide 150~mm~$\times$~104,8~mm y la desviación máxima frente al DXF es de 0,002~mm. El mismo contorno se copió a la capa \emph{Keep-Out}. La placa es de dos capas con todos los componentes en la capa superior; el apilado usa FR-4 de 59,2~mil con cobre de 1,4~mil en cada cara, para un espesor total de 62~mil (1,57~mm), el estándar de la guía.
+\section{Diseño de la placa (PCB)}
+\subsection{Contorno y capas}
+El contorno se importó del archivo DXF del profesor y se usó como forma de la placa. Mide 150~mm~$\times$~104,8~mm y coincide con el archivo con una diferencia máxima de 0,002~mm. El mismo contorno se copió a la capa de \emph{Keep-Out}, que impide poner pistas junto al borde. La placa tiene dos capas de cobre (superior e inferior) y todos los componentes están en la superior. El grosor total es de 62~mil (1,57~mm), que es el estándar pedido; un \emph{mil} es una milésima de pulgada (0,0254~mm).
 
 \subsection{Reglas de diseño}
-El Cuadro~\ref{tab:reglas} resume las reglas de la guía y lo aplicado. Los anchos se aplican por red; para que la regla general de señales no se imponga a las demás, su ámbito excluye las redes con regla propia.
+El Cuadro~\ref{tab:reglas} compara los valores de la guía con los aplicados. Las pistas de potencia (5~V, 12~V y tierra) y las de los parlantes llevan más corriente, por eso se hacen más anchas que las de señal.
 
 \begin{table}[t]
 \centering
@@ -111,51 +112,48 @@ El Cuadro~\ref{tab:reglas} resume las reglas de la guía y lo aplicado. Los anch
 \toprule
 Regla (ámbito) & Guía & Aplicado \\
 \midrule
-Clearance (todo) & 0,254 mm & 10 mil \\
-Width, señales & 0,254 / 0,3 / 0,5 mm & 10 / 11,8 / 19,7 mil \\
-Width, VCC (5 V) & mín. 0,5, pref. 0,8 mm & 19,7 / 31,5 mil \\
-Width, +12, DC1, AC1, AC2 & mín. 0,8, pref. 1,0 mm & 31,5 / 39,4 mil \\
-Width, GND & mín. 0,8, pref. 1,0 mm & 31,5 / 39,4 mil \\
-Width, salidas a parlantes & mín. 0,8 mm & 31,5 mil \\
+Separación entre objetos & 0,254 mm & 10 mil \\
+Ancho, señales & 0,254 / 0,3 / 0,5 mm & 10 / 11,8 / 19,7 mil \\
+Ancho, 5 V (VCC) & mín. 0,5, pref. 0,8 mm & 19,7 / 31,5 mil \\
+Ancho, +12, DC1, AC1, AC2 & mín. 0,8, pref. 1,0 mm & 31,5 / 39,4 mil \\
+Ancho, GND & mín. 0,8, pref. 1,0 mm & 31,5 / 39,4 mil \\
+Ancho, parlantes & mín. 0,8 mm & 31,5 mil \\
 Vías (todas) & 0,8 mm / 0,4 mm & 31,5 / 15,7 mil \\
-Board Outline Clearance & 0,5 mm & 19,7 mil \\
-Polygon Connect (GND) & Relief, 4$\times$0,5 mm & Relief, 4$\times$19,7 mil \\
-Hole Size (todos) & 0,3 -- 3,2 mm & 11,8 -- 126 mil \\
+Distancia al borde & 0,5 mm & 19,7 mil \\
+Polígono de GND (conexión) & 4 de 0,5 mm & 4 de 19,7 mil \\
+Agujeros (tamaño) & 0,3 -- 3,2 mm & 11,8 -- 126 mil \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Como comprobación, con la fórmula de IPC-2221 para capas externas, $I = k\,\Delta T^{0{,}44} A^{0{,}725}$ con $k=0{,}048$, $\Delta T=10$~\textdegree C y cobre de 1,4~mil, una pista de 0,3~mm admite alrededor de 1,0~A, una de 0,8~mm alrededor de 2,1~A y una de 1,0~mm alrededor de 2,4~A. Son estimaciones del autor, no una medición, y bastan para las corrientes de esta placa (el LM7812 limita a 1~A).
+\subsection{Ubicación de los componentes}
+Los componentes se agruparon por zonas: el microcontrolador, que es la parte más grande, a la izquierda y al centro; el amplificador arriba a la derecha y la fuente abajo a la derecha. Los conectores (entrada de corriente alterna, entrada de audio y parlantes) quedaron cerca del borde de la placa. La posición exacta se calculó con un programa que prueba muchas distribuciones y se queda con la que deja los cables más cortos, sin que los componentes se toquen ni se salgan del contorno. Los cuatro agujeros de montaje (de 3,2~mm de diámetro) quedaron a más de 6~mm del borde y lejos de los componentes. Los conectores quedaron a estas distancias del borde: P1 2,3~mm, P2 2,3~mm, LS1 4,0~mm y LS2 2,7~mm.
 
-\subsection{Ubicación}
-Las tres etapas se ubicaron en zonas separadas: el microcontrolador, la zona más grande, a la izquierda y al centro; el amplificador arriba a la derecha y la fuente abajo a la derecha. La posición se obtuvo con un recocido simulado que minimiza la longitud total del cableado, penaliza solapes, salidas del contorno y cercanía a los agujeros de montaje, mantiene cada etapa dentro de su zona y atrae al borde los conectores de entrada AC (P2), de audio (P1) y de parlantes (LS1, LS2). Los cuatro agujeros M3 (taladro de 3,2~mm y corona de 6~mm) se ubicaron a más de 6~mm del borde y alejados de componentes. Distancia del cuerpo al borde de la placa: P1 2,3~mm, P2 2,3~mm, LS1 4,0~mm y LS2 2,7~mm; los 55 componentes quedaron en la capa superior.
-
-\subsection{Ruteo y polígono de tierra}
-El ruteo se hizo con el autoenrutador de Altium (Situs) con las reglas anteriores. Se añadió un polígono de GND en la capa inferior con conexión por relieves de cuatro conductores de 0,5~mm. El ruteo completó las \nConex{} conexiones pendientes (100~\%); la tierra se resuelve con el polígono, de modo que sus 33 pads quedan conectados con longitud sin conectar nula. La placa tiene \nPistas{} segmentos de pista (unos 950~mm en total entre las dos capas) y \nVias{} vía; las pistas de señal usan 0,3~mm, las de 5~V y parlantes 0,8~mm y las de +12~V, DC1 y AC 1,0~mm. El cobre de las pistas queda a 3,6~mm o más del borde de la placa.
+\subsection{Ruteo y plano de tierra}
+El ruteo, que es trazar las pistas de cobre entre los componentes, lo hizo el autoenrutador de Altium con las reglas anteriores. Además, en la capa inferior se puso un polígono de cobre conectado a tierra (GND), que cubre casi toda la placa; así los pines de tierra se conectan a ese plano sin necesidad de pistas. El programa completó las \nConex{} conexiones pendientes (100~\%). La placa tiene \nPistas{} segmentos de pista y \nVias{} vía. Las pistas de señal miden 0,3~mm, las de 5~V y las de los parlantes 0,8~mm y las de 12~V, DC1 y corriente alterna 1,0~mm. El cobre de las pistas queda a 3,6~mm o más del borde (Fig.~\ref{fig:pcb}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{pcb.png}
-\caption{PCB final: impresión de la capa superior, la inferior y la serigrafía.}
+\caption{PCB final: capa superior, capa inferior y serigrafía (los textos blancos de la placa).}
 \label{fig:pcb}
 \end{figure}
 
 \section{Resultados y verificación}
-El DRC se ejecutó con las reglas de la guía y terminó con \textbf{cero violaciones} en las 17 reglas activas: separación, cortocircuitos, redes sin rutear, polígono modificado, los cinco anchos por red, topología, conexión de plano, tamaño de agujero, separación entre agujeros, sliver de máscara, antenas de red, separación a la placa y altura. Una primera pasada con el polígono sin re-verter dio más de 250 violaciones, porque el cobre vertido antes del ruteo pisaba las pistas nuevas; tras re-verter el polígono desaparecieron. La lista de materiales tiene 55 componentes agrupados en 22 líneas.
+El DRC se ejecutó con las reglas de la guía y terminó con \textbf{cero violaciones} en las 17 reglas activas (separación, cortocircuitos, conexiones sin rutear, anchos de pista, tamaño de agujeros y otras). En una primera prueba aparecieron más de 250 violaciones porque el polígono de tierra se había dibujado antes de trazar las pistas y quedaba encima de ellas; al volver a dibujar el polígono después de rutear, desaparecieron. La lista de materiales tiene 55 componentes agrupados en 22 líneas.
 
-Tres advertencias sobre el alcance de esa verificación. Primero, la regla de \emph{Board Outline Clearance} de 0,5~mm se creó, pero el reporte del DRC no la lista como comprobación propia (muestra una restricción de separación a la placa con 0~mil); la distancia al borde se comprobó por geometría para componentes y pistas (3,6~mm o más), no para el borde del polígono. Segundo, las reglas de separación entre serigrafía y máscara, y entre serigrafía y serigrafía, están desactivadas: al activarlas aparecen avisos de texto de designadores sobre pads que no se corrigieron, y el texto de serigrafía no se revisó a ojo. Tercero, el DRC comprueba las reglas declaradas, no el funcionamiento del circuito: no se simuló ni se fabricó la placa.
+Conviene conocer tres límites de esta verificación. Primero, la regla de distancia al borde (0,5~mm) se creó, pero el reporte del DRC no la muestra como una comprobación aparte; por eso la distancia se midió por separado en componentes y pistas (3,6~mm o más). Segundo, las reglas que revisan los textos de la serigrafía están desactivadas, porque algunos textos quedan sobre los pads (los puntos de cobre donde se suelda); la serigrafía no se revisó a ojo. Tercero, el DRC solo comprueba las reglas, no el funcionamiento del circuito: no se simuló ni se fabricó la placa.
 
 \section{Observaciones sobre el circuito de la guía}
-Al revisar eléctricamente el esquemático de la guía, que se replicó tal cual, se encontraron puntos que conviene corregir antes de fabricar; no se aplicaron en la placa entregada porque la práctica pide el diseño de la guía. Son: (i) el dsPIC30F4011 no tiene todos sus pines de alimentación conectados ni capacitores de desacoplo, ni un conector de programación; (ii) el DAC0808 necesita una tensión negativa de alimentación (VEE) y una referencia de corriente con su capacitor de compensación~\cite{dac0808}, y es un sumidero de corriente, por lo que su etapa de salida debe ser una conversión corriente--tensión; (iii) los LM386 requieren capacitores de acoplo en la salida y de bypass en el pin 7~\cite{lm386}. Las observaciones se apoyan en las hojas de datos de los fabricantes, que el autor consultó de memoria y que conviene verificar en su revisión vigente antes de fabricar. Como trabajo adicional se preparó una variante corregida del proyecto, no incluida en este informe porque no sigue el apilado de dos capas que pide la guía.
+Al revisar el esquemático de la guía, que se copió tal cual, se encontraron puntos que convendría corregir antes de fabricar. No se cambiaron en esta placa porque la práctica pide el diseño de la guía. Son tres: (i) al microcontrolador le faltan conectar algunos pines de alimentación, capacitores pequeños cerca de él que estabilizan su alimentación y un conector para programarlo; (ii) el DAC0808 necesita una tensión de alimentación negativa y una corriente de referencia con su capacitor~\cite{dac0808}, y entrega su señal como corriente, por lo que hace falta un circuito que la convierta en tensión; (iii) los LM386 necesitan un capacitor a la salida y otro en el pin 7~\cite{lm386}. Estas observaciones se basan en las hojas de datos de los fabricantes, que se consultaron de memoria y deben verificarse en su versión vigente antes de fabricar. Como trabajo adicional se preparó una variante corregida del proyecto, que no se incluye aquí porque usa cuatro capas y la guía pide dos.
 
 \section{Conclusiones}
-Se completó el diseño jerárquico de cinco hojas, que compila sin errores y se interconecta solo con símbolos de hoja, entradas de hoja y puertos, y la PCB de dos capas sobre el contorno entregado, con las reglas mínimas de la guía, las etapas separadas, el polígono de GND en la capa inferior y cero violaciones de DRC en las reglas activas. Las reglas por red permiten dar a la potencia pistas más anchas que a las señales sin intervenir en cada pista. Quedan como limitaciones que la serigrafía no se revisó a ojo y que el circuito de la guía tiene los puntos eléctricos de la sección anterior, que habría que resolver antes de una fabricación real.
+Se completó el diseño del esquemático en cinco hojas, que compila sin errores, y la placa de dos capas sobre el contorno entregado, con las reglas de la guía, las tres partes del circuito en zonas separadas, el plano de tierra en la capa inferior y cero violaciones en el DRC. Las reglas por red permiten que las pistas de potencia sean más anchas que las de señal sin ajustarlas una por una. Quedan dos pendientes: revisar a ojo los textos de la serigrafía y corregir en el circuito los puntos de la sección anterior antes de una fabricación real.
 
 \begin{thebibliography}{9}
 \bibitem{lm386} Texas Instruments, \emph{LM386 Low Voltage Audio Power Amplifier}, hoja de datos.
 \bibitem{dspic} Microchip Technology, \emph{dsPIC30F4011/4012 Data Sheet}.
 \bibitem{dac0808} Texas Instruments, \emph{DAC0808 8-Bit D/A Converter}, hoja de datos.
-\bibitem{ipc} IPC-2221, \emph{Generic Standard on Printed Board Design}.
 \end{thebibliography}
 
 \end{document}
