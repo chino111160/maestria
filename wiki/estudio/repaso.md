@@ -85,7 +85,7 @@ Ordenada por fecha de cierre. Cada punto es algo que debería poder explicarse c
 
 Sugerencia de orden: Tarea 1 primero (3 días), luego Tarea 2 (10 días). Para cada punto: explicarlo en voz alta en una frase, correr el `A#_ejemplo_simple.m` correspondiente y cambiar un parámetro.
 
-Estado al 2026-10-20: del repaso de la Tarea 1 de ENOVA se vieron los Problemas 1 y 2 (`Repaso/Tarea1_P1_P2.m`, 9-oct) y el **Problema 3** (propiedades de sistemas, `Repaso/Tarea1_P3.m`, 20-oct, tras retomarlo el usuario con la captura de los 9 enunciados). Quedan los Problemas 4 al 9 (convolución, ecuación en diferencias, periodicidad, respuesta en frecuencia y ventanas de Fourier), uno por mensaje cuando el usuario diga «sigamos».
+Estado al 2026-10-20: del repaso de la Tarea 1 de ENOVA se vieron los Problemas 1 y 2 (`Repaso/Tarea1_P1_P2.m`, 9-oct) y los **Problemas 3 y 4** (propiedades de sistemas, `Repaso/Tarea1_P3.m`; respuesta al escalón por convolución, `Repaso/Tarea1_P4.m`; 20-oct, tras retomarlo el usuario con la captura de los 9 enunciados). Quedan los Problemas 5 al 9 (ecuación en diferencias, periodicidad, respuesta en frecuencia y ventanas de Fourier), uno por mensaje cuando el usuario diga «sigamos».
 
 ## Repaso detallado de M7 desde cero, iniciado el 2026-10-13
 
