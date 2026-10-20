@@ -46,4 +46,4 @@ El sumador con GBW finito es el mismo compromiso ganancia–ancho de banda que l
 
 ## Entregables
 
-`entrega/informe_fuente/Informe_Practica4.tex` + PDF (IEEEtran, 5 págs.), `.sdf` en `P4_Simulacion/Simulation/`, ZIP `Alvarado_Efrain_Practica_4.zip`. Pendiente: verificar que el modelo del opamp se carga con ruta relativa al mover el proyecto, y «Save to Server» en Altium 365.
+`entrega/informe_fuente/Informe_Practica4.tex` + PDF (IEEEtran, 5 págs.), `.sdf` en `P4_Simulacion/Simulation/`, ZIP `Alvarado_Efrain_Practica_4.zip`. El modelo del opamp usa ruta relativa (ModelDatafile0=OPAMP_GBW.lib, verificado en Altium). Pendiente: «Save to Server» en Altium 365 (lo hace el usuario).
