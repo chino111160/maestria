@@ -3,8 +3,8 @@ tipo: entidad
 modulo: [M6]
 tags: [altium, spice, simulacion, filtros, opamp, monte-carlo, practica-real]
 fecha_creacion: 2026-10-19
-fecha_actualizacion: 2026-10-19
-fuentes: 1
+fecha_actualizacion: 2026-10-20
+fuentes: 4
 estado: activo
 ---
 
@@ -47,3 +47,24 @@ El sumador con GBW finito es el mismo compromiso ganancia–ancho de banda que l
 ## Entregables
 
 `entrega/informe_fuente/Informe_Practica4.tex` + PDF (IEEEtran, 5 págs.), `.sdf` en `P4_Simulacion/Simulation/`, ZIP `Alvarado_Efrain_Practica_4.zip`. El modelo del opamp usa ruta relativa (ModelDatafile0=OPAMP_GBW.lib, verificado en Altium). Pendiente: «Save to Server» en Altium 365 (lo hace el usuario).
+
+## Versión 2: modelos de fabricante (20-oct-2026)
+
+Se rehizo la práctica en un proyecto local nuevo `Practicas/practica_4/Practica_4/` (los esquemáticos de la versión 1 y su ZIP quedan en `P4_Simulacion/` y `entrega/`). Entregable: `entrega_v2/Alvarado_Efrain_Practica_4.zip` (33 MB; el `.sdf` del barrido de R13 pesa 23 MB) y `entrega_v2/informe_fuente/` (IEEEtran, 6 págs.).
+
+- **Los componentes de la nube del espacio de trabajo (diodo `1N4148WS-7-F`, `LM324AN`) traen solo símbolo y huella, no modelo de simulación** (el panel muestra «No Models» y el verificador marca «Missing component models»). La corrección a lo dicho antes: la librería de simulación no está ni local ni en la nube.
+- Modelos descargados de los fabricantes (con permiso): Diodes Inc. `1N4148WS.spice.txt` (`diodes.com/design/tools/spice-models`; el enlace directo da 403, hay que sacar el href desde el navegador), TI `SGLM009` (LMx24, `ti.com/lit/zip/SGLM009`, subcircuito de 5 pines IN+ IN- VCC VEE OUT) y TI `SCLM231` (SN74HC04, subcircuito `Y A VCC AGND`, modelo de comportamiento escrito para TINA-TI; Altium lo acepta).
+- **Altium solo acepta modelos con extensión `.lib`** (`.txt` da «Model file errors»). El archivo debe estar referenciado con `ModelDatafile0`; la ruta relativa solo funciona si ese es el único proyecto abierto (con dos proyectos abiertos Altium busca en la carpeta del otro). Las hojas se generaron con ruta absoluta y se pasaron a relativa editando el `FileHeader`.
+- Las sondas se colocan con clic sobre el cable; el área de dibujo puede desplazarse unos píxeles tras reabrir las hojas, así que conviene mirar antes de hacer clic.
+
+### Resultados con el LM324 real (cambia respecto a la versión 1)
+
+| Dato | Modelo simple | LM324 (TI) |
+|---|---|---|
+| `Vout` en reposo | 0 V | 4,8 mV (offset) |
+| Ganancia AC | 1,9999 | 1,9996 |
+| `fH` AC | 332,7 kHz | 711,6 kHz (≈ GBW 2,1 MHz equivalente) |
+| `Vout` pico, transitorio 40 µs | 0,61 V | 0,07 V |
+| Pendiente máx. de la salida | ilimitada | 0,31 V/µs |
+
+La causa de la salida de 0,07 V es el **slew rate**: una senoide de 1 V a 900 kHz pide 5,65 V/µs. El barrido AC (señal pequeña) no lo ve y el transitorio sí; conviene correr ambos. Monte Carlo (100 corridas): resistencias 5 % → G = 2,008 ± 0,041, fH = 709 ± 21 kHz; 1 % → G = 2,001 ± 0,008, fH = 711 ± 4 kHz. El inversor HC04 real entrega 4,87 V (no 5) y diodo con caída de 0,734 V (pico de `Vrec` 9,266 V).

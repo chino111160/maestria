@@ -853,3 +853,8 @@ El usuario envió la captura de los 9 enunciados (`02_LTI_systems.pdf`, slides 1
 ## [2026-10-20] query | Repaso de la Tarea 1: Problema 4, respuesta al escalón por convolución
 
 Se explicó el P4 (`h[n]=a⁻ⁿu[-n]`, 0<a<1) paso a paso: voltear y desplazar el escalón, separar los casos n≥0 y n<0, serie geométrica; `s[n]=1/(1-a)` para n≥0 y `s[n]=a⁻ⁿ/(1-a)` para n<0. `Repaso/Tarea1_P4.m` lo comprueba con la suma directa para a=0.6 y 0.9 (error ~1e-15) y con la suma acumulada, y dibuja el «producto» que se suma para n=-3 y n=4. Puntos clave: h anticausal → la salida ya es no nula antes del escalón (sistema no causal); Σ|h|=1/(1-a) finito → estable; ganancia en continua H(1)=Σh=1/(1-a)=valor final de s[n]; conexión con el suavizado (usa datos futuros) y con obtener h a partir de un ensayo al escalón (`h[n]=s[n]-s[n-1]`). Actualizado `estudio/repaso.md`.
+
+## [2026-10-20] ingest | Práctica 4 versión 2 — modelos de fabricante (1N4148WS, LM324, SN74HC04)
+
+Se rehizo la práctica en `Practica_4/` con modelos de Diodes Inc. y TI (descargados con permiso del usuario). Hallazgos: los componentes de la nube del espacio de trabajo no traen modelo SPICE; Altium solo acepta `.lib`; con el LM324 real el transitorio queda limitado por el slew rate (0,31 V/µs) mientras que el AC da ganancia 2 y fH 712 kHz. Actualizado: [[practica-4-simulacion-spice-altium]]. Entregable en `entrega_v2/`.
+
