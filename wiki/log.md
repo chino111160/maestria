@@ -840,3 +840,8 @@ También se repasó Modbus leyendo `tableros.pcapng` en Wireshark sin descifrar 
 ## [2026-10-15] sintesis | Repaso conceptual guiado del Taller 3 (OPC UA) en ocho capítulos
 
 Tras cerrar las siete tareas del [[entidades/taller-3-opcua-ot-lab]], el usuario pidió empezar de nuevo con más fondo en los conceptos. Se explicaron ocho capítulos, de los protocolos industriales y Modbus hasta la seguridad de OPC UA y Docker, con esquemas y dos simuladores en el chat (suscripción con muestreo y deadband, selector de direcciones `localhost`/nombre). Detalle y estado en [[estudio/repaso]]. Los comprobantes de cada capítulo quedaron sin responder por el usuario.
+
+## [2026-10-19] ingest | Práctica 4 — simulación SPICE en Altium 365 (rectificador, filtros, sumador con opamps)
+
+Guía guia paractica 4.pdf. Se generaron Sheet1.SchDoc y Sumador.SchDoc en el proyecto de la nube P4_Simulacion, con modelos propios (diodo, inversor y opamp de un polo como subcircuito OPAMP_GBW.lib) porque Altium 26 no trae la librería de simulación. Se corrieron OP, transitorio, FFT, AC, barrido (R8, C4, R13) y Monte Carlo (5 % y 1 %); los resultados coinciden con la teoría (ver la página). Informe IEEEtran en entrega/informe_fuente/. Creado: [[practica-4-simulacion-spice-altium]]. Pendiente: confirmar ruta relativa del modelo y ZIP final.
+
