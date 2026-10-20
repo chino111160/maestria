@@ -75,6 +75,8 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Filtro de Kalman](conceptos/filtro-de-kalman.md) — predicción-actualización, equivalencia con RLS, EKF (M7)
 - [Observadores de estado](conceptos/observadores-de-estado.md) — observador de orden completo, Ackermann, péndulo invertido (M7)
 - [Validación de modelos](conceptos/validacion-de-modelos.md) — FIT%, validación cruzada, análisis de residuos (M7)
+- [Control por realimentación de estados](conceptos/control-por-realimentacion-de-estados.md) — asignación de polos (Ackermann), Nbar, resistencia virtual, saturación, trayectoria planificada (M7, M6)
+- [Detección de fallas basada en modelo](conceptos/deteccion-de-fallas-basada-en-modelo.md) — residuo, umbral y falsas alarmas, estimar el parámetro con LS (M7, M5)
 - [Ciencia de datos: CRISP-DM, herramientas y comprensión de datos](conceptos/ciencia-de-datos-crisp-dm.md) — Big Data, KDD/SEMMA/CRISP-DM, Altair AI Studio, caso consumo eléctrico (M4)
 - [Preprocesamiento de datos (CRISP-DM, fase 3)](conceptos/preprocesamiento-de-datos-crisp-dm.md) — selección, limpieza, discretización, normalización/estandarización (M4)
 - [Modelado: clasificación, regresión y agrupamiento](conceptos/modelos-de-clasificacion-y-regresion.md) — árboles de decisión, KNN, regresión lineal/logística, K-means (M4)
@@ -109,6 +111,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Luis Ismael Minchala Ávila](entidades/luis-ismael-minchala.md) — profesor M7, control y energías renovables
 - [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)
+- [Práctica RLC — del circuito al control por realimentación de estados](entidades/practica-rlc-espacio-de-estados.md) — 7 lecciones: modelo de estado, `e^(At)`, discretización, Laplace, falla ΔR con residuo, control `u` y llegar a (8, 0.1) (M7, 2026-10-20)
 - [Mauricio Espinoza Mejía](entidades/mauricio-espinoza.md) — profesor M4
 - [Prácticas RapidMiner/Altair — consumo eléctrico doméstico](entidades/practicas-rapidminer-consumo-electrico.md) — procesos .rmp y respuestas entregadas, examen integrador de pérdidas por sequía (M4)
 - [Fabián Astudillo-Salinas](entidades/fabian-astudillo-salinas.md) — profesor M5, teoría de grafos aplicada

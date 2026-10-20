@@ -83,6 +83,10 @@ y(k) = CGᵏx(0) + Σ_{j=0}^{k-1} CG^{k-j-1}Hu(j) + Du(k)
 
 `Φ(k)=Gᵏ` es la **matriz de transición de estados** (matriz fundamental), que satisface `Φ(k+1)=G·Φ(k)`, `Φ(0)=I`. Se puede obtener también vía transformada `z`: `Gᵏ = Z⁻¹[(zI-G)⁻¹z]`.
 
+## Ejemplo resuelto de punta a punta: el RLC
+
+El RLC de la clase se trabajó completo en [[practica-rlc-espacio-de-estados]] (2026-10-20): modelo con `x = [vc; i]`, polos `−100 ± 188.3j` (ζ = 0.469), solución exacta `x(t) = e^(At)x(0) + ∫e^(A(t−τ))Bu dτ` (respuesta libre + forzada), cambio de base `x = P·x'` (conserva autovalores, traza, determinante y salida; la base `(vc, dvc/dt)` da la ecuación de 2.º orden), discretización por retenedor de orden cero `G = e^(AT)`, `H = A⁻¹(G−I)B` (idéntica a `c2d`; Euler `I + AT` pierde la estabilidad desde T ≈ 4.4 ms para este circuito, el ZOH nunca), y función de transferencia `C(sI−A)⁻¹B = (1/LC)/(s² + (R/L)s + 1/LC)`. Reglas útiles: polos discretos `z = e^(λT)` (estable si `|z| < 1`); como mínimo 10–20 muestras por periodo de la oscilación más rápida.
+
 ## Fuentes
 
 - [`M7_Modelado e identificacion/04_StateSpace.pdf`](<../../M7_Modelado e identificacion/04_StateSpace.pdf>) (slides 1–27)
@@ -90,4 +94,4 @@ y(k) = CGᵏx(0) + Σ_{j=0}^{k-1} CG^{k-j-1}Hu(j) + Du(k)
 
 ## Ver también
 
-[[controlabilidad-y-observabilidad]], [[identificacion-de-sistemas]], [[sistemas-lti-discretos]]
+[[controlabilidad-y-observabilidad]], [[identificacion-de-sistemas]], [[sistemas-lti-discretos]], [[practica-rlc-espacio-de-estados]], [[control-por-realimentacion-de-estados]], [[deteccion-de-fallas-basada-en-modelo]]

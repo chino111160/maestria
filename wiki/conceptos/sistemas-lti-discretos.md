@@ -90,4 +90,4 @@ Corrección de estilo aplicada tras la primera revisión visual: las fórmulas u
 
 ## Ver también
 
-[[identificacion-de-sistemas]], [[respuesta-en-frecuencia-y-transformada-fourier]], [[modelos-lineales-de-series-temporales]], [[practica-choi2-lti-dsp]] (`convex.m`, animación de la convolución)
+[[identificacion-de-sistemas]], [[respuesta-en-frecuencia-y-transformada-fourier]], [[modelos-lineales-de-series-temporales]], [[practica-choi2-lti-dsp]] (`convex.m`, animación de la convolución), [[practica-rlc-espacio-de-estados]] (discretización exacta por ZOH contra Euler en un RLC)

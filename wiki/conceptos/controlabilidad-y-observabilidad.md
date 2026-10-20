@@ -42,4 +42,4 @@ Solo se puede diseñar un controlador por realimentación de estado (asignación
 
 ## Ver también
 
-[[espacio-de-estados]], [[sintonia-pid]] (alternativa de control clásico, sin necesidad de controlabilidad/observabilidad formal)
+[[espacio-de-estados]], [[sintonia-pid]] (alternativa de control clásico, sin necesidad de controlabilidad/observabilidad formal), [[control-por-realimentacion-de-estados]] (la controlabilidad permite colocar polos y planificar la `u` de mínima energía hasta un estado dado; ejemplo RLC en [[practica-rlc-espacio-de-estados]])

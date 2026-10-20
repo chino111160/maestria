@@ -70,4 +70,4 @@ Ilustra por qué la selección de sensores (qué variables medir, no solo cuánt
 
 ## Ver también
 
-[[controlabilidad-y-observabilidad]], [[filtro-de-kalman]], [[espacio-de-estados]]
+[[controlabilidad-y-observabilidad]], [[filtro-de-kalman]], [[espacio-de-estados]], [[control-por-realimentacion-de-estados]] (el mismo diseño por Ackermann, aplicado al controlador), [[deteccion-de-fallas-basada-en-modelo]] (el residuo de un observador es el indicador de falla)
