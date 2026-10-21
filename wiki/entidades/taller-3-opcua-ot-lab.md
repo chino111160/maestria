@@ -45,7 +45,7 @@ El `server.json` nuevo del profesor es un tablero **mínimo** (1 entrada discret
 
 ## Pendiente
 
-- Capturas de pantalla: las **1 y 2 de Ignition ya están guardadas** en `Taller_3_entrega/evidencias/capturas/` (panel 4/4 y Quick Client con 3 variables); la 3 (UaExpert), 4 (Explorador con Válvula ON) y 5 (propiedades de `Presion`) las tiene el usuario en pantalla y falta guardarlas como imágenes.
+- Capturas de pantalla: las de Ignition están en `Taller_3_entrega/evidencias/capturas/`; las de UaExpert y el Explorador estaban ya guardadas por el usuario en `Pictures/Screenshots` (14-oct, 21:38–21:55) y se usaron para el informe.
 - Opcional: repetir la conexión de UaExpert con `localhost:50000` (los 7 endpoints de `opc-plc`).
-- Informe de la práctica 2 (la tarea 7 y el CSV de la tarea 2 van en el informe, según la guía); no está redactado.
+- **Informe de la práctica 2: redactado el 21-oct-2026** (`Taller_3_entrega/Informe_Taller3_OPCUA_IEEE.pdf`, IEEE, 5 páginas, 0,9 MB; fuente en `informe_ieee/`). Incluye la tarea 7 y la tabla de 30 mensajes de la tarea 2 como anexo, cinco figuras (dos gráficos propios y recortes de las capturas) y siete referencias hechas de memoria, a verificar. Declara qué tareas ejecutó el usuario y cuáles Claude. **Falta que el usuario lo suba** a la tarjeta «Taller 3 · OPC UA» de la web (informe «Pendiente», sin fecha límite).
 - Avance del bloque 4 de la guía: conectar a `opc-plc` con Basic256Sha256 · SignAndEncrypt y comparar la pestaña Mensajes.
