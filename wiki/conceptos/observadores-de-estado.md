@@ -64,10 +64,16 @@ Linealizado alrededor de un punto de equilibrio (`x_eq=[(2k+1)π,0,0,0]`, péndu
 
 Ilustra por qué la selección de sensores (qué variables medir, no solo cuántas) es una decisión de diseño de control, no un detalle de instrumentación — directamente relevante para cualquier sistema de control de automatización con sensores limitados.
 
+## Ejemplo con ruido y planta imperfecta: el RLC en Simscape
+
+En [[practica-observer-rlc-simscape]] (2026-10-21) el observador de orden completo estima la corriente de un RLC desde `vc` medido con ruido (T = 2 ms, `Ke = acker(G', C', [0.5 ± 0.6j]) = [0.5227 0.0350]`). Con una planta con `R·0.9, L·1.5, C·1.1`, la dinámica del error ya no es solo `e(k+1) = (G − Ke'C)·e(k)`: aparecen el desajuste del modelo y el ruido, `e(k+1) = (G − Ke'C)e + (G_p − G)x + (H_p − H)u − Ke'v`, y el error queda acotado en lugar de tender a cero (RMS de 0.112 V en `vc` y 4.5 mA en `i` tras 30 ms, frente a 0.046 V y 3.0 mA con el modelo exacto). Un `Ke` leído mal (`1.5227`) habría dado autovalores `0.03 ± 1.59j`: conviene siempre calcular `eig(G − Ke'C)` antes de simular.
+
+Con el controlador cerrado sobre `x̂` los polos del sistema completo son la unión de los del controlador y los del observador (principio de separación; ver [[control-por-realimentacion-de-estados]]).
+
 ## Fuentes
 
 - [`M7_Modelado e identificacion/06_Observers.pdf`](<../../M7_Modelado e identificacion/06_Observers.pdf>)
 
 ## Ver también
 
-[[controlabilidad-y-observabilidad]], [[filtro-de-kalman]], [[espacio-de-estados]], [[control-por-realimentacion-de-estados]] (el mismo diseño por Ackermann, aplicado al controlador), [[deteccion-de-fallas-basada-en-modelo]] (el residuo de un observador es el indicador de falla)
+[[controlabilidad-y-observabilidad]], [[filtro-de-kalman]], [[espacio-de-estados]], [[practica-observer-rlc-simscape]], [[control-por-realimentacion-de-estados]] (el mismo diseño por Ackermann, aplicado al controlador), [[deteccion-de-fallas-basada-en-modelo]] (el residuo de un observador es el indicador de falla)

@@ -31,6 +31,7 @@ Con esto, **la serie completa de 7 clases de M7 está ingerida** (01–07), junt
 
 - [x] `modelado e identificacion.pdf` (2026-09-22) — **horario oficial de clases** de M7, firmado electrónicamente el 22-jul-2025 por Fabián Astudillo Salinas, PhD., director de la maestría (ver [[fabian-astudillo-salinas]]). 15 sesiones del 8-sep al 1-dic-2026 (martes 18h00–21h00 salvo 3 sábados 08h00–12h00), 49 horas totales. Las últimas 5 fechas (10, 14, 17, 24-nov y 1-dic) están etiquetadas "tutorías" en el horario oficial — **confirma** que coinciden exactamente con los 5 Talleres APE de `estudio/pendientes.md`, es decir que el componente práctico (30 % de la nota) se dicta dentro de esos bloques de tutoría, no en sesiones aparte. Reemplaza como fuente a `Calendario Modelado e identificación.html` (guardado roto, ver abajo).
 - [x] `Practicas/RLC/` (2026-10-20) — práctica propia sobre el circuito RLC serie (ejemplo de la clase 4), a partir de los apuntes manuscritos de Efraín: modelo de estado, `e^(At)`, cambio de base, discretización exacta contra Euler, Laplace, falla de resistencia con residuo y control por realimentación de estados (incluye llegar al punto (8 V, 0.1 A) controlando `u`). 7 lecciones con script de MATLAB cada una. Ver [[practica-rlc-espacio-de-estados]], [[control-por-realimentacion-de-estados]], [[deteccion-de-fallas-basada-en-modelo]].
+- [x] `Practicas/observer_rlc/` (2026-10-21) — práctica de la clase de observadores sobre el RLC en Simscape Electrical, a partir de tres fotos de los apuntes de Efraín y su captura de Simulink: dos modelos `.slx` (observador en lazo abierto; control más observador en lazo cerrado) generados por script, con ADC a 2 ms, ruido y planta imperfecta. Ver [[practica-observer-rlc-simscape]].
 
 ## Manual de Laboratorios APE (componente práctico, 30 % de la nota) — lectura parcial
 
@@ -79,7 +80,7 @@ Estos 7 archivos están gitignoreados (como todo `.docx` del vault, ver `.gitign
 
 ## Entidades relacionadas
 
-[[luis-ismael-minchala]], [[proyecto-identificacion-valvula-control]], [[practica-choi2-lti-dsp]], [[practica-rlc-espacio-de-estados]]
+[[luis-ismael-minchala]], [[proyecto-identificacion-valvula-control]], [[practica-choi2-lti-dsp]], [[practica-rlc-espacio-de-estados]], [[practica-observer-rlc-simscape]]
 
 ## Conexión con tesis / enfoque IA+automatización
 

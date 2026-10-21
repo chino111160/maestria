@@ -45,6 +45,12 @@ El sobreimpulso es el mismo (4.3 %, ζ = 0.707). Duplicar la rapidez cuadruplica
 
 Para pasar de `x(0)` a `x_f` en N pasos hay infinitas secuencias `u`; la de **mínima energía** es `u = Cnᵀ·(Cn·Cnᵀ)⁻¹·(x_f − Gᴺx(0))` con `Cn = [Gᴺ⁻¹H … GH H]`. Es lazo abierto: solo vale si el modelo es exacto. Con un parámetro mal conocido, se agrega una corrección sobre el error de seguimiento, `u = u_ff − K·(x − x_ref)`. En el RLC (llegar a 8 V y 0.1 A en 20 ms con R real = 50 Ω en vez de 20 Ω): el error final es 3.17 sin corrección, 2.19 con polos de corrección en −200 ± 200j y 0.19 con −800 ± 800j, con `|u|` máximo de 15 V.
 
+## Con observador: principio de separación
+
+Si el estado no se mide, el controlador usa el estimado, `u = Nbar·r − K·x̂`. Con `e = x − x̂` y modelo exacto, el sistema aumentado es triangular por bloques: `x(k+1) = (G − HK)·x + HK·e`, `e(k+1) = (G − Ke'C)·e`, así que sus autovalores son la **unión** de los de `G − HK` y `G − Ke'C` y los dos diseños se hacen por separado. Se comprobó numéricamente en el RLC ([[practica-observer-rlc-simscape]]): autovalores del sistema completo `0.5 ± 0.6j` (observador) y `0.8024 ± 0.1627j` (controlador, polos continuos −100 ± 100j con T = 2 ms). Regla práctica: el observador debe ser más rápido que el controlador (`|z|` 0.781 contra 0.819 aquí), pero no tanto como para amplificar el ruido.
+
+Con la planta imperfecta (`R·0.9, L·1.5, C·1.1`) y ruido de 0.05 V, el lazo cerrado con estado estimado bajó el sobreimpulso de `vc` de 29.6 % (lazo abierto) a 12.0 % y el asentamiento de 65.5 a 51.0 ms, con `|u|` máximo de 10.6 V. En el modelo discreto sin ruido, el control con estado estimado dio 11.9 % y con el estado real 13.4 %: la diferencia máxima en `vc` fue de 0.55 V, debida al error inicial del observador. En implementación con Simulink hay que evitar el lazo algebraico: el estado estimado va en un `Unit Delay`, de modo que `u(k)` solo depende de `x̂(k)`.
+
 ## Conexión con automatización + IA
 
 Es la base de los controladores de las prácticas de M7 (motor DC, intercambiador de calor, RLC) y de lo que M6 llama lazo digital en un microcontrolador. La versión «óptima» (LQR) y la estimación del estado con [[filtro-de-kalman]] (LQG) son las extensiones naturales; el control por aprendizaje por refuerzo reemplaza `K` por una política aprendida, con la misma estructura estado → acción.

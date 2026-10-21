@@ -67,4 +67,4 @@ Polos `−100 ± 188.3j` (ω_n = 213 rad/s, ζ = 0.469, periodo de oscilación 3
 
 ## Ver también
 
-[[espacio-de-estados]], [[control-por-realimentacion-de-estados]], [[deteccion-de-fallas-basada-en-modelo]], [[controlabilidad-y-observabilidad]], [[observadores-de-estado]], [[sistemas-lti-discretos]], [[proyecto-identificacion-valvula-control]]
+[[espacio-de-estados]], [[control-por-realimentacion-de-estados]], [[deteccion-de-fallas-basada-en-modelo]], [[controlabilidad-y-observabilidad]], [[observadores-de-estado]], [[sistemas-lti-discretos]], [[proyecto-identificacion-valvula-control]], [[practica-observer-rlc-simscape]] (continuación: el mismo circuito en Simscape, con ADC, ruido, observador y lazo cerrado)

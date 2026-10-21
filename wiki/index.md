@@ -112,6 +112,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)
 - [Práctica RLC — del circuito al control por realimentación de estados](entidades/practica-rlc-espacio-de-estados.md) — 7 lecciones: modelo de estado, `e^(At)`, discretización, Laplace, falla ΔR con residuo, control `u` y llegar a (8, 0.1) (M7, 2026-10-20)
+- [Práctica observer_rlc — observador y control del RLC en Simscape Electrical](entidades/practica-observer-rlc-simscape.md) — 2 modelos `.slx`: observador con ADC, ruido y planta imperfecta; lazo cerrado con principio de separación (M7, 2026-10-21)
 - [Mauricio Espinoza Mejía](entidades/mauricio-espinoza.md) — profesor M4
 - [Prácticas RapidMiner/Altair — consumo eléctrico doméstico](entidades/practicas-rapidminer-consumo-electrico.md) — procesos .rmp y respuestas entregadas, examen integrador de pérdidas por sequía (M4)
 - [Fabián Astudillo-Salinas](entidades/fabian-astudillo-salinas.md) — profesor M5, teoría de grafos aplicada
