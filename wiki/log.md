@@ -882,3 +882,7 @@ El usuario pidió bajar el nivel técnico del informe del Taller 5 (`Informe_Tal
 ## [2026-10-21] ingest | Informe del Taller 1 reescrito en lenguaje sencillo, sin mención al docente
 
 El usuario pidió bajar el nivel técnico del informe del Taller 1 y no mencionar ni a Claude ni al docente. Este informe no citaba a Claude; sí nombraba al docente en el encabezado, en la frase que decía que los defectos del repositorio «se comunicaron al docente» y en la referencia del repositorio de ot-lab (autor). Se reescribió conservando cifras, tablas y figuras: se explicaron en llano imagen y contenedor, capas, DNS, red `bridge`, Compose, salida estándar y digest, y la referencia quedó sin autor. La dirección web de esa referencia conserva el usuario de GitHub del docente; se avisó al usuario y se ofreció quitarla. Sigue en 3 páginas. La versión entregada queda en `Taller1_entrega/informe_ieee/version_entregada/`. Ver [[entidades/taller-1-docker]].
+
+## [2026-10-22] sintesis | Plan de repaso a fondo del protocolo MCIE_Final_4_corregido
+
+A pedido del usuario se acordó un repaso en 10 bloques del documento `Final/MCIE_Efrain_Alvarado_Final_4_corregido` (contexto, arquitectura, vacío de investigación, objetivos, y las Fases 1-5, cronograma, criterios y limitaciones), con teoría de cada tema. Plan y estado en [estudio/repaso.md](estudio/repaso.md); Bloque 1 explicado en la sesión.

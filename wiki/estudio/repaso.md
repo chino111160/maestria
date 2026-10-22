@@ -2,7 +2,7 @@
 tipo: estudio
 tags: [repaso]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-10-09
+fecha_actualizacion: 2026-10-22
 estado: activo
 ---
 
@@ -122,3 +122,20 @@ A pedido del usuario («volvamos con el RLC desde el principio») se rehízo la 
 ## Práctica observer_rlc (observador y control del RLC en Simscape), 2026-10-21
 
 A pedido del usuario se explicó paso a paso con la teoría (muestreo y ZOH, observabilidad con el «análisis inverso» de sus apuntes, dinámica del error, Ackermann, error con modelo imperfecto y ruido, principio de separación). Estado: **explicada**; el usuario pidió una versión más a fondo y sencilla, que se dio con un modelo de capas. Para repasar con una frase cada una: por qué se puede estimar `i` si solo se mide `vc`, por qué el error no depende de `u`, por qué un observador rápido amplifica el ruido, y por qué el observador debe ser más rápido que el controlador. Página: [[../entidades/practica-observer-rlc-simscape]].
+
+## Repaso a fondo del protocolo `MCIE_Efrain_Alvarado_Final_4_corregido`, iniciado el 2026-10-22
+
+A pedido del usuario («repasar paso a paso, a detalle y con mucha teoría»). Fuente: `tesis/sombra digital/Final/MCIE_Efrain_Alvarado_Final_4_corregido.tex/.pdf` (31 págs.; contexto en [[../tesis/protocolo]] y [[../tesis/correcciones-protocolo]]). Formato: un bloque por mensaje, con teoría, lectura guiada del texto y tres preguntas de comprobación; se retoma en el bloque «en curso».
+
+| Bloque | Tema (secciones del documento) | Estado |
+|---|---|---|
+| 1 | El problema y el marco: control semafórico, SCATS, congestión y emisiones; modelo digital / sombra digital / gemelo digital (Resumen, Introducción) | **en curso** — explicado; faltan las 3 preguntas |
+| 2 | La arquitectura de la sombra digital: tres *pipelines*, fusión y degradación controlada (Figs. 1-2) | pendiente |
+| 3 | Trabajos previos y vacío de investigación: YOLO, seguimiento, fusión, CSA, Tabla 1, pregunta de investigación (secs. 2 y 2.1) | pendiente |
+| 4 | Objetivos OG, OE1-OE6 y su lógica; por qué «Desarrollar» y la nota del OE1 (sec. 3) | pendiente |
+| 5 | Fase 1: revisión sistemática PRISMA 2020 y el anexo ([[../conceptos/revision-sistematica-prisma]]) | pendiente |
+| 6 | Fase 2: visión por computadora (YOLO, ByteTrack, homografía, mAP/MOTA/IDF1/CPE, LOPDP) | pendiente |
+| 7 | Fase 3: fusión bayesiana por inversa de varianza, STGCN/DCRNN, *leave-one-out*, jerarquía del *ground-truth* | pendiente |
+| 8 | Fase 4: SUMO/TraCI, calibración GEH y el MDP del agente RL (PPO/DQN) | pendiente |
+| 9 | Fase 5: Webster, HBEFA 4.2, ablación, Wilcoxon, réplicas e IC 95 % | pendiente |
+| 10 | Cronograma, riesgos, criterios de éxito, limitaciones y simulacro de preguntas del comité | pendiente |
