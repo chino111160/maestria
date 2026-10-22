@@ -130,8 +130,8 @@ A pedido del usuario («repasar paso a paso, a detalle y con mucha teoría»). F
 | Bloque | Tema (secciones del documento) | Estado |
 |---|---|---|
 | 1 | El problema y el marco: control semafórico, SCATS, congestión y emisiones; modelo digital / sombra digital / gemelo digital (Resumen, Introducción) | explicado; respuestas de las 3 preguntas dadas por Claude el 2026-10-22 (el usuario no respondió por escrito) |
-| 2 | La arquitectura de la sombra digital: tres *pipelines*, fusión y degradación controlada (Figs. 1-2) | **en curso** — explicado el 2026-10-22; faltan las 3 preguntas |
-| 3 | Trabajos previos y vacío de investigación: YOLO, seguimiento, fusión, CSA, Tabla 1, pregunta de investigación (secs. 2 y 2.1) | pendiente |
+| 2 | La arquitectura de la sombra digital: tres *pipelines*, fusión y degradación controlada (Figs. 1-2) | explicado; respuestas dadas por Claude el 2026-10-22 (el usuario no respondió por escrito) |
+| 3 | Trabajos previos y vacío de investigación: YOLO, seguimiento, fusión, CSA, Tabla 1, pregunta de investigación (secs. 2 y 2.1) | **en curso** — explicado el 2026-10-22; faltan las 3 preguntas |
 | 4 | Objetivos OG, OE1-OE6 y su lógica; por qué «Desarrollar» y la nota del OE1 (sec. 3) | pendiente |
 | 5 | Fase 1: revisión sistemática PRISMA 2020 y el anexo ([[../conceptos/revision-sistematica-prisma]]) | pendiente |
 | 6 | Fase 2: visión por computadora (YOLO, ByteTrack, homografía, mAP/MOTA/IDF1/CPE, LOPDP) | pendiente |
