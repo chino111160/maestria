@@ -132,8 +132,8 @@ A pedido del usuario («repasar paso a paso, a detalle y con mucha teoría»). F
 | 1 | El problema y el marco: control semafórico, SCATS, congestión y emisiones; modelo digital / sombra digital / gemelo digital (Resumen, Introducción) | explicado; respuestas de las 3 preguntas dadas por Claude el 2026-10-22 (el usuario no respondió por escrito) |
 | 2 | La arquitectura de la sombra digital: tres *pipelines*, fusión y degradación controlada (Figs. 1-2) | explicado; respuestas dadas por Claude el 2026-10-22 (el usuario no respondió por escrito) |
 | 3 | Trabajos previos y vacío de investigación: YOLO, seguimiento, fusión, CSA, Tabla 1, pregunta de investigación (secs. 2 y 2.1) | explicado; respuestas dadas por Claude el 2026-10-22 (el usuario no respondió por escrito) |
-| 4 | Objetivos OG, OE1-OE6 y su lógica; por qué «Desarrollar» y la nota del OE1 (sec. 3) | **en curso** — explicado el 2026-10-22; faltan las 3 preguntas |
-| 5 | Fase 1: revisión sistemática PRISMA 2020 y el anexo ([[../conceptos/revision-sistematica-prisma]]) | pendiente |
+| 4 | Objetivos OG, OE1-OE6 y su lógica; por qué «Desarrollar» y la nota del OE1 (sec. 3) | explicado; respuestas dadas por Claude el 2026-10-22 (el usuario no respondió por escrito) |
+| 5 | Fase 1: revisión sistemática PRISMA 2020 y el anexo ([[../conceptos/revision-sistematica-prisma]]) | **en curso** — explicado el 2026-10-22; faltan las 3 preguntas |
 | 6 | Fase 2: visión por computadora (YOLO, ByteTrack, homografía, mAP/MOTA/IDF1/CPE, LOPDP) | pendiente |
 | 7 | Fase 3: fusión bayesiana por inversa de varianza, STGCN/DCRNN, *leave-one-out*, jerarquía del *ground-truth* | pendiente |
 | 8 | Fase 4: SUMO/TraCI, calibración GEH y el MDP del agente RL (PPO/DQN) | pendiente |
