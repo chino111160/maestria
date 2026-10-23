@@ -136,6 +136,6 @@ A pedido del usuario («repasar paso a paso, a detalle y con mucha teoría»). F
 | 5 | Fase 1: revisión sistemática PRISMA 2020 y el anexo ([[../conceptos/revision-sistematica-prisma]]) | explicado; respuestas dadas por Claude el 2026-10-23 (el usuario no respondió por escrito) |
 | 6 | Fase 2: visión por computadora (YOLO, ByteTrack, homografía, mAP/MOTA/IDF1/CPE, LOPDP) | explicado; respuestas dadas por Claude (el usuario no respondió por escrito) |
 | 7 | Fase 3: fusión bayesiana por inversa de varianza, STGCN/DCRNN, *leave-one-out*, jerarquía del *ground-truth* | explicado; respuestas dadas por Claude (el usuario no respondió por escrito) |
-| 8 | Fase 4: SUMO/TraCI, calibración GEH y el MDP del agente RL (PPO/DQN) | **en curso** — explicado; faltan las 3 preguntas |
-| 9 | Fase 5: Webster, HBEFA 4.2, ablación, Wilcoxon, réplicas e IC 95 % | pendiente |
+| 8 | Fase 4: SUMO/TraCI, calibración GEH y el MDP del agente RL (PPO/DQN) | explicado; respuestas dadas por Claude (el usuario no respondió por escrito) |
+| 9 | Fase 5: Webster, HBEFA 4.2, ablación, Wilcoxon, réplicas e IC 95 % | **en curso** — explicado; faltan las 3 preguntas |
 | 10 | Cronograma, riesgos, criterios de éxito, limitaciones y simulacro de preguntas del comité | pendiente |
