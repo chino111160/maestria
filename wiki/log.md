@@ -886,3 +886,7 @@ El usuario pidió bajar el nivel técnico del informe del Taller 1 y no menciona
 ## [2026-10-22] sintesis | Plan de repaso a fondo del protocolo MCIE_Final_4_corregido
 
 A pedido del usuario se acordó un repaso en 10 bloques del documento `Final/MCIE_Efrain_Alvarado_Final_4_corregido` (contexto, arquitectura, vacío de investigación, objetivos, y las Fases 1-5, cronograma, criterios y limitaciones), con teoría de cada tema. Plan y estado en [estudio/repaso.md](estudio/repaso.md); Bloque 1 explicado en la sesión.
+
+## [2026-10-23] query | Tarea 2 de ENOVA (LS/RLS sobre valve.txt): estado y revisión del paquete
+
+A partir de una captura de ENOVA se verificó qué hay hecho: el paquete `Practicas/Assignment no. 2/Tarea2_entrega/` (`Informe_Tarea2_LS.pdf`, 4 págs., idéntico al informe fuente, y `Tarea2_LS_codigo.zip` con una carpeta por ítem, MATLAB y Julia, datos y `LEEME.txt`) cubre los cuatro criterios de la rúbrica (Activity 1 Yule-Walker, Activity 2 LS polinómico, LS sobre la válvula con síntesis de escalón de 5 V y senoidal de 2.5 V + 5 V a 0.1 Hz, y presentación). La captura mostraba el cierre el viernes 23-oct-2026 23:59 (el texto de la tarea decía el lunes 19-oct). No se pudo comprobar si ya está subido (la captura cortaba «Estado de la entrega»). Observaciones: el espectro del AR(2) se menciona en el texto del informe, pero su gráfico (`figs/02_espectro.png`) solo está en el ZIP; el título de la tarea dice «LS/RLS», pero el enunciado y la rúbrica piden solo LS, y el informe no incluye RLS.

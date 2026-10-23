@@ -66,7 +66,7 @@ Ordenada por fecha de cierre. Cada punto es algo que debería poder explicarse c
 - Respuesta en frecuencia (P7): entra una sinusoide, sale otra de la misma frecuencia, escalada por `|H|` y desfasada.
 - Transformada de Fourier de las ventanas rectangular y de coseno realzado (P8, P9).
 
-**2. Tarea 2 — LS/RLS sobre valve.txt (cierra lunes 19-oct-2026 23:59; falta su ZIP)** — bloques A3, A4, A5, A6
+**2. Tarea 2 — LS/RLS sobre valve.txt (el texto dice lunes 19-oct, pero ENOVA mostraba el 23-oct-2026 como cierre, 23:59; paquete listo en `Practicas/Assignment no. 2/Tarea2_entrega/`, hay que confirmar en ENOVA que está subido)** — bloques A3, A4, A5, A6
 - Yule-Walker: cómo se elige `p` con la PACF, φ₁=0.898 y φ₂=−0.614, la estabilidad por las raíces (|raíz|=1.276), y por qué el error de síntesis no es ruido blanco.
 - Mínimos cuadrados: modelo lineal en los parámetros aunque no lo sea en la entrada; `Φ`, `θ = Φ\Y`; el ECM baja casi geométricamente con el grado porque `tan` es suave y no hay ruido.
 - ARX de la válvula: armar `Φ`, elegir el retardo por el mínimo de `J`, modelo A frente a B (la constante `c`), FIT en simulación libre frente a predicción a un paso, y por qué la senoidal de 7.5 V es extrapolación (datos de 2 a 6 V).
