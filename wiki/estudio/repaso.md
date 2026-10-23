@@ -137,5 +137,5 @@ A pedido del usuario («repasar paso a paso, a detalle y con mucha teoría»). F
 | 6 | Fase 2: visión por computadora (YOLO, ByteTrack, homografía, mAP/MOTA/IDF1/CPE, LOPDP) | explicado; respuestas dadas por Claude (el usuario no respondió por escrito) |
 | 7 | Fase 3: fusión bayesiana por inversa de varianza, STGCN/DCRNN, *leave-one-out*, jerarquía del *ground-truth* | explicado; respuestas dadas por Claude (el usuario no respondió por escrito) |
 | 8 | Fase 4: SUMO/TraCI, calibración GEH y el MDP del agente RL (PPO/DQN) | explicado; respuestas dadas por Claude (el usuario no respondió por escrito) |
-| 9 | Fase 5: Webster, HBEFA 4.2, ablación, Wilcoxon, réplicas e IC 95 % | **en curso** — explicado; faltan las 3 preguntas |
-| 10 | Cronograma, riesgos, criterios de éxito, limitaciones y simulacro de preguntas del comité | pendiente |
+| 9 | Fase 5: Webster, HBEFA 4.2, ablación, Wilcoxon, réplicas e IC 95 % | explicado; respuestas dadas por Claude (el usuario no respondió por escrito) |
+| 10 | Cronograma, riesgos, criterios de éxito, limitaciones y simulacro de preguntas del comité | explicado, con banco de 10 preguntas de defensa; **plan completado el 2026-10-23** — pendiente: respuestas escritas del usuario a las preguntas de los 10 bloques |
