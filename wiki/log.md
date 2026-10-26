@@ -910,3 +910,6 @@ Se encontró la librería *Simulation Generic Components* (instalada en `Program
 
 ## [2026-10-26] ingest | Práctica 4: proyecto genérico subido a Altium 365
 Subido como Practica_4_genericos desde C:\Altium (Make Project Available Online). Causa del fallo previo: GUID de servidor heredado del proyecto v1. Ver [[entidades/practica-4-simulacion-spice-altium]].
+
+## [2026-10-26] ingest | Práctica 4: limpieza de la carpeta e informe simplificado
+A pedido del usuario se dejó en practica_4/ solo la guía, Practica_4_genericos/ y entrega_v3/; entrega/, entrega_v2/, P4_Simulacion/ (v1, sigue en Altium 365), Practica_4/ (anexo de fabricante), la hoja de prueba y los subproductos de Altium pasaron a eciclaje/ (manifiesto actualizado, 60 + 15 + 15 + 26 archivos…). El informe se reescribió en lenguaje llano (4 págs.) sin el anexo y el ZIP se rehizo (113 MB). Ver [[entidades/practica-4-simulacion-spice-altium]].

@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M6]
 tags: [altium, spice, simulacion, filtros, opamp, monte-carlo, practica-real]
 fecha_creacion: 2026-10-19
-fecha_actualizacion: 2026-10-20
+fecha_actualizacion: 2026-10-26
 fuentes: 4
 estado: activo
 ---
@@ -12,7 +12,9 @@ estado: activo
 
 Cuarta práctica real de M6 (tutor: [[juan-diego-belesaca]]), tras la [[practica-3-fuente-amplificador-microcontrolador]]. Enunciado: `M6_Diseno electronico y sistemas embebidos/guia paractica 4.pdf` (solo imagen). Pide dos esquemáticos con simulación (`Sheet1` y `Sumador`), los análisis OP, transitorio, FFT, AC, barrido de parámetros y Monte Carlo guardados como `.sdf` dentro del proyecto, un informe en formato paper con capturas y tabla teórico contra simulado, y un ZIP con el nombre del alumno.
 
-El proyecto vive en **Altium 365** (espacio de trabajo «EFRAIN ALVARADO») con clon local en `Practicas/practica_4/P4_Simulacion/` (repositorio anidado, ignorado por el vault).
+> **Estado vigente (26-oct-2026):** la entrega es `Practicas/practica_4/Practica_4_genericos/` (proyecto con componentes genéricos) y `entrega_v3/` (informe simplificado de 4 págs. + ZIP). Las versiones 1 y 2 (`P4_Simulacion/`, `Practica_4/`, `entrega/`, `entrega_v2/`) se movieron a `reciclaje/` con su misma ruta; las secciones de abajo describen cómo se llegó hasta aquí.
+
+La versión 1 vive en **Altium 365** (espacio de trabajo «EFRAIN ALVARADO», proyecto `P4_Simulacion`); su clon local, `Practicas/practica_4/P4_Simulacion/` (repositorio anidado), está ahora en `reciclaje/`.
 
 ## Lo no obvio
 
@@ -94,7 +96,9 @@ La guía manda usar la librería *Simulation Generic Components*. **Sí viene co
 | Barrido R8 = 50/100/200 kΩ | 0,5 / 1 / 2 | 0,5000 / 1,0000 / 2,0000 |
 | Monte Carlo sumador (100 corridas, transitorio) | 1,951 V | 1 %: 1,952 ± 0,008 V; 5 %: 1,959 ± 0,040 V |
 
-La versión de fabricante (LM324 real, etc.) queda como anexo comparativo. Entregable: `entrega_v3/Alvarado_Efrain_Practica_4.zip` (120 MB: los `.sdf` del Monte Carlo del sumador pesan 58 MB cada uno) y `entrega_v3/informe_fuente/` (IEEEtran, 6 págs.). Proyecto en `Practica_4_genericos/`.
+La versión de fabricante (LM324 real, etc.) queda como anexo comparativo. Entregable: `entrega_v3/Alvarado_Efrain_Practica_4.zip` (113 MB: los `.sdf` del Monte Carlo del sumador pesan 56 MB cada uno) y `entrega_v3/informe_fuente/` (IEEEtran). Proyecto en `Practica_4_genericos/`.
+
+**Simplificación (26-oct):** a pedido del usuario («más simple y sencillo de acuerdo a mis conocimientos») el informe pasó de 6 a 4 págs.: lenguaje llano («voltaje», viñetas en vez de párrafos densos), menos tablas (solo corte de filtros y ganancia según R8), sin la FFT en tabla ni los detalles de la ventana, sin el anexo de modelos de fabricante (el LM324 real, con slew rate de 0,31 V/µs, solo se menciona en una frase de las conclusiones) y una sola referencia. El ZIP quedó sin anexo (solo informe, proyecto genérico, fuente LaTeX y LEEME). La carpeta `practica_4/` se redujo a la guía, `Practica_4_genericos/` y `entrega_v3/`; lo demás está en `reciclaje/` (registrado en `_manifiesto.tsv`).
 
 ### Subida a Altium 365 (26-oct-2026)
 
