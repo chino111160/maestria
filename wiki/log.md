@@ -907,3 +907,6 @@ A pedido del usuario se rehízo `Tarea2_entrega/Tarea2_LS_codigo.zip` sin las ca
 
 Se encontró la librería *Simulation Generic Components* (instalada en `ProgramData\Altium\...\Mixed Simulation\Library`; se coloca con Simulate » Place Simulation Generic Component) y se rehizo la práctica con ella, siguiendo la guía (Bode en dB y fase, transitorio de filtros, Monte Carlo del pasa banda y del sumador). El opamp genérico es ideal (`1Meg` = ganancia), por lo que no muestra el límite de ancho de banda ni el slew rate; la versión con modelos de fabricante pasa a anexo. Actualizado: [[practica-4-simulacion-spice-altium]]. Entregable en `entrega_v3/`.
 
+
+## [2026-10-26] ingest | Práctica 4: proyecto genérico subido a Altium 365
+Subido como Practica_4_genericos desde C:\Altium (Make Project Available Online). Causa del fallo previo: GUID de servidor heredado del proyecto v1. Ver [[entidades/practica-4-simulacion-spice-altium]].

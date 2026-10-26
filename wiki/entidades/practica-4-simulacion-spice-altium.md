@@ -95,3 +95,10 @@ La guía manda usar la librería *Simulation Generic Components*. **Sí viene co
 | Monte Carlo sumador (100 corridas, transitorio) | 1,951 V | 1 %: 1,952 ± 0,008 V; 5 %: 1,959 ± 0,040 V |
 
 La versión de fabricante (LM324 real, etc.) queda como anexo comparativo. Entregable: `entrega_v3/Alvarado_Efrain_Practica_4.zip` (120 MB: los `.sdf` del Monte Carlo del sumador pesan 58 MB cada uno) y `entrega_v3/informe_fuente/` (IEEEtran, 6 págs.). Proyecto en `Practica_4_genericos/`.
+
+### Subida a Altium 365 (26-oct-2026)
+
+El proyecto principal está en el workspace «EFRAIN ALVARADO» como `Practica_4_genericos` (carpeta local `C:\Altium\Practica_4_genericos`, fuera del vault). Dos trampas:
+
+- Un `.PrjPcb` creado copiando otro **hereda `ManagedProjectGUID`/`VaultGUID`/`ReleaseVaultName`** del proyecto original (aquí, `P4_Simulacion` v1). Altium cree entonces que ya está en la nube y «Save to Server» no hace nada, sin mensaje. Se arregla vaciando esos tres campos con el proyecto cerrado y reabriéndolo.
+- Para un proyecto local el comando correcto es **clic derecho » Make Project Available Online…** (no «Save to Server»). Crea un repositorio git propio en la carpeta, de ahí que convenga que esté fuera del repo del vault. Sube también los `.sdf` (~150 MB).
