@@ -902,3 +902,8 @@ A pedido del usuario («el informe está perfecto, pero supera mis conocimientos
 ## [2026-10-23] ingest | Tarea 2 (v2): ZIP de entrega solo con MATLAB
 
 A pedido del usuario se rehízo `Tarea2_entrega/Tarea2_LS_codigo.zip` sin las carpetas `julia/` (31 entradas menos; quedan 36, cuatro carpetas de trabajo con `matlab/`, datos y figuras, y un `LEEME.txt` reescrito solo para MATLAB). En el informe se quitaron las dos menciones a Julia (resumen y conclusiones) para que el PDF no afirme algo que el ZIP no muestra; el informe sigue en 5 páginas. Probado extrayendo el ZIP a una carpeta limpia y corriendo los cuatro scripts de MATLAB sin errores. Los scripts de Julia se conservan en el vault (`Practicas/Assignment no. 2/julia/`, `Practicas/Actividad 1 Yule Walker/julia/`).
+
+## [2026-10-26] ingest | Práctica 4 versión 3 — componentes genéricos de la guía (entrega principal)
+
+Se encontró la librería *Simulation Generic Components* (instalada en `ProgramData\Altium\...\Mixed Simulation\Library`; se coloca con Simulate » Place Simulation Generic Component) y se rehizo la práctica con ella, siguiendo la guía (Bode en dB y fase, transitorio de filtros, Monte Carlo del pasa banda y del sumador). El opamp genérico es ideal (`1Meg` = ganancia), por lo que no muestra el límite de ancho de banda ni el slew rate; la versión con modelos de fabricante pasa a anexo. Actualizado: [[practica-4-simulacion-spice-altium]]. Entregable en `entrega_v3/`.
+

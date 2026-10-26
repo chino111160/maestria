@@ -16,7 +16,7 @@ El proyecto vive en **Altium 365** (espacio de trabajo «EFRAIN ALVARADO») con 
 
 ## Lo no obvio
 
-- **Altium 26 no trae la librería de simulación genérica** (viene de la nube del espacio de trabajo). Se hicieron modelos propios embebidos en el `.SchDoc`: diodo (fuente B con la ecuación de Shockley, `Is=2,52 nA`, `n=1,752`), inversor lógico (fuente B con `u()`) y opamp de un polo como **subcircuito en archivo** `OPAMP_GBW.lib` (`A0=1e5`, valor del símbolo = GBW).
+- **(Corregido en la versión 3: la librería genérica SÍ está instalada, ver abajo.)** En las versiones 1 y 2 se creyó que Altium 26 no la traía y se hicieron modelos propios embebidos en el `.SchDoc`: diodo (fuente B con la ecuación de Shockley, `Is=2,52 nA`, `n=1,752`), inversor lógico (fuente B con `u()`) y opamp de un polo como **subcircuito en archivo** `OPAMP_GBW.lib` (`A0=1e5`, valor del símbolo = GBW).
 - **El verificador rechaza `LAPLACE` y las expresiones con llaves `{}` en la plantilla de netlist** (el simulador queda con el nodo en 0,67 V fijo, sin avisar bien). Lo que sí acepta: `Kind=General`, `SubKind=Spice Subcircuit`, `ModelDatafile0=<archivo.lib>` y registros `RECORD=47` con la asignación de pines.
 - Los `.SchDoc` se generaron escribiendo el `FileHeader` OLE desde Python (`olefile` + `pythoncom.StgOpenStorage`). Las sondas y los análisis se hicieron con clics en el Simulation Dashboard.
 - En el Dashboard, **Sweep y Monte Carlo no se activan a la vez** (el barrido anula el Monte Carlo si se deja activo), y las fuentes de 1 MHz con 50 ms generan archivos de 84 MB: se apagaron V2–V4 para el transitorio del rectificador.
@@ -68,3 +68,30 @@ Se rehizo la práctica en un proyecto local nuevo `Practicas/practica_4/Practica
 | Pendiente máx. de la salida | ilimitada | 0,31 V/µs |
 
 La causa de la salida de 0,07 V es el **slew rate**: una senoide de 1 V a 900 kHz pide 5,65 V/µs. El barrido AC (señal pequeña) no lo ve y el transitorio sí; conviene correr ambos. Monte Carlo (100 corridas): resistencias 5 % → G = 2,008 ± 0,041, fH = 709 ± 21 kHz; 1 % → G = 2,001 ± 0,008, fH = 711 ± 4 kHz. El inversor HC04 real entrega 4,87 V (no 5) y diodo con caída de 0,734 V (pico de `Vrec` 9,266 V).
+
+## Versión 3 (26-oct-2026): componentes genéricos como entrega principal
+
+La guía manda usar la librería *Simulation Generic Components*. **Sí viene con Altium**, solo que no está donde se buscó: `C:\ProgramData\Altium\Altium Designer {GUID}\Extensions\Mixed Simulation\Library\Simulation Generic Components.IntLib` (218 componentes). Se coloca desde el menú **Simulate » Place Simulation Generic Component**, que abre el panel Components en esa librería (se puede fijar con el alfiler). Los componentes usados: `Resistor`, `Capacitor`, `Diode` (modelo `diode`), `Digital Inverter` (compuerta digital, niveles 0/1 V), `OpAmp` (3 pines), `VSIN`, `VSRC`.
+
+- **El `1Meg` del opamp genérico es la GANANCIA en lazo abierto (`GAIN`, subcircuito `IdealOpamp_3nodes`: `E1 Out 0 In+ In- {Gain}`), no un ancho de banda.** No tiene polo ni límite de velocidad, así que el AC del sumador es plano (0 dB, −180°, de 1 kHz a 100 MHz) y la carga R* no cambia nada. La guía menciona un ancho de banda ≈ GBW/3 que con este modelo no aparece.
+- Diagramas de Bode: en el Dashboard, **AC Sweep » Output Expressions » ...** abre «Add Output Expression» con *Complex Functions* (Magnitude (dB), `PHASE(...)`); las expresiones se escriben `dB(v(red))` y `PHASE(v(red))` y cada una elige el gráfico (1 magnitud, 2 fase).
+- Para que el AC del sumador mida solo Signal1→Vout, V5 lleva AC Magnitude = 1 y V6 = 0 (como pide la guía); con las dos en 1 se obtiene el doble.
+- El inversor genérico lleva puentes analógico-digitales con umbrales 0 y 1 V: Vout pasa de 1 V a 0 V cuando Vrec supera ~0,94 V y vuelve a 1 V por debajo de ~0,08 V (no a 2,5 V como el HC04 real alimentado a 5 V).
+- Las hojas se generaron copiando los registros de modelo de una hoja de prueba donde Altium colocó los componentes (`generic()` en `p4gen3.py`); luego se colocaron las sondas desde el menú Simulate.
+
+### Resultados con componentes genéricos
+
+| Dato | Teórico | Simulado |
+|---|---|---|
+| Pico de `Vrec` / caída del diodo | 10 V − ~0,7 V | 9,287 V / 0,713 V |
+| RC pasa bajos `fc` / fase | 1591,5 kHz / −45° | 1591,5 kHz / −44,9° |
+| CR pasa altos `fc` / fase | 15,915 kHz / +45° | 15,916 kHz / +45,1° |
+| RC a 1 MHz (transitorio) | 0,8467, 32,14° | 0,8467, 32,1° (retardo 89,3 ns) |
+| Pasa banda `fL` / `fH` / `f0` / BW | 15,9 / 1591,5 / 159,2 kHz | 15,46 / 1638,8 / 159,2 / 1623,3 kHz, pico −0,17 dB |
+| Monte Carlo pasa banda (50 corridas, R 5 %, C 10 %) | — | `fH` = 1668 ± 53 kHz, pico −0,169 ± 0,008 dB |
+| Sumador, error vs −(S1+S2) | 0 | 5,9 µV (pico 1,951 V) |
+| Sumador AC (solo Signal1) | 1, −180° | 0,999997, −180°, plano |
+| Barrido R8 = 50/100/200 kΩ | 0,5 / 1 / 2 | 0,5000 / 1,0000 / 2,0000 |
+| Monte Carlo sumador (100 corridas, transitorio) | 1,951 V | 1 %: 1,952 ± 0,008 V; 5 %: 1,959 ± 0,040 V |
+
+La versión de fabricante (LM324 real, etc.) queda como anexo comparativo. Entregable: `entrega_v3/Alvarado_Efrain_Practica_4.zip` (120 MB: los `.sdf` del Monte Carlo del sumador pesan 58 MB cada uno) y `entrega_v3/informe_fuente/` (IEEEtran, 6 págs.). Proyecto en `Practica_4_genericos/`.
