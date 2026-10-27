@@ -103,6 +103,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Práctica 3: fuente, amplificador y microcontrolador](entidades/practica-3-fuente-amplificador-microcontrolador.md) — proyecto jerárquico de 5 hojas rehecho en Altium, compilado sin errores (M6, 2026-10-05)
 - [Práctica 4: simulación SPICE en Altium](entidades/practica-4-simulacion-spice-altium.md) — rectificador, filtros RC, sumador con opamps; modelos propios y resultados teórico/simulado (M6, 2026-10-19)
 - [Ejercicio: integridad de potencia con Power Analyzer](entidades/ejercicio-integridad-potencia-power-analyzer.md) — caída de voltaje, densidad de corriente y temperatura sobre la placa de la Práctica 3 (M6, 2026-10-26)
+- [Ejercicio: codiseño Altium–Fusion](entidades/ejercicio-codiseno-altium-fusion.md) — Push/Pull de la placa de la Práctica 2, tres cambios mecánicos, DRC y carcasa sin interferencias (M6, 2026-10-27)
 - [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
 - [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado, 9/9 servicios Up tras corregir un incidente real (compose equivocado, 30-sep) (M8)
