@@ -1,0 +1,228 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{Simulación e integridad de la señal en Altium Designer: rectificador, filtros y sumador con amplificadores operacionales}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: Diseño Electrónico y Sistemas Embebidos --- Tutor: Ing. Juan Diego Belesaca, MsC.\\
+Octubre de 2026\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+En esta práctica se dibujaron y simularon dos circuitos en Altium Designer con los componentes genéricos que pide la guía. El primero tiene un rectificador, un inversor lógico y tres filtros (pasa bajos, pasa altos y pasa banda). El segundo es un sumador con amplificadores operacionales. Se hicieron seis análisis (punto de operación, transitorio, FFT, respuesta en frecuencia, barrido de un componente y Monte Carlo) y sus resultados se compararon con los cálculos hechos a mano. Las frecuencias de corte de los filtros coincidieron con la teoría con un error menor al 0,01~\%, y el sumador sumó las dos señales con un error de unos pocos microvoltios.
+\end{abstract}
+
+\begin{IEEEkeywords}
+simulación, SPICE, Altium Designer, filtros, amplificador operacional, Monte Carlo.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Antes de construir un circuito conviene comprobar que funciona; así se evitan errores y gastos. Para eso se usa un simulador basado en SPICE~\cite{spice}, que calcula los voltajes y las corrientes del circuito dibujado.
+
+También interesa la \emph{integridad de la señal}: que la señal llegue a la salida sin perder su altura, su forma ni su tiempo. Para estudiarla se hicieron seis análisis:
+\begin{itemize}
+\item \textbf{Punto de operación:} los voltajes del circuito en reposo.
+\item \textbf{Transitorio:} cómo cambian los voltajes con el tiempo.
+\item \textbf{FFT:} qué frecuencias contiene una señal.
+\item \textbf{AC (diagrama de Bode):} cuánta señal pasa a cada frecuencia.
+\item \textbf{Barrido:} repetir la simulación cambiando el valor de un componente.
+\item \textbf{Monte Carlo:} repetirla muchas veces con valores que varían al azar, como en componentes reales.
+\end{itemize}
+
+\section{Circuitos}
+Se usaron los componentes de la librería \emph{Simulation Generic Components} de Altium: resistencia, capacitor, diodo, inversor digital, amplificador operacional y fuentes de voltaje. El amplificador es ideal: su valor \code{1Meg} es una ganancia muy grande, no un ancho de banda.
+
+La primera hoja (Fig.~\ref{fig:sch1}) tiene cuatro circuitos independientes:
+un rectificador de media onda con un inversor (fuente de 10~V y 60~Hz, diodo y resistencias de 1~k$\Omega$), un filtro RC pasa bajos, un filtro CR pasa altos y un filtro pasa banda. Las fuentes de los filtros son de 1~MHz. En SPICE \code{M} significa mili y \code{Meg} significa mega, por eso 1~MHz se escribe \code{1Meg}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{sch_sheet1.png}
+\caption{Circuitos de la parte 1.}
+\label{fig:sch1}
+\end{figure*}
+
+La segunda hoja (Fig.~\ref{fig:sch2}) tiene un sumador inversor con resistencias de 100~k$\Omega$, alimentado por dos fuentes de 1~V (\code{Signal1} de 900~kHz y \code{Signal2} de 1,2~MHz), y dos seguidores de voltaje que entregan la salida a distintas cargas.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{sch_sumador.png}
+\caption{Circuito de la parte 2: sumador y seguidores.}
+\label{fig:sch2}
+\end{figure*}
+
+Los dos circuitos pasaron la verificación del \emph{Simulation Dashboard} sin errores.
+
+\section{Resultados de la parte 1}
+\subsection{Rectificador e inversor}
+Se simularon 50~ms (tres ciclos de 60~Hz). La salida del rectificador, \code{Vrec}, llegó a 9,29~V (Fig.~\ref{fig:rect}): son los 10~V de la fuente menos los 0,71~V que se pierden en el diodo. La mitad negativa de la señal desaparece. El inversor da 1~V cuando \code{Vrec} es casi cero y 0~V cuando es alto, así que \code{Vout} es una onda cuadrada.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{rect_tran.png}
+\caption{Entrada (\code{Vin}), salida del rectificador (\code{Vrec}) y salida del inversor (\code{Vout}).}
+\label{fig:rect}
+\end{figure}
+
+\subsection{Filtros RC y CR}
+Cada filtro tiene una frecuencia de corte $f_c = 1/(2\pi RC)$, donde la señal baja al 70,7~\% de su valor. En el diagrama de Bode (Fig.~\ref{fig:bode}) se midieron estos valores y coinciden con los calculados (Tabla~\ref{tab:filtros}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{filtros_bode.png}
+\caption{Diagramas de Bode de los tres filtros: ganancia en dB (arriba) y fase (abajo).}
+\label{fig:bode}
+\end{figure}
+
+\begin{table}[t]
+\caption{Frecuencia de corte de los filtros.}
+\label{tab:filtros}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Filtro & Calculada & Simulada & Error \\
+\midrule
+RC pasa bajos & 1591,5~kHz & 1591,5~kHz & 0,002~\% \\
+CR pasa altos & 15,915~kHz & 15,916~kHz & 0,002~\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En el tiempo, con una entrada de 1~MHz (Fig.~\ref{fig:ftran}), el filtro RC deja pasar el 84,7~\% de la señal y la retrasa 89~ns, igual que lo calculado. El filtro CR casi no cambia la señal, porque 1~MHz está muy por encima de su frecuencia de corte.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{filtros_tran.png}
+\caption{Filtros con entrada de 1~MHz (0 a 10~\textmu s).}
+\label{fig:ftran}
+\end{figure}
+
+\subsection{Filtro pasa banda}
+El pasa banda es un filtro CR seguido de un RC: deja pasar solo las frecuencias de en medio. Calculado por separado debería cortar en 15,9~kHz y 1591,5~kHz; en la simulación cortó en 15,5~kHz y 1639~kHz, una diferencia de 3~\%. Esto se debe a que las dos partes del filtro están conectadas y se cargan entre sí, algo que la fórmula simple no considera.
+
+Se cambió el capacitor C4 a cuatro valores (Fig.~\ref{fig:c4}): a mayor capacitancia, la frecuencia de corte superior baja. También se hizo un análisis de Monte Carlo de 50 corridas, con resistencias de 5~\% y capacitores de 10~\% de tolerancia (Fig.~\ref{fig:mcbp}). La frecuencia de corte superior varió alrededor de 3~\% (1668~$\pm$~53~kHz); es decir, el filtro sigue funcionando aunque los componentes no sean exactos.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{filtros_c4.png}
+\caption{Barrido de C4 (47, 100, 220 y 470~pF).}
+\label{fig:c4}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{filtros_mc.png}
+\caption{Monte Carlo del pasa banda (50 corridas).}
+\label{fig:mcbp}
+\end{figure}
+
+\section{Resultados de la parte 2}
+\subsection{Punto de operación}
+Sin señal, todos los voltajes del sumador fueron 0~V (Fig.~\ref{fig:op}), como se esperaba, porque las fuentes no tienen componente continua.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.6\columnwidth]{sum_op.png}
+\caption{Punto de operación del sumador.}
+\label{fig:op}
+\end{figure}
+
+\subsection{Transitorio y FFT}
+El sumador inversor suma las dos entradas y cambia el signo: con resistencias iguales, $V_{out}=-(V_1+V_2)$. En el transitorio de 40~\textmu s (Fig.~\ref{fig:sumtran}) la salida llega a $\pm 1{,}95$~V y sigue la suma ideal con un error máximo de 6~\textmu V.
+
+La FFT (Fig.~\ref{fig:fft}) muestra dos picos, uno en 900~kHz y otro en 1,2~MHz, que son las dos señales de entrada. No aparecen frecuencias nuevas. Los picos miden un poco menos de 1~V porque la FFT usa una ventana corta de 128 puntos.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{sum_tran.png}
+\caption{Transitorio del sumador (40~\textmu s).}
+\label{fig:sumtran}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{sum_fft.png}
+\caption{FFT de la salida del sumador.}
+\label{fig:fft}
+\end{figure}
+
+\subsection{Respuesta en frecuencia}
+Para medir solo el camino de \code{Signal1} a \code{Vout}, la fuente V6 se dejó apagada en el análisis AC. La ganancia fue 1 (0~dB) y la fase $-180^\circ$ (señal invertida), iguales de 1~kHz a 100~MHz (Fig.~\ref{fig:sumac}). Eso es normal con un amplificador ideal, que no tiene límite de frecuencia.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{sum_ac.png}
+\caption{Respuesta en frecuencia del sumador: ganancia (dB) y fase.}
+\label{fig:sumac}
+\end{figure}
+
+\subsection{Barrido de R8 y de la carga}
+Se probó R8 con 50, 100 y 200~k$\Omega$ (Fig.~\ref{fig:r8}). La ganancia es R8/R7 y la simulación dio exactamente lo calculado (Tabla~\ref{tab:r8}). También se cambió la resistencia de carga R13 a 100, 500, 1000 y 10000~$\Omega$ y la salida no cambió, porque el amplificador ideal entrega la corriente que se le pida.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{sum_sweep_r8.png}
+\caption{Barrido de R8: 50, 100 y 200~k$\Omega$.}
+\label{fig:r8}
+\end{figure}
+
+\begin{table}[t]
+\caption{Ganancia del sumador según R8.}
+\label{tab:r8}
+\centering
+\small
+\begin{tabular}{ccc}
+\toprule
+R8 & Calculada & Simulada \\
+\midrule
+50~k$\Omega$ & 0,5 & 0,5000 \\
+100~k$\Omega$ & 1 & 1,0000 \\
+200~k$\Omega$ & 2 & 2,0000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Monte Carlo del sumador}
+Se hicieron 100 corridas del transitorio con resistencias de 1~\% y de 5~\% de tolerancia, y se midió el pico de \code{Vout} (el valor ideal es 1,951~V). Con 1~\% el pico fue $1{,}952\pm0{,}008$~V; con 5~\%, $1{,}959\pm0{,}040$~V (Fig.~\ref{fig:mcsum}). Con resistencias de peor tolerancia, la variación es mayor.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{sum_mc5.png}
+\caption{Monte Carlo del sumador con resistencias de 5~\% (100 corridas).}
+\label{fig:mcsum}
+\end{figure}
+
+\section{Integridad de la señal}
+\begin{itemize}
+\item \textbf{Altura:} a 1~MHz el filtro RC deja pasar el 85~\% de la señal (pierde 1,4~dB) y el pasa banda pierde 1,5~dB. El sumador ideal no pierde nada.
+\item \textbf{Tiempo:} el filtro RC retrasa la señal de 1~MHz 89~ns. Su tiempo de subida es de unos 220~ns, calculado como 0,35 dividido entre el ancho de banda.
+\item \textbf{Forma:} el rectificador elimina la mitad negativa de la señal y el inversor la vuelve cuadrada. El sumador ideal no deforma la señal.
+\end{itemize}
+
+\section{Conclusiones}
+Los dos circuitos se simularon con los componentes genéricos y cada análisis quedó guardado en archivos \code{.sdf} dentro del proyecto. Los resultados coinciden con los cálculos: los filtros con un error menor al 0,01~\% en la frecuencia de corte, el diodo con una pérdida de 0,71~V y el sumador con un error de microvoltios. El pasa banda difiere 3~\% de la fórmula simple porque sus dos partes se influyen entre sí. El Monte Carlo muestra que ambos circuitos siguen funcionando con componentes de tolerancia normal.
+
+Estos resultados son válidos para componentes ideales. Con un amplificador real habría un límite de frecuencia y de velocidad que aquí no aparece, y para verlo habría que repetir la simulación con el modelo del fabricante.
+
+\begin{thebibliography}{1}
+\bibitem{spice} L. W. Nagel y D. O. Pederson, ``SPICE (Simulation Program with Integrated Circuit Emphasis)'', Univ. of California, Berkeley, Memo ERL-M382, 1973.
+\end{thebibliography}
+
+\end{document}
