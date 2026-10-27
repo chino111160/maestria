@@ -1,0 +1,187 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{Integridad de potencia en corriente continua con Power Analyzer by Keysight: aplicación a la placa de la Práctica 3}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: Diseño Electrónico y Sistemas Embebidos --- Tutor: Ing. Juan Diego Belesaca, MsC.\\
+Octubre de 2026\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+En este ejercicio se aplicó la guía de integridad de potencia (PI-DC) a la placa de la Práctica 3, que tiene un puente rectificador, un regulador de 5~V, un regulador de 12~V, un microcontrolador, un convertidor digital-analógico, dos amplificadores de audio y dos amplificadores operacionales. Con la extensión Power Analyzer by Keysight de Altium Designer se definieron la fuente, los reguladores y las cargas, y se calcularon la caída de voltaje, la densidad de corriente y la corriente en las vías. La peor caída fue de 7,1~mV en la red de 5~V (0,14~\% del voltaje nominal, con un límite de 5~\%), y la densidad de corriente máxima fue 15 veces menor que el límite. Al repetir el análisis a 85~\textdegree C la caída aumentó entre 20 y 23~\%. Las corrientes de cada carga son estimaciones a partir de las hojas de datos.
+\end{abstract}
+
+\begin{IEEEkeywords}
+integridad de potencia, caída de voltaje, densidad de corriente, Altium Designer, PCB.
+\end{IEEEkeywords}
+
+\section{Introducción}
+La integridad de potencia es la capacidad de la red de alimentación de una placa para entregar a cada componente un voltaje estable y dentro de su tolerancia. El cobre tiene resistencia, así que al circular corriente parte del voltaje se pierde en las pistas (caída de voltaje, $\Delta V = I R$) y el cobre se calienta ($P = I^2 R$).
+
+Interesa revisar tres cosas:
+\begin{itemize}
+\item \textbf{Caída de voltaje:} no debería pasar del 3 al 5~\% del voltaje nominal.
+\item \textbf{Densidad de corriente:} corriente por unidad de sección del cobre; es alta en pistas angostas y vías.
+\item \textbf{Temperatura:} el calentamiento sube la resistencia del cobre y, con ella, la caída.
+\end{itemize}
+
+\section{Placa y configuración}
+Se usó la placa de la Práctica 3 en su versión de dos capas: cobre de 1,4~mil (35~\textmu m), dieléctrico FR-4 de 59,2~mil y polígono de GND en la capa inferior. La placa tiene cuatro redes de potencia, que son las que se analizaron:
+\begin{itemize}
+\item \code{DC1}: salida del puente rectificador D2, que alimenta a los dos reguladores.
+\item \code{+12}: salida del regulador LM7812 (v2), para los dos amplificadores de audio LM386.
+\item \code{VCC}: salida del regulador LM7805 (v1), de 5~V, para el resto de los circuitos integrados.
+\item \code{GND}: red de referencia y retorno.
+\end{itemize}
+La guía usa un ejemplo con una entrada de 12~V; en esta placa la estructura es distinta (un puente alimenta a dos reguladores en paralelo), así que se adaptó la jerarquía: \code{DC1} es la red principal y \code{+12} y \code{VCC} son sus redes hijas (Tabla~\ref{tab:config}). Los reguladores se definieron como VRM lineales.
+
+\begin{table}[t]
+\caption{Configuración del análisis (corrientes estimadas).}
+\label{tab:config}
+\centering
+\small
+\begin{tabular}{llc}
+\toprule
+Red & Elemento & Valor \\
+\midrule
+\code{DC1} & Fuente: puente D2 & 15~V \\
+\code{DC1} & Carga: regulador v2 (LM7812) & 15 $\rightarrow$ 12~V \\
+\code{DC1} & Carga: regulador v1 (LM7805) & 15 $\rightarrow$ 5~V \\
+\code{+12} & Cargas: U4 y U5 (LM386) & 100~mA c/u \\
+\code{VCC} & Carga: U3 (DAC0808) & 22~mA \\
+\code{VCC} & Carga: U2 (dsPIC30F4011) & 50~mA \\
+\code{VCC} & Cargas: U1A y U1B (LM324) & 1~mA c/u \\
+\code{GND} & Red de referencia & --- \\
+Todas & Cobre puro, 25~\textdegree C, límite de caída & 5~\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+El voltaje de 15~V del puente es una suposición razonable para un transformador pequeño y no una medición. Las corrientes salen de las hojas de datos y de un uso normal: el LM386 con carga consume alrededor de 100~mA; el dsPIC, unos 50~mA; el DAC0808, 22~mA; y el LM324, 1~mA por amplificador. Los límites de caída de cada red son 5~\% de su voltaje (750, 600 y 250~mV).
+
+\section{Procedimiento}
+Se siguió el orden de la guía:
+\begin{enumerate}
+\item Abrir la PCB y ejecutar \emph{Tools $\rightarrow$ Power Analyzer by Keysight}, que crea el documento \code{.pdnaK}.
+\item En \emph{Manage Nets}, agregar \code{DC1} con \code{GND} como referencia.
+\item Definir la fuente (D2, 15~V) y las cargas (los dos reguladores).
+\item Abrir las propiedades de cada regulador, elegir \emph{VRM (Linear)} e indicar su voltaje de salida; Altium creó solo las redes hijas \code{+12} y \code{VCC}.
+\item Añadir a cada red hija sus circuitos integrados con su corriente.
+\item Desactivar \emph{Skip Ground} y pulsar \emph{Analyze All Nets}.
+\item Abrir \emph{Show on PCB} y capturar los mapas de calor.
+\end{enumerate}
+El análisis se hizo con la prueba gratuita de la extensión. Se trabajó en un proyecto del espacio de trabajo de Altium 365, copia de la Práctica 3.
+
+\section{Resultados}
+Las tres redes pasaron todas las verificaciones (Fig.~\ref{fig:reporte}). La Tabla~\ref{tab:res} resume los valores a 25~\textdegree C.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{reporte.png}
+\caption{Reporte del análisis: las tres redes aprobadas.}
+\label{fig:reporte}
+\end{figure}
+
+\begin{table}[t]
+\caption{Resultados a 25~\textdegree C.}
+\label{tab:res}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Dato & \code{DC1} & \code{+12} & \code{VCC} \\
+\midrule
+Caída de voltaje (mV) & 2,29 & 4,01 & 7,09 \\
+Límite 5~\% (mV) & 750 & 600 & 250 \\
+Caída en \% del nominal & 0,015 & 0,033 & 0,14 \\
+Densidad máx. (mA/mil$^2$) & 4,11 & 3,75 & 1,88 \\
+Corriente de la red y máx. en vía (mA) & 274 & 200 & 74 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Caída de voltaje}
+En \code{DC1} el voltaje baja de 15~V a 14,998~V. En \code{+12} (Fig.~\ref{fig:p12}) el peor pin es el de U5, con 11,996~V (4~mV de caída). En \code{VCC} (Fig.~\ref{fig:vcc}) el peor pin es el del dsPIC U2, con 4,993~V, y el mejor es el de U1A, con 4,997~V. La caída de VCC es la mayor de las tres porque el recorrido es más largo y porque el consumo del dsPIC se concentra en un solo pin.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{vcc_caida.png}
+\caption{Caída de voltaje en la red \code{VCC} (de 5,000 a 4,993~V). Los colores cálidos son voltaje mayor.}
+\label{fig:vcc}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{p12_caida.png}
+\caption{Caída de voltaje en la red \code{+12} (de 12,000 a 11,996~V).}
+\label{fig:p12}
+\end{figure}
+
+\subsection{Densidad de corriente}
+La mayor densidad es de 4,11~mA/mil$^2$ en \code{DC1} (Fig.~\ref{fig:dc1}), cerca del puente y del regulador. El límite de la configuración es 64,5~mA/mil$^2$, de modo que la placa trabaja con un margen de 15 veces. Las zonas rojas son las pistas de \code{DC1} que llevan la corriente de los dos reguladores juntos (274~mA); las pistas azules llevan casi nada. Se activaron las flechas de dirección de la corriente y la escala logarítmica para ver las zonas críticas.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{dc1_flechas.png}
+\caption{Densidad de corriente en \code{DC1}, con flechas de dirección y escala logarítmica.}
+\label{fig:dc1}
+\end{figure}
+
+\subsection{Retorno por GND}
+Con \emph{Skip Ground} desactivado también se analizó el retorno (Fig.~\ref{fig:gnd}). Como GND es un polígono completo, el voltaje en los pines de tierra varía solo entre $-0{,}44$ y $+0{,}12$~mV respecto del punto de referencia: el retorno casi no aporta caída.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{gnd_caida.png}
+\caption{Voltaje en la red GND, de $-445$ a $124$~\textmu V.}
+\label{fig:gnd}
+\end{figure}
+
+\subsection{Efecto de la temperatura}
+La versión instalada de la extensión no trae mapa térmico. Siguiendo la guía, se repitió el análisis con una temperatura de trabajo de 85~\textdegree C (Tabla~\ref{tab:temp}). La caída sube entre 20 y 23~\%, valor que coincide con el coeficiente del cobre (unos 0,39~\%/\textdegree C, que para 60~\textdegree C de diferencia da $+23$~\%). Sigue muy por debajo del límite.
+
+\begin{table}[t]
+\caption{Caída de voltaje a dos temperaturas.}
+\label{tab:temp}
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+Red & 25~\textdegree C & 85~\textdegree C & Aumento \\
+\midrule
+\code{DC1} & 2,29~mV & 2,75~mV & 20~\% \\
+\code{+12} & 4,01~mV & 4,89~mV & 22~\% \\
+\code{VCC} & 7,09~mV & 8,72~mV & 23~\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Observaciones y límites}
+\begin{itemize}
+\item \textbf{Corrientes estimadas:} los consumos no se midieron. Si el amplificador de audio o el microcontrolador consumieran el doble, las caídas serían también el doble, y todavía pasarían.
+\item \textbf{Un solo pin de alimentación:} el símbolo del dsPIC de la práctica tiene un solo pin de alimentación (el 11), por eso el análisis le carga los 50~mA a ese pin. El dispositivo real tiene varios, así que la caída real sería menor.
+\item \textbf{Fuente ideal:} el puente se tomó como una fuente de 15~V, sin rizado ni resistencia interna.
+\item \textbf{Potencia de los reguladores:} Altium informa una disipación de 3,6~W en el LM7812 y de 1,85~W en el LM7805. La cuenta a mano, $(V_{in}-V_{out})I$, da 0,6~W y 0,74~W. Parece que el programa suma también la potencia de entrada; los valores a mano son los que sirven para elegir disipadores.
+\item \textbf{Alcance:} es análisis en corriente continua. No evalúa el rizado ni la respuesta a cambios rápidos de carga.
+\end{itemize}
+
+\section{Conclusiones}
+La red de alimentación de la Práctica 3 cumple con amplio margen: la caída máxima es 7,1~mV (0,14~\% de 5~V), la densidad de corriente es 15 veces menor que el límite y el retorno por GND es casi perfecto gracias al polígono. Con 85~\textdegree C la caída aumenta cerca de 23~\%, sin cambiar el resultado. Lo que más conviene vigilar en esta placa es el tramo de 5~V hacia el microcontrolador, que tiene la mayor caída. Los resultados dependen de las corrientes estimadas; con mediciones reales se podrían afinar.
+
+\end{document}

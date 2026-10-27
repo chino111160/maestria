@@ -1,0 +1,2211 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+	<style type="text/css">
+		body {
+			font-family: segoe ui;
+		}
+	</style>
+
+	<link rel="stylesheet" type="text/css" href="css/style.css">
+
+	<script type="text/javascript" src="js/jquery-latest.js"></script>
+
+	<script type="text/javascript" src="js/jquery.tablesorter.js"></script>
+
+
+	<script>
+		function OpenFolder(path) {
+			window.open('file:///' + path, 'explorer');
+		}
+	</script>
+
+	<script>
+		function onPageLoaded() {
+			makeStripy("simpletable");
+			makeStripy("tablesorter");
+
+			var acc = document.getElementsByClassName("foldButton");
+			var i;
+
+			for (i = 0; i < acc.length; i++) {
+				acc[i].onclick = function () {
+					this.classList.toggle("active");
+					var foldablePanel = this.nextElementSibling;
+
+					if (foldablePanel.style.maxHeight) {
+						foldablePanel.style.maxHeight = null;
+					}
+					else {
+						var parentFoldablePanel = this.parentElement;
+						foldablePanel.style.maxHeight = Number.MAX_VALUE + "px";
+					}
+				}
+			}
+		}
+	</script>
+
+	<script>
+		function makeStripy(tabClass) {
+			var tabs = document.getElementsByTagName("table");
+			for (var e = 0; e < tabs.length; e++)
+				if (tabs[e].className == tabClass) {
+					var rows = tabs[e].getElementsByTagName("tr");
+					for (var i = 1; i < rows.length; i++) {
+						if ((i % 2) == 0) {
+							rows[i].className = "onmouseout_odd";
+							rows[i].onmouseover = function () { this.className = 'onmouseover_odd' };
+							rows[i].onmouseout = function () { this.className = 'onmouseout_odd' };
+						}
+						else {
+							rows[i].className = "onmouseout_even";
+							rows[i].onmouseover = function () { this.className = 'onmouseover_even' };
+							rows[i].onmouseout = function () { this.className = 'onmouseout_even' };
+						}
+					}
+				}
+		}
+	</script>
+
+	<script>
+		function UnfoldFolded(foldedChild) {
+			if (!foldedChild) return;
+			var el = document.getElementById(foldedChild);
+			if (!el) {
+				window.alert("Report section omitted");
+				return;
+			}
+
+			while ((el = el.parentNode) && (!el) && el.className.indexOf('foldablePanel') < 0);
+
+			if (!el) {
+				//window.alert("Report section omitted");
+				return;
+			}
+
+			el.style.maxHeight = el.scrollHeight + "px";
+			var minHeightCached = el.style.minHeight;
+			el.style.minHeight = el.style.maxHeight;
+
+			var trCached = el.style.transition;
+
+			el.style.transition = "max-height 0.0s ease-out";
+
+			el.scrollIntoView();
+
+			el.style.minHeight = minHeightCached;
+			el.style.transition = trCached;
+		}
+	</script>
+</head>
+
+<body>
+	<!--Title-->
+	<table align="center" border="0" cellspacing="2" cellpadding="2" width="90%">
+		<tr>
+			<td> </br> </td>
+		</tr>
+
+		<tr align="left">
+			<td>
+				<left><img src="art\AD_logo.png" title="Altium" style="max-width:99%;max-height:99%;"></left>
+			</td>
+		</tr>
+	</table>
+
+	<table align="center" border="1" cellspacing="2" cellpadding="2" width="90%">
+		<tr>
+			<td>
+				<center> Power Analyzer Results Report for
+					<br /><b>practica_3</b>
+				</center>
+				<br />
+			</td>
+		</tr>
+
+		<!--Head-->
+		<H2 id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_header"></H2>
+		<tr align="left">
+			<td>
+				<br />
+				<left> <b> Power Analyzer Version: </b>1.0.45.3924
+				</left><br />
+				<left> <b> Report Time / Date: </b>26/10/2026 10:24:58 p. m.</left>
+				<br />
+				<left> <b> Project Name: </b>practica_3</left><br />
+				<left> <b> Used Simulation Engine:
+					</b>Keysight<br />
+					<left> <b></b></left>
+					<br />
+			</td>
+		</tr>
+
+		<!--signature96t0879g09870gj0m_ReportSignature_PDN Analizer Global Settings Start-->
+		<tr>
+			<td>
+				<button class="foldButton" width="100%"><b>Power Analizer Global Settings</b></button>
+				<div class="foldablePanel">
+					<H2 id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_globalsettings"></H2>
+					<br />
+					<!--GlobalSettingsTableID-->
+					<!--GlobalSettings-->
+					<table id='GlobalSettingsTableID' class='simpletable'>
+    <thead>
+       <th><b>Parameter</b></th>
+              <th><b>Value</b></th>
+          </thead>
+      <tr>
+       <td><b>Metal conductivity</b></td>
+              <td>1493.5199999999998 S/mil</td>
+          </tr>
+      <tr>
+       <td><b>Metal base conductivity</b></td>
+              <td>1493.52 S/mil</td>
+          </tr>
+      <tr>
+       <td><b>Metal base temperature</b></td>
+              <td>77°F</td>
+          </tr>
+      <tr>
+       <td><b>Metal work temperature</b></td>
+              <td>77°F</td>
+          </tr>
+      <tr>
+       <td><b>Metal temperature coefficient</b></td>
+              <td>0.00386 %/F</td>
+          </tr>
+      <tr>
+       <td><b>Conductor Max Current Density for Surfase Layers</b></td>
+              <td>0.064516 A/mil^2</td>
+          </tr>
+      <tr>
+       <td><b>Conductor Max Current Density for Internal Layers</b></td>
+              <td>0.064516 A/mil^2</td>
+          </tr>
+      <tr>
+       <td><b>Via plating thickness</b></td>
+              <td>0.6mil</td>
+          </tr>
+      <tr>
+       <td><b>Max Via Current Density</b></td>
+              <td>0.064516 A/mil^2</td>
+          </tr>
+      <tr>
+       <td><b>Skip ground</b></td>
+              <td>False</td>
+          </tr>
+   </table><br/>
+
+				</div>
+			</td>
+		</tr>
+		<!--signature96t0879g09870gj0m_ReportSignature_PDN Analizer Global Settings End-->
+
+		<!--signature96t0879g09870gj0m_ReportSignature_Design Stackup Start-->
+		<tr>
+			<td>
+				<button class="foldButton" width="100%"><b>Design Stackup</b></button>
+				<div class="foldablePanel">
+					<H2 id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_layerstack"></H2>
+					<br />
+					<!--LayerStackupTableID-->
+					<!--DesignStackup-->
+					<table id='LayerStackupTableID' class='simpletable'>
+    <thead>
+       <th><b>#</b></th>
+              <th><b>Name</b></th>
+              <th><b>Material</b></th>
+              <th><b>Type</b></th>
+              <th><b>Thickness</b></th>
+          </thead>
+      <tr style="background-color:#8DBD8A;">
+       <td><b></b></td>
+              <td>Top Overlay</td>
+              <td></td>
+              <td>Overlay</td>
+              <td></td>
+          </tr>
+      <tr style="background-color:#8DBD8A;">
+       <td><b></b></td>
+              <td>Top Solder</td>
+              <td>Solder Resist</td>
+              <td>Solder Mask</td>
+              <td>0.4mil</td>
+          </tr>
+      <tr style="background-color:#D4B383;">
+       <td><b>1</b></td>
+              <td>Top Layer</td>
+              <td></td>
+              <td>Signal</td>
+              <td>1.4mil</td>
+          </tr>
+      <tr style="background-color:#888888;">
+       <td><b></b></td>
+              <td>Dielectric 1</td>
+              <td>FR-4</td>
+              <td>Isolation</td>
+              <td>59.2mil</td>
+          </tr>
+      <tr style="background-color:#D4B383;">
+       <td><b>2</b></td>
+              <td>Bottom Layer</td>
+              <td></td>
+              <td>Signal</td>
+              <td>1.4mil</td>
+          </tr>
+      <tr style="background-color:#8DBD8A;">
+       <td><b></b></td>
+              <td>Bottom Solder</td>
+              <td>Solder Resist</td>
+              <td>Solder Mask</td>
+              <td>0.4mil</td>
+          </tr>
+      <tr style="background-color:#8DBD8A;">
+       <td><b></b></td>
+              <td>Bottom Overlay</td>
+              <td></td>
+              <td>Overlay</td>
+              <td></td>
+          </tr>
+   </table><br/>
+
+				</div>
+			</td>
+		</tr>
+		<!--signature96t0879g09870gj0m_ReportSignature_Design Stackup End-->
+
+		<!--signature96t0879g09870gj0m_ReportSignature_FullReport Start-->
+		<tr>
+			<td>
+				<button class="foldButton" width="100%"><b>Full Report</b></button>
+				<div class="foldablePanel">
+					<H2 id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_fullreport" >
+					</H2>
+					<br />
+					<!--signature96t0879g09870gj0m_ReportSignature_FullReport_DiagramStart-->
+					<center><img src="Images\3eb87ac6-4967-4865-8dcf-ae296498bb07.png"
+							title="Diagram for full report"
+							style="max-width:99%;max-height:99%;"></center>
+					<!--signature96t0879g09870gj0m_ReportSignature_FullReport_DiagramEnd-->
+					<br />
+					<!--signature96t0879g09870gj0m_ReportSignature_FullReport_TableID-->
+					<!--FullReport-->
+					<!--signature96t0879g09870gj0m_ReportSignature_SingleReport Start-->
+		<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+			<tr>
+				<td>
+					<button class="foldButton"
+						width="100%"><b>DC1</b></button>
+					<div class="foldablePanel">
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmaps Start-->
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Current Density Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%">
+										<b>Heatmap For Current Density</b>
+									</button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForCurrentDensity_head">
+										</H2>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForCurrentDensity_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Bottom Layer
+										</center>
+										<br />
+										<center><img
+												src="Images\85a3d3bb-ccf0-44a5-8821-693706896459.png"
+												title="Bottom Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineEnd--><!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForCurrentDensity_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Top Layer
+										</center>
+										<br />
+										<center><img
+												src="Images\b452444e-9662-4140-aa50-b39fedcfe41b.png"
+												title="Top Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineEnd-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Current Density End-->
+
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Voltage Drop Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%">
+										<b>Heatmap For Voltage Drop</b>
+									</button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForVoltageDrop_head">
+										</H2>
+										<br />
+
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForVoltageDrop_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Bottom Layer
+										</center><br />
+										<center><img
+												src="Images\2ddaeece-51d9-4a93-ac34-d9b1ced89527.png"
+												title="Bottom Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineEnd--><!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForVoltageDrop_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Top Layer
+										</center><br />
+										<center><img
+												src="Images\1550dc90-6cd1-435e-90c5-b3853bccd724.png"
+												title="Top Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineEnd-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Voltage Drop End-->
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmaps End-->
+
+						<!--signature96t0879g09870gj0m_ReportSignature_System-Level Power Network Results Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%"><b>System-Level Power Network
+											Results</b></button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_systemlevelpowernetworkresults_head">
+										</H2>
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_systemlevelpowernetworkresults_diagramm">
+										</H2>
+										<!--signature96t0879g09870gj0m_ReportSignature_SystemLevelPowerNetworkResults_DiagramStart-->
+										<center><img
+												src="Images\2dd570f5-8f52-4fb5-91e8-e1e0ebb0d66f.png"
+												title="System-Level Diagram"
+												style="max-width:99%;max-height:99%;"></center>
+										<!--signature96t0879g09870gj0m_ReportSignature_SystemLevelPowerNetworkResults_DiagramEnd-->
+										<!--signature96t0879g09870gj0m_ReportSignature_System-Level Power Network Results End-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Network Details Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%"><b>Network
+											DC1
+											Details</b></button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_headqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<br />
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Diagramm Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_diagramm_image">
+										</H2>
+
+										<center><img
+												src="Images\0b6c8d98-9e56-4c73-b2f4-161cf019787a.png"
+												title="Diagramm for DC1 network"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Diagramm End-->
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Image Start-->
+										<!--<H2 id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_imageqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8"></H2>
+										<center><img
+											src="signature96t0879g09870gj0m_ReportSignature_NetworkDetails_ImageFileName" 
+											title="signature96t0879g09870gj0m_ReportSignature_NetworkDetails_ImageName" 
+											style="max-width:99%;max-height:99%;"></center>
+										<br/>-->
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Image End-->
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Info Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_infoqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<!--Simulation Pass/Fail-->
+										<left> <b>Power Analysis Pass/Fail: </b>
+											Pass</left>
+										<br />
+										<br />
+
+										<left> <b>Power Consumption for This Network:
+											</b>1.341
+											Watts
+										</left><br />
+										<br />
+
+										<!--signature96t0879g09870gj0m_ReportSignature_NetworkResultsPart Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_worstmarginqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsWorstMarginsTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsWorstMarginsInPercents_TableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<left><b> Least Margins:</left></b><br/><table id='NetworkDetailsWorstMarginsTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8' class='tablesorter'>
+    <thead>
+       <th><b>Margin Type</b></th>
+              <th><b>Absolute</b></th>
+              <th><b>Pass/Fail</b></th>
+          </thead>
+      <tr>
+       <td><b>Voltage Source Current (A)</b></td>
+              <td>9.7259 (97.26%)</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Voltage Source Pin Current (A)</b></td>
+              <td>9.7259 (97.26%)</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Non-Via Current Density (A/mil^2)</b></td>
+              <td>60.407m</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current (A)</b></td>
+              <td>15.474</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current Density (A/mil^2)</b></td>
+              <td>61.294m</td>
+              <td>Pass</td>
+          </tr>
+   </table><br/>
+
+										<table id='NetworkDetailsWorstMarginsInPercents_TableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8' class='tablesorter'>
+    <thead>
+       <th><b>Margin Type (%)</b></th>
+              <th><b>Percent</b></th>
+              <th><b>Pass/Fail</b></th>
+          </thead>
+      <tr>
+       <td><b>Voltage Source Current</b></td>
+              <td>97.26%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Voltage Source Pin Current</b></td>
+              <td>97.26%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Non-Via Current Density</b></td>
+              <td>93.63%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current</b></td>
+              <td>98.26%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current Density</b></td>
+              <td>95.01%</td>
+              <td>Pass</td>
+          </tr>
+   </table><br/>
+
+
+										<!--List of Violations-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_listofviolationsqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsListOfViolationsTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[0, 0]] }); });</script>
+										
+										<!--signature96t0879g09870gj0m_ReportSignature_NetworkResultsPart End-->
+
+										<!--signature96t0879g09870gj0m_ReportSignature_DetailedAnalysisResultsPart Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_voltagesourceperformancesummaryqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsVoltageSourcePerformanceSummaryTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<left><b> Voltage Source Performance Summary:</left></b><br/><table id='NetworkDetailsVoltageSourcePerformanceSummaryTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8' class='tablesorter'>
+    <thead>
+       <th><b>Source Type</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pass / Fail</b></th>
+              <th><b>Vout setting (V)</b></th>
+              <th><b>Actual Output Voltage (V)</b></th>
+              <th><b>Max Output Current (A)</b></th>
+              <th><b>Actual Output Current (A)</b></th>
+              <th><b>Margin (A)</b></th>
+              <th><b>Margin (%)</b></th>
+              <th><b>Max Pin Current</b></th>
+              <th><b>Highest Actual (A)</b></th>
+              <th><b>Margin (A)</b></th>
+              <th><b>Margin (%)</b></th>
+              <th><b>Max Power Dissipation (W)</b></th>
+              <th><b>Actual Power Dissipation (W)</b></th>
+              <th><b>Margin (W)</b></th>
+              <th><b>Margin (%)</b></th>
+          </thead>
+      <tr>
+       <td><b>Voltage Source</b></td>
+              <td>D2</td>
+              <td>Pass</td>
+              <td>15</td>
+              <td>15</td>
+              <td>10</td>
+              <td>274.07m</td>
+              <td>9.7259</td>
+              <td>97.26%</td>
+              <td>10</td>
+              <td>274.07m</td>
+              <td>9.7259</td>
+              <td>97.26%</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+          </tr>
+   </table><br/>
+
+
+										<!--Voltage Source Pin Voltage/Current Details-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_voltagesourcepinvoltagecurrentdetailsqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsVoltageSourcePinVoltageCurrentDetailsTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[0, 0], [2, 0], [4, 0]] }); });</script>
+										<left><b> Voltage Source Pin Voltage/Current Details:</left></b><br/><table id='NetworkDetailsVoltageSourcePinVoltageCurrentDetailsTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8' class='tablesorter'>
+    <thead>
+       <th><b>SourceType</b></th>
+              <th><b>Terminal</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pin</b></th>
+              <th><b>Max Pin Current (A)</b></th>
+              <th><b>Actual Pin Current (A)</b></th>
+              <th><b>Pass / Fail</b></th>
+              <th><b>Pin Voltage (V)</b></th>
+          </thead>
+      <tr>
+       <td><b>Voltage Source</b></td>
+              <td>Power</td>
+              <td>D2</td>
+              <td>1</td>
+              <td>10</td>
+              <td>274.07m</td>
+              <td>Pass</td>
+              <td>14.999</td>
+          </tr>
+      <tr>
+       <td><b>Voltage Source</b></td>
+              <td>Ground</td>
+              <td>D2</td>
+              <td>3</td>
+              <td>10</td>
+              <td>274.07m</td>
+              <td>Pass</td>
+              <td>-444.68u</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Load Summary-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_loadperformancesummaryqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsLoadPerformanceSummaryTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<left><b> Load Performance Summary:</left></b><br/><table id='NetworkDetailsLoadPerformanceSummaryTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8' class='tablesorter'>
+    <thead>
+       <th><b>Load Type</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pass / Fail</b></th>
+              <th><b>Load Value</b></th>
+              <th><b>Min Voltage (V)</b></th>
+              <th><b>Max Voltage (V)</b></th>
+              <th><b>Actual Voltage</b></th>
+              <th><b>Margin (V)</b></th>
+              <th><b>Margin (%)</b></th>
+              <th><b>Min Pwr Pin</b></th>
+              <th><b>Voltage (V)</b></th>
+              <th><b>Max Gnd Pin</b></th>
+              <th><b>Voltage (V)</b></th>
+              <th><b>Actual Current (A)</b></th>
+          </thead>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>v2</td>
+              <td>Pass</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>14.998</td>
+              <td></td>
+              <td></td>
+              <td>v2-0</td>
+              <td>14.998</td>
+              <td>v2-2</td>
+              <td>2.0002u</td>
+              <td>200.04m</td>
+          </tr>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>v1</td>
+              <td>Pass</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>14.998</td>
+              <td></td>
+              <td></td>
+              <td>v1-0</td>
+              <td>14.998</td>
+              <td>v1-2</td>
+              <td>-88.646u</td>
+              <td>74.035m</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Load Pin Voltage/Current Details-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_loadpinvoltagecurrentdetailsqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsLoadPinVoltageCurrentDetailsTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[0, 0], [2, 0], [4, 0]] }); });</script>
+										<left><b> Load Pin Voltage/Current Details:</left></b><br/><table id='NetworkDetailsLoadPinVoltageCurrentDetailsTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8' class='tablesorter'>
+    <thead>
+       <th><b>Load Type</b></th>
+              <th><b>Terminal</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pin</b></th>
+              <th><b>Pin Voltage (V)</b></th>
+              <th><b>Pin Current (A)</b></th>
+          </thead>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>In</td>
+              <td>v2</td>
+              <td>0</td>
+              <td>14.998</td>
+              <td>200.04m</td>
+          </tr>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>Ref</td>
+              <td>v2</td>
+              <td>2</td>
+              <td>2.0002u</td>
+              <td>200.02m</td>
+          </tr>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>In</td>
+              <td>v1</td>
+              <td>0</td>
+              <td>14.998</td>
+              <td>74.035m</td>
+          </tr>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>Ref</td>
+              <td>v1</td>
+              <td>2</td>
+              <td>-88.646u</td>
+              <td>74.02m</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Series Element Performance Summary-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_serieselementperformancesummaryqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsSeriesElementPerformanceSummaryTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[0, 0]] }); });</script>
+										
+
+										<!--Series Element Pin Voltage/Current Details-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_serieselementpinvoltagecurrentdetailsqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsSeriesElementPinVoltageCurrentDetailsTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[0, 0], [1, 0], [3, 0]] }); });</script>
+										
+
+										<!--Failed Via Summary-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_failedviasummaryqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsFailedViaSummaryTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[0, 0], [1, 0]] }); });</script>
+										
+
+										<!--Excessive Non-Via Current Density-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_excessivenonviacurrentdensityqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsExcessiveNonViaCurrentDensityTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[5, 0]] }); });</script>
+										
+
+										<!--signature96t0879g09870gj0m_ReportSignature_DetailedAnalysisResultsPart End-->
+
+										<!--Component Definition Summary for network-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_componentdefinitionsummaryqs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsComponentDefinitionSummaryTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8").tablesorter({ sortList: [[1, 0]] }); });</script>
+										<left><b> Component Definition Summary:</left></b><br/><table id='NetworkDetailsComponentDefinitionSummaryTableID_qs4rQ27vpa8tc2C4dcwHjOG75hHxJzZ8ImRMTAYwO8' class='tablesorter'>
+    <thead>
+       <th><b>Ref Des</b></th>
+              <th><b>Type</b></th>
+              <th><b>In+ Pins</b></th>
+              <th><b>In- Pins</b></th>
+              <th><b>Out+ Pins</b></th>
+              <th><b>Out- Pins</b></th>
+              <th><b>S+</b></th>
+              <th><b>S-</b></th>
+              <th><b>Vout (V)</b></th>
+              <th><b>Efficiency (%)</b></th>
+              <th><b>Ibias (A)</b></th>
+              <th><b>Resistance</b></th>
+              <th><b>Load Current (A)</b></th>
+              <th><b>Vmin</b></th>
+              <th><b>Vmax</b></th>
+              <th><b>Iout max (A)</b></th>
+              <th><b>PD max (W)</b></th>
+              <th><b>Pin Current max (A)</b></th>
+          </thead>
+      <tr>
+       <td><b>D2</b></td>
+              <td>Voltage Source</td>
+              <td></td>
+              <td></td>
+              <td>D2-1</td>
+              <td>D2-3</td>
+              <td></td>
+              <td></td>
+              <td>15</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>10</td>
+              <td></td>
+              <td>274.07m</td>
+          </tr>
+      <tr>
+       <td><b>v2</b></td>
+              <td>Linear</td>
+              <td>v2-0</td>
+              <td>v2-2</td>
+              <td>v2-1</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>12</td>
+              <td></td>
+              <td>1u</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>1.5</td>
+              <td>5</td>
+              <td>200.04m</td>
+          </tr>
+      <tr>
+       <td><b>v1</b></td>
+              <td>Linear</td>
+              <td>v1-0</td>
+              <td>v1-2</td>
+              <td>v1-1</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>5</td>
+              <td></td>
+              <td>1u</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>1.5</td>
+              <td>5</td>
+              <td>74.035m</td>
+          </tr>
+   </table><br/>
+
+
+										
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Info End-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Network Details End-->
+					</div>
+				</td>
+			</tr>
+		</table>
+		<br />
+		<!--signature96t0879g09870gj0m_ReportSignature_SingleReport End--><!--signature96t0879g09870gj0m_ReportSignature_SingleReport Start-->
+		<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+			<tr>
+				<td>
+					<button class="foldButton"
+						width="100%"><b>+12</b></button>
+					<div class="foldablePanel">
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmaps Start-->
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Current Density Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%">
+										<b>Heatmap For Current Density</b>
+									</button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForCurrentDensity_head">
+										</H2>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForCurrentDensity_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Bottom Layer
+										</center>
+										<br />
+										<center><img
+												src="Images\2befb70e-be49-49c1-a695-ce10ebaf3490.png"
+												title="Bottom Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineEnd--><!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForCurrentDensity_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Top Layer
+										</center>
+										<br />
+										<center><img
+												src="Images\4e3c7c44-dd8d-4730-8091-801c9b4089c2.png"
+												title="Top Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineEnd-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Current Density End-->
+
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Voltage Drop Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%">
+										<b>Heatmap For Voltage Drop</b>
+									</button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForVoltageDrop_head">
+										</H2>
+										<br />
+
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForVoltageDrop_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Bottom Layer
+										</center><br />
+										<center><img
+												src="Images\91db5cdd-9382-4b62-8dce-c4a61c82753f.png"
+												title="Bottom Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineEnd--><!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForVoltageDrop_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Top Layer
+										</center><br />
+										<center><img
+												src="Images\6bc142c7-1c8e-4388-be7e-09bd53bfe895.png"
+												title="Top Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineEnd-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Voltage Drop End-->
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmaps End-->
+
+						<!--signature96t0879g09870gj0m_ReportSignature_System-Level Power Network Results Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%"><b>System-Level Power Network
+											Results</b></button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_systemlevelpowernetworkresults_head">
+										</H2>
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_systemlevelpowernetworkresults_diagramm">
+										</H2>
+										<!--signature96t0879g09870gj0m_ReportSignature_SystemLevelPowerNetworkResults_DiagramStart-->
+										<center><img
+												src="Images\7c85a221-091b-436c-b6cc-d05997985df1.png"
+												title="System-Level Diagram"
+												style="max-width:99%;max-height:99%;"></center>
+										<!--signature96t0879g09870gj0m_ReportSignature_SystemLevelPowerNetworkResults_DiagramEnd-->
+										<!--signature96t0879g09870gj0m_ReportSignature_System-Level Power Network Results End-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Network Details Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%"><b>Network
+											+12
+											Details</b></button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_head4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<br />
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Diagramm Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_diagramm_image">
+										</H2>
+
+										<center><img
+												src="Images\907b4ace-e485-49bd-a354-c97cbf9199d3.png"
+												title="Diagramm for +12 network"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Diagramm End-->
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Image Start-->
+										<!--<H2 id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_image4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM"></H2>
+										<center><img
+											src="signature96t0879g09870gj0m_ReportSignature_NetworkDetails_ImageFileName" 
+											title="signature96t0879g09870gj0m_ReportSignature_NetworkDetails_ImageName" 
+											style="max-width:99%;max-height:99%;"></center>
+										<br/>-->
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Image End-->
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Info Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_info4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<!--Simulation Pass/Fail-->
+										<left> <b>Power Analysis Pass/Fail: </b>
+											Pass</left>
+										<br />
+										<br />
+
+										<left> <b>Power Consumption for This Network:
+											</b>2.4
+											Watts
+										</left><br />
+										<br />
+
+										<!--signature96t0879g09870gj0m_ReportSignature_NetworkResultsPart Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_worstmargin4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsWorstMarginsTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsWorstMarginsInPercents_TableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<left><b> Least Margins:</left></b><br/><table id='NetworkDetailsWorstMarginsTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM' class='tablesorter'>
+    <thead>
+       <th><b>Margin Type</b></th>
+              <th><b>Absolute</b></th>
+              <th><b>Pass/Fail</b></th>
+          </thead>
+      <tr>
+       <td><b>Voltage Source Current (A)</b></td>
+              <td>1.3 (86.67%)</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Voltage Source Pin Current (A)</b></td>
+              <td>9.8 (98.00%)</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Linear VRM Power Dissipation (W)</b></td>
+              <td>1.4004</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Non-Via Current Density (A/mil^2)</b></td>
+              <td>60.766m</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current (A)</b></td>
+              <td>15.474</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current Density (A/mil^2)</b></td>
+              <td>60.619m</td>
+              <td>Pass</td>
+          </tr>
+   </table><br/>
+
+										<table id='NetworkDetailsWorstMarginsInPercents_TableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM' class='tablesorter'>
+    <thead>
+       <th><b>Margin Type (%)</b></th>
+              <th><b>Percent</b></th>
+              <th><b>Pass/Fail</b></th>
+          </thead>
+      <tr>
+       <td><b>Voltage Source Current</b></td>
+              <td>86.67%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Voltage Source Pin Current</b></td>
+              <td>98.00%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Linear VRM Power Dissipation</b></td>
+              <td>28.01%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Non-Via Current Density</b></td>
+              <td>94.19%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current</b></td>
+              <td>98.26%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current Density</b></td>
+              <td>93.96%</td>
+              <td>Pass</td>
+          </tr>
+   </table><br/>
+
+
+										<!--List of Violations-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_listofviolations4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsListOfViolationsTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[0, 0]] }); });</script>
+										
+										<!--signature96t0879g09870gj0m_ReportSignature_NetworkResultsPart End-->
+
+										<!--signature96t0879g09870gj0m_ReportSignature_DetailedAnalysisResultsPart Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_voltagesourceperformancesummary4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsVoltageSourcePerformanceSummaryTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<left><b> Voltage Source Performance Summary:</left></b><br/><table id='NetworkDetailsVoltageSourcePerformanceSummaryTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM' class='tablesorter'>
+    <thead>
+       <th><b>Source Type</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pass / Fail</b></th>
+              <th><b>Vout setting (V)</b></th>
+              <th><b>Actual Output Voltage (V)</b></th>
+              <th><b>Max Output Current (A)</b></th>
+              <th><b>Actual Output Current (A)</b></th>
+              <th><b>Margin (A)</b></th>
+              <th><b>Margin (%)</b></th>
+              <th><b>Max Pin Current</b></th>
+              <th><b>Highest Actual (A)</b></th>
+              <th><b>Margin (A)</b></th>
+              <th><b>Margin (%)</b></th>
+              <th><b>Max Power Dissipation (W)</b></th>
+              <th><b>Actual Power Dissipation (W)</b></th>
+              <th><b>Margin (W)</b></th>
+              <th><b>Margin (%)</b></th>
+          </thead>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>v2</td>
+              <td>Pass</td>
+              <td>12</td>
+              <td>12</td>
+              <td>1.5</td>
+              <td>200.02m</td>
+              <td>1.3</td>
+              <td>86.67%</td>
+              <td>10</td>
+              <td>200.04m</td>
+              <td>9.8</td>
+              <td>98.00%</td>
+              <td>5</td>
+              <td>3.5996</td>
+              <td>1.4004</td>
+              <td>28.01%</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Voltage Source Pin Voltage/Current Details-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_voltagesourcepinvoltagecurrentdetails4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsVoltageSourcePinVoltageCurrentDetailsTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[0, 0], [2, 0], [4, 0]] }); });</script>
+										<left><b> Voltage Source Pin Voltage/Current Details:</left></b><br/><table id='NetworkDetailsVoltageSourcePinVoltageCurrentDetailsTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM' class='tablesorter'>
+    <thead>
+       <th><b>SourceType</b></th>
+              <th><b>Terminal</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pin</b></th>
+              <th><b>Max Pin Current (A)</b></th>
+              <th><b>Actual Pin Current (A)</b></th>
+              <th><b>Pass / Fail</b></th>
+              <th><b>Pin Voltage (V)</b></th>
+          </thead>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>Out</td>
+              <td>v2</td>
+              <td>1</td>
+              <td>10</td>
+              <td>200.02m</td>
+              <td>Pass</td>
+              <td>12</td>
+          </tr>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>Ref</td>
+              <td>v2</td>
+              <td>2</td>
+              <td>10</td>
+              <td>200.02m</td>
+              <td>Pass</td>
+              <td>2.0002u</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Load Summary-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_loadperformancesummary4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsLoadPerformanceSummaryTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<left><b> Load Performance Summary:</left></b><br/><table id='NetworkDetailsLoadPerformanceSummaryTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM' class='tablesorter'>
+    <thead>
+       <th><b>Load Type</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pass / Fail</b></th>
+              <th><b>Load Value</b></th>
+              <th><b>Min Voltage (V)</b></th>
+              <th><b>Max Voltage (V)</b></th>
+              <th><b>Actual Voltage</b></th>
+              <th><b>Margin (V)</b></th>
+              <th><b>Margin (%)</b></th>
+              <th><b>Min Pwr Pin</b></th>
+              <th><b>Voltage (V)</b></th>
+              <th><b>Max Gnd Pin</b></th>
+              <th><b>Voltage (V)</b></th>
+              <th><b>Actual Current (A)</b></th>
+          </thead>
+      <tr>
+       <td><b>Current</b></td>
+              <td>U5</td>
+              <td>Pass</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>11.996</td>
+              <td></td>
+              <td></td>
+              <td>U5-6</td>
+              <td>11.996</td>
+              <td>U5-2</td>
+              <td>124.32u</td>
+              <td>100.01m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>U4</td>
+              <td>Pass</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>11.997</td>
+              <td></td>
+              <td></td>
+              <td>U4-6</td>
+              <td>11.997</td>
+              <td>U4-7</td>
+              <td>112.41u</td>
+              <td>100.01m</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Load Pin Voltage/Current Details-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_loadpinvoltagecurrentdetails4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsLoadPinVoltageCurrentDetailsTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[0, 0], [2, 0], [4, 0]] }); });</script>
+										<left><b> Load Pin Voltage/Current Details:</left></b><br/><table id='NetworkDetailsLoadPinVoltageCurrentDetailsTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM' class='tablesorter'>
+    <thead>
+       <th><b>Load Type</b></th>
+              <th><b>Terminal</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pin</b></th>
+              <th><b>Pin Voltage (V)</b></th>
+              <th><b>Pin Current (A)</b></th>
+          </thead>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Power</td>
+              <td>U5</td>
+              <td>6</td>
+              <td>11.996</td>
+              <td>100.01m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Ground</td>
+              <td>U5</td>
+              <td>2</td>
+              <td>124.32u</td>
+              <td>31.933m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Power</td>
+              <td>U4</td>
+              <td>6</td>
+              <td>11.997</td>
+              <td>100.01m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Ground</td>
+              <td>U4</td>
+              <td>2</td>
+              <td>112.34u</td>
+              <td>34.522m</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Series Element Performance Summary-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_serieselementperformancesummary4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsSeriesElementPerformanceSummaryTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[0, 0]] }); });</script>
+										
+
+										<!--Series Element Pin Voltage/Current Details-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_serieselementpinvoltagecurrentdetails4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsSeriesElementPinVoltageCurrentDetailsTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[0, 0], [1, 0], [3, 0]] }); });</script>
+										
+
+										<!--Failed Via Summary-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_failedviasummary4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsFailedViaSummaryTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[0, 0], [1, 0]] }); });</script>
+										
+
+										<!--Excessive Non-Via Current Density-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_excessivenonviacurrentdensity4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsExcessiveNonViaCurrentDensityTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[5, 0]] }); });</script>
+										
+
+										<!--signature96t0879g09870gj0m_ReportSignature_DetailedAnalysisResultsPart End-->
+
+										<!--Component Definition Summary for network-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_componentdefinitionsummary4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsComponentDefinitionSummaryTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM").tablesorter({ sortList: [[1, 0]] }); });</script>
+										<left><b> Component Definition Summary:</left></b><br/><table id='NetworkDetailsComponentDefinitionSummaryTableID_4R3GbVXNd1RMqoBmzX8BXZPAymbTk68OCS+q7JlAWM' class='tablesorter'>
+    <thead>
+       <th><b>Ref Des</b></th>
+              <th><b>Type</b></th>
+              <th><b>In+ Pins</b></th>
+              <th><b>In- Pins</b></th>
+              <th><b>Out+ Pins</b></th>
+              <th><b>Out- Pins</b></th>
+              <th><b>S+</b></th>
+              <th><b>S-</b></th>
+              <th><b>Vout (V)</b></th>
+              <th><b>Efficiency (%)</b></th>
+              <th><b>Ibias (A)</b></th>
+              <th><b>Resistance</b></th>
+              <th><b>Load Current (A)</b></th>
+              <th><b>Vmin</b></th>
+              <th><b>Vmax</b></th>
+              <th><b>Iout max (A)</b></th>
+              <th><b>PD max (W)</b></th>
+              <th><b>Pin Current max (A)</b></th>
+          </thead>
+      <tr>
+       <td><b>v2</b></td>
+              <td>Linear</td>
+              <td>v2-0</td>
+              <td>v2-2</td>
+              <td>v2-1</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>12</td>
+              <td></td>
+              <td>1u</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>1.5</td>
+              <td>5</td>
+              <td></td>
+          </tr>
+      <tr>
+       <td><b>U5</b></td>
+              <td>Current</td>
+              <td>U5-6</td>
+              <td>U5-2,4,7</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>100m</td>
+              <td>0</td>
+              <td>0</td>
+              <td></td>
+              <td></td>
+              <td></td>
+          </tr>
+      <tr>
+       <td><b>U4</b></td>
+              <td>Current</td>
+              <td>U4-6</td>
+              <td>U4-2,4,7</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>100m</td>
+              <td>0</td>
+              <td>0</td>
+              <td></td>
+              <td></td>
+              <td></td>
+          </tr>
+   </table><br/>
+
+
+										
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Info End-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Network Details End-->
+					</div>
+				</td>
+			</tr>
+		</table>
+		<br />
+		<!--signature96t0879g09870gj0m_ReportSignature_SingleReport End--><!--signature96t0879g09870gj0m_ReportSignature_SingleReport Start-->
+		<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+			<tr>
+				<td>
+					<button class="foldButton"
+						width="100%"><b>VCC</b></button>
+					<div class="foldablePanel">
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmaps Start-->
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Current Density Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%">
+										<b>Heatmap For Current Density</b>
+									</button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForCurrentDensity_head">
+										</H2>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForCurrentDensity_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Bottom Layer
+										</center>
+										<br />
+										<center><img
+												src="Images\e24476ed-5839-4fc2-b160-e6b45519010a.png"
+												title="Bottom Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineEnd--><!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForCurrentDensity_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Top Layer
+										</center>
+										<br />
+										<center><img
+												src="Images\b94f1481-ebaf-49a5-b651-79990e961556.png"
+												title="Top Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForCurrentDensityLineEnd-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Current Density End-->
+
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Voltage Drop Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%">
+										<b>Heatmap For Voltage Drop</b>
+									</button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForVoltageDrop_head">
+										</H2>
+										<br />
+
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForVoltageDrop_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Bottom Layer
+										</center><br />
+										<center><img
+												src="Images\e346f62e-f531-4c9a-8a08-73b928eb4130.png"
+												title="Bottom Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineEnd--><!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineStart-->
+										<br />
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_HeatmapForVoltageDrop_layer">
+										</H2>
+										<center><b>Layer:
+											</b>Top Layer
+										</center><br />
+										<center><img
+												src="Images\e02605e1-b161-46f3-9242-c4b7e4430efe.png"
+												title="Top Layer"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_HeatmapForVoltageDropLineEnd-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmap for Voltage Drop End-->
+						<!--signature96t0879g09870gj0m_ReportSignature_Heatmaps End-->
+
+						<!--signature96t0879g09870gj0m_ReportSignature_System-Level Power Network Results Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%"><b>System-Level Power Network
+											Results</b></button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_systemlevelpowernetworkresults_head">
+										</H2>
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_systemlevelpowernetworkresults_diagramm">
+										</H2>
+										<!--signature96t0879g09870gj0m_ReportSignature_SystemLevelPowerNetworkResults_DiagramStart-->
+										<center><img
+												src="Images\089161e8-3faf-41a9-ba13-d1ad38c8e785.png"
+												title="System-Level Diagram"
+												style="max-width:99%;max-height:99%;"></center>
+										<!--signature96t0879g09870gj0m_ReportSignature_SystemLevelPowerNetworkResults_DiagramEnd-->
+										<!--signature96t0879g09870gj0m_ReportSignature_System-Level Power Network Results End-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Network Details Start-->
+						<table align="center" border="1" cellspacing="2" cellpadding="2" width="100%">
+							<tr>
+								<td>
+									<button class="foldButton" width="100%"><b>Network
+											VCC
+											Details</b></button>
+									<div class="foldablePanel">
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_headaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<br />
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Diagramm Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_diagramm_image">
+										</H2>
+
+										<center><img
+												src="Images\2ad73419-c44a-43d3-8b24-807dc80ea4d5.png"
+												title="Diagramm for VCC network"
+												style="max-width:99%;max-height:99%;"></center>
+										<br />
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Diagramm End-->
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Image Start-->
+										<!--<H2 id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_imageaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c"></H2>
+										<center><img
+											src="signature96t0879g09870gj0m_ReportSignature_NetworkDetails_ImageFileName" 
+											title="signature96t0879g09870gj0m_ReportSignature_NetworkDetails_ImageName" 
+											style="max-width:99%;max-height:99%;"></center>
+										<br/>-->
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Image End-->
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Info Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_infoaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<!--Simulation Pass/Fail-->
+										<left> <b>Power Analysis Pass/Fail: </b>
+											Pass</left>
+										<br />
+										<br />
+
+										<left> <b>Power Consumption for This Network:
+											</b>0.37
+											Watts
+										</left><br />
+										<br />
+
+										<!--signature96t0879g09870gj0m_ReportSignature_NetworkResultsPart Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_worstmarginaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsWorstMarginsTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsWorstMarginsInPercents_TableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<left><b> Least Margins:</left></b><br/><table id='NetworkDetailsWorstMarginsTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c' class='tablesorter'>
+    <thead>
+       <th><b>Margin Type</b></th>
+              <th><b>Absolute</b></th>
+              <th><b>Pass/Fail</b></th>
+          </thead>
+      <tr>
+       <td><b>Voltage Source Current (A)</b></td>
+              <td>1.426 (95.07%)</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Voltage Source Pin Current (A)</b></td>
+              <td>9.926 (99.26%)</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Linear VRM Power Dissipation (W)</b></td>
+              <td>3.1498</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Non-Via Current Density (A/mil^2)</b></td>
+              <td>62.201m</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current (A)</b></td>
+              <td>15.474</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current Density (A/mil^2)</b></td>
+              <td>61.294m</td>
+              <td>Pass</td>
+          </tr>
+   </table><br/>
+
+										<table id='NetworkDetailsWorstMarginsInPercents_TableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c' class='tablesorter'>
+    <thead>
+       <th><b>Margin Type (%)</b></th>
+              <th><b>Percent</b></th>
+              <th><b>Pass/Fail</b></th>
+          </thead>
+      <tr>
+       <td><b>Voltage Source Current</b></td>
+              <td>95.07%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Voltage Source Pin Current</b></td>
+              <td>99.26%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Linear VRM Power Dissipation</b></td>
+              <td>63.00%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Non-Via Current Density</b></td>
+              <td>96.41%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current</b></td>
+              <td>98.26%</td>
+              <td>Pass</td>
+          </tr>
+      <tr>
+       <td><b>Via Current Density</b></td>
+              <td>95.01%</td>
+              <td>Pass</td>
+          </tr>
+   </table><br/>
+
+
+										<!--List of Violations-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_listofviolationsaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsListOfViolationsTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[0, 0]] }); });</script>
+										
+										<!--signature96t0879g09870gj0m_ReportSignature_NetworkResultsPart End-->
+
+										<!--signature96t0879g09870gj0m_ReportSignature_DetailedAnalysisResultsPart Start-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_voltagesourceperformancesummaryaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsVoltageSourcePerformanceSummaryTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<left><b> Voltage Source Performance Summary:</left></b><br/><table id='NetworkDetailsVoltageSourcePerformanceSummaryTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c' class='tablesorter'>
+    <thead>
+       <th><b>Source Type</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pass / Fail</b></th>
+              <th><b>Vout setting (V)</b></th>
+              <th><b>Actual Output Voltage (V)</b></th>
+              <th><b>Max Output Current (A)</b></th>
+              <th><b>Actual Output Current (A)</b></th>
+              <th><b>Margin (A)</b></th>
+              <th><b>Margin (%)</b></th>
+              <th><b>Max Pin Current</b></th>
+              <th><b>Highest Actual (A)</b></th>
+              <th><b>Margin (A)</b></th>
+              <th><b>Margin (%)</b></th>
+              <th><b>Max Power Dissipation (W)</b></th>
+              <th><b>Actual Power Dissipation (W)</b></th>
+              <th><b>Margin (W)</b></th>
+              <th><b>Margin (%)</b></th>
+          </thead>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>v1</td>
+              <td>Pass</td>
+              <td>5</td>
+              <td>4.9999</td>
+              <td>1.5</td>
+              <td>74.02m</td>
+              <td>1.426</td>
+              <td>95.07%</td>
+              <td>10</td>
+              <td>74.035m</td>
+              <td>9.926</td>
+              <td>99.26%</td>
+              <td>5</td>
+              <td>1.8502</td>
+              <td>3.1498</td>
+              <td>63.00%</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Voltage Source Pin Voltage/Current Details-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_voltagesourcepinvoltagecurrentdetailsaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsVoltageSourcePinVoltageCurrentDetailsTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[0, 0], [2, 0], [4, 0]] }); });</script>
+										<left><b> Voltage Source Pin Voltage/Current Details:</left></b><br/><table id='NetworkDetailsVoltageSourcePinVoltageCurrentDetailsTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c' class='tablesorter'>
+    <thead>
+       <th><b>SourceType</b></th>
+              <th><b>Terminal</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pin</b></th>
+              <th><b>Max Pin Current (A)</b></th>
+              <th><b>Actual Pin Current (A)</b></th>
+              <th><b>Pass / Fail</b></th>
+              <th><b>Pin Voltage (V)</b></th>
+          </thead>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>Out</td>
+              <td>v1</td>
+              <td>1</td>
+              <td>10</td>
+              <td>74.02m</td>
+              <td>Pass</td>
+              <td>4.9998</td>
+          </tr>
+      <tr>
+       <td><b>Linear</b></td>
+              <td>Ref</td>
+              <td>v1</td>
+              <td>2</td>
+              <td>10</td>
+              <td>74.02m</td>
+              <td>Pass</td>
+              <td>-88.646u</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Load Summary-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_loadperformancesummaryaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsLoadPerformanceSummaryTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[0, 0]] }); });</script>
+										<left><b> Load Performance Summary:</left></b><br/><table id='NetworkDetailsLoadPerformanceSummaryTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c' class='tablesorter'>
+    <thead>
+       <th><b>Load Type</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pass / Fail</b></th>
+              <th><b>Load Value</b></th>
+              <th><b>Min Voltage (V)</b></th>
+              <th><b>Max Voltage (V)</b></th>
+              <th><b>Actual Voltage</b></th>
+              <th><b>Margin (V)</b></th>
+              <th><b>Margin (%)</b></th>
+              <th><b>Min Pwr Pin</b></th>
+              <th><b>Voltage (V)</b></th>
+              <th><b>Max Gnd Pin</b></th>
+              <th><b>Voltage (V)</b></th>
+              <th><b>Actual Current (A)</b></th>
+          </thead>
+      <tr>
+       <td><b>Current</b></td>
+              <td>U3</td>
+              <td>Pass</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>4.9937</td>
+              <td></td>
+              <td></td>
+              <td>U3-13</td>
+              <td>4.9938</td>
+              <td>U3-2</td>
+              <td>53.074u</td>
+              <td>22.005m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>U2</td>
+              <td>Pass</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>4.9929</td>
+              <td></td>
+              <td></td>
+              <td>U2-11</td>
+              <td>4.993</td>
+              <td>U2-12</td>
+              <td>109.95u</td>
+              <td>50.005m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>U1B</td>
+              <td>Pass</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>4.9961</td>
+              <td></td>
+              <td></td>
+              <td>U1B-4</td>
+              <td>4.9961</td>
+              <td>U1B-11</td>
+              <td>55.356u</td>
+              <td>1.005m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>U1A</td>
+              <td>Pass</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>4.9974</td>
+              <td></td>
+              <td></td>
+              <td>U1A-4</td>
+              <td>4.9974</td>
+              <td>U1A-11</td>
+              <td>54.511u</td>
+              <td>1.005m</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Load Pin Voltage/Current Details-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_loadpinvoltagecurrentdetailsaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsLoadPinVoltageCurrentDetailsTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[0, 0], [2, 0], [4, 0]] }); });</script>
+										<left><b> Load Pin Voltage/Current Details:</left></b><br/><table id='NetworkDetailsLoadPinVoltageCurrentDetailsTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c' class='tablesorter'>
+    <thead>
+       <th><b>Load Type</b></th>
+              <th><b>Terminal</b></th>
+              <th><b>Ref Des</b></th>
+              <th><b>Pin</b></th>
+              <th><b>Pin Voltage (V)</b></th>
+              <th><b>Pin Current (A)</b></th>
+          </thead>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Power</td>
+              <td>U3</td>
+              <td>13</td>
+              <td>4.9938</td>
+              <td>21.741m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Ground</td>
+              <td>U3</td>
+              <td>15</td>
+              <td>52.927u</td>
+              <td>18.35m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Power</td>
+              <td>U2</td>
+              <td>11</td>
+              <td>4.993</td>
+              <td>50.005m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Ground</td>
+              <td>U2</td>
+              <td>12</td>
+              <td>109.95u</td>
+              <td>50.005m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Power</td>
+              <td>U1B</td>
+              <td>4</td>
+              <td>4.9961</td>
+              <td>1.005m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Ground</td>
+              <td>U1B</td>
+              <td>11</td>
+              <td>55.356u</td>
+              <td>1.005m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Power</td>
+              <td>U1A</td>
+              <td>4</td>
+              <td>4.9974</td>
+              <td>1.005m</td>
+          </tr>
+      <tr>
+       <td><b>Current</b></td>
+              <td>Ground</td>
+              <td>U1A</td>
+              <td>11</td>
+              <td>54.511u</td>
+              <td>1.005m</td>
+          </tr>
+   </table><br/>
+
+
+										<!--Series Element Performance Summary-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_serieselementperformancesummaryaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsSeriesElementPerformanceSummaryTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[0, 0]] }); });</script>
+										
+
+										<!--Series Element Pin Voltage/Current Details-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_serieselementpinvoltagecurrentdetailsaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsSeriesElementPinVoltageCurrentDetailsTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[0, 0], [1, 0], [3, 0]] }); });</script>
+										
+
+										<!--Failed Via Summary-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_failedviasummaryaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsFailedViaSummaryTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[0, 0], [1, 0]] }); });</script>
+										
+
+										<!--Excessive Non-Via Current Density-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_excessivenonviacurrentdensityaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsExcessiveNonViaCurrentDensityTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[5, 0]] }); });</script>
+										
+
+										<!--signature96t0879g09870gj0m_ReportSignature_DetailedAnalysisResultsPart End-->
+
+										<!--Component Definition Summary for network-->
+										<H2
+											id="signature96t0879g09870gj0m_ReportSignature_hyperlinkid_networkdetails_network_componentdefinitionsummaryaHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c">
+										</H2>
+										<script
+											type="text/javascript"> $(function () { $("#NetworkDetailsComponentDefinitionSummaryTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c").tablesorter({ sortList: [[1, 0]] }); });</script>
+										<left><b> Component Definition Summary:</left></b><br/><table id='NetworkDetailsComponentDefinitionSummaryTableID_aHKs87OyuXeeocIOxgByPfPbczn9oHuFqAI0VyJY0c' class='tablesorter'>
+    <thead>
+       <th><b>Ref Des</b></th>
+              <th><b>Type</b></th>
+              <th><b>In+ Pins</b></th>
+              <th><b>In- Pins</b></th>
+              <th><b>Out+ Pins</b></th>
+              <th><b>Out- Pins</b></th>
+              <th><b>S+</b></th>
+              <th><b>S-</b></th>
+              <th><b>Vout (V)</b></th>
+              <th><b>Efficiency (%)</b></th>
+              <th><b>Ibias (A)</b></th>
+              <th><b>Resistance</b></th>
+              <th><b>Load Current (A)</b></th>
+              <th><b>Vmin</b></th>
+              <th><b>Vmax</b></th>
+              <th><b>Iout max (A)</b></th>
+              <th><b>PD max (W)</b></th>
+              <th><b>Pin Current max (A)</b></th>
+          </thead>
+      <tr>
+       <td><b>v1</b></td>
+              <td>Linear</td>
+              <td>v1-0</td>
+              <td>v1-2</td>
+              <td>v1-1</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>5</td>
+              <td></td>
+              <td>1u</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>1.5</td>
+              <td>5</td>
+              <td></td>
+          </tr>
+      <tr>
+       <td><b>U3</b></td>
+              <td>Current</td>
+              <td>U3-13,14</td>
+              <td>U3-2,15</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>22m</td>
+              <td>0</td>
+              <td>0</td>
+              <td></td>
+              <td></td>
+              <td></td>
+          </tr>
+      <tr>
+       <td><b>U2</b></td>
+              <td>Current</td>
+              <td>U2-11</td>
+              <td>U2-12</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>50m</td>
+              <td>0</td>
+              <td>0</td>
+              <td></td>
+              <td></td>
+              <td></td>
+          </tr>
+      <tr>
+       <td><b>U1B</b></td>
+              <td>Current</td>
+              <td>U1B-4</td>
+              <td>U1B-11</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>1m</td>
+              <td>0</td>
+              <td>0</td>
+              <td></td>
+              <td></td>
+              <td></td>
+          </tr>
+      <tr>
+       <td><b>U1A</b></td>
+              <td>Current</td>
+              <td>U1A-4</td>
+              <td>U1A-11</td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+              <td>1m</td>
+              <td>0</td>
+              <td>0</td>
+              <td></td>
+              <td></td>
+              <td></td>
+          </tr>
+   </table><br/>
+
+
+										
+
+										<!--signature96t0879g09870gj0m_ReportSignature_Network Details Info End-->
+									</div>
+								</td>
+							</tr>
+						</table>
+						<!--signature96t0879g09870gj0m_ReportSignature_Network Details End-->
+					</div>
+				</td>
+			</tr>
+		</table>
+		<br />
+		<!--signature96t0879g09870gj0m_ReportSignature_SingleReport End-->
+				</div>
+			</td>
+		</tr>
+		<!--signature96t0879g09870gj0m_ReportSignature_FullReport End-->
+
+		
+	</table>
+	<script>
+		onPageLoaded();
+	</script>
+</body>
+
+</html>

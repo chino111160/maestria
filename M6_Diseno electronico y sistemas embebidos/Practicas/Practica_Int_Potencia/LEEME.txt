@@ -1,0 +1,18 @@
+﻿Ejercicio de integridad de potencia (PI-DC) con Power Analyzer by Keysight
+Alumno: Efrain Adolfo Alvarado Plasencia - Diseno Electronico y Sistemas Embebidos (MCIE, Cohorte IV)
+Base: placa de la Practica 3 (version fiel, 2 capas, poligono de GND). Guia: Guia_Power Analyzer by Keysight.pdf
+
+Contenido
+- Informe_Int_Potencia.pdf ... informe del ejercicio (3 paginas, formato IEEE)
+- proyecto/ ................. proyecto de Altium (esquemas, PCB, Practica_Int_Potencia.pdnaK con la configuracion del analisis)
+- capturas/ ................. mapas de calor y resumen (capturas de pantalla completas)
+- reporte_PowerAnalyzer/ .... reporte HTML generado por la extension (abrir Report.html)
+- informe_fuente/ ........... fuente LaTeX del informe
+
+Resultados a 25 C: caida DC1 2,29 mV; +12 4,01 mV; VCC 7,09 mV (limites 750/600/250 mV). A 85 C: 2,75 / 4,89 / 8,72 mV.
+
+Notas
+- Las corrientes de cada carga son ESTIMACIONES (hojas de datos); el puente D2 se tomo como fuente ideal de 15 V.
+- El proyecto tambien esta en el espacio de trabajo de Altium 365 (EFRAIN ALVARADO) como Practica_Int_Potencia. La carpeta de trabajo local fue C:\Altium\Practica_Int_Potencia.
+- Se uso la prueba gratuita de la extension Power Analyzer (14 dias desde el 26-oct-2026). Para volver a ejecutar el analisis despues de esa fecha hace falta licencia.
+- Esta version de la extension no trae mapa termico; el efecto de la temperatura se evaluo repitiendo el analisis a 25 C y 85 C.
