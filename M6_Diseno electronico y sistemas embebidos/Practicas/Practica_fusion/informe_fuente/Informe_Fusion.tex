@@ -1,0 +1,159 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{Codiseño electrónico-mecánico entre Altium Designer y Autodesk Fusion con la placa de la Práctica 2}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: Diseño Electrónico y Sistemas Embebidos --- Tutor: Ing. Juan Diego Belesaca, MsC.\\
+Octubre de 2026\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+Este ejercicio aplica la guía de codiseño ECAD--MCAD a la placa de la Práctica 2 (regulador reductor con conectores tipo Arduino). La placa se envió desde Altium Designer a Autodesk Fusion mediante el plugin MCAD CoDesigner. En Fusion se hicieron tres cambios mecánicos: un recorte en una esquina, un agujero de montaje de 3,2~mm y el desplazamiento de un inductor de 15~mm. Los cambios regresaron a Altium, que los listó y los aplicó. Al correr la verificación de reglas aparecieron 8 violaciones nuevas causadas por esos cambios; se corrigieron y quedaron solo las 4 que la placa ya tenía. Por último se modeló una carcasa de dos piezas y la prueba de interferencia no encontró ningún choque con la placa ni con sus componentes.
+\end{abstract}
+
+\begin{IEEEkeywords}
+ECAD, MCAD, codiseño, Altium CoDesigner, Autodesk Fusion, PCB.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Una placa electrónica también es una pieza mecánica: tiene que caber en una caja, tener agujeros donde van los tornillos y dejar espacio a los conectores. Si la parte eléctrica y la mecánica se diseñan por separado, estos datos se pasan en archivos que se exportan e importan, y es fácil que una versión quede desactualizada.
+
+Altium MCAD CoDesigner evita esa exportación. Cada programa publica sus cambios en el \emph{Workspace} de Altium 365 (la nube) y el otro los recibe desde ahí. Con dos acciones se trabaja en los dos sentidos:
+\begin{itemize}
+\item \textbf{Push:} enviar el estado actual a la nube.
+\item \textbf{Pull:} recibir lo último que publicó la otra parte.
+\end{itemize}
+
+\section{Material y preparación}
+\textbf{Placa.} Se usó la placa final de la Práctica 2 (dos capas, 68,6 $\times$ 53,35~mm). Su proyecto se copió con el nombre \code{Practica\_Fusion} y se subió al Workspace.
+
+\textbf{Programas.} Altium Designer 26.10 con el panel MCAD CoDesigner 3.15, y Autodesk Fusion con el plugin \emph{Altium CoDesigner for Autodesk Fusion} 3.16. Ambos iniciaron sesión con la misma cuenta de Altium 365.
+
+\textbf{Limitación de partida.} La guía pide que cada componente tenga su modelo 3D. En la Práctica 2 la mayoría de los componentes usa huellas genéricas sin modelo 3D, y solo dos llegaron a Fusion con volumen: el circuito integrado U1 y el inductor L1. Los demás aparecen como parte de la placa, sin cuerpo propio. Esto no impide el ejercicio, pero la prueba de interferencia solo puede revisar esos dos componentes.
+
+\section{Procedimiento y resultados}
+\subsection{Envío a Fusion (Push y Pull)}
+En Altium se guardó el proyecto en el servidor y se pulsó \emph{Push to MCAD} con el comentario ``Push inicial de la placa de la Práctica 2''. En Fusion, dentro de un diseño de ensamblaje nuevo, se pulsó \emph{Pull} y se creó el documento con la placa (\code{Board}) y los dos componentes.
+
+\subsection{Tres cambios mecánicos en Fusion}
+Con las herramientas de la pestaña ALTIUM CODESIGNER se hicieron (Fig.~\ref{fig:fusion}):
+\begin{enumerate}
+\item \textbf{Contorno:} un recorte rectangular (24~mm$^2$ de placa retirada) en la esquina inferior izquierda, dibujado en un boceto sobre la placa y cortado en todo su espesor.
+\item \textbf{Agujero de montaje:} un agujero de 3,2~mm (para un tornillo M3) en una zona libre, arriba a la izquierda.
+\item \textbf{Componente:} el inductor L1 se movió 15~mm en X, sin tocar su geometría.
+\end{enumerate}
+Después se pulsó \emph{Push to ECAD} con un comentario que resume los tres cambios.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{fusion_cambios.png}
+\caption{Placa en Fusion con el recorte (abajo a la izquierda), el agujero (arriba a la izquierda) y el inductor ya desplazado.}
+\label{fig:fusion}
+\end{figure}
+
+\subsection{Recepción en Altium (Pull)}
+En Altium el panel avisó ``New changes have been detected''. Al pulsar \emph{Pull from MCAD} mostró una lista de tres cambios propuestos (Fig.~\ref{fig:pull}): L1 con la posición cambiada, un agujero nuevo (\code{Free-Agujero49\_1}) y un recorte nuevo (\code{Cutout 2\_1}). Se dejaron todos marcados y se aplicaron. En la placa aparecieron el agujero y L1 en su nueva posición.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.8\columnwidth]{altium_pull.png}
+\caption{Lista de cambios que llegan de Fusion a Altium.}
+\label{fig:pull}
+\end{figure}
+
+\subsection{Verificación de reglas}
+Al ejecutar el DRC aparecieron 12 violaciones (Fig.~\ref{fig:drcA}). Ocho eran consecuencia directa de los cambios:
+\begin{itemize}
+\item \textbf{L1 movido, parte eléctrica (4):} choque con la pista, un cortocircuito, una red sin rutear y una pista suelta.
+\item \textbf{L1 movido, serigrafía (3):} su texto y el de ``Cout'' se pisaban.
+\item \textbf{Agujero de 3,2~mm (1):} superaba el tamaño máximo de agujero de la regla (100~mil).
+\end{itemize}
+Se corrigieron así: L1 se devolvió a su posición cercana a la original, donde sus pads vuelven a coincidir con la pista, y el límite de tamaño de agujero se subió a 130~mil (3,3~mm), como ya se hizo en la Práctica 3 para los agujeros M3. Con eso el DRC bajó a 4 violaciones (Fig.~\ref{fig:drcB}), que son las mismas de siempre: la distancia de la serigrafía a la máscara en los pads de las resistencias Rfbt y Rfbb. Los cambios mecánicos no introdujeron ninguna violación eléctrica.
+
+Esto es lo que enseña el ejercicio: mover un componente en Fusion es fácil, pero el cobre no se mueve con él. Quien recibe el cambio en Altium debe revisar el ruteo, como dice la guía.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{drc_antes.png}
+\caption{DRC tras recibir los cambios: 12 violaciones.}
+\label{fig:drcA}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{drc_despues.png}
+\caption{DRC tras corregir: 4 violaciones, las mismas de la placa original.}
+\label{fig:drcB}
+\end{figure}
+
+\subsection{Vuelta a Fusion}
+Al guardar en el servidor, Altium publicó solo un \emph{Automatic Push} con el comentario del guardado. En Fusion el panel avisó del cambio y, con \emph{Pull from ECAD}, propuso cinco ajustes (el inductor volvía a su sitio, el agujero se actualizaba y cambiaban dos \emph{decals} y el color de la placa). Se aplicaron y el documento se guardó en la nube de Autodesk.
+
+\subsection{Carcasa y prueba de interferencia}
+En Fusion se modeló una carcasa de dos piezas, base y tapa, alrededor de la placa (Fig.~\ref{fig:carc}). Las medidas salen de la placa y se explican en la Tabla~\ref{tab:carc}. La base tiene cuatro soportes cilíndricos que sostienen la placa por abajo y dejan 0,2~mm de aire bajo el cobre.
+
+\begin{table}[t]
+\caption{Medidas de la carcasa.}
+\label{tab:carc}
+\centering
+\small
+\begin{tabular}{lc}
+\toprule
+Dato & Valor \\
+\midrule
+Placa (largo $\times$ ancho) & 68,6 $\times$ 53,35~mm \\
+Interior de la caja & 70,6 $\times$ 55,35~mm \\
+Exterior & 74,6 $\times$ 59,35~mm \\
+Holgura lateral a cada lado & 1~mm \\
+Pared y piso & 2~mm \\
+Altura útil interior & 16~mm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{carcasa_iso.png}
+\caption{Placa dentro de la base de la carcasa (tapa oculta).}
+\label{fig:carc}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.93\columnwidth]{carcasa_corte.png}
+\caption{Vista lateral: la placa sobre los soportes y la tapa cerrada.}
+\label{fig:corte}
+\end{figure}
+
+Se corrió el análisis de interferencias de Fusion (el mismo de \emph{Inspeccionar $\rightarrow$ Interferencia}, lanzado con un pequeño script) sobre los 26 cuerpos del ensamblaje, y se midieron distancias mínimas. Resultados:
+\begin{itemize}
+\item \textbf{Carcasa contra placa y componentes:} 0 interferencias.
+\item \textbf{Interferencias internas:} 7, todas dentro de la propia placa y sus componentes (volúmenes de millonésimas de cm$^3$, por pines que atraviesan la placa); ninguna involucra la carcasa.
+\item \textbf{Holguras mínimas:} la tapa queda a 11,5~mm del CI y a 12,05~mm del inductor; la base a 0,20~mm de la placa (los soportes), a 3,5~mm del CI y a 3,4~mm del inductor.
+\end{itemize}
+La Figura~\ref{fig:corte} muestra el corte lateral.
+
+\section{Conclusiones}
+El flujo Altium $\rightarrow$ Fusion $\rightarrow$ Altium funcionó sin intercambiar archivos: la placa viajó en un Push, los tres cambios mecánicos volvieron en un Pull y Altium los mostró en una lista que se puede revisar antes de aceptar. Los tres cambios (recorte, agujero y componente movido) se sincronizaron en los dos sentidos.
+
+Lo más importante es que un cambio mecánico puede romper reglas eléctricas, como pasó con el inductor movido (7 de las 8 violaciones), y que el DRC después del Pull es una parte necesaria del proceso. La carcasa de 74,6 $\times$ 59,35 $\times$ 20~mm encaja sin interferencias, con 1~mm de holgura lateral.
+
+\textbf{Límites:} la prueba de interferencia solo cubre los dos componentes con modelo 3D; con los demás modelos habría que repetirla. La carcasa es una caja simple, sin aberturas para los conectores ni sujeción con tornillos; es suficiente para la guía, pero no es un diseño de producto. El paso opcional de enviar la carcasa a Altium (\emph{Design Definition $\rightarrow$ Enclosure}) no se hizo.
+
+\end{document}

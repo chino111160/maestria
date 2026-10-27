@@ -1,0 +1,4 @@
+guardada carcasa_iso_sin_tapa.png
+guardada carcasa_iso_con_tapa.png
+guardada carcasa_superior_sin_tapa.png
+guardada carcasa_frontal.png

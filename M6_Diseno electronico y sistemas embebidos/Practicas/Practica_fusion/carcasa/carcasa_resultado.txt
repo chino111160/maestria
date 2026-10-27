@@ -1,0 +1,64 @@
+Placa: 68.60 x 53.35 mm
+Cavidad: 70.60 x 55.35 mm, alto util 16.0 mm (z -3.0 a 13.0)
+Exterior: 74.60 x 59.35 mm
+Carcasa creada: base (con 4 soportes) y tapa
+Cuerpos analizados: 26
+Interferencias totales encontradas: 7
+  /Board <-> /Cuerpo19  vol=0.000001 cm3  [dentro de la placa]
+  /Board <-> /Cuerpo20  vol=0.000001 cm3  [dentro de la placa]
+  /Board <-> /Cuerpo21  vol=0.000001 cm3  [dentro de la placa]
+  /Board <-> /Cuerpo1  vol=0.000062 cm3  [dentro de la placa]
+  /Cuerpo19 <-> /Cuerpo22  vol=0.000102 cm3  [dentro de la placa]
+  /Cuerpo20 <-> /Cuerpo22  vol=0.000102 cm3  [dentro de la placa]
+  /Cuerpo21 <-> /Cuerpo22  vol=0.000102 cm3  [dentro de la placa]
+Interferencias que involucran la carcasa: 0
+Holgura tapa -> Board:1/Board: 12.59 mm
+Holgura base -> Board:1/Board: 0.20 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo1: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo1: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo2: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo2: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo3: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo3: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo4: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo4: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo5: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo5: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo6: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo6: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo7: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo7: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo8: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo8: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo9: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo9: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo10: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo10: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo11: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo11: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo12: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo12: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo13: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo13: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo14: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo14: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo15: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo15: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo16: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo16: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo17: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo17: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo18: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo18: 4.50 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo19: 11.84 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo19: 3.40 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo20: 11.84 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo20: 3.40 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo21: 11.84 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo21: 3.40 mm
+Holgura tapa -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo22: 11.50 mm
+Holgura base -> FP_DDC0006A_MFG_CMP_04918_000010_1:1/Cuerpo22: 3.50 mm
+Holgura tapa -> INDC3216_Inductor_1:1/Cuerpo1: 12.05 mm
+Holgura base -> INDC3216_Inductor_1:1/Cuerpo1: 3.40 mm
+Holgura tapa -> base (altura interior): 0.00 mm
+imagenes guardadas

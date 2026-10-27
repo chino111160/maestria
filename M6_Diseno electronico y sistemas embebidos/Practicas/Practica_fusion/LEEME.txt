@@ -1,0 +1,25 @@
+﻿Ejercicio de codiseno ECAD-MCAD: Altium Designer + Autodesk Fusion (Altium MCAD CoDesigner)
+Alumno: Efrain Adolfo Alvarado Plasencia - Diseno Electronico y Sistemas Embebidos (MCIE, Cohorte IV)
+Base: placa final de la Practica 2. Guia: Guia_PCB CoDesign con Altium y Fusion.pdf
+
+Contenido
+- Informe_Fusion.pdf ........ informe del ejercicio (3 paginas, formato IEEE)
+- proyecto/ ................. proyecto Altium tras los cambios mecanicos (Sheet1.SchDoc, Practica_2_Final.PcbDoc, Practica_Fusion.PrjPcb)
+- capturas/ ................. capturas de pantalla de cada paso (Push, cambios en Fusion, Pull, DRC antes y despues, corte lateral)
+- carcasa/ .................. vistas de la carcasa y los reportes numericos de interferencia y holguras
+- scripts_fusion/ ........... scripts de Fusion (Python) que midieron la placa, modelaron la carcasa y guardaron las vistas
+- informe_fuente/ ........... fuente LaTeX del informe
+
+Estado en la nube
+- Altium 365 (EFRAIN ALVARADO): proyecto Practica_Fusion, con el Push inicial, el Pull de Fusion y la version corregida.
+- Autodesk (cuenta chino111160): documento Practica_Fusion de Fusion, con la placa, los tres cambios y la carcasa.
+
+Resultados
+- 3 cambios mecanicos (recorte, agujero M3 de 3,2 mm, inductor L1 movido 15 mm) sincronizados en los dos sentidos.
+- DRC: 12 violaciones tras el Pull; 8 eran causadas por los cambios y se corrigieron; quedan las 4 cosmeticas que ya tenia la placa.
+- Carcasa 74,6 x 59,35 x 20 mm: 0 interferencias con la placa y los componentes.
+
+Notas
+- Solo 2 componentes (U1 e inductor L1) tienen modelo 3D; los demas usan huellas genericas, asi que la prueba de interferencia cubre solo esos.
+- El limite de tamano de agujero de la regla HoleSize se subio de 100 a 130 mil para admitir el agujero M3.
+- El plugin de Fusion se instalo desde altium.com/es/products/downloads (MCAD CoDesigner Plugins > Autodesk Fusion), version 3.16.0.11.
