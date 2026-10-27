@@ -916,3 +916,6 @@ A pedido del usuario se dejó en practica_4/ solo la guía, Practica_4_genericos
 
 ## [2026-10-26] ingest | Ejercicio de integridad de potencia (Power Analyzer by Keysight)
 A partir de la guía del tutor se analizó la placa de la Práctica 3 (redes DC1, +12, VCC; corrientes estimadas): todas aprobadas, peor caída 7,1 mV en VCC, +20–23 % a 85 °C. Proyecto subido a Altium 365 y entrega en Practicas/Practica_Int_Potencia/. Ver [[ejercicio-integridad-potencia-power-analyzer]].
+
+## [2026-10-27] ingest | Ejercicio de codiseño ECAD-MCAD (Altium + Fusion)
+A partir de la guía del tutor se hizo el flujo Push/Pull con MCAD CoDesigner sobre la placa de la Práctica 2: tres cambios mecánicos en Fusion, DRC (12 → 4 violaciones, las previas) y carcasa de 74,6 x 59,35 x 20 mm con 0 interferencias. Proyecto en Altium 365 y documento en Autodesk; entrega en Practicas/Practica_fusion/. Ver [[ejercicio-codiseno-altium-fusion]].
