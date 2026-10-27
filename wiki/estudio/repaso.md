@@ -139,3 +139,13 @@ A pedido del usuario («repasar paso a paso, a detalle y con mucha teoría»). F
 | 8 | Fase 4: SUMO/TraCI, calibración GEH y el MDP del agente RL (PPO/DQN) | explicado; respuestas dadas por Claude (el usuario no respondió por escrito) |
 | 9 | Fase 5: Webster, HBEFA 4.2, ablación, Wilcoxon, réplicas e IC 95 % | explicado; respuestas dadas por Claude (el usuario no respondió por escrito) |
 | 10 | Cronograma, riesgos, criterios de éxito, limitaciones y simulacro de preguntas del comité | explicado, con banco de 10 preguntas de defensa; **plan completado el 2026-10-23** — pendiente: respuestas escritas del usuario a las preguntas de los 10 bloques |
+
+## Práctica 4 (SPICE en Altium), marcado el 2026-10-27
+
+Tras el repaso guiado ([[guia-repaso-practica-4]]) quedan por reforzar, con un ejemplo sobre una gráfica real:
+
+| Fecha marcado | Concepto | Motivo |
+| ------------- | -------- | ------ |
+| 2026-10-26 | Decibelios (dB) y diagrama de Bode | Dijo que el capítulo de los seis análisis no le quedó claro |
+| 2026-10-26 | FFT del sumador | Por qué los picos miden menos de 1 V (ventana de 128 puntos) |
+| 2026-10-26 | Monte Carlo | Cómo leer el «abanico» de curvas y qué dice del diseño |

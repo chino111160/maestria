@@ -919,3 +919,6 @@ A partir de la guía del tutor se analizó la placa de la Práctica 3 (redes DC1
 
 ## [2026-10-27] ingest | Ejercicio de codiseño ECAD-MCAD (Altium + Fusion)
 A partir de la guía del tutor se hizo el flujo Push/Pull con MCAD CoDesigner sobre la placa de la Práctica 2: tres cambios mecánicos en Fusion, DRC (12 → 4 violaciones, las previas) y carcasa de 74,6 x 59,35 x 20 mm con 0 interferencias. Proyecto en Altium 365 y documento en Autodesk; entrega en Practicas/Practica_fusion/. Ver [[ejercicio-codiseno-altium-fusion]].
+
+## [2026-10-27] sintesis | Guía de repaso de la Práctica 4
+Se guardó el repaso guiado por capítulos de la Práctica 4 como [[guia-repaso-practica-4]] y se marcaron en [repaso.md](estudio/repaso.md) decibelios, FFT y Monte Carlo para reforzar. Incluye la corrección del ejemplo del filtro RC a 1 MHz (deja pasar el 85 %).

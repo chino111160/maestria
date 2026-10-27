@@ -131,3 +131,4 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 
 - [Pendientes](estudio/pendientes.md) — prácticas, exámenes y entregas con fecha.
 - [Repaso](estudio/repaso.md) — conceptos marcados para repasar.
+- [Guía de repaso de la Práctica 4](estudio/guia-repaso-practica-4.md) — 8 capítulos para principiantes: voltaje, filtros, opamp y los seis análisis SPICE (M6, 2026-10-27)
