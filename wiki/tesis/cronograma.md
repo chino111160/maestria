@@ -9,7 +9,7 @@ estado: activo
 
 # Cronograma de tesis — SynchroCity
 
-Fuente cruda: [`../../tesis/cronograma presentacion.pdf`](<../../tesis/cronograma presentacion.pdf>) (1 página, resumen visual) y Tabla 2/3 de [`../../tesis/sombra digital/actualizado_v3.pdf`](<../../tesis/sombra digital/actualizado_v3.pdf>) (fuente detallada, ya volcada en [[protocolo]]).
+Fuente cruda: [`../../tesis/cronograma presentacion.pdf`](<../../tesis/cronograma presentacion.pdf>) (1 página, resumen visual) y Tabla 2/3 de [`reciclaje/tesis/sombra digital/actualizado_v3.pdf`](<../../reciclaje/tesis/sombra digital/actualizado_v3.pdf>) (fuente detallada, ya volcada en [[protocolo]]).
 
 ## Hitos por semestre (3 semestres, jul 2026 – dic 2027)
 

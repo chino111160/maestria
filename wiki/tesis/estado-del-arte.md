@@ -49,7 +49,7 @@ Los "9 papers" que menciona la bitácora son la lista de **trabajos relacionados
 
 ### Integridad bibliográfica (verificada con Crossref el 2026-09-18)
 
-Resultado detallado en [[correcciones-protocolo]] (Ronda 3) y en `tesis/sombra digital/protocolo-v4/LEEME.md`: de las referencias del protocolo, 11 DOI no existen y ~10 apuntan a otro artículo; las entradas del propio grupo (Gap-Fuzzy, AI-Powered, Bazán-Guillén, Quito) estaban con autores/venue/DOI distintos de los reales. La versión v4 usa solo referencias verificadas. Lo que sigue en esta página como "Tabla comparativa (Tabla 1 del protocolo)" describe la tabla **anterior** (no verificable); la tabla vigente tiene 7 trabajos verificados.
+Resultado detallado en [[correcciones-protocolo]] (Ronda 3) y en `reciclaje/tesis/sombra digital/protocolo-v4/LEEME.md`: de las referencias del protocolo, 11 DOI no existen y ~10 apuntan a otro artículo; las entradas del propio grupo (Gap-Fuzzy, AI-Powered, Bazán-Guillén, Quito) estaban con autores/venue/DOI distintos de los reales. La versión v4 usa solo referencias verificadas. Lo que sigue en esta página como "Tabla comparativa (Tabla 1 del protocolo)" describe la tabla **anterior** (no verificable); la tabla vigente tiene 7 trabajos verificados.
 
 ## Tabla comparativa (Tabla 1 del protocolo — reconstruida)
 

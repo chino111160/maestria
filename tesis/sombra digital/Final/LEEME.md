@@ -1,5 +1,7 @@
 # MCIE (4) con las correcciones de la ronda 2 — guía
 
+> **Nota (2026-10-27):** `protocolo-v4/` (de donde se tomó `cuerpo.tex`) y las versiones anteriores del protocolo ya no están en `tesis/sombra digital/`: se retiraron a `reciclaje/tesis/sombra digital/`. Lo necesario para regenerar este `.tex` está en `_reconstruccion/`.
+
 Generado el 2026-09-19. Entregables: **`MCIE_Efrain_Alvarado_Final_4_corregido.tex`** y **`.pdf`** (31 págs., compila sin errores ni referencias sin resolver).
 
 ## De dónde sale

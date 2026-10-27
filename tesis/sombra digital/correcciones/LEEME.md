@@ -1,5 +1,7 @@
 # Correcciones del protocolo de tesis "SynchroCity" — guía de esta carpeta
 
+> **Nota (2026-10-27):** los archivos de `../` que se citan aquí (`sombra_digital*.tex/pdf`, `actualizado_*.pdf`, `MCIE_Efrain_v7_logo/`, `sd_tmp.*`) y `protocolo-v4/` se retiraron a `reciclaje/tesis/sombra digital/` (misma ruta relativa). La versión vigente es `../Final/`.
+
 Reorganizado el 2026-09-18 (antes: `Nueva carpeta` → `Correciones` → `correcciones`). Nada se borró; cada movimiento está en [`_manifiesto-reorganizacion.txt`](_manifiesto-reorganizacion.txt) con su hash MD5, por si quieres deshacer algo.
 
 ## Qué hay aquí
