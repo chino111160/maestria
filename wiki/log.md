@@ -955,3 +955,6 @@ Se actualizaron el cuerpo (Trabajos Previos y Fase 1) y el Anexo 1 de `tesis/som
 
 ## [2026-10-27] ingest | Cierre de OE1 (Act. 1.1)
 A pedido del usuario se cierra OE1 con 105 de 733 informes evaluados y 52 incluidos; solo queda el kappa con un segundo revisor humano. Pendientes actualizados: el hito (1) de diciembre está cumplido y quedan los hitos (2) y (3). Ver [pendientes](estudio/pendientes.md).
+
+## [2026-10-27] sintesis | Marco comparativo (Act. 2.1)
+A partir de los 52 estudios incluidos se redactó [marco-comparativo](tesis/marco-comparativo.md): matriz de decisiones por componente (detección, borde, fusión, sombra digital, algoritmos, métricas, validación, contexto regional), 12 antecedentes clave y conexión con M4, M5, M7 y M8. Borrador por verificar con los PDF.
