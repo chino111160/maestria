@@ -943,3 +943,6 @@ Puntuada la calidad de los 52 incluidos (media 4,97 de 8; Q8 la más baja) en la
 
 ## [2026-10-27] ingest | OE1: muestra del segundo revisor reducida a 50 registros
 Se creó `Muestra_segundo_revisor_50.xlsx` (los 50 primeros de la muestra de 224), se actualizaron mensaje, instrucciones, guía y lista de pasos (entrega hasta el 6-nov) y `integrar_revisor2.py` admite muestras reducidas. La pasada de práctica de Claude no cuenta como kappa; ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-27] ingest | OE1: kappa provisional (revisor 2 simulado por Claude)
+Se cargó en Cribado!L la pasada de práctica de Claude sobre los 50 registros de la muestra: kappa 0,85 (concordancia 0,94, 3 discrepancias). Es **provisional y no independiente**; se reemplaza con el revisor humano. Ver [bitacora](tesis/bitacora.md).
