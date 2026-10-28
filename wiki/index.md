@@ -125,7 +125,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 
 ## Síntesis
 
-*(vacío — páginas de conexión entre módulos y con el enfoque de automatización+IA del usuario)*
+- [OE1: síntesis provisional de los 52 estudios](sintesis/oe1-sintesis-provisional-52-estudios.md) — qué se encontró en la revisión PRISMA (algoritmos, validación, región) y brechas para la tesis (M4, M5, M7, M8, tesis, 2026-10-27)
 
 ## Estudio
 

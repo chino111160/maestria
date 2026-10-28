@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-10-27] OE1 Act. 1.1: cierre de la lectura de texto completo
+
+Decisión del usuario: la lectura de texto completo se cierra con los informes obtenidos (**105 de 733 evaluados, 52 incluidos**). Los 628 restantes se declaran en el diagrama PRISMA como «informes no evaluados (texto completo no obtenido)» y como limitación: no son una muestra aleatoria (predominan los de acceso abierto). Esto cumple lo exigido por el protocolo para la Act. 1.1, que no fija un mínimo de estudios. Con los 52 se redactó una [síntesis provisional](../sintesis/oe1-sintesis-provisional-52-estudios.md): ningún estudio usa fusión bayesiana, solo 2 validan en campo y solo 2 son de América Latina. Pendientes de OE1: kappa del segundo revisor, puntuar Q1–Q8 y pasar el diagrama al anexo del protocolo.
+
 ## [2026-10-27] OE1 Act. 1.1: 58 textos completos más (OCR de impresiones a PDF)
 
 El usuario descargó otros 58 PDF (carpeta `Descargas/Nueva carpeta`), que se reubicaron en `Referencias_PDF/texto_completo/` con el nombre `<ID>.pdf`. 27 eran «Imprimir a PDF» de Microsoft, sin texto; se leyeron con el OCR de Windows. Evaluados con IC4, IC5 y EC1–EC5: **25 incluidos** y 33 excluidos (EC2: 14, EC3: 19). Acumulado: **105 de 733 evaluados, 52 incluidos, 53 excluidos (EC2: 26, EC3: 27)**. Las revisiones y encuestas pasan a EC3 (contexto, no estudios primarios). Las 25 filas nuevas están en Extracción (filas 44 a 68) sin puntuar Q1–Q8. Casos a verificar: R0569 (seguridad de un control semafórico, excluido por EC2); R0226, R0337, R0348, R0553 y R0789 (incluidos con reservas por validación débil); R0663 (experimento real con 100 % de vehículos conectados, excluido por EC3 al no tener resultados cuantitativos). Quedan 628 informes por conseguir o evaluar.

@@ -934,3 +934,6 @@ Evaluados en texto completo 40 PDF de acceso abierto (22 incluidos, 18 excluidos
 
 ## [2026-10-27] ingest | OE1 Act. 1.1: 58 textos completos más
 Reubicados 58 PDF descargados en `Referencias_PDF/texto_completo/` (27 impresiones a PDF leídas con OCR de Windows) y evaluados en texto completo: 25 incluidos y 33 excluidos. Acumulado 105 de 733 (52 incluidos); ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-27] sintesis | OE1: síntesis provisional de los 52 estudios
+Se cerró la lectura de texto completo (105 de 733, limitación declarada en el diagrama PRISMA) y se guardó la síntesis provisional como [oe1-sintesis-provisional-52-estudios](sintesis/oe1-sintesis-provisional-52-estudios.md): brechas (sin fusión bayesiana, poca validación en campo, 2 casos latinoamericanos).
