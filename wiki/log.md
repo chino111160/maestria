@@ -978,3 +978,6 @@ Reemplazados 26 PDF en imagen por su versión con texto; evaluados R0673 y R0433
 Contrastados 14 estudios contra su texto: 5 imprecisiones corregidas en [marco-comparativo](tesis/marco-comparativo.md) y porcentajes de mejora completados (30 de 54, mediana 32 
 ## [2026-10-28] sintesis | Verificación de los antecedentes clave
 Contrastados 14 estudios contra su texto: 5 imprecisiones corregidas en [marco-comparativo](tesis/marco-comparativo.md) y porcentajes de mejora completados (30 de 54, mediana 32 %), también en el Anexo 1 del protocolo.
+
+## [2026-10-28] ingest | Verificación de los 40 estudios restantes
+Excluido R0629 por EC3 (cifras ajenas), corregidos simulador, algoritmo y país en varios estudios y 5 puntajes de calidad. Acumulado 108 evaluados y 53 incluidos; la validación en campo queda en 1 estudio. Ver [bitacora](tesis/bitacora.md).

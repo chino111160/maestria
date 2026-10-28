@@ -642,7 +642,7 @@ fuentes (visión, APIs, histórico) y, entre los trabajos verificados hasta
 ahora (Tabla~\ref{tab:comparacion_lit}), ninguno valida el
 \textit{pipeline} de fusión sobre una red real en ciudades intermedias
 suramericanas; la revisión sistemática del OE1 (Anexo~1) respalda esta brecha:
-entre sus 54 estudios incluidos no se identificó fusión bayesiana de fuentes
+entre sus 53 estudios incluidos no se identificó fusión bayesiana de fuentes
 heterogéneas aplicada al control semafórico.
 
 \subsubsection{Control semafórico adaptativo basado en simulación}
@@ -1510,13 +1510,13 @@ Sistemas de transporte inteligente & Intelligent transport systems & ITS \\
   \draw[arr] (b2.south) -- (b3.north);
   \draw[arr] (b3.east)  -- (e3.west);
   \node[box] (b3b) at (0,-8.7) {Informes evaluados\\(texto completo): $n = 108$};
-  \node[exc] (e3b) at (6.3,-8.7) {Excluidos (texto completo): $n=54$\\EC2 $n=26$ $\cdot$ EC3 $n=28$\\EC1, EC4 y EC5: $n=0$};
+  \node[exc] (e3b) at (6.3,-8.7) {Excluidos (texto completo): $n=55$\\EC2 $n=26$ $\cdot$ EC3 $n=29$\\EC1, EC4 y EC5: $n=0$};
   \draw[arr] (b3.south) -- (b3b.north);
   \draw[arr] (b3b.east) -- (e3b.west);
 
   % Fase 4 – Inclusión
   \node[lbl] (h4) at (-4.3,-10.2) {INCLUSIÓN};
-  \node[box] (b4) at (0,-11.3) {Estudios incluidos en la revisión\\$n = 54$};
+  \node[box] (b4) at (0,-11.3) {Estudios incluidos en la revisión\\$n = 53$};
   \draw[arr] (b3b.south) -- (b4.north);
 \end{tikzpicture}
 \caption{Diagrama de flujo PRISMA~2020 del proceso de selección (OE1, Act.~1.1; búsqueda del 27 de octubre de 2026).
@@ -1554,14 +1554,14 @@ Registros cribados (título y resumen) & 1\,120 \\
 (2018--2026); Web~of~Science no pudo consultarse por falta de acceso a la \emph{Core Collection}, lo que se declara
 como limitación (Tabla~\ref{tab:seleccion_inicial}). Tras eliminar 369 duplicados se cribaron 1\,120 registros por
 título y resumen (387 excluidos) y 733 informes pasaron a texto completo. La lectura de texto completo se cerró
-el 27 de octubre de 2026 con los informes obtenidos: se evaluaron 108, de los cuales 54 cumplen los criterios de
+el 27 de octubre de 2026 con los informes obtenidos: se evaluaron 108, de los cuales 53 cumplen los criterios de
 inclusión (Fig.~\ref{fig:prisma}). Los 625 informes restantes no se evaluaron por no haberse obtenido el texto
 completo y no son una muestra aleatoria (predominan los de acceso abierto), por lo que las conclusiones se limitan
 a los estudios evaluados. El cribado fue realizado por un solo revisor, sin un segundo revisor independiente
 que permita calcular la concordancia (kappa de Cohen), lo que se declara como limitación; PRISMA~2020 pide
 reportar el número de revisores, no exige doble revisión. La extracción de datos y la valoración de
 calidad (ítems Q1 a Q8, escala de 0 a 8) se hicieron con lectura asistida y deben verificarse. Una búsqueda dirigida complementaria posterior, fuera del flujo PRISMA, identificó trabajos
-relevantes que las cadenas del OE1 no habían recuperado; se presentan en el apartado~6 y no se cuentan entre los 54 incluidos.
+relevantes que las cadenas del OE1 no habían recuperado; se presentan en el apartado~6 y no se cuentan entre los 53 incluidos.
 
 Como insumo previo se realizó en septiembre de 2026 una búsqueda exploratoria y una revisión de los trabajos del
 grupo de investigación. La Tabla~\ref{tab:extraccion} lista los estudios cuya existencia y datos bibliográficos
@@ -1687,8 +1687,8 @@ mediciones propias.
 \FloatBarrier
 \subsubsection*{5.\enspace Estudios incluidos}
 
-% [ACT-2026-10] Tabla con los 54 estudios incluidos (Hoja_extraccion_revision_OE1.xlsx, hoja Extracción).
-La Tabla~\ref{tab:incluidos} lista los 54 estudios incluidos, ordenados por año. La mejora es el porcentaje que reportan
+% [ACT-2026-10] Tabla con los 53 estudios incluidos (Hoja_extraccion_revision_OE1.xlsx, hoja Extracción).
+La Tabla~\ref{tab:incluidos} lista los 53 estudios incluidos, ordenados por año. La mejora es el porcentaje que reportan
 los autores (cada estudio usa su propia métrica, escenario y línea base, por lo que las cifras no son comparables entre
 sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la puntuación de calidad de 0 a 8 (Q1 a Q8, cada
 ítem vale 0, 0{,}5 o 1), propuesta con lectura asistida y pendiente de verificación.
@@ -1809,7 +1809,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & Max-Pressure, tiempo fijo
    & Simulación
    & --
-   & 5 \\
+   & 4{,}5 \\
 \midrule
 11
    & Singh et al.~\cite{oe1_R0378}
@@ -1829,7 +1829,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & No reporta
    & --
-   & 3 \\
+   & 2{,}5 \\
 \midrule
 13
    & Dave y Panchal~\cite{oe1_R0471}
@@ -1842,26 +1842,16 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 5 \\
 \midrule
 14
-   & Sharma et al.~\cite{oe1_R0629}
-   & 2021
-   & India
-   & YOLO + temporización adaptativa
-   & Tiempo fijo
-   & Campo
-   & 40
-   & 4 \\
-\midrule
-15
    & Ali et al.~\cite{oe1_R0912}
    & 2021
    & --
    & Lógica difusa con Webster modificado
    & Webster, Webster modificado, lógica difusa
-   & Simulación
+   & Simulación con datos reales de campo
    & --
    & 5 \\
 \midrule
-16
+15
    & Zhang et al.~\cite{oe1_R0981}
    & 2021
    & --
@@ -1871,7 +1861,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 6{,}5 \\
 \midrule
-17
+16
    & Singh et al.~\cite{oe1_R0226}
    & 2022
    & India
@@ -1881,7 +1871,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 2{,}5 \\
 \midrule
-18
+17
    & Yoshioka et al.~\cite{oe1_R0249}
    & 2022
    & Japón
@@ -1891,7 +1881,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 3{,}5 \\
 \midrule
-19
+18
    & Prathap et al.~\cite{oe1_R0422}
    & 2022
    & --
@@ -1901,7 +1891,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 3{,}5 \\
 \midrule
-20
+19
    & Kumarasamy et al.~\cite{oe1_R0121}
    & 2023
    & EE. UU.
@@ -1911,7 +1901,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 44{,}27
    & 4{,}5 \\
 \midrule
-21
+20
    & Zhang et al.~\cite{oe1_R0141}
    & 2023
    & China
@@ -1921,7 +1911,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 27{,}1
    & 5 \\
 \midrule
-22
+21
    & Park et al.~\cite{oe1_R0202}
    & 2023
    & Corea del Sur
@@ -1931,7 +1921,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 50
    & 4{,}5 \\
 \midrule
-23
+22
    & Zhang et al.~\cite{oe1_R0224}
    & 2023
    & China
@@ -1941,7 +1931,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 43{,}9
    & 4{,}5 \\
 \midrule
-24
+23
    & Oh y Kim~\cite{oe1_R0225}
    & 2023
    & Corea del Sur
@@ -1951,7 +1941,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 22
    & 3{,}5 \\
 \midrule
-25
+24
    & Thamilselvam et al.~\cite{oe1_R0252}
    & 2023
    & Mónaco
@@ -1961,7 +1951,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 6 \\
 \midrule
-26
+25
    & Cheng et al.~\cite{oe1_R0254}
    & 2023
    & China
@@ -1971,7 +1961,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 23{,}34
    & 4 \\
 \midrule
-27
+26
    & Shi et al.~\cite{oe1_R0309}
    & 2023
    & --
@@ -1981,7 +1971,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 5 \\
 \midrule
-28
+27
    & Mishra et al.~\cite{oe1_R0331}
    & 2023
    & --
@@ -1991,7 +1981,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 4{,}5 \\
 \midrule
-29
+28
    & Deshpande y Hsieh~\cite{oe1_R0595}
    & 2023
    & EE. UU.
@@ -2001,17 +1991,17 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 27
    & 6{,}5 \\
 \midrule
-30
+29
    & Hassan et al.~\cite{oe1_R0627}
    & 2023
-   & Pakistán
+   & Pakistán y EAU
    & DQL multiagente colaborativo
    & Modelo base MDRL
    & Mixta
    & --
    & 5{,}25 \\
 \midrule
-31
+30
    & Jaramillo-Alcazar et al.~\cite{oe1_R0789}
    & 2023
    & Ecuador
@@ -2021,7 +2011,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 20
    & 4{,}5 \\
 \midrule
-32
+31
    & Dasgupta et al.~\cite{oe1_R0057}
    & 2024
    & --
@@ -2031,7 +2021,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 52
    & 5 \\
 \midrule
-33
+32
    & Kumarasamy et al.~\cite{oe1_R0113}
    & 2024
    & --
@@ -2041,17 +2031,17 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 55{,}38
    & 5 \\
 \midrule
-34
+33
    & Pang et al.~\cite{oe1_R0165}
    & 2024
    & --
-   & RL bajo retardos de comunicación
+   & RL con módulo de predicción LSTM (Predict-LSTM) bajo retardos de comunicación
    & Tiempo fijo, SOTL, Webster
    & Simulación
    & 38{,}2
    & 6 \\
 \midrule
-35
+34
    & Kim y Yoon~\cite{oe1_R0406}
    & 2024
    & EE. UU.
@@ -2061,7 +2051,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 21
    & 5{,}5 \\
 \midrule
-36
+35
    & Wang et al.~\cite{oe1_R0502}
    & 2024
    & China y EE. UU.
@@ -2071,7 +2061,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 5{,}5 \\
 \midrule
-37
+36
    & Zahwa et al.~\cite{oe1_R0531}
    & 2024
    & Australia
@@ -2081,7 +2071,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 5 \\
 \midrule
-38
+37
    & Yang et al.~\cite{oe1_R0848}
    & 2024
    & China y EE. UU.
@@ -2089,9 +2079,9 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & Fixed-Time, MaxPressure, Advanced-PressLight, IDQN
    & Simulación
    & 48{,}6
-   & 6 \\
+   & 5{,}5 \\
 \midrule
-39
+38
    & Ashkanani et al.~\cite{oe1_R0042}
    & 2025
    & --
@@ -2101,7 +2091,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 18{,}46
    & 5{,}5 \\
 \midrule
-40
+39
    & Korade et al.~\cite{oe1_R0156}
    & 2025
    & India
@@ -2111,7 +2101,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 77
    & 3 \\
 \midrule
-41
+40
    & Skoropad et al.~\cite{oe1_R0337}
    & 2025
    & Serbia
@@ -2121,7 +2111,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 33
    & 5 \\
 \midrule
-42
+41
    & Alruyshid et al.~\cite{oe1_R0388}
    & 2025
    & Irak
@@ -2131,7 +2121,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 21{,}64
    & 5 \\
 \midrule
-43
+42
    & Wang y Shao~\cite{oe1_R0404}
    & 2025
    & China
@@ -2141,7 +2131,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 17{,}3
    & 4{,}5 \\
 \midrule
-44
+43
    & Nigam et al.~\cite{oe1_R0433}
    & 2025
    & India
@@ -2151,7 +2141,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 6 \\
 \midrule
-45
+44
    & Azfar et al.~\cite{oe1_R0468}
    & 2025
    & EE. UU.
@@ -2161,7 +2151,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 6{,}5 \\
 \midrule
-46
+45
    & Alruwaili et al.~\cite{oe1_R0553}
    & 2025
    & Arabia Saudita
@@ -2171,7 +2161,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 5{,}5 \\
 \midrule
-47
+46
    & Medvei et al.~\cite{oe1_R0560}
    & 2025
    & Rumania
@@ -2181,7 +2171,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 30{,}2
    & 7 \\
 \midrule
-48
+47
    & Phan et al.~\cite{oe1_R0580}
    & 2025
    & Vietnam
@@ -2191,7 +2181,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 6 \\
 \midrule
-49
+48
    & Alanazi et al.~\cite{oe1_R0003}
    & 2026
    & --
@@ -2201,7 +2191,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 17
    & 5{,}5 \\
 \midrule
-50
+49
    & Ceapa et al.~\cite{oe1_R0064}
    & 2026
    & --
@@ -2211,7 +2201,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 15{,}5
    & 4{,}5 \\
 \midrule
-51
+50
    & Pavithra et al.~\cite{oe1_R0348}
    & 2026
    & India
@@ -2221,7 +2211,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & --
    & 4 \\
 \midrule
-52
+51
    & Jha et al.~\cite{oe1_R0389}
    & 2026
    & EE. UU.
@@ -2231,7 +2221,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & 23{,}4
    & 5{,}5 \\
 \midrule
-53
+52
    & Kristiawan et al.~\cite{oe1_R0604}
    & 2026
    & Indonesia
@@ -2239,9 +2229,9 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & Solo visión
    & Campo
    & --
-   & 6{,}25 \\
+   & 5{,}75 \\
 \midrule
-54
+53
    & Vizcaino y Cosenza~\cite{oe1_R0800}
    & 2026
    & Ecuador
@@ -2249,24 +2239,24 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & Distintas configuraciones de ciclo
    & Simulación
    & --
-   & 4{,}5 \\
+   & 4 \\
 \end{longtable}
 }
 \end{landscape}
 
 \FloatBarrier
-\paragraph{Calidad metodológica.} La puntuación media fue de 4{,}97 sobre 8 (mediana 5{,}0; rango de 2{,}5 a 7{,}0). Los
+\paragraph{Calidad metodológica.} La puntuación media fue de 4{,}94 sobre 8 (mediana 5{,}0; rango de 2{,}5 a 7{,}0). Los
 ítems mejor cumplidos fueron los objetivos claros (Q1, 0{,}99) y la línea base explícita (Q4, 0{,}76); los más débiles, la
-validación (Q5, 0{,}49), la variabilidad de las métricas (Q6, 0{,}52), las limitaciones declaradas (Q7, 0{,}53) y la
-disponibilidad de código o datos (Q8, 0{,}24).
+validación (Q5, 0{,}49), la variabilidad de las métricas (Q6, 0{,}52), las limitaciones declaradas (Q7, 0{,}50) y la
+disponibilidad de código o datos (Q8, 0{,}23).
 
-\paragraph{Observaciones de la revisión.} Entre los 54 estudios incluidos (2018--2026; 35 de ellos de 2023 en adelante):
-(i)~unos 40 se validan solo en simulación, con SUMO como simulador más usado; solo dos presentan validación en campo
-\cite{oe1_R0604, oe1_R0629} y tres más validación mixta \cite{oe1_R0164, oe1_R0627, oe1_R0673};
-(ii)~el aprendizaje por refuerzo aparece en 16 estudios, la visión por computadora en 16 y el gemelo digital en 7
+\paragraph{Observaciones de la revisión.} Entre los 53 estudios incluidos (2018--2026; 35 de ellos de 2023 en adelante):
+(i)~unos 40 se validan solo en simulación, con SUMO como simulador más usado; solo uno presenta validación en campo
+\cite{oe1_R0604} y tres más validación mixta \cite{oe1_R0164, oe1_R0627, oe1_R0673};
+(ii)~el aprendizaje por refuerzo aparece en 16 estudios, la visión por computadora en 15 y el gemelo digital en 7
 \cite{oe1_R0003, oe1_R0057, oe1_R0121, oe1_R0042, oe1_R0064, oe1_R0113, oe1_R0141}, pero en ninguno se identificó fusión
 bayesiana de fuentes heterogéneas ni una sombra digital con sincronización unidireccional del sistema físico al virtual;
-(iii)~al menos 30 estudios reportan una mejora porcentual en su mejor caso, de 15{,}5 a 77\,\% (mediana de 32\,\%), casi
+(iii)~al menos 29 estudios reportan una mejora porcentual en su mejor caso, de 15{,}5 a 77\,\% (mediana de 30\,\%), casi
 siempre frente al control de tiempo fijo, de modo que todos superan el umbral del 15\,\% de la pregunta de revisión sin que
 las cifras sean comparables entre sí (distintas métricas, escenarios y líneas base);
 (iv)~solo dos estudios son de ciudades latinoamericanas \cite{oe1_R0800, oe1_R0164}; y (v)~pocos publican código o datos.
@@ -2283,15 +2273,15 @@ cubrir mediante \textit{Cuenca-ITS} y la plataforma SynchroCity, se confirma den
 Para comprobar los vacíos señalados en las observaciones se hizo, el 28 de octubre de 2026, una búsqueda dirigida en
 OpenAlex~\cite{priem2022openalex} (14 cadenas por tema, 12 resultados por cadena, desde 2018). No forma parte del flujo PRISMA
 ni se aplicaron sobre ella todos los criterios de selección: se usa como fuente complementaria para el marco comparativo y
-la discusión, y ninguno de sus trabajos se cuenta entre los 54 incluidos. Identificó trabajos relevantes que las cadenas del
+la discusión, y ninguno de sus trabajos se cuenta entre los 53 incluidos. Identificó trabajos relevantes que las cadenas del
 OE1 no recuperaron (Tabla~\ref{tab:complementaria}); entre ellos, una sombra digital de movilidad urbana
 \cite{comp_umds}, que acota la novedad de este proyecto: no está en cada pieza (detección, seguimiento, fusión), sino en
 combinar cámara propia, fusión de tres fuentes y una sombra digital como banco de pruebas de control en una ciudad
-intermedia andina. El código del criterio de exclusión entre paréntesis indica por qué el trabajo no entraría en los 54.
+intermedia andina. El código del criterio de exclusión entre paréntesis indica por qué el trabajo no entraría en los 53.
 
 {\small
 \begin{longtable}{p{3.2cm} p{0.9cm} p{5.6cm} p{4.7cm}}
-\caption{Literatura complementaria identificada con la búsqueda dirigida (fuera de los 54 estudios incluidos).}
+\caption{Literatura complementaria identificada con la búsqueda dirigida (fuera de los 53 estudios incluidos).}
 \label{tab:complementaria}\\
 \toprule
 \textbf{Trabajo} & \textbf{Año} & \textbf{Qué aporta} & \textbf{Relación con SynchroCity} \\

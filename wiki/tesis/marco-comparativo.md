@@ -4,31 +4,31 @@ modulo: [M4, M5, M7, M8]
 tags: [tesis, synchrocity, act-2-1, marco-comparativo, estado-del-arte, decisiones-de-diseno]
 fecha_creacion: 2026-10-27
 fecha_actualizacion: 2026-10-28
-fuentes: 54
+fuentes: 53
 estado: activo
 ---
 
 # Marco comparativo y reducción del estado del arte (Act. 2.1)
 
-Convierte los 54 estudios incluidos en la revisión del OE1 ([síntesis](../sintesis/oe1-sintesis-provisional-52-estudios.md), [bitácora](bitacora.md)) en **decisiones de diseño** para los componentes de SynchroCity (OE2 a OE5) y en una lista corta de antecedentes que conviene leer a fondo. Los conteos salen de la hoja `Extracción` y de una búsqueda de palabras clave en el texto de los 52; son lectura asistida y deben verificarse. El 28-oct se añadió una **búsqueda dirigida** (apartado 4) que corrigió dos afirmaciones de la primera versión. Complementa [estado-del-arte](estado-del-arte.md) (estudios semilla y del grupo del director).
+Convierte los 53 estudios incluidos en la revisión del OE1 ([síntesis](../sintesis/oe1-sintesis-provisional-52-estudios.md), [bitácora](bitacora.md)) en **decisiones de diseño** para los componentes de SynchroCity (OE2 a OE5) y en una lista corta de antecedentes que conviene leer a fondo. Los conteos salen de la hoja `Extracción` y de una búsqueda de palabras clave en el texto de los 52; son lectura asistida y deben verificarse. El 28-oct se añadió una **búsqueda dirigida** (apartado 4) que corrigió dos afirmaciones de la primera versión. Complementa [estado-del-arte](estado-del-arte.md) (estudios semilla y del grupo del director).
 
 ## 1. Matriz comparativa por componente
 
 | Componente (objetivo) | Qué hace la literatura | Decisión propuesta para SynchroCity | Aporte o riesgo (tras la búsqueda dirigida) |
 |---|---|---|---|
-| **Detección y conteo (OE2)** | En los 54: YOLO en al menos 14 (v3 a v11; R0433 usa YOLOv8 con ByteTrack para predecir el tiempo de verde), SORT, DeepSORT o ByteTrack en 6. Fuera de los 54: **ByteTrack es habitual** en conteo vehicular, y hay trabajos con YOLOv8 o RT-DETR más ByteTrack | YOLOv8x con ByteTrack como referencia; comparar con YOLO-NAS y RF-DETR | La novedad no es el detector ni el tracker, sino medir el error de conteo (CPE) en hora pico, en intersecciones semaforizadas de una ciudad intermedia latinoamericana, enlazado con el control |
+| **Detección y conteo (OE2)** | En los 53: YOLO en al menos 13 (v3 a v11; R0433 usa YOLOv8 con ByteTrack para predecir el tiempo de verde), SORT, DeepSORT o ByteTrack en 5. Fuera de los 53: **ByteTrack es habitual** en conteo vehicular, y hay trabajos con YOLOv8 o RT-DETR más ByteTrack | YOLOv8x con ByteTrack como referencia; comparar con YOLO-NAS y RF-DETR | La novedad no es el detector ni el tracker, sino medir el error de conteo (CPE) en hora pico, en intersecciones semaforizadas de una ciudad intermedia latinoamericana, enlazado con el control |
 | **Calibración y homografía (OE2)** | Existen trabajos de homografía y calibración de cámaras de tráfico para velocidad y localización | Cuantificar el error de homografía y su efecto en el conteo, incluida la pendiente | No se encontró aún quién propague ese error al conteo y a la fusión; sigue abierto |
-| **Cómputo en el borde (OE2)** | Jetson o Raspberry Pi en 10 de los 54 | Probar en un dispositivo de borde y reportar latencia y consumo | Ningún estudio de los 52 mide el CPE en hora pico |
-| **Fusión de datos (OE3)** | En los 54: Google o datos de multitud (R0331, R0348, R0681), vehículos flotantes (R0653, R0673, R0249), V2X (R0202, R0224); ninguna bayesiana. Fuera: **fusión bayesiana y Kalman sí existen para estimar el estado del tráfico** (red bayesiana V2X con Bluetooth, filtro de Kalman con vehículos flotantes en intersecciones, revisiones de fusión multifuente) | Fusión bayesiana con validación leave-one-out; apoyarse en esos trabajos de estimación | El diferencial es unirla con cámara, API e históricos municipales para un control adaptativo dentro de una sombra digital; hay antecedentes en estimación, no en ese conjunto |
-| **Sombra o gemelo digital (OE4)** | 7 «gemelos» en los 54 (SUMO en unos 24, TraCI en 7). Fuera: **UM-DS (IEEE Software 2026, Málaga)**, sombra digital de movilidad urbana que integra datos heterogéneos en tiempo real e históricos y se conecta a SUMO | SUMO con TraCI y una definición explícita de sombra unidireccional; citar UM-DS como el antecedente conceptual más cercano | UM-DS no trata control semafórico ni visión: la diferencia de SynchroCity es evaluar algoritmos de control sobre la sombra |
+| **Cómputo en el borde (OE2)** | Jetson o Raspberry Pi en 10 de los 53 | Probar en un dispositivo de borde y reportar latencia y consumo | Ningún estudio de los 52 mide el CPE en hora pico |
+| **Fusión de datos (OE3)** | En los 53: Google o datos de multitud (R0331, R0348, R0681), vehículos flotantes (R0653, R0673, R0249), V2X (R0202, R0224); ninguna bayesiana. Fuera: **fusión bayesiana y Kalman sí existen para estimar el estado del tráfico** (red bayesiana V2X con Bluetooth, filtro de Kalman con vehículos flotantes en intersecciones, revisiones de fusión multifuente) | Fusión bayesiana con validación leave-one-out; apoyarse en esos trabajos de estimación | El diferencial es unirla con cámara, API e históricos municipales para un control adaptativo dentro de una sombra digital; hay antecedentes en estimación, no en ese conjunto |
+| **Sombra o gemelo digital (OE4)** | 7 «gemelos» en los 53 (SUMO en unos 24, TraCI en 7). Fuera: **UM-DS (IEEE Software 2026, Málaga)**, sombra digital de movilidad urbana que integra datos heterogéneos en tiempo real e históricos y se conecta a SUMO | SUMO con TraCI y una definición explícita de sombra unidireccional; citar UM-DS como el antecedente conceptual más cercano | UM-DS no trata control semafórico ni visión: la diferencia de SynchroCity es evaluar algoritmos de control sobre la sombra |
 | **Algoritmos de control y línea base (OE5)** | Casi todos comparan contra tiempo fijo. Webster en 7, SOTL en 5, Max-Pressure en 6. DQN en 14, PPO en 4, MARL en 19 | Tiempo fijo, Webster dinámico y RL (PPO o DQN); Max-Pressure como cuarto benchmark opcional | Justificar PPO frente a DQN |
 | **Métricas y estadística (OE5)** | Retardo en casi todos; emisiones en 16; Wilcoxon en 1 (R0003, solo para pruebas de estabilidad) y prueba t en R0595; calidad de variabilidad 0,52 de 1 | Retardo, cola y CO₂ (HBEFA), 30 réplicas y Wilcoxon pareado | Estándar por encima del de la mayoría |
-| **Validación** | 40 solo en simulación; 2 en campo (R0604, R0629) y 3 mixtos (R0164, R0627, R0673; este último con el primer experimento real con 100 % de vehículos conectados) | La sombra digital sirve de puente a los 2 nodos con cámara real | Los 3 nodos estimados siguen en simulación |
-| **Contexto regional** | En los 54: Quito (R0800, modelo del ciclo semafórico) y Colombia (R0164). Fuera: control con DRL en Perú (2026) y conteo con redes vehiculares en Venezuela (2020) | Citar R0164, R0800 y el caso de Perú como antecedentes regionales | Ninguno une visión, fusión y sombra digital |
+| **Validación** | 40 solo en simulación; 1 en campo (R0604) y 3 mixtos (R0164, R0627, R0673; este último con el primer experimento real con 100 % de vehículos conectados) | La sombra digital sirve de puente a los 2 nodos con cámara real | Los 3 nodos estimados siguen en simulación |
+| **Contexto regional** | En los 53: Quito (R0800, modelo del ciclo semafórico) y Colombia (R0164). Fuera: control con DRL en Perú (2026) y conteo con redes vehiculares en Venezuela (2020) | Citar R0164, R0800 y el caso de Perú como antecedentes regionales | Ninguno une visión, fusión y sombra digital |
 
 ## 2. Reducción del estado del arte: antecedentes clave
 
-Doce estudios de los 54 para leer a fondo antes de redactar el artículo (Q es la calidad sobre 8), más tres de la búsqueda dirigida:
+Doce filas (14 estudios) de los 53 para leer a fondo antes de redactar el artículo (Q es la calidad sobre 8), más tres de la búsqueda dirigida:
 
 | ID | Por qué importa para SynchroCity | Q |
 |---|---|---|
@@ -59,13 +59,13 @@ La lista tiene 12 filas pero **14 estudios** (R0121 con R0113 y R0865 con R0857 
 - **R0003:** el Wilcoxon sirve para pruebas de estabilidad, no para comparar controladores; los datos son de Kaggle.
 - **R0121 y R0113:** la «red real» es el corredor MLK de Chattanooga modelado en simulación.
 
-Además, la extracción tenía vacío el porcentaje de mejora de varios de ellos (R0057, R0121, R0113, R0164) y de otros nueve estudios; se completaron 13 casos (mejor caso de cada estudio), con lo que **30 de 54 estudios reportan un porcentaje, de 15,5 a 77 %, con mediana de 32 %**.
+Además, la extracción tenía vacío el porcentaje de mejora de varios de ellos (R0057, R0121, R0113, R0164) y de otros nueve estudios; se completaron 13 casos (mejor caso de cada estudio), con lo que **29 de 53 estudios reportan un porcentaje, de 15,5 a 77 %, con mediana de 30 %**.
 
 ## 3. Conexión con los módulos
 
 - **M4 (ciencia de datos):** la predicción con LSTM, ARIMA y GNN (R0337, R0141) ofrece modelos de referencia para el estimador de los 3 nodos sin cámara.
 - **M5 (redes complejas):** el control multiintersección con grafos (R0113, R0865, R0981) se enlaza con [synchrocity-algoritmos-m5](../entidades/synchrocity-algoritmos-m5.md).
-- **M7 (modelado e identificación):** solo 1 de los 54 menciona el filtro de Kalman (R0389), pero la búsqueda dirigida muestra Kalman y redes bayesianas para estimar el tráfico; la fusión con [filtro de Kalman](../conceptos/filtro-de-kalman.md) tiene respaldo y espacio como aporte.
+- **M7 (modelado e identificación):** solo 1 de los 53 menciona el filtro de Kalman (R0389), pero la búsqueda dirigida muestra Kalman y redes bayesianas para estimar el tráfico; la fusión con [filtro de Kalman](../conceptos/filtro-de-kalman.md) tiene respaldo y espacio como aporte.
 - **M8 (informática industrial):** R0595 (PLC con lógica de escalera) y los 10 estudios de borde apuntan al puente entre el detector y el controlador.
 
 ## 4. Búsqueda dirigida del 28-oct-2026 (fuera de PRISMA)

@@ -76,7 +76,7 @@ SynchroCity se posiciona como la primera plataforma que integra los tres tipos d
 
 ## Literatura complementaria (búsqueda dirigida del 28-oct-2026, fuera de PRISMA)
 
-Trabajos relevantes que las cadenas del OE1 no recuperaron; no se cuentan entre los 54 incluidos. Detalle y análisis en [marco comparativo](marco-comparativo.md) y en el Anexo 1 del protocolo (apartado 6, Tabla 8).
+Trabajos relevantes que las cadenas del OE1 no recuperaron; no se cuentan entre los 53 incluidos. Detalle y análisis en [marco comparativo](marco-comparativo.md) y en el Anexo 1 del protocolo (apartado 6, Tabla 8).
 
 - **UM-DS** (Rodríguez-Gómez et al., IEEE Software 2026): sombra digital de movilidad urbana en Málaga con SUMO; antecedente conceptual más cercano de SynchroCity, sin control semafórico ni visión.
 - **DRL para control semafórico en Perú** (Zamora y Ticona, 2026): antecedente regional; falta leer el texto completo.

@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-10-28] Verificación de los 40 estudios restantes (108 evaluados, 53 incluidos)
+
+Se comprobaron los 40 estudios no clave contra su texto completo con revisiones automáticas (simulador, línea base, algoritmo, cifras, país, código y limitaciones) y lectura de cada marca. **R0629 se excluyó por EC3:** el 40 % de tiempo perdido y el 25 % de recorrido eran de un piloto ajeno citado en la introducción y el estudio no reporta resultados cuantitativos propios; con ello **la validación en campo baja a 1 estudio (R0604)**. Otras correcciones: R0165 usa un módulo Predict-LSTM; R0912 usa datos reales de campo en simulación; R0653 no usa VISSIM (prototipo propio); R0679 usa SUMO solo para el mapa y simulación propia; R0627 es de autores de Pakistán y EAU; y 5 puntajes de calidad bajaron (R0604 y R0848 en Q8; R0238, R0399 y R0800 en Q7). Acumulado: **108 evaluados, 53 incluidos, 55 excluidos (EC2: 26, EC3: 29)**; calidad media 4,94 de 8; 29 estudios con porcentaje de mejora (de 15,5 a 77 %, mediana de 30 %). Se actualizaron la hoja, el Anexo 1 (44 págs.) y las páginas de síntesis y marco. Los 40 estudios quedan verificados en los puntos revisados; no se releyó cada uno íntegramente.
+
 ## [2026-10-28] Verificación de los antecedentes clave del marco comparativo
 
 Se contrastaron los 14 estudios de las 12 filas contra su texto completo. 9 coinciden y 5 tenían imprecisiones (R0042: el DQN era la línea base y no el método; R0857: usa SUMO y no CityFlow y no se ve código; R0003: el Wilcoxon es solo de estabilidad y los datos son de Kaggle; R0121 y R0113: la «red real» es el corredor MLK de Chattanooga modelado en simulación). Además, se completó el porcentaje de mejora que faltaba en 13 estudios, de modo que **30 de 54 reportan un porcentaje, de 15,5 a 77 %, con mediana de 32 %** (antes se decía 17, de 15,5 a 43,9 %); se corrigió también en el Anexo 1 del protocolo (observación iii) y en la síntesis. R0164 resultó ser de Popayán, una ciudad intermedia, con cola −29 % y espera −50 % frente a tiempo fijo.
