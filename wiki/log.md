@@ -958,3 +958,6 @@ A pedido del usuario se cierra OE1 con 105 de 733 informes evaluados y 52 inclui
 
 ## [2026-10-27] sintesis | Marco comparativo (Act. 2.1)
 A partir de los 52 estudios incluidos se redactó [marco-comparativo](tesis/marco-comparativo.md): matriz de decisiones por componente (detección, borde, fusión, sombra digital, algoritmos, métricas, validación, contexto regional), 12 antecedentes clave y conexión con M4, M5, M7 y M8. Borrador por verificar con los PDF.
+
+## [2026-10-28] ingest | OE1 cerrado con un solo revisor
+Se cierra OE1 sin segundo revisor ni kappa (limitación declarada en el Anexo 1 del protocolo); el segundo revisor pasa a mejora opcional. Ver [bitacora](tesis/bitacora.md).

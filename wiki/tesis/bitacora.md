@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-10-28] OE1 Act. 1.1: cierre con un solo revisor
+
+Decisión del usuario: OE1 se cierra tal como está. El segundo revisor y el kappa **no** vienen del protocolo firmado sino de un plan de trabajo mío (`Protocolo_revision_sistematica_OE1.docx`, buena práctica); PRISMA 2020 solo pide reportar cuántos revisores cribaron y si fueron independientes. Por eso el protocolo (Anexo 1, figura, apartado 4 y observaciones) declara cribado por un solo revisor sin kappa como limitación, y se corrigieron las instrucciones del revisor que decían que PRISMA lo «exige». Los materiales del segundo revisor (`Muestra_segundo_revisor_50.xlsx`, instrucciones y mensaje) quedan por si se consigue más adelante. La columna L de Cribado conserva la pasada simulada por Claude como provisional (aviso en Resumen_PRISMA!A41); no es un kappa válido y no debe citarse.
+
 ## [2026-10-27] OE1 Act. 1.1: Web of Science como desvío declarado y OpenAlex citado
 
 PRISMA 2020 no exige una base concreta: pide declarar fuentes, fecha y estrategia, y reportar desvíos del protocolo. Se dejó Web of Science como **desvío declarado** (se previó, no se pudo consultar por falta de acceso a la Core Collection) en el cuerpo (Fase 1) y en el Anexo 1, sin quitarla de los objetivos. También se citó OpenAlex (Priem et al., 2022) en el Anexo 1 por tres usos: metadatos de ACM DL por DOI, prueba de las cadenas de búsqueda y versiones de acceso abierto. En Trabajos Previos, «el OE1 confirmará esta brecha» pasó a respaldarse con los 52 incluidos. PDF de 42 págs. sin errores.
