@@ -973,3 +973,8 @@ El Anexo 1 del protocolo suma el apartado 6 (Tabla 8, 9 trabajos de la búsqueda
 
 ## [2026-10-28] ingest | OE1: 3 informes más y PDF con texto
 Reemplazados 26 PDF en imagen por su versión con texto; evaluados R0673 y R0433 (incluidos) y R0692 (EC3). Acumulado 108 de 733 evaluados y 54 incluidos; actualizados el Anexo 1, la hoja y la wiki. Ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-28] sintesis | Verificación de los antecedentes clave
+Contrastados 14 estudios contra su texto: 5 imprecisiones corregidas en [marco-comparativo](tesis/marco-comparativo.md) y porcentajes de mejora completados (30 de 54, mediana 32 
+## [2026-10-28] sintesis | Verificación de los antecedentes clave
+Contrastados 14 estudios contra su texto: 5 imprecisiones corregidas en [marco-comparativo](tesis/marco-comparativo.md) y porcentajes de mejora completados (30 de 54, mediana 32 %), también en el Anexo 1 del protocolo.

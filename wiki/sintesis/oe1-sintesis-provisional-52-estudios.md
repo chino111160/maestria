@@ -22,7 +22,7 @@ Resumen de lo que dice la hoja `Extracción` tras cerrar la lectura de texto com
 | Simulador | SUMO domina (alrededor de 24 estudios, solo o combinado), seguido de VISSIM (7) y CityFlow (5) |
 | Algoritmo | RL profundo en 16 estudios; visión (YOLO o CNN) en 16; predicción con LSTM, GNN o TCN en 6; gemelo digital en 7 |
 | Línea base | casi siempre tiempo fijo o accionado; pocos comparan contra otro control adaptativo |
-| Mejora reportada | 17 estudios dan un porcentaje: de 15,5 % a 43,9 %, con la mayoría entre 17 % y 30 % |
+| Mejora reportada | 30 estudios dan un porcentaje (mejor caso de cada uno): de 15,5 % a 77 %, con mediana de 32 % |
 | Región | 2 de América Latina: Quito (R0800) y Colombia (R0164); predominan India, China y EE. UU. |
 
 ## Calidad metodológica (Q1–Q8, propuesta de Claude, a revisar)

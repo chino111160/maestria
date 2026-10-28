@@ -1738,7 +1738,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & Regulación en tiempo real con FCD, paradigma cooperativo-competitivo
    & Regulación de tiempo fijo
    & Prototipo de laboratorio
-   & --
+   & 25
    & 5 \\
 \midrule
 4
@@ -1778,7 +1778,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & Sistema FCDATS: regulación semafórica en tiempo real con FCD, de la simulación a un experimento en campo
    & Escenario sin vehículos conectados
    & Mixta
-   & --
+   & 70
    & 4{,}25 \\
 \midrule
 8
@@ -1788,7 +1788,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & Detección de objetos + algoritmo evolutivo para umbrales de conmutación
    & Semáforo de ciclo fijo actual (FCTL)
    & Simulación
-   & --
+   & 57
    & 4 \\
 \midrule
 9
@@ -1798,7 +1798,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & YOLOv3-320 en Raspberry Pi + control semafórico por RL
    & Tiempo fijo y recomendación básica
    & Mixta
-   & --
+   & 50
    & 6{,}75 \\
 \midrule
 10
@@ -1818,7 +1818,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & Recocido cuántico (QUBO)
    & Ciclo fijo
    & Simulación
-   & --
+   & 23{,}65
    & 5{,}5 \\
 \midrule
 12
@@ -1838,7 +1838,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & ETLSA (control para vehículos de emergencia)
    & EVP-STC y WALABI (mecanismos de preemisión)
    & Simulación
-   & --
+   & 67
    & 5 \\
 \midrule
 14
@@ -1908,7 +1908,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & DGMARL + gemelo digital
    & Plan coordinado-accionado de la ciudad
    & Simulación
-   & --
+   & 44{,}27
    & 4{,}5 \\
 \midrule
 21
@@ -1928,7 +1928,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & Control sensible al tráfico CVVR con predicción de llegada de colas por carril y prioridad BRT
    & Control sin V2X (referencia por confirmar)
    & Simulación
-   & --
+   & 50
    & 4{,}5 \\
 \midrule
 23
@@ -2028,7 +2028,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & Gemelo digital + ATSC (DT1 y DT2)
    & Algoritmo adaptativo por densidad
    & Simulación
-   & --
+   & 52
    & 5 \\
 \midrule
 33
@@ -2038,7 +2038,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & DGMARL + gemelo digital
    & Control accionado
    & Simulación
-   & --
+   & 55{,}38
    & 5 \\
 \midrule
 34
@@ -2048,7 +2048,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & RL bajo retardos de comunicación
    & Tiempo fijo, SOTL, Webster
    & Simulación
-   & --
+   & 38{,}2
    & 6 \\
 \midrule
 35
@@ -2088,7 +2088,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & MalLight (control coordinado ante fallas de semáforos)
    & Fixed-Time, MaxPressure, Advanced-PressLight, IDQN
    & Simulación
-   & --
+   & 48{,}6
    & 6 \\
 \midrule
 39
@@ -2108,7 +2108,7 @@ sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la punt
    & YOLOv9 + temporización por longitud de cola
    & Tiempo fijo
    & No reporta
-   & --
+   & 77
    & 3 \\
 \midrule
 41
@@ -2266,8 +2266,9 @@ disponibilidad de código o datos (Q8, 0{,}24).
 (ii)~el aprendizaje por refuerzo aparece en 16 estudios, la visión por computadora en 16 y el gemelo digital en 7
 \cite{oe1_R0003, oe1_R0057, oe1_R0121, oe1_R0042, oe1_R0064, oe1_R0113, oe1_R0141}, pero en ninguno se identificó fusión
 bayesiana de fuentes heterogéneas ni una sombra digital con sincronización unidireccional del sistema físico al virtual;
-(iii)~17 estudios reportan una mejora porcentual, de 15{,}5 a 43{,}9\,\%, casi siempre frente al control de tiempo fijo, de
-modo que superan el umbral del 15\,\% de la pregunta de revisión sin que las cifras sean comparables entre sí;
+(iii)~al menos 30 estudios reportan una mejora porcentual en su mejor caso, de 15{,}5 a 77\,\% (mediana de 32\,\%), casi
+siempre frente al control de tiempo fijo, de modo que todos superan el umbral del 15\,\% de la pregunta de revisión sin que
+las cifras sean comparables entre sí (distintas métricas, escenarios y líneas base);
 (iv)~solo dos estudios son de ciudades latinoamericanas \cite{oe1_R0800, oe1_R0164}; y (v)~pocos publican código o datos.
 Los estudios semilla \cite{perezperalta2025ai, perezvargas2025gapfuzzy} añaden que el aprendizaje por refuerzo y el control
 difuso ya se han evaluado en simulaciones de Cuenca, pero sin visión por computadora ni fusión de fuentes. La brecha de
