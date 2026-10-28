@@ -928,3 +928,6 @@ A pedido del usuario se retiraron a `reciclaje/` (misma ruta, sin borrar; manifi
 
 ## [2026-10-27] ingest | OE1 Act. 1.1: búsqueda PRISMA y primera pasada del cribado
 Búsqueda ejecutada en Scopus, IEEE Xplore y ACM DL (WoS sin acceso), unión y deduplicación en 1 120 registros y primera pasada del cribado de título y resumen (480 Incluir, 253 Duda, 387 Excluir). Detalle y cifras en [bitacora](tesis/bitacora.md); pendientes actualizados en [pendientes](estudio/pendientes.md). Faltan segundo revisor, texto completo y extracción.
+
+## [2026-10-27] ingest | OE1 Act. 1.1: primeros 40 textos completos
+Evaluados en texto completo 40 PDF de acceso abierto (22 incluidos, 18 excluidos) y pre-llenada la hoja Extracción; ver [bitacora](tesis/bitacora.md).

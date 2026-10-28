@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-10-27] OE1 Act. 1.1: primeros 40 textos completos
+
+Se descargaron 40 de los 122 PDF de acceso abierto (los de MDPI y otros editores bloquean la descarga automática; lista en `Busquedas/Descarga_oa_pendientes.md`) y se evaluaron en texto completo con IC4, IC5 y EC1–EC5: **22 incluidos** y 18 excluidos (EC2: 11, EC3: 7). Los 22 se pre-llenaron en la hoja Extracción (sin puntuar la calidad Q1–Q8). Es una lectura asistida (resumen, métodos, resultados y líneas base), no una lectura íntegra: conviene verificarla. Quedan 693 informes por evaluar. Se reparó además un problema de codificación que había dejado mal acentuadas (mojibake) unas 590 notas de la columna I de Cribado.
+
 ## [2026-10-27] OE1 Act. 1.1: búsqueda PRISMA ejecutada y primera pasada del cribado
 
 Se ejecutaron las cadenas v2 (Q1–Q4) en **Scopus** (877 resultados), **IEEE Xplore** (576; exportación con cuenta personal) y **ACM DL** (36; sin exportación Premium, metadatos vía OpenAlex); **Web of Science** no fue posible (la cuenta personal de Clarivate no da acceso a la Core Collection) y queda como limitación. Unión y deduplicación: 1 489 leídos, 369 duplicados, **1 120** únicos, cargados en `tesis/sombra digital/Hoja_extraccion_revision_OE1.xlsx` (hoja Cribado). Prueba de sensibilidad con semillas: Scopus 5/7 (71 %); IEEE y ACM recuperan S01, S02 y S04. Primera pasada del cribado de título y resumen (Claude propone, el usuario revisa; 30 de calibración con reglas acordadas: revisiones → Duda, control adaptativo solo con RL → Incluir): **480 Incluir, 253 Duda, 387 Excluir** (EC2: 317, EC1: 70); pasan a texto completo 733 (`Busquedas/Texto_completo_lista.csv`). Muestra del 20 % para el segundo revisor: 224 registros (archivos en `Busquedas/Muestra_segundo_revisor/`); sin segundo revisor no hay kappa. Se limpió `tesis/sombra digital/` (versiones anteriores del protocolo y auxiliares LaTeX a `reciclaje/`; vigente: `Final/`). Guía de trabajo: `tesis/sombra digital/Guia_cribado_OE1.docx`.
