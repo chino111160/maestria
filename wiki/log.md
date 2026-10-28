@@ -961,3 +961,6 @@ A partir de los 52 estudios incluidos se redactó [marco-comparativo](tesis/marc
 
 ## [2026-10-28] ingest | OE1 cerrado con un solo revisor
 Se cierra OE1 sin segundo revisor ni kappa (limitación declarada en el Anexo 1 del protocolo); el segundo revisor pasa a mejora opcional. Ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-28] ingest | Borrada la pasada simulada del revisor 2
+Se vació Cribado!L (50 registros) y el aviso de Resumen_PRISMA!A41; el kappa de la hoja vuelve a «n < 10». Ver [bitacora](tesis/bitacora.md).
