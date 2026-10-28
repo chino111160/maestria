@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-10-28] Literatura complementaria integrada al protocolo y a la wiki
+
+La búsqueda dirigida (OpenAlex, 14 cadenas) halló 9 trabajos relevantes que las cadenas del OE1 no recuperaron. Por método **no se mezclan con los 52 de PRISMA**: no pasaron por el mismo cribado y varios no cumplirían los criterios (EC1 a EC3). Se integraron como fuente complementaria: Anexo 1 del protocolo (frase en el apartado 4 y nuevo apartado 6 con la Tabla 8, 9 entradas en referencias.bib con claves `comp_<id>`; PDF de 43 págs.), [estado del arte](estado-del-arte.md) y [marco comparativo](marco-comparativo.md). El caso de Perú queda por leer y, si cumple los criterios, podría añadirse como inclusión por otras fuentes.
+
 ## [2026-10-28] OE1 Act. 1.1: cierre con un solo revisor
 
 Decisión del usuario: OE1 se cierra tal como está. El segundo revisor y el kappa **no** vienen del protocolo firmado sino de un plan de trabajo mío (`Protocolo_revision_sistematica_OE1.docx`, buena práctica); PRISMA 2020 solo pide reportar cuántos revisores cribaron y si fueron independientes. Por eso el protocolo (Anexo 1, figura, apartado 4 y observaciones) declara cribado por un solo revisor sin kappa como limitación, y se corrigieron las instrucciones del revisor que decían que PRISMA lo «exige». Los materiales del segundo revisor (`Muestra_segundo_revisor_50.xlsx`, instrucciones y mensaje) quedan por si se consigue más adelante. La pasada simulada por Claude que se había cargado en la columna L de Cribado se **borró** (28-oct) junto con el aviso de Resumen_PRISMA!A41, para que no se cite un kappa no válido; las decisiones de práctica siguen en `Busquedas/Muestra_segundo_revisor/PRACTICA_*`.

@@ -1560,7 +1560,8 @@ completo y no son una muestra aleatoria (predominan los de acceso abierto), por 
 a los estudios evaluados. El cribado fue realizado por un solo revisor, sin un segundo revisor independiente
 que permita calcular la concordancia (kappa de Cohen), lo que se declara como limitación; PRISMA~2020 pide
 reportar el número de revisores, no exige doble revisión. La extracción de datos y la valoración de
-calidad (ítems Q1 a Q8, escala de 0 a 8) se hicieron con lectura asistida y deben verificarse.
+calidad (ítems Q1 a Q8, escala de 0 a 8) se hicieron con lectura asistida y deben verificarse. Una búsqueda dirigida complementaria posterior, fuera del flujo PRISMA, identificó trabajos
+relevantes que las cadenas del OE1 no habían recuperado; se presentan en el apartado~6 y no se cuentan entre los 52 incluidos.
 
 Como insumo previo se realizó en septiembre de 2026 una búsqueda exploratoria y una revisión de los trabajos del
 grupo de investigación. La Tabla~\ref{tab:extraccion} lista los estudios cuya existencia y datos bibliográficos
@@ -2253,5 +2254,53 @@ difuso ya se han evaluado en simulaciones de Cuenca, pero sin visión por comput
 validación en ciudades andinas latinoamericanas con tráfico mixto y red sensorial limitada, que el presente proyecto busca
 cubrir mediante \textit{Cuenca-ITS} y la plataforma SynchroCity, se confirma dentro de los límites ya indicados: lectura de
 105 de los 733 informes y cribado por un solo revisor, sin kappa entre revisores.
+
+\FloatBarrier
+\subsubsection*{6.\enspace Literatura complementaria (fuera del flujo PRISMA)}
+
+% [ACT-2026-10] Búsqueda dirigida del 28-oct-2026 (Busquedas/busqueda_dirigida.py, OpenAlex).
+Para comprobar los vacíos señalados en las observaciones se hizo, el 28 de octubre de 2026, una búsqueda dirigida en
+OpenAlex~\cite{priem2022openalex} (14 cadenas por tema, 12 resultados por cadena, desde 2018). No forma parte del flujo PRISMA
+ni se aplicaron sobre ella todos los criterios de selección: se usa como fuente complementaria para el marco comparativo y
+la discusión, y ninguno de sus trabajos se cuenta entre los 52 incluidos. Identificó trabajos relevantes que las cadenas del
+OE1 no recuperaron (Tabla~\ref{tab:complementaria}); entre ellos, una sombra digital de movilidad urbana
+\cite{comp_umds}, que acota la novedad de este proyecto: no está en cada pieza (detección, seguimiento, fusión), sino en
+combinar cámara propia, fusión de tres fuentes y una sombra digital como banco de pruebas de control en una ciudad
+intermedia andina. El código del criterio de exclusión entre paréntesis indica por qué el trabajo no entraría en los 52.
+
+{\small
+\begin{longtable}{p{3.2cm} p{0.9cm} p{5.6cm} p{4.7cm}}
+\caption{Literatura complementaria identificada con la búsqueda dirigida (fuera de los 52 estudios incluidos).}
+\label{tab:complementaria}\\
+\toprule
+\textbf{Trabajo} & \textbf{Año} & \textbf{Qué aporta} & \textbf{Relación con SynchroCity} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename~\thetable{} --- continuación}\\
+\toprule
+\textbf{Trabajo} & \textbf{Año} & \textbf{Qué aporta} & \textbf{Relación con SynchroCity} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Rodríguez-Gómez et al.~\cite{comp_umds} & 2026 & Sombra digital de movilidad urbana (Málaga) que integra datos heterogéneos en tiempo real e históricos y se conecta a SUMO & Antecedente conceptual más cercano de la sombra digital; no trata control semafórico ni visión (EC2) \\
+\midrule
+Zamora y Ticona~\cite{comp_peru} & 2026 & Aprendizaje por refuerzo profundo para control semafórico adaptativo en Perú & Antecedente regional; texto completo por obtener y evaluar \\
+\midrule
+Bihanda et al.~\cite{comp_rtdetr} & 2024 & Conteo y seguimiento vehicular con RT-DETR y ByteTrack & Referencia para el módulo de visión del OE2; no trata control (EC2) \\
+\midrule
+Zhang et al.~\cite{comp_homog} & 2024 & Homografía 2D para obtener datos de tráfico de cámaras CCTV & Referencia para cuantificar el error de homografía (OE2); preprint sin revisión por pares (EC1) \\
+\midrule
+Klüber et al.~\cite{comp_bayesv2x} & 2019 & Red bayesiana que fusiona V2X y Bluetooth para estimar el estado del tráfico & Apoyo para la fusión bayesiana del OE3; estimación sin control (EC2) \\
+\midrule
+Papapanagiotou et al.~\cite{comp_kalmanfcd} & 2019 & Filtro de Kalman para estimar giros en intersecciones semaforizadas con vehículos flotantes & Apoyo para la fusión del OE3; estimación sin control (EC2) \\
+\midrule
+Xing et al.~\cite{comp_tsefusion} & 2022 & Revisión de estimación del estado del tráfico con fusión de datos multifuente & Contexto del OE3; revisión (EC3) \\
+\midrule
+Kashinath et al.~\cite{comp_fusionrev} & 2021 & Revisión de métodos de fusión de datos para el análisis de flujo con varios sensores & Contexto del OE3; revisión (EC3) \\
+\midrule
+Contreras y Gamess~\cite{comp_vanet} & 2020 & Conteo en tiempo real de vehículos detenidos en un semáforo con redes vehiculares (Venezuela y EE. UU.) & Contexto regional; sin visión ni control (EC2) \\
+\end{longtable}
+}
 
 \end{document}

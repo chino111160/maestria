@@ -74,6 +74,17 @@ SynchroCity se posiciona como la primera plataforma que integra los tres tipos d
 - Fusión simultánea de 3 fuentes (visión+APIs+histórico) validada sobre red real de ciudad intermedia → ningún trabajo previo lo hace.
 - Transferencia sim-to-real de controladores RL sin actualización en tiempo real del estado de red → resuelto por la arquitectura de sombra digital con degradación controlada.
 
+## Literatura complementaria (búsqueda dirigida del 28-oct-2026, fuera de PRISMA)
+
+Trabajos relevantes que las cadenas del OE1 no recuperaron; no se cuentan entre los 52 incluidos. Detalle y análisis en [marco comparativo](marco-comparativo.md) y en el Anexo 1 del protocolo (apartado 6, Tabla 8).
+
+- **UM-DS** (Rodríguez-Gómez et al., IEEE Software 2026): sombra digital de movilidad urbana en Málaga con SUMO; antecedente conceptual más cercano de SynchroCity, sin control semafórico ni visión.
+- **DRL para control semafórico en Perú** (Zamora y Ticona, 2026): antecedente regional; falta leer el texto completo.
+- **RT-DETR con ByteTrack** (IEEE Access 2024): conteo vehicular; referencia para el OE2.
+- **Homografía 2D con CCTV** (arXiv 2024): referencia para el error de homografía (OE2).
+- **Estimación del estado del tráfico con fusión**: red bayesiana V2X y Bluetooth (2019), Kalman con vehículos flotantes (2019) y dos revisiones (2021 y 2022); apoyo para el OE3.
+- **Conteo con redes vehiculares** (Contreras y Gamess, Venezuela, 2020): contexto regional.
+
 ## Conexión con módulos
 
 Ver [protocolo.md](protocolo.md) para metodología completa y las páginas de módulo enlazadas ahí.
