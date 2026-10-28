@@ -937,3 +937,6 @@ Reubicados 58 PDF descargados en `Referencias_PDF/texto_completo/` (27 impresion
 
 ## [2026-10-27] sintesis | OE1: síntesis provisional de los 52 estudios
 Se cerró la lectura de texto completo (105 de 733, limitación declarada en el diagrama PRISMA) y se guardó la síntesis provisional como [oe1-sintesis-provisional-52-estudios](sintesis/oe1-sintesis-provisional-52-estudios.md): brechas (sin fusión bayesiana, poca validación en campo, 2 casos latinoamericanos).
+
+## [2026-10-27] ingest | OE1: calidad Q1–Q8 de los 52 estudios
+Puntuada la calidad de los 52 incluidos (media 4,97 de 8; Q8 la más baja) en la hoja Extracción y en `Busquedas/Calidad_propuesta.csv`; resumen en [oe1-sintesis-provisional-52-estudios](sintesis/oe1-sintesis-provisional-52-estudios.md).

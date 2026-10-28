@@ -25,6 +25,23 @@ Resumen de lo que dice la hoja `Extracción` tras cerrar la lectura de texto com
 | Mejora reportada | 17 estudios dan un porcentaje: de 15,5 % a 43,9 %, con la mayoría entre 17 % y 30 % |
 | Región | 2 de América Latina: Quito (R0800) y Colombia (R0164); predominan India, China y EE. UU. |
 
+## Calidad metodológica (Q1–Q8, propuesta de Claude, a revisar)
+
+Media de 4,97 sobre 8 (62 %), mediana 5,0, rango de 2,5 a 7,0. Por ítem (máximo 1):
+
+| Ítem | Media | Lectura |
+|---|---|---|
+| Q1 objetivos claros | 0,99 | casi todos |
+| Q4 línea base explícita | 0,77 | buena, aunque casi siempre es tiempo fijo |
+| Q3 datos descritos | 0,73 | aceptable |
+| Q2 método reproducible | 0,70 | aceptable |
+| Q7 limitaciones | 0,53 | solo la mitad las declara con claridad |
+| Q6 métricas con variabilidad | 0,52 | pocos reportan desviación o réplicas |
+| Q5 validación | 0,49 | refleja el predominio de la simulación |
+| Q8 código o datos | 0,24 | es lo más débil: casi nadie publica código |
+
+Los de mayor puntaje (6 o más): R0164, R0165, R0252, R0468, R0560, R0580, R0595, R0604, R0848, R0857, R0865 y R0981. Los de menor (3,5 o menos): R0156, R0225, R0226, R0249, R0399, R0422 y R0688. Que casi nadie comparta código ni reporte variabilidad refuerza el aporte de OE4 y OE5 (repositorio reproducible, ≥30 réplicas, Wilcoxon).
+
 ## Brechas que se desprenden
 
 1. **Ningún estudio usa fusión bayesiana** de datos heterogéneos para el control semafórico. Es el núcleo de OE3 de la tesis y queda sin antecedente directo.
