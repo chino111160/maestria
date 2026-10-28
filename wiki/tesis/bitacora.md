@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-10-27] OE1 Act. 1.1: búsqueda PRISMA ejecutada y primera pasada del cribado
+
+Se ejecutaron las cadenas v2 (Q1–Q4) en **Scopus** (877 resultados), **IEEE Xplore** (576; exportación con cuenta personal) y **ACM DL** (36; sin exportación Premium, metadatos vía OpenAlex); **Web of Science** no fue posible (la cuenta personal de Clarivate no da acceso a la Core Collection) y queda como limitación. Unión y deduplicación: 1 489 leídos, 369 duplicados, **1 120** únicos, cargados en `tesis/sombra digital/Hoja_extraccion_revision_OE1.xlsx` (hoja Cribado). Prueba de sensibilidad con semillas: Scopus 5/7 (71 %); IEEE y ACM recuperan S01, S02 y S04. Primera pasada del cribado de título y resumen (Claude propone, el usuario revisa; 30 de calibración con reglas acordadas: revisiones → Duda, control adaptativo solo con RL → Incluir): **480 Incluir, 253 Duda, 387 Excluir** (EC2: 317, EC1: 70); pasan a texto completo 733 (`Busquedas/Texto_completo_lista.csv`). Muestra del 20 % para el segundo revisor: 224 registros (archivos en `Busquedas/Muestra_segundo_revisor/`); sin segundo revisor no hay kappa. Se limpió `tesis/sombra digital/` (versiones anteriores del protocolo y auxiliares LaTeX a `reciclaje/`; vigente: `Final/`). Guía de trabajo: `tesis/sombra digital/Guia_cribado_OE1.docx`.
+
 ## [2026-09-22] `formato-corregido.pdf` recompilado — se instaló MiKTeX
 
 El usuario pidió cerrar y recompilar `protocolo-v4/formato-corregido.pdf` (pendiente desde el 19-sep). La máquina no tenía ninguna distribución LaTeX instalada; se instaló MiKTeX vía `winget` y se recompiló con `pdflatex` → `bibtex` → `pdflatex` ×2: 26 págs., bibtex sin advertencias (34 entradas), sin referencias sin resolver ni avisos de "rerun" pendiente. El archivo ya incluye la nota GGG-26 sobre el OE1 que se había añadido a `cuerpo.tex` el 19-sep. `formato-corregido.pdf` y `formato-MCIE.pdf` quedan ahora sincronizados con el mismo `cuerpo.tex`. Detalle en [[correcciones-protocolo]] (seguimiento 22-sep); cerrado en [[../estudio/pendientes]].

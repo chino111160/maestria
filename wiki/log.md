@@ -925,3 +925,6 @@ Se guardó el repaso guiado por capítulos de la Práctica 4 como [[guia-repaso-
 
 ## [2026-10-27] lint | Depuración de tesis/sombra digital
 A pedido del usuario se retiraron a `reciclaje/` (misma ruta, sin borrar; manifiesto actualizado) 49 archivos de compilación LaTeX, las versiones anteriores del protocolo de la raíz y las carpetas `MCIE_Efrain_v7_logo/`, `Nueva carpeta/` y `protocolo-v4/`. Se actualizaron las rutas en [CLAUDE.md](../CLAUDE.md), [protocolo](tesis/protocolo.md), [cronograma](tesis/cronograma.md), [estado-del-arte](tesis/estado-del-arte.md) y [correcciones-protocolo](tesis/correcciones-protocolo.md); la fuente vigente del protocolo es `Final/`. Los informes de M5 que viven en `sombra digital/` se dejaron en su sitio (no hay copia idéntica en M5).
+
+## [2026-10-27] ingest | OE1 Act. 1.1: búsqueda PRISMA y primera pasada del cribado
+Búsqueda ejecutada en Scopus, IEEE Xplore y ACM DL (WoS sin acceso), unión y deduplicación en 1 120 registros y primera pasada del cribado de título y resumen (480 Incluir, 253 Duda, 387 Excluir). Detalle y cifras en [bitacora](tesis/bitacora.md); pendientes actualizados en [pendientes](estudio/pendientes.md). Faltan segundo revisor, texto completo y extracción.
