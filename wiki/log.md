@@ -949,3 +949,6 @@ Se cargó en Cribado!L la pasada de práctica de Claude sobre los 50 registros d
 
 ## [2026-10-27] ingest | OE1: diagrama PRISMA y tabla de los 52 en el Anexo 1 del protocolo
 Actualizado el Anexo 1 de `tesis/sombra digital/Final/` (figura con cifras reales, conteo por base, tabla de 52 incluidos con calidad, observaciones; 52 entradas nuevas en referencias.bib). PDF de 42 págs. sin errores. Ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-27] ingest | OE1: Web of Science como desvío declarado y OpenAlex citado en el protocolo
+Se actualizaron el cuerpo (Trabajos Previos y Fase 1) y el Anexo 1 de `tesis/sombra digital/Final/`; se añadió Priem et al. (2022) a referencias.bib. Ver [bitacora](tesis/bitacora.md).

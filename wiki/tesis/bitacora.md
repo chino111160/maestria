@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-10-27] OE1 Act. 1.1: Web of Science como desvío declarado y OpenAlex citado
+
+PRISMA 2020 no exige una base concreta: pide declarar fuentes, fecha y estrategia, y reportar desvíos del protocolo. Se dejó Web of Science como **desvío declarado** (se previó, no se pudo consultar por falta de acceso a la Core Collection) en el cuerpo (Fase 1) y en el Anexo 1, sin quitarla de los objetivos. También se citó OpenAlex (Priem et al., 2022) en el Anexo 1 por tres usos: metadatos de ACM DL por DOI, prueba de las cadenas de búsqueda y versiones de acceso abierto. En Trabajos Previos, «el OE1 confirmará esta brecha» pasó a respaldarse con los 52 incluidos. PDF de 42 págs. sin errores.
+
 ## [2026-10-27] OE1 Act. 1.1: diagrama PRISMA y tabla de los 52 en el Anexo 1 del protocolo
 
 En `tesis/sombra digital/Final/MCIE_Efrain_Alvarado_Final_4_corregido.tex` se sustituyó la plantilla del Anexo 1: diagrama PRISMA con las cifras reales (Fig. 5), conteo por base (Tabla 5), párrafo de estado con las limitaciones (WoS sin acceso, 105 de 733 evaluados, un solo revisor, kappa pendiente), la tabla de los 52 incluidos con método, línea base, validación, mejora y calidad Q (Tabla 7, apartado 5) y las observaciones de la revisión. Los 52 se añadieron a `referencias.bib` (claves `oe1_R<ID>`). El PDF compila sin errores ni referencias sin resolver y pasa de 31 a 42 págs. No se ejecutó de nuevo `aplicar_correcciones.py` (borraría el anexo; aviso en el LEEME de `Final/`). El kappa provisional (revisor simulado) **no** se incluyó en el protocolo.
