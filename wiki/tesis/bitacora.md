@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-10-27] OE1 Act. 1.1: diagrama PRISMA y tabla de los 52 en el Anexo 1 del protocolo
+
+En `tesis/sombra digital/Final/MCIE_Efrain_Alvarado_Final_4_corregido.tex` se sustituyó la plantilla del Anexo 1: diagrama PRISMA con las cifras reales (Fig. 5), conteo por base (Tabla 5), párrafo de estado con las limitaciones (WoS sin acceso, 105 de 733 evaluados, un solo revisor, kappa pendiente), la tabla de los 52 incluidos con método, línea base, validación, mejora y calidad Q (Tabla 7, apartado 5) y las observaciones de la revisión. Los 52 se añadieron a `referencias.bib` (claves `oe1_R<ID>`). El PDF compila sin errores ni referencias sin resolver y pasa de 31 a 42 págs. No se ejecutó de nuevo `aplicar_correcciones.py` (borraría el anexo; aviso en el LEEME de `Final/`). El kappa provisional (revisor simulado) **no** se incluyó en el protocolo.
+
 ## [2026-10-27] OE1 Act. 1.1: cierre de la lectura de texto completo
 
 Decisión del usuario: la lectura de texto completo se cierra con los informes obtenidos (**105 de 733 evaluados, 52 incluidos**). Los 628 restantes se declaran en el diagrama PRISMA como «informes no evaluados (texto completo no obtenido)» y como limitación: no son una muestra aleatoria (predominan los de acceso abierto). Esto cumple lo exigido por el protocolo para la Act. 1.1, que no fija un mínimo de estudios. Con los 52 se redactó una [síntesis provisional](../sintesis/oe1-sintesis-provisional-52-estudios.md): ningún estudio usa fusión bayesiana, solo 2 validan en campo y solo 2 son de América Latina. Se puntuó la calidad Q1–Q8 de los 52 (propuesta de Claude, a revisar): media 4,97 de 8, lo más débil es Q8 (código o datos, 0,24). Pendientes de OE1: kappa del segundo revisor y pasar el diagrama y las tablas al anexo del protocolo.

@@ -2,6 +2,8 @@
 
 > **Nota (2026-10-27):** `protocolo-v4/` (de donde se tomó `cuerpo.tex`) y las versiones anteriores del protocolo ya no están en `tesis/sombra digital/`: se retiraron a `reciclaje/tesis/sombra digital/`. Lo necesario para regenerar este `.tex` está en `_reconstruccion/`.
 
+> **Nota (2026-10-27):** el Anexo 1 se actualizó a mano con los resultados reales de la revisión del OE1: diagrama PRISMA con cifras (Fig. 5), tabla de registros por base (Tabla 5), estado de la ejecución, tabla de los 52 estudios incluidos (Tabla 7, apartado 5) y observaciones; sus 52 entradas están al final de `referencias.bib` (claves `oe1_R<ID>`). El PDF pasó a 42 págs. **No volver a ejecutar `_reconstruccion/aplicar_correcciones.py`**: regenera el `.tex` desde la base y borraría ese anexo. Fuente de los datos: `../Hoja_extraccion_revision_OE1.xlsx`.
+
 Generado el 2026-09-19. Entregables: **`MCIE_Efrain_Alvarado_Final_4_corregido.tex`** y **`.pdf`** (31 págs., compila sin errores ni referencias sin resolver).
 
 ## De dónde sale

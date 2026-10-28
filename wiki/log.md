@@ -946,3 +946,6 @@ Se creó `Muestra_segundo_revisor_50.xlsx` (los 50 primeros de la muestra de 224
 
 ## [2026-10-27] ingest | OE1: kappa provisional (revisor 2 simulado por Claude)
 Se cargó en Cribado!L la pasada de práctica de Claude sobre los 50 registros de la muestra: kappa 0,85 (concordancia 0,94, 3 discrepancias). Es **provisional y no independiente**; se reemplaza con el revisor humano. Ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-27] ingest | OE1: diagrama PRISMA y tabla de los 52 en el Anexo 1 del protocolo
+Actualizado el Anexo 1 de `tesis/sombra digital/Final/` (figura con cifras reales, conteo por base, tabla de 52 incluidos con calidad, observaciones; 52 entradas nuevas en referencias.bib). PDF de 42 págs. sin errores. Ver [bitacora](tesis/bitacora.md).

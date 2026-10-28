@@ -566,9 +566,9 @@ del presente proyecto.
   \node[box, fill=cyan!25]   (cam)   {Cámaras IP\\(Jetson Orin)};
   \node[box, fill=cyan!20,   right=1.0cm of cam]  (yolo)  {YOLOv8 +\\ByteTrack};
   \node[box, fill=yellow!20, below=0.8cm of cam]  (apis)  {OpenStreetMap\\(red vial)};
-  \node[box, fill=yellow!15, below=0.8cm of yolo] (hist)  {Históricos\\EMOV-EP};
   \node[box, fill=purple!15, right=1.0cm of yolo] (fusion){Fusión\\Bayesiana};
   \node[box, fill=orange!25, right=1.0cm of fusion](sumo) {SynchroCity\\(5 nodos)};
+  \node[box, fill=yellow!15, below=0.8cm of sumo] (hist)  {Históricos\\EMOV-EP};
   \node[box, fill=green!20,  right=1.0cm of sumo] (ctrl)  {Evaluación\\CSA};
   \node[box, fill=gray!15,   below=0.8cm of ctrl, dashed, draw=gray]
                              (sem)   {Semáforo real\\(futuro GD)};
@@ -576,7 +576,7 @@ del presente proyecto.
   \draw[arr] (cam)    -- (yolo);
   \draw[arr] (yolo)   -- (fusion);
   \draw[arr] (apis)   -| ([xshift=-5pt]fusion.south);
-  \draw[arr] (hist)   -| ([xshift= 5pt]fusion.south);
+  \draw[arr] (hist.south) -- +(0,-0.3) -| ([xshift=5pt]fusion.south);
   \draw[arr] (fusion) -- (sumo);
   \draw[arr] (sumo)   -- (ctrl);
   \draw[darr] (ctrl)  -- (sem)
@@ -1322,6 +1322,13 @@ Declaro que el tema de la tesis propuesto es de autoría original y no ha
 sido publicado ni realizado antes.
 \vspace{3cm}
 
+\IfFileExists{imagenes/firma.png}{%
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.3\linewidth]{imagenes/firma.png}
+    \vspace{-2cm}
+\end{figure}}{}
+
 \begin{center}
     \underline{\hspace{7cm}} \\[0.3cm]
     \textbf{Efrain Adolfo Alvarado Plasencia} \\
@@ -1453,93 +1460,99 @@ Sistemas de transporte inteligente & Intelligent transport systems & ITS \\
 
 \subsubsection*{3.\enspace Diagrama de flujo PRISMA~2020}
 
-% [ACT-2026-09] El diagrama se conserva como plantilla. Las cifras de la versión previa
-%   (100 registros, 12 duplicados, 43 excluidos, 45 elegibles, 15 incluidos) no
-%   correspondían a una búsqueda ejecutada y verificable; se sustituyen por campos
-%   a completar con el conteo real de la búsqueda formal del OE1.
+% [ACT-2026-10] Diagrama y conteos con los datos reales de la búsqueda ejecutada el 27-oct-2026
+%   (Hoja_extraccion_revision_OE1.xlsx). Sustituye a la plantilla con campos «\ldots».
 \begin{figure}[h]
 \centering
 \begin{tikzpicture}[
   box/.style={rectangle, draw, rounded corners=3pt,
-              minimum width=5.5cm, minimum height=1.1cm,
+              minimum width=5.8cm, minimum height=1.1cm,
               align=center, font=\small, inner sep=6pt, fill=blue!5},
   exc/.style={rectangle, draw, rounded corners=3pt,
-              minimum width=4.2cm, minimum height=1.0cm,
+              minimum width=4.6cm, minimum height=1.0cm,
               align=center, font=\scriptsize, inner sep=5pt, fill=red!8},
+  pen/.style={dashed, fill=gray!10},
   arr/.style={-{Stealth}, thick},
   lbl/.style={font=\footnotesize\bfseries, fill=blue!15, rounded corners=2pt,
               inner sep=3pt}
 ]
   % Fase 1 – Identificación
-  \node[lbl] (h1) at (0, 0)  {IDENTIFICACIÓN};
-  \node[box] (b1) at (0,-1.1) {Registros identificados en\\bases de datos: $n = \ldots$};
-  \node[exc] (e1) at (6,-1.1) {Duplicados eliminados\\$n = \ldots$};
+  \node[lbl] (h1) at (-4.3, 0)  {IDENTIFICACIÓN};
+  \node[box] (b1) at (0,-1.5) {Registros identificados\\en bases de datos: $n = 1\,489$\\
+     \scriptsize Scopus 877 $\cdot$ IEEE Xplore 576 $\cdot$ ACM DL 36\\ Web of Science 0 (sin acceso)};
+  \node[exc] (e1) at (6.3,-1.5) {Duplicados eliminados\\$n = 369$};
   \draw[arr] (b1.east) -- (e1.west);
 
   % Fase 2 – Cribado
-  \node[lbl] (h2) at (0,-2.6) {CRIBADO};
-  \node[box] (b2) at (0,-3.7) {Registros cribados\\(título y resumen): $n = \ldots$};
-  \node[exc] (e2) at (6,-3.7) {Excluidos:\\fuera del período: $n=\ldots$\\fuera de alcance: $n=\ldots$};
+  \node[lbl] (h2) at (-4.3,-3.1) {CRIBADO};
+  \node[box] (b2) at (0,-4.2) {Registros cribados\\(título y resumen): $n = 1\,120$};
+  \node[exc] (e2) at (6.3,-4.2) {Excluidos: $n=387$\\no trata control semafórico urbano: $n=317$\\sin revisión por pares o tipo no válido: $n=70$};
   \draw[arr] (b1.south) -- (b2.north);
   \draw[arr] (b2.east)  -- (e2.west);
 
   % Fase 3 – Elegibilidad
-  \node[lbl] (h3) at (0,-5.2) {ELEGIBILIDAD};
-  \node[box] (b3) at (0,-6.3) {Informes recuperados\\texto completo: $n = \ldots$};
-  \node[exc] (e3) at (6,-6.3) {Excluidos (texto completo):\\sin métricas cuantitativas: $n=\ldots$\\sin validación en intersección: $n=\ldots$\\datos no públicos: $n=\ldots$};
+  \node[lbl] (h3) at (-4.3,-5.7) {ELEGIBILIDAD};
+  \node[box] (b3) at (0,-6.8) {Informes buscados\\para recuperación: $n = 733$\\{\scriptsize (480 incluir, 253 duda)}};
+  \node[exc] (e3) at (6.3,-6.8) {Informes no evaluados:\\$n=628$\\{\scriptsize (texto completo no obtenido)}};
   \draw[arr] (b2.south) -- (b3.north);
   \draw[arr] (b3.east)  -- (e3.west);
+  \node[box] (b3b) at (0,-8.7) {Informes evaluados\\(texto completo): $n = 105$};
+  \node[exc] (e3b) at (6.3,-8.7) {Excluidos (texto completo): $n=53$\\EC2 $n=26$ $\cdot$ EC3 $n=27$\\EC1, EC4 y EC5: $n=0$};
+  \draw[arr] (b3.south) -- (b3b.north);
+  \draw[arr] (b3b.east) -- (e3b.west);
 
   % Fase 4 – Inclusión
-  \node[lbl] (h4) at (0,-8.0) {INCLUSIÓN};
-  \node[box, fill=green!8] (b4) at (0,-9.1)
-        {Estudios incluidos en la revisión\\$n = \ldots$};
-  \draw[arr] (b3.south) -- (b4.north);
+  \node[lbl] (h4) at (-4.3,-10.2) {INCLUSIÓN};
+  \node[box] (b4) at (0,-11.3) {Estudios incluidos en la revisión\\$n = 52$};
+  \draw[arr] (b3b.south) -- (b4.north);
 \end{tikzpicture}
-\caption{Diagrama de flujo PRISMA~2020 del proceso de selección (plantilla).
-         Los valores se completarán con el conteo real de la búsqueda formal
-         del OE1, prevista en el primer semestre (Act.~1.1); no se presentan
-         cifras preliminares.}
+\caption{Diagrama de flujo PRISMA~2020 del proceso de selección (OE1, Act.~1.1; búsqueda del 27 de octubre de 2026).
+         Fuentes: Scopus, IEEE~Xplore y ACM~DL, 2018--2026; Web of Science no se pudo consultar. Las exclusiones en título
+         y resumen son de un revisor; la concordancia con un segundo revisor (kappa) está pendiente. La lectura de texto
+         completo se cerró con los informes obtenidos (105 de 733); los no evaluados no son una muestra aleatoria
+         (limitación).}
 \label{fig:prisma}
 \end{figure}
 
-\begin{longtable}{lc}
-\caption{Artículos encontrados por base de datos (a completar con la búsqueda
-formal del OE1).}
-\label{tab:seleccion_inicial}\\
+\begin{table}[h]
+\centering
+\caption{Registros identificados por base de datos (búsqueda del 27 de octubre de 2026, años 2018--2026).}
+\label{tab:seleccion_inicial}
+\begin{tabular}{lc}
 \toprule
-\textbf{Base de datos} & \textbf{Cantidad de artículos} \\
+\textbf{Base de datos} & \textbf{Cantidad de registros} \\
 \midrule
-\endfirsthead
-\multicolumn{2}{c}{\tablename~\thetable{} --- continuación}\\
-\toprule
-\textbf{Base de datos} & \textbf{Cantidad de artículos} \\
+IEEE Xplore         & 576 \\
+Scopus              & 877 \\
+ACM Digital Library & 36 \\
+Web of Science      & 0 (sin acceso a la \emph{Core Collection}) \\
 \midrule
-\endhead
+\textbf{Total identificado} & \textbf{1\,489} \\
+Duplicados eliminados & 369 \\
+Registros cribados (título y resumen) & 1\,120 \\
 \bottomrule
-\endfoot
-IEEE Xplore         & \ldots \\
-Scopus              & \ldots \\
-ACM Digital Library & \ldots \\
-Web of Science      & \ldots \\
-\midrule
-\textbf{Total}      & \ldots \\
-\end{longtable}
+\end{tabular}
+\end{table}
 
 \subsubsection*{4.\enspace Estado de la ejecución y estudios semilla verificados}
 
-% [ACT-2026-09] Sustituye la sección "Ejecución de la revisión" de la versión previa
-%   (criterios de exclusión con cifras, muestra de excluidos y extracción de 15
-%   estudios), cuyas referencias no pudieron verificarse.
-\paragraph{Estado.} La búsqueda formal en las cuatro bases de datos, el cribado
-y la extracción de datos se ejecutarán durante el primer semestre (Act.~1.1).
-Como insumo se realizó en septiembre de 2026 una búsqueda exploratoria y una
-revisión de los trabajos del grupo de investigación. La
-Tabla~\ref{tab:extraccion} lista los estudios cuya existencia y datos
-bibliográficos fueron verificados (DOI comprobado en Crossref o documento
-revisado). Estos estudios constituyen la \emph{semilla} de la revisión: no son
-el conjunto final de inclusión, y las cifras que reportan son las de sus
-autores, no mediciones propias.
+% [ACT-2026-10] Estado actualizado con la búsqueda ejecutada el 27-oct-2026.
+\paragraph{Estado.} La búsqueda formal se ejecutó el 27 de octubre de 2026 en Scopus, IEEE~Xplore y ACM~DL
+(2018--2026); Web~of~Science no pudo consultarse por falta de acceso a la \emph{Core Collection}, lo que se declara
+como limitación (Tabla~\ref{tab:seleccion_inicial}). Tras eliminar 369 duplicados se cribaron 1\,120 registros por
+título y resumen (387 excluidos) y 733 informes pasaron a texto completo. La lectura de texto completo se cerró
+el 27 de octubre de 2026 con los informes obtenidos: se evaluaron 105, de los cuales 52 cumplen los criterios de
+inclusión (Fig.~\ref{fig:prisma}). Los 628 informes restantes no se evaluaron por no haberse obtenido el texto
+completo y no son una muestra aleatoria (predominan los de acceso abierto), por lo que las conclusiones se limitan
+a los estudios evaluados. El cribado fue realizado por un revisor; la concordancia con un segundo revisor
+independiente (kappa de Cohen, muestra de 50 registros) está pendiente. La extracción de datos y la valoración de
+calidad (ítems Q1 a Q8, escala de 0 a 8) se hicieron con lectura asistida y deben verificarse.
+
+Como insumo previo se realizó en septiembre de 2026 una búsqueda exploratoria y una revisión de los trabajos del
+grupo de investigación. La Tabla~\ref{tab:extraccion} lista los estudios cuya existencia y datos bibliográficos
+fueron verificados (DOI comprobado en Crossref o documento revisado). Estos estudios constituyen la \emph{semilla}
+de la revisión: no son el conjunto final de inclusión, y las cifras que reportan son las de sus autores, no
+mediciones propias.
 
 \begin{landscape}
 \begin{longtable}{p{0.4cm} p{2.7cm} p{0.7cm} p{4.6cm} p{5.6cm} p{5.0cm}}
@@ -1657,19 +1670,574 @@ autores, no mediciones propias.
 \end{landscape}
 
 \FloatBarrier
-\paragraph{Observaciones preliminares (a confirmar con el OE1).}
+\subsubsection*{5.\enspace Estudios incluidos}
 
-Los estudios semilla sugieren que: (i)~el control por aprendizaje por refuerzo
-y el control difuso ya se han evaluado en simulaciones de Cuenca
-\cite{perezperalta2025ai, perezvargas2025gapfuzzy}, pero sin datos de visión
-por computadora ni fusión de fuentes; (ii)~los gemelos digitales con video de
-cámaras existen \cite{pradhananga2025ditat}, aunque no se reportan sobre una
-ciudad latinoamericana; (iii)~las capas de tráfico de servicios externos se
-han usado como alternativa de bajo costo a redes de sensores
-\cite{mishra2018google, garciaramirez2020google}; y (iv)~los modelos
-espacio-temporales sobre grafos \cite{yu2018stgcn, li2018dcrnn} permiten
-extender la cobertura a nodos sin sensor. La brecha de validación en ciudades
-andinas latinoamericanas con tráfico mixto y red sensorial limitada, que el
-presente proyecto busca cubrir mediante \textit{Cuenca-ITS} y la plataforma
-SynchroCity, deberá confirmarse con la revisión sistemática completa.
+% [ACT-2026-10] Tabla con los 52 estudios incluidos (Hoja_extraccion_revision_OE1.xlsx, hoja Extracción).
+La Tabla~\ref{tab:incluidos} lista los 52 estudios incluidos, ordenados por año. La mejora es el porcentaje que reportan
+los autores (cada estudio usa su propia métrica, escenario y línea base, por lo que las cifras no son comparables entre
+sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la puntuación de calidad de 0 a 8 (Q1 a Q8, cada
+ítem vale 0, 0{,}5 o 1), propuesta con lectura asistida y pendiente de verificación.
+
+\begin{landscape}
+{\footnotesize
+\begin{longtable}{p{0.5cm} p{3.2cm} p{0.8cm} p{1.9cm} p{5.6cm} p{3.2cm} p{2.6cm} p{1.0cm} p{0.8cm}}
+\caption{Estudios incluidos en la revisión sistemática (OE1, texto completo evaluado al 27-oct-2026).}
+\label{tab:incluidos}\\
+\toprule
+\textbf{N.} & \textbf{Estudio} & \textbf{Año} & \textbf{País} & \textbf{Método} & \textbf{Línea base}
+ & \textbf{Validación} & \textbf{Mejora (\%)} & \textbf{$Q$} \\
+\midrule
+\endfirsthead
+\multicolumn{9}{c}{\tablename~\thetable{} --- continuación}\\
+\toprule
+\textbf{N.} & \textbf{Estudio} & \textbf{Año} & \textbf{País} & \textbf{Método} & \textbf{Línea base}
+ & \textbf{Validación} & \textbf{Mejora (\%)} & \textbf{$Q$} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1
+   & Rithesh et al.~\cite{oe1_R0688}
+   & 2018
+   & --
+   & Árbol de decisión con conteo por imagen
+   & --
+   & No reporta
+   & --
+   & 2{,}5 \\
+\midrule
+2
+   & Labib et al.~\cite{oe1_R0650}
+   & 2019
+   & Bangladés
+   & Visión + minería de datos + criterio experto, tiempos variables simulados
+   & Tiempo fijo único
+   & Simulación con datos de video
+   & 40
+   & 5 \\
+\midrule
+3
+   & Astarita et al.~\cite{oe1_R0653}
+   & 2019
+   & Italia
+   & Regulación en tiempo real con FCD, paradigma cooperativo-competitivo
+   & Regulación de tiempo fijo
+   & Prototipo de laboratorio
+   & --
+   & 5 \\
+\midrule
+4
+   & Muthupalaniappan et al.~\cite{oe1_R0681}
+   & 2019
+   & India
+   & Control dinámico con datos de Google Maps y cámaras
+   & Tiempo fijo
+   & Simulación
+   & --
+   & 4{,}5 \\
+\midrule
+5
+   & Zheng et al.~\cite{oe1_R0857}
+   & 2019
+   & China / EE. UU.
+   & FRAP (competencia de fases con RL)
+   & Tiempo fijo, SOTL y métodos de RL (DQN)
+   & Simulación
+   & --
+   & 6{,}5 \\
+\midrule
+6
+   & Wei et al.~\cite{oe1_R0865}
+   & 2019
+   & China y EE. UU.
+   & PressLight: RL (DQN) con estado y recompensa derivados de Max Pressure
+   & FixedTime, GreenWave, MaxPressure y otros
+   & Simulación con datos reales y sintéticos
+   & --
+   & 6{,}5 \\
+\midrule
+7
+   & Ng y Kwok~\cite{oe1_R0679}
+   & 2020
+   & China
+   & Detección de objetos + algoritmo evolutivo para umbrales de conmutación
+   & Semáforo de ciclo fijo actual (FCTL)
+   & Simulación
+   & --
+   & 4 \\
+\midrule
+8
+   & Hurtado-Gómez et al.~\cite{oe1_R0164}
+   & 2021
+   & Colombia
+   & YOLOv3-320 en Raspberry Pi + control semafórico por RL
+   & Tiempo fijo y recomendación básica
+   & Mixta
+   & --
+   & 6{,}75 \\
+\midrule
+9
+   & Raeis y Leon-Garcia~\cite{oe1_R0238}
+   & 2021
+   & --
+   & DRL con equidad
+   & Max-Pressure, tiempo fijo
+   & Simulación
+   & --
+   & 5 \\
+\midrule
+10
+   & Singh et al.~\cite{oe1_R0378}
+   & 2021
+   & Taiwán
+   & Recocido cuántico (QUBO)
+   & Ciclo fijo
+   & Simulación
+   & --
+   & 5{,}5 \\
+\midrule
+11
+   & Putra et al.~\cite{oe1_R0399}
+   & 2021
+   & --
+   & YOLOv3 + Jetson Nano
+   & --
+   & No reporta
+   & --
+   & 3 \\
+\midrule
+12
+   & Dave y Panchal~\cite{oe1_R0471}
+   & 2021
+   & --
+   & ETLSA (control para vehículos de emergencia)
+   & EVP-STC y WALABI (mecanismos de preemisión)
+   & Simulación
+   & --
+   & 5 \\
+\midrule
+13
+   & Sharma et al.~\cite{oe1_R0629}
+   & 2021
+   & India
+   & YOLO + temporización adaptativa
+   & Tiempo fijo
+   & Campo
+   & 40
+   & 4 \\
+\midrule
+14
+   & Ali et al.~\cite{oe1_R0912}
+   & 2021
+   & --
+   & Lógica difusa con Webster modificado
+   & Webster, Webster modificado, lógica difusa
+   & Simulación
+   & --
+   & 5 \\
+\midrule
+15
+   & Zhang et al.~\cite{oe1_R0981}
+   & 2021
+   & --
+   & CIL-DDQN (RL independiente débilmente cooperativo)
+   & Otros métodos de control
+   & No reporta
+   & --
+   & 6{,}5 \\
+\midrule
+16
+   & Singh et al.~\cite{oe1_R0226}
+   & 2022
+   & India
+   & CCCITS: fases semafóricas con algoritmos de inspiración natural (PSO, GA, ACO) y retroalimentación colectiva
+   & Algoritmo convencional (Dijkstra)
+   & Simulación
+   & --
+   & 2{,}5 \\
+\midrule
+17
+   & Yoshioka et al.~\cite{oe1_R0249}
+   & 2022
+   & Japón
+   & Cálculo de parámetros de control MODERATO con razón de carga a partir de datos de sondas
+   & Razón de carga medida con detectores
+   & Datos reales (comparación con detectores)
+   & --
+   & 3{,}5 \\
+\midrule
+18
+   & Prathap et al.~\cite{oe1_R0422}
+   & 2022
+   & --
+   & YOLOv4 + temporización por densidad
+   & Otros YOLO y sistemas de predicción
+   & Simulación
+   & --
+   & 3{,}5 \\
+\midrule
+19
+   & Kumarasamy et al.~\cite{oe1_R0121}
+   & 2023
+   & EE. UU.
+   & DGMARL + gemelo digital
+   & Plan coordinado-accionado de la ciudad
+   & Simulación
+   & --
+   & 4{,}5 \\
+\midrule
+20
+   & Zhang et al.~\cite{oe1_R0141}
+   & 2023
+   & China
+   & Gemelo digital + TCN con atención para predecir tráfico y fijar fases
+   & Tiempo fijo y Webster
+   & Simulación con datos reales
+   & 27{,}1
+   & 5 \\
+\midrule
+21
+   & Park et al.~\cite{oe1_R0202}
+   & 2023
+   & Corea del Sur
+   & Control sensible al tráfico CVVR con predicción de llegada de colas por carril y prioridad BRT
+   & Control sin V2X (referencia por confirmar)
+   & Simulación
+   & --
+   & 4{,}5 \\
+\midrule
+22
+   & Zhang et al.~\cite{oe1_R0224}
+   & 2023
+   & China
+   & CTAS: predicción de cola y distancia + algoritmo genético con horizonte rodante (prioridad de buses C-V2X)
+   & L-TSP, PACT y CTA
+   & Simulación con datos medidos
+   & 43{,}9
+   & 4{,}5 \\
+\midrule
+23
+   & Oh y Kim~\cite{oe1_R0225}
+   & 2023
+   & Corea del Sur
+   & Red neuronal que genera tiempos de señal en tiempo real a partir de datos de SI
+   & Método de uso práctico (planes por franja horaria)
+   & Simulación
+   & 22
+   & 3{,}5 \\
+\midrule
+24
+   & Thamilselvam et al.~\cite{oe1_R0252}
+   & 2023
+   & Mónaco
+   & RL multiagente descentralizado con Q-learning profundo
+   & RL de un agente, control actuado y tiempo fijo
+   & Simulación (tráfico sintético y MoST)
+   & --
+   & 6 \\
+\midrule
+25
+   & Cheng et al.~\cite{oe1_R0254}
+   & 2023
+   & China
+   & YOLO-X para flujo + LSTM para predicción + algoritmo Snake Optimization para tiempos
+   & Tiempo fijo; comparado con GA y PSO
+   & Simulación
+   & 23{,}34
+   & 4 \\
+\midrule
+26
+   & Shi et al.~\cite{oe1_R0309}
+   & 2023
+   & --
+   & DRL con autocodificador convolucional (CAE) para el estado de tráfico
+   & Tiempo fijo y control actuado
+   & Simulación
+   & --
+   & 5 \\
+\midrule
+27
+   & Mishra et al.~\cite{oe1_R0331}
+   & 2023
+   & --
+   & Control adaptativo con parámetros fusionados de datos de multitud (Google)
+   & Tiempo fijo
+   & Simulación
+   & --
+   & 4{,}5 \\
+\midrule
+28
+   & Deshpande y Hsieh~\cite{oe1_R0595}
+   & 2023
+   & EE. UU.
+   & Intervalos dinámicos por categoría de volumen con CNN y lógica de escalera (PLC)
+   & Tiempo fijo y semidinámico
+   & Simulación (con implementación en PLC)
+   & 27
+   & 6{,}5 \\
+\midrule
+29
+   & Hassan et al.~\cite{oe1_R0627}
+   & 2023
+   & Pakistán
+   & DQL multiagente colaborativo
+   & Modelo base MDRL
+   & Mixta
+   & --
+   & 5{,}25 \\
+\midrule
+30
+   & Jaramillo-Alcazar et al.~\cite{oe1_R0789}
+   & 2023
+   & Ecuador
+   & IA + visión por computador + blockchain en modelo de ciudad simulada
+   & --
+   & Simulación
+   & 20
+   & 4{,}5 \\
+\midrule
+31
+   & Dasgupta et al.~\cite{oe1_R0057}
+   & 2024
+   & --
+   & Gemelo digital + ATSC (DT1 y DT2)
+   & Algoritmo adaptativo por densidad
+   & Simulación
+   & --
+   & 5 \\
+\midrule
+32
+   & Kumarasamy et al.~\cite{oe1_R0113}
+   & 2024
+   & --
+   & DGMARL + gemelo digital
+   & Control accionado
+   & Simulación
+   & --
+   & 5 \\
+\midrule
+33
+   & Pang et al.~\cite{oe1_R0165}
+   & 2024
+   & --
+   & RL bajo retardos de comunicación
+   & Tiempo fijo, SOTL, Webster
+   & Simulación
+   & --
+   & 6 \\
+\midrule
+34
+   & Kim y Yoon~\cite{oe1_R0406}
+   & 2024
+   & EE. UU.
+   & MPC con red neuronal para predicción de volumen + GA para pesos
+   & Tiempo fijo de cuatro fases
+   & Simulación (tres cruces basados en una vía real)
+   & 21
+   & 5{,}5 \\
+\midrule
+35
+   & Wang et al.~\cite{oe1_R0502}
+   & 2024
+   & China y EE. UU.
+   & SD3-Light: RL fuera de línea que predice fases y duraciones
+   & Métodos tradicionales y de RL
+   & Simulación con conjuntos de datos abiertos
+   & --
+   & 5{,}5 \\
+\midrule
+36
+   & Zahwa et al.~\cite{oe1_R0531}
+   & 2024
+   & Australia
+   & Controlador semafórico de lógica difusa
+   & Control de tiempo fijo
+   & Simulación (dos intersecciones)
+   & --
+   & 5 \\
+\midrule
+37
+   & Yang et al.~\cite{oe1_R0848}
+   & 2024
+   & China y EE. UU.
+   & MalLight (control coordinado ante fallas de semáforos)
+   & Fixed-Time, MaxPressure, Advanced-PressLight, IDQN
+   & Simulación
+   & --
+   & 6 \\
+\midrule
+38
+   & Ashkanani et al.~\cite{oe1_R0042}
+   & 2025
+   & --
+   & YOLOv11 + reconocimiento de placas con temporización adaptativa (Raspberry Pi y Arduino)
+   & DQN con lógica difusa y tiempo fijo
+   & Simulación
+   & 18{,}46
+   & 5{,}5 \\
+\midrule
+39
+   & Korade et al.~\cite{oe1_R0156}
+   & 2025
+   & India
+   & YOLOv9 + temporización por longitud de cola
+   & Tiempo fijo
+   & No reporta
+   & --
+   & 3 \\
+\midrule
+40
+   & Skoropad et al.~\cite{oe1_R0337}
+   & 2025
+   & Serbia
+   & DQN y PPO para fases + LSTM, ARIMA y GNN para predicción
+   & Sistema de tiempo fijo y sistema avanzado
+   & Simulación (línea base con datos 2022--2024)
+   & 33
+   & 5 \\
+\midrule
+41
+   & Alruyshid et al.~\cite{oe1_R0388}
+   & 2025
+   & Irak
+   & YOLOv10 con prioridad de emergencias y buses
+   & Tiempo fijo
+   & Simulación
+   & 21{,}64
+   & 5 \\
+\midrule
+42
+   & Wang y Shao~\cite{oe1_R0404}
+   & 2025
+   & China
+   & Webster + PID con parámetros optimizados por GA
+   & Tiempo fijo, control adaptativo en tiempo real y PID sin optimizar
+   & Simulación
+   & 17{,}3
+   & 4{,}5 \\
+\midrule
+43
+   & Azfar et al.~\cite{oe1_R0468}
+   & 2025
+   & EE. UU.
+   & MARL con detección por cámaras de infraestructura
+   & Tiempo fijo y accionado
+   & Simulación
+   & --
+   & 6{,}5 \\
+\midrule
+44
+   & Alruwaili et al.~\cite{oe1_R0553}
+   & 2025
+   & Arabia Saudita
+   & LSTM (audio) + ResNet18 (imagen) con fusión; prioridad semafórica en Raspberry Pi
+   & --
+   & Prototipo / evaluación del modelo
+   & --
+   & 5{,}5 \\
+\midrule
+45
+   & Medvei et al.~\cite{oe1_R0560}
+   & 2025
+   & Rumania
+   & YOLOv8 + PPO con comunicación TLS a la nube
+   & Tiempo fijo y otros controladores
+   & Simulación
+   & 30{,}2
+   & 7 \\
+\midrule
+46
+   & Phan et al.~\cite{oe1_R0580}
+   & 2025
+   & Vietnam
+   & Dueling Double DQN (3DQN) con 1 M y 5 M pasos
+   & Control de tiempo fijo
+   & Simulación con demanda real
+   & --
+   & 6 \\
+\midrule
+47
+   & Alanazi et al.~\cite{oe1_R0003}
+   & 2026
+   & --
+   & GCN + RL en gemelo digital borde-nube
+   & Práctica existente (tiempo fijo)
+   & Simulación
+   & 17
+   & 5{,}5 \\
+\midrule
+48
+   & Ceapa et al.~\cite{oe1_R0064}
+   & 2026
+   & --
+   & Agente de IA con sensores IoT simulados (gemelo digital en SUMO)
+   & Tiempo fijo y controlador accionado
+   & Simulación
+   & 15{,}5
+   & 4{,}5 \\
+\midrule
+49
+   & Pavithra et al.~\cite{oe1_R0348}
+   & 2026
+   & India
+   & YOLOv8 en Raspberry Pi + regresión para tiempos de semáforo
+   & Semáforos de tiempo fijo (solo comparación cualitativa)
+   & Prototipo y datos de dron
+   & --
+   & 4 \\
+\midrule
+50
+   & Jha et al.~\cite{oe1_R0389}
+   & 2026
+   & EE. UU.
+   & Rejilla computacional + visión + control de fases adaptativo (puntuación por celda)
+   & Control previo (sin control adaptativo)
+   & Simulación con volúmenes reales de VDOT
+   & 23{,}4
+   & 5{,}5 \\
+\midrule
+51
+   & Kristiawan et al.~\cite{oe1_R0604}
+   & 2026
+   & Indonesia
+   & Detección multimodal (YOLOv5 + audio) en el borde
+   & Solo visión
+   & Campo
+   & --
+   & 6{,}25 \\
+\midrule
+52
+   & Vizcaino y Cosenza~\cite{oe1_R0800}
+   & 2026
+   & Ecuador
+   & Modelo basado en agentes; efecto del ciclo semafórico
+   & Distintas configuraciones de ciclo
+   & Simulación
+   & --
+   & 4{,}5 \\
+\end{longtable}
+}
+\end{landscape}
+
+\FloatBarrier
+\paragraph{Calidad metodológica.} La puntuación media fue de 4{,}97 sobre 8 (mediana 5{,}0; rango de 2{,}5 a 7{,}0). Los
+ítems mejor cumplidos fueron los objetivos claros (Q1, 0{,}99) y la línea base explícita (Q4, 0{,}77); los más débiles, la
+validación (Q5, 0{,}49), la variabilidad de las métricas (Q6, 0{,}52), las limitaciones declaradas (Q7, 0{,}53) y la
+disponibilidad de código o datos (Q8, 0{,}24).
+
+\paragraph{Observaciones de la revisión.} Entre los 52 estudios incluidos (2018--2026; 34 de ellos de 2023 en adelante):
+(i)~unos 40 se validan solo en simulación, con SUMO como simulador más usado; solo dos presentan validación en campo
+\cite{oe1_R0604, oe1_R0629} y dos más validación mixta \cite{oe1_R0164, oe1_R0627};
+(ii)~el aprendizaje por refuerzo aparece en 16 estudios, la visión por computadora en 15 y el gemelo digital en 7
+\cite{oe1_R0003, oe1_R0057, oe1_R0121, oe1_R0042, oe1_R0064, oe1_R0113, oe1_R0141}, pero en ninguno se identificó fusión
+bayesiana de fuentes heterogéneas ni una sombra digital con sincronización unidireccional del sistema físico al virtual;
+(iii)~17 estudios reportan una mejora porcentual, de 15{,}5 a 43{,}9\,\%, casi siempre frente al control de tiempo fijo, de
+modo que superan el umbral del 15\,\% de la pregunta de revisión sin que las cifras sean comparables entre sí;
+(iv)~solo dos estudios son de ciudades latinoamericanas \cite{oe1_R0800, oe1_R0164}; y (v)~pocos publican código o datos.
+Los estudios semilla \cite{perezperalta2025ai, perezvargas2025gapfuzzy} añaden que el aprendizaje por refuerzo y el control
+difuso ya se han evaluado en simulaciones de Cuenca, pero sin visión por computadora ni fusión de fuentes. La brecha de
+validación en ciudades andinas latinoamericanas con tráfico mixto y red sensorial limitada, que el presente proyecto busca
+cubrir mediante \textit{Cuenca-ITS} y la plataforma SynchroCity, se confirma dentro de los límites ya indicados: lectura de
+105 de los 733 informes, cribado por un solo revisor y kappa pendiente.
+
 \end{document}
