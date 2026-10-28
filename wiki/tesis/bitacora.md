@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-10-27] OE1 Act. 1.1: 58 textos completos más (OCR de impresiones a PDF)
+
+El usuario descargó otros 58 PDF (carpeta `Descargas/Nueva carpeta`), que se reubicaron en `Referencias_PDF/texto_completo/` con el nombre `<ID>.pdf`. 27 eran «Imprimir a PDF» de Microsoft, sin texto; se leyeron con el OCR de Windows. Evaluados con IC4, IC5 y EC1–EC5: **25 incluidos** y 33 excluidos (EC2: 14, EC3: 19). Acumulado: **105 de 733 evaluados, 52 incluidos, 53 excluidos (EC2: 26, EC3: 27)**. Las revisiones y encuestas pasan a EC3 (contexto, no estudios primarios). Las 25 filas nuevas están en Extracción (filas 44 a 68) sin puntuar Q1–Q8. Casos a verificar: R0569 (seguridad de un control semafórico, excluido por EC2); R0226, R0337, R0348, R0553 y R0789 (incluidos con reservas por validación débil); R0663 (experimento real con 100 % de vehículos conectados, excluido por EC3 al no tener resultados cuantitativos). Quedan 628 informes por conseguir o evaluar.
+
 ## [2026-10-27] OE1 Act. 1.1: primeros 40 textos completos
 
 Se descargaron 40 de los 122 PDF de acceso abierto (los de MDPI y otros editores bloquean la descarga automática; lista en `Busquedas/Descarga_oa_pendientes.md`) y se evaluaron en texto completo con IC4, IC5 y EC1–EC5: **22 incluidos** y 18 excluidos (EC2: 11, EC3: 7). Los 22 se pre-llenaron en la hoja Extracción (sin puntuar la calidad Q1–Q8). Es una lectura asistida (resumen, métodos, resultados y líneas base), no una lectura íntegra: conviene verificarla. Quedan 693 informes por evaluar. Se reparó además un problema de codificación que había dejado mal acentuadas (mojibake) unas 590 notas de la columna I de Cribado.

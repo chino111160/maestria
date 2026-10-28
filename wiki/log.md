@@ -931,3 +931,6 @@ Búsqueda ejecutada en Scopus, IEEE Xplore y ACM DL (WoS sin acceso), unión y d
 
 ## [2026-10-27] ingest | OE1 Act. 1.1: primeros 40 textos completos
 Evaluados en texto completo 40 PDF de acceso abierto (22 incluidos, 18 excluidos) y pre-llenada la hoja Extracción; ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-27] ingest | OE1 Act. 1.1: 58 textos completos más
+Reubicados 58 PDF descargados en `Referencias_PDF/texto_completo/` (27 impresiones a PDF leídas con OCR de Windows) y evaluados en texto completo: 25 incluidos y 33 excluidos. Acumulado 105 de 733 (52 incluidos); ver [bitacora](tesis/bitacora.md).
