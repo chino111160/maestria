@@ -940,3 +940,6 @@ Se cerró la lectura de texto completo (105 de 733, limitación declarada en el 
 
 ## [2026-10-27] ingest | OE1: calidad Q1–Q8 de los 52 estudios
 Puntuada la calidad de los 52 incluidos (media 4,97 de 8; Q8 la más baja) en la hoja Extracción y en `Busquedas/Calidad_propuesta.csv`; resumen en [oe1-sintesis-provisional-52-estudios](sintesis/oe1-sintesis-provisional-52-estudios.md).
+
+## [2026-10-27] ingest | OE1: muestra del segundo revisor reducida a 50 registros
+Se creó `Muestra_segundo_revisor_50.xlsx` (los 50 primeros de la muestra de 224), se actualizaron mensaje, instrucciones, guía y lista de pasos (entrega hasta el 6-nov) y `integrar_revisor2.py` admite muestras reducidas. La pasada de práctica de Claude no cuenta como kappa; ver [bitacora](tesis/bitacora.md).
