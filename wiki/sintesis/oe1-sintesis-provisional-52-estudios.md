@@ -46,7 +46,7 @@ Los de mayor puntaje (6 o más): R0164, R0165, R0252, R0468, R0560, R0580, R0595
 
 1. **Ningún estudio usa fusión bayesiana** de datos heterogéneos para el control semafórico. Es el núcleo de OE3 de la tesis y queda sin antecedente directo.
 2. **Casi todo es simulación.** Solo 2 validaciones en campo (más 2 mixtas), así que el uso de una sombra digital como puente entre simulación y realidad no tiene respaldo empírico fuerte.
-3. **Gemelos digitales sin sombra.** Hay 7 estudios con gemelo digital, pero ninguno describe una sincronización unidireccional físico→virtual como la de SynchroCity.
+3. **Gemelos digitales sin sombra.** Hay 7 estudios con gemelo digital, pero ninguno describe una sincronización unidireccional físico→virtual como la de SynchroCity. Una búsqueda dirigida posterior (28-oct, fuera de PRISMA) halló una sombra digital de movilidad urbana (UM-DS, Málaga, 2026) que no trata control semafórico ni visión; ver [marco comparativo](../tesis/marco-comparativo.md).
 4. **Pocos casos latinoamericanos.** Solo 2, y ninguno con visión más fusión en una ciudad de tamaño medio como Cuenca.
 5. **Comparaciones débiles.** Las mejoras se miden contra tiempo fijo, lo que infla el porcentaje; faltan comparaciones contra otros controles adaptativos con réplicas y pruebas estadísticas (OE5 sí las prevé: ≥30 réplicas y Wilcoxon).
 

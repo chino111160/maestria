@@ -964,3 +964,6 @@ Se cierra OE1 sin segundo revisor ni kappa (limitación declarada en el Anexo 1 
 
 ## [2026-10-28] ingest | Borrada la pasada simulada del revisor 2
 Se vació Cribado!L (50 registros) y el aviso de Resumen_PRISMA!A41; el kappa de la hoja vuelve a «n < 10». Ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-28] sintesis | Búsqueda dirigida del marco comparativo (Act. 2.1)
+Se consultó OpenAlex con 14 cadenas (fuera de PRISMA) para confirmar los vacíos del marco comparativo. Resultado: ByteTrack, homografía y fusión bayesiana (en estimación) sí existen en la literatura; hay una sombra digital de movilidad urbana (UM-DS, Málaga 2026) y un caso de DRL en Perú que las cadenas del OE1 no recuperaron. La novedad queda en la combinación y la validación en Cuenca. Ver [marco-comparativo](tesis/marco-comparativo.md).
