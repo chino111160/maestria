@@ -14,6 +14,10 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-10-28] Tres informes más (108 evaluados, 54 incluidos) y PDF con texto
+
+El usuario copió a `Descargas/Nueva carpeta` las versiones con texto de los PDF que estaban como impresiones, más tres informes nuevos y la tesis de origen del caso de Perú. (1) **Reemplazo:** 26 PDF en imagen de `Referencias_PDF/texto_completo/` se sustituyeron por su versión con texto; las cifras clave leídas por OCR (R0254, R0404, R0560, R0650, R0389, R0225, R0553, R0249) coinciden con el texto. (2) **Evaluados:** R0673 (primer experimento real con FCD y 100 % de vehículos conectados; simulación y campo, mixta) y R0433 (YOLOv8 más ByteTrack para predecir el tiempo de verde; con reservas) pasan a incluidos; R0692 (VITAL con SUMO, resultados del control remitidos a otros trabajos) se excluye por EC3. Acumulado: **108 de 733 evaluados, 54 incluidos, 54 excluidos (EC2: 26, EC3: 28)**; quedan 625 sin evaluar. Se actualizaron la hoja de Excel, la figura y la tabla del Anexo 1 (43 págs.), los números del texto y las páginas de síntesis y marco comparativo. (3) **Perú:** la tesis (UTP, mayo de 2025) solo se leyó en su resumen de 3 páginas: DQN en SUMO, caso Lima y Callao, con reducciones de espera de 97,5 a 98,4 %, magnitud que exige verificar la línea base; sigue como literatura complementaria (Tabla 8), no entra en los 54.
+
 ## [2026-10-28] Literatura complementaria integrada al protocolo y a la wiki
 
 La búsqueda dirigida (OpenAlex, 14 cadenas) halló 9 trabajos relevantes que las cadenas del OE1 no recuperaron. Por método **no se mezclan con los 52 de PRISMA**: no pasaron por el mismo cribado y varios no cumplirían los criterios (EC1 a EC3). Se integraron como fuente complementaria: Anexo 1 del protocolo (frase en el apartado 4 y nuevo apartado 6 con la Tabla 8, 9 entradas en referencias.bib con claves `comp_<id>`; PDF de 43 págs.), [estado del arte](estado-del-arte.md) y [marco comparativo](marco-comparativo.md). El caso de Perú queda por leer y, si cumple los criterios, podría añadirse como inclusión por otras fuentes.

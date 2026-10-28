@@ -970,3 +970,6 @@ Se consultó OpenAlex con 14 cadenas (fuera de PRISMA) para confirmar los vacío
 
 ## [2026-10-28] ingest | Literatura complementaria integrada
 El Anexo 1 del protocolo suma el apartado 6 (Tabla 8, 9 trabajos de la búsqueda dirigida, fuera de los 52) y se actualizaron el estado del arte y la bitácora. Ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-28] ingest | OE1: 3 informes más y PDF con texto
+Reemplazados 26 PDF en imagen por su versión con texto; evaluados R0673 y R0433 (incluidos) y R0692 (EC3). Acumulado 108 de 733 evaluados y 54 incluidos; actualizados el Anexo 1, la hoja y la wiki. Ver [bitacora](tesis/bitacora.md).
