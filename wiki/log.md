@@ -952,3 +952,6 @@ Actualizado el Anexo 1 de `tesis/sombra digital/Final/` (figura con cifras reale
 
 ## [2026-10-27] ingest | OE1: Web of Science como desvío declarado y OpenAlex citado en el protocolo
 Se actualizaron el cuerpo (Trabajos Previos y Fase 1) y el Anexo 1 de `tesis/sombra digital/Final/`; se añadió Priem et al. (2022) a referencias.bib. Ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-27] ingest | Cierre de OE1 (Act. 1.1)
+A pedido del usuario se cierra OE1 con 105 de 733 informes evaluados y 52 incluidos; solo queda el kappa con un segundo revisor humano. Pendientes actualizados: el hito (1) de diciembre está cumplido y quedan los hitos (2) y (3). Ver [pendientes](estudio/pendientes.md).
