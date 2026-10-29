@@ -128,6 +128,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 ## Síntesis
 
 - [OE1: síntesis provisional de los 52 estudios](sintesis/oe1-sintesis-provisional-52-estudios.md) — qué se encontró en la revisión PRISMA (algoritmos, validación, región) y brechas para la tesis (M4, M5, M7, M8, tesis, 2026-10-27)
+- [M8 aplicada a SynchroCity: capa OPC UA para la sombra digital](sintesis/m8-aplicada-a-synchrocity-opcua.md) — OPC UA, calidad/StatusCode, suscripción, datalogging e histéresis aplicados a la fusión y al CSA; prototipo con datos simulados (M8, tesis, 2026-10-29)
 
 ## Estudio
 
