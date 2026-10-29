@@ -89,3 +89,11 @@ M6_Diseno electronico y sistemas embebidos/Practicas/practica_4/P4_Simulacion/
 *.uasim.autosave
 M6_Diseno electronico y sistemas embebidos/ejemplos/out.txt
 .obsidian/workspace.json
+
+# Busquedas (OE1): se versionan scripts, consultas, exportaciones originales y decisiones; lo derivado se regenera con unir_y_deduplicar.py y preparar_cribado.py
+tesis/sombra digital/Busquedas/union_con_ACM/
+tesis/sombra digital/Busquedas/union_con_IEEE/
+tesis/sombra digital/Busquedas/Registros_unidos.csv
+tesis/sombra digital/Busquedas/Rayyan_import.csv
+tesis/sombra digital/Busquedas/Rayyan_import_priorizado.csv
+tesis/sombra digital/Busquedas/Cribado_priorizado.csv

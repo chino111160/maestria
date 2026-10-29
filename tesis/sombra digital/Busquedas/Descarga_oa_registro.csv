@@ -1,0 +1,123 @@
+﻿ID,estado,bytes,url
+R0003,ok,5038181,https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0350247&type=printable
+R0042,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2411-5134/10/1/14/pdf
+R0057,ok,1563075,https://arxiv.org/pdf/2309.16673
+R0064,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1424-8220/26/6/1880/pdf?version=1773741818
+R0113,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2073-8994/16/4/448/pdf?version=1712482720
+R0120,error: HTTP Error 403: Forbidden,0,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/atr/5168739
+R0121,ok,2177544,https://www.osti.gov/servlets/purl/2320389
+R0125,no es PDF (página o acceso bloqueado),3038,https://link.springer.com/content/pdf/10.1007/978-3-031-43670-3_42.pdf
+R0127,error: HTTP Error 403: Forbidden,0,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/atr/1777360
+R0146,ok,3735416,https://www.osti.gov/servlets/purl/1958153
+R0156,ok,849622,https://ijeer.forexjournal.co.in/papers-pdf/ijeer-130212.pdf
+R0164,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2079-9292/10/19/2363/pdf?version=1633656929
+R0179,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2076-3417/15/13/7155/pdf?version=1750857490
+R0193,error: HTTP Error 403: Forbidden,0,https://www.sciencedirect.com/science/article/pii/S2590198226004616/pdf
+R0228,ok,560416,https://ijritcc.org/index.php/ijritcc/article/download/7014/6048
+R0254,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1424-8220/23/11/5157/pdf?version=1685495121
+R0348,error: HTTP Error 403: Forbidden,0,https://www.sciencedirect.com/science/article/pii/S2590198226004604/pdf
+R0388,ok,1963921,https://iieta.org/download/file/fid/183699
+R0406,error: HTTP Error 403: Forbidden,0,https://asmedigitalcollection.asme.org/IMECE/proceedings-pdf/IMECE2024/88599/V001T02A024/7426427/v001t02a024-imece2024-146048.pdf
+R0468,ok,3328300,https://arxiv.org/pdf/2412.03925
+R0512,error: HTTP Error 403: Forbidden,0,https://dl.acm.org/doi/pdf/10.1145/3674829.3675075?download=true
+R0553,no es PDF (página o acceso bloqueado),3038,https://www.nature.com/articles/s41598-025-89651-4.pdf
+R0560,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2076-3417/15/17/9396/pdf?version=1756292038
+R0580,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2504-4990/7/3/65/pdf?version=1752486812
+R0595,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1424-8220/23/11/5028/pdf?version=1684921434
+R0644,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2306-5729/3/4/67/pdf?version=1544788089
+R0650,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2413-8851/3/2/41/pdf?version=1561097575
+R0653,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1996-1073/12/3/409/pdf?version=1549873588
+R0659,ok,1473733,https://www.isprs-ann-photogramm-remote-sens-spatial-inf-sci.net/IV-4-W7/83/2018/isprs-annals-IV-4-W7-83-2018.pdf
+R0673,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2079-9292/9/1/114/pdf?version=1579660590
+R0681,ok,875580,https://doi.org/10.35940/ijrte.b1127.0782s319
+R0800,ok,1016602,https://revistapolitecnica.epn.edu.ec/ojs2/index.php/revista_politecnica2/article/download/2952/762
+R0848,ok,9850249,https://arxiv.org/pdf/2408.09768
+R0857,error: HTTP Error 403: Forbidden,0,https://dl.acm.org/doi/pdf/10.1145/3357384.3357900
+R0165,ok,5861190,https://ieeexplore.ieee.org/ielx7/8782711/8889399/10443835.pdf
+R0202,error: HTTP Error 403: Forbidden,0,https://downloads.hindawi.com/journals/jat/2023/4025210.pdf
+R0224,error: HTTP Error 404: Not Found,0,https://ieeexplore.ieee.org/ielx7/6287639/6514899/10168885.pdf
+R0225,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2673-4591/36/1/32/pdf?version=1689053984
+R0226,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2071-1050/14/23/16322/pdf?version=1670396686
+R0238,ok,654208,https://arxiv.org/pdf/2107.10146
+R0249,no es PDF (página o acceso bloqueado),3038,https://link.springer.com/content/pdf/10.1007/s13177-021-00292-z.pdf
+R0309,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2076-3417/13/4/2750/pdf?version=1676964793
+R0331,ok,876627,https://arxiv.org/pdf/2205.01640
+R0337,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2071-1050/17/8/3383/pdf?version=1744290441
+R0339,error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai,0,https://ph.pollub.pl/index.php/acs/article/download/7569/5406
+R0381,error: HTTP Error 403: Forbidden,0,https://www.sciencedirect.com/science/article/pii/S1877050922010584/pdf
+R0399,ok,777653,https://iopscience.iop.org/article/10.1088/1742-6596/1845/1/012047/pdf
+R0404,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1424-8220/25/11/3501/pdf?version=1748771498
+R0422,ok,6902712,https://www.jamris.org/index.php/JAMRIS/article/download/789/716
+R0433,no es PDF (página o acceso bloqueado),3038,https://link.springer.com/content/pdf/10.1007/s10791-025-09660-9.pdf
+R0502,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2076-3417/14/22/10165/pdf?version=1730882978
+R0516,error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai,0,https://catalog.lib.kyushu-u.ac.jp/opac_download_md/7395599/2025_p0762.pdf
+R0531,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2075-1702/12/7/469/pdf?version=1720709156
+R0569,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2504-2289/9/7/169/pdf?version=1750928089
+R0604,ok,630675,https://etasr.com/index.php/ETASR/article/download/13619/6465
+R0627,ok,800795,https://ieeexplore.ieee.org/ielx7/6287639/6514899/10311560.pdf
+R0629,ok,1192739,https://iopscience.iop.org/article/10.1088/1757-899X/1022/1/012122/pdf
+R0663,error: HTTP Error 403: Forbidden,0,https://www.sciencedirect.com/science/article/pii/S1877050920323346/pdf
+R0679,no es PDF (página o acceso bloqueado),3038,https://link.springer.com/content/pdf/10.2991/ijcis.d.200522.001.pdf
+R0688,ok,456981,http://ijece.iaescore.com/index.php/IJECE/article/download/9395/8694
+R0689,ok,607275,https://iopscience.iop.org/article/10.1088/1742-6596/1518/1/012013/pdf
+R0865,error: HTTP Error 403: Forbidden,0,https://dl.acm.org/doi/pdf/10.1145/3292500.3330949
+R0912,ok,2391306,https://ieeexplore.ieee.org/ielx7/6287639/9312710/09471840.pdf
+R0252,error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai,0,https://inria.hal.science/hal-05449799v1/file/544565_1_En_5_Chapter.pdf
+R0378,ok,1954945,https://arxiv.org/pdf/2403.09023
+R0981,ok,2837670,https://arxiv.org/pdf/2104.10917
+R0017,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2076-3417/16/2/678/pdf
+R0036,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2673-8732/6/1/13/pdf?version=1772784949
+R0052,ok,327119,https://arxiv.org/pdf/2405.00922
+R0059,ok,3681818,https://arxiv.org/pdf/2504.18008
+R0061,ok,22265621,https://arxiv.org/pdf/2410.00356
+R0080,no es PDF (página o acceso bloqueado),14371,https://iopscience.iop.org/article/10.1088/1757-899X/832/1/012055/pdf
+R0107,ok,766383,http://thesai.org/Downloads/Volume16No5/Paper_42-Digital_Twin_Based_Predictive_Analytics.pdf
+R0141,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1424-8220/23/15/6683/pdf?version=1690363864
+R0693,error: HTTP Error 403: Forbidden,0,https://www.sciencedirect.com/science/article/pii/S187705092031810X/pdf
+R0708,error: HTTP Error 403: Forbidden,0,https://dl.acm.org/doi/pdf/10.1145/3718391.3718427
+R0711,no es PDF (página o acceso bloqueado),3038,https://journalofbigdata.springeropen.com/counter/pdf/10.1186/s40537-025-01104-x
+R0716,error: HTTP Error 403: Forbidden,0,https://academic.oup.com/iti/advance-article-pdf/doi/10.1093/iti/liaf009/63056350/liaf009.pdf
+R0718,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2079-9292/13/19/3875/pdf?version=1727679852
+R0722,error: HTTP Error 403: Forbidden,0,https://downloads.hindawi.com/journals/jat/2018/1096123.pdf
+R0726,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2079-9292/9/6/885/pdf?version=1591328002
+R0738,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2412-3811/10/5/114/pdf?version=1746531161
+R0741,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2076-3417/15/19/10761/pdf?version=1759758575
+R0743,error: HTTP Error 403: Forbidden,0,https://www.sciencedirect.com/science/article/pii/S0957417422002858/pdf
+R0764,ok,3686330,https://ieeexplore.ieee.org/ielx7/6287639/8948470/09241006.pdf
+R0771,ok,3576102,https://ieeexplore.ieee.org/ielx7/6287639/9668973/09701294.pdf
+R0774,error: HTTP Error 403: Forbidden,0,https://onlinelibrary.wiley.com/doi/pdfdirect/10.1049/itr2.12208
+R0209,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2071-1050/16/17/7845/pdf
+R0247,ok,1449624,https://arxiv.org/pdf/2005.11147
+R0287,no es PDF (página o acceso bloqueado),212,https://ink.library.smu.edu.sg/cgi/viewcontent.cgi?article=1501&context=cis_research
+R0301,ok,2323794,https://isprs-annals.copernicus.org/articles/X-G-2025/151/2025/isprs-annals-X-G-2025-151-2025.pdf
+R0333,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2076-3417/15/20/11295/pdf?version=1761060348
+R0368,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2624-6511/4/2/34/pdf?version=1620611503
+R0384,error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai,0,https://ctujs.ctu.edu.vn/index.php/ctujs/article/download/1927/806
+R0386,error: HTTP Error 403: Forbidden,0,https://joiv.org/index.php/joiv/article/download/739/423
+R0466,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2079-9292/15/3/585/pdf?version=1769679443
+R0471,ok,268872,https://ijisae.org/index.php/IJISAE/article/download/1379/671/5493
+R0487,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2076-3417/11/12/5547/pdf?version=1623819810
+R0489,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2073-8994/15/3/583/pdf?version=1677139824
+R0528,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1424-8220/23/7/3661/pdf?version=1680485074
+R0568,ok,1799325,https://arxiv.org/pdf/2507.14190
+R0573,ok,6828210,https://arxiv.org/pdf/2507.13073
+R0624,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1424-8220/21/22/7705/pdf?version=1637341508
+R0642,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1424-8220/20/1/265/pdf?version=1578383749
+R0643,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1424-8220/19/10/2256/pdf?version=1558007451
+R0674,error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai,0,https://journals.vgtu.lt/index.php/Transport/article/download/11962/9692
+R0678,ok,2110095,https://ieeexplore.ieee.org/ielx7/6287639/8600701/08703814.pdf
+R0692,error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai,0,http://www.witpress.com/Secure/elibrary/papers/UT17/UT17029FU1.pdf
+R0694,error: HTTP Error 403: Forbidden,0,http://downloads.hindawi.com/journals/jat/2019/9417471.pdf
+R0704,error: HTTP Error 403: Forbidden,0,https://www.tandfonline.com/doi/pdf/10.1080/23311916.2024.2427235?needAccess=true
+R0742,ok,857007,https://arxiv.org/pdf/2005.00935
+R0748,no es PDF (página o acceso bloqueado),3038,https://link.springer.com/content/pdf/10.1007/s42979-025-04475-3.pdf
+R0765,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/1424-8220/26/2/376/pdf?version=1767779938
+R0789,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2071-1050/15/22/15736/pdf?version=1699434451
+R0217,error: HTTP Error 403: Forbidden,0,https://downloads.hindawi.com/journals/jat/2022/8946794.pdf
+R0237,error: HTTP Error 403: Forbidden,0,https://www.e3s-conferences.org/articles/e3sconf/pdf/2024/07/e3sconf_star2024_00049.pdf
+R0389,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2412-3811/11/2/41/pdf?version=1769507901
+R0490,error: HTTP Error 403: Forbidden,0,https://www.mdpi.com/2071-1050/17/7/3254/pdf?version=1744016173
+R0559,ok,1194397,https://ijser.aliraqia.edu.iq/index.php/ijser/article/download/300/136
+R0640,ok,381896,https://jai.front-sci.com/index.php/jai/article/download/574/664
+R0670,error: HTTP Error 403: Forbidden,0,https://www.sciencedirect.com/science/article/pii/S2589791820300207/pdf
+R1101,error: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai,0,https://iris.polito.it/bitstream/11583/2977207/1/Dinesh_MetaCom_2023.pdf
