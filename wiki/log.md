@@ -912,7 +912,8 @@ Se encontró la librería *Simulation Generic Components* (instalada en `Program
 Subido como Practica_4_genericos desde C:\Altium (Make Project Available Online). Causa del fallo previo: GUID de servidor heredado del proyecto v1. Ver [[entidades/practica-4-simulacion-spice-altium]].
 
 ## [2026-10-26] ingest | Práctica 4: limpieza de la carpeta e informe simplificado
-A pedido del usuario se dejó en practica_4/ solo la guía, Practica_4_genericos/ y entrega_v3/; entrega/, entrega_v2/, P4_Simulacion/ (v1, sigue en Altium 365), Practica_4/ (anexo de fabricante), la hoja de prueba y los subproductos de Altium pasaron a eciclaje/ (manifiesto actualizado, 60 + 15 + 15 + 26 archivos…). El informe se reescribió en lenguaje llano (4 págs.) sin el anexo y el ZIP se rehizo (113 MB). Ver [[entidades/practica-4-simulacion-spice-altium]].
+A pedido del usuario se dejó en practica_4/ solo la guía, Practica_4_genericos/ y entrega_v3/; entrega/, entrega_v2/, P4_Simulacion/ (v1, sigue en Altium 365), Practica_4/ (anexo de fabricante), la hoja de prueba y los subproductos de Altium pasaron a 
+eciclaje/ (manifiesto actualizado, 60 + 15 + 15 + 26 archivos…). El informe se reescribió en lenguaje llano (4 págs.) sin el anexo y el ZIP se rehizo (113 MB). Ver [[entidades/practica-4-simulacion-spice-altium]].
 
 ## [2026-10-26] ingest | Ejercicio de integridad de potencia (Power Analyzer by Keysight)
 A partir de la guía del tutor se analizó la placa de la Práctica 3 (redes DC1, +12, VCC; corrientes estimadas): todas aprobadas, peor caída 7,1 mV en VCC, +20–23 % a 85 °C. Proyecto subido a Altium 365 y entrega en Practicas/Practica_Int_Potencia/. Ver [[ejercicio-integridad-potencia-power-analyzer]].
@@ -996,4 +997,4 @@ Se leyó la práctica 3 (gemelo digital y sistema real del multitanque, solo acc
 
 ## [2026-10-29] sintesis | M8 aplicada a SynchroCity (capa OPC UA para la sombra digital)
 
-A pedido del usuario se leyó el protocolo de tesis (v3 con observaciones del director) y se aplicó lo visto en M8 a SynchroCity. Se creó el prototipo en `M8_Informatica Industrial/OPC UA/sombradigital/` (servidor OPC UA solo lectura con 3 intersecciones simuladas, fusión por `1/σ²` con calidad StatusCode, registrador por suscripción, selector de plan con histéresis, Dockerfile y compose) y un documento en lenguaje sencillo. Probado en casa con datos simulados; Docker sin construir (daemon apagado). OPC UA no figura en el protocolo: es una propuesta. Ver [[sintesis/m8-aplicada-a-synchrocity-opcua]].
+A pedido del usuario se leyó el protocolo de tesis (v3 con observaciones del director) y se aplicó lo visto en M8 a SynchroCity. Se creó el prototipo en `M8_Informatica Industrial/OPC UA/sombradigital/` (servidor OPC UA solo lectura con 3 intersecciones simuladas, fusión por `1/σ²` con calidad StatusCode, registrador por suscripción, selector de plan con histéresis, Dockerfile y compose) y un documento en lenguaje sencillo. Probado en casa con datos simulados y con Docker Compose (servidor + registrador en contenedores). OPC UA no figura en el protocolo: es una propuesta. Ver [[sintesis/m8-aplicada-a-synchrocity-opcua]].

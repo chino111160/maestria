@@ -36,6 +36,6 @@ Una sombra digital es un sistema de datos industriales (sensores → red → ser
 
 - OPC UA **no está en el protocolo**: es una propuesta por validar con el director.
 - Datos y σ **inventados**; no hay YOLO, Google Maps/Waze ni STGCN en el prototipo.
-- Docker no se pudo construir (daemon apagado); la ruta `TIEMPO_FIJO` y la seguridad no se ejercitaron.
+- Docker probado en este PC con `docker compose up --build` (servidor + registrador, 370 notificaciones en 120 s); falta el servidor DEET y la Jetson (ARM). La ruta `TIEMPO_FIJO` y la seguridad no se ejercitaron.
 
 Relacionadas: [[conceptos/protocolos-modbus-opcua-practica]], [[conceptos/mqtt-publicar-suscribir]], [[entidades/practicas-opcua-prosys-uaexpert]], [[entidades/taller-3-opcua-ot-lab]], [[sintesis/oe1-sintesis-provisional-52-estudios]].
