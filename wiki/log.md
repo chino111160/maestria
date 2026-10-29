@@ -981,3 +981,6 @@ Contrastados 14 estudios contra su texto: 5 imprecisiones corregidas en [marco-c
 
 ## [2026-10-28] ingest | Verificación de los 40 estudios restantes
 Excluido R0629 por EC3 (cifras ajenas), corregidos simulador, algoritmo y país en varios estudios y 5 puntajes de calidad. Acumulado 108 evaluados y 53 incluidos; la validación en campo queda en 1 estudio. Ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-28] ingest | Observaciones del director y proyecto de Overleaf
+Corregidos el Cuadro 1, las referencias [?] (bibliografía de Overleaf dañada) y la cita de Webster, y añadido el cronograma en diagrama de Gantt; proyecto empaquetado en `Final/MCIE___Efrain_Alvarado_Final_overleaf_v2.zip`. Ver [bitacora](tesis/bitacora.md).
