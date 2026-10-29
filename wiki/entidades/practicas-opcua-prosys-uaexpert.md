@@ -33,7 +33,15 @@ Informe: `OPC UA/practica2/Informe_Practica2_OPCUA_IEEE.pdf` (IEEE, 3 págs., le
 - **Termostato:** 67 ciclos, T entre 400,15 y 599,97, ventilador encendido a las 00:46:22 (T=508,5) y apagado a las 00:46:52 (T=492,8), **29 s encendido y 0 de 67 ciclos que contradigan `T > 500`**. Sin histéresis (no se probó). Se corrigió en la redacción una explicación mía anterior: la onda pasa por 500 a los 15 y 45 s de su inicio (30 s), y los 29 s vienen de que el registro empezó ≈2 s después.
 - Falta volver a guardar el proyecto de Prosys (File → Save) con las variables nuevas.
 
+## Práctica 3 — control del multitanque con Python (preparada, sin datos del laboratorio)
+
+La práctica 3 del manual pide controlar por OPC UA el **gemelo digital** de un sistema de dos tanques (aplicación 3D de los computadores del laboratorio) y migrar al **sistema real** (`opc.tcp://10.21.162.10:4840`, «disponible únicamente en el Laboratorio», admite un solo cliente). Pregunta de la guía: replicar con Python el control ON/OFF de la figura 3.4. **Ni el gemelo ni el sistema real son accesibles desde casa**: el gemelo no está instalado en el PC y una prueba TCP al puerto 4840 del real falló (el PC sale por el Wi-Fi doméstico 192.168.18.x; la única VPN es Radmin, no la de la universidad).
+
+El usuario había dejado cuatro archivos en `OPC UA/practica3/ejercicios/` (`script.py`, `localserver.py`, `prosys.py`, `ctrl.py`). Se probaron con copias y **no servían tal cual**: `localserver.py` usa el puerto 54840, reservado por Windows (rango 54807–54906, `WinError 10013`); `prosys.py` usa NodeId equivocados (1009, 1013, 1015) y falla siempre con `BadNodeIdUnknown`; `ctrl.py` lee `NivelTanque1` en el 1013 (que es `CtrlSValve`), controla la bomba en vez de la solenoide, no abre válvulas (el modelo no llena con `CtrlPValve=0`) y trabaja en 0–100 y metros, no en 0–1 y cm como el manual.
+
+Se dejó una versión corregida en `OPC UA/practica3/programas/` (ver `LEEME.md`): `multitanque_util.py` (busca variables por nombre), `modelo_multitanque.py` (**modelo propio con parámetros supuestos, no el gemelo**; modo servidor o cliente sobre Prosys) y `controlador_onoff.py` (solenoide con histéresis; protecciones: exige `--confirmo-fuera-de-este-pc`, no escribe `Remote` salvo `--habilitar-remote`, apaga al terminar). Pruebas en casa: oscilación 18,8–21,6 cm con setpoint 20 y 15 cambios de solenoide en 150 s; funciona con NodeId de texto y numéricos; sobre Prosys con setpoint 10 el nivel se queda en 11,1 cm (límite del modelo: el setpoint debe superar ≈11,1 cm). Todo esto es **de casa**; no hay resultados del laboratorio, y el informe de la práctica 3 se **pospone hasta tener datos reales**.
+
 ## Pendiente
 
 - **Subir los informes de las prácticas 1 y 2** (no se sabe en qué parte de la web se entrega; el usuario no lo indicó) y, si se quiere, repetir la gráfica con la Trend View (desmarcar *Show All Data*, duración 2 min).
-- Práctica 3 del mismo manual (control de un sistema multitanque con Python, UaExpert contra «gemelo digital»; con una fase de transición al sistema real): leída solo la introducción, sin hacer.
+- **Práctica 3:** ejecutar en el laboratorio (gemelo y sistema real) con `programas/controlador_onoff.py`, ajustar setpoint e histéresis, y redactar entonces el informe. Faltan: fecha de entrega, fecha de acceso al laboratorio y si hay VPN de la universidad.
