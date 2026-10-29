@@ -1,7 +1,7 @@
 ---
 tipo: entidad
 modulo: []
-tags: [cuantica, computacion-cuantica, proyecto, solo-local]
+tags: [cuantica, computacion-cuantica, proyecto, qiskit, cirq, pennylane, personal]
 fecha_creacion: 2026-10-29
 fecha_actualizacion: 2026-10-29
 fuentes: 0
@@ -10,7 +10,7 @@ estado: pendiente
 
 # Proyecto de computación cuántica (`cuantica/`)
 
-Proyecto nuevo del usuario sobre computación cuántica, en la carpeta `cuantica/` de la raíz del vault. **Es solo local**: `cuantica/` está en `.gitignore`, así que no se versiona ni se sube a GitHub (ver la nota al final).
+Proyecto nuevo del usuario sobre computación cuántica, en la carpeta `cuantica/` de la raíz del vault. Es un proyecto **personal**, programado en **Qiskit, Cirq y/o PennyLane**. Se versiona en este repo (no está en `.gitignore`).
 
 ## Estado
 
@@ -18,10 +18,10 @@ La carpeta se creó el 2026-10-29 y está vacía; todavía no hay fuentes que in
 
 ## Pendiente de definir con el usuario
 
-- Objetivo y alcance del proyecto (¿curso, tesis, exploración personal?).
-- Herramientas previstas (por ejemplo Qiskit, Cirq, PennyLane o simuladores).
+- Objetivo y alcance concretos del proyecto personal (qué problema o algoritmo cuántico se quiere explorar).
+- Cómo se reparten los tres frameworks: Qiskit (IBM), Cirq (Google) y PennyLane (cuántica diferenciable, afín al aprendizaje automático) pueden usarse para comparar la misma idea o cada uno para una parte.
 - Conexión con automatización + IA y con el resto de la maestría (M3 matemáticas avanzadas, M4 ciencia de datos, M7 modelado), y posible relación con SynchroCity (por ejemplo, optimización combinatoria del control semafórico).
 
 ## Nota sobre versionado
 
-Solo se versionan este wiki y `CLAUDE.md`; el contenido de `cuantica/` queda únicamente en el disco del usuario, sin copia en GitHub.
+El código y las notas de `cuantica/` se versionan en este repositorio. Ignorar siempre los entornos virtuales (`.venv/`), cachés y resultados pesados (ya cubiertos por `.gitignore`).

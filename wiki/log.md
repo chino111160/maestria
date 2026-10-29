@@ -1002,3 +1002,7 @@ A pedido del usuario se leyó el protocolo de tesis (v3 con observaciones del di
 ## [2026-10-29] sintesis | Registro del proyecto de computación cuántica
 
 El usuario creó `cuantica/` en la raíz del vault para un proyecto de computación cuántica, solo local (añadida a `.gitignore`, commit d00562b). Se registró en el wiki con la página [[entidades/proyecto-cuantica|Proyecto de computación cuántica]] (estado pendiente, sin fuentes todavía) y en `CLAUDE.md`. Falta definir objetivo, alcance y herramientas con el usuario.
+
+## [2026-10-29] sintesis | Corrección: cuantica/ es personal y versionada
+
+El usuario aclaró que el proyecto de computación cuántica no debe ser solo local: es personal, en Qiskit, Cirq o PennyLane. Se quitó `cuantica/` de `.gitignore` y se actualizaron `CLAUDE.md`, el índice y [[entidades/proyecto-cuantica|su página]].
