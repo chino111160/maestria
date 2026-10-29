@@ -1,0 +1,144 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+\def\UrlFont{\small\ttfamily}
+
+\begin{document}
+
+\title{OPC UA con Python: un registrador de datos y un termostato que se conectan solos a un servidor industrial}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: M8 Informática Industrial\\
+Octubre de 2026\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+En esta práctica se reemplaza el programa gráfico (UaExpert) por un programa propio escrito en Python que se conecta solo a un servidor OPC UA, lee un dato cada segundo y lo guarda en un archivo CSV con fecha y hora, un formato que abre cualquier hoja de cálculo. Después se amplía ese programa para que funcione como termostato: si la temperatura supera 500, escribe \code{True} en la variable \code{Ventilador\_ON}, y si no, \code{False}. El registrador guardó 13 lecturas, una por segundo. El termostato trabajó 67 ciclos con una temperatura simulada entre 400 y 600: encendió el ventilador al pasar de 500 hacia arriba y lo apagó al volver a bajar, sin ninguna excepción, y estuvo encendido 29 segundos. La temperatura fue generada por un programa y no por un proceso real. Se señalan además tres diferencias entre lo que pedía la guía y lo que ofrece el servidor gratuito, y cómo se resolvieron.
+\end{abstract}
+
+\begin{IEEEkeywords}
+OPC UA, Python, asyncua, registrador de datos, termostato, convergencia IT/OT.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Hasta ahora los equipos industriales se han consultado con programas comerciales cerrados, como los clientes gráficos de supervisión. Son robustos, pero costosos, rígidos y poco cómodos para analizar datos. La práctica entra en el terreno de la convergencia IT/OT, es decir, la unión de la informática de oficina (IT) con la tecnología de la planta (OT): se usa Python, el lenguaje más extendido en ciencia de datos, para hablar directamente con la planta por OPC UA~\cite{opcua}.
+
+Esto permite tres cosas: crear registradores de datos propios que guardan en formatos universales (Excel, CSV, bases de datos) sin pagar licencias de historiadores; añadir lógica que un controlador no hace fácilmente (enviar un correo, consultar un servicio del clima, avisar por mensaje si una máquina falla); y preparar datos para la inteligencia artificial, cuyo lenguaje natural es Python.
+
+El objetivo es crear un programa que se conecte automáticamente al servidor OPC UA, lea datos cada segundo y los guarde en un archivo para su análisis. Como reto, ese programa se convierte en un termostato.
+
+\section{Metodología}
+\subsection{Herramientas}
+Se usó el servidor Prosys OPC UA Simulation Server~\cite{prosys} (versión gratuita) de la práctica anterior, en Windows 11, y Python 3.12 con la librería \code{asyncua}~\cite{asyncua} versión 2.1.0, que se instala con \code{pip install asyncua}. Las comprobaciones visuales de las variables se hicieron con UaExpert~\cite{uaexpert}.
+
+\subsection{El registrador (\code{Datalogger.py})}
+El programa sigue la estructura del manual: (1) se conecta a \code{opc.tcp://localhost:53530/OPCUA/SimulationServer}; (2) toma el nodo que se quiere leer a partir de su identificador (\emph{NodeId}), que es como el número de cédula de la variable; (3) abre el archivo \code{datos\_planta.csv} y escribe una primera línea con los títulos \code{Fecha}, \code{Hora} y \code{Valor\_Temperatura}; (4) en un ciclo, lee el valor, anota la fecha y la hora, escribe una línea nueva y espera un segundo. La palabra \code{async} indica que el programa puede esperar la respuesta del servidor sin quedarse bloqueado. Respecto al manual, solo se añadió la posibilidad de indicar por la línea de comandos la variable y la duración, para poder detener el programa solo; además se conservó la salida con \code{Ctrl+C}, que no se probó.
+
+\subsection{El termostato (\code{termostato.py})}
+Es el mismo registrador con una escritura añadida. En cada ciclo lee \code{Temperatura} y la compara con el umbral de 500. Si la supera, escribe \code{True} en \code{Ventilador\_ON}; en caso contrario, \code{False}. La orden de escritura es \code{write\_value}, y cada ciclo se anota en \code{termostato.csv}. La parte central es:
+
+{\footnotesize
+\begin{verbatim}
+temperatura = await nodo_temp.read_value()
+encender = temperatura > UMBRAL      # 500
+await nodo_ventilador.write_value(
+    ua.DataValue(ua.Variant(encender,
+                 ua.VariantType.Boolean)))
+\end{verbatim}
+}
+
+\subsection{Tres diferencias entre la guía y el servidor}
+\begin{enumerate}
+\item \textbf{No existe \code{Ventilador\_ON}.} Se creó a mano en Prosys, dentro de \code{MultiTanque}, como variable \code{Boolean} con \emph{NodeId} \code{ns=3;i=1019}.
+\item \textbf{El umbral de 500 no se alcanzaría con las variables de demostración}, que solo varían entre $-2$ y $2$ (\code{Counter} llega a unos 30). Se creó \code{Temperatura} (\code{ns=3;i=1018}, \code{Double}) y un programa auxiliar (\code{simular\_temperatura.py}) escribe en ella una onda entre 400 y 600, con periodo de 60 segundos, una escritura cada 0,5 segundos durante 70 segundos. \textbf{La temperatura es simulada y no sale de un proceso real.}
+\item \textbf{El nodo que sugería la guía para el ventilador} (\code{ns=3;i=1003}) es \code{Sawtooth} en este servidor: de solo lectura y de tipo decimal, así que no admite que se le escriba \code{True}.
+\end{enumerate}
+Las dos variables se crearon sin valor y se inicializaron con \code{Temperatura} en 450 y \code{Ventilador\_ON} en \code{False}.
+
+\section{Análisis de resultados}
+\subsection{Servidor con las variables nuevas}
+La Fig.~\ref{fig:prosys} muestra \code{MultiTanque} con sus diez variables, entre ellas \code{Temperatura} y \code{Ventilador\_ON} (el detalle es de \code{SetPoint\_Alarma}, de la práctica anterior). Una lectura aparte del servidor confirmó los tipos: \code{Temperatura} es \code{Double} y \code{Ventilador\_ON} es \code{Boolean}, ambas con permiso de escritura.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_prosys2.png}
+\caption{Prosys con las variables \code{Temperatura} y \code{Ventilador\_ON} dentro de \code{MultiTanque}.}
+\label{fig:prosys}
+\end{figure*}
+
+\subsection{El registrador}
+El programa se conectó (\emph{¡Conectado exitosamente!}) y, leyendo \code{Random} (\code{ns=3;i=1002}) durante 12 segundos, escribió 13 filas en \code{datos\_planta.csv}, una por segundo. El Cuadro~\ref{tab:log} muestra las primeras. Los valores cambian entre $-2$ y $2$, como corresponde a una variable aleatoria. Aunque la columna se llama \code{Valor\_Temperatura}, por el título del manual, el dato es el de \code{Random}: es solo una prueba de que la lectura periódica funciona.
+
+\begin{table}[t]
+\centering
+\caption{Primeras filas de \code{datos\_planta.csv}.}
+\label{tab:log}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Fecha & Hora & Valor\_Temperatura \\
+\midrule
+2026-10-29 & 00:38:13 & $-0{,}2496$ \\
+2026-10-29 & 00:38:14 & $0{,}1890$ \\
+2026-10-29 & 00:38:15 & $0{,}9504$ \\
+2026-10-29 & 00:38:16 & $1{,}3202$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{El termostato}
+El termostato trabajó 67 ciclos, uno por segundo. La temperatura simulada tuvo un mínimo de 400,15 y un máximo de 599,97. El Cuadro~\ref{tab:termo} reúne los dos cambios del ventilador: se encendió a las 00:46:22, cuando la temperatura llegó a 508,5, y se apagó a las 00:46:52, cuando bajó a 492,8. Al revisar el registro, en \textbf{ninguno de los 67 ciclos} el ventilador estuvo en un estado distinto al que marca la regla \code{Temperatura > 500}. La Fig.~\ref{fig:termo} lo muestra: el ventilador se enciende justo cuando la curva pasa del umbral y se apaga cuando vuelve a bajar.
+
+\begin{table}[t]
+\centering
+\caption{Cambios del ventilador.}
+\label{tab:termo}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Hora & Temperatura & \code{Ventilador\_ON} \\
+\midrule
+00:46:21 & 497,55 & \code{False} \\
+00:46:22 & 508,50 & \code{True} \\
+00:46:51 & 503,60 & \code{True} \\
+00:46:52 & 492,80 & \code{False} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_termostato.png}
+\caption{Arriba: temperatura simulada y umbral de 500; la zona sombreada marca el tramo sobre el umbral. Abajo: estado de \code{Ventilador\_ON}. Gráfica elaborada con \code{termostato.csv}.}
+\label{fig:termo}
+\end{figure}
+
+El ventilador estuvo encendido 29 segundos. La onda de temperatura pasa por 500 a los 15 y a los 45 segundos de su inicio, es decir, 30 segundos arriba; los 29 observados vienen de que el registro empezó unos 2 segundos después que la onda. En la curva se ven dos pequeñas irregularidades (hacia los 11 y los 44 segundos), cuya causa no se investigó; podrían deberse a lecturas que llegaron con algo de retraso, pero eso es una suposición.
+
+\subsection{Ventajas y límites}
+Con programas de unas 50 líneas cada uno (con comentarios) se obtuvo un registrador y un termostato que funcionan sin pantalla. Como se guarda en CSV, los datos pueden abrirse en una hoja de cálculo o usarse en análisis posteriores. El termostato es el más simple posible: enciende y apaga justo en 500. Con una señal real y ruidosa, la temperatura cruzaría el umbral muchas veces y el ventilador podría encenderse y apagarse sin parar; una solución habitual es separar los umbrales de encendido y apagado (histéresis), lo cual no se probó aquí. Además, el programa solo es tan confiable como su conexión: si el servidor se apaga, el programa se detiene con un error.
+
+\section{Conclusiones}
+Se creó un programa en Python que se conecta a un servidor OPC UA, lee una variable cada segundo y la guarda en un CSV con fecha y hora, y se lo amplió a un termostato que escribe en el servidor. Con una temperatura simulada entre 400 y 600, el ventilador siguió la regla de 500 en los 67 ciclos registrados. Para llegar ahí hubo que crear dos variables en el servidor y simular la temperatura, porque las variables de demostración del servidor gratuito no podían cumplir el planteamiento de la guía. La temperatura no sale de un proceso real, y las comprobaciones se hicieron con un servidor simulado, no con un equipo físico. Aun así, la práctica muestra cómo un programa propio puede leer y escribir datos industriales por OPC UA, que es la base para llevar esos datos a análisis y a inteligencia artificial.
+
+\begin{thebibliography}{9}
+\bibitem{opcua} IEC 62541 (serie), \emph{OPC Unified Architecture}, Int. Electrotechnical Commission, Ginebra, Suiza.
+\bibitem{asyncua} FreeOpcUa, ``opcua-asyncio (asyncua).'' [Online]. Available: \url{https://github.com/FreeOpcUa/opcua-asyncio}
+\bibitem{prosys} Prosys OPC, ``Prosys OPC UA Simulation Server.'' [Online]. Available: \url{https://prosysopc.com}
+\bibitem{uaexpert} Unified Automation, ``UaExpert: a full-featured OPC UA client.'' [Online]. Available: \url{https://www.unified-automation.com/downloads/opc-ua-clients.html}
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,289 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+
+\title{Estimación de Modelos con Yule-Walker, Mínimos Cuadrados y Mínimos Cuadrados Recursivos:\\Informe de la Tarea 2}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Este informe explica, con palabras sencillas, cómo se ajusta un modelo matemático a datos. Se hacen cuatro trabajos: (1) un modelo AR de una serie real, por las ecuaciones de Yule-Walker; (2) el ajuste de una curva con un polinomio, por mínimos cuadrados (MC); (3) un modelo de primer orden para el flujo y la posición de una válvula, por MC, con la simulación de un escalón de 5~V y de una senoidal de 2.5~V de amplitud, 5~V de nivel medio y 0.1~Hz; y (4) el mismo modelo de la válvula con mínimos cuadrados recursivos (RLS), que aprende dato a dato. Con factor de olvido igual a 1, el RLS termina con los mismos parámetros que MC (diferencias menores a $4\times10^{-5}$). Todos los cálculos se hicieron en MATLAB.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Yule-Walker, mínimos cuadrados, mínimos cuadrados recursivos, modelo ARX, válvula de control.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Un \emph{modelo} es una fórmula con pocos números, llamados \emph{parámetros}, que describe cómo se comporta algo. \emph{Estimar} es encontrar esos números a partir de datos. La idea de los \emph{mínimos cuadrados} (MC) es sencilla: se prueban valores de los parámetros y se escogen los que hacen más pequeña la suma de los errores al cuadrado entre lo que mide el sistema y lo que predice el modelo.
+
+En los cuatro trabajos se usa esa misma idea. La Tabla~\ref{tab:glosario} resume los términos que aparecen.
+
+\begin{table}[htbp]
+\caption{Términos usados en el informe}
+\centering
+\small
+\begin{tabular}{p{0.2\linewidth}p{0.7\linewidth}}
+\hline
+\textbf{Término} & \textbf{Significado sencillo} \\
+\hline
+AR($p$) & Cada dato se explica con los $p$ datos anteriores más un ruido. \\
+Yule-Walker & Forma de calcular los parámetros de un AR a partir de las autocorrelaciones. \\
+PACF & Indica cuántos datos anteriores sirven de verdad (se usa para elegir $p$). \\
+ECM & Error cuadrático medio: el promedio de los errores al cuadrado. \\
+ARX & Modelo donde la salida de hoy depende de la salida de ayer y de la entrada. \\
+FIT & Porcentaje de ajuste: 100~\% es perfecto; 0~\% no es mejor que usar el promedio. \\
+RLS & MC recursivo: corrige los parámetros con cada dato nuevo. \\
+Factor de olvido $\lambda$ & Cuánto pesan los datos viejos en el RLS ($\lambda=1$: todos igual). \\
+\hline
+\end{tabular}
+\label{tab:glosario}
+\end{table}
+
+\section{Trabajo 1 (Activity no.~1): Modelo AR por Yule-Walker}
+
+\subsection{Qué se hizo}
+Se tiene una serie de $N=100$ datos (\texttt{ar.txt}). Se supone que cada dato depende de los $p$ anteriores:
+\begin{equation}
+z_t=\varphi_1 z_{t-1}+\cdots+\varphi_p z_{t-p}+a_t
+\end{equation}
+donde $a_t$ es un ruido blanco (aleatorio e impredecible) de varianza $\sigma_a^2$. Los números $\varphi_i$ se calculan con las ecuaciones de Yule-Walker, $\hat{\boldsymbol\varphi}=P^{-1}\boldsymbol\rho$, donde $\boldsymbol\rho$ reúne las autocorrelaciones de la serie (qué tanto se parece a sí misma desplazada) y $P$ es una matriz formada con ellas.
+
+El enunciado no dice cuánto vale $p$. Se eligió con la PACF: si el valor de hace $k$ pasos ya no aporta información nueva, su barra cae dentro de la banda del 95~\% ($\pm1.96/\sqrt N$). En la Fig.~\ref{fig:pacf} la PACF corta tras el rezago 2, por lo que $p=2$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/01_pacf.png}
+\caption{PACF y banda del 95~\%: solo los dos primeros rezagos importan.}
+\label{fig:pacf}
+\end{figure}
+
+\subsection{Resultados}
+La Tabla~\ref{tab:yw} da los números estimados. Las raíces del polinomio característico ($0.7315\pm1.0458j$) tienen módulo $1.276>1$: el modelo es \emph{estacionario}, es decir, no crece sin límite. Como $\sigma_a^2/\sigma_z^2\approx0.43$, el modelo deja sin explicar cerca del 43~\% de la variación de la serie, que es el ruido.
+
+\begin{table}[htbp]
+\caption{Parámetros del AR(2) estimado}
+\centering
+\begin{tabular}{lc}
+\hline
+\textbf{Parámetro} & \textbf{Valor} \\
+\hline
+$\varphi_1$ & 0.898208 \\
+$\varphi_2$ & $-0.613929$ \\
+$\sigma_z^2$ (varianza de la serie) & 0.021272 \\
+$\sigma_a^2$ (varianza del ruido) & 0.009149 \\
+\hline
+\end{tabular}
+\label{tab:yw}
+\end{table}
+
+El \emph{espectro de potencia} (Fig.~\ref{fig:espectro}) muestra en qué frecuencias oscila la serie. Tiene un solo pico en $f=0.150$: la serie se repite más o menos cada $1/0.150\approx6.7$ muestras.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/02_espectro.png}
+\caption{Espectro de potencia del AR(2) estimado. El pico está en $f=0.150$.}
+\label{fig:espectro}
+\end{figure}
+
+\subsection{Síntesis de la serie}
+\emph{Sintetizar} es generar una serie nueva con el modelo y un ruido nuevo. Se hizo partiendo de los datos reales y de valores aleatorios (Fig.~\ref{fig:series}). La serie sintetizada sigue a la real unos 10--15 pasos y luego se separa, pero conserva el período ($\approx$6.7 muestras) y el tamaño de la oscilación: el modelo reproduce el \emph{carácter} de la serie, no su trayectoria exacta.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/03_series_sintetizadas.png}
+\caption{Serie real y serie sintetizada con dos condiciones iniciales.}
+\label{fig:series}
+\end{figure}
+
+\subsection{El error de la síntesis}
+El error $e_t=z_t-ze_t$ (serie real menos sintetizada) tiene media 0.0089 y varianza 0.0371. Su autocorrelación sale de la banda en los rezagos 1, 3 y 4, y su periodograma no es plano (Fig.~\ref{fig:err}): el error \emph{no es ruido blanco}. Eso es normal. La serie real y la sintetizada siguen la misma regla AR(2), pero con ruidos distintos; su diferencia hereda la oscilación del modelo. No significa que el ajuste esté mal.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/04_error_mismasCI.png}
+\caption{Error de la síntesis: serie, autocorrelación y periodograma.}
+\label{fig:err}
+\end{figure}
+
+\section{Trabajo 2 (Activity no.~2): Ajuste de una curva con un polinomio}
+
+\subsection{Qué se hizo}
+Se quiere aproximar la curva $y_0=\tan(0.9\,\pi u_0/2)$, con $u_0$ entre 0 y 1 (100 puntos), con un polinomio $\hat y=\theta_0+\theta_1u_0+\cdots+\theta_nu_0^{\,n}$. La curva no es una recta, pero el polinomio sí es lineal en sus coeficientes $\theta_i$, así que se pueden calcular con MC:
+\begin{equation}
+\hat\theta=(\Phi^T\Phi)^{-1}\Phi^TY
+\label{eq:ls}
+\end{equation}
+donde $Y$ son los valores de la curva y $\Phi$ tiene una columna por cada potencia de $u_0$. En el programa se usa el operador \texttt{\textbackslash}, que resuelve lo mismo de forma más estable.
+
+\subsection{Resultados}
+\begin{table}[htbp]
+\caption{Coeficientes y error (ECM) según el grado $n$}
+\centering
+\begin{tabular}{lccc}
+\hline
+ & $n=2$ & $n=3$ & $n=5$ \\
+\hline
+$\theta_0$ & 0.4853 & $-0.2812$ & $-0.0873$ \\
+$\theta_1$ & $-3.191$ & 6.245 & 4.978 \\
+$\theta_2$ & 7.287 & $-16.42$ & $-31.28$ \\
+$\theta_3$ & -- & 15.81 & 103.1 \\
+$\theta_4$ & -- & -- & $-139.6$ \\
+$\theta_5$ & -- & -- & 68.98 \\
+\hline
+ECM & 0.1314 & 0.0368 & 0.0029 \\
+\hline
+\end{tabular}
+\label{tab:theta}
+\end{table}
+
+Con $n=2$ el polinomio no alcanza a seguir la curva cerca de $u_0=1$, donde sube con fuerza; con $n=5$ el ajuste es casi exacto (Fig.~\ref{fig:ajuste}). Al probar grados de 1 a 8, el ECM baja de 0.438 a $6.2\times10^{-5}$ (Fig.~\ref{fig:ecm}). Aquí no hay ruido, por eso más términos siempre mejoran el ajuste. Con datos ruidosos, demasiados términos terminarían ajustando el ruido.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/actividad2_ajuste_matlab.png}
+\caption{Curva real y polinomios de grado 2, 3 y 5.}
+\label{fig:ajuste}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/actividad2_ecm_vs_n_matlab.png}
+\caption{ECM según el grado del polinomio (escala logarítmica).}
+\label{fig:ecm}
+\end{figure}
+
+\section{Trabajo 3: Mínimos cuadrados sobre la válvula (valve.txt)}
+
+\subsection{Datos y modelo}
+El registro de la válvula (\texttt{valveProp}) tiene $N=501$ datos, uno por segundo: el voltaje de control $u$ (escalones entre 2 y 6~V), el flujo $q$ [l/min] y la posición $x$ [rad]. El enunciado menciona \texttt{valve.txt}; se usó la versión con encabezados de tres columnas. Para cada salida $y$ se usó un modelo ARX de primer orden:
+\begin{equation}
+y_k=a_1\,y_{k-1}+b_1\,u_{k-1-d}\;[+\,c]
+\label{eq:arx}
+\end{equation}
+En palabras: la salida de ahora depende de la salida del segundo anterior y de la entrada de hace $d$ segundos ($d$ es el retardo de la válvula). Los parámetros se calculan con MC como en \eqref{eq:ls}. El retardo se escogió con el menor error: $d=1$ para la posición y $d=5$ para el flujo.
+
+Se compararon dos versiones: \textbf{A}, sin la constante $c$ y partiendo de cero; y \textbf{B}, con la constante $c$, que representa el nivel de reposo de la válvula, partiendo del reposo a 2~V (el valor inicial del registro).
+
+\subsection{Parámetros estimados}
+\begin{table}[htbp]
+\caption{Parámetros estimados y ajuste (simulación libre)}
+\centering
+\begin{tabular}{llccccc}
+\hline
+Salida & Mod. & $a_1$ & $b_1$ & $c$ & $K$ & FIT\,\% \\
+\hline
+$x$ ($d{=}1$) & A & 0.9291 & 0.0701 & -- & 0.989 & 70.8 \\
+$x$ ($d{=}1$) & B & 0.9352 & 0.0733 & $-0.041$ & 1.131 & 76.2 \\
+$q$ ($d{=}5$) & A & 0.9754 & 0.0145 & -- & 0.588 & $-30.9$ \\
+$q$ ($d{=}5$) & B & 0.8839 & 0.0254 & 0.175 & 0.219 & 67.4 \\
+\hline
+\end{tabular}
+\label{tab:arx}
+\end{table}
+
+Dos cantidades ayudan a interpretar el modelo. La \emph{ganancia} $K=b_1/(1-a_1)$ dice cuánto cambia la salida por cada voltio, cuando ya se estabilizó. La \emph{constante de tiempo} $\tau=-T_s/\ln a_1$ dice qué tan lenta responde. Para la posición, $\tau=13.5$~s (A) y 15.0~s (B); para el flujo con el modelo B, 8.1~s. Estos valores concuerdan con la identificación gráfica que se hizo antes con la misma válvula (Miller): posición $0.987$~rad/V con $\tau=13.3$~s y flujo $0.226$~(l/min)/V con $\tau=8.5$~s.
+
+El modelo A del flujo falla (FIT negativo) porque el flujo no vale cero cuando $u$ es cero: se mueve entre 2 y 2.8~l/min para 2--6~V. Sin la constante $c$, el modelo no puede reproducir ese nivel (Fig.~\ref{fig:valv}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/a2_ajuste_datos_matlab.png}
+\caption{Datos de la válvula y simulación de los modelos A y B.}
+\label{fig:valv}
+\end{figure}
+
+\subsection{Simulación del escalón y de la senoidal}
+Con los modelos se simularon 150~s con (a) un escalón de 5~V y (b) $u(t)=5+2.5\sin(2\pi\,0.1\,t)$~V (Fig.~\ref{fig:sint}). Con el escalón, la posición se estabiliza en $\approx5.0$~rad (modelo B) y el flujo en $\approx2.60$~l/min. Con la senoidal, la posición oscila alrededor de 5~rad con una amplitud de unos 0.3~rad y el flujo apenas varía $\pm0.1$~l/min: como la válvula responde con lentitud ($\tau\approx15$~s) y la senoidal tarda solo 10~s en repetirse, la válvula casi no alcanza a seguirla. La senoidal llega a 7.5~V y los datos solo cubren 2--6~V, así que este resultado es una extrapolación fuera del rango medido.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/a2_sintesis_matlab.png}
+\caption{Simulación con escalón de 5~V y con senoidal para flujo y posición.}
+\label{fig:sint}
+\end{figure}
+
+\section{Trabajo 4: Mínimos cuadrados recursivos (RLS) sobre la válvula}
+
+\subsection{Qué es y cómo funciona}
+MC usa los 501 datos de golpe. El RLS los lee de uno en uno y, con cada dato nuevo, corrige los parámetros. En cada paso:
+\begin{enumerate}
+\item se predice la salida con los parámetros actuales, $\hat y_k=\boldsymbol\phi_k^T\hat\theta_{k-1}$;
+\item se calcula el error de predicción $e_k=y_k-\hat y_k$;
+\item se corrige: $\hat\theta_k=\hat\theta_{k-1}+K_k\,e_k$, donde la ganancia $K_k$ es mayor cuando el estimado todavía es incierto.
+\end{enumerate}
+La incertidumbre se guarda en una matriz $P$, que al inicio se hace grande ($P_0=1000\,I$, es decir, ``no sé nada'') y se reduce con cada dato. El \emph{factor de olvido} $\lambda$ controla la memoria: con $\lambda=1$ todos los datos pesan igual; con $\lambda=0.98$ los datos viejos pesan cada vez menos (se recuerdan unas $1/(1-\lambda)=50$ muestras). El modelo es el mismo de \eqref{eq:arx} con constante, con el vector $\boldsymbol\phi_k=[y_{k-1},\,u_{k-1-d},\,1]^T$.
+
+\subsection{Resultados}
+La Tabla~\ref{tab:rls} compara los parámetros finales. Con $\lambda=1$, el RLS termina con los \textbf{mismos} parámetros que MC: las diferencias son de $2\times10^{-6}$ a $3\times10^{-5}$. Es lo esperado, porque matemáticamente es el mismo cálculo hecho paso a paso. La diferencia depende de $P_0$: con $P_0=1,\,10^2,\,10^4,\,10^6$ baja de $2.9\times10^{-3}$ a $3.0\times10^{-9}$ (posición).
+
+\begin{table}[htbp]
+\caption{Parámetros finales: MC y RLS (modelo con constante)}
+\centering
+\begin{tabular}{llccc}
+\hline
+Salida & Método & $a_1$ & $b_1$ & $c$ \\
+\hline
+$x$ & MC & 0.93522 & 0.07328 & $-0.04081$ \\
+$x$ & RLS, $\lambda=1$ & 0.93521 & 0.07329 & $-0.04081$ \\
+$x$ & RLS, $\lambda=0.98$ & 0.90765 & 0.09981 & $-0.04637$ \\
+\hline
+$q$ & MC & 0.88385 & 0.02540 & 0.17542 \\
+$q$ & RLS, $\lambda=1$ & 0.88383 & 0.02540 & 0.17546 \\
+$q$ & RLS, $\lambda=0.98$ & 0.81744 & 0.03162 & 0.32408 \\
+\hline
+\end{tabular}
+\label{tab:rls}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.78\textwidth]{img/a2_rls_parametros_matlab.png}\\[2mm]
+\includegraphics[width=0.78\textwidth]{img/a2_rls_error_matlab.png}
+\caption{RLS sobre la válvula. Arriba: cómo cambian los parámetros dato a dato (azul: $\lambda=1$; rojo: $\lambda=0.98$; línea negra: resultado de MC), para la posición (fila superior) y el flujo (fila inferior). Abajo: error de predicción a un paso, para la posición y el flujo.}
+\label{fig:rlsp}
+\end{figure*}
+
+La Fig.~\ref{fig:rlsp} (arriba) muestra el aprendizaje. Hay tres cosas que observar:
+\begin{itemize}
+\item \textbf{Se aprende cuando la entrada se mueve.} Los parámetros dan un salto cada vez que cambia el voltaje y casi no se mueven mientras $u$ es constante: si la entrada no cambia, no hay información nueva.
+\item \textbf{Convergencia rápida.} Con $\lambda=1$, el estimado queda a menos del 10~\% del resultado de MC desde la muestra 25 (posición) y 19 (flujo).
+\item \textbf{Con $\lambda=0.98$ el estimado es más nervioso.} Solo recuerda las últimas $\approx$50 muestras, y en muchas de ellas $u$ es constante, así que casi no hay información. Por eso termina en valores distintos (por ejemplo, $c=0.324$ en el flujo contra 0.175 de MC).
+\end{itemize}
+
+El error de predicción a un paso es casi igual con ambos $\lambda$ (RMS 0.116 y 0.124 en la posición; 0.090 y 0.091 en el flujo; Fig.~\ref{fig:rlsp}, abajo). Es decir, los dos predicen bien, pero con $\lambda=0.98$ los parámetros son menos confiables.
+
+
+
+\subsection{Cuándo conviene cada uno}
+Esta válvula no cambia con el tiempo, por lo que MC y el RLS con $\lambda=1$ dan lo mismo, y los parámetros de la síntesis del trabajo 3 son válidos. El RLS sirve cuando los datos llegan en tiempo real o cuando el sistema cambia (por ejemplo, por desgaste). En ese caso se usa $\lambda<1$ y se acepta un estimado algo más ruidoso a cambio de seguir los cambios.
+
+\section{Conclusiones}
+\begin{itemize}
+\item Yule-Walker y la PACF permitieron escoger $p=2$ y obtener un AR(2) estacionario con un espectro que oscila cada $\approx$6.7 muestras. El error de la síntesis no es ruido blanco porque compara dos series con ruidos distintos.
+\item Un polinomio se ajusta con el mismo MC porque es lineal en sus coeficientes; sin ruido, más grados reducen el error (ECM de 0.438 a $6.2\times10^{-5}$).
+\item En la válvula, un ARX de primer orden por MC reproduce la posición (FIT 76~\%) y, con constante, también el flujo (FIT 67~\%), con valores coherentes con la identificación gráfica. Sin la constante, el flujo no se ajusta.
+\item El RLS con $\lambda=1$ da los mismos parámetros que MC; con $\lambda=0.98$ sigue más rápido a los cambios, pero el estimado es menos estable. Aprende solo cuando la entrada se mueve.
+\item La senoidal de 7.5~V excede el rango de los datos (2 a 6~V); para validar esa simulación habría que medir la válvula con ese voltaje.
+\end{itemize}
+
+\begin{thebibliography}{3}
+\bibitem{minchala2026}
+L. I. Minchala, ``03\_parametricModeling.pdf,'' Modelado e Identificación de Sistemas, Maestría en Ciencias de la Ingeniería Eléctrica, Universidad de Cuenca, 2026.
+\bibitem{box2015}
+G. E. P. Box, G. M. Jenkins, G. C. Reinsel, and G. M. Ljung, \emph{Time Series Analysis: Forecasting and Control}, 5th ed. Hoboken, NJ, USA: Wiley, 2015.
+\bibitem{ljung1999}
+L. Ljung, \emph{System Identification: Theory for the User}, 2nd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1999.
+\end{thebibliography}
+
+\end{document}

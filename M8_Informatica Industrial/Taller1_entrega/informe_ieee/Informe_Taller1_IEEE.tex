@@ -13,19 +13,19 @@
 
 \begin{document}
 
-\title{Contenedores Docker para un laboratorio de tecnología operacional: de una imagen propia a ot-lab}
+\title{Contenedores Docker para un laboratorio industrial: de una imagen propia a ot-lab}
 
 \author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
 \IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
 Universidad de Cuenca, Cuenca, Ecuador\\
-Asignatura: M8 Informática Industrial --- Docente: Ph.D. Pablo Andrés Barbecho Bautista\\
+Asignatura: M8 Informática Industrial\\
 Septiembre de 2026\\
 efrain.alvarado@ucuenca.edu.ec}}
 
 \maketitle
 
 \begin{abstract}
-Se documenta el Taller 1 de Informática Industrial, que lleva desde una imagen Docker propia hasta el despliegue de ot-lab, un laboratorio de tecnología operacional (OT) de nueve servicios. Se construye una imagen basada en Ubuntu 24.04 (120~MB en disco, 30,4~MB de contenido) y se publica en Docker Hub. Con cinco contenedores en una red \emph{bridge} propia se comprueba que la resolución de nombres es un servicio de las redes definidas por el usuario, y que dos redes \emph{bridge} distintas quedan aisladas aunque se use la dirección IP. El mismo montaje se declara en un archivo de Compose y se registra en un archivo de evidencias, lo que destapa que \code{sleep} no escribe en la salida estándar y deja vacío el registro de Compose. Finalmente se despliega ot-lab y se superan sus comprobaciones: nueve servicios activos, lectura Modbus \code{[25, 72, 0]}, variable OPC UA dentro de rango, honeypot activo y acceso a Ignition. Se reportan además dos defectos del repositorio de ot-lab, uno de ellos en los puertos publicados del honeypot, con su corrección.
+Se documenta el Taller 1 de Informática Industrial, que va desde crear una imagen Docker propia hasta poner en marcha ot-lab, un laboratorio industrial con nueve servicios. Una imagen es el molde de un programa y un contenedor es ese molde en funcionamiento. Se construyó una imagen basada en Ubuntu 24.04 (120~MB en disco, 30,4~MB de contenido propio) y se publicó en Docker Hub. Con cinco contenedores en una red propia se comprobó que los contenedores se encuentran por nombre solo en las redes creadas por el usuario, y que dos redes distintas quedan aisladas aunque se use la dirección IP. El mismo montaje se escribió en un archivo de Compose y se registró en un archivo de evidencias; así se descubrió que el comando \code{sleep} no escribe nada y deja vacío el registro. Finalmente se puso en marcha ot-lab y se superaron sus comprobaciones: nueve servicios activos, lectura Modbus \code{[25, 72, 0]}, una variable OPC UA dentro de rango, el equipo señuelo (\emph{honeypot}) activo y acceso a Ignition. También se reportan dos defectos del repositorio de ot-lab y su corrección.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -33,16 +33,16 @@ Docker, Docker Compose, redes \emph{bridge}, ot-lab, tecnología operacional, Mo
 \end{IEEEkeywords}
 
 \section{Introducción}
-Un laboratorio de redes industriales exige equipos, licencias y una planta que muchas veces no están disponibles. Los contenedores resuelven parte del problema: empaquetan cada servicio con sus dependencias y permiten reproducir el mismo entorno en cualquier equipo~\cite{merkel}. En lugar de una máquina virtual completa por servicio, cada contenedor comparte el núcleo del anfitrión y arranca en segundos~\cite{docker_docs}.
+Un laboratorio de redes industriales necesita equipos, licencias y una planta que muchas veces no están disponibles. Los contenedores resuelven parte del problema: empaquetan cada programa con todo lo que necesita y permiten repetir el mismo entorno en cualquier computador~\cite{merkel}. A diferencia de una máquina virtual completa por programa, cada contenedor comparte el sistema base del computador y arranca en segundos~\cite{docker_docs}.
 
-Este trabajo cubre los cuatro bloques del Taller 1: conceptos y construcción de una imagen, datos y redes, Docker Compose, y puesta en marcha de ot-lab~\cite{otlab}, el laboratorio del curso, que reúne un PLC virtual, servidores Modbus y OPC UA, dos sistemas SCADA, una pasarela de flujos, un bróker MQTT y un honeypot. El énfasis está en lo que se comprobó con evidencia y en los hallazgos que no estaban en la guía.
+Este trabajo cubre los cuatro bloques del Taller 1: conceptos y construcción de una imagen, datos y redes, Docker Compose, y puesta en marcha de ot-lab~\cite{otlab}, el laboratorio del curso. ot-lab reúne un PLC virtual (controlador), servidores Modbus y OPC UA (que son idiomas que usan los equipos industriales), dos sistemas SCADA (pantallas de supervisión), un programa de flujos de datos, un servidor de mensajes MQTT y un señuelo. Se pone el énfasis en lo que se comprobó con evidencia y en los hallazgos que no venían en la guía.
 
 \section{Entorno}
-Todo se ejecutó en Windows 11 con Docker Desktop 4.92.0 (motor 29.8.0, API 1.56) sobre WSL~2 y Ubuntu, en una máquina con unos 7,6~GiB de memoria asignados al motor. Los comandos se ejecutaron en WSL, no en PowerShell, y el repositorio de ot-lab se clonó dentro del sistema de archivos de Linux. Las evidencias se generaron con un guion de bitácora, \code{bitacora.sh}, que numera cada salida y las empaqueta en \code{T1\_evidencias.tgz}.
+Todo se ejecutó en Windows 11 con Docker Desktop 4.92.0 (motor 29.8.0, API 1.56) sobre WSL~2 y Ubuntu, que es un Linux que corre dentro de Windows, en un equipo con unos 7,6~GiB de memoria asignados a Docker. Los comandos se escribieron en la terminal de Ubuntu (WSL), no en PowerShell, y el repositorio de ot-lab se copió dentro del sistema de archivos de Linux. Las evidencias se generaron con un guion de bitácora, \code{bitacora.sh}, que numera cada resultado y los empaqueta en \code{T1\_evidencias.tgz}.
 
 \section{Bloque A: imagen propia}
 \subsection{Construcción}
-La imagen \code{ubuntu\_ot:v1} parte de \code{ubuntu:24.04} e instala \code{iputils-ping} y \code{nano}. Cada instrucción del Dockerfile (Fig.~\ref{fig:dockerfile}) crea una capa de solo lectura; las órdenes encadenadas con \code{\&\&} y la limpieza de \code{/var/lib/apt/lists} en la misma instrucción evitan que los archivos temporales queden en el historial.
+La imagen \code{ubuntu\_ot:v1} parte de \code{ubuntu:24.04} e instala \code{iputils-ping} y \code{nano}. El \emph{Dockerfile} (Fig.~\ref{fig:dockerfile}) es la receta de la imagen: cada instrucción crea una capa de solo lectura. Encadenar las órdenes con \code{\&\&} y borrar la lista temporal de paquetes (\code{/var/lib/apt/lists}) en la misma instrucción evita que esos archivos temporales queden guardados en la imagen.
 
 \begin{figure}[t]
 \centering
@@ -61,11 +61,11 @@ CMD ["bash"]
 \label{fig:dockerfile}
 \end{figure}
 
-La imagen ocupa 120~MB en disco, de los cuales 30,4~MB son contenido propio, y se compone de la capa base de \code{ubuntu:24.04} (87,6~MB), la instalación de paquetes (2,45~MB) y dos capas de metadatos (\code{WORKDIR} y \code{CMD}) sin tamaño. Se publicó en Docker Hub como \code{chino111160/ubuntu\_ot:v1}, con digest \code{sha256:1dbe389e7d85\ldots}. Para verificar la publicación se borró la copia local y se volvió a bajar la imagen desde el registro.
+La imagen ocupa 120~MB en disco, de los cuales 30,4~MB son contenido propio. Se compone de la capa base de \code{ubuntu:24.04} (87,6~MB), la instalación de paquetes (2,45~MB) y dos capas de datos descriptivos (\code{WORKDIR} y \code{CMD}) sin tamaño. Se publicó en Docker Hub como \code{chino111160/ubuntu\_ot:v1}, con una huella única (\emph{digest}) \code{sha256:1dbe389e7d85\ldots}. Para verificar la publicación se borró la copia local y se volvió a bajar la imagen desde Docker Hub.
 
 \section{Bloque B: datos y red}
 \subsection{Ejercicio 1: cinco nodos en una red propia}
-Se crearon cinco contenedores (\code{ub1} a \code{ub5}) en la red \emph{bridge} definida por el usuario \code{red\_ot} y se hizo \code{ping} de \code{ub1} a \code{ub5} (Tabla~\ref{tab:ping}).
+Se crearon cinco contenedores (\code{ub1} a \code{ub5}) en una red privada creada por el usuario, llamada \code{red\_ot} (de tipo \emph{bridge}), y se hizo \code{ping} (un aviso de ida y vuelta para ver si hay conexión) de \code{ub1} a \code{ub5} (Cuadro~\ref{tab:ping}).
 
 \begin{table}[t]
 \centering
@@ -76,22 +76,22 @@ Se crearon cinco contenedores (\code{ub1} a \code{ub5}) en la red \emph{bridge} 
 \toprule
 Prueba & Pérdida & Resultado \\
 \midrule
-Por nombre (\code{ub5}) & 0~\% & rtt medio 0,139~ms \\
-Por IP (172.18.0.6) & 0~\% & rtt medio 0,142~ms \\
+Por nombre (\code{ub5}) & 0~\% & tiempo medio 0,139~ms \\
+Por IP (172.18.0.6) & 0~\% & tiempo medio 0,142~ms \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-El \emph{ping} por nombre funciona porque en una red definida por el usuario el motor de Docker ofrece un servidor DNS interno que resuelve el nombre de cada contenedor. La red por defecto no tiene ese servicio.
+El \emph{ping} por nombre funciona porque en una red creada por el usuario Docker ofrece un servicio interno (DNS) que traduce el nombre de cada contenedor a su dirección, como una agenda de contactos. La red que Docker trae por defecto no tiene ese servicio.
 
 \subsection{Retos A y B}
-\emph{Reto A.} Al sacar \code{ub5} de la red, el \emph{ping} por nombre falla con \code{No address associated with hostname}: el DNS interno ya no tiene ese nombre.
+\emph{Reto A.} Al sacar \code{ub5} de la red, el \emph{ping} por nombre falla con \code{No address associated with hostname}: la agenda interna ya no tiene ese nombre.
 
-\emph{Reto B.} Se creó un contenedor \code{ubX} sin indicar red, de modo que quedó en la \emph{bridge} por defecto (172.17.0.2). Desde \code{ub1}, el nombre \code{ubX} no se resuelve (\code{Name or service not known}) y, más importante, el \emph{ping} por IP da \textbf{100~\% de pérdida}. No es solo que falte el DNS: dos redes \emph{bridge} distintas están aisladas entre sí, y esa propiedad sirve para segmentar una planta simulada.
+\emph{Reto B.} Se creó un contenedor \code{ubX} sin indicar red, de modo que quedó en la red por defecto (172.17.0.2). Desde \code{ub1}, el nombre \code{ubX} no se encuentra (\code{Name or service not known}) y, más importante, el \emph{ping} por IP da \textbf{100~\% de pérdida}. No es solo que falte la agenda de nombres: dos redes distintas quedan aisladas entre sí. Esa propiedad sirve para separar las zonas de una planta simulada.
 
 \section{Bloque C: Docker Compose}
 \subsection{Ejercicio 2: el montaje en un archivo}
-El Ejercicio 1 se declaró en un único \code{compose.yaml} (Fig.~\ref{fig:compose}), con un ancla de YAML (\code{\&nodo}) que define una vez la plantilla y cuatro alias (\code{*nodo}) que la reutilizan. Con \code{docker compose up -d} los cinco servicios quedaron en \emph{Up} en la red \code{taller1-compose\_red\_ot} (172.18.0.0/16), y el \emph{ping} entre ellos volvió a dar 0~\% de pérdida (rtt medio 0,107~ms).
+Docker Compose permite describir varios contenedores en un solo archivo. El Ejercicio 1 se escribió en un único \code{compose.yaml} (Fig.~\ref{fig:compose}), con una plantilla que se define una vez (\code{\&nodo}) y se reutiliza cuatro veces (\code{*nodo}). Con \code{docker compose up -d} los cinco servicios quedaron en marcha (\emph{Up}) en la red \code{taller1-compose\_red\_ot} (172.18.0.0/16), y el \emph{ping} entre ellos volvió a dar 0~\% de pérdida (tiempo medio 0,107~ms).
 
 \begin{figure}[t]
 \centering
@@ -115,15 +115,15 @@ networks:
 \end{figure}
 
 \subsection{Ejercicio 3: bitácora y un hallazgo}
-\code{bitacora.sh} ejecuta nueve órdenes (versión, imágenes, contenedores, \code{up}, estado, \emph{ping}, inspección de la red, registros y estadísticas) y guarda cada salida en un archivo numerado. Genera \code{T1\_evidencias.tgz}, de 7,4~KB. Las estadísticas muestran el costo real: cada nodo Ubuntu consume entre 0,75 y 2,5~MiB de memoria y 0~\% de CPU, frente a 1,09~GiB de Ignition.
+\code{bitacora.sh} ejecuta nueve órdenes (versión, imágenes, contenedores, arranque, estado, \emph{ping}, inspección de la red, registros y estadísticas) y guarda cada resultado en un archivo numerado. Genera \code{T1\_evidencias.tgz}, de 7,4~KB. Las estadísticas muestran el costo real: cada nodo Ubuntu usa entre 0,75 y 2,5~MiB de memoria y 0~\% de procesador, frente a 1,09~GiB de Ignition.
 
-\textbf{Hallazgo.} Con el comando de la diapositiva, \code{command: sleep infinity}, el archivo \code{07\_compose.log} queda \textbf{vacío}. La causa es que \code{sleep} no escribe nada en la salida estándar y \code{docker compose logs} solo muestra lo que sale por la salida estándar o por la de errores. Se cambió el comando para que el contenedor escriba una línea al arrancar y luego ceda el control a \code{sleep} con \code{exec}, de modo que \code{sleep} quede como proceso principal (PID~1) y reciba las señales de parada. El registro quedó con cinco líneas con marca de tiempo, una por nodo.
+\textbf{Hallazgo.} Con el comando de la diapositiva, \code{command: sleep infinity}, el archivo \code{07\_compose.log} queda \textbf{vacío}. La causa es que \code{sleep} no escribe nada en la salida estándar, y \code{docker compose logs} solo muestra lo que sale por ahí (o por la salida de errores). Se cambió el comando para que el contenedor escriba una línea al arrancar y luego deje a \code{sleep} como proceso principal (con \code{exec}), de modo que reciba las órdenes de parada. El registro quedó con cinco líneas con hora, una por nodo.
 
-\textbf{Diferencia con Docker 29.} La orden \code{docker inspect -f '\{\{.NetworkSettings.IPAddress\}\}'} ya no devuelve la dirección en contenedores de la \emph{bridge} por defecto; hay que usar \code{.NetworkSettings.Networks.bridge.IPAddress}.
+\textbf{Diferencia con Docker 29.} La orden \code{docker inspect -f '\{\{.NetworkSettings.IPAddress\}\}'} ya no devuelve la dirección de los contenedores de la red por defecto; hay que usar \code{.NetworkSettings.Networks.bridge.IPAddress}.
 
 \section{Bloque D: puesta en marcha de ot-lab}
 \subsection{Los nueve servicios}
-ot-lab levanta nueve servicios en la red \emph{bridge} \code{172.28.0.0/24}, cada uno con IP fija (Tabla~\ref{tab:servicios}).
+ot-lab levanta nueve servicios en la red \code{172.28.0.0/24}, cada uno con una dirección IP fija (Cuadro~\ref{tab:servicios}).
 
 \begin{table}[t]
 \centering
@@ -132,28 +132,28 @@ ot-lab levanta nueve servicios en la red \emph{bridge} \code{172.28.0.0/24}, cad
 \footnotesize
 \begin{tabular}{@{}llp{3.3cm}@{}}
 \toprule
-Servicio & IP / puerto & Rol \\
+Servicio & IP / puerto & Papel \\
 \midrule
 \code{openplc} & .10 / 8080, 502 & PLC virtual \\
 \code{opc-plc} & .20 / 4850 (50000) & Servidor OPC UA simulado \\
 \code{opcua-py} & .21 / 4840 & Servidor OPC UA propio \\
-\code{modbus-sim} & .30 / 5020 & Esclavo Modbus \\
+\code{modbus-sim} & .30 / 5020 & Equipo Modbus simulado \\
 \code{ignition} & .50 / 8088 & SCADA comercial \\
 \code{fuxa} & .51 / 1881 & SCADA abierto \\
-\code{node-red} & .52 / 1880 & Pasarela de flujos \\
-\code{mosquitto} & .60 / 1883 & Bróker MQTT \\
-\code{conpot} & .90 / 10502, 10080 & Honeypot S7-200 \\
+\code{node-red} & .52 / 1880 & Programa de flujos de datos \\
+\code{mosquitto} & .60 / 1883 & Servidor de mensajes MQTT \\
+\code{conpot} & .90 / 10502, 10080 & Señuelo (S7-200) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Comprobaciones}
-La Fig.~\ref{fig:verif} reúne las pruebas del guion de verificación, y se resumen en la Tabla~\ref{tab:comprobaciones}.
+La Fig.~\ref{fig:verif} reúne las pruebas del guion de verificación, y el Cuadro~\ref{tab:comprobaciones} las resume.
 
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.4\textwidth]{02_verificaciones_recorte.png}
-\caption{Salida de \code{verificar.sh}: servicios, Modbus, OPC UA, honeypot, MQTT y estado HTTP.}
+\caption{Resultado de \code{verificar.sh}: servicios, Modbus, OPC UA, señuelo, MQTT y estado HTTP.}
 \label{fig:verif}
 \end{figure*}
 
@@ -166,41 +166,41 @@ La Fig.~\ref{fig:verif} reúne las pruebas del guion de verificación, y se resu
 \toprule
 N.º & Comprobación & Resultado \\
 \midrule
-1 & Nueve servicios activos & 9/9 \emph{Up}; \code{ignition} y \code{node-red} \emph{healthy} \\
+1 & Nueve servicios activos & 9/9 \emph{Up}; \code{ignition} y \code{node-red} \emph{healthy} (sanos) \\
 2 & Lectura Modbus & \code{[25, 72, 0]} \\
 3 & \code{Tanque1.Nivel} (OPC UA) & 68,73 (rango 20--80) \\
-4 & Honeypot Conpot & Página \emph{Overview -- Siemens, SIMATIC, S7-200} \\
+4 & Señuelo Conpot & Página \emph{Overview -- Siemens, SIMATIC, S7-200} \\
 5 & Ingreso a Ignition & Sesión \code{admin}, Ignition 8.3.9 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Además se comprobó la publicación y suscripción MQTT por Mosquitto (mensaje \code{hola ot-lab}) y que las cinco interfaces web responden con código HTTP 200 desde el anfitrión. En Ignition 8.3.9 el contador \emph{Trial Mode} indicaba 1:11:49 en la captura de acceso; el modo de prueba dura dos horas y, al agotarse, detiene los módulos pero no el \emph{gateway}, y puede reiniciarse sin límite.
+Además se comprobó que el servidor de mensajes MQTT envía y recibe (mensaje \code{hola ot-lab}) y que las cinco páginas web responden con código HTTP 200 desde el computador. En Ignition 8.3.9, el contador del periodo de prueba (\emph{Trial Mode}) marcaba 1:11:49 en la captura de acceso. Ese periodo dura dos horas; al agotarse detiene algunos módulos, pero no el programa, y se puede reiniciar las veces que haga falta.
 
 \subsection{Interpretación de la lectura Modbus}
-El simulador define sus registros con claves \code{"0"}, \code{"1"} y \code{"2"}, con valores 1234, 25 y 72. Sin embargo, leer tres registros desde el desplazamiento 0 devuelve \code{[25, 72, 0]}. El desfase de uno reproduce la confusión histórica entre la numeración que empieza en 1 (\code{40001}, \code{40002}\ldots) y el direccionamiento desde 0 de las bibliotecas modernas~\cite{modbus_spec}.
+El simulador define sus registros con las claves \code{"0"}, \code{"1"} y \code{"2"}, con valores 1234, 25 y 72. Sin embargo, al leer tres registros desde la posición 0 se obtiene \code{[25, 72, 0]}. Esa diferencia de uno viene de una confusión histórica: algunos documentos numeran los registros desde 1 (\code{40001}, \code{40002}\ldots), mientras que las librerías modernas cuentan desde 0~\cite{modbus_spec}.
 
 \section{Problemas y correcciones}
 \subsection{Defectos del repositorio de ot-lab}
-Al probar el \emph{commit} \code{5d225b1} del 7 de septiembre de 2026 se encontraron dos defectos, que se comunicaron al docente con un \emph{diff} de la corrección:
+Al probar la versión \code{5d225b1} del 7 de septiembre de 2026 se encontraron dos defectos, y se dejó la corrección en un archivo de diferencias (\emph{diff}):
 \begin{enumerate}
-\item \textbf{Los puertos publicados del honeypot no apuntan a ningún servicio.} Los tres archivos de Compose publican \code{10502:502}, \code{10102:102}, \code{10080:80} y \code{10161:161/udp}, pero \code{honeynet/conpot} escucha en puertos altos (Modbus 5020, S7comm 10201, HTTP 8800, SNMP 16100), como muestra su registro. Por eso \code{http://localhost:10080} no respondía desde el anfitrión, aunque la comprobación 4 sí pasaba porque consulta la IP interna. La corrección es \code{10502:5020}, \code{10102:10201}, \code{10080:8800} y \code{10161:16100/udp}.
+\item \textbf{Los puertos publicados del señuelo no llevan a ningún servicio.} Los tres archivos de Compose publican \code{10502:502}, \code{10102:102}, \code{10080:80} y \code{10161:161/udp}, pero \code{honeynet/conpot} escucha en puertos altos (Modbus 5020, S7comm 10201, HTTP 8800, SNMP 16100), como muestra su registro. Por eso \code{http://localhost:10080} no respondía desde el computador, aunque la comprobación 4 sí pasaba porque consulta la dirección interna. La corrección es \code{10502:5020}, \code{10102:10201}, \code{10080:8800} y \code{10161:16100/udp}.
 \item \textbf{La red se llama \code{ot-lab\_ot-lab}, no \code{ot-lab}.} Compose antepone el nombre del proyecto al de la red, de modo que los comandos con \code{--network ot-lab} fallan con \code{network ot-lab not found}. Se puede fijar el nombre en el archivo o usar el nombre completo en los comandos.
 \end{enumerate}
 En Windows, además, el rango de puertos 50000--50059 estaba reservado, por lo que \code{opc-plc} se publicó en el 4850, como anticipa la guía.
 
 \subsection{Una corrección que no se había aplicado}
-Durante la puesta en marcha guiada de ot-lab se observó que el archivo de Compose de Windows ya contenía el mapeo corregido del honeypot (\code{18800:8800}, para evitar el bloqueo \code{ERR\_UNSAFE\_PORT} de Chrome con el puerto 10080), pero el contenedor en ejecución seguía con el mapeo antiguo. Nunca se había recreado tras editar el archivo. Se resolvió con \code{docker compose -f docker-compose.windows.yml up -d --force-recreate conpot}, sin tocar los otros ocho servicios. La lección es general: \textbf{editar un archivo de Compose no basta}; un servicio en ejecución solo toma el cambio si se recrea.
+Durante la puesta en marcha de ot-lab se observó que el archivo de Compose de Windows ya tenía la corrección del señuelo (\code{18800:8800}, para evitar que Chrome bloquee el puerto 10080 con el error \code{ERR\_UNSAFE\_PORT}), pero el contenedor en marcha seguía con el valor antiguo. Nunca se había recreado después de editar el archivo. Se resolvió con \code{docker compose -f docker-compose.windows.yml up -d --force-recreate conpot}, sin tocar los otros ocho servicios. La lección es general: \textbf{editar un archivo de Compose no basta}; un servicio en marcha solo toma el cambio si se recrea.
 
 \section{Conclusiones}
-La imagen propia y su publicación en Docker Hub muestran el ciclo completo de un artefacto reproducible: Dockerfile, capas, registro y verificación. Las redes \emph{bridge} definidas por el usuario aportan resolución de nombres y aislamiento, dos propiedades que ot-lab aprovecha para simular una planta segmentada. Compose convierte ese montaje en una descripción declarativa que se versiona y se repite, y su registro depende de lo que cada proceso escriba en la salida estándar, algo fácil de pasar por alto.
+La imagen propia y su publicación en Docker Hub muestran el ciclo completo de algo que se puede repetir: receta (Dockerfile), capas, publicación y verificación. Las redes creadas por el usuario aportan nombres y aislamiento, dos propiedades que ot-lab aprovecha para simular una planta dividida en zonas. Compose convierte ese montaje en una descripción en un archivo que se guarda y se repite, y su registro depende de lo que cada programa escriba en la salida estándar, algo fácil de pasar por alto.
 
-La comprobación de ot-lab, con nueve servicios, una lectura Modbus, una variable OPC UA, un honeypot y un SCADA, confirma que el entorno sirve de base para las prácticas posteriores de Modbus, OPC UA, SCADA, captura de tráfico y seguridad. Los dos defectos hallados en el repositorio ilustran además que un laboratorio publicado debe probarse en el equipo propio antes de darlo por bueno.
+La comprobación de ot-lab, con nueve servicios, una lectura Modbus, una variable OPC UA, un señuelo y un SCADA, confirma que el entorno sirve de base para las prácticas siguientes de Modbus, OPC UA, SCADA, captura de tráfico y seguridad. Los dos defectos hallados en el repositorio muestran además que un laboratorio publicado debe probarse en el propio equipo antes de darlo por bueno.
 
 \begin{thebibliography}{9}
 \bibitem{merkel} D. Merkel, ``Docker: Lightweight Linux containers for consistent development and deployment,'' \emph{Linux J.}, vol. 2014, no. 239, Mar. 2014.
 \bibitem{docker_docs} Docker Inc., ``Docker Documentation.'' [Online]. Available: \url{https://docs.docker.com}
-\bibitem{otlab} P. Barbecho, ``ot-lab: laboratorio de redes industriales en contenedores.'' [Online]. Available: \url{https://github.com/Pbarbecho/ot-lab}
+\bibitem{otlab} ``ot-lab: laboratorio de redes industriales en contenedores,'' repositorio del curso. [Online]. Available: \url{https://github.com/Pbarbecho/ot-lab}
 \bibitem{modbus_spec} Modbus Organization, ``MODBUS Application Protocol Specification V1.1b3,'' Apr. 2012.
 \end{thebibliography}
 

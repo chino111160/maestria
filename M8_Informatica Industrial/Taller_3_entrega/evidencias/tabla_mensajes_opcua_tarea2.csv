@@ -1,0 +1,31 @@
+﻿#,Hora,Sentido,Tipo,Servicio,Resumen,Bytes
+1,18:52:41,Request cliente → servidor,HEL,Hello,opc.tcp://172.28.0.21:4840/lab/,63
+2,18:52:41,Response servidor → cliente,ACK,Acknowledge,buffers 65535/65535 · MaxMessageSize 104857600,28
+3,18:52:41,Request cliente → servidor,OPN,OpenSecureChannelRequest,Issue · SecurityMode None,132
+4,18:52:41,Response servidor → cliente,OPN,OpenSecureChannelResponse,Good,135
+5,18:52:41,Request cliente → servidor,MSG,CreateSessionRequest,opc.tcp://172.28.0.21:4840/lab/,293
+6,18:52:41,Response servidor → cliente,MSG,CreateSessionResponse,Good,678
+7,18:52:41,Request cliente → servidor,MSG,ActivateSessionRequest,AnonymousIdentityToken,160
+8,18:52:41,Response servidor → cliente,MSG,ActivateSessionResponse,Good,96
+9,18:52:41,Request cliente → servidor,MSG,ReadRequest,i=2255·Value,93
+10,18:52:41,Response servidor → cliente,MSG,ReadResponse,['http://opcfoundation.org/UA/,169
+11,18:52:41,Request cliente → servidor,MSG,BrowseRequest,i=85,103
+12,18:52:41,Response servidor → cliente,MSG,BrowseResponse,5 referencias,314
+13,18:52:41,Request cliente → servidor,MSG,ReadRequest,i=2255·Value,93
+14,18:52:41,Response servidor → cliente,MSG,ReadResponse,['http://opcfoundation.org/UA/,169
+15,18:52:41,Request cliente → servidor,MSG,CreateSubscriptionRequest,PublishingInterval 500.0 ms,81
+16,18:52:41,Response servidor → cliente,MSG,CreateSubscriptionResponse,Good,72
+17,18:52:41,Request cliente → servidor,MSG,CreateMonitoredItemsRequest,"ns=2;s=Tanque1.Nivel, ns=2;s=Tanque1.Temperatura, ns=2;s=Tanque1.Valvula, ns=2;s=PLC1.Temperatura",367
+19,18:52:41,Response servidor → cliente,MSG,CreateMonitoredItemsResponse,Good,175
+118,18:53:05,Request cliente → servidor,MSG,BrowseRequest,ns=2;s=Tanque1,110
+119,18:53:05,Response servidor → cliente,MSG,BrowseResponse,3 referencias,246
+144,18:53:11,Request cliente → servidor,MSG,ReadRequest,"ns=2;s=Tanque1.Valvula·NodeId, ns=2;s=Tanque1.Valvula·NodeClass, ns=2;s=Tanque1.Valvula·BrowseName, ns=2;s=Tanque1.Valvula·DisplayName …",471
+145,18:53:11,Response servidor → cliente,MSG,ReadResponse,"ns=2;s=Tanque1.Valvula, 2, 2:Valvula, Valvula …",222
+200,18:53:25,Request cliente → servidor,MSG,WriteRequest,ns=2;s=Tanque1.Valvula ← False,100
+201,18:53:25,Response servidor → cliente,MSG,WriteResponse,Good,64
+300,18:53:48,Request cliente → servidor,MSG,WriteRequest,ns=2;s=Tanque1.Valvula ← True,100
+301,18:53:48,Response servidor → cliente,MSG,WriteResponse,Good,64
+304,18:53:48,Request cliente → servidor,MSG,WriteRequest,ns=2;s=PLC1.LED ← True,93
+305,18:53:48,Response servidor → cliente,MSG,WriteResponse,Good,64
+352,18:54:00,Request cliente → servidor,MSG,ReadRequest,"ns=2;s=Tanque1.Nivel·NodeId, ns=2;s=Tanque1.Nivel·NodeClass, ns=2;s=Tanque1.Nivel·BrowseName, ns=2;s=Tanque1.Nivel·DisplayName …",449
+353,18:54:00,Response servidor → cliente,MSG,ReadResponse,"ns=2;s=Tanque1.Nivel, 2, 2:Nivel, Nivel …",221

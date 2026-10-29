@@ -1,0 +1,174 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+
+\title{Control por Asignación de Polos con Observador de Estado de Orden Completo para un Motor DC}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se diseña un sistema de control por realimentación del estado estimado para un motor DC discretizado con $T_s=50$~ms, cuyo modelo es $H G_p(z)=(26.29z^{-1}+31.58z^{-2})/(1-1.245z^{-1}+0.3448z^{-2})$. La ganancia de realimentación y la del observador se calculan con la fórmula de Ackermann, se verifica el principio de separación y se compara un observador de polos con $\zeta=0.7$ frente a uno \emph{deadbeat}. Con el estado real, la respuesta al escalón tiene un sobreimpulso de 4.5\% y $t_s=0.45$~s; con un observador inicializado con error, el sobreimpulso sube a 17.5\% y el error de estimación desaparece en 2 pasos (\emph{deadbeat}) o en unos 11 pasos (por debajo de $10^{-7}$, $\zeta=0.7$). Con ruido de medición moderado, ambos observadores rinden casi igual. Una ganancia de planta 20\% mayor deja un error de régimen de 7.7\%, lo que motiva añadir acción integral. Los resultados son idénticos en MATLAB y Julia.
+\end{abstract}
+
+\begin{IEEEkeywords}
+asignación de polos, observador de estado, fórmula de Ackermann, principio de separación, motor DC, sistemas discretos.
+\end{IEEEkeywords}
+
+\section{Introducción}
+La realimentación de estado permite ubicar los polos de lazo cerrado donde se desee, pero exige conocer todo el estado, que en la práctica rara vez se mide. Un observador reconstruye el estado a partir de la entrada y la salida, siempre que el sistema sea observable. Este trabajo aplica ambas ideas a la actividad de clase de la unidad de observadores: diseñar un sistema de control por asignación de polos con observador de estado para un motor DC dado por su función de transferencia discreta.
+
+\section{Modelo de la Planta}
+El modelo discreto, con $T_s=0.05$~s, es
+\begin{equation}
+H G_p(z)=\frac{b_1z^{-1}+b_2z^{-2}}{1+a_1z^{-1}+a_2z^{-2}},
+\label{eq:tf}
+\end{equation}
+con $b_1=26.29$, $b_2=31.58$, $a_1=-1.245$, $a_2=0.3448$. Sus polos son reales y estables, $z=0.829$ y $z=0.416$ (constante de tiempo dominante $\approx0.27$~s), la ganancia estática es $579.9$ (en las unidades de salida del modelo, no especificadas) y tiene un cero en $z=-1.20$, \emph{fuera} del círculo unitario: la planta es de fase no mínima en tiempo discreto, de modo que ese cero no puede cancelarse y la realimentación de estado solo puede modificar los polos.
+
+Se adopta la realización controlable
+\begin{equation}
+G=\begin{bmatrix}0&1\\-a_2&-a_1\end{bmatrix},\;
+H=\begin{bmatrix}0\\1\end{bmatrix},\;
+C=\begin{bmatrix}b_2&b_1\end{bmatrix},
+\label{eq:ss}
+\end{equation}
+con $x(k+1)=Gx(k)+Hu(k)$ e $y(k)=Cx(k)$. Se comprobó que su respuesta al escalón coincide con la de la ecuación en diferencias (diferencia máxima $2\times10^{-13}$), y que el par $(G,H)$ es controlable y el par $(G,C)$ observable (ambos rangos iguales a 2).
+
+\section{Diseño}
+
+\subsection{Control y observador}
+Se usa la ley de control con estado estimado $\tilde x$ y prefiltro de referencia $\bar N$,
+\begin{equation}
+u(k)=-K\tilde x(k)+\bar N r(k),
+\label{eq:ley}
+\end{equation}
+y el observador de orden completo
+\begin{equation}
+\tilde x(k+1)=G\tilde x(k)+Hu(k)+K_e\,[y(k)-C\tilde x(k)].
+\label{eq:obs}
+\end{equation}
+El error $e=x-\tilde x$ cumple $e(k+1)=(G-K_eC)e(k)$, y el sistema completo en las coordenadas $(x,e)$ tiene matriz
+\begin{equation}
+\begin{bmatrix}G-HK&HK\\0&G-K_eC\end{bmatrix},
+\label{eq:sep}
+\end{equation}
+triangular por bloques, de modo que sus autovalores son la unión de los de $G-HK$ y los de $G-K_eC$ (principio de separación): controlador y observador se diseñan por separado.
+
+\subsection{Especificaciones y polos deseados}
+El enunciado no fija especificaciones, así que se eligieron: para el controlador, $\zeta=0.7$ y tiempo de establecimiento $t_s(2\%)=0.40$~s; para el observador, $\zeta=0.7$ y $t_s=0.15$~s (unas 2.7 veces más rápido, para que el error de estimación desaparezca antes que la dinámica del lazo). Con $\sigma=4/t_s$ y $\omega_d=\sigma\sqrt{1-\zeta^2}/\zeta$, los polos continuos se mapean con $z=e^{(-\sigma\pm j\omega_d)T_s}$:
+\begin{align}
+p_c&=0.5293\pm0.2961j,\\
+p_o&=0.0551\pm0.2578j.
+\end{align}
+Como alternativa se diseña también un observador \emph{deadbeat} ($z=0,0$), que lleva el error a cero en $n=2$ pasos.
+
+\subsection{Fórmulas de Ackermann}
+Con $\alpha_c(z)$ y $\alpha_o(z)$ los polinomios deseados, $W_c=[H\;GH]$ y $N=[C;\,CG]$,
+\begin{equation}
+K=[0\;1]\,W_c^{-1}\alpha_c(G),\qquad K_e=\alpha_o(G)\,N^{-1}\begin{bmatrix}0\\1\end{bmatrix},
+\label{eq:ack}
+\end{equation}
+y $\bar N=1/\big(C(I-G+HK)^{-1}H\big)$ para ganancia unitaria en régimen permanente. Los valores obtenidos se muestran en la Tabla~\ref{tab:gan}; coinciden con los de \texttt{acker()} (diferencia menor que $10^{-16}$), y los autovalores de \eqref{eq:sep} son exactamente $p_c$ y $p_o$.
+
+\begin{table}[htbp]
+\caption{Ganancias de diseño}
+\centering
+\begin{tabular}{ll}
+\hline
+$K$ & $[0.02308\;\;0.18637]$ \\
+$K_e$ ($\zeta=0.7$) & $[0.01898\;\;0.02036]^T$ \\
+$K_e$ (\emph{deadbeat}) & $[0.02132\;\;0.02175]^T$ \\
+$\bar N$ & 0.005344 \\
+\hline
+\end{tabular}
+\label{tab:gan}
+\end{table}
+
+\section{Resultados}
+
+\subsection{Escalón de referencia}
+Se aplica $r=1$ con la planta en reposo y el observador inicializado con un error deliberado, $\tilde x(0)=[0.01,\,-0.01]^T$ frente a $x(0)=0$ (Fig.~\ref{fig:esc}, Tabla~\ref{tab:esc}).
+
+\begin{table}[htbp]
+\caption{Respuesta al escalón unitario}
+\centering
+\begin{tabular}{lcccc}
+\hline
+ & Sobreimp. & $t_s$ (2\%) & $|u|_{max}$ & $y(\infty)$ \\
+\hline
+Estado real & 4.5\% & 0.45~s & 0.00534 & 1.0000 \\
+Obs. $\zeta=0.7$ & 17.5\% & 0.40~s & 0.00746 & 1.0000 \\
+Obs. \emph{deadbeat} & 16.6\% & 0.45~s & 0.00748 & 1.0000 \\
+\hline
+\end{tabular}
+\label{tab:esc}
+\end{table}
+
+Con el estado real, la respuesta es la diseñada: sobreimpulso de 4.5\%, cercano al 4.6\% teórico de $\zeta=0.7$, y $t_s=0.45$~s, algo mayor que los 0.40~s de diseño por ser $t_s\approx4/\sigma$ una aproximación. El mayor sobreimpulso con observador \emph{no} proviene del cero de la planta sino del error inicial de estimación: al principio $-K\tilde x$ difiere del valor correcto y la entrada arranca un 30\% por encima de la que usa el control con estado real ($0.0070$ frente a $0.0053$). Una vez el error se anula, el lazo se comporta igual que con el estado real (curvas coincidentes desde $\approx0.5$~s). El error de estimación $\|x-\tilde x\|$ baja a cero en 2 pasos con el observador \emph{deadbeat} y por debajo de $10^{-7}$ en unos 11 pasos (0.55~s) con $\zeta=0.7$ (Fig.~\ref{fig:esc}, panel inferior). Al final, $u=0.00172\approx1/579.9$, el inverso de la ganancia estática.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/ca_escalon_matlab.png}
+\caption{Escalón: salida, señal de control y error de estimación.}
+\label{fig:esc}
+\end{figure}
+
+\subsection{Ruido de medición}
+Se añade a la salida medida un ruido uniforme de media cero y $\sigma=0.02$ (2\% de la referencia), generado con una secuencia pseudoaleatoria fija para que MATLAB y Julia usen la misma muestra, y se evalúan los 80 últimos pasos (Fig.~\ref{fig:ruido}).
+
+\begin{table}[htbp]
+\caption{Efecto del ruido de medición ($\sigma=0.02$)}
+\centering
+\begin{tabular}{lccc}
+\hline
+ & RMS$(y-1)$ & std$(u)$ & RMS(error de estado) \\
+\hline
+Obs. $\zeta=0.7$ & 0.0062 & 0.00010 & 0.0006 \\
+Obs. \emph{deadbeat} & 0.0062 & 0.00011 & 0.0007 \\
+\hline
+\end{tabular}
+\label{tab:ruido}
+\end{table}
+
+Ambos observadores rinden casi igual (Tabla~\ref{tab:ruido}): el \emph{deadbeat} solo aumenta un 10\% la variación de la señal de control. Aunque se suele advertir que el \emph{deadbeat} es el más sensible al ruido, aquí sus ganancias ($0.021,\,0.022$) son del mismo orden que las de $\zeta=0.7$ ($0.019,\,0.020$), porque los polos elegidos para este último ya son muy rápidos (módulo $\approx0.26$). La diferencia sería mayor con un observador $\zeta=0.7$ más lento o con más ruido.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/ca_ruido_matlab.png}
+\caption{Salida y señal de control con ruido de medición.}
+\label{fig:ruido}
+\end{figure}
+
+\subsection{Error de modelo}
+Si la ganancia real de la planta es 20\% mayor que la del modelo, pero el diseño usa el modelo nominal, la salida en régimen se estabiliza en $1.077$: un error de 7.7\%. La realimentación atenúa el efecto (el error es menor que el 20\% de la desviación de ganancia) pero no lo elimina, porque la ley \eqref{eq:ley} solo usa un prefiltro estático $\bar N$.
+
+\section{Conclusiones}
+\begin{itemize}
+\item La planta es controlable y observable, y por estar su cero en $z=-1.20$ la realimentación de estado solo puede reubicar los polos, no cancelar el cero.
+\item Las fórmulas de Ackermann dan las ganancias $K=[0.0231,\,0.1864]$ y $K_e$ buscadas; la unión de polos de lazo cerrado verifica el principio de separación.
+\item Con el estado real se cumplen las especificaciones elegidas ($\zeta=0.7$, $t_s\approx0.4$~s). El sobreimpulso adicional con observador se debe al error de estimación inicial y no a la estructura del lazo; es el costo de arrancar mal el observador, que el \emph{deadbeat} elimina en 2 pasos.
+\item Con las ganancias de este motor, el observador \emph{deadbeat} no es notablemente más sensible al ruido que uno de $\zeta=0.7$ rápido.
+\item El prefiltro $\bar N$ no da rechazo al error de modelo (7.7\% de error con +20\% de ganancia); para eliminar el error de régimen habría que añadir acción integral.
+\item Las especificaciones y el nivel de ruido se escogieron por criterio propio, pues el enunciado no los define. Todos los resultados son idénticos en MATLAB y Julia.
+\end{itemize}
+
+\begin{thebibliography}{3}
+\bibitem{minchala2026}
+L. I. Minchala, ``06\_Observers.pdf,'' Modelado e Identificación de Sistemas, Maestría en Ciencias de la Ingeniería Eléctrica, Universidad de Cuenca, 2026.
+\bibitem{ogata1995}
+K. Ogata, \emph{Discrete-Time Control Systems}, 2nd ed. Englewood Cliffs, NJ, USA: Prentice Hall, 1995.
+\bibitem{astrom1997}
+K. J. {\AA}str{\"o}m and B. Wittenmark, \emph{Computer-Controlled Systems}, 3rd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1997.
+\end{thebibliography}
+
+\end{document}

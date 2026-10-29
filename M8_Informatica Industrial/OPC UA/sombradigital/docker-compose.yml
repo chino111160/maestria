@@ -1,0 +1,15 @@
+# Sombra digital simulada + registrador, en una red propia. Uso: docker compose up --build
+# Dentro de la red el registrador llega al servidor por su NOMBRE ("sombra"), no por localhost.
+services:
+  sombra:
+    build: .
+    command: python sombra_servidor.py --falla-camara 40 80
+    ports:
+      - "14850:14850"        # para abrirlo desde UaExpert en este PC: opc.tcp://localhost:14850/synchrocity/
+  registrador:
+    build: .
+    command: python registrador_suscripcion.py --url opc.tcp://sombra:14850/synchrocity/ --duracion 120 --csv /datos/sombra_log.csv
+    depends_on: [sombra]
+    restart: on-failure     # depends_on solo ordena el arranque: si el servidor aun no esta listo, reintenta
+    volumes:
+      - ./datos:/datos       # el CSV queda en esta carpeta del PC

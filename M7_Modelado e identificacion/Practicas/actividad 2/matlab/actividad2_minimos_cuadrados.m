@@ -9,6 +9,7 @@
 % y se valida con la senal de error.
 
 clear; clc; close all;
+if ~exist('figs', 'dir'), mkdir('figs'); end
 
 %% Paso 1: senal de entrada y salida real
 N  = 100;

@@ -1,0 +1,14 @@
+* TL072 - macromodelo lineal simplificado (didactico, NO es el modelo oficial de TI)
+* Orden de nodos (igual que los modelos de TI): 1=IN+  2=IN-  3=V+  4=V-  5=OUT
+* Parametros: Aol = 200 V/mV (106 dB), GBW = 3 MHz (polo dominante en 15 Hz),
+*             Rin diferencial = 1 Tohm, Rout = 100 ohm.
+* Limitaciones: referido al nodo 0 (asume V- = 0 V, como en el ejemplo 05) y SIN
+* saturacion de salida: solo vale para senales pequenas dentro del rango de salida.
+.SUBCKT TL072 1 2 3 4 5
+RIN 1 2 1E12
+G1 0 6 1 2 1E-3
+R2 6 0 200MEG
+C2 6 0 53.05P
+E3 7 0 6 0 1
+ROUT 7 5 100
+.ENDS TL072

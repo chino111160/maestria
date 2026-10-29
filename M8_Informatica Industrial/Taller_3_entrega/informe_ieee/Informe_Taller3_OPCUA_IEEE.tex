@@ -1,0 +1,296 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+\def\UrlFont{\small\ttfamily}
+
+\begin{document}
+
+\title{OPC UA en un laboratorio con contenedores: cómo se hablan, cómo se avisan y cómo se protegen los equipos industriales}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: M8 Informática Industrial\\
+Octubre de 2026\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+Este trabajo practica OPC UA, un idioma común que usan los equipos industriales para entenderse entre sí. En un laboratorio con once programas aislados (llamados contenedores) se probaron dos servidores, que guardan los datos, y cuatro programas que les piden datos o les dan órdenes. Se comprobó que se puede cambiar el valor de una válvula, pero no el de una variable que solo se puede mirar: el servidor rechaza ese intento con un mensaje de error. Abrir una conexión toma ocho mensajes y unos 7 milisegundos. Con los avisos automáticos de OPC UA llegan entre 10 y 60 mensajes de datos por minuto, frente a 600 consultas por minuto si se pregunta cada 100 milisegundos con Modbus. Por último, se agregó al servidor propio una variable con unidad y rango, y una orden de reinicio, y se leyeron desde un programa gráfico. También se explican los problemas encontrados y cómo se resolvieron.
+\end{abstract}
+
+\begin{IEEEkeywords}
+OPC UA, UaExpert, Ignition, suscripción, seguridad en redes industriales, Docker, asyncua.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Una planta industrial tiene sensores, válvulas y controladores de marcas distintas. Para que se entiendan necesitan un idioma común, llamado \emph{protocolo}. El programa que pide los datos o da órdenes se llama \emph{cliente}; el que guarda los datos y responde se llama \emph{servidor}.
+
+Modbus, un protocolo antiguo y sencillo, entrega números sueltos: qué mide cada número, en qué unidad y con qué escala está escrito en un documento aparte~\cite{modbus_spec}. OPC UA es más moderno: cada dato llega con su nombre, su tipo (por ejemplo, número decimal o sí/no), sus permisos (si se puede cambiar o solo mirar) y, si el servidor lo define, su unidad y su rango. Además, incluye seguridad~\cite{opcua}.
+
+Este trabajo recoge la práctica 2 del Taller 3. Se conectan varios programas a dos servidores, se observa la conversación mensaje por mensaje, se mide cuántos mensajes ahorra un sistema de avisos automáticos y se amplía el servidor propio con una variable y una orden nuevas. Cada afirmación se respalda con evidencia del laboratorio. Cuatro ideas básicas ayudan a leer lo que sigue:
+\begin{itemize}
+\item \textbf{Nodo}: cada dato u objeto que publica el servidor, ordenado en carpetas como en un archivador (por ejemplo, \code{Tanque1} contiene \code{Nivel}).
+\item \textbf{Sesión}: el saludo formal que hacen cliente y servidor antes de intercambiar datos.
+\item \textbf{Suscripción}: pedirle al servidor que avise cuando un dato cambie, en vez de preguntar todo el tiempo.
+\item \textbf{Certificado}: documento de identidad de un programa; sirve para cifrar la conversación.
+\end{itemize}
+
+\section{Entorno y metodología}
+El laboratorio funciona en Windows 11 con Docker Desktop~\cite{docker}, que permite ejecutar programas aislados llamados contenedores (cada uno es como un apartamento independiente dentro del mismo edificio). Once contenedores comparten una red privada (\code{172.28.0.0/24}). El Cuadro~\ref{tab:servidores} resume los que se usaron. El servidor propio, \code{opcua-py}, está escrito en Python con la librería \code{asyncua}~\cite{asyncua} y publica dos objetos, \code{Tanque1} y \code{PLC1}. El otro servidor, \code{opc-plc}, es un simulador de Microsoft~\cite{opcplc}. Desde el PC se llega a ellos por puertos publicados (\code{localhost:4840} y \code{localhost:50000}); desde otro contenedor, por el nombre del servicio.
+
+\begin{table}[t]
+\centering
+\caption{Servidores y clientes de la práctica.}
+\label{tab:servidores}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Elemento & IP / puerto & Papel \\
+\midrule
+\code{opcua-py} & .21 / 4840 & Servidor propio (Python) \\
+\code{opc-plc} & .20 / 50000 & Servidor de Microsoft \\
+\code{opcua-explorer} & .41 / 8600 & Explorador web (cliente) \\
+\code{ignition}~\cite{ignition} & .50 / 8088 & Supervisión y cliente \\
+UaExpert~\cite{uaexpert} & PC, \code{localhost} & Cliente gráfico \\
+Script \code{asyncua} & contenedor temp. & Cliente mínimo \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Antes de empezar se actualizó el laboratorio. La versión nueva había reescrito su historial de cambios, así que la actualización normal (\code{git pull}) no funcionó. Se guardó una copia de respaldo de la versión anterior, se copiaron a carpetas locales los datos de dos programas (FUXA y Node-RED) y se igualó la copia local con la versión nueva (\code{git reset --hard}). Luego se reconstruyó todo con \code{docker compose up -d --build}. Dos contenedores, \code{mosquitto} y \code{modbus-sim}, no arrancaron por una referencia vieja a archivos reemplazados, y hubo que recrearlos. Al final quedaron once contenedores en marcha.
+
+\section{Resultados}
+\subsection{Leer y escribir datos (tareas 1 y 2)}
+El Cuadro~\ref{tab:rw} reúne las pruebas. El nivel del tanque cambia solo (79,99 y luego 39,73), porque el servidor lo simula con una onda que sube y baja entre 20 y 80. La válvula sí acepta que se le cambie el valor. El nivel no: solo se puede mirar, y cuando se intentó cambiarlo el servidor respondió \code{BadUserAccessDenied} (acceso denegado). Es decir, en OPC UA el servidor decide, dato por dato, qué se puede cambiar; Modbus no ofrece esto. La palabra \code{Good} significa que la operación salió bien. Un cambio de valor es una petición de 93 a 100 bytes y una respuesta de 64 bytes; ejecutar una orden (método) son 99 y 81 bytes. En el Explorador, la válvula cambiada desde UaExpert apareció en ON (Fig.~\ref{fig:expcall}, izquierda).
+
+\begin{table}[t]
+\centering
+\caption{Lectura y escritura sobre \code{opcua-py}.}
+\label{tab:rw}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.4cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Operación & Resultado \\
+\midrule
+Leer \code{Tanque1.Nivel} (dos veces) & 79,99 y 39,73 \\
+Cambiar \code{Valvula} a \code{true} (terminal) & Aceptado (\code{True}) \\
+Cambiar \code{Nivel} a 50 (terminal) & \code{BadUserAccessDenied} (rechazado) \\
+Explorador: \code{Valvula} y \code{PLC1.LED} & \code{Good} (aceptado) \\
+UaExpert: \code{Valvula} a \code{true} & \code{Good} (3 veces) \\
+UaExpert: \code{Nivel} a 10 & \code{BadUserAccessDenied} (2 intentos) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Cómo empieza una conversación (tarea 3)}
+Antes de pedir un dato, cliente y servidor hacen tres cosas, como al entrar a una oficina: ponerse de acuerdo en el tamaño de los mensajes (transporte: \code{Hello} y \code{Acknowledge}), elegir cómo proteger la conversación (canal seguro: \code{OpenSecureChannel}) y presentarse (sesión: \code{CreateSession} y \code{ActivateSession}). La Fig.~\ref{fig:seqsub}(a) muestra los ocho mensajes medidos con el Explorador: 1\,585 bytes en unos 7 milisegundos. La tabla con los treinta mensajes de la sesión está en el anexo.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_secuencia_suscripcion.png}
+\caption{(a) Apertura de una conexión con \code{opcua-py} (sin protección, anónima). (b) Mensajes de datos por minuto: preguntar siempre (Modbus) frente a suscripción (OPC UA), durante 60 segundos.}
+\label{fig:seqsub}
+\end{figure*}
+
+El cliente también puede preguntar de qué formas puede conectarse (\code{GetEndpoints}). Cada forma, llamada \emph{endpoint}, combina una política de seguridad con un modo: sin protección, solo firmado, o firmado y cifrado. El Cuadro~\ref{tab:endpoints} compara los dos servidores. \code{opc-plc} ofrece tres políticas cifradas, cada una en dos modos, más una sin protección: siete en total. Su respuesta es grande (9\,043 bytes) porque cada forma cifrada incluye el certificado del servidor. \code{opcua-py} ofrece una sola, sin protección, porque no tiene certificado: su propio registro lo confirma (\emph{Endpoints other than open requested but private key and certificate are not set}).
+
+\begin{table}[t]
+\centering
+\caption{Formas de conectarse que anuncia cada servidor.}
+\label{tab:endpoints}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{4.6cm}r@{}}
+\toprule
+Servidor & Endpoints & Resp. (B) \\
+\midrule
+\code{opcua-py} & 1: sin protección (acepta anónimo, certificado o usuario) & 608 \\
+\code{opc-plc} & 7: tres políticas (Basic256Sha256, Aes128\_Sha256\_RsaOaep, Aes256\_Sha256\_RsaPss) en modo firmado y en modo firmado y cifrado, más una sin protección & 9\,043 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Avisos automáticos frente a preguntar siempre (tarea 4)}
+Se observó \code{FastUInt1} de \code{opc-plc}, un contador que sube de uno en uno cada segundo. En vez de preguntar todo el tiempo, el cliente se suscribe y el servidor avisa cuando hay algo nuevo. Se probaron tres ajustes: sin filtro, mirar solo cada 2 segundos (\emph{muestreo}) y avisar solo si el valor cambia más de 5 unidades (\emph{deadband}). El Cuadro~\ref{tab:sub} muestra los avisos en 60 segundos.
+
+El Explorador web falló con \emph{deadband}: lanzó un error (\code{TypeError: Subscription.subscribe\_data\_change() got an unexpected keyword argument 'datachange\_filter'}) antes de enviar la petición, así que su cuenta de cero avisos no vale como medición. Por eso los tres ajustes se midieron a la vez con un script propio, y el servidor sí aceptó el \emph{deadband}. El resultado: 60 avisos sin filtro (uno por cambio), 30 con muestreo de 2 segundos y solo 10 con \emph{deadband} 5. Con Modbus, preguntar cada 100 milisegundos son unas 600 consultas por minuto: entre 10 y 60 veces más mensajes de datos que con la suscripción (Fig.~\ref{fig:seqsub}b). No se contaron los mensajes de mantenimiento de la conexión, así que la diferencia total es algo menor.
+
+\begin{table}[t]
+\centering
+\caption{Avisos recibidos por \code{FastUInt1}.}
+\label{tab:sub}
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Ajuste & Explorador (web) & Script (60,0\,s) \\
+\midrule
+Sin filtro & 63 en 63,6\,s & 60 \\
+Muestreo de 2 s & 29 en 59,3\,s & 30 \\
+\emph{Deadband} 5 & no medible & 10 \\
+\code{SlowUInt1} (sin filtro) & 6 en 63,6\,s & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{UaExpert (tarea 5)}
+UaExpert es un programa gráfico para explorar servidores OPC UA. Se descargó con una cuenta gratuita del fabricante y, antes de instalarlo, se comprobó en una copia aparte que la firma digital del instalador fuera válida y perteneciera a Unified Automation GmbH. Se conectó a \code{opc.tcp://localhost:4840/lab/} sin protección y se arrastraron cuatro variables a su ventana de datos (\emph{Data Access View}). La Fig.~\ref{fig:uaexpert} muestra que cambiar la válvula fue aceptado (tres veces \code{succeeded [ret = Good]}) y que cambiar el nivel fue rechazado con \code{BadUserAccessDenied}. Después del rechazo, la celda del nivel llegó a mostrar el número escrito (10); no era un valor del servidor, y una lectura aparte confirmó que el nivel seguía en 60,26.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.88\textwidth]{fig_uaexpert.png}
+\caption{UaExpert conectado a \code{opcua-py}. Arriba: variables y registro tras cambiar \code{Valvula} (aceptado). Abajo: el intento de cambiar \code{Nivel} es rechazado con \code{BadUserAccessDenied}.}
+\label{fig:uaexpert}
+\end{figure*}
+
+\subsection{Ignition como cliente OPC UA (tarea 6)}
+Ignition~8.3 es un programa de supervisión industrial (SCADA). Su panel de conexiones OPC mostró 4 de 4 servidores conectados y 0 con error (Cuadro~\ref{tab:ign}). El servidor interno, \code{OPC\_PLC} y \code{opcua-py-lab} cumplen la condición de la práctica (tres servidores conectados), y además hay una conexión cifrada de una práctica anterior. En su \emph{Quick Client} se vigilaron \code{Nivel}, \code{Temperatura} y \code{Presion}, con calidad \code{GOOD} (buena) y direcciones en el formato de Ignition (\code{nsu=http://lab.local;s=...}, Fig.~\ref{fig:ign}).
+
+\begin{table}[t]
+\centering
+\caption{Conexiones OPC de Ignition.}
+\label{tab:ign}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}p{3.3cm}l@{}}
+\toprule
+Nombre & Destino y protección & Estado \\
+\midrule
+Ignition OPC UA Server & servidor interno & CONNECTED \\
+\code{OPC\_PLC} & \code{opc-plc}, sin protección & CONNECTED \\
+\code{OPC\_PLC\_cifrado} & \code{opc-plc}, firmado y cifrado & CONNECTED \\
+\code{opcua-py-lab} & \code{opcua-py:4840/lab/}, sin protección & CONNECTED \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{¿Por qué Ignition no puede usar \code{localhost}?} Porque Ignition también corre dentro de un contenedor, y para él \code{localhost} significa <<yo mismo>>: ahí no hay ningún servidor OPC UA en los puertos 4840 ni 50000. Los servidores están en otros contenedores de la red \code{ot-lab}, así que se les llama por su nombre de servicio o por su dirección IP. Desde el PC sí sirve \code{localhost}, porque Docker abre esos puertos hacia afuera. Un detalle: \code{opc-plc} se anuncia con el identificador interno de su contenedor en lugar de su nombre, y las conexiones \code{OPC\_PLC} apuntan a ese identificador (con el campo \emph{Host Override} vacío). Funciona mientras el contenedor no se recree; lo más seguro es usar \code{opc-plc} como \emph{Host Override}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_ignition.png}
+\caption{Ignition: panel de conexiones OPC (4 de 4 conectadas, 0 con error) y variables vigiladas en el \emph{Quick Client}, con calidad \code{GOOD}.}
+\label{fig:ign}
+\end{figure}
+
+\subsection{Reto: variable \code{Presion} y orden \code{Reiniciar()} (tarea 7)}
+En el Editor del Explorador se añadió al objeto \code{PLC1} la variable \code{Presion} (número decimal, solo lectura, unidad \code{bar}, que sube y baja entre 0,5 y 1,5 en ciclos de 30\,s, con rango de 0 a 2) y se activó la orden (método) \code{Reiniciar()}. Tras \emph{Guardar y reiniciar} (1,5 segundos), las líneas nuevas de \code{server.py} son estas (partidas para caber en la columna). En resumen: crean la variable, le ponen unidad y rango, definen la orden \code{Reiniciar} (que apaga el LED y devuelve 1) y hacen que la presión varíe.
+
+{\footnotesize
+\begin{verbatim}
+plc1_presion = await plc1.add_variable(
+  f"ns={ns};s=PLC1.Presion", f"{ns}:Presion",
+  0.0, ua.VariantType.Double)   # bar
+await plc1_presion.add_property(
+  f"ns={ns};s=PLC1.Presion.EngineeringUnits",
+  "EngineeringUnits", 'bar')
+await plc1_presion.add_property(
+  f"ns={ns};s=PLC1.Presion.EURange",
+  "EURange", ua.Range(Low=0, High=2))
+async def plc1_reiniciar(parent):
+  await plc1_led.write_value(
+    ua.Variant(False, ua.VariantType.Boolean))
+  return [ua.Variant(1, ua.VariantType.Int32)]
+await plc1.add_method(f"ns={ns};s=PLC1.Reiniciar",
+  f"{ns}:Reiniciar", plc1_reiniciar, [],
+  [ua.VariantType.Int32])
+# en el bucle de simulacion:
+await plc1_presion.write_value(
+  1 + 0.5 * math.sin(2 * math.pi * t / 30))
+\end{verbatim}
+}
+
+UaExpert leyó las dos propiedades de \code{Presion} (Fig.~\ref{fig:presion}): \code{EURange} (el rango) va de 0 a 2, y \code{EngineeringUnits} (la unidad) vale \code{bar}. Una observación: la unidad se guarda como texto simple; en la norma, esa propiedad suele ser una estructura más completa. Esto no se verificó. Para ver la orden en acción se puso el LED en ON y se ejecutó \code{Reiniciar()}: desde el Explorador la respuesta fue \code{Good} (<<reiniciadas 1>>, 32,4 ms) y el LED volvió a OFF; desde UaExpert también tuvo éxito y devolvió el valor 1 (Fig.~\ref{fig:expcall}, derecha), con el LED ya en OFF. Al reiniciar un contenedor se pierden las conexiones abiertas y los valores cambiados: por eso Ignition anotó \code{Bad\_SubscriptionIdInvalid} (su conexión vieja desapareció junto con sus suscripciones).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_presion.png}
+\caption{UaExpert: \code{Presion} y sus propiedades. Izquierda: árbol de \code{PLC1}. Centro: \code{EURange} (de 0 a 2). Derecha: \code{EngineeringUnits} (\code{bar}, guardado como texto).}
+\label{fig:presion}
+\end{figure*}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_explorador_llamada.png}
+\caption{Izquierda: Explorador OPC UA con \code{Valvula} en ON tras el cambio hecho desde UaExpert. Derecha: ejecución de \code{Reiniciar()} en UaExpert (resultado 1, con éxito).}
+\label{fig:expcall}
+\end{figure*}
+
+\section{Problemas encontrados y cómo se resolvieron}
+\begin{itemize}
+\item \textbf{Historial reescrito.} La actualización normal fallaba porque la copia local y la nueva ya no compartían historia. Se resolvió con una copia de respaldo y el comando \code{reset}, y hubo que copiar los datos de FUXA y Node-RED a las carpetas nuevas.
+\item \textbf{Referencias viejas a archivos} (\code{mosquitto}, \code{modbus-sim}) tras reemplazar archivos. Se recrearon los contenedores.
+\item \textbf{Explorador web y \emph{deadband}.} Falla con un error de la librería \code{asyncua}. La medición se hizo con un script propio.
+\item \textbf{\code{opc-plc} anuncia su identificador interno}, por lo que la conexión de Ignition depende de que el contenedor no se recree.
+\item \textbf{Periodo de prueba de Ignition.} Caduca cada dos horas y el \emph{Quick Client} pierde lo que vigilaba. Se reinició con \emph{Reset Trial}.
+\end{itemize}
+
+\section{Conclusiones}
+OPC UA publica los datos con nombre, tipo, permisos y propiedades, y el servidor decide qué se puede cambiar: el rechazo con \code{BadUserAccessDenied} se vio desde el script y desde UaExpert. Abrir una conexión cuesta ocho mensajes y unos 7 milisegundos, y ahí se decide qué protección se usa. Los avisos automáticos reducen de 600 a entre 60 y 10 los mensajes de datos por minuto, frente a preguntar cada 100 milisegundos con Modbus. La protección existe (modos, certificados, permisos), pero este laboratorio usa <<sin protección>> y acceso anónimo a propósito, para poder estudiar el tráfico: \code{opcua-py} ni siquiera podría cifrar sin un certificado, y su propio registro advierte que una contraseña viajaría a la vista. Saber dónde corre cada programa (en el PC o en un contenedor) resolvió buena parte de los problemas de conexión.
+
+\appendices
+\section{Tabla de mensajes de la sesión con el Explorador}
+El Cuadro~\ref{tab:anexo} lista los treinta mensajes registrados (C: cliente, S: servidor). Las filas 1 a 8 son la apertura de la conexión; 9 a 19, la lectura de los nombres, la navegación y la suscripción; 118 y 119, el \code{Browse} (recorrido) de \code{Tanque1}; 144 y 145, la lectura de los datos de \code{Valvula}; 200 a 305, los cambios de valor; 352 y 353, la lectura de los datos de \code{Nivel}. Los resúmenes largos se abrevian.
+
+\begin{table*}[b]
+\centering
+\caption{Tabla de mensajes del Explorador OPC UA (sesión del 14 de octubre de 2026).}
+\label{tab:anexo}
+\tiny
+\begin{tabular}{@{}rllllr@{}}
+\toprule
+\# & Dir. & Tipo & Servicio & Resumen & Bytes \\
+\midrule
+1 & C$\rightarrow$S & HEL & \texttt{Hello} & opc.tcp://172.28.0.21:4840/lab/ & 63 \\
+2 & S$\rightarrow$C & ACK & \texttt{Acknowledge} & buffers 65535/65535 $\cdot$ MaxMessageSize 104857600 & 28 \\
+3 & C$\rightarrow$S & OPN & \texttt{OpenSecureChannelRequest} & Issue $\cdot$ SecurityMode None & 132 \\
+4 & S$\rightarrow$C & OPN & \texttt{OpenSecureChannelResponse} & Good & 135 \\
+5 & C$\rightarrow$S & MSG & \texttt{CreateSessionRequest} & opc.tcp://172.28.0.21:4840/lab/ & 293 \\
+6 & S$\rightarrow$C & MSG & \texttt{CreateSessionResponse} & Good & 678 \\
+7 & C$\rightarrow$S & MSG & \texttt{ActivateSessionRequest} & AnonymousIdentityToken & 160 \\
+8 & S$\rightarrow$C & MSG & \texttt{ActivateSessionResponse} & Good & 96 \\
+9 & C$\rightarrow$S & MSG & \texttt{ReadRequest} & i=2255$\cdot$Value & 93 \\
+10 & S$\rightarrow$C & MSG & \texttt{ReadResponse} & ['http://opcfoundation.org/UA/ & 169 \\
+11 & C$\rightarrow$S & MSG & \texttt{BrowseRequest} & i=85 & 103 \\
+12 & S$\rightarrow$C & MSG & \texttt{BrowseResponse} & 5 referencias & 314 \\
+13 & C$\rightarrow$S & MSG & \texttt{ReadRequest} & i=2255$\cdot$Value & 93 \\
+14 & S$\rightarrow$C & MSG & \texttt{ReadResponse} & ['http://opcfoundation.org/UA/ & 169 \\
+15 & C$\rightarrow$S & MSG & \texttt{CreateSubscriptionRequest} & PublishingInterval 500.0 ms & 81 \\
+16 & S$\rightarrow$C & MSG & \texttt{CreateSubscriptionResponse} & Good & 72 \\
+17 & C$\rightarrow$S & MSG & \texttt{CreateMonitoredItemsRequest} & ns=2;s=Tanque1.Nivel, Temperatura, Valvula, PLC1.Temperatura & 367 \\
+19 & S$\rightarrow$C & MSG & \texttt{CreateMonitoredItemsResponse} & Good & 175 \\
+118 & C$\rightarrow$S & MSG & \texttt{BrowseRequest} & ns=2;s=Tanque1 & 110 \\
+119 & S$\rightarrow$C & MSG & \texttt{BrowseResponse} & 3 referencias & 246 \\
+144 & C$\rightarrow$S & MSG & \texttt{ReadRequest} & ns=2;s=Tanque1.Valvula (atributos NodeId, NodeClass, BrowseName, DisplayName\ldots{}) & 471 \\
+145 & S$\rightarrow$C & MSG & \texttt{ReadResponse} & ns=2;s=Tanque1.Valvula, 2, 2:Valvula, Valvula \ldots{} & 222 \\
+200 & C$\rightarrow$S & MSG & \texttt{WriteRequest} & ns=2;s=Tanque1.Valvula $\leftarrow$ False & 100 \\
+201 & S$\rightarrow$C & MSG & \texttt{WriteResponse} & Good & 64 \\
+300 & C$\rightarrow$S & MSG & \texttt{WriteRequest} & ns=2;s=Tanque1.Valvula $\leftarrow$ True & 100 \\
+301 & S$\rightarrow$C & MSG & \texttt{WriteResponse} & Good & 64 \\
+304 & C$\rightarrow$S & MSG & \texttt{WriteRequest} & ns=2;s=PLC1.LED $\leftarrow$ True & 93 \\
+305 & S$\rightarrow$C & MSG & \texttt{WriteResponse} & Good & 64 \\
+352 & C$\rightarrow$S & MSG & \texttt{ReadRequest} & ns=2;s=Tanque1.Nivel (atributos NodeId, NodeClass, BrowseName, DisplayName\ldots{}) & 449 \\
+353 & S$\rightarrow$C & MSG & \texttt{ReadResponse} & ns=2;s=Tanque1.Nivel, 2, 2:Nivel, Nivel \ldots{} & 221 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{thebibliography}{9}
+\bibitem{modbus_spec} Modbus Organization, ``MODBUS Application Protocol Specification V1.1b3,'' Apr. 2012.
+\bibitem{opcua} IEC 62541 (serie), \emph{OPC Unified Architecture}, Int. Electrotechnical Commission, Ginebra, Suiza.
+\bibitem{docker} D. Merkel, ``Docker: Lightweight Linux containers for consistent development and deployment,'' \emph{Linux J.}, vol. 2014, no. 239, Mar. 2014.
+\bibitem{asyncua} FreeOpcUa, ``opcua-asyncio (asyncua).'' [Online]. Available: \url{https://github.com/FreeOpcUa/opcua-asyncio}
+\bibitem{opcplc} Microsoft, ``OPC PLC: simulador de servidor OPC UA.'' [Online]. Available: \url{https://github.com/Azure-Samples/iot-edge-opc-plc}
+\bibitem{uaexpert} Unified Automation, ``UaExpert: a full-featured OPC UA client.'' [Online]. Available: \url{https://www.unified-automation.com}
+\bibitem{ignition} Inductive Automation, ``Ignition.'' [Online]. Available: \url{https://inductiveautomation.com}
+\end{thebibliography}
+
+\end{document}

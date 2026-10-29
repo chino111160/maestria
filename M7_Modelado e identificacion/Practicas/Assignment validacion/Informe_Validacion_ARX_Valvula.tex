@@ -1,0 +1,147 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+
+\title{Validación Cruzada y Análisis de Residuos de un Modelo ARX de una Válvula de Control}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se valida un modelo ARX estimado por mínimos cuadrados para el flujo y la posición de una válvula de control proporcional. Los 501 datos se dividen en un conjunto de estimación (70\%) y otro de validación (30\%); se reporta el ajuste FIT en simulación libre y en predicción a un paso para ambos conjuntos, y se analizan los residuos con su autocorrelación, su correlación cruzada con la entrada, las bandas del 95\% y el estadístico de Ljung-Box. El ARX de primer orden de la posición no supera las pruebas ($Q=308$ frente a un crítico de 31.4, y 11 de 20 rezagos de la correlación cruzada fuera de banda), lo que indica dinámica no modelada. Al subir a segundo orden, las dos pruebas se superan ($Q=28.8$) y el FIT de validación en simulación mejora de 65.2\% a 73.1\%. Los resultados son idénticos en MATLAB y Julia.
+\end{abstract}
+
+\begin{IEEEkeywords}
+validación de modelos, análisis de residuos, prueba de Ljung-Box, modelo ARX, válvula de control, mínimos cuadrados.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Un modelo estimado por mínimos cuadrados siempre se ve bien sobre los datos con los que se ajustó: el error en muestra solo puede mejorar al añadir parámetros. Por eso la validación exige evaluar el modelo en datos que no usó y comprobar que lo que no explica, los residuos, no conserva estructura. Este trabajo aplica ambas ideas al modelo ARX de la válvula ya estimado en el curso, con el procedimiento de la clase de validación: división estimación/validación, FIT, residuos y prueba de blancura.
+
+\section{Método}
+
+\subsection{Datos y modelo}
+El registro (\texttt{valveProp}) tiene $N=501$ muestras con $T_s=1$~s: voltaje de control $u$, flujo $q$ [l/min] y posición $x$ [rad]. El enunciado menciona \texttt{valve.txt}; se usó la versión de tres columnas con encabezados. El modelo es el ARX con término constante
+\begin{equation}
+y_k=\sum_{i=1}^{n}a_iy_{k-i}+\sum_{i=1}^{n}b_iu_{k-i-d}+c
+\label{eq:arx}
+\end{equation}
+con $n=n_a=n_b$ y estimación $\hat\theta=(\Phi^T\Phi)^{-1}\Phi^TY$ por mínimos cuadrados. La constante $c$ es necesaria porque la válvula no tiene ganancia estática nula en reposo.
+
+\subsection{División y ajuste}
+Se toma el orden temporal: estimación $k=1,\ldots,350$ y validación $k=351,\ldots,501$ (151 muestras). El retardo $d\in\{0,\ldots,8\}$ y $\hat\theta$ se obtienen solo con el conjunto de estimación (mínimo de $J=\sum e_k^2$). La división temporal implica que los niveles de 5~V y 3~V solo aparecen en validación.
+
+\subsection{FIT}
+\begin{equation}
+\mathrm{FIT}=100\left(1-\frac{\lVert y-\hat y\rVert}{\lVert y-\bar y\rVert}\right)
+\label{eq:fit}
+\end{equation}
+Se calcula con $\hat y$ de (a) \emph{simulación libre}, que solo usa $u$ y las salidas simuladas (las salidas medidas inmediatamente anteriores a cada conjunto sirven de condición inicial), y (b) \emph{predicción a un paso}, que usa las salidas medidas pasadas. La primera es una prueba mucho más exigente.
+
+\subsection{Residuos}
+Sobre validación, $\varepsilon_k=y_k-\hat y_{k|k-1}$. Se calculan, para $\tau=1,\ldots,20$, la autocorrelación $\hat\rho_\varepsilon(\tau)$ y la correlación cruzada normalizada $\hat r_{\varepsilon u}(\tau)$ (con medias removidas), y se comparan con la banda $\pm1.96/\sqrt{N_v}=\pm0.160$ ($N_v=151$). Como prueba global se usa el estadístico de Ljung-Box
+\begin{equation}
+Q=N_v(N_v+2)\sum_{\tau=1}^{M}\frac{\hat\rho_\varepsilon^2(\tau)}{N_v-\tau}
+\label{eq:lb}
+\end{equation}
+con $M=20$ y valor crítico $\chi^2_{0.95}(20)=31.41$; para la correlación cruzada, $Q_{xc}=N_v\sum\hat r_{\varepsilon u}^2(\tau)$ con el mismo crítico. Con 20 rezagos se esperaría, por azar, alrededor de uno fuera de banda.
+
+\section{Resultados}
+
+\subsection{FIT en estimación y validación}
+\begin{table}[htbp]
+\caption{FIT (\%) del ARX base ($n=1$) y del propuesto ($n=2$)}
+\centering
+\begin{tabular}{llcccc}
+\hline
+ & & \multicolumn{2}{c}{Estimación} & \multicolumn{2}{c}{Validación} \\
+Salida & $n$ ($d$) & sim. & pred. & sim. & pred. \\
+\hline
+$q$ & 1 (5) & 70.8 & 83.3 & 56.6 & 76.7 \\
+$q$ & 2 (5) & 70.2 & 83.4 & 56.6 & 77.7 \\
+$x$ & 1 (1) & 78.4 & 96.5 & 65.2 & 95.1 \\
+$x$ & 2 (0) & 85.4 & 98.4 & 73.1 & 97.7 \\
+\hline
+\end{tabular}
+\label{tab:fit}
+\end{table}
+
+La Tabla~\ref{tab:fit} da los cuatro números por modelo (Fig.~\ref{fig:val}). En simulación libre el FIT cae unos 12--14 puntos de estimación a validación para ambas salidas, mientras que en predicción a un paso la brecha es mínima en la posición (1.4 y 0.7 puntos) y mayor en el flujo (6.6 y 5.7). Tres razones se combinan: la simulación libre acumula el error en lugar de corregirlo con cada medida; el rango de la posición en validación (1.9--4.9~rad) es menor que en estimación (1.9--5.9~rad), lo que reduce el denominador de \eqref{eq:fit}; y los niveles de 5~V y 3~V no se vieron al estimar. La brecha de predicción a un paso, pequeña, no sugiere sobreajuste: el modelo no memorizó los datos de estimación. El flujo es más ruidoso y menos excitado, de ahí su FIT menor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/v_validacion_matlab.png}
+\caption{Conjunto de validación: datos, simulación libre y predicción a un paso. Columna izquierda: $n=1$; derecha: $n=2$.}
+\label{fig:val}
+\end{figure}
+
+\subsection{Pruebas de residuos}
+\begin{table}[htbp]
+\caption{Pruebas sobre los residuos de validación ($\chi^2_{0.95}(20)=31.41$)}
+\centering
+\begin{tabular}{llcccc}
+\hline
+Salida & $n$ & $Q$ & fuera & $Q_{xc}$ & fuera \\
+\hline
+$q$ & 1 & 25.7 & 1 & 10.0 & 0 \\
+$q$ & 2 & 12.0 & 0 & 15.0 & 0 \\
+$q$ & 3 & 22.8 & 2 & 25.8 & 0 \\
+$x$ & 1 & \textbf{308.0} & 9 & \textbf{94.5} & 11 \\
+$x$ & 2 & 28.8 & 2 & 10.4 & 0 \\
+$x$ & 3 & 26.0 & 1 & 9.8 & 0 \\
+\hline
+\end{tabular}
+\label{tab:res}
+\end{table}
+
+\textbf{Posición.} El ARX de primer orden \emph{no} pasa ninguna de las dos pruebas (Tabla~\ref{tab:res}, Fig.~\ref{fig:resx}): la autocorrelación de los residuos es positiva y decae lentamente ($0.77$ en $\tau=1$, aún $0.18$ en $\tau=7$) y la correlación con la entrada es sistemática (positiva para $\tau$ pequeños y negativa para $\tau$ grandes). Los residuos no son ruido: contienen dinámica que el modelo no representa.
+
+\textbf{Flujo.} El modelo de primer orden pasa formalmente la prueba global ($Q=25.7<31.4$) y no muestra correlación con la entrada, pero su primer rezago ($-0.34$) queda claramente fuera de banda (Fig.~\ref{fig:resq}). Una correlación negativa en $\tau=1$ es típica del ruido de medición de la salida, que entra por el regresor $y_{k-1}$ y sesga el estimador de mínimos cuadrados. Con el ruido presente en este registro, es una limitación esperable más que un error de estructura.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/v_residuos_x_matlab.png}
+\caption{Posición: autocorrelación de los residuos y correlación con $u$. Arriba $n=1$, abajo $n=2$; líneas rojas: banda del 95\%.}
+\label{fig:resx}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/v_residuos_q_matlab.png}
+\caption{Flujo: autocorrelación de los residuos y correlación con $u$. Arriba $n=1$, abajo $n=2$.}
+\label{fig:resq}
+\end{figure}
+
+\subsection{Cambio estructural propuesto}
+Para la posición se propone \textbf{subir el orden a $n_a=n_b=2$}. La justificación sale de los propios diagnósticos: una correlación significativa entre residuos y entrada indica que la parte determinista del modelo (la dinámica entrada-salida) está mal especificada, y eso no se arregla modelando el ruido. Por ello se descartó añadir un término $C(z)$ (ARMAX), que solo daría color al ruido y dejaría intacta la correlación con $u$. Una alternativa, cambiar el retardo, ya está contemplada: $d$ se elige por mínimo de $J$ para cada orden, y el barrido a $n=3$ no aporta mejora.
+
+Con $n=2$ ($d=0$, $\hat\theta=[1.7699,-0.7879,\,0.01553,\,0.00196,\,0.00058]$) el estadístico baja de $Q=308.0$ a $28.8<31.4$, los rezagos fuera de banda pasan de 9 a 2 (cifra comparable con el azar) y los de la correlación cruzada de 11 a 0 (Fig.~\ref{fig:resx}). El FIT mejora en las cuatro casillas (Tabla~\ref{tab:fit}); en simulación libre de validación pasa de 65.2\% a 73.1\%. Los polos del modelo son casi reales y de módulo $\approx0.89$ (constante de tiempo $\approx8$~s) y su ganancia estática es $\approx0.97$~rad/V: una respuesta de segundo orden suave, coherente con las transiciones en rampa redondeada de los datos. Con $n=3$ no hay mejora adicional ($Q=26.0$, FIT sin cambio apreciable), así que $n=2$ es la estructura más simple que supera las pruebas. Para el flujo no se requiere cambio: $n=2$ solo mejora $Q$ (12.0) y mueve el FIT en validación menos de un punto.
+
+\section{Conclusiones}
+\begin{itemize}
+\item El FIT en validación es menor que en estimación, sobre todo en simulación libre (12--14 puntos); en predicción a un paso la brecha de la posición es de 1.4 puntos o menos, sin señales de sobreajuste.
+\item El ARX de primer orden de la posición falla ambas pruebas de residuos: quedan dinámica y correlación con la entrada sin modelar. Un ARX de segundo orden las supera y mejora el FIT en validación de 65.2\% a 73.1\% en simulación.
+\item En el flujo, el ARX de primer orden pasa la prueba global, aunque con un primer rezago negativo atribuible al ruido de medición.
+\item Pasar las pruebas no garantiza que el modelo sea correcto: con 151 muestras, las pruebas tienen potencia limitada, y el conjunto de validación no contiene todos los regímenes de operación.
+\item Los resultados se verificaron idénticos en MATLAB y Julia.
+\end{itemize}
+
+\begin{thebibliography}{3}
+\bibitem{minchala2026}
+L. I. Minchala, ``07\_ModelValidation.pdf,'' Modelado e Identificación de Sistemas, Maestría en Ciencias de la Ingeniería Eléctrica, Universidad de Cuenca, 2026.
+\bibitem{ljung1999}
+L. Ljung, \emph{System Identification: Theory for the User}, 2nd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1999.
+\bibitem{ljungbox1978}
+G. M. Ljung and G. E. P. Box, ``On a measure of lack of fit in time series models,'' \emph{Biometrika}, vol. 65, no. 2, pp. 297--303, 1978.
+\end{thebibliography}
+
+\end{document}

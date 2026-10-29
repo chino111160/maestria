@@ -1,0 +1,196 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+
+\title{Estimación Paramétrica por Yule-Walker y Mínimos Cuadrados:\\Informe del Assignment No.~2}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Se reportan los tres ítems del Assignment No.~2 de Modelado e Identificación de Sistemas: (1) estimación de un modelo AR($p$) por las ecuaciones de Yule-Walker sobre un conjunto de datos real y análisis del error de síntesis; (2) aproximación de $y_0=\tan(0.9\,\pi u_0/2)$ con un polinomio lineal en los parámetros estimado por mínimos cuadrados (MC); y (3) estimación por MC de un modelo ARX de primer orden para el flujo y la posición de una válvula de control, con síntesis de un escalón de 5~V y de una senoidal de 2.5~V de amplitud, 5~V de nivel medio y 0.1~Hz. Todos los resultados se calcularon en MATLAB y Julia con coincidencia exacta de los parámetros estimados. En la posición de la válvula se obtiene una ganancia de $\approx$1~rad/V y una constante de tiempo de $\approx$15~s, coherentes con una identificación gráfica previa; en el flujo, el modelo solo es válido si incluye un término constante.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Yule-Walker, mínimos cuadrados, modelo ARX, identificación de sistemas, válvula de control, síntesis de series temporales.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Los modelos paramétricos describen un sistema mediante un número finito de coeficientes que se estiman a partir de datos. Este informe cubre tres casos que van de lo estocástico a lo determinista y de lo sintético a lo real: una serie de tiempo sin entrada medible (ítem 1), una función no lineal estática aproximada con regresores polinomiales (ítem 2) y un sistema dinámico real con entrada y salida (ítem 3). El hilo común es que los tres se resuelven con un sistema lineal en los parámetros.
+
+\section{Ítem 1: Modelo AR por Yule-Walker}
+
+\subsection{Método}
+Un modelo AR($p$) expresa $\tilde z_t=\sum_{i=1}^{p}\varphi_i\tilde z_{t-i}+a_t$, con $a_t$ ruido blanco de varianza $\sigma_a^2$. Multiplicando por $\tilde z_{t-k}$ y tomando esperanza se obtiene, para $k=1,\ldots,p$, el sistema de Yule-Walker
+\begin{equation}
+\boldsymbol{\rho}=P\boldsymbol{\varphi}\;\Rightarrow\;\hat{\boldsymbol\varphi}=P^{-1}\boldsymbol\rho
+\label{eq:yw}
+\end{equation}
+donde $P$ es la matriz de Toeplitz de autocorrelaciones y $\boldsymbol\rho=[\rho_1,\ldots,\rho_p]^T$, sustituyendo $\rho_k$ por su estimador muestral. Como el enunciado no fija $p$, se eligió con la autocorrelación parcial (PACF), calculada con la recursión de Levinson-Durbin y comparada con la banda de confianza del 95\% ($\pm1.96/\sqrt N$).
+
+\subsection{Resultados}
+Con los $N=100$ datos de \texttt{ar.txt}, la PACF corta tras el rezago 2 (Fig.~\ref{fig:pacf}), por lo que se adopta $p=2$. La Tabla~\ref{tab:yw} resume la estimación. Las raíces del polinomio característico, $0.7315\pm1.0458j$, tienen módulo $1.276>1$: el modelo es estacionario y su espectro de potencia tiene un único pico en $f=0.150$.
+
+\begin{table}[htbp]
+\caption{Parámetros del AR(2) estimado}
+\centering
+\begin{tabular}{lc}
+\hline
+\textbf{Parámetro} & \textbf{Valor} \\
+\hline
+$\varphi_1$ & 0.898208 \\
+$\varphi_2$ & $-0.613929$ \\
+$\sigma_z^2$ (proceso) & 0.021272 \\
+$\sigma_a^2$ (ruido blanco) & 0.009149 \\
+\hline
+\end{tabular}
+\label{tab:yw}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/01_pacf.png}
+\caption{PACF por Levinson-Durbin y banda del 95\%.}
+\label{fig:pacf}
+\end{figure}
+
+Se sintetizó una nueva serie $ze_t$ con el modelo estimado y ruido blanco nuevo, partiendo de los datos reales y de valores aleatorios (Fig.~\ref{fig:series}). La serie sintetizada sigue a la real unos 10--15 pasos y luego se desacopla, conservando período ($\approx$6.7 muestras) y amplitud: reproduce el carácter estadístico del proceso, no su trayectoria.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/03_series_sintetizadas.png}
+\caption{Serie real y sintetizada con dos condiciones iniciales.}
+\label{fig:series}
+\end{figure}
+
+\subsection{Análisis del error}
+El error $e_t=z_t-ze_t$ tiene media 0.0089, varianza 0.0371, asimetría 0.213 y curtosis 2.49 (mismas condiciones iniciales). Su autocorrelación sale de la banda de confianza en los rezagos 1, 3 y 4 ($0.519$, $-0.377$, $-0.257$), y su periodograma no es plano (Fig.~\ref{fig:err}): \emph{el error no es ruido blanco}. No es un fallo del ajuste: $z_t$ y $ze_t$ son dos realizaciones independientes del mismo AR($p$), y por linealidad su diferencia cumple $e_t=\sum_i\varphi_i e_{t-i}+(a_t-a_t')$, es decir, hereda la dinámica AR(2) del modelo. Esto difiere del error de predicción a un paso, que sí debe ser blanco si el modelo es adecuado.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/04_error_mismasCI.png}
+\caption{Error de síntesis: serie, ACF y periodograma.}
+\label{fig:err}
+\end{figure}
+
+\section{Ítem 2: Aproximación Polinomial por Mínimos Cuadrados}
+
+\subsection{Método}
+Se aproxima $y_0=\tan(0.9\,\pi u_0/2)$, con $u_0=\mathrm{linspace}(0,1,N{=}100)$, mediante $\hat y(t)=\sum_{i=0}^{n}\theta_i u_0^{\,i}(t)$. El modelo es no lineal en $u_0$ pero lineal en $\theta$, por lo que $Y_N=\Phi_N\theta+e_N$ con $\Phi_N=[u_0^0\;\cdots\;u_0^n]$ y
+\begin{equation}
+\hat\theta=(\Phi_N^T\Phi_N)^{-1}\Phi_N^TY_N
+\label{eq:ls}
+\end{equation}
+que en la práctica se resuelve con el operador \texttt{\textbackslash} (factorización QR) en lugar de invertir la matriz.
+
+\subsection{Resultados}
+\begin{table}[htbp]
+\caption{Parámetros $\hat\theta$ y ECM por orden $n$}
+\centering
+\begin{tabular}{lccc}
+\hline
+ & $n=2$ & $n=3$ & $n=5$ \\
+\hline
+$\theta_0$ & 0.4853 & $-0.2812$ & $-0.0873$ \\
+$\theta_1$ & $-3.191$ & 6.245 & 4.978 \\
+$\theta_2$ & 7.287 & $-16.42$ & $-31.28$ \\
+$\theta_3$ & -- & 15.81 & 103.1 \\
+$\theta_4$ & -- & -- & $-139.6$ \\
+$\theta_5$ & -- & -- & 68.98 \\
+\hline
+ECM & 0.1314 & 0.0368 & 0.0029 \\
+\hline
+\end{tabular}
+\label{tab:theta}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/actividad2_ajuste_matlab.png}
+\caption{Salida real y estimada para $n=2,3,5$.}
+\label{fig:ajuste}
+\end{figure}
+
+Con $n=2$ el polinomio no sigue la curvatura de $\tan$ cerca de $u_0=1$; con $n=5$ el ajuste es casi exacto (Fig.~\ref{fig:ajuste}). En un barrido $n=1,\ldots,8$ el ECM baja de 0.438 a $6.2\times10^{-5}$ de forma casi geométrica (Fig.~\ref{fig:ecm}). La causa es que $\tan(x)$ es analítica en el intervalo evaluado ($x\le1.414<\pi/2$), de modo que el polinomio de MC actúa como una serie de Taylor truncada y reajustada. A diferencia del ítem 1, aquí no hay ruido: añadir parámetros solo reduce el sesgo de aproximación, sin riesgo de sobreajuste. El error se concentra cerca de $u_0=1$, donde la curvatura de $\tan$ es mayor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/actividad2_ecm_vs_n_matlab.png}
+\caption{ECM en función del orden $n$ (escala logarítmica).}
+\label{fig:ecm}
+\end{figure}
+
+\section{Ítem 3: ARX por Mínimos Cuadrados sobre la Válvula}
+
+\subsection{Datos y modelo}
+El registro (\texttt{valveProp}) tiene $N=501$ muestras con $T_s=1$~s: voltaje de control $u$ (escalones en $\{2,\ldots,6\}$~V), flujo de salida $q$ [l/min] y posición de la válvula $x$ [rad]. El enunciado menciona \texttt{valve.txt}; se usó la versión con encabezados de tres columnas. Se estimó, para cada salida $y$, el modelo ARX de primer orden
+\begin{equation}
+y_k=a_1y_{k-1}+b_1u_{k-1-d}\;[+\,c]
+\label{eq:arx}
+\end{equation}
+con el vector de regresores $[y_{k-1},\,u_{k-1-d}\,(,1)]$ y $\hat\theta$ por \eqref{eq:ls}. Se compararon dos variantes: \textbf{A}, ARX estricto sin constante, con condiciones iniciales cero; y \textbf{B}, con la constante $c$, que absorbe el nivel de reposo de la válvula, partiendo del estado estacionario a 2~V (valor inicial del registro). El retardo $d\in\{0,\ldots,8\}$ se eligió con el mínimo del costo $J=\sum e_k^2$: $d=1$ para $x$ y $d=5$ para $q$ (en $q$ la curva de $J$ es casi plana, entre 2.19 y 2.31).
+
+\subsection{Parámetros estimados}
+\begin{table}[htbp]
+\caption{Parámetros estimados y ajuste en simulación libre}
+\centering
+\begin{tabular}{llccccc}
+\hline
+Salida & Mod. & $a_1$ & $b_1$ & $c$ & $K_{dc}$ & FIT\,\% \\
+\hline
+$x$ ($d{=}1$) & A & 0.9291 & 0.0701 & -- & 0.989 & 70.8 \\
+$x$ ($d{=}1$) & B & 0.9352 & 0.0733 & $-0.041$ & 1.131 & 76.2 \\
+$q$ ($d{=}5$) & A & 0.9754 & 0.0145 & -- & 0.588 & $-30.9$ \\
+$q$ ($d{=}5$) & B & 0.8839 & 0.0254 & 0.175 & 0.219 & 67.4 \\
+\hline
+\end{tabular}
+\label{tab:arx}
+\end{table}
+
+La Tabla~\ref{tab:arx} y la Fig.~\ref{fig:valv} comparan la simulación libre de cada modelo con los datos. La constante de tiempo equivalente es $\tau=-T_s/\ln a_1$: para la posición, 13.5~s (A) y 15.0~s (B); para el flujo con el modelo B, 8.1~s. Estos valores y las ganancias estáticas $K_{dc}=b_1/(1-a_1)$ concuerdan con la identificación gráfica previa de la misma válvula (Miller): posición $0.987$~rad/V con $\tau=13.3$~s, y flujo $0.226$~(l/min)/V con $\tau=8.5$~s y retardo 4.6~s. El modelo A del flujo falla (FIT negativo) porque la ganancia estática del flujo no pasa por el origen: el flujo solo varía entre unos 2 y 2.8~l/min para 2--6~V, y sin la constante $c$ el modelo no puede reproducir ese nivel de reposo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/a2_ajuste_datos_matlab.png}
+\caption{Datos y simulación libre de los modelos A y B.}
+\label{fig:valv}
+\end{figure}
+
+\subsection{Síntesis de series temporales}
+Se simularon 150~s con (a) un escalón de 5~V y (b) $u(t)=5+2.5\sin(2\pi\,0.1\,t)$~V (Fig.~\ref{fig:sint}). El modelo A parte de cero; el B, del estacionario a 2~V. El escalón de 5~V se establece en $x\approx5.0$~rad con el modelo B ($4.95$ con el A), y en $q\approx2.60$~l/min con el B. Ante la senoidal, la posición oscila alrededor de 5~rad con amplitud de unos 0.3~rad (un período es de 10~s, comparable a $\tau$, por lo que el sistema atenúa fuertemente), y el flujo oscila apenas $\pm0.1$~l/min. Como la senoidal llega a 7.5~V y los datos solo cubren 2--6~V, esta síntesis es una extrapolación del modelo lineal fuera del rango medido.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/a2_sintesis_matlab.png}
+\caption{Síntesis con escalón de 5~V y senoidal para flujo y posición.}
+\label{fig:sint}
+\end{figure}
+
+\section{Conclusiones}
+\begin{itemize}
+\item Las ecuaciones de Yule-Walker y la PACF permitieron justificar $p=2$ y obtener un AR(2) estacionario; el error de síntesis no es ruido blanco por ser la diferencia de dos realizaciones independientes del mismo proceso.
+\item Un modelo no lineal en la entrada pero lineal en los parámetros se estima con el mismo MC ordinario; el ECM de la aproximación de $\tan$ decae casi geométricamente con el orden, sin sobreajuste por no haber ruido.
+\item En la válvula, un ARX de primer orden por MC reproduce la posición (FIT 76\%) y, con término constante, también el flujo (FIT 67\%), con parámetros coherentes con la identificación gráfica. Sin la constante, el flujo no es identificable con este modelo.
+\item La senoidal de 7.5~V excede el rango de los datos; para validar la síntesis haría falta excitar la válvula con ese perfil.
+\item Todos los parámetros se verificaron idénticos en MATLAB y Julia.
+\end{itemize}
+
+\begin{thebibliography}{3}
+\bibitem{minchala2026}
+L. I. Minchala, ``03\_parametricModeling.pdf,'' Modelado e Identificación de Sistemas, Maestría en Ciencias de la Ingeniería Eléctrica, Universidad de Cuenca, 2026.
+\bibitem{box2015}
+G. E. P. Box, G. M. Jenkins, G. C. Reinsel, and G. M. Ljung, \emph{Time Series Analysis: Forecasting and Control}, 5th ed. Hoboken, NJ, USA: Wiley, 2015.
+\bibitem{ljung1999}
+L. Ljung, \emph{System Identification: Theory for the User}, 2nd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1999.
+\end{thebibliography}
+
+\end{document}

@@ -13,7 +13,7 @@
 
 \begin{document}
 
-\title{Laboratorio OT en contenedores: Modbus TCP, OPC UA, SCADA, captura de tráfico, honeypot y MQTT}
+\title{Laboratorio industrial en contenedores: cómo viajan los datos con Modbus, OPC UA y MQTT, y qué tan seguros son}
 
 \author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
 \IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
@@ -25,20 +25,20 @@ efrain.alvarado@ucuenca.edu.ec}}
 \maketitle
 
 \begin{abstract}
-Se recorre la cadena campo, control, SCADA, tráfico y seguridad sobre un laboratorio de tecnología operacional (OT) de nueve servicios en contenedores Docker. En Modbus TCP se resuelven dos retos de lectura y escritura con predicción de bytes, y se muestra que el protocolo no valida valores ni distingue quién pregunta. En OPC UA se comprueban los permisos por nodo y, con dos capturas, que el cifrado deja legible solo la cabecera \code{MSGF}. Ignition actúa como traductor de protocolos hacia una vista web, y un honeypot (Conpot) registra el ataque simulado, que se correlaciona byte a byte con su registro. Una pasarela Node-RED publica en MQTT un JSON del tanque que, capturado en el puerto 1883, se lee en claro. Al medir el sondeo Modbus de tres clientes se obtienen periodos de 1,00, 3,00 y 10,00~s sin variación apreciable, un patrón compuesto que se repite cada 30~s, conexiones TCP persistentes y un Unit ID distinto por cliente. Se documentan además los problemas de entorno encontrados y su resolución.
+Este trabajo sigue el camino que recorren los datos en una planta: equipos de campo, controladores, pantallas de supervisión (SCADA), tráfico de red y seguridad. Todo se probó en un laboratorio con nueve programas aislados (contenedores Docker). Con Modbus, un protocolo antiguo y sencillo, se hicieron dos retos de lectura y escritura prediciendo los mensajes, y se comprobó que no revisa los valores ni sabe quién pregunta. Con OPC UA se comprobó que el servidor decide qué datos se pueden cambiar y que, al cifrar, solo queda legible la cabecera del mensaje. Ignition mostró en una pantalla web datos de equipos con protocolos distintos; un señuelo (\emph{honeypot}) llamado Conpot registró un ataque simulado; y un mensaje MQTT con los datos de un tanque se pudo leer a simple vista en la red. Al medir tres programas que leen el mismo equipo se vio que cada uno pregunta a su propio ritmo (cada 1, 3 y 10 segundos), que mantienen la conexión abierta y que el tráfico total se repite cada 30 segundos. También se explican los problemas del entorno y cómo se resolvieron.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Modbus TCP, OPC UA, MQTT, SCADA, Wireshark, honeypot, seguridad en redes OT, Docker.
+Modbus TCP, OPC UA, MQTT, SCADA, Wireshark, honeypot, seguridad en redes industriales, Docker.
 \end{IEEEkeywords}
 
 \section{Introducción}
-Los protocolos industriales históricos, como Modbus, se diseñaron para redes aisladas y confiaron en que nadie hostil tendría acceso al medio~\cite{modbus_spec,modbus_tcp}. Con la convergencia entre tecnología operacional y de la información, ese supuesto ya no se sostiene, y conviene verlo con bytes reales y no solo leerlo.
+Los protocolos industriales antiguos, como Modbus, se diseñaron para redes aisladas y daban por hecho que nadie con malas intenciones podría conectarse~\cite{modbus_spec,modbus_tcp}. Hoy las redes de la planta (tecnología operacional, es decir, los equipos que mueven la producción) se conectan con las redes de oficina, y ese supuesto ya no se sostiene. Por eso conviene verlo con mensajes reales y no solo leerlo.
 
-Este trabajo documenta las prácticas guiadas del Taller 5 de Informática Industrial, que recorren la cadena \emph{campo $\rightarrow$ control $\rightarrow$ SCADA $\rightarrow$ tráfico $\rightarrow$ seguridad} sobre un laboratorio reproducible, más un bloque extra con FUXA, Node-RED y MQTT. El énfasis está en los hallazgos que no estaban en la guía: interferencia entre maestros, comportamiento real de los clientes de sondeo y problemas de entorno.
+Este trabajo documenta las prácticas guiadas del Taller 5 de Informática Industrial, que recorren la cadena \emph{campo $\rightarrow$ control $\rightarrow$ SCADA $\rightarrow$ tráfico $\rightarrow$ seguridad} en un laboratorio que se puede repetir, más un bloque extra con FUXA, Node-RED y MQTT. Se pone el énfasis en lo que no venía en la guía: el choque entre dos programas que controlan el mismo equipo, el comportamiento real de los programas que consultan datos y los problemas del entorno.
 
 \section{Entorno y metodología}
-El laboratorio corre sobre Windows 11 con WSL2 (Ubuntu) y Docker Desktop~\cite{docker}. Los nueve servicios comparten la red \code{172.28.0.0/24} (Tabla~\ref{tab:servicios}). El tráfico se capturó con un contenedor \code{netshoot} unido a la red del contenedor observado y \code{tshark}, y se analizó con Wireshark~\cite{wireshark}; como Modbus usa aquí el puerto 5020 y no el 502, se indicó al disector \code{-d tcp.port==5020,mbtcp}. Los clientes Modbus se escribieron con \code{pymodbus}~\cite{pymodbus}.
+El laboratorio funciona en Windows 11 con WSL2 (Ubuntu) y Docker Desktop~\cite{docker}, que permite ejecutar programas aislados llamados contenedores. Los nueve servicios comparten una red privada (\code{172.28.0.0/24}, Cuadro~\ref{tab:servicios}). El tráfico se capturó con un contenedor auxiliar (\code{netshoot}) y la herramienta \code{tshark}, y se analizó con Wireshark~\cite{wireshark}, un programa que muestra lo que viaja por la red. Como en este laboratorio Modbus usa el puerto 5020 (y no el 502 habitual), hubo que indicárselo a Wireshark con \code{-d tcp.port==5020,mbtcp}. Los clientes Modbus se escribieron con la librería \code{pymodbus}~\cite{pymodbus}.
 
 \begin{table}[t]
 \centering
@@ -47,26 +47,24 @@ El laboratorio corre sobre Windows 11 con WSL2 (Ubuntu) y Docker Desktop~\cite{d
 \footnotesize
 \begin{tabular}{@{}llp{3.9cm}@{}}
 \toprule
-Servicio & IP / puerto & Rol \\
+Servicio & IP / puerto & Papel \\
 \midrule
-\code{modbus-sim} & .30 / 5020 & Esclavo Modbus simulado \\
-\code{openplc}~\cite{openplc} & .10 / 502, 8080 & PLC virtual, maestro y esclavo \\
+\code{modbus-sim} & .30 / 5020 & Equipo Modbus simulado \\
+\code{openplc}~\cite{openplc} & .10 / 502, 8080 & PLC virtual (controlador) \\
 \code{opcua-py} & .21 / 4840 & Servidor OPC UA propio \\
 \code{opc-plc} & --- / 50000 & Servidor OPC UA de Microsoft \\
 \code{ignition}~\cite{ignition} & .50 / 8088 & SCADA comercial \\
 \code{fuxa}~\cite{fuxa} & .51 / 1881 & SCADA de código abierto \\
-\code{node-red}~\cite{nodered} & .52 / 1880 & Pasarela de flujos \\
-\code{mosquitto}~\cite{mosquitto} & .60 / 1883 & Bróker MQTT \\
-\code{conpot}~\cite{conpot} & --- / 5020, 10201 & Honeypot ICS \\
+\code{node-red}~\cite{nodered} & .52 / 1880 & Programa de flujos de datos \\
+\code{mosquitto}~\cite{mosquitto} & .60 / 1883 & Servidor de mensajes MQTT \\
+\code{conpot}~\cite{conpot} & --- / 5020, 10201 & Señuelo (\emph{honeypot}) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Las prácticas se ejecutaron a mano, con Claude (Anthropic) como guía paso a paso. A petición expresa, Claude ejecutó directamente dos tramos: la parte final del bloque extra en Node-RED (modificación del flujo por su API) y la gráfica por cliente de la comparativa de sondeo.
-
 \section{Modbus TCP}
 \subsection{Retos de bits y palabras}
-Sobre \code{modbus-sim}, configurado como un PLC de ejemplo, se verificaron las funciones FC 01 a 06, 15 y 16~\cite{modbus_spec}. El reto de bits (4 entradas, 5 salidas) y el de palabras (4 medidas, 5 parámetros, con escala $\times 10$) dieron los estados de la Tabla~\ref{tab:retos}.
+Sobre \code{modbus-sim}, un equipo simulado, se probaron las funciones de lectura y escritura de Modbus (los códigos 1 a 6, 15 y 16)~\cite{modbus_spec}. Un \emph{bit} es un valor sí/no y una \emph{palabra} es un número. El reto de bits tenía 4 entradas y 5 salidas; el de palabras, 4 medidas y 5 parámetros, con los valores multiplicados por 10 (así, 235 significa 23,5~\textdegree C). El Cuadro~\ref{tab:retos} muestra los estados que se leyeron.
 
 \begin{table}[t]
 \centering
@@ -78,71 +76,73 @@ Sobre \code{modbus-sim}, configurado como un PLC de ejemplo, se verificaron las 
 Paso & Estado leído \\
 \midrule
 Bits, inicial & Entradas [1,0,0,1]; salidas [1,0,0,0,0] \\
-Bomba (FC 05) & Salidas [1,0,0,1,0] \\
-Emergencia (FC 15) & Salidas [0,1,1,0,1], igual a lo predicho \\
+Bomba (función 5) & Salidas [1,0,0,1,0] \\
+Emergencia (función 15) & Salidas [0,1,1,0,1], igual a lo predicho \\
 Palabras, inicial & Medidas [235,480,612,1013] = 23,5~\textdegree C, 48,0~\%, 612~ppm, 1013~hPa; parámetros [260,500,800,40,0] \\
-Ventilador (FC 06) & Parámetros [260,500,800,75,0] \\
-Modo verano (FC 16) & Parámetros [240,550,1000,60,1] \\
+Ventilador (función 6) & Parámetros [260,500,800,75,0] \\
+Modo verano (función 16) & Parámetros [240,550,1000,60,1] \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Los bytes se predijeron desde la estructura MBAP/PDU: la respuesta de FC 02 con entradas [1,0,0,1] es \code{02 01 09} (bits con el menos significativo primero); la petición de FC 15 para [0,1,1,0,1] es \code{0F 00 00 00 05 01 16}; la respuesta de FC 04 es \code{04 08 00EB 01E0 0264 03F5}; y la petición de FC 16 del modo verano es \code{10 0000 0005 0A 00F0 0226 03E8 003C 0001}, una PDU de 16 bytes con campo Length del MBAP igual a 17. En ambos retos el estado posterior coincidió con la predicción; la comprobación a nivel de trama se hizo en las secciones siguientes.
+Antes de enviar cada orden se predijo el mensaje exacto. Por ejemplo, la respuesta a <<leer las entradas>> con valores [1,0,0,1] debía ser \code{02 01 09}: función 2, un byte de datos y el valor 9, que en bits es 1001 leído de derecha a izquierda. La orden de parada de emergencia (función 15) se predijo como \code{0F 00 00 00 05 01 16}, y la del modo verano (función 16), como \code{10 0000 0005 0A 00F0 0226 03E8 003C 0001}. En los dos retos, el estado final coincidió con lo predicho; la comprobación de los mensajes en la red se hizo en las secciones siguientes.
 
 \subsection{Reflexiones}
-\emph{¿Por qué la parada va en una trama?} FC 15 es atómica: el esclavo aplica las cinco salidas como una sola operación. Cinco escrituras FC 05 sueltas pueden quedar a medias si falla la red, dejando el proceso en un estado peligroso, y además tardan cinco viajes de ida y vuelta.
+\emph{¿Por qué la parada de emergencia va en un solo mensaje?} Porque la función 15 es <<todo o nada>>: el equipo aplica las cinco salidas a la vez. Cinco órdenes sueltas (función 5) podrían quedar a medias si falla la red, dejando el proceso en un estado peligroso, y además tardarían cinco viajes de ida y vuelta.
 
-\emph{¿Qué protege de una consigna absurda?} Nada en el protocolo. \code{pymodbus} rechazó \code{70000} y \code{-5} antes de enviarlos (\code{'H' format requires 0 <= number <= 65535}), pero eso solo protege el rango del tipo y no su sentido físico, y escribir cinco valores desbordando los registros declarados fue aceptado sin queja. La protección debe estar en el programa del PLC (límites y saturación), en enclavamientos independientes y en la segmentación de red.
+\emph{¿Qué protege de un valor absurdo?} Nada en el protocolo. La librería \code{pymodbus} rechazó \code{70000} y \code{-5} antes de enviarlos (no caben en un registro), pero eso solo controla el tamaño del número, no si tiene sentido físico; y escribir cinco valores pasándose de los registros declarados fue aceptado sin queja. La protección debe estar en el programa del PLC (límites), en bloqueos independientes y en separar las redes.
 
-\subsection{OpenPLC como maestro y esclavo}
-Se compiló el programa \code{monito.st} y se mapeó \code{modbus-sim} como dispositivo esclavo. OpenPLC sondea cada 100~ms con FC 02, 03 y 04, y las pruebas de escritura de vuelta (pulsador$\rightarrow$LED; CO sobre el umbral $\rightarrow$ ventilador) se verificaron en el coil real del simulador.
+\subsection{OpenPLC como cliente y como servidor}
+Se compiló el programa \code{monito.st} y se configuró \code{modbus-sim} como equipo al que OpenPLC le pregunta. OpenPLC lo consulta cada 100~ms con las funciones 2, 3 y 4, y las pruebas de escritura de vuelta (pulsador$\rightarrow$LED; CO sobre el umbral $\rightarrow$ ventilador) se comprobaron en la salida real del simulador.
 
-Un hallazgo no buscado fue la interferencia entre dos maestros: tras reconfigurar el simulador sin detener OpenPLC, la lectura de coils dio [1,0] en lugar del [0,0] declarado, porque OpenPLC reescribía el coil cada 100~ms. Se resolvió deteniendo el PLC antes de cada reto.
+Un hallazgo no buscado fue el choque entre dos programas que controlan el mismo equipo: al reconfigurar el simulador sin detener OpenPLC, la lectura de las salidas dio [1,0] en lugar del [0,0] declarado, porque OpenPLC volvía a escribir la salida cada 100~ms. Se resolvió deteniendo el PLC antes de cada reto.
 
 \section{OPC UA y SCADA}
 \subsection{Servidores y permisos}
-\code{opcua-py} expone \code{Tanque1} con \code{Nivel}, \code{Temperatura} y \code{Valvula}; \code{opc-plc} expone un árbol de 9 nodos. \code{Valvula} es la única variable escribible: escribir \code{Nivel = 999} devuelve \code{BadUserAccessDenied}, de modo que en OPC UA es el servidor quien decide, nodo por nodo, qué se puede escribir~\cite{opcua}. En Modbus ese control no existe.
+\code{opcua-py} publica un objeto \code{Tanque1} con \code{Nivel}, \code{Temperatura} y \code{Valvula}; \code{opc-plc} publica un árbol de 9 datos. \code{Valvula} es la única variable que se puede cambiar: al intentar escribir \code{Nivel = 999} el servidor respondió \code{BadUserAccessDenied} (acceso denegado). Es decir, en OPC UA el servidor decide, dato por dato, qué se puede cambiar~\cite{opcua}. En Modbus ese control no existe.
 
 \subsection{Ignition como traductor}
-En Ignition se crearon las conexiones OPC UA hacia \code{opc-plc} (seguridad None/None, acceso anónimo) y \code{opcua-py}, con tres servidores conectados en total, y dos Device Connections Modbus TCP (Fig.~\ref{fig:devices}). Ignition expone todos sus dispositivos, sea cual sea su protocolo de campo, a través de su servidor OPC UA interno; por eso un tag Modbus se crea con la sintaxis \code{[ModbusSim]HR1}. Una vista Perspective con tres etiquetas se verificó en una sesión web real: un \code{write\_register(1, 999)} desde Python apareció en pantalla sin refrescar.
+En Ignition (un programa de supervisión) se crearon conexiones OPC UA hacia \code{opc-plc} (sin cifrado y con acceso anónimo) y hacia \code{opcua-py}, con tres servidores conectados en total, y dos conexiones Modbus TCP (Fig.~\ref{fig:devices}). Ignition ofrece todos sus equipos, sea cual sea su protocolo, a través de su servidor OPC UA interno; por eso un dato Modbus se crea con el nombre \code{[ModbusSim]HR1}. Se armó una pantalla web con tres etiquetas y se comprobó en una sesión real: un \code{write\_register(1, 999)} hecho desde Python apareció en pantalla sin refrescarla.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.85\columnwidth]{practica3a_devices_connected.jpg}
-\caption{Device Connections de Ignition en estado CONNECTED.}
+\caption{Conexiones de equipos de Ignition en estado CONNECTED (conectado).}
 \label{fig:devices}
 \end{figure}
 
 \section{Captura de tráfico y seguridad}
 \subsection{OPC UA cifrado frente a sin cifrar}
-Con dos capturas de la misma variable, sin cifrar (\code{None/None}) el filtro \code{opcua} reconoce \code{PublishRequest} y \code{PublishResponse} y el valor se lee en texto plano (\code{Double: 76.8887457065281}). Con \code{Basic256Sha256} y \code{SignAndEncrypt} el filtro no reconoce nada, Wireshark solo etiqueta TCP y en el volcado hexadecimal únicamente \code{MSGF} (cabecera del mensaje) es legible. Un atacante ve que existe una conversación OPC UA, pero no puede leer ni un valor. Modbus, en cambio, no tuvo esta opción desde su diseño.
+Se hicieron dos capturas de la misma variable. Sin cifrar, Wireshark reconoce los mensajes de OPC UA y el valor se lee en texto plano (\code{Double: 76.8887457065281}). Con la política \code{Basic256Sha256} y el modo \code{SignAndEncrypt} (cifrado), Wireshark ya no reconoce el protocolo y en el volcado en hexadecimal solo se alcanza a leer \code{MSGF}, la etiqueta que marca el tipo de mensaje. Quien espíe la red ve que existe una conversación OPC UA, pero no puede leer ni un valor. Modbus no tuvo esta opción desde su diseño.
 
 \subsection{Reconocimiento con nmap}
-Un barrido \code{nmap -sT}~\cite{nmap} sobre \code{172.28.0.0/24} identificó los nueve servicios, con dos hallazgos: Node-RED parecía no tener puertos abiertos solo porque la lista de puertos de la guía omite el 1880, y el supuesto host \code{172.28.0.1} con casi todos los puertos abiertos es la puerta de enlace del bridge de Docker, un efecto del NAT con que se publican los puertos. El script \code{modbus-discover} devolvió \code{ILLEGAL FUNCTION} contra OpenPLC, que no implementa la función 17 con la que un PLC comercial suele revelar su identidad.
+Un barrido con \code{nmap}~\cite{nmap}, una herramienta que busca equipos y puertos abiertos, reconoció los nueve servicios en \code{172.28.0.0/24}. Dos hallazgos: Node-RED parecía no tener puertos abiertos solo porque la lista de la guía no incluía el 1880; y el supuesto equipo \code{172.28.0.1}, con casi todos los puertos abiertos, es la <<puerta>> de la red de Docker (un mecanismo de traducción de direcciones, NAT, con el que se publican los puertos), no un equipo real. El script \code{modbus-discover} devolvió \code{ILLEGAL FUNCTION} contra OpenPLC, porque este no implementa la función 17, con la que un PLC comercial suele revelar su identidad.
 
-\subsection{Honeypot}
-El escaneo contra Conpot terminó en \code{Connection reset by peer}, pero su registro ya guardaba la huella (origen, hora y tipo de error). Un script externo escribió el registro 0 con el valor 1234 y recibió \code{ExceptionResponse(function\_code=134, exception\_code=2)}: excepción sobre la función 06 ($\text{0x80}+6=134$) con código 2, dirección de datos ilegal. El registro de Conpot mostró la petición \code{0001 0000 0006 01 06 0000 04d2}, que se descompone en Transaction ID 1, Protocol ID 0, Length 6, Unit ID 1, función 06, dirección 0 y valor \code{0x04D2}$=1234$, el mismo enviado. El origen registrado fue \code{172.28.0.1}, el mismo NAT visto en \code{nmap}.
+\subsection{Honeypot (señuelo)}
+Un \emph{honeypot} es un equipo falso que atrae ataques para registrarlos. El escaneo contra Conpot terminó en \code{Connection reset by peer} (conexión reiniciada), pero su registro ya había guardado la huella: origen, hora y tipo de error. Luego, un script externo intentó escribir el registro 0 con el valor 1234 y recibió \code{ExceptionResponse(function\_code=134, exception\_code=2)}, que es la forma en que Modbus dice <<error en la función 6 ($\text{0x80}+6=134$), dirección ilegal (código 2)>>. El registro de Conpot mostró la misma petición byte a byte (\code{0001 0000 0006 01 06 0000 04d2}), que se lee así: contador 1, protocolo 0, largo 6, unidad 1, función 6, dirección 0 y valor \code{0x04D2}$=1234$, justo lo enviado. El origen registrado fue \code{172.28.0.1}, la misma <<puerta>> vista con \code{nmap}.
 
 \section{Bloque extra: FUXA, Node-RED y MQTT}
-En FUXA se añadió una conexión ModbusTCP y un indicador circular enlazado a \code{Nivel}, que mostró en vivo el valor 72. En Node-RED, un nodo Modbus-Read (FC 03, dirección 0, cantidad 3) devolvió \code{[260, 500, 800]}. Para OPC UA se navegó el árbol con un nodo \code{OpcUa-Browser} y se obtuvieron los identificadores \code{ns=2;i=2} (Nivel), \code{ns=2;i=3} (Temperatura) y \code{ns=2;i=4} (Valvula), bajo \code{Tanque1} (\code{ns=2;i=1}).
+FUXA y Node-RED son otros programas de pantallas y de flujos de datos. MQTT es un sistema donde unos programas publican mensajes en <<tópicos>> y otros se suscriben para recibirlos~\cite{mqtt}.
 
-Un nodo \code{function} guarda en el contexto del flujo el último valor de cada lectura y arma un único JSON que se publica en el tópico \code{ot/nodered/tanque1} del bróker MQTT~\cite{mqtt}. Un suscriptor externo (\code{mosquitto\_sub}) recibió el mensaje completo.
+En FUXA se añadió una conexión Modbus TCP y un indicador circular enlazado a \code{Nivel}, que mostró en vivo el valor 72. En Node-RED, un nodo de lectura Modbus (función 3, dirección 0, cantidad 3) devolvió \code{[260, 500, 800]}. Para OPC UA se recorrió el árbol con un nodo explorador y se obtuvieron las direcciones \code{ns=2;i=2} (Nivel), \code{ns=2;i=3} (Temperatura) y \code{ns=2;i=4} (Valvula), dentro de \code{Tanque1} (\code{ns=2;i=1}).
 
-Capturando 25~s del puerto 1883 se observó un \code{PUBLISH} con cabecera \code{0x30} (tipo 3, QoS 0, sin retención), el tópico y este contenido, legible tal cual:
+Un nodo de código guarda el último valor de cada lectura y arma un único mensaje JSON, que se publica en el tópico \code{ot/nodered/tanque1} del servidor MQTT. Un suscriptor externo (\code{mosquitto\_sub}) recibió el mensaje completo.
+
+Al capturar 25~s del puerto 1883 se vio un mensaje de publicación (\code{PUBLISH}, cabecera \code{0x30}, sin garantía de entrega ni retención), con el tópico y este contenido, legible tal cual:
 \begin{quote}\small\code{\{"temperatura":18.19,}\\\code{"valvula":false,"nivel":70.87\}}\end{quote}
-Hay 18 \code{PUBLISH} en 25~s: tres lecturas cada 10~s, enviadas al bróker y devueltas a un suscriptor del propio flujo. El 1883 viaja sin TLS y el bróker aceptó la conexión sin credenciales, de modo que cualquiera en el segmento puede leer y también publicar. Las mitigaciones habituales son TLS (puerto 8883), autenticación y listas de acceso por tópico.
+Hubo 18 mensajes en 25~s: tres lecturas cada 10~s, enviadas al servidor y devueltas a un suscriptor del propio flujo. El puerto 1883 viaja sin cifrar y el servidor aceptó la conexión sin pedir usuario ni clave, de modo que cualquiera en esa red puede leer y también publicar. Las medidas habituales son cifrar (TLS, puerto 8883), pedir autenticación y limitar el acceso por tópico.
 
 \section{Comparativa de frecuencia de sondeo}
-Con Ignition, FUXA y Node-RED leyendo \code{modbus-sim} a la vez, se capturaron 60~s y se midió el intervalo entre peticiones de cada cliente (todas FC 03; OpenPLC estaba detenido). La Tabla~\ref{tab:sondeo} y la Fig.~\ref{fig:sondeo} resumen el resultado.
+\emph{Sondear} es preguntar una y otra vez. Con Ignition, FUXA y Node-RED leyendo \code{modbus-sim} a la vez, se capturaron 60~s y se midió el intervalo entre las preguntas de cada programa (todas de función 3; OpenPLC estaba detenido). El Cuadro~\ref{tab:sondeo} y la Fig.~\ref{fig:sondeo} resumen el resultado.
 
 \begin{table}[t]
 \centering
-\caption{Sondeo Modbus por cliente en 60~s.}
+\caption{Sondeo Modbus por programa en 60~s.}
 \label{tab:sondeo}
 \footnotesize
 \begin{tabular}{@{}lcccc@{}}
 \toprule
-Cliente & IP & Peticiones & Periodo (s) & Unit ID \\
+Programa & IP & Preguntas & Periodo (s) & Unit ID \\
 \midrule
 Ignition & .50 & 60 & 1,00 & 0 \\
 FUXA & .51 & 21 & 3,00 & 1 \\
@@ -154,32 +154,32 @@ Node-RED & .52 & 6 & 10,00 & 1 \\
 \begin{figure*}[t]
 \centering
 \includegraphics[width=0.78\textwidth]{sondeo_modbus_3_clientes_grafica.png}
-\caption{Peticiones de cada cliente en el tiempo y paquetes Modbus por segundo (petición más respuesta) en la captura de 60~s.}
+\caption{Preguntas de cada programa a lo largo del tiempo y paquetes Modbus por segundo (pregunta más respuesta) en la captura de 60~s.}
 \label{fig:sondeo}
 \end{figure*}
 
 \begin{itemize}
-\item \textbf{El periodo lo fija el cliente.} Mínimo, máximo y media coinciden al centésimo: son temporizadores de reloj.
-\item \textbf{Patrón compuesto de 30~s.} Los tres relojes se superponen y el tráfico total se repite cada 30~s (mínimo común múltiplo de 1, 3 y 10); en los segundos 9 y 39 coinciden los tres y se ven seis paquetes por segundo. Es la línea base del banco.
-\item \textbf{Conexión persistente.} No hubo ningún \code{SYN} en 60~s y solo tres conversaciones TCP, una por cliente. La idea de que Modbus abre y cierra la conexión en cada lectura es una decisión del cliente, no del protocolo.
-\item \textbf{Unit ID por cliente.} Ignition usa 0 y FUXA 1, y el servidor responde igual a todos: un Modbus TCP puro no valida quién pregunta. El Transaction ID de cada cliente (Ignition cerca de 10\,118, FUXA cerca de 41) cuenta las peticiones de esa conexión.
-\item \textbf{Costo proporcional al ritmo.} OpenPLC a 100~ms genera unas 600 peticiones por minuto, diez veces las de Ignition.
+\item \textbf{El ritmo lo fija quien pregunta.} El mínimo, el máximo y el promedio coinciden al centésimo: son relojes exactos.
+\item \textbf{Un patrón que se repite cada 30~s.} Los tres relojes se superponen y el tráfico total se repite cada 30~s (el menor múltiplo común de 1, 3 y 10); en los segundos 9 y 39 coinciden los tres y se ven seis paquetes por segundo. Es la línea base del banco: lo normal contra lo cual detectar anomalías.
+\item \textbf{Conexión que se mantiene abierta.} No hubo ninguna conexión nueva en 60~s y solo tres conversaciones, una por programa. La idea de que Modbus abre y cierra la conexión en cada lectura es una decisión del programa, no del protocolo.
+\item \textbf{Un Unit ID por programa.} Ignition usa 0 y FUXA 1, y el equipo responde igual a todos: Modbus TCP no valida quién pregunta.
+\item \textbf{El costo crece con el ritmo.} OpenPLC, a 100~ms, genera unas 600 preguntas por minuto, diez veces las de Ignition.
 \end{itemize}
 
-\section{Problemas de entorno y lecciones}
+\section{Problemas del entorno y lecciones}
 La mayor parte de los tropiezos fue de infraestructura y no de protocolo:
 \begin{itemize}
-\item \code{modbus-sim} no volvía a levantar tras un reinicio por una referencia obsoleta de \emph{bind-mount} de Docker Desktop con WSL2; se resolvió con \code{up -d --force-recreate} y el archivo Compose de Windows explícito.
-\item \code{tshark} no puede escribir en una carpeta montada tras soltar privilegios; se captura en \code{/tmp} y se copia después.
-\item El nodo \code{OpcUa-Client} de Node-RED lee el identificador de \code{msg.topic} y no de \code{msg.payload}, y sus tres salidas, si ninguna se conecta, ocultan una lectura correcta; se diagnosticó exportando el flujo a JSON.
-\item Un editor de Node-RED con una copia anterior sobrescribió al desplegar los cambios hechos por la API y borró la cadena MQTT; se restauró y se recomienda recargar el editor antes de tocar un flujo modificado por otra vía.
-\item El módulo de prueba de Ignition expira cada dos horas, y la instalación de \code{pymodbus} en el Python del sistema exigió \code{--break-system-packages} (PEP 668), aceptable solo en un laboratorio.
+\item \code{modbus-sim} no volvía a arrancar tras un reinicio porque Docker Desktop seguía apuntando a un archivo viejo; se resolvió recreando el contenedor con \code{up -d --force-recreate} e indicando el archivo de configuración de Windows.
+\item \code{tshark} no puede guardar en una carpeta compartida tras reducir sus permisos; se captura en \code{/tmp} y luego se copia.
+\item El nodo de lectura OPC UA de Node-RED toma la dirección de un campo distinto al esperado, y si ninguna de sus tres salidas se conecta, una lectura correcta parece fallar; se descubrió exportando el flujo a JSON.
+\item Un editor de Node-RED con una copia anterior pisó los cambios al desplegar y borró la cadena MQTT; se restauró. Conviene recargar el editor antes de tocar un flujo que se cambió por otra vía.
+\item La versión de prueba de Ignition expira cada dos horas. Y un aviso de seguridad de Python (PEP 668) obligó a instalar \code{pymodbus} con \code{--break-system-packages}, aceptable solo en un laboratorio.
 \end{itemize}
 
 \section{Conclusiones}
-Modbus es simple y por eso frágil: no autentica, no valida valores y su servidor ni siquiera filtra por Unit ID; la atomicidad se logra con FC 15 y 16, y la protección del proceso debe venir de otras capas. OPC UA aporta permisos por nodo y un cifrado que se comprueba en la captura, donde solo queda legible la cabecera. Ignition traduce el protocolo de campo a un modelo común, de modo que el cliente final no lo ve.
+Modbus es simple y por eso frágil: no verifica quién pregunta, no revisa los valores y su servidor ni siquiera distingue por Unit ID. Las operaciones <<todo o nada>> se logran con las funciones 15 y 16, y la protección del proceso debe venir de otras capas. OPC UA permite decidir qué se puede cambiar en cada dato y ofrece un cifrado que se comprobó en la captura, donde solo queda legible la cabecera. Ignition traduce los protocolos de los equipos a un modelo común, de modo que quien mira la pantalla no necesita saber cuál usa cada uno.
 
-En seguridad, un honeypot deja huella aunque el ataque falle, el NAT de Docker oculta el origen real y MQTT en el puerto 1883 expone los datos en claro. Finalmente, la frecuencia de sondeo es una decisión de cada cliente y determina el tráfico de la red; varios relojes producen un patrón repetitivo que sirve de línea base para detectar anomalías.
+En seguridad, un señuelo deja huella aunque el ataque falle, la traducción de direcciones de Docker oculta el origen real, y MQTT en el puerto 1883 deja los datos a la vista. Finalmente, el ritmo de consulta lo decide cada programa y determina cuánto tráfico hay; varios relojes producen un patrón que se repite y sirve de base para detectar comportamientos raros.
 
 \begin{thebibliography}{99}
 \bibitem{modbus_spec} Modbus Organization, ``MODBUS Application Protocol Specification V1.1b3,'' Apr. 2012.

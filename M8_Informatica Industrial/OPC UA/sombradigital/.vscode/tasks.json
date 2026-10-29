@@ -1,0 +1,63 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Sombra: servidor",
+      "type": "process",
+      "command": "python",
+      "args": ["sombra_servidor.py", "--falla-camara", "40", "80", "--falla-externo", "100", "120"],
+      "options": { "env": { "PYTHONUNBUFFERED": "1" } },
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "group": "sombra", "reveal": "always" },
+      "problemMatcher": {
+        "owner": "sombra",
+        "pattern": { "regexp": "^__sin_errores__$" },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Sombra digital simulada",
+          "endsPattern": "Fallas programadas"
+        }
+      }
+    },
+    {
+      "label": "Sombra: registrador (suscripcion)",
+      "type": "process",
+      "command": "python",
+      "args": ["registrador_suscripcion.py", "--duracion", "240", "--csv", "sombra_log.csv"],
+      "dependsOn": ["Sombra: servidor"],
+      "presentation": { "panel": "dedicated", "group": "sombra", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sombra: demo de control (umbral)",
+      "type": "process",
+      "command": "python",
+      "args": ["csa_umbral_demo.py", "--duracion", "240", "--csv", "csa_decisiones.csv"],
+      "dependsOn": ["Sombra: servidor"],
+      "presentation": { "panel": "dedicated", "group": "sombra", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Sombra: TODO (servidor + registrador + control)",
+      "dependsOn": ["Sombra: registrador (suscripcion)", "Sombra: demo de control (umbral)"],
+      "dependsOrder": "parallel",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: levantar (compose up --build)",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "up", "--build"],
+      "presentation": { "panel": "dedicated", "reveal": "always" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Docker: bajar (compose down)",
+      "type": "process",
+      "command": "docker",
+      "args": ["compose", "down"],
+      "problemMatcher": []
+    }
+  ]
+}

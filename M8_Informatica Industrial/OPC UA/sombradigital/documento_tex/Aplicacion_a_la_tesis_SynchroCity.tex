@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{graphicx,booktabs,tabularx,array,xcolor,enumitem,float,caption}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\cod}[1]{\texttt{\detokenize{#1}}}
+\sloppy\emergencystretch=2em
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.25}
+\captionsetup{font=small}
+
+\usepackage[most]{tcolorbox}
+\newtcolorbox{aviso}{colback=orange!8,colframe=orange!70!black,boxrule=0.8pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+
+\title{\textbf{Lo visto en Inform\'atica Industrial aplicado a SynchroCity}\\[2pt]
+\large OPC UA, MQTT, Modbus y Docker en la sombra digital de tr\'afico de Cuenca}
+\author{Efra\'in Alvarado\\ \small Maestr\'ia en Ciencias de la Ingenier\'ia El\'ectrica, menci\'on Electr\'onica y Control (Cohorte IV)}
+\date{29 de octubre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{aviso}
+\textbf{Lea esto primero.}
+(1)~OPC UA \textbf{no aparece} en el protocolo de tesis (v3, con las observaciones del director, 1 de octubre de 2026): es una \textbf{propuesta} para la capa de interoperabilidad. El protocolo habla de MQTT/Kafka y WebSocket.
+(2)~Todo lo que se ejecut\'o es un \textbf{prototipo con datos simulados}: los valores de tr\'afico y las desviaciones t\'ipicas ($\sigma$) son inventados para probar la arquitectura; no son aforos de Cuenca.
+(3)~Lo que no se prob\'o est\'a en la secci\'on~\ref{sec:limites}.
+\end{aviso}
+
+\section{SynchroCity en cinco l\'ineas}
+\begin{itemize}
+\item Es una \textbf{sombra digital}: el tr\'afico real de Cuenca alimenta una r\'eplica virtual, \textbf{solo en un sentido} (f\'isico $\rightarrow$ virtual). La r\'eplica no env\'ia \'ordenes a los sem\'aforos.
+\item Tres fuentes de datos: \textbf{c\'amaras} (YOLOv8 + ByteTrack en una Jetson Orin Nano), \textbf{Google Maps / Waze} y \textbf{datos hist\'oricos} de EMOV-EP y la DGM.
+\item Una \textbf{fusi\'on bayesiana} las combina ponderando cada fuente por su precisi\'on, $w_k=1/\sigma_k^2$ (ecuaci\'on~1 del protocolo). Si una fuente falla, su peso pasa a cero y las dem\'as se renormalizan: es la \emph{degradaci\'on controlada}.
+\item Un modelo STGCN/DCRNN estima las intersecciones \textbf{sin c\'amara}.
+\item Con esa sombra se \textbf{eval\'uan} algoritmos de control semaf\'orico adaptativo (Webster din\'amico, aprendizaje por refuerzo) en SUMO/TraCI, frente al ciclo fijo actual.
+\end{itemize}
+
+\section{La idea central}
+Una sombra digital es, en la pr\'actica, un \textbf{sistema de datos industriales}: sensores $\rightarrow$ red $\rightarrow$ servidor $\rightarrow$ registro $\rightarrow$ decisi\'on. Es lo mismo que se hizo con el tanque (leer niveles, registrar, controlar), pero con intersecciones y \textbf{sin escribir de vuelta}. La diferencia con la Pr\'actica~3 es la que hay entre gemelo y sombra:
+
+\begin{table}[H]\centering
+\begin{tabularx}{\textwidth}{>{\bfseries}lYY}
+\toprule
+ & Pr\'actica 3 (tanques) & SynchroCity (tesis)\\\midrule
+Qu\'e es & Gemelo/planta: el cliente \textbf{escribe} \cod{CtrlSValve} & Sombra: el cliente solo \textbf{lee}\\
+Flujo & Bidireccional & F\'isico $\rightarrow$ virtual\\
+Variables & \cod{Ctrl*} (escribibles) y \cod{Nivel*} (lectura) & Todas de \textbf{solo lectura}\\
+Control & ON/OFF con hist\'eresis sobre la planta & Umbral con hist\'eresis que \textbf{decide un plan} y lo env\'ia a SUMO\\\bottomrule
+\end{tabularx}
+\end{table}
+
+El prototipo previo del grupo (referencia [11] del protocolo) era bidireccional. En OPC UA la sombra unidireccional se logra simplemente \textbf{no habilitando la escritura} en las variables: el servidor rechaza cualquier orden.
+
+\section{Mapa: lo visto $\rightarrow$ d\'onde cae en la tesis}
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}Y>{\raggedright\arraybackslash}p{2.7cm}}
+\toprule
+Lo visto en M8 & D\'onde entra en SynchroCity & Estado\\\midrule
+Espacio de direcciones OPC UA (objetos, variables, NodeId) & Un objeto por intersecci\'on: conteo de visi\'on, flujo externo, hist\'orico, fusionado, incertidumbre, pesos, calidad & Prototipo hecho\\
+AccessLevel (lectura/escritura) & Todo en solo lectura = sombra unidireccional & Hecho y probado\\
+StatusCode (Good/Uncertain/Bad) & La degradaci\'on controlada se publica como calidad: 3 fuentes = Good, 1--2 = Uncertain, 0 = Bad & Hecho y probado\\
+Suscripciones (en vez de polling) & El registrador y los consumidores reciben solo lo que cambia & Hecho y probado\\
+Datalogging a CSV (Pr\'actica 2) & Semilla del dataset de la Fase 3: serie fusionada \emph{con su calidad} & Hecho y probado\\
+ON/OFF con hist\'eresis (Pr\'actica 3) & Selector de plan Pico/Valle sin ``parpadeo'' por ruido; l\'inea base simple antes de Webster/RL & Juguete hecho y probado\\
+MQTT (Taller 3) & Difusi\'on de las series fusionadas al evaluador SUMO y al visor web (el protocolo ya dice ``br\'oker MQTT/Kafka'') & Solo propuesto\\
+Modbus & Acceso a controladores de sem\'aforo o contadores de campo \textbf{si} hablan Modbus (por confirmar con EMOV-EP) & Solo hip\'otesis\\
+Docker / Compose & Entorno reproducible; la Fase~5 pide un repositorio open source reproducible & Probado en este PC\\
+Seguridad OPC UA (None/Sign/SignAndEncrypt, certificados) & C\'amaras, Jetson y servidor del DEET en redes distintas & Solo propuesto\\
+UaExpert / Wireshark & Inspeccionar y depurar la sombra sin escribir c\'odigo & Aplicable ya\\
+Pir\'amide CIM & C\'amara y Jetson = campo/edge; servidor DEET = supervisi\'on y datos; SUMO + visor = an\'alisis & Conceptual\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Arquitectura propuesta}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\footnotesize,
+  caja/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=3pt,fill=white},
+  nuevo/.style={caja,fill=orange!15,draw=orange!70!black,thick},
+  flecha/.style={-{Stealth[length=2.2mm]},thick}]
+\node[caja] (cam) at (0.6,4) {C\'amaras IP};
+\node[caja] (jet) at (3.6,4) {Jetson Orin Nano\\YOLOv8 + ByteTrack};
+\node[caja] (gm) at (3.6,2.3) {Google Maps / Waze};
+\node[caja] (his) at (3.6,0.6) {Hist\'oricos\\EMOV-EP / DGM};
+\node[caja] (etl) at (7.5,2.3) {ETL\\1--5 min};
+\node[caja] (fus) at (11,2.3) {Fusi\'on bayesiana\\(ec.~1) + STGCN};
+\node[nuevo] (opc) at (11,0.5) {Servidor OPC UA\\solo lectura, con calidad};
+\node[caja] (log) at (7.1,0.5) {Registrador por\\suscripci\'on $\rightarrow$ dataset};
+\node[caja] (brk) at (11,-1.3) {Br\'oker MQTT / Kafka};
+\node[caja] (sumo) at (8,-3.1) {SUMO / TraCI\\Webster, RL vs. fijo};
+\node[caja] (web) at (13.2,-3.1) {Visor web\\SynchroCity};
+\draw[flecha] (cam)--(jet);
+\draw[thick] (jet.east)--(5.7,4) (gm.east)--(5.7,2.3) (his.east)--(5.7,0.6) (5.7,4)--(5.7,0.6);
+\draw[flecha] (5.7,2.3)--(etl.west);
+\draw[flecha] (etl)--(fus);
+\draw[flecha] (fus)--(opc);
+\draw[flecha] (opc)--(log);
+\draw[flecha] (opc)--(brk);
+\draw[flecha] (brk)--(sumo);
+\draw[flecha] (brk)--(web);
+\begin{scope}[on background layer]
+\node[draw=gray,dashed,rounded corners,fill=gray!6,fit=(etl)(fus)(opc)(log)(brk),inner sep=6pt] (deet) {};
+\end{scope}
+\node[gray,anchor=south east,font=\scriptsize] at (deet.north east) {Servidor DEET (Docker)};
+\end{tikzpicture}
+\caption{Arquitectura propuesta. En naranja, la pieza nueva respecto al protocolo.}
+\end{figure}
+
+La pieza nueva es el \textbf{servidor OPC UA}: un punto \'unico, \textbf{autodescriptivo} (se explora con UaExpert sin leer c\'odigo) y con \textbf{calidad por dato}, entre la fusi\'on y quienes la consumen. Si el director prefiere no a\~nadir OPC UA, el resto del dise\~no (ETL, fusi\'on, MQTT, SUMO) no cambia.
+
+\section{El prototipo}
+Carpeta: \cod{M8_Informatica Industrial/OPC UA/sombradigital/}.
+\begin{table}[H]\centering\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{5.3cm}Y}
+\toprule
+Archivo & Para qu\'e sirve\\\midrule
+\cod{fusion.py} & Ecuaci\'on~1: media ponderada por $1/\sigma^2$; si falta una fuente su peso es 0 y las dem\'as se renormalizan. Calcula tambi\'en la incertidumbre resultante $1/\sum w$ (formula est\'andar para fuentes independientes, \textbf{a\~nadida aqu\'i}: el protocolo no la da)\\
+\cod{sombra_servidor.py} & Servidor OPC UA con 3 intersecciones \textbf{simuladas}, solo lectura. Admite \cod{--falla-camara DESDE HASTA} para simular la ca\'ida de la c\'amara de la intersecci\'on 1\\
+\cod{registrador_suscripcion.py} & Cliente que se \textbf{suscribe} a flujo fusionado, fuentes activas y calidad, y guarda un CSV con valor, calidad OPC UA y hora de la fuente\\
+\cod{csa_umbral_demo.py} & Selector de plan por umbral con hist\'eresis (compara con y sin ella) y vuelve a \cod{TIEMPO_FIJO} si la calidad es Bad\\
+\cod{Dockerfile}, \cod{docker-compose.yml} & Servidor y registrador en una red propia; el registrador llega por el nombre \cod{sombra}, no por \cod{localhost}\\
+\cod{.vscode/} & Tareas y depuraci\'on para VS Code\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Qu\'e muestran las pruebas (datos simulados)}
+\begin{figure}[H]\centering
+\includegraphics[width=0.92\textwidth]{../pruebas_en_casa/grafica_pruebas.png}
+\caption{Prueba de 240\,s. Arriba: flujo fusionado de la Intersecci\'on 1; en naranja, las muestras con calidad Uncertain (c\'amara ca\'ida entre 40 y 80\,s, servicio externo ca\'ido entre 100 y 120\,s). Abajo: plan elegido con y sin hist\'eresis.}
+\end{figure}
+
+\begin{itemize}
+\item \textbf{Degradaci\'on controlada visible.} Con una fuente ca\'ida la calidad pas\'o de Good a Uncertain y, sin la c\'amara, la serie se ve m\'as ruidosa: la c\'amara es la fuente m\'as precisa (peso $\approx 0{,}83$ con $\sigma=3$). La incertidumbre calculada fue $\approx 2{,}7$\,veh/min con las tres fuentes y $\approx 6{,}7$ sin c\'amara (solo externa e hist\'orica). Es lo que el protocolo pide verificar en la Act.~3.3.
+\item \textbf{Hist\'eresis.} Sobre el mismo flujo, el selector sin hist\'eresis cambi\'o de plan \textbf{23 veces}; con hist\'eresis de 4\,veh/min, \textbf{7}. Es el mismo principio que evita que la solenoide se abra y cierre sin parar.
+\item \textbf{Suscripci\'on.} En 245\,s con 9 variables vigiladas llegaron \textbf{743 notificaciones}, frente a $\approx 2\,205$ lecturas de un polling a 1\,Hz ($\approx 66$\,\% menos). El flujo fusionado cambia cada segundo porque la simulaci\'on tiene ruido; la ganancia viene sobre todo de las variables casi constantes (fuentes activas, calidad). No se prob\'o \emph{deadband}, que reducir\'ia m\'as.
+\item \textbf{Solo lectura.} Un cliente de Python que intent\'o escribir recibi\'o \cod{BadUserAccessDenied}.
+\item \textbf{Docker.} Con \cod{docker compose up --build} se levantaron dos contenedores. El registrador lleg\'o al servidor por el nombre \cod{sombra}; su primera conexi\'on fue rechazada porque el servidor a\'un arrancaba (\cod{depends_on} solo ordena el arranque) y \cod{restart: on-failure} la reintent\'o. Registr\'o 120\,s: 370 notificaciones, 40 muestras Uncertain. Desde el PC tambi\'en se ley\'o el servidor del contenedor por el puerto publicado 14850.
+\end{itemize}
+
+\section{L\'imites: lo que NO est\'a probado}\label{sec:limites}
+\begin{itemize}
+\item \textbf{Los datos son inventados}: forma de onda m\'as ruido gaussiano. Las $\sigma$ (3, 8 y 12\,veh/min) son supuestas; en la tesis salen del dataset Cuenca-ITS y de la calibraci\'on de cuatro semanas.
+\item \textbf{No hay YOLO, Google Maps, Waze ni STGCN} en el prototipo: solo la arquitectura de datos y la ecuaci\'on~1.
+\item La ruta \cod{TIEMPO_FIJO} (calidad Bad = ninguna fuente) est\'a programada pero \textbf{no se ejercit\'o}: nunca fallaron las tres fuentes a la vez.
+\item \textbf{Docker} se prob\'o solo en este PC. Falta el servidor del DEET y la Jetson (arquitectura ARM: la imagen se reconstruir\'ia all\'i).
+\item \textbf{Seguridad:} el prototipo usa la pol\'itica \emph{None} en \cod{localhost}. En un despliegue real: \cod{SignAndEncrypt}, certificados, cuentas de solo lectura y segmentaci\'on de red. Sin eso, no exponer el servidor.
+\item \textbf{Modbus y MQTT} no est\'an implementados aqu\'i. Qu\'e protocolo hablan los sem\'aforos de EMOV-EP es una pregunta abierta.
+\item El plan Pico/Valle es un \textbf{juguete}, no Webster ni RL. Su valor es mostrar el patr\'on (umbral + hist\'eresis + degradaci\'on) y servir de l\'inea base muy simple.
+\item La configuraci\'on de VS Code no se prob\'o desde su interfaz.
+\end{itemize}
+
+\section{C\'omo ejecutarlo}
+Requiere \cod{pip install asyncua}. Tres terminales, en la carpeta \cod{sombradigital}:
+\begin{enumerate}[label=\arabic*.]
+\item \cod{python sombra_servidor.py --falla-camara 40 80}
+\item \cod{python registrador_suscripcion.py --duracion 240 --csv sombra_log.csv}
+\item \cod{python csa_umbral_demo.py --duracion 240 --csv csa_decisiones.csv}
+\end{enumerate}
+\textbf{Con VS Code:} abrir la carpeta \cod{sombradigital} como ra\'iz y pulsar \cod{Ctrl+Shift+B} (levanta el servidor, espera a que est\'e listo y lanza el registrador y el demo). \textbf{Con Docker:} \cod{docker compose up --build}; el CSV queda en \cod{datos/}.
+
+\textbf{Para verlo con UaExpert} (lo mejor para explicarlo): a\~nadir el servidor \url{opc.tcp://localhost:14850/synchrocity/}, expandir \cod{Objects}~$\rightarrow$~\cod{SynchroCity}~$\rightarrow$~\cod{Interseccion_01}, arrastrar \cod{FlujoFusionado_vehmin} y \cod{Calidad} a la \emph{Data Access View} y observar la columna \emph{Status} cuando la c\'amara cae. Escribir un valor debe ser rechazado.
+
+\section{C\'omo usarlo en la tesis}
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Fase 3 (OE3), Act.~3.2--3.3:} servidor y registrador son un esqueleto para publicar la fusi\'on con calidad y verificar la degradaci\'on controlada; \cod{sombra_servidor.py} se reemplaza por la salida real del ETL.
+\item \textbf{Fase 4, Act.~4.1:} el umbral con hist\'eresis es una l\'inea base barata para comparar con Webster/RL y para probar la conexi\'on sombra $\rightarrow$ TraCI.
+\item \textbf{Fase 5 (OE4):} el repositorio Docker reproducible que pide el protocolo.
+\item \textbf{Preguntas abiertas} para el director y EMOV-EP: ¿se acepta una capa OPC UA entre la fusi\'on y el br\'oker? ¿Qu\'e protocolo hablan los controladores semaf\'oricos de Cuenca (Modbus, NTCIP, propietario)?
+\end{enumerate}
+
+\section{Siguiente paso}
+Abrir la sombra con UaExpert (con o sin Docker) y llevar una captura al director. Cuando haya datos reales de la Act.~2.2, sustituir la simulaci\'on por conteos reales y recalcular las $\sigma$.
+
+\end{document}

@@ -1,0 +1,111 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage[top=1.0cm,bottom=0.9cm,left=1.1cm,right=1.1cm]{geometry}
+\usepackage{multicol,tabularx,booktabs,enumitem,xcolor,titlesec,array}
+\usepackage[scaled=0.88]{beramono}
+\definecolor{azul}{HTML}{185FA5}
+\definecolor{gris}{HTML}{F1EFE8}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\columnsep}{0.7cm}
+\setlength{\columnseprule}{0.2pt}
+\titleformat{\section}{\bfseries\small\color{azul}}{}{0pt}{}[\vspace{-5pt}\color{azul}\rule{\linewidth}{0.3pt}]
+\titlespacing*{\section}{0pt}{4pt}{2pt}
+\setlist{nosep,leftmargin=9pt,itemsep=0.5pt}
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{2.5pt}
+\newcommand{\cc}[1]{\texttt{\footnotesize #1}}
+\begin{document}
+\begin{center}
+{\large\bfseries\color{azul} Gu\'ia de estudio --- OPC UA en el ot-lab (Taller 3)}\\[1pt]
+{\scriptsize M8 Inform\'atica Industrial \textbullet{} Ef\-ra\'in Alvarado \textbullet{} 15-oct-2026 \textbullet{} Resumen del repaso guiado; los datos salen de las pr\'acticas del laboratorio}
+\end{center}
+\vspace{-4pt}
+\begin{multicols}{2}
+\raggedright
+\section*{1. La idea en tres l\'ineas}
+Un \textbf{protocolo} es un idioma con reglas entre un \textbf{cliente} (pregunta y manda) y un \textbf{servidor} (guarda los datos y responde). \textbf{Modbus} entrega n\'umeros sueltos: su significado est\'a en un papel aparte. \textbf{OPC UA} entrega el dato con su nombre, tipo, unidad y permisos.
+
+\section*{2. Modbus frente a OPC UA}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{1.75cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule & Modbus & OPC UA\\\midrule
+Datos & casillas desde 0, 4 cajas & \'arbol de nodos (Object, Variable, Method)\\
+Sentido & papel aparte & viaja con el dato (tipo, unidad, rango)\\
+Verbos & funciones 1--6, 15, 16 & Browse, Read, Write, Call, Subscribe\\
+Cambios & sondeo: el cliente pregunta & suscripci\'on: el servidor avisa\\
+Sesi\'on & ninguna & 3 capas (transporte, canal, sesi\'on)\\
+Seguridad & ninguna & modos, certificados, usuarios, permisos\\
+Puerto & 502 (lab: 5020) & 4840 (lab \cc{opc-plc}: 50000)\\\bottomrule
+\end{tabularx}
+
+\section*{3. Las cuatro cajas de Modbus}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}X@{}}
+\toprule Caja & Es & Funciones\\\midrule
+Entradas discretas & bit, solo mirar & leer: 2\\
+Bobinas (coils) & bit, mirar y cambiar & leer 1; escribir 5 o 15\\
+Registros de entrada & n\'umero, solo mirar & leer: 4\\
+Registros de retenci\'on & n\'umero, mirar y cambiar & leer 3; escribir 6 o 16\\\bottomrule
+\end{tabularx}
+Valores enteros sin unidad: 235 puede ser 23,5\,\textdegree C (escala $\times$10).
+
+\section*{4. Vocabulario de OPC UA}
+\begin{itemize}
+\item \textbf{Nodo}: una ficha del archivador. Clases: Object (carpeta), Variable (dato), Method (orden).
+\item \textbf{NodeId}: su direcci\'on \'unica. \cc{ns=2;s=Tanque1.Nivel}: \cc{ns} = cajón de nombres; \cc{s} = texto (\cc{i} = n\'umero).
+\item \textbf{Namespace}: 0 = norma (\cc{i=85} es \cc{Objects}), 1 = el servidor, 2 = \cc{http://lab.local}.
+\item \textbf{Atributos}: \cc{Value}, \cc{DataType}, \cc{AccessLevel}, \cc{NodeClass}\ldots{} \textbf{Propiedades}: \cc{EngineeringUnits} (\cc{bar}), \cc{EURange} (0--2).
+\item \textbf{StatusCode}: el veredicto de cada respuesta: \cc{Good} o \cc{Bad...} (p.\,ej. \cc{BadUserAccessDenied}).
+\item \textbf{Browse} recorre el \'arbol; \textbf{Read}/\textbf{Write} leen y escriben; \textbf{Call} ejecuta un m\'etodo.
+\end{itemize}
+
+\columnbreak
+\section*{5. Una conversaci\'on (8 mensajes)}
+\begin{tabularx}{\linewidth}{@{}p{2.1cm}Xr@{}}
+\toprule Capa & Mensajes & Bytes\\\midrule
+Transporte & Hello, Acknowledge & 63, 28\\
+Canal seguro & OpenSecureChannel & 132, 135\\
+Sesi\'on & CreateSession & 293, 678\\
+& ActivateSession (an\'onimo) & 160, 96\\\bottomrule
+\end{tabularx}
+Total 1\,585 B en $\approx$7 ms. Antes, \cc{GetEndpoints} pregunta qu\'e formas de conectarse hay. \textbf{Siempre empieza el cliente.} Si la sesi\'on cae, mueren sus suscripciones (as\'i pas\'o al reiniciar \cc{opcua-py}).
+
+\section*{6. Suscripci\'on frente a sondeo}
+El cliente deja \cc{PublishRequest} pendientes y el servidor responde solo cuando hay algo (o con un \emph{keep-alive}). Perillas: \textbf{muestreo} (cada cu\'anto mira), \textbf{deadband} (cambio m\'inimo para avisar), \textbf{intervalo de publicaci\'on}. Con un dato que sube 1 por segundo, en 60\,s: \textbf{60} avisos por defecto, \textbf{30} con muestreo de 2\,s, \textbf{10} con deadband 5, frente a \textbf{600} lecturas de Modbus a 100\,ms (OpenPLC).
+
+\section*{7. Seguridad}
+\begin{itemize}
+\item \textbf{Modos}: \cc{None} (a la vista), \cc{Sign} (se lee, alterarlo se nota), \cc{SignAndEncrypt} (cifrado y sellado). Con \cc{None} solo se ve el valor en claro; cifrado, solo la cabecera \cc{MSGF}.
+\item \textbf{Endpoint} = pol\'itica + modo. \cc{opc-plc}: 7 (3 pol\'iticas $\times$ 2 modos + \cc{None}); \cc{opcua-py}: 1, porque no tiene certificado.
+\item \textbf{Certificado}: identidad de un programa (clave p\'ublica y privada); cada lado debe confiar (\emph{trusted}) en el del otro.
+\item Dos niveles de identidad: la \textbf{aplicaci\'on} (certificado) y el \textbf{usuario} (\cc{ActivateSession}). Permisos por dato: lo decide el servidor.
+\item El laboratorio est\'a abierto (\cc{None}, an\'onimo) \textbf{a prop\'osito}, para verlo en Wireshark.
+\end{itemize}
+
+\section*{8. Docker y la red}
+\textbf{Imagen} = molde; \textbf{contenedor} = imagen en marcha (desechable); \textbf{Compose} = los 11 contenedores en un archivo. Red \cc{ot-lab} \cc{172.28.0.0/24}, con DNS por nombre. \textbf{Puerto publicado} \cc{PC:contenedor}. Los datos viven fuera (vol\'umenes, carpetas montadas).
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{2.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule Desde & \cc{opcua-py} (.21) & \cc{opc-plc} (.20)\\\midrule
+Tu PC & \cc{localhost:4840/lab/} & \cc{localhost:50000}\\
+Contenedor & \cc{opcua-py:4840/lab/} & \cc{opc-plc:50000}\\\bottomrule
+\end{tabularx}
+\cc{localhost} dentro de un contenedor es \textbf{\'el mismo}. \cc{opc-plc} se anuncia con su identificador interno: en Ignition, \emph{Host Override}.
+
+\section*{9. Resultados y errores t\'ipicos}
+\begin{itemize}
+\item \cc{Valvula}$\leftarrow$\cc{true}: \cc{Good}. \cc{Nivel}$\leftarrow$n\'umero: \cc{BadUserAccessDenied}. \cc{Reiniciar()}: devuelve 1. Ignition: 4/4 conectadas.
+\item Falta la \cc{/} de \cc{/lab/}, o \cc{localhost} desde un contenedor: no conecta. El Explorador web falla con Deadband (\cc{TypeError}).
+\end{itemize}
+
+\section*{10. Autoexamen (cierra la gu\'ia y resp\'ondete)}
+\begin{enumerate}[label=\arabic*.,leftmargin=12pt]
+\item ?`Qu\'e aporta OPC UA junto al n\'umero que Modbus no da?
+\item Desarma \cc{ns=2;s=Tanque1.Nivel}.
+\item ?`Qu\'e tres capas se abren antes del primer \cc{Read}?
+\item ?`Cu\'antos avisos llegan en 60\,s con deadband 5, y por qu\'e?
+\item ?`Qu\'e direcci\'on usa Ignition para llegar a \cc{opcua-py} y por qu\'e no \cc{localhost}?
+\end{enumerate}
+\end{multicols}
+\end{document}

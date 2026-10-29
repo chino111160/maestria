@@ -67,7 +67,7 @@ GenerateClassCluster=0
 DocumentUniqueId=UWYZLGBL
 
 [Document2]
-DocumentPath=Practica_2.PcbDoc
+DocumentPath=Practica_2_Final.PcbDoc
 AnnotationEnabled=1
 AnnotateStartValue=1
 AnnotationIndexControlEnabled=0
@@ -102,6 +102,10 @@ DocumentUniqueId=
 
 [GeneratedDocument1]
 DocumentPath=Project Outputs for Practica_2\Design Rule Check - Practica_2.html
+DItemRevisionGUID=
+
+[GeneratedDocument2]
+DocumentPath=Project Outputs for Practica_2\Design Rule Check - Practica_2_Final.html
 DItemRevisionGUID=
 
 [Configuration1]

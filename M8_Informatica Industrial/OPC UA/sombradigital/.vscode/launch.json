@@ -1,0 +1,40 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Depurar: servidor de la sombra",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/sombra_servidor.py",
+      "args": ["--puerto", "14851", "--falla-camara", "40", "80"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Depurar: registrador",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/registrador_suscripcion.py",
+      "args": ["--url", "opc.tcp://localhost:14851/synchrocity/", "--duracion", "60", "--csv", "sombra_log.csv"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Depurar: demo de control",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/csa_umbral_demo.py",
+      "args": ["--url", "opc.tcp://localhost:14851/synchrocity/", "--duracion", "60", "--csv", "csa_decisiones.csv"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Fusion: tabla de pesos (sin OPC UA)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/fusion.py",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}

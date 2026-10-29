@@ -1,0 +1,26 @@
+* Ejemplo 05 - Acondicionador inversor, ganancia -10, referencia virtual VREF = VCC/2
+* Netlist extraido de Sheet5.SchDoc (mismas referencias y nets que el esquematico).
+.INCLUDE TL072_macro.lib
+
+VCC   vcc  0    DC 5
+R1    vcc  vref 10k
+R2    vref 0    10k
+C2    vref 0    10u
+C3    vcc  0    100n
+
+* Fuente de prueba en J1 (IN): 100 mV pico, 1 kHz, y 1 V de amplitud AC para el barrido
+VIN   in   0    DC 0 AC 1 SIN(0 0.1 1k)
+C1    in   c1b  1u
+R3    c1b  inv  1k
+R4    inv  outa 10k
+C4    outa out  1u
+* Carga en J2 (OUT): 1 Mohm (entrada de osciloscopio); da camino DC al nodo OUT
+RLOAD out  0    1MEG
+
+* Pines de U1: 1=IN+ (vref), 2=IN- (inv), 3=V+ (vcc), 4=V- (0), 5=OUT (outa)
+XU1   vref inv  vcc 0 outa TL072
+
+.OP
+.AC DEC 20 1 10MEG
+.TRAN 2u 10m
+.END

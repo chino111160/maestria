@@ -1,0 +1,167 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+\def\UrlFont{\small\ttfamily}
+
+\begin{document}
+
+\title{OPC UA nivel inicial: montar un servidor de simulación, conectarse con un cliente y vigilar las variables de un sistema de dos tanques}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: M8 Informática Industrial\\
+Octubre de 2026\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+Esta práctica monta un servidor OPC UA que simula un sistema de dos tanques (Multi-Tanque) y lo consulta con un programa cliente. OPC UA es un idioma común para que equipos industriales de distintas marcas se entiendan. Con el simulador Prosys se creó un objeto con ocho variables, se las conectó con UaExpert, se recorrió el árbol de datos y se revisaron los atributos de cada variable (nombre, tipo y permisos). Se leyeron valores que cambian solos, se cambió el valor de una variable que sí permite escritura y el servidor confirmó el cambio. En el reto, se vigiló el nivel del tanque 1 frente a un valor de alarma de 80: con una onda simulada entre 20 y 90, el nivel estuvo 21,5 segundos por encima de la alarma. Se responden además tres preguntas de análisis sobre identificación, tipos de datos y diagnóstico de errores de conexión.
+\end{abstract}
+
+\begin{IEEEkeywords}
+OPC UA, Prosys, UaExpert, Multi-Tanque, suscripción, Industria 4.0.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Una fábrica moderna tiene equipos de marcas distintas, y el departamento de informática necesita leer sus datos. Modbus, un protocolo antiguo, entrega números sueltos y es inseguro. OPC UA es un estándar más moderno: el servidor publica sus datos ordenados en carpetas, cada dato lleva nombre, tipo y permisos, y la conexión puede protegerse~\cite{opcua}. El programa que guarda los datos y responde se llama \emph{servidor}; el que los pide o da órdenes se llama \emph{cliente}.
+
+El objetivo de esta práctica es configurar una arquitectura cliente--servidor OPC UA para vigilar y controlar un proceso simulado, entendiendo la ventaja de recibir avisos de cambios (\emph{suscripción}) frente a preguntar una y otra vez (\emph{sondeo}). Los objetivos específicos son: (1) crear en el servidor un objeto Multi-Tanque con sus variables, y (2) comprender los atributos de una variable OPC UA.
+
+\section{Metodología}
+\subsection{Herramientas}
+El servidor fue Prosys OPC UA Simulation Server~\cite{prosys}, versión 2026.1.0-16, edición gratuita, en Windows 11. El cliente fue UaExpert~\cite{uaexpert} 2.0.2. Para algunas comprobaciones independientes se usó un pequeño programa en Python con la librería \code{asyncua}~\cite{asyncua}.
+
+\subsection{Modelo del sistema Multi-Tanque}
+El sistema tiene una bomba, tres válvulas (proporcional, solenoide y de bola), dos tanques en cascada y una variable de acceso remoto. Con esa información se creó, dentro de la carpeta \code{Objects} de Prosys, el objeto \code{MultiTanque} con las variables del Cuadro~\ref{tab:variables}. En el reto se añadió una octava, \code{SetPoint\_Alarma}. Cada variable se creó con la ventana \emph{New Variable} de Prosys, con un identificador numérico (\emph{NodeId}) del espacio de nombres 3 y tipo \code{BaseDataVariableType}.
+
+\begin{table}[t]
+\centering
+\caption{Variables del objeto \code{MultiTanque}.}
+\label{tab:variables}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.6cm}lll@{}}
+\toprule
+Dispositivo & Variable & NodeId & Tipo \\
+\midrule
+Control remoto & \code{Remote} & \code{ns=3;i=1010} & Boolean \\
+Bomba & \code{CtrlBomba} & \code{ns=3;i=1011} & Double \\
+Válvula proporcional & \code{CtrlPValve} & \code{ns=3;i=1012} & Double \\
+Válvula solenoide & \code{CtrlSValve} & \code{ns=3;i=1013} & Double \\
+Válvula de bola & \code{CtrlBValve} & \code{ns=3;i=1014} & Double \\
+Nivel del tanque 1 & \code{NivelTanque1} & \code{ns=3;i=1015} & Double \\
+Nivel del tanque 2 & \code{NivelTanque2} & \code{ns=3;i=1016} & Double \\
+Alarma (reto) & \code{SetPoint\_Alarma} & \code{ns=3;i=1017} & Double \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Las variables se crearon sin valor. Para poder usarlas, se escribieron por OPC UA los valores iniciales: \code{Remote} en \code{false}, las cuatro variables de control y \code{NivelTanque2} en 0, y \code{NivelTanque1} en 50. El servidor gratuito no permite crear variables desde afuera (respondió \code{BadServiceUnsupported}), por lo que la creación se hizo a mano en su ventana.
+
+\subsection{Conexión y recorrido}
+En UaExpert se agregó el servidor con la dirección \code{opc.tcp://localhost:53530/OPCUA/SimulationServer} (\emph{Server $\rightarrow$ Add}). Se observaron las formas de conectarse (\emph{endpoints}) y se eligió la opción sin protección, \code{None}. Luego se navegó el árbol \code{Root $\rightarrow$ Objects} hasta \code{MultiTanque} y \code{Simulation}, y se revisaron en el panel de atributos el \code{NodeId}, el \code{DataType} y el \code{AccessLevel} de \code{Counter}, \code{Sawtooth} y \code{Sinusoid}. Para confirmar esos datos de forma independiente, se leyeron del servidor con un programa en Python.
+
+\subsection{Lectura y escritura}
+En la ventana \emph{Data Access View} de UaExpert se arrastraron \code{Counter}, \code{Random}, \code{Sinusoid}, \code{NivelTanque1} y \code{Remote}, y se observó su estado (\code{StatusCode}). Para la escritura se cambió \code{Remote} de \code{false} a \code{true} con doble clic en su valor. El cambio se comprobó en el registro de UaExpert y con una lectura independiente del servidor.
+
+\subsection{Reto de laboratorio}
+Se creó \code{SetPoint\_Alarma} con valor 80 y se vigiló junto con \code{NivelTanque1}. Como el servidor gratuito no simula procesos propios, el nivel se movió con un pequeño programa que escribe en \code{NivelTanque1} una onda que sube y baja entre 20 y 90, con periodo de 60 segundos, una escritura cada 0,5 segundos durante 75 segundos. Es decir, \textbf{el nivel es simulado y no sale de un proceso real}. En paralelo, otro programa registró en un archivo CSV el valor de las dos variables cada 0,5 segundos (155 muestras). La vista de tendencia de UaExpert se abrió, pero con todo el histórico en pantalla comprimía la onda en un trazo delgado; por eso la gráfica de la Fig.~\ref{fig:reto} se elaboró a partir de ese registro.
+
+\section{Análisis de resultados}
+\subsection{Servidor y variables}
+La Fig.~\ref{fig:prosys} muestra el objeto \code{MultiTanque} con sus ocho variables en Prosys. El panel de la derecha confirma, para \code{SetPoint\_Alarma}, \code{NodeId ns=3;i=1017}, tipo \code{Double} y permisos de lectura y escritura. Los ocho \emph{NodeId} y tipos coinciden con el Cuadro~\ref{tab:variables}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.86\textwidth]{fig_prosys.png}
+\caption{Prosys con el objeto \code{MultiTanque} y sus ocho variables. Se ve el detalle de \code{SetPoint\_Alarma} (en esta captura todavía con su valor inicial de 50).}
+\label{fig:prosys}
+\end{figure*}
+
+\subsection{Endpoints y certificado}
+El servidor ofreció 11 formas de conectarse, entre ellas \code{None} (sin protección), \code{Basic128Rsa15} en modo firmado y \code{Basic256Sha256} en modo firmado y cifrado. Con \code{None}, UaExpert igualmente mostró un aviso de certificado (Fig.~\ref{fig:cert}): el servidor presenta un certificado propio (autofirmado), que el cliente todavía no tiene en su lista de confiables y por eso responde \code{BadCertificateUntrusted}. El certificado pertenece al propio servidor instalado en el mismo equipo, así que se marcó como confiable y la conexión se estableció (Fig.~\ref{fig:conexion}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\columnwidth]{fig_certificado.png}
+\caption{Aviso de UaExpert al conectar: certificado del servidor no confiable (\code{BadCertificateUntrusted}).}
+\label{fig:cert}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_conexion.png}
+\caption{Conexión establecida. Izquierda: espacio de direcciones con \code{MultiTanque}, \code{Simulation} y otras carpetas. Abajo: el registro indica que el estado pasó a \code{Connected}.}
+\label{fig:conexion}
+\end{figure}
+
+\subsection{Navegación y atributos}
+El árbol mostró, dentro de \code{Objects}, las carpetas y objetos \code{MultiTanque}, \code{Simulation}, \code{MyObjects}, \code{Server} y \code{StaticData}. En \code{Simulation} están las variables de demostración de Prosys, que cambian en tiempo real. El Cuadro~\ref{tab:atrib} reúne los atributos que se leyeron de cuatro de ellas. Todas son de solo lectura (\code{CurrentRead} e \code{HistoryRead}): el servidor las genera y no admite que un cliente las cambie. \code{Counter} es un número entero; las demás, decimales.
+
+\begin{table}[t]
+\centering
+\caption{Atributos de las variables de simulación.}
+\label{tab:atrib}
+\footnotesize
+\begin{tabular}{@{}llll@{}}
+\toprule
+Variable & NodeId & Tipo & Permiso \\
+\midrule
+\code{Counter} & \code{ns=3;i=1001} & Int32 & solo lectura \\
+\code{Random} & \code{ns=3;i=1002} & Double & solo lectura \\
+\code{Sawtooth} & \code{ns=3;i=1003} & Double & solo lectura \\
+\code{Sinusoid} & \code{ns=3;i=1004} & Double & solo lectura \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Conocer el tipo es importante para quien integra sistemas: si se intenta guardar un decimal en una variable entera, por ejemplo en una base de datos, la operación falla.
+
+\subsection{Lectura y escritura}
+La Fig.~\ref{fig:escritura} muestra el \emph{Data Access View} con las cinco variables, todas con \code{StatusCode Good}. Los valores de \code{Counter}, \code{Random} y \code{Sinusoid} cambian solos, porque se reciben por suscripción: UaExpert pidió al servidor que avisara de los cambios (muestreo solicitado y aceptado de 250 ms) y el servidor los envía cuando ocurren. \code{NivelTanque1} muestra 50, el valor que se escribió al inicio. Al cambiar \code{Remote} a \code{true}, el registro dice \code{Write to node 'NS3|Numeric|1010' succeeded [ret = Good]}, y una lectura independiente del servidor confirmó \code{True} con la misma marca de tiempo (20:25:34).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.82\textwidth]{fig_escritura.png}
+\caption{\emph{Data Access View} con cinco variables y registro de la escritura de \code{Remote} en \code{true}.}
+\label{fig:escritura}
+\end{figure*}
+
+\subsection{Reto: nivel frente a la alarma}
+La Fig.~\ref{fig:reto} muestra el nivel del tanque 1 y el valor de alarma. El nivel oscila entre 20 y 90 y cruza el 80 por primera vez a los 8,7 segundos. Del registro de 155 muestras resulta que estuvo \textbf{21,5 segundos por encima de la alarma}, en dos tramos: de unos 8 a 23 segundos y de unos 68 segundos hasta el final del programa que lo mueve. Al terminar, el nivel volvió a 50. Con un valor de alarma fijo, este tipo de vigilancia permite detectar cuándo conviene avisar a un operador; aquí el aviso es solo visual.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_reto.png}
+\caption{Nivel del tanque 1 y \code{SetPoint\_Alarma} (80). La zona sombreada marca el nivel por encima de la alarma. Gráfica elaborada con el registro de las dos variables.}
+\label{fig:reto}
+\end{figure}
+
+\subsection{Preguntas del informe}
+\emph{1. Identificación.} El \emph{NodeId} exacto de \code{Random} es \code{ns=3;i=1002}. El \code{ns=3} es el \emph{namespace} (espacio de nombres) número 3: un cajón de nombres donde Prosys guarda sus datos de simulación (\code{http://www.prosysopc.com/OPCUA/SimulationNodes/}). El \emph{i} indica que el identificador es un número.
+
+\emph{2. Tipos de datos.} Según la ventana de atributos y la lectura del servidor, \code{Sinusoid} es de tipo \code{Double}, es decir, un número decimal, y no un entero.
+
+\emph{3. Diagnóstico.} Si la columna \emph{Status Code} se pone en rojo con \code{BadConnectionRejected}, el servidor está rechazando la conexión: la recibió, pero no la aceptó. Causas posibles son que el servidor esté apagado o en otro puerto, que la dirección sea incorrecta, que la política de seguridad elegida no coincida con las que ofrece, o que no admita más sesiones. Este error no se produjo en la práctica; en su lugar apareció \code{BadCertificateUntrusted}, y la respuesta anterior es la explicación general y no una comprobación.
+
+\section{Conclusiones}
+Se montó un servidor OPC UA de simulación con un objeto Multi-Tanque de ocho variables y se consultó con UaExpert. El recorrido del espacio de direcciones y la lectura de atributos permiten saber el nombre, el tipo y los permisos de cada dato antes de usarlo. Las variables de simulación son de solo lectura, y la variable \code{Remote} aceptó un cambio que el servidor confirmó. La suscripción entrega los valores cuando cambian, sin necesidad de preguntar continuamente. En el reto, el nivel simulado superó la alarma de 80 durante 21,5 segundos de un registro de 80. Aunque el acceso fue anónimo y sin protección, UaExpert pidió confiar en el certificado del servidor, lo que muestra que OPC UA incluye seguridad desde el diseño. Como limitaciones, el nivel fue generado por un programa y no por un proceso real, y la gráfica de la Fig.~\ref{fig:reto} se hizo con un registro y no con la vista de tendencia de UaExpert.
+
+\begin{thebibliography}{9}
+\bibitem{opcua} IEC 62541 (serie), \emph{OPC Unified Architecture}, Int. Electrotechnical Commission, Ginebra, Suiza.
+\bibitem{prosys} Prosys OPC, ``Prosys OPC UA Simulation Server.'' [Online]. Available: \url{https://prosysopc.com}
+\bibitem{uaexpert} Unified Automation, ``UaExpert: a full-featured OPC UA client.'' [Online]. Available: \url{https://www.unified-automation.com/downloads/opc-ua-clients.html}
+\bibitem{asyncua} FreeOpcUa, ``opcua-asyncio (asyncua).'' [Online]. Available: \url{https://github.com/FreeOpcUa/opcua-asyncio}
+\end{thebibliography}
+
+\end{document}
