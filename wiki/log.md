@@ -981,3 +981,7 @@ Contrastados 14 estudios contra su texto: 5 imprecisiones corregidas en [marco-c
 
 ## [2026-10-28] ingest | Verificación de los 40 estudios restantes
 Excluido R0629 por EC3 (cifras ajenas), corregidos simulador, algoritmo y país en varios estudios y 5 puntajes de calidad. Acumulado 108 evaluados y 53 incluidos; la validación en campo queda en 1 estudio. Ver [bitacora](tesis/bitacora.md).
+
+## [2026-10-29] ingest | Prácticas OPC UA (manual con Prosys y UaExpert): práctica 1 y su informe
+
+Se leyó `OPC UA/guia.pdf` (26 págs., solo imágenes; tres prácticas) y se hizo la **práctica 1**: servidor Prosys con el objeto `MultiTanque` (7 variables más `SetPoint_Alarma`), conexión con UaExpert (certificado autofirmado que hubo que marcar como confiable), navegación, atributos, escritura de `Remote` y reto del nivel contra la alarma. Prosys gratuito no admite crear nodos por OPC UA, así que las variables las creó el usuario en su ventana; los valores iniciales, el movimiento del nivel (onda 20–90, 75 s) y el registro en CSV los hizo un script. La Trend View de UaExpert comprimía la señal y no dibujó la línea fija del 80, de modo que la gráfica del informe se hizo con el CSV y así se declara. Informe IEEE de 4 páginas en lenguaje sencillo, sin mencionar a Claude ni al docente. Ver [[entidades/practicas-opcua-prosys-uaexpert]].
