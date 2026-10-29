@@ -124,6 +124,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Proyecto IEEE 24-bus](entidades/proyecto-ieee-24-bus.md) — expansión de transmisión, MILP, centralidad de Brandes (M5, dominio eléctrico)
 - [Proyecto Julia: detección de anomalías/botnets en redes](entidades/proyecto-julia-deteccion-anomalias-redes.md) — centralidad, SIR con cuarentena, Louvain (M5)
 - [SynchroCity — algoritmos de M5 aplicados a la tesis](entidades/synchrocity-algoritmos-m5.md) — arquitectura completa de la Sombra Digital de tráfico (M5, tesis)
+- [Proyecto de computación cuántica](entidades/proyecto-cuantica.md) — proyecto nuevo, solo local (`cuantica/`, no versionado); aún sin fuentes (2026-10-29)
 
 ## Síntesis
 

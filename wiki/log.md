@@ -998,3 +998,7 @@ Se leyó la práctica 3 (gemelo digital y sistema real del multitanque, solo acc
 ## [2026-10-29] sintesis | M8 aplicada a SynchroCity (capa OPC UA para la sombra digital)
 
 A pedido del usuario se leyó el protocolo de tesis (v3 con observaciones del director) y se aplicó lo visto en M8 a SynchroCity. Se creó el prototipo en `M8_Informatica Industrial/OPC UA/sombradigital/` (servidor OPC UA solo lectura con 3 intersecciones simuladas, fusión por `1/σ²` con calidad StatusCode, registrador por suscripción, selector de plan con histéresis, Dockerfile y compose) y un documento en lenguaje sencillo. Probado en casa con datos simulados y con Docker Compose (servidor + registrador en contenedores). OPC UA no figura en el protocolo: es una propuesta. Ver [[sintesis/m8-aplicada-a-synchrocity-opcua]].
+
+## [2026-10-29] sintesis | Registro del proyecto de computación cuántica
+
+El usuario creó `cuantica/` en la raíz del vault para un proyecto de computación cuántica, solo local (añadida a `.gitignore`, commit d00562b). Se registró en el wiki con la página [[entidades/proyecto-cuantica|Proyecto de computación cuántica]] (estado pendiente, sin fuentes todavía) y en `CLAUDE.md`. Falta definir objetivo, alcance y herramientas con el usuario.

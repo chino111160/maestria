@@ -121,7 +121,7 @@ Solo `wiki/*.md`, `CLAUDE.md` y `.obsidian/app.json` se versionan de forma rutin
 
 Además se versionan, con commits por grupo y a petición, las carpetas de entrega y los proyectos propios de cada módulo (p. ej. `Taller1_entrega/`, `Taller_2_entrega/`, las fuentes LaTeX de la tesis). Quedan siempre fuera, y por eso están en `.gitignore`: los artefactos de compilación de LaTeX (`.aux`, `.log`, `.out`, `.bbl`, `.blg`, `.synctex.gz`), las imágenes de firma y datos personales, y las páginas web guardadas desde el navegador. Al commitear, usar siempre rutas explícitas (`git commit -- <rutas>`), porque este repo suele tener cambios de otras sesiones en el índice.
 
-Ubicación del vault: `C:\Users\chino\Documents\maestria` (movido desde `Documents\Documents\maestria`; en Obsidian se abre esa carpeta como bóveda). Dentro hay repositorios anidados con su propio remoto que este repo ignora o no versiona: `Varios/msig` (`chino111160/edcee`, rama `master`) y los proyectos listados en `.gitignore` como «con su propio repo».
+Ubicación del vault: `C:\Users\chino\Documents\maestria` (movido desde `Documents\Documents\maestria`; en Obsidian se abre esa carpeta como bóveda). Dentro hay repositorios anidados con su propio remoto que este repo ignora o no versiona: `Varios/msig` (`chino111160/edcee`, rama `master`) y los proyectos listados en `.gitignore` como «con su propio repo». `cuantica/` (proyecto de computación cuántica, creado el 2026-10-29) es **solo local**: está en `.gitignore`, no se versiona ni se sube a GitHub; su página en el wiki es [`wiki/entidades/proyecto-cuantica.md`](wiki/entidades/proyecto-cuantica.md) y se amplía al ingerir sus fuentes, una a la vez, como el resto del vault.
 
 ## Carpeta `reciclaje/`
 
