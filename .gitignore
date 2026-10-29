@@ -80,3 +80,12 @@ Varios/msig/
 
 # Practica 4: proyecto gestionado en Altium 365 con su propio repositorio (nube de Altium): no se versiona aqui
 M6_Diseno electronico y sistemas embebidos/Practicas/practica_4/P4_Simulacion/
+
+# Artefactos de compilacion/editores/capturas que no se versionan (higiene, 2026-10-29)
+*.aux
+*.log
+*.pcapng
+*.PrjPcbStructure
+*.uasim.autosave
+M6_Diseno electronico y sistemas embebidos/ejemplos/out.txt
+.obsidian/workspace.json
