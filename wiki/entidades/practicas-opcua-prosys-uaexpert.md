@@ -24,7 +24,16 @@ Informe: `OPC UA/practica1/Informe_Practica1_OPCUA_IEEE.pdf` (IEEE, 4 págs., le
 - **Reto:** el nivel no lo mueve ningún proceso: lo mueve `simular_nivel.py` (onda 20–90, periodo 60 s, 75 s, una escritura cada 0,5 s). Con `registrar_reto.py` se guardaron 155 muestras: el nivel estuvo **21,5 s sobre el SetPoint de 80**, con primer cruce a los 8,7 s. La vista **Trend View de UaExpert sí existe** (Document → Add...), pero con *Show All Data* comprimía la onda en un trazo y no dibujaba la línea fija del 80; la gráfica del informe se hizo con el CSV (declarado en el informe). El icono de la curva en la barra de UaExpert no es la gráfica: es la captura para Wireshark (pide *keylog file*).
 - Las tres preguntas del informe: `Random` = `ns=3;i=1002` (namespace 3 = `http://www.prosysopc.com/OPCUA/SimulationNodes/`); `Sinusoid` es Double; `BadConnectionRejected` = el servidor rechaza la conexión (explicación general, no se produjo).
 
+## Práctica 2 — scripting con Python (hecha 29-oct-2026)
+
+Informe: `OPC UA/practica2/Informe_Practica2_OPCUA_IEEE.pdf` (IEEE, 3 págs., lenguaje sencillo, sin mencionar a Claude ni al docente). Archivos en `OPC UA/practica2/`: `Datalogger.py` (código del manual, con variable y duración por línea de comandos), `datos_planta.csv`, `termostato.py`, `termostato.csv`, `simular_temperatura.py`, `grafica_termostato.py`, `informe_ieee/`.
+
+- **Registrador:** 13 lecturas de `Random` (`ns=3;i=1002`) en 12 s, una por segundo; Python 3.12.10 y `asyncua` 2.1.0 en un entorno temporal (en el equipo del usuario basta `pip install asyncua`). La salida con Ctrl+C no se probó.
+- **Tres desajustes de la guía:** (1) no existe `Ventilador_ON` en Prosys: el usuario lo creó (`ns=3;i=1019`, Boolean) junto con `Temperatura` (`ns=3;i=1018`, Double); (2) el umbral de 500 no se alcanza con las variables de demostración (−2 a 2; `Counter` ≈ 30), así que `simular_temperatura.py` escribe en `Temperatura` una onda 400–600 (**temperatura simulada**); (3) el nodo `ns=3;i=1003` que sugiere la guía es `Sawtooth` (solo lectura, Double).
+- **Termostato:** 67 ciclos, T entre 400,15 y 599,97, ventilador encendido a las 00:46:22 (T=508,5) y apagado a las 00:46:52 (T=492,8), **29 s encendido y 0 de 67 ciclos que contradigan `T > 500`**. Sin histéresis (no se probó). Se corrigió en la redacción una explicación mía anterior: la onda pasa por 500 a los 15 y 45 s de su inicio (30 s), y los 29 s vienen de que el registro empezó ≈2 s después.
+- Falta volver a guardar el proyecto de Prosys (File → Save) con las variables nuevas.
+
 ## Pendiente
 
-- **Subir el informe de la práctica 1** (no se sabe en qué parte de la web se entrega; el usuario no lo indicó) y, si se quiere, repetir la gráfica con la Trend View (desmarcar *Show All Data*, duración 2 min).
-- Prácticas 2 (*Datalogger.py*, `asyncua`) y 3 (control de un sistema multitanque con Python, UaExpert contra «gemelo digital») del mismo manual: sin leer en detalle ni hacer.
+- **Subir los informes de las prácticas 1 y 2** (no se sabe en qué parte de la web se entrega; el usuario no lo indicó) y, si se quiere, repetir la gráfica con la Trend View (desmarcar *Show All Data*, duración 2 min).
+- Práctica 3 del mismo manual (control de un sistema multitanque con Python, UaExpert contra «gemelo digital»; con una fase de transición al sistema real): leída solo la introducción, sin hacer.
