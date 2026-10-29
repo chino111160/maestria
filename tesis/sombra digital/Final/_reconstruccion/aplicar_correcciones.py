@@ -658,6 +658,19 @@ sub('la réplica\nvirtual mantiene', 'la sombra\ndigital mantiene')
 # Anexo
 sub('\\subsection*{Anexo~1: Revisión Sistemática de Literatura}', '\\subsection*{Anexo~1: Revisión Sistemática de Literatura (PRISMA~2020)}')
 
+# [ronda 1, #3] Fig. 4: la flecha de Históricos ya no se solapa con la caja (traido de Nueva carpeta/sombra_digital.tex)
+sub('  \\node[box, fill=yellow!15, below=0.8cm of yolo] (hist)  {Históricos\\\\EMOV-EP};\n'
+    '  \\node[box, fill=purple!15, right=1.0cm of yolo] (fusion){Fusión\\\\Bayesiana};\n'
+    '  \\node[box, fill=orange!25, right=1.0cm of fusion](sumo) {SynchroCity\\\\(5 nodos)};\n',
+    '  \\node[box, fill=purple!15, right=1.0cm of yolo] (fusion){Fusión\\\\Bayesiana};\n'
+    '  \\node[box, fill=orange!25, right=1.0cm of fusion](sumo) {SynchroCity\\\\(5 nodos)};\n'
+    '  \\node[box, fill=yellow!15, below=0.8cm of sumo] (hist)  {Históricos\\\\EMOV-EP};\n')
+sub('\\draw[arr] (hist)   -| ([xshift= 5pt]fusion.south);',
+    '\\draw[arr] (hist.south) -- +(0,-0.3) -| ([xshift=5pt]fusion.south);')
+# Firma del estudiante en la Declaración (imagenes/firma.png es local y no se versiona; si falta, se omite)
+sub('\\vspace{3cm}\n\n\\begin{center}\n    \\underline{\\hspace{7cm}} \\\\[0.3cm]\n    \\textbf{Efrain Adolfo Alvarado Plasencia}',
+    '\\vspace{3cm}\n\n\\IfFileExists{imagenes/firma.png}{%\n\\begin{figure}[h]\n    \\centering\n    \\includegraphics[width=0.3\\linewidth]{imagenes/firma.png}\n    \\vspace{-2cm}\n\\end{figure}}{}\n\n\\begin{center}\n    \\underline{\\hspace{7cm}} \\\\[0.3cm]\n    \\textbf{Efrain Adolfo Alvarado Plasencia}')
+
 # cursivas: real-time, hardware, pipeline, offline (fuera de \textit{} y de comentarios/etiquetas)
 def italicize(t):
     out = []
