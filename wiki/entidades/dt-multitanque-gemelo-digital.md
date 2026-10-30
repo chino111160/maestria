@@ -25,7 +25,15 @@ Carpeta `M8_Informatica Industrial/OPC UA/DT_Multitanque/` (182 MB). **Solo se a
 - El `CaudalIntermedio` se describe como "(Estimado)": en el sistema real no se mide.
 - Tanto el twin como el conector escriben un **CSV** (`Hora actual, Tiempo de Simulacion, CtrlBomba…CaudalIntermedio`): fuente posible de datos para el informe de la práctica 3.
 
-## ¿Sirve para el sistema real del laboratorio?
+## Corrección tras ejecutarlo el usuario (2026-10-30)
+Al abrir `DTSistemaMultitanque.console.exe` (el lanzador; la app real es `DTSistemaMultitanque.exe`) el usuario mandó capturas y se revisó su registro en `%APPDATA%\Godotpp_userdata\8vaVersionDTMultitanque\logs\godot.log`:
+- La app **tiene los dos modos** en la misma DLL: *Modo Servidor* (twin: `start_opcua_server`, mensaje "Servidor OPC-UA arrancado") y *Modo Cliente* (`opcua_connect`, `opcua_escribir_double/bool`, suscripciones). Hay botones `BotonServidor` / `BotonCliente` en la interfaz (no se localizó cómo se muestran).
+- **Arranca en modo cliente y se conecta sola a `opc.tcp://10.21.162.10:4840`**, que según el manual de la práctica 3 es el **sistema real del laboratorio** (un solo cliente). Desde casa falla ("Conexion fallida") y la app sigue registrando ceros. **Esto corrige lo escrito arriba:** el `.exe` *sí* sirve para el sistema real (modo cliente), no solo para simular.
+- Por eso no abre ningún puerto: no está en modo servidor, así que no se pueden mandar mandos al gemelo hasta que se cambie a *Modo Servidor*.
+- Registra CSV en `C:\LogsGodot\ModoCliente\<fecha>.csv` (una fila por segundo; cabecera `Hora actual, Tiempo de Simulacion, CtrlBomba…CaudalIntermedio`); sirve como evidencia para el informe.
+- **Precaución en el laboratorio:** al abrirla en la red del laboratorio conectará sola al sistema real. Si el modo cliente permite escribir mandos desde el tablero 3D, podría mover el equipo; no confirmado.
+
+## ¿Sirve para el sistema real del laboratorio? (versión inicial, ver corrección arriba)
 - El `DTSistemaMultitanque.exe` **no**: es un simulador; no se conecta a nada físico. Sí sirve para probar en casa los programas de la práctica 3 contra un servidor con la estructura real.
 - `Tankatwin` (modo cliente/Shadow) es el **candidato** para conectarse a un servidor externo, pero no está comprobado cómo recibe la dirección ni si en ese modo puede **escribir** mandos al equipo (el conector importa funciones de escritura).
 - Ninguno es un controlador: el ON/OFF de la práctica 3 sigue siendo el programa propio.

@@ -1030,3 +1030,7 @@ Certificados autofirmados generados para la prueba (URI `urn:mes:client`). Contr
 ## [2026-10-29] ingest | DT_Multitanque: análisis estático del gemelo digital y Tankatwin
 
 Se revisaron por dentro (sin ejecutar) `DTSistemaMultitanque.exe`, sus DLL, las capturas y el contenido de `4.6.rar` (Tankatwin, con modo servidor/twin y modo cliente/Shadow). Conclusión: el twin es un simulador y no sirve para el sistema real; Tankatwin en modo cliente es el candidato, sin verificar. Ver [[entidades/dt-multitanque-gemelo-digital]].
+
+## [2026-10-30] ingest | DT_Multitanque: el usuario lo ejecutó; arranca en modo cliente hacia el sistema real
+
+Con capturas del usuario y el `godot.log` de la app se comprobó que el twin arranca en modo cliente y se conecta solo a `10.21.162.10:4840` (sistema real, inaccesible desde casa), por lo que no abre puerto de servidor. Se corrige la conclusión previa (el `.exe` sí sirve para el sistema real). Ver [[entidades/dt-multitanque-gemelo-digital]].
