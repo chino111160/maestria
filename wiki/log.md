@@ -1018,3 +1018,7 @@ Sobre el Prosys local y el modelo propio de la práctica 3: un `Remote=False` en
 ## [2026-10-29] ingest | ejemploMES: prueba de timeout
 
 Trabajo imposible de cumplir en 8 s contra el Prosys local con el modelo propio: terminó UNCERTAIN, no envió los comandos finales y la bomba siguió en 1,0 con el nivel subiendo (6,2 → 11,6 cm en 8 s). Se confirma que VALIDATION.md está equivocado sobre la puesta a cero tras un timeout. Resuelto a mano como FAILED. Ver [[entidades/ejemplo-mes-multitanque]].
+
+## [2026-10-29] ingest | ejemploMES: prueba del estado FAILED (servidor caído)
+
+Endpoint del MES apuntado a un puerto sin servidor: dos trabajos terminaron FAILED sin enviar mandos, la celda no se bloqueó y la cola avanzó sola; al restaurar el endpoint al Prosys, un tercer trabajo terminó SUCCEEDED con el historial intacto. Ver [[entidades/ejemplo-mes-multitanque]].

@@ -39,10 +39,16 @@ Trabajo C: llenar T1 a 40 cm con solo 8 s de plazo y `final_commands` a cero.
 - **No se enviaron los comandos finales**: el historial no tiene "Enviando comandos finales" y, 8 s después, la bomba seguía en 1,0 y `NivelTanque1` subió de 6,2 a 11,6 cm. Confirma README y código y **contradice VALIDATION.md** (que habla de "puesta a cero" tras un timeout).
 - Recuperación igual que en la prueba de fallo: mandos a 0 a mano y `resolve` como FAILED → celda IDLE.
 
+### Prueba de FAILED con servidor caído (2026-10-29)
+El "servidor caído" se simuló apuntando el MES a un puerto donde no escucha nadie (53999), no apagando el Prosys del usuario.
+- Dos trabajos seguidos (D, E) terminaron **FAILED** a los ~0,4 s: "OPC UA multitanque: ConnectionRefusedError; sin mandos enviados". La celda **no se bloquea** y la cola avanza sola (E se ejecutó tras D sin intervención).
+- Al apuntar de nuevo al Prosys (mismo volumen SQLite) y lanzar F, terminó **SUCCEEDED**; el historial conservó D y E como FAILED.
+- Contraste con UNCERTAIN: FAILED = no se alcanzó a mandar nada (seguro reintentar con otro trabajo); UNCERTAIN = se mandó algo y no se sabe en qué quedó el equipo (exige inspección humana).
+
 ## Observaciones
 - El trabajo de `examples/multitank-job.json` pone `CtrlPValve` en 0 y vacía con la válvula de bola; según el manual de la práctica 3 (bomba, bola y proporcional en 1,0; nivel con la solenoide) probablemente no sube ni baja el nivel. No se probó.
 - VALIDATION.md dice que un timeout pone los mandos a cero; README, código y prueba dicen que **no**, y la prueba de timeout lo confirmó: la bomba queda encendida y el nivel sigue subiendo.
-- Sin ejecutar contra el sistema real: servidor del laboratorio devolvía `null` en la validación original; la seguridad con certificados nunca se ensayó.
+- Estados probados: SUCCEEDED, UNCERTAIN (Remote perdido y timeout) y FAILED (servidor caído simulado). Sin ejecutar contra el sistema real: servidor del laboratorio devolvía `null` en la validación original; la seguridad con certificados nunca se ensayó.
 - La API usa una clave compartida de demostración; solo para local.
 
 Relacionadas: [[sintesis/m8-aplicada-a-synchrocity-opcua]] (patrón cola + estados + "incierto" aplicable a un evaluador de planes), [[conceptos/protocolos-modbus-opcua-practica]].
