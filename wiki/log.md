@@ -1006,3 +1006,7 @@ El usuario creó `cuantica/` en la raíz del vault para un proyecto de computaci
 ## [2026-10-29] sintesis | Corrección: cuantica/ es personal y versionada
 
 El usuario aclaró que el proyecto de computación cuántica no debe ser solo local: es personal, en Qiskit, Cirq o PennyLane. Se quitó `cuantica/` de `.gitignore` y se actualizaron `CLAUDE.md`, el índice y [[entidades/proyecto-cuantica|su página]].
+
+## [2026-10-29] ingest | ejemploMES: análisis y prueba contra el Prosys local
+
+Se analizó `OPC UA/ejemploMES` (MES de una celda con FastAPI, SQLite, Celery/Redis y cliente OPC UA para el multitanque). Se corrieron sus pruebas (30 aprobadas) y una lectura de solo lectura contra el Prosys del usuario: el MES se negó porque `ns=3;i=1017` es `SetPoint_Alarma` y no `State`; se creó `State` (String) en 1020 y se usó `MULTITANK_NODE_IDS`. Luego, con Docker Compose en un proyecto aparte y el modelo propio de la práctica 3 animando los niveles, un trabajo de dos pasos terminó SUCCEEDED. No se tocó el servidor del laboratorio ni se modificó el proyecto. Hallazgos: el trabajo de ejemplo probablemente no es físicamente válido y VALIDATION.md contradice al README sobre poner a cero tras un timeout. Ver [[entidades/ejemplo-mes-multitanque]].
