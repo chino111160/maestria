@@ -33,9 +33,15 @@ Con el mismo montaje: trabajo A (llenar T1 a 25 cm) y, a los ~9 s, `Remote=False
 - Como operador: mandos a 0, `Remote=True`, `State=IDLE` y resolución de A como FAILED → B arrancó sola y terminó **SUCCEEDED** (celda IDLE).
 - Incidente durante la preparación: dos procesos `prosys.py` del usuario (de `practica3/ejercicios/`, NodeIds equivocados) seguían corriendo y escribían ceros en `NivelTanque1` y `CtrlSValve`; se detuvieron a petición del usuario antes de repetir la prueba.
 
+### Prueba de timeout (2026-10-29)
+Trabajo C: llenar T1 a 40 cm con solo 8 s de plazo y `final_commands` a cero.
+- C terminó **UNCERTAIN** ("Timeout del paso 1…") a los ~8,2 s; la celda quedó bloqueada.
+- **No se enviaron los comandos finales**: el historial no tiene "Enviando comandos finales" y, 8 s después, la bomba seguía en 1,0 y `NivelTanque1` subió de 6,2 a 11,6 cm. Confirma README y código y **contradice VALIDATION.md** (que habla de "puesta a cero" tras un timeout).
+- Recuperación igual que en la prueba de fallo: mandos a 0 a mano y `resolve` como FAILED → celda IDLE.
+
 ## Observaciones
 - El trabajo de `examples/multitank-job.json` pone `CtrlPValve` en 0 y vacía con la válvula de bola; según el manual de la práctica 3 (bomba, bola y proporcional en 1,0; nivel con la solenoide) probablemente no sube ni baja el nivel. No se probó.
-- VALIDATION.md dice que un timeout pone los mandos a cero; README, código y prueba dicen que **no**: con un timeout la bomba puede quedar encendida.
+- VALIDATION.md dice que un timeout pone los mandos a cero; README, código y prueba dicen que **no**, y la prueba de timeout lo confirmó: la bomba queda encendida y el nivel sigue subiendo.
 - Sin ejecutar contra el sistema real: servidor del laboratorio devolvía `null` en la validación original; la seguridad con certificados nunca se ensayó.
 - La API usa una clave compartida de demostración; solo para local.
 

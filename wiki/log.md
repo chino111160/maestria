@@ -1014,3 +1014,7 @@ Se analizó `OPC UA/ejemploMES` (MES de una celda con FastAPI, SQLite, Celery/Re
 ## [2026-10-29] ingest | ejemploMES: prueba de fallo (Remote=False → UNCERTAIN) y resolución
 
 Sobre el Prosys local y el modelo propio de la práctica 3: un `Remote=False` en medio de un trabajo dejó el trabajo UNCERTAIN y la celda bloqueada, sin apagar la bomba; un segundo trabajo esperó en QUEUED hasta que un "operador" apagó los mandos, restauró Remote y resolvió el trabajo como FAILED, tras lo cual el segundo terminó SUCCEEDED. Antes hubo que detener dos procesos `prosys.py` del usuario que sobrescribían niveles con ceros. Ver [[entidades/ejemplo-mes-multitanque]].
+
+## [2026-10-29] ingest | ejemploMES: prueba de timeout
+
+Trabajo imposible de cumplir en 8 s contra el Prosys local con el modelo propio: terminó UNCERTAIN, no envió los comandos finales y la bomba siguió en 1,0 con el nivel subiendo (6,2 → 11,6 cm en 8 s). Se confirma que VALIDATION.md está equivocado sobre la puesta a cero tras un timeout. Resuelto a mano como FAILED. Ver [[entidades/ejemplo-mes-multitanque]].
