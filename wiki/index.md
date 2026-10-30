@@ -113,6 +113,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Taller 3 — OPC UA, UaExpert e Ignition (Explorador OPC UA)](entidades/taller-3-opcua-ot-lab.md) — 7 tareas: terminal, Explorador, apertura de sesión, suscripción 60/30/10, Ignition 4/4, reto `Presion`; más la actualización de `ot-lab` tras el forced update del profesor (M8, 2026-10-14)
 - [Prácticas OPC UA con Prosys y UaExpert (práctica 1 hecha)](entidades/practicas-opcua-prosys-uaexpert.md) — servidor Multi-Tanque de 8 variables, certificado autofirmado, escritura de `Remote` y reto del nivel sobre el SetPoint (M8, 2026-10-29)
 - [ejemploMES — MES para el multitanque](entidades/ejemplo-mes-multitanque.md) — API + cola de trabajos + cliente OPC UA; contrato de 8 nodos, estados con UNCERTAIN, probado contra el Prosys local con un trabajo de 2 pasos (M8, 2026-10-29)
+- [DT_Multitanque — gemelo digital y cliente Shadow](entidades/dt-multitanque-gemelo-digital.md) — twin 3D con servidor OPC UA y versión Tankatwin con modo cliente; análisis estático, alturas 30/13 cm, qué sirve para el sistema real (M8, 2026-10-29)
 - [Luis Ismael Minchala Ávila](entidades/luis-ismael-minchala.md) — profesor M7, control y energías renovables
 - [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)

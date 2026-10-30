@@ -1026,3 +1026,7 @@ Endpoint del MES apuntado a un puerto sin servidor: dos trabajos terminaron FAIL
 ## [2026-10-29] ingest | ejemploMES: prueba de seguridad con certificados
 
 Certificados autofirmados generados para la prueba (URI `urn:mes:client`). Contra el Prosys del usuario el MES fue rechazado (`BadSecurityChecksFailed`, certificado de cliente no confiado) y el usuario eligió no modificar la confianza de su Prosys. Con un servidor de prueba propio (asyncua, Basic256Sha256 + SignAndEncrypt, mismos 8 nodos) el MES conectó y ejecutó un trabajo completo desde Docker (SUCCEEDED); se verificaron los rechazos a un cliente no confiado, a un servidor falso fijado y a una conexión sin seguridad. Ver [[entidades/ejemplo-mes-multitanque]].
+
+## [2026-10-29] ingest | DT_Multitanque: análisis estático del gemelo digital y Tankatwin
+
+Se revisaron por dentro (sin ejecutar) `DTSistemaMultitanque.exe`, sus DLL, las capturas y el contenido de `4.6.rar` (Tankatwin, con modo servidor/twin y modo cliente/Shadow). Conclusión: el twin es un simulador y no sirve para el sistema real; Tankatwin en modo cliente es el candidato, sin verificar. Ver [[entidades/dt-multitanque-gemelo-digital]].
