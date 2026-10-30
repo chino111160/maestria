@@ -45,3 +45,6 @@ Se dejó una versión corregida en `OPC UA/practica3/programas/` (ver `LEEME.md`
 
 - **Subir los informes de las prácticas 1 y 2** (no se sabe en qué parte de la web se entrega; el usuario no lo indicó) y, si se quiere, repetir la gráfica con la Trend View (desmarcar *Show All Data*, duración 2 min).
 - **Práctica 3:** ejecutar en el laboratorio (gemelo y sistema real) con `programas/controlador_onoff.py`, ajustar setpoint e histéresis, y redactar entonces el informe. Faltan: fecha de entrega, fecha de acceso al laboratorio y si hay VPN de la universidad.
+
+## Práctica 3 — prueba con el gemelo digital (2026-10-30)
+El usuario ejecutó `DT_Multitanque/DTSistemaMultitanque.exe` y eligió **Modo Servidor** (por defecto arrancaba en Modo Cliente apuntando a `10.21.162.10:4840`, el sistema real); el gemelo publicó `opc.tcp://localhost:4840` (None, anónimo, `ns=1;s=<nombre>`). `controlador_onoff.py` (sin cambios) lo controló: con setpoint 15 cm el nivel se estabiliza en ~16 cm (equilibrio con la solenoide abierta); con setpoint 20 cm hubo ciclo ON/OFF entre 18,99 y 21,16 cm, 5 cambios de solenoide y periodo de 85–89 s. El tanque 2 llegó a 14,3 cm (marcado máximo 13). Datos y gráfica en `practica3/programas/pruebas_gemelo/`. Sigue pendiente el **sistema real** (solo en el laboratorio) y el informe de la práctica. Ver [[entidades/dt-multitanque-gemelo-digital]].

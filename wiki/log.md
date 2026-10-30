@@ -1034,3 +1034,7 @@ Se revisaron por dentro (sin ejecutar) `DTSistemaMultitanque.exe`, sus DLL, las 
 ## [2026-10-30] ingest | DT_Multitanque: el usuario lo ejecutó; arranca en modo cliente hacia el sistema real
 
 Con capturas del usuario y el `godot.log` de la app se comprobó que el twin arranca en modo cliente y se conecta solo a `10.21.162.10:4840` (sistema real, inaccesible desde casa), por lo que no abre puerto de servidor. Se corrige la conclusión previa (el `.exe` sí sirve para el sistema real). Ver [[entidades/dt-multitanque-gemelo-digital]].
+
+## [2026-10-30] ingest | Práctica 3: control ON/OFF contra el gemelo digital (Modo Servidor)
+
+Tras elegir Modo Servidor en el gemelo, mi controlador lo leyó en solo lectura y luego escribió mandos: setpoint 15 cm (equilibrio ~16 cm, sin ciclo) y setpoint 20 cm (ciclo 18,99–21,16 cm, periodo 85–89 s). Tanque 2 llegó a 14,3 cm. Sigue pendiente el sistema real. Ver [[entidades/practicas-opcua-prosys-uaexpert]] y [[entidades/dt-multitanque-gemelo-digital]].
