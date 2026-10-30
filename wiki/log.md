@@ -1010,3 +1010,7 @@ El usuario aclaró que el proyecto de computación cuántica no debe ser solo lo
 ## [2026-10-29] ingest | ejemploMES: análisis y prueba contra el Prosys local
 
 Se analizó `OPC UA/ejemploMES` (MES de una celda con FastAPI, SQLite, Celery/Redis y cliente OPC UA para el multitanque). Se corrieron sus pruebas (30 aprobadas) y una lectura de solo lectura contra el Prosys del usuario: el MES se negó porque `ns=3;i=1017` es `SetPoint_Alarma` y no `State`; se creó `State` (String) en 1020 y se usó `MULTITANK_NODE_IDS`. Luego, con Docker Compose en un proyecto aparte y el modelo propio de la práctica 3 animando los niveles, un trabajo de dos pasos terminó SUCCEEDED. No se tocó el servidor del laboratorio ni se modificó el proyecto. Hallazgos: el trabajo de ejemplo probablemente no es físicamente válido y VALIDATION.md contradice al README sobre poner a cero tras un timeout. Ver [[entidades/ejemplo-mes-multitanque]].
+
+## [2026-10-29] ingest | ejemploMES: prueba de fallo (Remote=False → UNCERTAIN) y resolución
+
+Sobre el Prosys local y el modelo propio de la práctica 3: un `Remote=False` en medio de un trabajo dejó el trabajo UNCERTAIN y la celda bloqueada, sin apagar la bomba; un segundo trabajo esperó en QUEUED hasta que un "operador" apagó los mandos, restauró Remote y resolvió el trabajo como FAILED, tras lo cual el segundo terminó SUCCEEDED. Antes hubo que detener dos procesos `prosys.py` del usuario que sobrescribían niveles con ceros. Ver [[entidades/ejemplo-mes-multitanque]].
