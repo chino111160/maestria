@@ -1022,3 +1022,7 @@ Trabajo imposible de cumplir en 8 s contra el Prosys local con el modelo propio:
 ## [2026-10-29] ingest | ejemploMES: prueba del estado FAILED (servidor caído)
 
 Endpoint del MES apuntado a un puerto sin servidor: dos trabajos terminaron FAILED sin enviar mandos, la celda no se bloqueó y la cola avanzó sola; al restaurar el endpoint al Prosys, un tercer trabajo terminó SUCCEEDED con el historial intacto. Ver [[entidades/ejemplo-mes-multitanque]].
+
+## [2026-10-29] ingest | ejemploMES: prueba de seguridad con certificados
+
+Certificados autofirmados generados para la prueba (URI `urn:mes:client`). Contra el Prosys del usuario el MES fue rechazado (`BadSecurityChecksFailed`, certificado de cliente no confiado) y el usuario eligió no modificar la confianza de su Prosys. Con un servidor de prueba propio (asyncua, Basic256Sha256 + SignAndEncrypt, mismos 8 nodos) el MES conectó y ejecutó un trabajo completo desde Docker (SUCCEEDED); se verificaron los rechazos a un cliente no confiado, a un servidor falso fijado y a una conexión sin seguridad. Ver [[entidades/ejemplo-mes-multitanque]].

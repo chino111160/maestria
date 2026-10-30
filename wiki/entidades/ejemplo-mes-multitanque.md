@@ -45,10 +45,21 @@ El "servidor caído" se simuló apuntando el MES a un puerto donde no escucha na
 - Al apuntar de nuevo al Prosys (mismo volumen SQLite) y lanzar F, terminó **SUCCEEDED**; el historial conservó D y E como FAILED.
 - Contraste con UNCERTAIN: FAILED = no se alcanzó a mandar nada (seguro reintentar con otro trabajo); UNCERTAIN = se mandó algo y no se sabe en qué quedó el equipo (exige inspección humana).
 
+### Prueba de seguridad con certificados (2026-10-29)
+El MES usa `Basic256Sha256 + SignAndEncrypt` con tres archivos: certificado y clave del cliente, y el certificado del servidor **fijado a mano** (no se descarga). La URI del cliente (`OPCUA_APPLICATION_URI`) debe coincidir con la del certificado.
+- **Contra el Prosys del usuario:** Prosys ofrece esa política, pero rechazó al MES con `BadSecurityChecksFailed` porque no confía en su certificado (quedó en `~/.prosysopc/.../PKI/CA/rejected/`). El usuario prefirió no tocar la confianza de su Prosys, así que esta parte **no se completó**.
+- **Contra un servidor de prueba propio** (asyncua, mismos 8 nodos `ns=3;i=1010…1017`, solo Basic256Sha256 + SignAndEncrypt, con lista de clientes confiables):
+  - Cliente confiable + certificado de servidor correcto → conecta, lee los 8 canales válidos y, **desde Docker**, un trabajo de dos pasos termina SUCCEEDED.
+  - Cliente "intruso" (certificado no confiado) → el servidor responde `BadCertificateUntrusted`.
+  - MES con un certificado de servidor falso fijado → no conecta; el MES solo informa **TimeoutError** (no dice "certificado distinto").
+  - Conexión sin seguridad (política None) → rechazada: el servidor solo ofrece el endpoint cifrado.
+- No se capturó tráfico para ver el cifrado; se deduce de que el servidor solo ofrece SignAndEncrypt.
+- Detalle de herramientas: `TrustStore` de asyncua 1.1.8 espera una **carpeta** de certificados confiables, no un archivo (un archivo deja la lista vacía y rechaza a todos).
+
 ## Observaciones
 - El trabajo de `examples/multitank-job.json` pone `CtrlPValve` en 0 y vacía con la válvula de bola; según el manual de la práctica 3 (bomba, bola y proporcional en 1,0; nivel con la solenoide) probablemente no sube ni baja el nivel. No se probó.
 - VALIDATION.md dice que un timeout pone los mandos a cero; README, código y prueba dicen que **no**, y la prueba de timeout lo confirmó: la bomba queda encendida y el nivel sigue subiendo.
-- Estados probados: SUCCEEDED, UNCERTAIN (Remote perdido y timeout) y FAILED (servidor caído simulado). Sin ejecutar contra el sistema real: servidor del laboratorio devolvía `null` en la validación original; la seguridad con certificados nunca se ensayó.
+- Estados probados: SUCCEEDED, UNCERTAIN (Remote perdido y timeout) y FAILED (servidor caído simulado); seguridad con certificados probada contra un servidor de prueba propio (no contra el Prosys). Sin ejecutar contra el sistema real: el servidor del laboratorio devolvía `null` en la validación original.
 - La API usa una clave compartida de demostración; solo para local.
 
 Relacionadas: [[sintesis/m8-aplicada-a-synchrocity-opcua]] (patrón cola + estados + "incierto" aplicable a un evaluador de planes), [[conceptos/protocolos-modbus-opcua-practica]].
