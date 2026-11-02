@@ -71,7 +71,7 @@ Agente (LLM) ──MCP──> Servidor MCP/MHS ──> Gateway/edge ──> Sens
 
 ## Prototipo hecho: servidor MCP de solo lectura sobre la sombra (2026-11-02)
 
-Carpeta `M8_Informatica Industrial/OPC UA/sombradigital/sombra_mcp/`: un servidor MCP que lee por OPC UA el prototipo `sombra_servidor.py` (datos simulados) y expone `listar_intersecciones`, `estado_interseccion` e `intersecciones_degradadas`. Probado de punta a punta por stdio: con la cámara caída el agente recibe el flujo fusionado como `UncertainSubNormal`, la visión como `BadNoData` y la incertidumbre subida a ≈6,7 veh/min. Lecciones: (1) `mcp` 2.x renombró `FastMCP` a `MCPServer`; (2) asyncua lanza excepción al leer un dato Uncertain/Bad salvo `raise_on_bad_status=False`, y ese es justo el caso que el agente debe ver. Sin probar: registro en Claude Code, servidor real, seguridad.
+Carpeta `MHS MCP+IOT IIOT/sombra_mcp/`: un servidor MCP que lee por OPC UA el prototipo `sombra_servidor.py` (datos simulados) y expone `listar_intersecciones`, `estado_interseccion` e `intersecciones_degradadas`. Probado de punta a punta por stdio: con la cámara caída el agente recibe el flujo fusionado como `UncertainSubNormal`, la visión como `BadNoData` y la incertidumbre subida a ≈6,7 veh/min. Lecciones: (1) `mcp` 2.x renombró `FastMCP` a `MCPServer`; (2) asyncua lanza excepción al leer un dato Uncertain/Bad salvo `raise_on_bad_status=False`, y ese es justo el caso que el agente debe ver. Sin probar: registro en Claude Code, servidor real, seguridad.
 
 ## Preguntas abiertas
 
