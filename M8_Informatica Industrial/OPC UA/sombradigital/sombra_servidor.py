@@ -11,6 +11,7 @@ NO son aforos de Cuenca. Sirven para probar la arquitectura, no para sacar concl
     python sombra_servidor.py                                   # 3 intersecciones, puerto 14850
     python sombra_servidor.py --falla-camara 60 120             # camara de la interseccion 1 cae entre t=60 y 120 s
     python sombra_servidor.py --falla-externo 150 200
+    python sombra_servidor.py --certs <dir>                      # solo Basic256Sha256+SignAndEncrypt, clientes confiables
 
 Requiere: pip install asyncua
 """
@@ -20,8 +21,11 @@ import datetime
 import math
 import random
 import time
+from pathlib import Path
 
 from asyncua import Server, ua
+from asyncua.crypto.truststore import TrustStore
+from asyncua.crypto.validator import CertificateValidator, CertificateValidatorOptions
 
 from fusion import SIGMA, calidad, fusionar
 
@@ -46,6 +50,17 @@ async def main(args):
     await srv.init()
     srv.set_endpoint(f"opc.tcp://0.0.0.0:{args.puerto}/synchrocity/")
     srv.set_server_name("SynchroCity - sombra digital (prototipo con datos simulados)")
+    if args.certs:   # seguridad opcional: solo Basic256Sha256 + SignAndEncrypt, solo clientes con certificado confiado
+        d = Path(args.certs)
+        srv.set_application_uri("urn:synchrocity:sombra:servidor")   # debe coincidir con la URI del certificado
+        srv.set_security_policy([ua.SecurityPolicyType.Basic256Sha256_SignAndEncrypt])
+        await srv.load_certificate(d / "servidor.der")
+        await srv.load_private_key(d / "servidor.pem")
+        confiados = TrustStore([d / "confiados"], [])
+        await confiados.load()   # sin esto la lista queda vacia y se rechaza a todos
+        srv.set_certificate_validator(CertificateValidator(
+            CertificateValidatorOptions.TIME_RANGE | CertificateValidatorOptions.URI | CertificateValidatorOptions.PEER_CLIENT
+            | CertificateValidatorOptions.TRUSTED, confiados))
     idx = await srv.register_namespace("http://synchrocity.ucuenca.edu.ec/sombra")
     raiz = await srv.nodes.objects.add_object(idx, "SynchroCity")
 
@@ -120,6 +135,7 @@ if __name__ == "__main__":
     p.add_argument("--dt", type=float, default=1.0, help="periodo de actualizacion (s)")
     p.add_argument("--semilla", type=int, default=7)
     p.add_argument("--falla-camara", type=float, nargs=2, metavar=("DESDE", "HASTA"))
+    p.add_argument("--certs", metavar="DIR", help="activa seguridad: DIR con servidor.der/.pem y confiados/")
     p.add_argument("--falla-externo", type=float, nargs=2, metavar=("DESDE", "HASTA"))
     try:
         asyncio.run(main(p.parse_args()))
