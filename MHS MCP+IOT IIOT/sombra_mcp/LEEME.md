@@ -23,3 +23,7 @@ No probado: registro dentro de Claude Code, servidor real DEET, seguridad/certif
 - Falla y recuperación de la cámara (ventana 8-16 s del servidor, muestreo continuo por MCP): Good → UncertainSubNormal (visión BadNoData, incertidumbre 2,7 → 6,7) → Good al terminar la ventana.
 - Servidor OPC UA caído: la herramienta devuelve un error legible con la causa y qué hacer.
 - Limitación: cada llamada abre y cierra una conexión OPC UA (~3 s por llamada). Para uso real convendría una conexión persistente (`lifespan`) o una suscripción.
+
+## Prueba con un agente real (2026-11-02)
+Claude Code 2.1.314 (binario de la extensión de VS Code, `claude -p`) con `--mcp-config` temporal y `--strict-mcp-config`, sin tocar los ajustes del usuario. Con la cámara caída, el agente llamó solo a las herramientas y respondió: Interseccion_01 degradada (2 fuentes, `UncertainSubNormal`), flujo fusionado ≈44,7 veh/min con incertidumbre ±6,66, visión `BadNoData`; recomendó cautela o plan de tiempo fijo y avisó de que los datos son simulados.
+Para registrarlo de forma permanente: `claude mcp add sombra -- <ruta>/.venv/Scripts/python.exe <ruta>/servidor_mcp.py`.
