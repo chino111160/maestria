@@ -1046,3 +1046,7 @@ Página nueva sin fuente cruda a partir de prensa secundaria sobre el Model Hard
 ## [2026-11-02] ingest | MHS: verificación con el anuncio oficial de Anthropic
 
 Se leyó el anuncio oficial del Model Hardware Standard y se añadió a la síntesis su arquitectura (driver, perfiles, límites de seguridad), mecanismos de control (MCP, CLI, API), socios, resultados autorreportados y límites declarados. Ver [[sintesis/mhs-mcp-e-iot-iiot]].
+
+## [2026-11-02] sintesis | Prototipo sombra_mcp (servidor MCP de solo lectura sobre la sombra OPC UA)
+
+Se construyó y probó `sombradigital/sombra_mcp/` (MCP 2.x + asyncua). Ver [[sintesis/mhs-mcp-e-iot-iiot]].
