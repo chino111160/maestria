@@ -15,6 +15,7 @@ agente no presente como cierto un dato degradado.
 Requiere: pip install mcp asyncua   (mcp >= 2: la clase se llama MCPServer, antes FastMCP)
 """
 import os
+from pathlib import Path
 from contextlib import asynccontextmanager
 
 from asyncua import Client
@@ -22,6 +23,9 @@ from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 
 URL = os.environ.get("SOMBRA_URL", "opc.tcp://localhost:14850/synchrocity/")
+# Seguridad opcional: SOMBRA_CERTS = carpeta con servidor.der y <SOMBRA_CLIENTE>.der/.pem (por defecto cliente_mcp).
+CERTS = os.environ.get("SOMBRA_CERTS")
+CLIENTE = os.environ.get("SOMBRA_CLIENTE", "cliente_mcp")
 NS_URI = "http://synchrocity.ucuenca.edu.ec/sombra"
 VARIABLES = ["FlujoFusionado_vehmin", "Incertidumbre_vehmin", "ConteoVision_vehmin",
              "FlujoExterno_vehmin", "FlujoHistorico_vehmin", "FuentesActivas", "Calidad"]
@@ -37,6 +41,10 @@ mcp = MCPServer(
 @asynccontextmanager
 async def _opcua():
     cli = Client(URL, timeout=5)
+    if CERTS:
+        d = Path(CERTS)
+        cli.application_uri = {"cliente_mcp": "urn:synchrocity:sombra:mcp"}.get(CLIENTE, f"urn:synchrocity:{CLIENTE}")  # = URI del certificado
+        await cli.set_security_string(f"Basic256Sha256,SignAndEncrypt,{d/(CLIENTE+'.der')},{d/(CLIENTE+'.pem')},{d/'servidor.der'}")
     try:
         await cli.connect()
     except Exception as e:  # sin esto el agente solo ve "Error executing tool"

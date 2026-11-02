@@ -27,3 +27,10 @@ No probado: registro dentro de Claude Code, servidor real DEET, seguridad/certif
 ## Prueba con un agente real (2026-11-02)
 Claude Code 2.1.314 (binario de la extensión de VS Code, `claude -p`) con `--mcp-config` temporal y `--strict-mcp-config`, sin tocar los ajustes del usuario. Con la cámara caída, el agente llamó solo a las herramientas y respondió: Interseccion_01 degradada (2 fuentes, `UncertainSubNormal`), flujo fusionado ≈44,7 veh/min con incertidumbre ±6,66, visión `BadNoData`; recomendó cautela o plan de tiempo fijo y avisó de que los datos son simulados.
 Para registrarlo de forma permanente: `claude mcp add sombra -- <ruta>/.venv/Scripts/python.exe <ruta>/servidor_mcp.py`.
+
+## Seguridad con certificados (2026-11-02, certificados de PRUEBA)
+`python gen_certs.py` crea `certs/` (servidor, cliente_mcp, intruso; las claves no se versionan). El servidor arranca con
+`sombra_servidor.py --certs <ruta>/certs` (solo Basic256Sha256 + SignAndEncrypt, solo certificados en `certs/confiados/`) y el MCP usa `SOMBRA_CERTS=<ruta>/certs`.
+Resultado: cliente confiable → lee (`Good`); cliente "intruso" → `BadCertificateUntrusted`; cliente sin seguridad → rechazado (`UaError`); el MCP traduce el fallo a un mensaje legible.
+Tropiezos: (1) la URI de aplicación de servidor y cliente debe ser la del certificado (`BadCertificateUriInvalid`); (2) `TrustStore` necesita `await load()` o rechaza a todos.
+Sin probar: el servidor real DEET (no hay dirección ni endpoint en el vault), una CA real, ni captura de tráfico para ver el cifrado.
