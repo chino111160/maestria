@@ -1042,3 +1042,7 @@ Tras elegir Modo Servidor en el gemelo, mi controlador lo leyó en solo lectura 
 ## [2026-11-02] sintesis | MHS y MCP frente a IoT/IIoT
 
 Página nueva sin fuente cruda a partir de prensa secundaria sobre el Model Hardware Standard de Anthropic (preview 2026-08-27) y MCP, comparados con OPC UA/MQTT, la pirámide CIM y SynchroCity. Pendiente verificar contra el anuncio oficial. Ver [[sintesis/mhs-mcp-e-iot-iiot]].
+
+## [2026-11-02] ingest | MHS: verificación con el anuncio oficial de Anthropic
+
+Se leyó el anuncio oficial del Model Hardware Standard y se añadió a la síntesis su arquitectura (driver, perfiles, límites de seguridad), mecanismos de control (MCP, CLI, API), socios, resultados autorreportados y límites declarados. Ver [[sintesis/mhs-mcp-e-iot-iiot]].

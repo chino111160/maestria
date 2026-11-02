@@ -1,16 +1,30 @@
 ---
 tipo: sintesis
 modulo: [M8, M6]
-tags: [mhs, mcp, anthropic, iot, iiot, opcua, mqtt, agentes, ia-industrial, sin-fuente-cruda]
+tags: [mhs, mcp, anthropic, iot, iiot, opcua, mqtt, agentes, ia-industrial]
 fecha_creacion: 2026-11-02
 fecha_actualizacion: 2026-11-02
-fuentes: 0
+fuentes: 1
 estado: activo
 ---
 
 # MHS (Model Hardware Standard) y MCP frente a IoT/IIoT
 
-> **Sin fuente cruda.** Los datos de MHS vienen de prensa secundaria (búsqueda web del 2026-11-02); no se leyó el anuncio oficial ni la especificación, que según los reportes no es pública. Las comparaciones con OPC UA/MQTT son análisis propio. Verificar antes de citar en la tesis.
+> **Fuente:** anuncio oficial [Previewing the Model Hardware Standard](https://www.anthropic.com/news/model-hardware-standard-research-preview) (Anthropic, 2026-08-27), leído el 2026-11-02. La especificación en sí no es pública; no está en `raw` del vault. Las comparaciones con OPC UA/MQTT son análisis propio. Las cifras son autorreportadas por Anthropic y sus socios.
+
+## Lo que dice el anuncio oficial
+
+- **Qué es:** especificación compartida para que agentes operen dispositivos físicos de forma segura; nació de la colaboración Anthropic (Beneficial Deployments) con HHMI Janelia. Es agnóstica del modelo.
+- **Arquitectura:** un *driver estandarizado* con pocas primitivas (leer/escribir) que cualquier dispositivo puede atender; dispositivos *descubribles* en red en un formato común; y *perfiles en lenguaje natural* que el driver convierte en un archivo de referencia con capacidades de medición, parámetros ajustables y **límites de seguridad que el driver hace cumplir** (incluye datos físicos como el peso de un brazo).
+- **Tres mecanismos de control:** MCP, línea de comandos y archivos de código (API). Con ello se orquestan varios equipos a la vez.
+- **Reparto de trabajo:** el agente supervisa (secuencia pasos, vigila resultados); para operaciones largas o rápidas empaqueta comandos en scripts determinísticos y los equipos corren sin razonar en cada paso. Ejemplo: Claude exploró un láser con una cámara y luego escribió un script que lo alineaba con un solo comando.
+- **Dispositivos:** cualquiera con interfaz programable (microscopios, manejadores de líquidos, brazos, lectores de placas, cámaras, qPCR, láseres de computadores cuánticos). Los que no la tienen aún no se soportan.
+- **Resultados reportados:** integración de semanas/meses a horas/minutos; Carnegie Mellon ~3x más rápido en diluciones seriadas; QuEra recuperó el bloqueo del láser el 99,3 % de las veces sin humano; Janelia unificó un banco que usaba siete programas de proveedores.
+- **Socios:** Genentech, UW (Baker, Pinglay), CMU, Janelia, QuEra, Tetsuwan; AWS (Strands Robots), Automata, Danaher, Doosan Robotics, MBF Bioscience, QIAGEN, Tecan, Universal Robots; Hugging Face (LeRobot) y Raspberry Pi (driver de cámara).
+- **Acceso:** lista de espera en modelhardwarestandard.com; Anthropic planea abrir el código sin dar fecha y publicar hallazgos como guía de despliegue seguro.
+- **Límites declarados:** el modelo percibe el mundo físico por texto e imagen, así que su razonamiento espacial y físico es limitado y requiere supervisión experta (en Genentech hubo que guiarlo para ver que la espuma era un problema físico y no un fallo de software). Las evaluaciones de seguridad y la hoja de ruta de seguridad física siguen en desarrollo.
+
+**Lectura para M8:** el patrón "driver con primitivas + límites de seguridad impuestos fuera del modelo + scripts determinísticos para lo rápido" coincide con lo que sugiere este documento para planta: el agente supervisa, no cierra el lazo rápido.
 
 ## Qué es cada pieza
 
