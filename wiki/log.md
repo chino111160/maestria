@@ -1038,3 +1038,7 @@ Con capturas del usuario y el `godot.log` de la app se comprobó que el twin arr
 ## [2026-10-30] ingest | Práctica 3: control ON/OFF contra el gemelo digital (Modo Servidor)
 
 Tras elegir Modo Servidor en el gemelo, mi controlador lo leyó en solo lectura y luego escribió mandos: setpoint 15 cm (equilibrio ~16 cm, sin ciclo) y setpoint 20 cm (ciclo 18,99–21,16 cm, periodo 85–89 s). Tanque 2 llegó a 14,3 cm. Sigue pendiente el sistema real. Ver [[entidades/practicas-opcua-prosys-uaexpert]] y [[entidades/dt-multitanque-gemelo-digital]].
+
+## [2026-11-02] sintesis | MHS y MCP frente a IoT/IIoT
+
+Página nueva sin fuente cruda a partir de prensa secundaria sobre el Model Hardware Standard de Anthropic (preview 2026-08-27) y MCP, comparados con OPC UA/MQTT, la pirámide CIM y SynchroCity. Pendiente verificar contra el anuncio oficial. Ver [[sintesis/mhs-mcp-e-iot-iiot]].
