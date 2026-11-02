@@ -18,3 +18,8 @@ La URL del servidor OPC UA se cambia con la variable `SOMBRA_URL`.
 Sombra con la cámara caída: `estado_interseccion` devuelve `FlujoFusionado` como `UncertainSubNormal`,
 visión `BadNoData`, incertidumbre ≈6,7 veh/min; `intersecciones_degradadas` lista la intersección 1.
 No probado: registro dentro de Claude Code, servidor real DEET, seguridad/certificados.
+
+## Pruebas adicionales (2026-11-02)
+- Falla y recuperación de la cámara (ventana 8-16 s del servidor, muestreo continuo por MCP): Good → UncertainSubNormal (visión BadNoData, incertidumbre 2,7 → 6,7) → Good al terminar la ventana.
+- Servidor OPC UA caído: la herramienta devuelve un error legible con la causa y qué hacer.
+- Limitación: cada llamada abre y cierra una conexión OPC UA (~3 s por llamada). Para uso real convendría una conexión persistente (`lifespan`) o una suscripción.

@@ -37,8 +37,15 @@ mcp = MCPServer(
 @asynccontextmanager
 async def _opcua():
     cli = Client(URL, timeout=5)
-    async with cli:
+    try:
+        await cli.connect()
+    except Exception as e:  # sin esto el agente solo ve "Error executing tool"
+        raise ToolError(f"No se pudo conectar a la sombra OPC UA en {URL} ({type(e).__name__}). "
+                        "Ejecuta sombra_servidor.py o revisa SOMBRA_URL.") from e
+    try:
         yield cli, await cli.get_namespace_index(NS_URI)
+    finally:
+        await cli.disconnect()
 
 
 async def _leer(nombre: str) -> dict:
