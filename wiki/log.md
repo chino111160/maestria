@@ -1050,3 +1050,7 @@ Se leyó el anuncio oficial del Model Hardware Standard y se añadió a la sínt
 ## [2026-11-02] sintesis | Prototipo sombra_mcp (servidor MCP de solo lectura sobre la sombra OPC UA)
 
 Se construyó y probó `sombradigital/sombra_mcp/` (MCP 2.x + asyncua). Ver [[sintesis/mhs-mcp-e-iot-iiot]].
+
+## [2026-11-04] ingest | Informe de la práctica 3 (OPC UA) con datos del gemelo digital
+
+Se redactó el informe IEEE de 3 páginas con las dos corridas del gemelo (setpoint 15 y 20 cm), la tabla de errores de los programas de partida y el control ON/OFF con histéresis; la parte del sistema real queda explícitamente pendiente del laboratorio. Ver [[entidades/practicas-opcua-prosys-uaexpert]].
