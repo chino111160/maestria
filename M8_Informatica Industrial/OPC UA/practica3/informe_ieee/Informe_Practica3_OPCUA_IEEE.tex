@@ -1,0 +1,182 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+\def\UrlFont{\small\ttfamily}
+
+\begin{document}
+
+\title{Control ON/OFF del nivel de dos tanques por OPC UA con Python: pruebas en el gemelo digital}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: M8 Informática Industrial\\
+Noviembre de 2026\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+Se programó en Python un controlador que mantiene el nivel del tanque 1 de un sistema de dos tanques cerca de un valor deseado, abriendo y cerrando una válvula según un criterio de encendido y apagado (ON/OFF) con una pequeña banda de tolerancia (histéresis). El programa se conecta por OPC UA y se probó con el gemelo digital del sistema, que es una simulación; \textbf{no se probó con el sistema real, que solo está disponible en el laboratorio}. Con un valor deseado de 15 cm el nivel subió hasta unos 16 cm y se estabilizó sin oscilar, porque con la válvula abierta lo que entra casi iguala lo que sale. Con un valor deseado de 20 cm sí hubo ciclos: el nivel osciló entre 18,99 y 21,16 cm, con 5 cambios de válvula en 240 segundos y unos 85 a 89 segundos entre aperturas. En esa prueba el tanque 2 llegó a 14,3 cm, por encima del máximo de 13 cm que marca el gemelo. Se explican además los errores que tenían los programas de partida y cómo se corrigieron.
+\end{abstract}
+
+\begin{IEEEkeywords}
+OPC UA, control ON/OFF, histéresis, gemelo digital, Python, asyncua.
+\end{IEEEkeywords}
+
+\section{Introducción}
+En las prácticas anteriores el programa solo leía datos o hacía una escritura sencilla. Aquí se cierra el ciclo: el programa lee el nivel de un tanque, decide y escribe una orden en una válvula para que el nivel se mantenga cerca de un valor deseado (\emph{setpoint}). A esto se le llama control en lazo cerrado.
+
+El sistema de la guía tiene dos tanques en cascada: una bomba llena el tanque 1; una válvula solenoide lo vacía hacia el tanque 2; y una válvula de bola vacía el tanque 2. Existen dos versiones: un \textbf{gemelo digital}, que es una aplicación 3D que simula el sistema, y el \textbf{sistema real}, que solo se alcanza desde el laboratorio y admite un único cliente conectado~\cite{guia}. Para esta entrega solo se dispuso del gemelo digital, por lo que \textbf{todos los resultados son de una simulación}.
+
+El objetivo es replicar con Python el control ON/OFF de la guía y comprobar cómo se comporta el nivel.
+
+\section{Metodología}
+\subsection{El sistema y sus variables}
+Todas las variables están en un objeto llamado \code{MultiTanque}. El Cuadro~\ref{tab:vars} resume las que se usaron.
+
+\begin{table}[t]
+\centering
+\caption{Variables del multitanque (gemelo digital).}
+\label{tab:vars}
+\footnotesize
+\begin{tabular}{@{}p{2.9cm}p{3.1cm}p{1.1cm}@{}}
+\toprule
+Variable & Qué es & Permiso \\
+\midrule
+\code{CtrlBomba} & Bomba (0 a 1) & Escritura \\
+\code{CtrlPValve} & Válvula proporcional (0 a 1) & Escritura \\
+\code{CtrlSValve} & Válvula solenoide (0 cerrada, 1 abierta) & Escritura \\
+\code{CtrlBValve} & Válvula de bola (0 a 1) & Escritura \\
+\code{NivelTanque1}, \code{NivelTanque2} & Niveles en cm & Lectura \\
+\code{CaudalEntrada}, \code{CaudalIntermedio}, \code{CaudalSalida} & Caudales en cm$^3$/s & Lectura \\
+\code{Remote} & Habilita el control remoto & Lectura \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+En el gemelo los \emph{NodeId} son de texto (por ejemplo \code{ns=1;s=NivelTanque1}); según la guía, el sistema real usa números. Para no depender de ello, el programa busca cada variable \textbf{por su nombre} dentro de \code{MultiTanque}. El gemelo se ejecutó en ``Modo Servidor'', escucha en \code{opc.tcp://localhost:4840}, sin cifrado y con acceso anónimo, y muestra como alturas máximas 30 cm para el tanque 1 y 13 cm para el tanque 2.
+
+\subsection{Corrección de los programas de partida}
+Los cuatro programas iniciales no funcionaban tal como estaban. Se probaron con copias, sin modificar los originales, y se escribió una versión corregida. El Cuadro~\ref{tab:fallos} resume los problemas.
+
+\begin{table}[t]
+\centering
+\caption{Problemas de los programas de partida.}
+\label{tab:fallos}
+\footnotesize
+\begin{tabular}{@{}p{2.3cm}p{5.2cm}@{}}
+\toprule
+Archivo & Problema \\
+\midrule
+\code{localserver.py} & Usaba el puerto 54840, reservado por Windows; el programa no arrancaba. Se usó 14840. \\
+\code{prosys.py} & Tres NodeId equivocados (1009, 1013, 1015); fallaba siempre. \\
+\code{ctrl.py} & Leía el nivel en un nodo que en realidad era la solenoide, controlaba la bomba en vez de la solenoide y no abría las demás válvulas, de modo que el tanque no se llenaba. \\
+Escalas & Trabajaba en 0 a 100 y en metros; la guía usa 0 a 1 y centímetros. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{El controlador (\code{controlador\_onoff.py})}
+Siguiendo la guía, la bomba, la válvula proporcional y la de bola se dejan abiertas (1,0) y el nivel del tanque 1 se controla solo con la solenoide. Cada segundo el programa lee el nivel $h_1$ y decide:
+\begin{itemize}
+\item si $h_1 > \text{valor deseado} + 1$ cm, abre la solenoide (vacía el tanque 1);
+\item si $h_1 < \text{valor deseado} - 1$ cm, la cierra (el tanque 1 se llena);
+\item en medio, deja todo como está.
+\end{itemize}
+Esa banda de $\pm1$ cm es la histéresis: evita que la solenoide se abra y se cierre sin parar por pequeñas variaciones. La parte central es:
+
+{\footnotesize
+\begin{verbatim}
+if nivel1 > setpoint + histeresis:
+    nuevo = 1.0      # abrir solenoide
+elif nivel1 < setpoint - histeresis:
+    nuevo = 0.0      # cerrar solenoide
+\end{verbatim}
+}
+
+Se añadieron protecciones, pensando en un equipo real: un modo de solo lectura que no escribe nada; una confirmación explícita para conectarse a cualquier equipo que no sea este computador; y, al terminar o con \code{Ctrl+C}, el programa apaga la bomba y cierra la solenoide. Cada segundo se guarda una fila en un CSV con la hora, los niveles, el estado de la solenoide y los caudales. Antes de usar el gemelo, el programa se probó con un modelo propio de los tanques, de parámetros supuestos, que no es el sistema real ni el gemelo.
+
+\section{Análisis de resultados}
+\subsection{Prueba en solo lectura}
+Primero el programa se ejecutó en solo lectura durante 5 segundos. Se conectó, encontró las 10 variables por nombre, leyó los niveles en 0 cm y no escribió ningún valor.
+
+\subsection{Valor deseado de 15 cm}
+Con 15 cm, banda de $\pm1$ cm y 120 segundos, el nivel del tanque 1 subió de forma casi recta, a unos 0,17 cm/s, con la solenoide cerrada y un caudal de entrada de unos 68,4 cm$^3$/s. A los 97 segundos pasó de 16 cm y la solenoide se abrió (nivel 16,15 cm). Desde entonces el nivel \textbf{no bajó de 16 cm}: se quedó en torno a 16,0 cm y la solenoide permaneció abierta hasta el final. La Fig.~\ref{fig:gemelo} (arriba) lo muestra.
+
+La razón es que con la bomba al máximo y la solenoide abierta hay un nivel de equilibrio, aquí cerca de 16 cm, en el que lo que entra iguala casi a lo que sale. Como el límite inferior de la banda (14 cm) queda por debajo de ese equilibrio, el nivel nunca llega a él y la solenoide no vuelve a cerrarse. Con este valor deseado no hay ciclo.
+
+\subsection{Valor deseado de 20 cm}
+Con 20 cm, mismo ajuste y 240 segundos, el equilibrio de 16 cm queda debajo de la banda, y el control sí hace ciclos (Fig.~\ref{fig:gemelo}, abajo). El Cuadro~\ref{tab:cambios} reúne los cambios de la solenoide. Después de la primera apertura, el nivel osciló entre \textbf{18,99 y 21,16 cm}. Hubo 5 cambios de estado y 3 aperturas, separadas unos 85 a 89 segundos. En cada ciclo la solenoide estuvo abierta unos 75 segundos y cerrada unos 13 o 14.
+
+\begin{table}[t]
+\centering
+\caption{Cambios de la solenoide con valor deseado de 20 cm.}
+\label{tab:cambios}
+\footnotesize
+\begin{tabular}{@{}rlcc@{}}
+\toprule
+Tiempo (s) & Acción & Nivel 1 (cm) & Nivel 2 (cm) \\
+\midrule
+30 & Abre & 21,02 & 0,99 \\
+102 & Cierra & 18,99 & 8,70 \\
+116 & Abre & 21,15 & 7,59 \\
+191 & Cierra & 18,99 & 13,36 \\
+204 & Abre & 21,16 & 11,97 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_gemelo.png}
+\caption{Niveles de los dos tanques y estado de la solenoide con valor deseado de 15 cm (arriba) y 20 cm (abajo). La zona sombreada es la banda de $\pm1$ cm. Gráfica elaborada con los CSV del programa.}
+\label{fig:gemelo}
+\end{figure}
+
+\subsection{Resumen}
+El Cuadro~\ref{tab:res} resume las dos corridas.
+
+\begin{table}[t]
+\centering
+\caption{Resumen de las pruebas en el gemelo digital.}
+\label{tab:res}
+\footnotesize
+\begin{tabular}{@{}p{1.6cm}p{1.1cm}p{4.6cm}@{}}
+\toprule
+Valor deseado & Duración & Resultado \\
+\midrule
+15 cm & 120 s & Una apertura; el nivel se estabiliza en $\approx$16 cm; sin ciclo \\
+20 cm & 240 s & 5 cambios; nivel entre 18,99 y 21,16 cm; 85 a 89 s entre aperturas \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{El tanque 2 y otras observaciones}
+En la prueba de 20 cm el tanque 2 subió hasta 14,34 cm, por encima del máximo de 13 cm que muestra el gemelo, porque la solenoide le aporta más caudal del que le saca la válvula de bola. Este programa solo controla el tanque 1 y no vigila el 2. En un equipo real habría que añadir esa vigilancia para evitar un desborde. Además, \code{CaudalIntermedio} está descrito como un valor estimado, no medido.
+
+\subsection{Sistema real}
+\textbf{La prueba con el sistema real no se realizó}: solo puede hacerse en el laboratorio, no era alcanzable desde la red doméstica, y por eso no hay resultados de esa parte. Para hacerla se seguiría este orden: (1) confirmar que nadie más está conectado, porque admite un solo cliente; (2) ejecutar primero el programa en solo lectura; (3) comprobar los nombres y los \emph{NodeId} reales; (4) elegir un valor deseado por encima del nivel de equilibrio del sistema real y dentro de sus límites, que no son necesariamente los del gemelo; (5) ejecutar con una confirmación explícita. Los resultados del sistema real, cuando se tengan, deben compararse con los de este informe.
+
+\subsection{Límites de este trabajo}
+Los resultados dependen del modelo del gemelo y no son datos de una planta física. Los parámetros de caudal y de equilibrio (16 cm) pueden ser distintos en el sistema real. Solo se probó una banda de $\pm1$ cm, y no se estudió su efecto. No se investigó la causa del periodo observado más allá de lo explicado por el equilibrio.
+
+\section{Conclusiones}
+Se creó un controlador ON/OFF en Python que se conecta por OPC UA, lee el nivel del tanque 1 y abre o cierra la solenoide con una banda de $\pm1$ cm. En el gemelo digital, con un valor deseado de 20 cm, el nivel oscila entre 18,99 y 21,16 cm; con 15 cm, el nivel se estabiliza en unos 16 cm porque hay un equilibrio con la solenoide abierta, así que para obtener ciclos el valor deseado debe quedar por encima de ese equilibrio. El tanque 2 llegó a 14,3 cm, lo que muestra la necesidad de vigilarlo. Se corrigieron los errores de los programas de partida y se añadieron protecciones para un equipo real. Queda pendiente la prueba con el sistema real del laboratorio, de la que este informe no aporta resultados.
+
+\begin{thebibliography}{9}
+\bibitem{guia} ``Manual de prácticas de OPC UA con Prosys y UaExpert,'' M8 Informática Industrial, Universidad de Cuenca, 2026. Práctica 3.
+\bibitem{opcua} IEC 62541 (serie), \emph{OPC Unified Architecture}, Int. Electrotechnical Commission, Ginebra, Suiza.
+\bibitem{asyncua} FreeOpcUa, ``opcua-asyncio (asyncua).'' [Online]. Available: \url{https://github.com/FreeOpcUa/opcua-asyncio}
+\end{thebibliography}
+
+\end{document}
