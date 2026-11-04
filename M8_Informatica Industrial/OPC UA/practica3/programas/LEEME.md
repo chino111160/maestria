@@ -61,3 +61,18 @@ Contra Prosys: `modelo_multitanque.py cliente` y, en otra terminal,
 - El **gemelo digital** y el **sistema real**: no se pudo llegar a ellos desde casa (el sistema real no responde por la red de este PC).
 - Parámetros reales (alturas máximas, setpoint útil) y nombres/NodeId reales.
 - Con eso, ejecutar y redactar el informe con **datos del laboratorio**.
+
+## Resultados con el gemelo digital (30-oct-2026)
+
+Probado contra `DTSistemaMultitanque.exe` en **Modo Servidor** (`opc.tcp://localhost:4840`, política None, acceso anónimo, nodos `ns=1;s=<nombre>`). El controlador encontró las variables por nombre sin cambios. Alturas máximas del gemelo: tanque 1 = 30 cm, tanque 2 = 13 cm. Datos en `pruebas_gemelo/` (CSV y `grafica_gemelo.png`).
+
+| Corrida | Resultado |
+|---|---|
+| `--solo-lectura` | Conectó, vio 10 variables y no escribió nada |
+| Setpoint 15 cm, histéresis 1, 120 s | El nivel subió ~0,17 cm/s hasta ~16,2 cm; la solenoide se abrió una vez y el nivel **se estabilizó en ~16 cm** (equilibrio: con la solenoide abierta, entrada ≈ salida) y nunca llegó a la banda inferior (14 cm) |
+| Setpoint 20 cm, histéresis 1, 240 s | **Ciclo ON/OFF**: el nivel oscila entre **18,99 y 21,16 cm**; 5 cambios de solenoide, periodo entre aperturas de **85 y 89 s** |
+
+- Con bomba y válvulas al máximo, el setpoint debe quedar **por encima del nivel de equilibrio** (~16 cm en este gemelo) para que el control cicle.
+- El **tanque 2 sube hasta 14,3 cm** (la pantalla del gemelo marca un máximo de 13 cm) porque la solenoide aporta más de lo que saca la válvula de bola. En el sistema real habría que vigilarlo.
+- Al terminar, el controlador apaga la bomba y cierra la solenoide; `CtrlBValve` queda en 1,0.
+- Esto es el **gemelo**, no el sistema real (`10.21.162.10:4840`, solo desde el laboratorio): sirve para el informe de la práctica 3 solo en la parte del gemelo.
