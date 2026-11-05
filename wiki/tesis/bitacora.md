@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, bitacora, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-22
+fecha_actualizacion: 2026-11-05
 estado: activo
 ---
 
@@ -13,6 +13,16 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 **Nota**: las entradas hasta ahora son **reconstruidas** a partir de fechas de modificación de archivos y contenido de `tesis/` — no son un relato en primera persona del usuario. Reemplazar/ampliar con las entradas reales conforme el usuario las dicte.
 
 ---
+
+## [2026-11-05] Material de defensa: guía de repaso ampliada (v3) y presentación
+
+Sobre el PDF de 30 páginas de la versión con las observaciones del director (`tesis/sombra digital/Final/MCIE___Efrain_Alvarado_Final_obs-director_v3.zip`) se prepararon tres materiales de estudio y defensa, todos en `tesis/sombra digital/` (Word y PowerPoint están gitignoreados, no van al historial):
+
+- `Repaso_protocolo_SynchroCity_10_bloques_v2.docx` — guía de 10 bloques actualizada para coincidir con ese PDF (34 págs.).
+- `SynchroCity_presentacion.pptx` — 17 diapositivas con notas del orador para 25–30 min (problema, sombra frente a gemelo, vacío, pregunta y objetivos, arquitectura, fusión bayesiana, las cuatro fases, cronograma, resultados esperados, riesgos y cierre).
+- `Repaso_protocolo_SynchroCity_10_bloques_v3.docx` — la misma guía ampliada para quien parte de cero (59 págs.): Bloque 0 de matemática y estadística mínimas, una «Ampliación teórica» por bloque con ejemplos numéricos resueltos (fusión ponderada = Kalman, homografía, IoU/MOTA, kappa de Cohen, recocido simulado, Q-learning/PPO, Webster, Wilcoxon con Bonferroni) y glosario de unos 60 términos.
+
+Los ejemplos numéricos se recalcularon con Python. Los umbrales de GEH, la escala de kappa y la zona UTM 17 Sur son referencias generales, no del protocolo: verificarlas con los apuntes de M7 y M8 antes de citarlas. Dos puntos débiles del protocolo se mantienen señalados en los materiales: el objetivo de evaluación de la Fase 4 y el Anexo 1 (cadenas de búsqueda), que no se pudo contrastar.
 
 ## [2026-10-28] Verificación de los 40 estudios restantes (108 evaluados, 53 incluidos)
 
