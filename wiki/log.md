@@ -1094,3 +1094,7 @@ Se cargó `tx` (con persistencia) en el nodo 2 y se probó con reinicios reales 
 ## [2026-11-04] ingest | Laboratorio L10: pantallas OLED verificadas; los nodos tienen batería
 
 Una foto del usuario muestra las OLED funcionando (TX: enviados 172; RX: 263 recibidos, 0 perdidos, SNR 13,0) y que los nodos siguen encendidos con el USB desconectado, es decir, con batería interna. Falta una función de apagado. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-05] sintesis | Guía de estudio de LoRa y presupuesto de enlace
+
+PDF de dos páginas con conceptos, fórmulas, seis ejemplos numéricos resueltos de presupuesto de enlace y cuatro ejercicios, para el usuario principiante. Ver [[entidades/laboratorio-l10-lora]].

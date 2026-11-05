@@ -38,5 +38,8 @@ El firmware P2P guarda sus ajustes (frecuencia, SF, BW, sync, potencia y rol) en
 ### Nota del 2026-11-04 (noche)
 Con el USB desconectado, los dos nodos seguían encendidos (pantallas activas, el TX transmitiendo): **tienen batería interna** y el firmware propio no tiene función de apagado; hay que apagarlos con su interruptor físico (no identificado) o dejar que se descarguen. Posible mejora: apagado por pulsación larga del botón (deep sleep).
 
+### Guía de estudio (2026-11-05)
+`Laboratorio_L10_LoRa/guia_estudio/Guia_estudio_LoRa.pdf` (2 págs.): teoría de LoRa/LoRaWAN, fórmulas y seis ejemplos numéricos de presupuesto de enlace con ejercicios resueltos. Cifras comprobadas con un cálculo propio (p. ej. espacio libre a 600 m: 87,2 dB; con n=3: 115,0 dB; margen en SF7 de 23,0 dB; tras una nave supuesta de +18 dB el margen en SF7 baja a 5,0 dB). La sensibilidad derivada del piso de ruido (−117 dBm con NF 6 dB) más el SNR mínimo cuadra a ±1 dB con la tabla del fabricante escrita de memoria.
+
 ## Pendiente
 Hacer las medidas de la Parte 0 (100–600 m, SF 7/9/12, con y sin obstáculo), el mapa de cobertura y el presupuesto de enlace; confirmar el modelo de las placas y quién las configuró; firmware P2P para la Parte 0 (la biblioteca de Heltec o RadioLib lo permiten, sin comprobar); decidir si la Parte 0 se hace con estos nodos; el informe. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).
