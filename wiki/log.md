@@ -1070,3 +1070,7 @@ Escucha de 180 s sin enviar nada: 87 transmisiones numeradas sin saltos cada ≈
 ## [2026-11-04] ingest | Laboratorio L10: firmware P2P propio compilado y cargado en el nodo 2
 
 Se instaló PlatformIO (espressif32 8.0.0, core Arduino 3.3.x) y se escribió un firmware P2P con RadioLib para los dos nodos (versiones rx y tx). Compilan sin errores. Se cargó `tx` en el nodo 2 tras confirmar su MAC y con su copia verificada: el radio SX1262 arranca con los pines de la Heltec V3 y transmite con 43–44 ms en el aire a SF7. Falta cargar `rx` en el nodo 1. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-04] ingest | Laboratorio L10: receptor cargado en el nodo 1 y enlace P2P verificado
+
+Se cargó la versión `rx` en el nodo 1 (MAC confirmada, copia de seguridad previa). El receptor se fijó en SF7/125 kHz/915 MHz de inmediato y recibe los paquetes del nodo 2 sin pérdidas; se corrigió el formato CSV (la coma de la carga) y se recargó. Faltan las medidas de la Parte 0 a distancia y con otros SF. Ver [[entidades/laboratorio-l10-lora]].
