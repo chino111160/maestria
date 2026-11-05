@@ -1098,3 +1098,7 @@ Una foto del usuario muestra las OLED funcionando (TX: enviados 172; RX: 263 rec
 ## [2026-11-05] sintesis | Guía de estudio de LoRa y presupuesto de enlace
 
 PDF de dos páginas con conceptos, fórmulas, seis ejemplos numéricos resueltos de presupuesto de enlace y cuatro ejercicios, para el usuario principiante. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-05] ingest | Laboratorio L10: prueba del apagado; el botón de la caja es RESET
+
+La prueba real con el usuario mostró que el botón bajo la pantalla es el RESET y no el GPIO0: no hubo eventos de botón, la cuenta atrás no apareció y cada pulsación reinició el nodo. El apagado por serie (`OFF`) sí funciona. Ver [[entidades/laboratorio-l10-lora]].

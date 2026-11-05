@@ -41,5 +41,8 @@ Con el USB desconectado, los dos nodos seguían encendidos (pantallas activas, e
 ### Guía de estudio (2026-11-05)
 `Laboratorio_L10_LoRa/guia_estudio/Guia_estudio_LoRa.pdf` (2 págs.): teoría de LoRa/LoRaWAN, fórmulas y seis ejemplos numéricos de presupuesto de enlace con ejercicios resueltos. Cifras comprobadas con un cálculo propio (p. ej. espacio libre a 600 m: 87,2 dB; con n=3: 115,0 dB; margen en SF7 de 23,0 dB; tras una nave supuesta de +18 dB el margen en SF7 baja a 5,0 dB). La sensibilidad derivada del piso de ruido (−117 dBm con NF 6 dB) más el SNR mínimo cuadra a ±1 dB con la tabla del fabricante escrita de memoria.
 
+### Apagado por pulsación larga: no funciona con el botón de la caja (2026-11-05)
+El botón bajo la pantalla es el **RESET (EN)**, no el PRG/GPIO0: en la prueba real no llegó ninguna pulsación al firmware, no salió la cuenta atrás y cada pulsación reinició el nodo. Sí funciona el apagado por serie (`OFF`, sueño profundo) y reiniciar con RESET. Opciones: doble pulsación de RESET, buscar otro botón o usar solo `OFF`. El nodo 1 sigue sin el apagado.
+
 ## Pendiente
 Hacer las medidas de la Parte 0 (100–600 m, SF 7/9/12, con y sin obstáculo), el mapa de cobertura y el presupuesto de enlace; confirmar el modelo de las placas y quién las configuró; firmware P2P para la Parte 0 (la biblioteca de Heltec o RadioLib lo permiten, sin comprobar); decidir si la Parte 0 se hace con estos nodos; el informe. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).
