@@ -1074,3 +1074,7 @@ Se instaló PlatformIO (espressif32 8.0.0, core Arduino 3.3.x) y se escribió un
 ## [2026-11-04] ingest | Laboratorio L10: receptor cargado en el nodo 1 y enlace P2P verificado
 
 Se cargó la versión `rx` en el nodo 1 (MAC confirmada, copia de seguridad previa). El receptor se fijó en SF7/125 kHz/915 MHz de inmediato y recibe los paquetes del nodo 2 sin pérdidas; se corrigió el formato CSV (la coma de la carga) y se recargó. Faltan las medidas de la Parte 0 a distancia y con otros SF. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-04] ingest | Laboratorio L10: registrador de medidas y analizador
+
+Se escribieron `registrar_enlace.py` (probado con el enlace real a corta distancia) y `analizar_medidas.py` (probado solo con datos simulados etiquetados): tabla, gráficas, mapa de cobertura y presupuesto de enlace con margen de desvanecimiento. Faltan las medidas de campo y verificar los supuestos. Ver [[entidades/laboratorio-l10-lora]].
