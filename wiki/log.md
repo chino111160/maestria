@@ -1078,3 +1078,7 @@ Se cargó la versión `rx` en el nodo 1 (MAC confirmada, copia de seguridad prev
 ## [2026-11-04] ingest | Laboratorio L10: registrador de medidas y analizador
 
 Se escribieron `registrar_enlace.py` (probado con el enlace real a corta distancia) y `analizar_medidas.py` (probado solo con datos simulados etiquetados): tabla, gráficas, mapa de cobertura y presupuesto de enlace con margen de desvanecimiento. Faltan las medidas de campo y verificar los supuestos. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-04] ingest | Informe L9-L10 (borrador) con la verificación a corta distancia
+
+Borrador IEEE de 3 páginas: método, tiempos en el aire teóricos y medida real a <1 m (29 paquetes sin pérdidas). Quedan marcados como pendientes las medidas de campo, el presupuesto de enlace con datos reales, la Parte 1 (tablero del laboratorio) y la práctica L9 (sin enunciado). Se anotó que la diapositiva 26 da «×5,4» pero sus cifras (371 y 62 ms) dan 6,0. Ver [[entidades/laboratorio-l10-lora]].
