@@ -1082,3 +1082,7 @@ Se escribieron `registrar_enlace.py` (probado con el enlace real a corta distanc
 ## [2026-11-04] ingest | Informe L9-L10 (borrador) con la verificación a corta distancia
 
 Borrador IEEE de 3 páginas: método, tiempos en el aire teóricos y medida real a <1 m (29 paquetes sin pérdidas). Quedan marcados como pendientes las medidas de campo, el presupuesto de enlace con datos reales, la Parte 1 (tablero del laboratorio) y la práctica L9 (sin enunciado). Se anotó que la diapositiva 26 da «×5,4» pero sus cifras (371 y 62 ms) dan 6,0. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-04] ingest | Laboratorio L10: ajustes persistentes en el firmware P2P
+
+Se añadió persistencia (NVS, espacio de nombres propio) a los ajustes de radio y al rol, con los comandos SAVE y DEFAULTS. Probado en el nodo 1 con reinicios reales; la NVS original no se alteró. Falta recargar `tx` en el nodo 2. Ver [[entidades/laboratorio-l10-lora]].
