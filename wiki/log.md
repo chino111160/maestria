@@ -1090,3 +1090,7 @@ Se añadió persistencia (NVS, espacio de nombres propio) a los ajustes de radio
 ## [2026-11-04] ingest | Laboratorio L10: transmisor con ajustes persistentes cargado en el nodo 2
 
 Se cargó `tx` (con persistencia) en el nodo 2 y se probó con reinicios reales (SF9 se conserva; DEFAULTS devuelve SF7). El tiempo en el aire medido supera al calculado en 7–8 ms tanto en SF7 como en SF9. Se actualizó el informe L9-L10. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-04] ingest | Laboratorio L10: pantallas OLED verificadas; los nodos tienen batería
+
+Una foto del usuario muestra las OLED funcionando (TX: enviados 172; RX: 263 recibidos, 0 perdidos, SNR 13,0) y que los nodos siguen encendidos con el USB desconectado, es decir, con batería interna. Falta una función de apagado. Ver [[entidades/laboratorio-l10-lora]].
