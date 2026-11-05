@@ -1062,3 +1062,7 @@ Se leyó la clase (págs. 24–27 teoría; práctica L10 en págs. 46–47) y la
 ## [2026-11-04] ingest | Laboratorio L10: nodo 2 identificado y respaldado
 
 El nodo 2 es otro ESP32-S3 de 8 MB (MAC distinta) con un firmware de transmisión periódica (`TX #n -> valor,contador`), no LoRaWAN. Copia de su flash verificada con dos lecturas idénticas, fuera de git. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-04] ingest | Laboratorio L10: observación del nodo 2 por serie
+
+Escucha de 180 s sin enviar nada: 87 transmisiones numeradas sin saltos cada ≈2,05 s, valor aleatorio 18–34,5, sin RSSI ni parámetros de radio; constante 915 MHz en su binario. Falta comprobar si emite por radio. Ver [[entidades/laboratorio-l10-lora]].
