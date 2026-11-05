@@ -1,0 +1,43 @@
+{
+  "recipe": "niveles-t1",
+  "steps": [
+    {
+      "name": "Paso 1",
+      "commands": {
+        "CtrlBomba": 0.5,
+        "CtrlBValve": 0.0,
+        "CtrlPValve": 0.0,
+        "CtrlSValve": 0.0
+      },
+      "until": {
+        "variable": "NivelTanque1",
+        "operator": "gte",
+        "value": 20.0,
+        "stable_seconds": 0.1
+      },
+      "timeout_seconds": 30.0
+    },
+    {
+      "name": "Paso 2",
+      "commands": {
+        "CtrlBomba": 0.0,
+        "CtrlBValve": 0.5,
+        "CtrlPValve": 0.0,
+        "CtrlSValve": 0.0
+      },
+      "until": {
+        "variable": "NivelTanque1",
+        "operator": "lte",
+        "value": 10.0,
+        "stable_seconds": 0.1
+      },
+      "timeout_seconds": 30.0
+    }
+  ],
+  "final_commands": {
+    "CtrlBomba": 0.0,
+    "CtrlBValve": 0.0,
+    "CtrlPValve": 0.0,
+    "CtrlSValve": 0.0
+  }
+}

@@ -1,0 +1,60 @@
+name: mes-opcua
+
+x-app: &app
+  build: .
+  image: mes-opcua:local
+  init: true
+  restart: unless-stopped
+  env_file: .env
+  environment: &environment
+    DATABASE_PATH: /data/mes.sqlite3
+    REDIS_URL: redis://redis:6379/0
+    OPCUA_ENDPOINT: ${OPCUA_ENDPOINT:-opc.tcp://LABCONTROL-GGG:53530/OPCUA/SimulationServer}
+  volumes:
+    - mes-data:/data
+    - ./certs:/certs:ro
+  networks: [mes]
+
+services:
+  api:
+    <<: *app
+    command: ["uvicorn", "mes.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["127.0.0.1:8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health/live', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  worker:
+    <<: *app
+    command: ["celery", "-A", "mes.celery_app:app", "worker", "--loglevel=INFO", "--pool=solo", "--concurrency=1", "--queues=mes.cell"]
+    depends_on:
+      redis: {condition: service_healthy}
+    stop_grace_period: 130s
+
+  beat:
+    <<: *app
+    command: ["celery", "-A", "mes.celery_app:app", "beat", "--loglevel=INFO", "--schedule=/tmp/celerybeat-schedule"]
+    depends_on:
+      redis: {condition: service_healthy}
+
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes", "--appendfsync", "everysec", "--maxmemory-policy", "noeviction"]
+    restart: unless-stopped
+    volumes: ["redis-data:/data"]
+    networks: [mes]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  mes-data:
+  redis-data:
+
+networks:
+  mes:
+
