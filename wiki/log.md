@@ -1110,3 +1110,7 @@ El usuario decidió no implementar el apagado por doble pulsación de RESET. Que
 ## [2026-11-05] ingest | Laboratorio L10: firmware actual en el nodo 1
 
 Cargado `rx` actual en el nodo 1 (MAC confirmada). Probados el arranque, el escaneo (se fijó en SF7 al oír al nodo 2), `OFF` y el despertar por reset. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-05] ingest | Laboratorio L10: lista de comprobación de campo y correcciones del registrador
+
+Lista de 2 páginas para las medidas de campo. Se corrigió el intervalo del PDR por tiempo (dependía del SF) y se creó `enviar_comando.py`. Se detectó y corrigió que el PDF mostraba `-opcion` y comillas sin espacio (no copiable). Ver [[entidades/laboratorio-l10-lora]].
