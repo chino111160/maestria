@@ -1086,3 +1086,7 @@ Borrador IEEE de 3 páginas: método, tiempos en el aire teóricos y medida real
 ## [2026-11-04] ingest | Laboratorio L10: ajustes persistentes en el firmware P2P
 
 Se añadió persistencia (NVS, espacio de nombres propio) a los ajustes de radio y al rol, con los comandos SAVE y DEFAULTS. Probado en el nodo 1 con reinicios reales; la NVS original no se alteró. Falta recargar `tx` en el nodo 2. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-04] ingest | Laboratorio L10: transmisor con ajustes persistentes cargado en el nodo 2
+
+Se cargó `tx` (con persistencia) en el nodo 2 y se probó con reinicios reales (SF9 se conserva; DEFAULTS devuelve SF7). El tiempo en el aire medido supera al calculado en 7–8 ms tanto en SF7 como en SF9. Se actualizó el informe L9-L10. Ver [[entidades/laboratorio-l10-lora]].
