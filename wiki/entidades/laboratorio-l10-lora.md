@@ -23,5 +23,8 @@ ESP32-S3 con 8 MB de flash y radio LoRa, puente CP2102 (COM3). Firmware **LoRaWA
 ### Observación del nodo 2 (180 s por el puerto serie)
 87 transmisiones `TX #n -> valor,contador`, sin saltos, cada ≈2,05 s (desv. 0,06 s); el valor va de 18,0 a 34,5 (aleatorio, simula una temperatura). No imprime RSSI, SF ni frecuencia. En su binario aparece 915 000 000 (915 MHz); el intervalo es compatible con SF7. Sin confirmar que transmita por radio. Datos en `Laboratorio_L10_LoRa/observacion_nodo2.csv`.
 
+### Firmware P2P propio (2026-11-04)
+Proyecto PlatformIO `Laboratorio_L10_LoRa/p2p_nodo/`: un programa con RadioLib para los dos nodos (versión `rx` que escanea parámetros y registra RSSI/SNR/pérdidas, y versión `tx`), con ajustes por serie (SF, BW, frecuencia, sync, potencia). Las dos versiones compilan sin errores. **Se cargó la versión `tx` en el nodo 2** (con su copia de seguridad verificada): el SX1262 arrancó a la primera con los pines de la Heltec WiFi LoRa 32 V3 (la placa es de esa familia) y transmite cada ≈2,05 s con 43–44 ms en el aire a SF7/BW125/915 MHz. El nodo 1 sigue con su firmware LoRaWAN; falta cargarle `rx` y probar el enlace entre ambos. Los pines y las bibliotecas se comprobaron en el arranque; el código no se ha probado todavía en recepción.
+
 ## Pendiente
 Averiguar si el nodo 2 transmite por radio y con qué parámetros y si hay un receptor para el nodo 1; confirmar el modelo de las placas y quién las configuró; firmware P2P para la Parte 0 (la biblioteca de Heltec o RadioLib lo permiten, sin comprobar); decidir si la Parte 0 se hace con estos nodos; el informe. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).

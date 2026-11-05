@@ -1066,3 +1066,7 @@ El nodo 2 es otro ESP32-S3 de 8 MB (MAC distinta) con un firmware de transmisió
 ## [2026-11-04] ingest | Laboratorio L10: observación del nodo 2 por serie
 
 Escucha de 180 s sin enviar nada: 87 transmisiones numeradas sin saltos cada ≈2,05 s, valor aleatorio 18–34,5, sin RSSI ni parámetros de radio; constante 915 MHz en su binario. Falta comprobar si emite por radio. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-04] ingest | Laboratorio L10: firmware P2P propio compilado y cargado en el nodo 2
+
+Se instaló PlatformIO (espressif32 8.0.0, core Arduino 3.3.x) y se escribió un firmware P2P con RadioLib para los dos nodos (versiones rx y tx). Compilan sin errores. Se cargó `tx` en el nodo 2 tras confirmar su MAC y con su copia verificada: el radio SX1262 arranca con los pines de la Heltec V3 y transmite con 43–44 ms en el aire a SF7. Falta cargar `rx` en el nodo 1. Ver [[entidades/laboratorio-l10-lora]].
