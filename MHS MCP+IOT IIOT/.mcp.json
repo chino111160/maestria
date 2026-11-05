@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "asistente-local": {
+      "command": "C:\\Users\\chino\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "args": ["C:\\Users\\chino\\Documents\\maestria\\MHS MCP+IOT IIOT\\servidor.py"]
+    }
+  }
+}
