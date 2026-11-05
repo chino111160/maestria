@@ -1,0 +1,111 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\DisableLigatures[-]{encoding=T1,family=tt*}   % que '--opcion' no se convierta en '-opcion'
+\usepackage[top=1.2cm,bottom=1.1cm,left=1.4cm,right=1.4cm]{geometry}
+\usepackage{amssymb}
+\usepackage{booktabs,array,xcolor,enumitem,tabularx}
+\usepackage[most]{tcolorbox}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2pt}
+\setlist{itemsep=0.5pt,topsep=1pt,leftmargin=0pt,label=}
+\renewcommand{\arraystretch}{1.18}
+\pagestyle{empty}
+\definecolor{azul}{HTML}{0B2A5B}
+\definecolor{rojo}{HTML}{A61C1C}
+\newcommand{\h}[1]{\vspace{3pt}{\color{azul}\large\bfseries #1}\par\vspace{-1pt}{\color{azul}\hrule height 0.6pt}\vspace{2pt}}
+\newcommand{\cas}{$\square$\ }
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newtcolorbox{cmd}{colback=black!4,colframe=black!40,boxrule=0.4pt,arc=1.5pt,left=3pt,right=3pt,top=1.5pt,bottom=1.5pt,fontupper=\scriptsize\ttfamily}
+\newtcolorbox{aviso}{colback=rojo!6,colframe=rojo,boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\footnotesize}
+
+\begin{document}
+\shorthandoff{"}   % el idioma español no debe comerse el espacio tras las comillas de los comandos
+
+{\color{azul}\Large\bfseries Lista de comprobación: medidas de campo}\hfill{\footnotesize Laboratorio L10, Parte 0 · M8 Informática Industrial}\par
+{\footnotesize \textbf{Nodo transmisor (TX)} = fijo, en el punto de partida. \textbf{Nodo receptor (RX)} = el que llevas contigo, conectado al portátil. La pantalla de cada nodo dice \code{TX} o \code{RX}. Fecha: \underline{\hspace{2.5cm}} \ Lugar: \underline{\hspace{4cm}} \ Hora de inicio: \underline{\hspace{1.5cm}}}
+
+\h{A. Antes de salir (en casa)}
+\begin{itemize}
+\item \cas Los dos nodos \textbf{cargados} y con la \textbf{antena enroscada} (\textbf{nunca} encender un nodo sin antena: el radio puede dañarse).
+\item \cas Portátil con batería y cargador; cable USB \textbf{de datos} (el que ya funcionó) y uno de repuesto; \textbf{un solo nodo enchufado a la vez} (los dos comparten número de serie USB).
+\item \cas Cinta métrica, medidor o app de mapa del celular (distancia) y brújula del celular (azimut); cinta y rotulador para marcar TX y RX; esta hoja y lápiz.
+\item \cas \textbf{Ensayo en casa.} En la carpeta del laboratorio, con cada nodo: \code{python enviar\_comando.py COM3 STATUS} $\Rightarrow$ ambos con \code{freq=915.000 SF=7 BW=125 sync=0x12}. Luego, con el TX encendido, en el RX: \code{python registrar\_enlace.py --punto P --distancia 1 --sf 7 --duracion 15 --tipo prueba} $\Rightarrow$ PDR 100\,\%.
+\item \cas Carpeta del laboratorio abierta: \code{C:\textbackslash Users\textbackslash chino\textbackslash Documents\textbackslash maestria\textbackslash M8\_Informatica Industrial\textbackslash Laboratorio\_L10\_LoRa}. Los comandos se lanzan desde ahí con \code{.\textbackslash .venv\textbackslash Scripts\textbackslash python.exe} en lugar de \code{python}, para que encuentren sus módulos.
+\end{itemize}
+
+\h{B. Plan: tres rondas (una por SF)}
+El transmisor solo cambia de SF conectándolo al portátil, así que se hace \textbf{una ronda completa por SF}: \textbf{Ronda 1 = SF7, Ronda 2 = SF9, Ronda 3 = SF12}.
+\begin{enumerate}[leftmargin=12pt,label=\arabic*.,itemsep=0.5pt]
+\item En el \textbf{nodo fijo}: conecta el TX al portátil y ejecuta \code{python enviar\_comando.py COM3 "SET SF n" STATUS} (el ajuste \textbf{se guarda} aunque se reinicie). Comprueba en \code{STATUS} el SF. Desconéctalo y déjalo encendido, con antena, en un punto despejado y a \textbf{altura fija} (anótala: \underline{\hspace{1.2cm}} m).
+\item Recorre los puntos \textbf{1 $\to$ 6} con el RX (procedimiento de la sección C).
+\item Vuelve al TX, cambia el SF para la ronda siguiente y repite. Total: 18 medidas (6 puntos $\times$ 3 SF).
+\end{enumerate}
+
+\h{C. En cada punto (unos 2 a 3 minutos)}
+\begin{enumerate}[leftmargin=12pt,label=\arabic*.,itemsep=0.5pt]
+\item Coloca el RX con la \textbf{antena vertical}, a la \textbf{misma altura} en todos los puntos, sin taparla con el cuerpo ni apoyarla en metal.
+\item Anota la \textbf{distancia real} al nodo fijo, el \textbf{azimut} (0$^\circ$ = norte) y si hay obstáculo (puntos 5 y 6: la nave).
+\item Conecta el RX al portátil y lanza (cambia los números de ejemplo por los del punto):
+\begin{cmd}
+python registrar\_enlace.py --puerto COM3 --punto 3 --distancia 400 --sf 9 --obstaculo no --azimut 95 --duracion 90 --ajustar-rx
+\end{cmd}
+En los puntos 5 y 6 usa \code{--obstaculo nave}. Con SF12 conviene \code{--duracion 120} (llega menos paquetes: uno cada $\approx$3~s). \code{--ajustar-rx} pone el SF en el receptor.
+\item \textbf{No muevas el nodo ni la antena} durante la medida. Al terminar lee el resumen y apunta en la tabla: paquetes, PDR y RSSI.
+\item Si dice \code{SIN RECEPCION}: es un \textbf{resultado válido} (fuera de alcance), anótalo; antes revisa la sección F.
+\end{enumerate}
+
+\h{D. Comandos de referencia}
+\begin{tabular}{@{}p{6.4cm}p{11.2cm}@{}}
+Ver el estado de un nodo & \code{python enviar\_comando.py COM3 STATUS} \\
+Cambiar el SF (se guarda) & \code{python enviar\_comando.py COM3 "SET SF 12" STATUS} \\
+Valores de fábrica (915 MHz, SF7, 125 kHz) & \code{python enviar\_comando.py COM3 DEFAULTS STATUS} \\
+Apagar un nodo (solo con el portátil) & \code{python enviar\_comando.py COM3 OFF} \quad (para encender: botón RESET) \\
+\end{tabular}
+
+\vspace{2pt}
+\textbf{Ojo:} el botón bajo la pantalla es el \textbf{RESET}; no apaga el nodo. Si el puerto no aparece como COM3 (p.~ej. COM4), usa ese número en \code{--puerto}.
+
+\h{E. Hoja de registro (marca al terminar cada medida y apunta el PDR / RSSI)}
+\renewcommand{\arraystretch}{1.55}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}c c l c c | >{\centering\arraybackslash}p{2.3cm} | >{\centering\arraybackslash}p{2.3cm} | >{\centering\arraybackslash}p{2.3cm} | X@{}}
+\toprule
+\textbf{P} & \textbf{Plan (m)} & \textbf{Obstáculo} & \textbf{Real (m)} & \textbf{Azim.} & \textbf{SF7} \cas PDR/RSSI & \textbf{SF9} \cas PDR/RSSI & \textbf{SF12} \cas PDR/RSSI & \textbf{Notas} \\ \midrule
+1 & 100 & no & & & & & & \\
+2 & 200 & no & & & & & & \\
+3 & 400 & no & & & & & & \\
+4 & 600 & no & & & & & & \\
+5 & 400 & nave & & & & & & \\
+6 & 600 & nave & & & & & & \\ \bottomrule
+\end{tabularx}
+\normalsize
+\renewcommand{\arraystretch}{1.18}
+
+\newpage
+\h{F. Si algo falla}
+\begin{tabularx}{\textwidth}{@{}p{3.8cm}X@{}}
+\textbf{Sin recepción} & (1) \code{STATUS} en los dos: mismo SF, BW 125, 915 MHz, sync \code{0x12}. (2) La pantalla del TX debe contar \textit{enviados}. (3) Antenas enroscadas y verticales. (4) Puede ser el límite real del enlace: anótalo y, si quieres, repite con un SF mayor. \\
+\textbf{``Acceso denegado'' / no abre} & Cierra otros programas que usen el puerto, desenchufa y vuelve a enchufar el cable (prueba el de repuesto o otro USB). \\
+\textbf{Nodo sin respuesta} & Pulsa RESET; si la pantalla sigue apagada, revisa la batería. \\
+\textbf{Aviso ``el receptor cambió de SF''} & Repite la medida: algo reconfiguró el receptor durante la prueba. \\
+\textbf{El contador del TX vuelve a 1} & El TX se reinició (batería o golpe). El registrador lo anota en \code{reinicios\_tx}; si ocurre mucho, repite el punto. \\
+\textbf{Batería baja} & Si el TX se apaga, esa ronda se pierde: lleva cargador o power bank y mira la batería antes de cada ronda. \\
+\end{tabularx}
+
+\h{G. Al volver}
+\begin{enumerate}[leftmargin=12pt,label=\arabic*.,itemsep=0.5pt]
+\item \textbf{Copia de seguridad} de \code{tabla\_medidas.csv} y \code{mediciones\_raw.csv} antes de tocar nada.
+\item Ejecuta \code{python analizar\_medidas.py}: crea \code{resultados/} con la tabla, las gráficas, el mapa de cobertura, \code{presupuesto\_enlace.csv} y \code{resumen.txt} (las filas de prueba no se incluyen).
+\item Copia \code{tabla\_medidas.tex} a \code{informe\_ieee/} y las tres figuras a \code{informe\_ieee/img/}; recompila el informe y rellena a mano el presupuesto de enlace con \code{resumen.txt}.
+\item Verifica las sensibilidades del SX1262 en su hoja de datos y sustituye los supuestos de la guía de estudio (antenas de 2~dBi, $n=3$, nave de $+18$~dB) por tus resultados.
+\end{enumerate}
+
+\vspace{2pt}
+\begin{aviso}
+\textbf{Seguridad y orden.} Cuida el terreno y el tráfico al desplazarte con el portátil. Mantén siempre las antenas puestas. Anota todo lo raro (lluvia, gente o coches cerca, interferencias): ayuda a interpretar los resultados.
+\end{aviso}
+
+\end{document}

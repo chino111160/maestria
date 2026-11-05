@@ -1,0 +1,20 @@
+DATOS SIMULADOS - Resumen del site survey
+============================================================
+Puntos analizados: 18  (incluir pruebas: False)
+Supuestos: ganancias de antena 2.0+2.0 dBi (no medidas); sensibilidades y umbrales de SNR de memoria.
+
+Ajuste log-distancia (puntos sin obstaculo, 12 puntos): n = 2.95, PL(1 m) = 28.8 dB, desviacion de los residuos = 2.3 dB
+
+SF7 (BW 125): perdida maxima admisible 138.0 dB -> alcance teorico 5,053 m (sin margen); con 10 dB de margen de desvanecimiento: 2,315 m
+SF9 (BW 125): perdida maxima admisible 144.0 dB -> alcance teorico 8,072 m (sin margen); con 10 dB de margen de desvanecimiento: 3,698 m
+SF12 (BW 125): perdida maxima admisible 151.0 dB -> alcance teorico 13,941 m (sin margen); con 10 dB de margen de desvanecimiento: 6,387 m
+
+(Extrapolacion del modelo ajustado: orientativa; fuera del rango medido puede fallar mucho.)
+
+Perdida adicional por obstaculo (respecto al modelo ajustado):
+  P5 (400 m, nave, SF7): +14.3 dB
+  P6 (600 m, nave, SF7): +16.1 dB
+  P5 (400 m, nave, SF9): +18.2 dB
+  P6 (600 m, nave, SF9): +17.3 dB
+  P5 (400 m, nave, SF12): +12.0 dB
+  P6 (600 m, nave, SF12): +11.6 dB

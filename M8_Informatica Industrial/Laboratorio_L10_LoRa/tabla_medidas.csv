@@ -1,0 +1,6 @@
+fecha,hora,tipo,punto,distancia_m,azimut_deg,obstaculo,SF,BW_kHz,freq_MHz,pot_tx_dBm,n_rx,n_esperados_seq,PDR_seq_pct,n_esperados_tiempo,PDR_tiempo_pct,rssi_med_dBm,rssi_min_dBm,rssi_max_dBm,rssi_desv_dB,snr_med_dB,snr_min_dB,snr_max_dB,err_frec_med_Hz,duracion_s,reinicios_tx,notas
+2026-11-04,22:50:50,prueba,P0,1.0,,no,7,125.0,915.0,10.0,29,29,100.0,29,100.0,-41.6,-45.0,-40.0,1.1,12.7,12.0,13.8,-162,60.0,0,"banco: nodos a menos de 1 m, referencia de campo cercano"
+2026-11-05,09:09:43,prueba,P0b,1.0,,no,7,125.0,915.0,10.0,10,10,100.0,9,100.0,-21.3,-22.0,-21.0,0.46,13.2,13.0,13.5,-144,20.2,0,prueba tras corregir el intervalo
+2026-11-05,09:55:34,prueba,P,1.0,,no,7,125.0,915.0,10.0,8,8,100.0,7,100.0,-53.1,-58.0,-51.0,2.85,12.7,12.2,13.2,-132,15.1,0,
+2026-11-05,11:19:37,medida,0,3.0,90.0,no,7,,,10.0,0,,,44,0.0,,,,,,,,,90.0,,SIN RECEPCION | el receptor se reinicio 2 vez/veces
+2026-11-05,11:34:03,medida,0,3.0,90.0,no,7,125.0,915.0,10.0,24,24,100.0,24,100.0,-45.3,-49.0,-43.0,1.1,12.3,11.8,13.2,-112,50.6,0,el receptor se reinicio 2 vez/veces

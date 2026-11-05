@@ -1,0 +1,131 @@
+\documentclass[9pt,a4paper]{extarticle}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[top=1.3cm,bottom=1.2cm,left=1.5cm,right=1.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,xcolor,enumitem,multicol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,urlcolor=blue!50!black]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{2.5pt}
+\setlist{itemsep=0pt,topsep=1pt,leftmargin=10pt}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{empty}
+\definecolor{azul}{HTML}{0B2A5B}
+\definecolor{rojo}{HTML}{A61C1C}
+\newcommand{\h}[1]{\vspace{2pt}{\color{azul}\large\bfseries #1}\par\vspace{-1pt}{\color{azul}\hrule height 0.6pt}\vspace{2pt}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newtcolorbox{formulas}{colback=azul!6,colframe=azul,boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\small}
+\newtcolorbox{aviso}{colback=rojo!6,colframe=rojo,boxrule=0.6pt,arc=2pt,left=4pt,right=4pt,top=2pt,bottom=2pt,fontupper=\footnotesize}
+
+\begin{document}
+
+{\color{azul}\Large\bfseries Guía de estudio: LoRa, LoRaWAN y presupuesto de enlace}\hfill{\footnotesize M8 Informática Industrial · Laboratorio L10}\par
+{\footnotesize Para principiantes. Resume la teoría usada en el laboratorio y repasa el cálculo del enlace con ejemplos numéricos.}
+
+\h{1. Qué es qué}
+\textbf{LoRa} es la \emph{radio}: llega lejos, gasta muy poco y envía pocos datos despacio (aquí en 915~MHz, banda sin licencia). \textbf{LoRaWAN} es la \emph{red} montada encima (organización, seguridad, servidores). \textbf{P2P} es LoRa \emph{sin} LoRaWAN: dos nodos hablan directo, sin gateway; es lo que pide la Parte~0 del laboratorio, para comprobar que el enlace existe y con qué margen.
+
+\h{2. Los parámetros de LoRa}
+\begin{tabular}{@{}p{2.3cm}p{6.1cm}p{8.5cm}@{}}
+\toprule
+\textbf{Parámetro} & \textbf{Qué es} & \textbf{Efecto} \\ \midrule
+Frecuencia & El canal (915 MHz) & Debe ser \textbf{igual} en los dos nodos \\
+Ancho de banda (BW) & Espacio de frecuencia que usa: 125, 250 o 500 kHz & Más ancho = más rápido, menos alcance \\
+\textbf{SF} (7 a 12) & Cuántos bits lleva cada símbolo & \textbf{SF alto = más lento, más alcance, más aire} \\
+CR & Bits extra de protección contra errores (aquí 4/5) & Más protección = más tiempo en el aire \\ \bottomrule
+\end{tabular}
+
+\vspace{3pt}
+Cada paso de SF \textbf{duplica} la duración del símbolo. Valores con BW = 125 kHz y CR = 4/5 (el tiempo en el aire es el de una trama de 24 bytes; la sensibilidad y el SNR mínimo son valores típicos del fabricante, \textbf{escritos de memoria: verificarlos}):
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\textbf{SF} & \textbf{Símbolo (ms)} & \textbf{Velocidad (bit/s)} & \textbf{Aire, 24 B (ms)} & \textbf{SNR mín. (dB)} & \textbf{Sensibilidad (dBm)} \\ \midrule
+7 & 1,02 & 5\,469 & 61,7 & $-7{,}5$ & $-124$ \\
+8 & 2,05 & 3\,125 & 113,2 & $-10$ & $-127$ \\
+9 & 4,10 & 1\,758 & 205,8 & $-12{,}5$ & $-130$ \\
+10 & 8,19 & 977 & 370,7 & $-15$ & $-133$ \\
+11 & 16,38 & 537 & 823,3 & $-17{,}5$ & $-135{,}5$ \\
+12 & 32,77 & 293 & 1\,482,8 & $-20$ & $-137$ \\ \bottomrule
+\end{tabular}
+\end{center}
+
+\h{3. Cómo se mide un enlace}
+\begin{itemize}
+\item \textbf{RSSI (dBm):} \emph{potencia} con que llega el paquete. Es negativa: cuanto más cerca de 0, más fuerte ($-40$ muy fuerte, $-120$ muy débil).
+\item \textbf{SNR (dB):} cuánto sobresale la señal \emph{sobre el ruido}. LoRa puede demodular con SNR \textbf{negativo} (hasta $-20$ dB en SF12): llega ``por debajo del ruido''.
+\item \textbf{PDR (\%):} paquetes que llegan entre los enviados. Es lo que importa en la planta.
+\end{itemize}
+
+\h{4. LoRaWAN en un vistazo (diapositivas 25 a 27)}
+\begin{center}
+\begin{tikzpicture}[font=\scriptsize,node distance=5mm and 7mm,
+ c/.style={draw,rounded corners=1.5pt,align=center,minimum height=6.5mm,inner sep=2pt,fill=white},
+ f/.style={-{Stealth[length=1.8mm]},thick}]
+\node[c] (n) {Nodos\\(sensores)};
+\node[c,right=of n] (g) {Gateways\\\emph{reenvían todo}};
+\node[c,fill=azul!12,right=of g] (s) {Servidor de red\\dedup · MIC · ADR};
+\node[c,above right=1mm and 7mm of s] (j) {Servidor de unión\\claves · OTAA};
+\node[c,below right=1mm and 7mm of s] (a) {Servidor de aplicación\\descifra · codec};
+\node[c,right=of a] (m) {MQTT/HTTP\\→ SCADA};
+\draw[f] (n)--(g); \draw[f] (g)--(s); \draw[f] (s)--(j); \draw[f] (s)--(a); \draw[f] (a)--(m);
+\end{tikzpicture}
+\end{center}
+\vspace{-3pt}
+\begin{itemize}
+\item \textbf{El gateway no decide nada:} lo oye todo y lo reenvía. El servidor de red \textbf{elimina duplicados} (varios gateways oyen lo mismo; así también hay redundancia), comprueba la autenticidad y manda.
+\item \textbf{ADR:} el servidor ordena bajar el SF a un nodo con señal de sobra (menos aire = menos batería). Solo vale para nodos \textbf{fijos}.
+\item \textbf{OTAA:} el nodo se une a la red con \code{DevEUI}, \code{AppEUI} y una clave secreta \code{AppKey}, de la que salen las claves de sesión.
+\item \textbf{Clases:} \textbf{A} = escucha solo 1~s y 2~s tras enviar (batería de años; sensores). \textbf{B} = además ventanas programadas (rara). \textbf{C} = siempre escucha (alimentación externa; actuadores).
+\end{itemize}
+
+\newpage
+\h{5. Fórmulas clave}
+\begin{formulas}
+\begin{tabular}{@{}p{8.6cm}p{8.3cm}@{}}
+Símbolo: $T_s = 2^{SF}/BW$ \qquad Velocidad: $R_b = SF\cdot\dfrac{BW}{2^{SF}}\cdot\dfrac{4}{5}$ &
+Piso de ruido: $P_{ruido} = -174 + 10\log_{10}(BW)$ dBm \\[5pt]
+Sensibilidad: $S = P_{ruido} + NF + SNR_{min}$ \quad ($NF\!\approx\!6$ dB) &
+Pérdida en espacio libre a 915 MHz ($\lambda = 0{,}328$ m): $PL = 31{,}7 + 20\log_{10}(d)$ dB \\[5pt]
+Modelo real (log-distancia): $PL(d) = PL_1 + 10\,n\,\log_{10}(d)$, $d$ en m, $n$ medido ($n=2$: espacio libre; $n\ge3$: planta) &
+Potencia recibida: $P_{rx} = P_{tx} + G_{tx} + G_{rx} - PL$ \\[5pt]
+\textbf{Margen} $= RSSI - S$ \quad (\textbf{margen de desvanecimiento}; como regla práctica, buscar $\ge 10$ dB) &
+Pérdida \emph{medida}: $PL = P_{tx} + G_{tx} + G_{rx} - RSSI$ \\[5pt]
+Alcance: $d = 10^{\,(P_{tx}+G_{tx}+G_{rx}-S-M-PL_1)/(10n)}$ \quad ($M$ = margen deseado) &
+PDR $=\dfrac{\text{recibidos}}{\text{enviados}}\times 100$ \newline Ocupación del aire $=T_{aire}/T_{\text{entre envíos}}$ \\
+\end{tabular}
+
+\vspace{3pt}
+\textbf{Tiempo en el aire:} $T_{aire} = (n_{pre} + 4{,}25 + n_{carga})\,T_s$, con $n_{carga} = 8 + \max\!\left(\left\lceil \dfrac{8\,PL - 4\,SF + 28 + 16\,CRC - 20\,IH}{4\,(SF - 2\,DE)}\right\rceil\cdot 5,\;0\right)$; $PL$ = bytes del paquete (no confundir con la pérdida), $n_{pre}=8$, $CRC=1$, $IH=0$ (cabecera explícita), $DE=1$ si $SF\ge 11$ con 125 kHz.
+\end{formulas}
+
+\h{6. Presupuesto de enlace: ejemplos resueltos}
+\textbf{Datos de partida:} $P_{tx}=10$ dBm, $G_{tx}=G_{rx}=2$ dBi (suma 4 dB; \emph{supuestas, no medidas}), $PL_1=31{,}7$ dB, BW 125 kHz.
+
+\begin{enumerate}[leftmargin=14pt,itemsep=1.5pt]
+\item \textbf{Sensibilidad.} $P_{ruido} = -174 + 10\log_{10}(125\,000) = -123{,}0$ dBm. SF7: $S = -123{,}0 + 6 - 7{,}5 = \mathbf{-124{,}5}$ dBm. SF12: $S = -123{,}0 + 6 - 20 = \mathbf{-137{,}0}$ dBm. (Cuadra, a $\pm1$ dB, con la tabla del fabricante.)
+\item \textbf{Espacio libre a 600 m.} $PL = 31{,}7 + 20\log_{10}(600) = 31{,}7 + 55{,}6 = \mathbf{87{,}2}$ dB $\Rightarrow$ $P_{rx} = 10 + 4 - 87{,}2 = \mathbf{-73{,}2}$ dBm $\Rightarrow$ margen en SF7 $= -73{,}2 - (-124) = \mathbf{50{,}8}$ dB. \emph{Demasiado optimista: no existe el espacio libre en una planta.}
+\item \textbf{Entorno real, $n=3$, a 600 m.} $PL = 31{,}7 + 30\log_{10}(600) = 31{,}7 + 83{,}3 = \mathbf{115{,}0}$ dB $\Rightarrow$ $P_{rx} = 14 - 115{,}0 = \mathbf{-101{,}0}$ dBm. Márgenes: SF7 $= 23{,}0$ dB; SF9 $= 29{,}0$ dB; SF12 $= 36{,}0$ dB.
+\item \textbf{Tras una nave ($+18$ dB \emph{supuestos}).} $PL = 133{,}0$ dB $\Rightarrow$ $P_{rx} = -119{,}0$ dBm. Márgenes: SF7 $= \mathbf{5{,}0}$ dB (\emph{poco}: bajo el objetivo de 10 dB); SF9 $= 11{,}0$ dB (aceptable); SF12 $= 18{,}0$ dB. \emph{Conclusión:} ahí conviene SF9 o más; SF12 da más margen, pero ocupa 7 veces más aire que SF9 con 24 bytes ($1\,482{,}8$ frente a $205{,}8$ ms).
+\item \textbf{Alcance estimado} ($n=3$): $PL_{max} = 10+4-S$. SF7: $138$ dB $\Rightarrow$ $d\approx 3\,490$ m sin margen y $\mathbf{1\,620}$ m con 10 dB de margen. SF12: $151$ dB $\Rightarrow$ $9\,480$ m sin margen y $\mathbf{4\,400}$ m con margen. \emph{Extrapolación orientativa; fuera de lo medido puede fallar mucho.}
+\item \textbf{Nuestra medida a menos de 1 m} (SF7): RSSI medio $=-41{,}6$ dBm $\Rightarrow$ $PL = 14 + 41{,}6 = 55{,}6$ dB, frente a los $31{,}7$ dB del espacio libre: \textbf{23,9 dB de diferencia} (sin explicar; la distancia real no se midió y las antenas están muy cerca).
+\end{enumerate}
+
+\h{7. Ejercicios propuestos}
+\begin{enumerate}[leftmargin=14pt,itemsep=1pt]
+\item A 400 m con SF9 se mide RSSI $=-105$ dBm. ¿Qué margen hay? \hfill \textbf{R.} 25 dB
+\item Con RSSI $=-128$ dBm, ¿qué margen dan SF9 y SF12? ¿Cuál elegir y qué se paga? \hfill \textbf{R.} 2 dB y 9 dB; SF12 (más margen), a cambio de más aire
+\item Con $n=2{,}8$ y $PL_1=31{,}7$, ¿pérdida y $P_{rx}$ a 200 m? \hfill \textbf{R.} 96,1 dB; $-82{,}1$ dBm
+\item Un nodo SF10 envía 24 bytes cada 60 s. ¿Qué fracción del tiempo ocupa el aire? \hfill \textbf{R.} $370{,}7/60\,000 = 0{,}0062$, es decir, 0,62\,\%
+\end{enumerate}
+
+\begin{aviso}
+\textbf{Cuidado con estos números.} Las sensibilidades y los SNR mínimos están escritos \textbf{de memoria}: verifícalos en la hoja de datos del SX1262. Las ganancias de antena (2 dBi), la pérdida de la nave ($+18$ dB) y $n=3$ son \textbf{supuestos de los ejemplos}, no medidas del laboratorio. La diapositiva 26 de la clase dice ``$\times5{,}4$'' de SF10 a SF7, pero con sus cifras (371 y 62 ms) el cociente es 6,0. Cuando tengas las medidas de campo, \textbf{sustituye} estos supuestos por tus datos.
+\end{aviso}
+
+\end{document}
