@@ -44,5 +44,7 @@ Con el USB desconectado, los dos nodos seguían encendidos (pantallas activas, e
 ### Apagado por pulsación larga: no funciona con el botón de la caja (2026-11-05)
 El botón bajo la pantalla es el **RESET (EN)**, no el PRG/GPIO0: en la prueba real no llegó ninguna pulsación al firmware, no salió la cuenta atrás y cada pulsación reinició el nodo. Sí funciona el apagado por serie (`OFF`, sueño profundo) y reiniciar con RESET. Opciones: doble pulsación de RESET, buscar otro botón o usar solo `OFF`. El nodo 1 sigue sin el apagado.
 
+**Decisión del usuario (2026-11-05): no se implementa la doble pulsación de RESET.** El apagado queda solo por el comando `OFF` por serie (nodo 2) o físico. El nodo 1 conserva el firmware anterior (sin `OFF`); el código de pulsación larga del nodo 2 queda inactivo.
+
 ## Pendiente
 Hacer las medidas de la Parte 0 (100–600 m, SF 7/9/12, con y sin obstáculo), el mapa de cobertura y el presupuesto de enlace; confirmar el modelo de las placas y quién las configuró; firmware P2P para la Parte 0 (la biblioteca de Heltec o RadioLib lo permiten, sin comprobar); decidir si la Parte 0 se hace con estos nodos; el informe. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).

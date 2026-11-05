@@ -1102,3 +1102,7 @@ PDF de dos páginas con conceptos, fórmulas, seis ejemplos numéricos resueltos
 ## [2026-11-05] ingest | Laboratorio L10: prueba del apagado; el botón de la caja es RESET
 
 La prueba real con el usuario mostró que el botón bajo la pantalla es el RESET y no el GPIO0: no hubo eventos de botón, la cuenta atrás no apareció y cada pulsación reinició el nodo. El apagado por serie (`OFF`) sí funciona. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-05] ingest | Laboratorio L10: decisión sobre el apagado
+
+El usuario decidió no implementar el apagado por doble pulsación de RESET. Queda solo `OFF` por serie. Ver [[entidades/laboratorio-l10-lora]].
