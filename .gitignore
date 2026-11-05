@@ -97,3 +97,10 @@ tesis/sombra digital/Busquedas/Registros_unidos.csv
 tesis/sombra digital/Busquedas/Rayyan_import.csv
 tesis/sombra digital/Busquedas/Rayyan_import_priorizado.csv
 tesis/sombra digital/Busquedas/Cribado_priorizado.csv
+
+# Instaladores y binarios de terceros (ISO, ejecutables, DLL, comprimidos) — GitHub rechaza >100 MB; se quedan solo locales
+*.iso
+*.exe
+*.rar
+*.7z
+*.dll
