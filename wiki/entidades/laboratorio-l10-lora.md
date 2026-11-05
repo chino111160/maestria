@@ -1,0 +1,24 @@
+---
+tipo: entidad
+modulo: [M8]
+tags: [lora, lorawan, esp32, laboratorio, l10, hardware]
+fecha_creacion: 2026-11-04
+fecha_actualizacion: 2026-11-04
+fuentes: 3
+estado: activo
+---
+
+# Laboratorio L10 — LoRa / LoRaWAN (sesión 14)
+
+Fuentes: `M8_Informatica Industrial/Clase13_LoRaWAN_INI (1) (1).pdf` (49 págs.; copia en `lora_lorawan.pdf`) y dos fotos de los nodos del usuario. Las págs. 25–27 son **teoría** (estrella de estrellas, deduplicación y ADR, clases A/B/C); la práctica está en las **págs. 46–47**.
+
+## Qué pide la práctica
+- **Parte 0 (pág. 46):** dos nodos LoRa en P2P; medir RSSI, SNR y PDR a 100, 200, 400 y 600 m (y 400/600 m tras una nave) con SF 7, 9 y 12. Entrega: tabla, mapa de cobertura y presupuesto de enlace con margen de desvanecimiento.
+- **Parte 1 (pág. 47):** ESP32 PLC 14 → RN2903 → gateway (sub-banda 2) → The Things Stack local → `broker_decoder.py` → ThingsBoard CE; TTN_US canales 8–15 y 64–71, OTAA, tópico `v3/tableros/devices/eui-.../up`; reto: trama binaria compacta (temperatura, nivel, marca de tiempo, bits de estado). Necesita el tablero del laboratorio.
+- Entrega: informe L9-L10 (IEEE) + Taller U6. No están en el vault el manual del tablero, el enunciado de L9, el Taller U6 ni `broker_decoder.py`.
+
+## Hardware del usuario (nodo 1, 2026-11-04)
+ESP32-S3 con 8 MB de flash y radio LoRa, puente CP2102 (COM3). Firmware **LoRaWAN US915 Clase A / OTAA** hecho con Arduino-ESP32 y la biblioteca de Heltec, con mensajes en español (no es Meshtastic, por lo que el CLI `meshtastic` no sirve con él). Hizo falta instalar el driver CP210x (por Windows Update, con permiso de administrador) y detener el servicio `odoo-iot`, que ocupaba el puerto. Se hizo una **copia verificada de su flash** (dos lecturas idénticas) fuera de git. Detalles y restauración en `Laboratorio_L10_LoRa/LEEME.md`. El nodo 2 no se ha conectado.
+
+## Pendiente
+Confirmar el modelo de las placas y quién las configuró; firmware P2P para la Parte 0 (la biblioteca de Heltec o RadioLib lo permiten, sin comprobar); decidir si la Parte 0 se hace con estos nodos; el informe. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).

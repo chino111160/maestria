@@ -1054,3 +1054,7 @@ Se construyó y probó `sombradigital/sombra_mcp/` (MCP 2.x + asyncua). Ver [[si
 ## [2026-11-04] ingest | Informe de la práctica 3 (OPC UA) con datos del gemelo digital
 
 Se redactó el informe IEEE de 3 páginas con las dos corridas del gemelo (setpoint 15 y 20 cm), la tabla de errores de los programas de partida y el control ON/OFF con histéresis; la parte del sistema real queda explícitamente pendiente del laboratorio. Ver [[entidades/practicas-opcua-prosys-uaexpert]].
+
+## [2026-11-04] ingest | Clase 13 LoRaWAN: práctica L10 y primer nodo del usuario
+
+Se leyó la clase (págs. 24–27 teoría; práctica L10 en págs. 46–47) y las fotos de los nodos. Se instaló el CLI de Meshtastic y esptool en un entorno propio, el driver CP210x (Windows Update, con UAC) y se detuvo el servicio `odoo-iot` que ocupaba el COM3. El nodo 1 resultó ser un ESP32-S3 (8 MB) con firmware LoRaWAN US915 Clase A / OTAA de Heltec, no Meshtastic. Se hizo una copia verificada de su flash. Ver [[entidades/laboratorio-l10-lora]].
