@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<?xml-stylesheet type='text/xsl' href='ConversionLogFile.xsl'?>
+<LogFile projectName="OpcUaClientServer15" typeText="Type" messageText="Message" timeText="Time">
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Information" Timestamp="1/14/2020 10:58:59 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Upgrade started" />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:01 AM" Debug="false">
+    <Text>Reorganization succeed!</Text>
+  </Details>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Information" Timestamp="1/14/2020 10:59:01 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="CheckRepair lost+found objects" />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:02 AM" Debug="false">
+    <Text>No error is detected.</Text>
+  </Details>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Information" Timestamp="1/14/2020 10:59:02 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="CheckRepair missing bidirectional links" />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:02 AM" Debug="false">
+    <Text>No error is detected.</Text>
+  </Details>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:32 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ProgramBlocksFolder\Main' - Checksum inconsistency for 'General; Event'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:32 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Server\ProgramBlocksFolder\Main' - Checksum inconsistency for 'General; Event'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:34 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Server\ProgramBlocksFolder\Counter' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:34 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Server\ProgramBlocksFolder\OPC_UA_Server\OPCMethodSetMachineTime' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:34 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ProgramBlocksFolder\OPC UA Client\OpcUaClient' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Server\ProgramBlocksFolder\OPC_UA_Server\OPCMethodCalc' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Server\ProgramBlocksFolder\OPC_UA_Server\OpcUaInterface' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ProgramBlocksFolder\OPC UA Client\OpcUaClientInterface_Configuration' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ProgramBlocksFolder\OPC UA Client\OpcUaClientInterface_Data' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Server\ProgramBlocksFolder\InstCounter' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Server\ProgramBlocksFolder\OPC_UA_Server\InstOPCMethodSetMachineTime' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Server\ProgramBlocksFolder\OPC_UA_Server\InstOPCMethodCalc' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ProgramBlocksFolder\ControllingInterface' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ProgramBlocksFolder\OPC UA Client\InstOpcUaClient' - Checksum inconsistency for 'Interface; General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Server\ControllerDataTypeFolder\typeOPCUAMethodHandling' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Server\ControllerDataTypeFolder\typeOPCUAStatus' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ControllerDataTypeFolder\SystemDataTypeFolder\OpcUaClientInterface.methodList.Method.Inputs' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ControllerDataTypeFolder\namespaceType' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ControllerDataTypeFolder\SystemDataTypeFolder\OpcUaClientInterface.writeList' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ControllerDataTypeFolder\SystemDataTypeFolder\OpcUaClientInterface.readList' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ControllerDataTypeFolder\typeFbDiagnostics' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ControllerDataTypeFolder\methodListType' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ControllerDataTypeFolder\readWriteListType' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Warning" Timestamp="1/14/2020 10:59:36 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Project element: '\OPC_UA_Client\ControllerDataTypeFolder\connectionParameterType' - Checksum inconsistency for 'General'." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Information" Timestamp="1/14/2020 10:59:38 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="The cross-reference information is being converted." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Information" Timestamp="1/14/2020 10:59:39 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="The cross-reference information was created successfully." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Information" Timestamp="1/14/2020 10:59:39 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="Conversion of the cross-reference information is finished." />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.S71500.CPU.CPU_1513_1_PN.MDD_6ES7513-1FL01-0AB0_2.6_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.S71500.CPU.CPU_1518_4_PN+DP.MDD_6ES7_518_4FP00_0AB0_2.6_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.ET200SP.SpecialModules.ServerModules.MDD_6ES7193-6PA00-0AA0_1.1_14.0.0' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.ET200SP.SUBMODULES.ProfinetIO.Adapter.CuAdapter.MDD_6ES7-193-6AR00-0AA0-Sub-Adapter_14.0.0' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.ET200SP.CPU.MDD_151xSP-6ES7-510-1DJ01-0AB0_2.6_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.ET200SP.SUBMODULES.ProfinetIO.Port.MDD_6ES7-155-6AU00-0CN0-Sub-Ports_RJ45_V2.0_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.ET200SP.SUBMODULES.ProfinetIO.Adapter.CuAdapter.MDD_6ES7-193-6AR00-0AA0-Sub-Adapter_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.ET200SP.HM_PN.MDD_6ES7_155_6AU01_0CN0_V4.2_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.ET200SP.SUBMODULES.ProfinetIO.Interface.MDD_6ES7-155-6AU01-0CN0-Sub-Interface_V4.2_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.ET200SP.SUBMODULES.ProfinetIO.HeadSubmodule.MDD_6ES7-155-6AU01-0CN0-Sub-Head_V4.2_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.ET200SP.RACK.MDD_ET200SP-Rack_1.0_15.0.0' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.ET200SP.DEVICE.MDD_ET200SP-Device_1.0_15.0.0' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.S71500.CPU.CPU_1511_1_PN.MDD_6ES7511-1AK01-0AB0_2.6_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.S71500.CPU.CPU_1511C_1_PN.MDD_6ES7511-1CK01-0AB0_2.6_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.S7400.CP.ETHERNET.CP443-1.MDD_6GK7443-1UX00-0XE0_1.0_15.0.0' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.S7400.CPU.CPU_412_2_PN.MDD_6ES7412-2EK07-0AB0_7.0_14.0.0' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.S7400.RACK.MDD_6ES7400-1TA01-0AA0_1.0_14.0.0' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.S7400.DEVICE.MDD_S7400-Device_1.0_14.0.0' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'Siemens.Simatic.OpcUa' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'Siemens.Simatic.Lang.S7PSW.V15.1.0.0.NonMandatory' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Package container 'HW.S71500.CPU.CPU_1516_3_PN+DP.MDD_6ES7_516_3AN01_0AB0_2.6_15.0.10' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Product version 'Siemens.Simatic.Hmi.Basic:14.00.00.00' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Product version 'Siemens.Simatic.STEP7.SinemaEBasic:14.00.00.00' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Product version 'Siemens.Simatic.Hmi.Basic:15.01.00.00' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Product version 'Siemens.Simatic.STEP7.SinemaEBasic:15.01.00.00' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Product version 'Siemens.Simatic.STEP7.Professional:15.00.00.00' was deleted</Text>
+  </Details>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>Product version 'Siemens.Simatic.STEP7.Professional:14.00.00.00' was deleted</Text>
+  </Details>
+  <MessageCell ServiceId="Automation-ObjectFrame-Feedbacks" MessageId="ConversionInfoTabProjectSucceeded" MessageClass="Success" Timestamp="1/14/2020 10:59:40 AM">
+    <Number ServiceNumber="80" MessageNumber="34" />
+    <Text FeedbackText="Project 'D:\TIA Projects\V15\OpcUaClientServer15_16\OpcUaClientServer15\System\PEData.plf' was successfully upgraded and saved as project 'D:\TIA Projects\V15\OpcUaClientServer15_16\OpcUaClientServer15_V16\System\PEData.plf'." />
+    <Help HelpId="-1" HelpFile="" />
+  </MessageCell>
+  <MessageCell ServiceId="80" MessageId="30" MessageClass="Information" Timestamp="1/14/2020 10:59:40 AM">
+    <Number ServiceNumber="80" MessageNumber="30" />
+    <Text FeedbackText="FinalCheckRemainingErrors" />
+    <Help HelpId="-1" />
+  </MessageCell>
+  <Details ServiceId="80" MessageId="30" Timestamp="1/14/2020 10:59:40 AM" Debug="false">
+    <Text>No error is detected.</Text>
+  </Details>
+</LogFile>
