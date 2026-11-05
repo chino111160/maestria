@@ -1058,3 +1058,7 @@ Se redactó el informe IEEE de 3 páginas con las dos corridas del gemelo (setpo
 ## [2026-11-04] ingest | Clase 13 LoRaWAN: práctica L10 y primer nodo del usuario
 
 Se leyó la clase (págs. 24–27 teoría; práctica L10 en págs. 46–47) y las fotos de los nodos. Se instaló el CLI de Meshtastic y esptool en un entorno propio, el driver CP210x (Windows Update, con UAC) y se detuvo el servicio `odoo-iot` que ocupaba el COM3. El nodo 1 resultó ser un ESP32-S3 (8 MB) con firmware LoRaWAN US915 Clase A / OTAA de Heltec, no Meshtastic. Se hizo una copia verificada de su flash. Ver [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-04] ingest | Laboratorio L10: nodo 2 identificado y respaldado
+
+El nodo 2 es otro ESP32-S3 de 8 MB (MAC distinta) con un firmware de transmisión periódica (`TX #n -> valor,contador`), no LoRaWAN. Copia de su flash verificada con dos lecturas idénticas, fuera de git. Ver [[entidades/laboratorio-l10-lora]].
