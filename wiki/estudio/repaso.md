@@ -125,7 +125,7 @@ A pedido del usuario se explicó paso a paso con la teoría (muestreo y ZOH, obs
 
 ## Repaso a fondo del protocolo `MCIE_Efrain_Alvarado_Final_4_corregido`, iniciado el 2026-10-22
 
-A pedido del usuario («repasar paso a paso, a detalle y con mucha teoría»). Fuente: `tesis/sombra digital/Final/MCIE_Efrain_Alvarado_Final_4_corregido.tex/.pdf` (31 págs.; contexto en [[../tesis/protocolo]] y [[../tesis/correcciones-protocolo]]). Formato: un bloque por mensaje, con teoría, lectura guiada del texto y tres preguntas de comprobación; se retoma en el bloque «en curso».
+A pedido del usuario («repasar paso a paso, a detalle y con mucha teoría»). Fuente: `tesis/sombra digital/Final/corregido_4_vigente/MCIE_Efrain_Alvarado_Final_4_corregido.tex/.pdf` (31 págs.; contexto en [[../tesis/protocolo]] y [[../tesis/correcciones-protocolo]]). Formato: un bloque por mensaje, con teoría, lectura guiada del texto y tres preguntas de comprobación; se retoma en el bloque «en curso».
 
 | Bloque | Tema (secciones del documento) | Estado |
 |---|---|---|

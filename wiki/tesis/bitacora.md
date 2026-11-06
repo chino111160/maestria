@@ -50,7 +50,7 @@ PRISMA 2020 no exige una base concreta: pide declarar fuentes, fecha y estrategi
 
 ## [2026-10-27] OE1 Act. 1.1: diagrama PRISMA y tabla de los 52 en el Anexo 1 del protocolo
 
-En `tesis/sombra digital/Final/MCIE_Efrain_Alvarado_Final_4_corregido.tex` se sustituyó la plantilla del Anexo 1: diagrama PRISMA con las cifras reales (Fig. 5), conteo por base (Tabla 5), párrafo de estado con las limitaciones (WoS sin acceso, 105 de 733 evaluados, un solo revisor, kappa pendiente), la tabla de los 52 incluidos con método, línea base, validación, mejora y calidad Q (Tabla 7, apartado 5) y las observaciones de la revisión. Los 52 se añadieron a `referencias.bib` (claves `oe1_R<ID>`). El PDF compila sin errores ni referencias sin resolver y pasa de 31 a 42 págs. No se ejecutó de nuevo `aplicar_correcciones.py` (borraría el anexo; aviso en el LEEME de `Final/`). El kappa provisional (revisor simulado) **no** se incluyó en el protocolo.
+En `tesis/sombra digital/Final/corregido_4_vigente/MCIE_Efrain_Alvarado_Final_4_corregido.tex` se sustituyó la plantilla del Anexo 1: diagrama PRISMA con las cifras reales (Fig. 5), conteo por base (Tabla 5), párrafo de estado con las limitaciones (WoS sin acceso, 105 de 733 evaluados, un solo revisor, kappa pendiente), la tabla de los 52 incluidos con método, línea base, validación, mejora y calidad Q (Tabla 7, apartado 5) y las observaciones de la revisión. Los 52 se añadieron a `referencias.bib` (claves `oe1_R<ID>`). El PDF compila sin errores ni referencias sin resolver y pasa de 31 a 42 págs. No se ejecutó de nuevo `aplicar_correcciones.py` (borraría el anexo; aviso en el LEEME de `Final/`). El kappa provisional (revisor simulado) **no** se incluyó en el protocolo.
 
 ## [2026-10-27] OE1 Act. 1.1: cierre de la lectura de texto completo
 
@@ -78,7 +78,7 @@ Se crearon `poster_sombra_digital_v4` y `SynchroCity_Digital_Shadow_v4.pptx` (lo
 
 ## [2026-09-19] Correcciones de la ronda 2 aplicadas sobre MCIE (4) y `reciclaje/` conciliado
 
-Se verificó `protocolo-v4/formato-corregido.pdf` contra los informes de la ronda 2 (todo aplicado salvo la nota del OE1, GGG 26) y se comprobó que v4 no desciende directamente de `MCIE___Efrain_Alvarado_Final (4)`. Se produjo `tesis/sombra digital/Final/MCIE_Efrain_Alvarado_Final_4_corregido.tex/.pdf` (31 págs.): MCIE (4) + ronda 1 como base y las 58 correcciones punto por punto, con bibliografía verificada y anexo PRISMA como plantilla; incluye `_reconstruccion/` con la base y el script que regenera el `.tex`. Detalle en [[correcciones-protocolo]] (Ronda 4). El usuario restauró desde `reciclaje/` 34 de los 65 elementos retirados el 18-sep; el manifiesto, el LEEME y los enlaces del wiki se actualizaron.
+Se verificó `protocolo-v4/formato-corregido.pdf` contra los informes de la ronda 2 (todo aplicado salvo la nota del OE1, GGG 26) y se comprobó que v4 no desciende directamente de `MCIE___Efrain_Alvarado_Final (4)`. Se produjo `tesis/sombra digital/Final/corregido_4_vigente/MCIE_Efrain_Alvarado_Final_4_corregido.tex/.pdf` (31 págs.): MCIE (4) + ronda 1 como base y las 58 correcciones punto por punto, con bibliografía verificada y anexo PRISMA como plantilla; incluye `_reconstruccion/` con la base y el script que regenera el `.tex`. Detalle en [[correcciones-protocolo]] (Ronda 4). El usuario restauró desde `reciclaje/` 34 de los 65 elementos retirados el 18-sep; el manifiesto, el LEEME y los enlaces del wiki se actualizaron.
 
 ## [2026-09-18] Depuración del vault: material retirado a `reciclaje/`
 

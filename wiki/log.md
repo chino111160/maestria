@@ -1118,3 +1118,7 @@ Lista de 2 páginas para las medidas de campo. Se corrigió el intervalo del PDR
 ## [2026-11-05] sintesis | Material de defensa de la tesis: guía de repaso v3 y presentación
 
 Se prepararon, a partir del PDF de 30 páginas con las observaciones del director, la guía de repaso de 10 bloques (v2, y v3 ampliada para principiantes con Bloque 0, ampliaciones teóricas y glosario) y una presentación de 17 diapositivas con notas. Los archivos Word y PowerPoint quedan fuera de git. Ver [[tesis/bitacora]].
+
+## [2026-11-06] ingest | Protocolo corregido: nueva ruta de la versión vigente
+
+El PDF, el `.tex` y `referencias.bib` de `MCIE_Efrain_Alvarado_Final_4_corregido` pasaron a `tesis/sombra digital/Final/corregido_4_vigente/` (el PDF vigente tiene 44 págs. e incluye el Anexo 1 con la búsqueda real, 1 489 → 53). Se actualizaron las rutas en `CLAUDE.md`, `estudio/repaso.md` y `tesis/bitacora.md`. Para recompilar el `.tex` hay que copiar junto a él `imagenes/` y `datos_personales.tex`. Ver [[tesis/protocolo]].
