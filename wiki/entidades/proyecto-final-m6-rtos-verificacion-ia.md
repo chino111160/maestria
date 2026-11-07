@@ -10,7 +10,7 @@ estado: activo
 
 # Proyecto final M6: FreeRTOS en ESP32 con demostración en Wokwi (Tema 6)
 
-Proyecto final individual de M6 (tutor [[juan-diego-belesaca]]). Enunciado: `M6_Diseno electronico y sistemas embebidos/proyecto final sistemas embebidos.pdf` (versión 2, 4 págs.; es una impresión a PDF sin capa de texto, se leyó como imagen). Cada estudiante investiga uno de seis temas de FreeRTOS en ESP32 y lo demuestra en Wokwi. Se eligió el **Tema 6, verificación del firmware generado por IA**. Esqueleto en `M6_.../Proyecto_Final_RTOS/`.
+Proyecto final individual de M6 (tutor [[juan-diego-belesaca]]). Enunciado: `M6_Diseno electronico y sistemas embebidos/Practicas/proyecto_final/proyecto final sistemas embebidos.pdf` (versión 2, 4 págs.; es una impresión a PDF sin capa de texto, se leyó como imagen). Cada estudiante investiga uno de seis temas de FreeRTOS en ESP32 y lo demuestra en Wokwi. Se eligió el **Tema 6, verificación del firmware generado por IA**. Esqueleto en `M6_.../Practicas/proyecto_final/Proyecto_Final_RTOS/`.
 
 ## Lo que exige el enunciado
 
@@ -40,7 +40,7 @@ Creado el 2026-11-07, sin firmware ni decisiones de diseño a propósito (la rú
 
 ## Alternativa preparada: Tema 1, planificación de tiempo real (variante RTA)
 
-Preparado también el 2026-11-07 en `M6_.../Proyecto_Final_RTOS_Tema1/`, por si se prefiere el Tema 1 (mejor encaje técnico con la tesis; el 6 encaja mejor con el perfil del usuario). Se elige **uno** de los dos. Mismo criterio: sin tareas ni firmware elegidos por nadie. Aporta una guía de teoría en lenguaje sencillo y la calculadora `scripts/rta.py` (cota de Liu y Layland, cota hiperbólica y tiempos de respuesta), verificada contra el ejemplo clásico (R = 1, 3, 10). Teoría en [[planificacion-tiempo-real-rta]]. Puntos finos del tema en ESP32: dos núcleos frente al modelo de un procesador, tick de 10 ms por defecto, turnos entre tareas de igual prioridad y la forma de consumir C. Las dos plantillas de informe compilan (se corrigió en ambas un comando de URL sin su paquete).
+Preparado también el 2026-11-07 en `M6_.../Practicas/proyecto_final/Proyecto_Final_RTOS_Tema1/`, por si se prefiere el Tema 1 (mejor encaje técnico con la tesis; el 6 encaja mejor con el perfil del usuario). Se elige **uno** de los dos. Mismo criterio: sin tareas ni firmware elegidos por nadie. Aporta una guía de teoría en lenguaje sencillo y la calculadora `scripts/rta.py` (cota de Liu y Layland, cota hiperbólica y tiempos de respuesta), verificada contra el ejemplo clásico (R = 1, 3, 10). Teoría en [[planificacion-tiempo-real-rta]]. Puntos finos del tema en ESP32: dos núcleos frente al modelo de un procesador, tick de 10 ms por defecto, turnos entre tareas de igual prioridad y la forma de consumir C. Las dos plantillas de informe compilan (se corrigió en ambas un comando de URL sin su paquete).
 
 ## Conexión con automatización + IA y con la tesis
 
