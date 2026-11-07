@@ -1162,3 +1162,7 @@ Se leyó la guía (PDF sin capa de texto, leído como imagen) y se generó `Prac
 ## [2026-11-07] ingest | Compilación de la Práctica 5, Parte 1
 
 Con la autorización explícita del usuario se compiló `Practicas/practica_5/01_clase1/` con la imagen `espressif/idf:v5.3` en Docker: sin errores ni advertencias, `clase1.bin` de 0x2f100 bytes. Sigue sin simularse (falta el token de la CLI de Wokwi o la licencia de la extensión). Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
+
+## [2026-11-07] ingest | Simulación de la Práctica 5, Parte 1 en Wokwi
+
+El usuario activó la licencia de la extensión de VS Code y simuló el proyecto; por su captura: circuito completo, `T_corriente` cada 100 ticks exactos, panel correcto en reposo (0,0 A, 24,0 °C, LED y relé apagados) y sin reinicios hasta 1:34. Pendientes de la lista: sobrecorriente, calentamiento, 2 minutos completos. Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
