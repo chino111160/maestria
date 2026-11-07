@@ -51,6 +51,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Revisión sistemática: Kitchenham y PRISMA 2020](conceptos/revision-sistematica-prisma.md) — proceso en 3 fases (M1), ejemplo MANET y cómo se relacionan Kitchenham y PRISMA con el Anexo 1 de la tesis (M1, 2026-11-06)
 - [Flujo de diseño electrónico](conceptos/flujo-de-diseno-electronico.md) — esquemático/hardware/software, PCB THT/SMT, Altium (M6)
 - [Sistemas embebidos SoC ESP](conceptos/sistemas-embebidos-soc-esp.md) — ESP32 vs ESP8266 vs AVR/ARM, ESP-IDF, RTOS (M6)
+- [Planificación de tiempo real: Liu y Layland y RTA](conceptos/planificacion-tiempo-real-rta.md) — cota de utilización, tiempo de respuesta, trampas en ESP32/FreeRTOS (M6, 2026-11-07)
 - [Redes industriales: fundamentos](conceptos/redes-industriales-fundamentos.md) — PLC/SCADA/DCS, 4-20mA→buses→Ethernet→IIoT, topologías (M8)
 - [Industria 4.0 e IIoT](conceptos/industria-4-0.md) — 4 revoluciones, CPS, edge/nube, arquitectura IIoT (M8)
 - [Pirámide CIM y modelo Purdue](conceptos/piramide-cim-y-modelo-purdue.md) — 5 niveles CIM vs. 0-5+IDMZ Purdue, IEC 62443 (M8)
@@ -106,7 +107,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Práctica 4: simulación SPICE en Altium](entidades/practica-4-simulacion-spice-altium.md) — rectificador, filtros RC, sumador con opamps; modelos propios y resultados teórico/simulado (M6, 2026-10-19)
 - [Ejercicio: integridad de potencia con Power Analyzer](entidades/ejercicio-integridad-potencia-power-analyzer.md) — caída de voltaje, densidad de corriente y temperatura sobre la placa de la Práctica 3 (M6, 2026-10-26)
 - [Ejercicio: codiseño Altium–Fusion](entidades/ejercicio-codiseno-altium-fusion.md) — Push/Pull de la placa de la Práctica 2, tres cambios mecánicos, DRC y carcasa sin interferencias (M6, 2026-10-27)
-- [Proyecto final M6: FreeRTOS en ESP32, Tema 6](entidades/proyecto-final-m6-rtos-verificacion-ia.md) — verificación del firmware generado por IA con Wokwi; requisitos, rúbrica y esqueleto del proyecto (M6, 2026-11-07)
+- [Proyecto final M6: FreeRTOS en ESP32, Tema 6](entidades/proyecto-final-m6-rtos-verificacion-ia.md) — requisitos y rúbrica; esqueletos del Tema 6 (verificación del firmware generado por IA) y del Tema 1 (planificación de tiempo real) con Wokwi (M6, 2026-11-07)
 - [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
 - [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado, 9/9 servicios Up tras corregir un incidente real (compose equivocado, 30-sep) (M8)

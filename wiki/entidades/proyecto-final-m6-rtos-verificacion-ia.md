@@ -38,10 +38,14 @@ Preguntas guía: errores típicos de la IA en embebidos, análisis estático (cp
 
 Creado el 2026-11-07, sin firmware ni decisiones de diseño a propósito (la rúbrica evalúa las decisiones propias registradas antes de usar la IA). Contiene README con el orden de trabajo, plantillas `docs/01..05` (diseño, especificación para la IA, verificación en capas con catálogo de defectos, bitácora de prompts, investigación), scripts de PowerShell (compilar con Docker, análisis estático, simulación), un escenario de prueba marcador y la plantilla del informe IEEE. **No se compiló ni se simuló nada**: ESP-IDF, cppcheck, clang-tidy y wokwi-cli no están instalados en el equipo. Decisión pendiente: caso de aplicación (nodo del curso, o controlador de semáforo ligado a SynchroCity, que habría que justificar y consultar con el tutor).
 
+## Alternativa preparada: Tema 1, planificación de tiempo real (variante RTA)
+
+Preparado también el 2026-11-07 en `M6_.../Proyecto_Final_RTOS_Tema1/`, por si se prefiere el Tema 1 (mejor encaje técnico con la tesis; el 6 encaja mejor con el perfil del usuario). Se elige **uno** de los dos. Mismo criterio: sin tareas ni firmware elegidos por nadie. Aporta una guía de teoría en lenguaje sencillo y la calculadora `scripts/rta.py` (cota de Liu y Layland, cota hiperbólica y tiempos de respuesta), verificada contra el ejemplo clásico (R = 1, 3, 10). Teoría en [[planificacion-tiempo-real-rta]]. Puntos finos del tema en ESP32: dos núcleos frente al modelo de un procesador, tick de 10 ms por defecto, turnos entre tareas de igual prioridad y la forma de consumir C. Las dos plantillas de informe compilan (se corrigió en ambas un comando de URL sin su paquete).
+
 ## Conexión con automatización + IA y con la tesis
 
 Es el tema más cercano a la línea del usuario (llevar la automatización hacia la IA): validar código generado por IA antes de que toque un controlador. El flujo de verificación en capas es reutilizable para el código de [[../tesis/protocolo]] (scripts de SUMO/TraCI, pipeline de visión) y para cualquier controlador de semáforo que salga de aprendizaje por refuerzo. La conexión con SynchroCity es metodológica; el embebido de la tesis es una Jetson Orin Nano, no un ESP32.
 
 ## Ver también
 
-[[sistemas-embebidos-soc-esp]], [[../modulos/m6-diseno-electronico-sistemas-embebidos]]
+[[sistemas-embebidos-soc-esp]], [[planificacion-tiempo-real-rta]], [[../modulos/m6-diseno-electronico-sistemas-embebidos]]
