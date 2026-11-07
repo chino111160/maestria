@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, bitacora, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-11-05
+fecha_actualizacion: 2026-11-06
 estado: activo
 ---
 
@@ -13,6 +13,12 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 **Nota**: las entradas hasta ahora son **reconstruidas** a partir de fechas de modificación de archivos y contenido de `tesis/` — no son un relato en primera persona del usuario. Reemplazar/ampliar con las entradas reales conforme el usuario las dicte.
 
 ---
+
+## [2026-11-06] Guía de repaso v6 (versión corregida con fórmulas) y revisión Kitchenham frente a PRISMA 2020
+
+Se revisó si la revisión sistemática del Anexo 1 del PDF corregido coincide con el curso de M1 y con las guías de Kitchenham. Resultado: las diapositivas de M1 no nombran ni PRISMA ni a Kitchenham, pero su estructura coincide con la de Kitchenham y Charters (2007); el PDF cita solo PRISMA 2020 (ref. [28], el artículo de explicación y elaboración) y usa elementos de Kitchenham sin nombrarlos. Detalle y puntos a cuidar (diagrama de tres bloques y no «cuatro fases», borrador de protocolo del mismo día de la búsqueda, segundo revisor, bola de nieve) en [revision-sistematica-prisma](../conceptos/revision-sistematica-prisma.md).
+
+En `tesis/sombra digital/Final/MCIE_corregido/` (gitignoreado, solo local) quedaron: `Repaso_protocolo_SynchroCity_corregido_10_bloques_v6.docx` (149 págs.: la guía del PDF corregido de 44 págs. con las 68 fórmulas «paso a paso», un índice de fórmulas y la profundización sobre Kitchenham y PRISMA en el Bloque 5) y `Propuesta_Kitchenham_PRISMA.docx` (oración para la sección 4.1, frases a corregir y entradas `.bib`). El `.tex` del protocolo no se tocó. Los números de ítem de PRISMA y el detalle del diagrama se citaron de memoria: verificar en Page et al. (2021).
 
 ## [2026-11-05] Material de defensa: guía de repaso ampliada (v3) y presentación
 

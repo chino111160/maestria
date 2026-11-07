@@ -1,14 +1,16 @@
 ---
 tipo: concepto
 modulo: [M1]
-tags: [revision-sistematica, prisma, protocolo-de-investigacion]
+tags: [revision-sistematica, prisma, kitchenham, protocolo-de-investigacion]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
-fuentes: 1
+fecha_actualizacion: 2026-11-06
+fuentes: 2
 estado: activo
 ---
 
-# Revisión sistemática (protocolo de investigación)
+# Revisión sistemática (protocolo de investigación; Kitchenham y PRISMA 2020)
+
+> **Aclaración (2026-11-06).** Las diapositivas de M1 (C5, sesión 10) **no nombran ni PRISMA ni a Kitchenham**: enseñan el proceso en tres fases (planificación, ejecución, reporte) y un ejemplo MANET. Esa estructura coincide casi punto por punto con la guía de Kitchenham y Charters (2007) para ingeniería, que parece ser su fuente, pero no consta en el material. PRISMA 2020 es otra cosa: una lista de 27 ítems y un diagrama para *reportar*. Hasta esta fecha esta página llamaba «PRISMA» al contenido del curso; ver la sección «Kitchenham y PRISMA 2020» más abajo.
 
 Medio para evaluar e interpretar **toda** la investigación relevante (estudios primarios) sobre una línea de investigación, con metodología fiable, rigurosa y auditable — a diferencia de una revisión bibliográfica narrativa/no sistemática, cuyo valor científico depende enteramente de qué tan cuidadosa y justa sea. Debe reportar tanto los trabajos que apoyan como los que no apoyan la hipótesis.
 
@@ -44,6 +46,24 @@ Flujo completo con cifras reales:
 - **Extracción**: plantilla de 3 campos (datos del estudio / metodología propuesta / observaciones), ejemplo con referencia bibliográfica completa (autor, año, revista, hallazgos).
 - **Síntesis**: gráficas de publicaciones por año, clasificación de mecanismos (mejora de protocolos existentes 42%, nuevo protocolo 38%, imitación de estructura celular 12%, análisis de propuestas 8%), y qué métrica usa cada protocolo (nivel de potencia en nodos 43%, calidad de enlace/retardo 18%, tráfico 15%, ubicación/topología 15%, ancho de banda 9%).
 
+## Kitchenham y PRISMA 2020: cómo se relacionan (2026-11-06)
+
+| | Curso M1 (C5) | Kitchenham y Charters (2007) | PRISMA 2020 (Page et al., 2021) |
+|---|---|---|---|
+| Qué es | Diapositivas: 3 fases + ejemplo MANET | Guía de proceso para revisiones en ingeniería de software (EBSE-2007-01) | Lista de 27 ítems + diagrama de flujo para informar revisiones (origen: salud) |
+| Responde | cómo hacerla | cómo hacerla | cómo contarla |
+
+Se complementan: Kitchenham aporta el proceso (protocolo previo, criterios, lista de calidad, extracción, síntesis); PRISMA aporta el reporte y el diagrama. El Anexo 1 del protocolo de tesis cita solo PRISMA 2020 (ref. [28], que es el artículo de *explicación y elaboración*, BMJ n160, no la declaración n71) y **no cita a Kitchenham**, aunque usa elementos suyos (criterios EC1–EC5, lista de calidad Q1–Q8, plantilla de extracción).
+
+Puntos a cuidar en el Anexo 1 (detalle en la guía de repaso v6, Bloque 5):
+
+- **«Cuatro fases» del diagrama.** PRISMA 2020 organiza el diagrama en tres bloques (identificación, cribado, inclusión); las cuatro etapas (con elegibilidad aparte) eran de la versión de 2009. El PDF dice «cuatro fases/estadios» en 4.1 y en el apartado 2 del anexo. Verificar en la figura oficial.
+- **Orden del protocolo.** El borrador del protocolo es del 27-oct-2026, el mismo día que la búsqueda; no afirmar que se fijó antes de buscar. No consta registro del protocolo (p. ej. OSF).
+- **Segundo revisor.** El protocolo preveía el 20 % con kappa; no se hizo y está declarado como limitación (Kitchenham también lo recomienda).
+- **Bola de nieve** (Wohlin 2014): no se aplicó; la búsqueda en OpenAlex del 28-oct queda fuera del flujo.
+
+Oración propuesta para la sección 4.1 y entradas `.bib`: `tesis/sombra digital/Final/MCIE_corregido/Propuesta_Kitchenham_PRISMA.docx` (no se modificó el `.tex` del protocolo). Los números de ítem de PRISMA y el detalle del diagrama están citados de memoria y deben comprobarse en Page et al. (2021).
+
 ## Evaluación asociada: Trabajo Final (40 pts)
 
 Aplicar los pasos de una revisión sistemática al **tema/línea de investigación de tesis del programa MCIE del propio estudiante** — entrega 13-feb-2026, formato `Apellido_Nombre_SI_TF.pdf`. El usuario desarrolló este trabajo sobre **"Modelo IoT para Ciudades Inteligentes aplicado a Cuenca, Ecuador"** — ver [[proyecto-final-iot-ciudades-inteligentes]], que conecta directamente con el enfoque de automatización/IA y con la línea de tesis (SynchroCity, sombra digital de tráfico).
@@ -51,6 +71,7 @@ Aplicar los pasos de una revisión sistemática al **tema/línea de investigaci�
 ## Fuentes
 
 - [`M1_Sistemas de Investigacion/C5_Protocolo de Investigación Revisión Sistemática.pdf`](<../../M1_Sistemas de Investigacion/C5_Protocolo de Investigación Revisión Sistemática.pdf>)
+- Anexo 1 de [`tesis/sombra digital/Final/corregido_4_vigente/MCIE_Efrain_Alvarado_Final_4_corregido.pdf`](<../../tesis/sombra digital/Final/corregido_4_vigente/MCIE_Efrain_Alvarado_Final_4_corregido.pdf>) (aplicación PRISMA 2020 del proyecto)
 
 ## Ver también
 

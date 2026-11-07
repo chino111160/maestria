@@ -12,7 +12,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 
 ## Módulos
 
-- [M1 — Sistemas de Investigación](modulos/m1-sistemas-investigacion.md) — metodología científica, redacción, revisión sistemática (PRISMA). **Completo** (5 clases + evaluaciones + proyecto final).
+- [M1 — Sistemas de Investigación](modulos/m1-sistemas-investigacion.md) — metodología científica, redacción, revisión sistemática (proceso estilo Kitchenham; PRISMA 2020 en la tesis). **Completo** (5 clases + evaluaciones + proyecto final).
 - [M2 — Procesos Estocásticos](modulos/m2-procesos-estocasticos.md) — probabilidad, estadística, Bayes, proyectos de identificación vocal y spam. **Completo.**
 - [M3 — Matemáticas Avanzadas](modulos/m3-matematicas-avanzadas.md) — optimización, PL/simplex, PLEM, no lineal/KKT, metaheurísticas. **Completo.**
 - [M4 — Ciencia de Datos](modulos/m4-ciencia-datos.md) — CRISP-DM, preprocesamiento, árboles/KNN/regresión/clustering, evaluación, Altair AI Studio. **Completo** (17 lecturas + procesos/respuestas RapidMiner entregados).
@@ -47,7 +47,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Muestreo y tamaño de muestra](conceptos/muestreo-y-tamano-de-muestra.md) — probabilístico/no probabilístico, fórmulas (M1)
 - [Estadística descriptiva e inferencial](conceptos/estadistica-descriptiva-e-inferencial.md) — medidas, boxplot, estimadores (M1)
 - [Método de máxima verosimilitud](conceptos/metodo-de-maxima-verosimilitud.md) — MLE, ejemplo exponencial, Cramér-Rao (M1)
-- [Revisión sistemática PRISMA](conceptos/revision-sistematica-prisma.md) — protocolo, ejemplo MANET (M1)
+- [Revisión sistemática: Kitchenham y PRISMA 2020](conceptos/revision-sistematica-prisma.md) — proceso en 3 fases (M1), ejemplo MANET y cómo se relacionan Kitchenham y PRISMA con el Anexo 1 de la tesis (M1, 2026-11-06)
 - [Flujo de diseño electrónico](conceptos/flujo-de-diseno-electronico.md) — esquemático/hardware/software, PCB THT/SMT, Altium (M6)
 - [Sistemas embebidos SoC ESP](conceptos/sistemas-embebidos-soc-esp.md) — ESP32 vs ESP8266 vs AVR/ARM, ESP-IDF, RTOS (M6)
 - [Redes industriales: fundamentos](conceptos/redes-industriales-fundamentos.md) — PLC/SCADA/DCS, 4-20mA→buses→Ethernet→IIoT, topologías (M8)
