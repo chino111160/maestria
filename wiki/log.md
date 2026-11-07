@@ -1142,3 +1142,7 @@ Se aplicó la oración de Kitchenham y PRISMA 2020 a una copia del `.tex` del pr
 ## [2026-11-06] sintesis | Cronograma en tres etapas (nov 2026 – dic 2027)
 
 El cronograma de la tesis pasa a tres etapas entre noviembre de 2026 y diciembre de 2027 (E1 nov–feb, E2 mar–jul, E3 ago–dic). Se actualizaron la copia del `.tex`, la presentación de sustentación y la guía de repaso v6 en `MCIE_corregido/`, y en el wiki [cronograma](tesis/cronograma.md), [protocolo](tesis/protocolo.md), el concepto de revisión sistemática, los pendientes y la [bitácora](tesis/bitacora.md).
+
+## [2026-11-07] ingest | Proyecto final de M6 (FreeRTOS en ESP32 con Wokwi) y esqueleto del Tema 6
+
+El usuario pidió cuál de los seis temas del enunciado conviene a la tesis; se recomendó el Tema 1 por encaje técnico y el Tema 6 por encaje con su perfil, y el usuario eligió el 6. Se leyó el enunciado completo (PDF sin capa de texto, leído como imagen) y se verificó la sintaxis de `wokwi.toml`, escenarios y GDB en la documentación de Wokwi (la documentación no menciona SystemView ni Tracealyzer). Se creó la página [proyecto-final-m6-rtos-verificacion-ia](entidades/proyecto-final-m6-rtos-verificacion-ia.md) y el esqueleto local `M6_.../Proyecto_Final_RTOS/` (plantillas de diseño, especificación, verificación, bitácora e informe IEEE; scripts; sin firmware ni decisiones de diseño, a propósito). Sin compilar ni simular: las herramientas no están instaladas.

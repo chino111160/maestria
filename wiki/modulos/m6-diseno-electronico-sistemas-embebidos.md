@@ -42,7 +42,7 @@ Al revisar los archivos untracked `ejemplos/06-esquema-jerarquico/README6.md` y 
 
 ## Entidades relacionadas
 
-[[juan-diego-belesaca]], [[proyecto-serie-ejemplos-altium]], [[practica-1-fuente-dual-7805-7812]], [[practica-2-shield-arduino-tps562201]], [[practica-3-fuente-amplificador-microcontrolador]]
+[[juan-diego-belesaca]], [[proyecto-serie-ejemplos-altium]], [[practica-1-fuente-dual-7805-7812]], [[practica-2-shield-arduino-tps562201]], [[practica-3-fuente-amplificador-microcontrolador]], [[proyecto-final-m6-rtos-verificacion-ia]] (proyecto final: FreeRTOS en ESP32 con Wokwi, Tema 6)
 
 ## Conexión con tesis / enfoque IA+automatización
 

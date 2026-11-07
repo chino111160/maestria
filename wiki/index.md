@@ -106,6 +106,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Práctica 4: simulación SPICE en Altium](entidades/practica-4-simulacion-spice-altium.md) — rectificador, filtros RC, sumador con opamps; modelos propios y resultados teórico/simulado (M6, 2026-10-19)
 - [Ejercicio: integridad de potencia con Power Analyzer](entidades/ejercicio-integridad-potencia-power-analyzer.md) — caída de voltaje, densidad de corriente y temperatura sobre la placa de la Práctica 3 (M6, 2026-10-26)
 - [Ejercicio: codiseño Altium–Fusion](entidades/ejercicio-codiseno-altium-fusion.md) — Push/Pull de la placa de la Práctica 2, tres cambios mecánicos, DRC y carcasa sin interferencias (M6, 2026-10-27)
+- [Proyecto final M6: FreeRTOS en ESP32, Tema 6](entidades/proyecto-final-m6-rtos-verificacion-ia.md) — verificación del firmware generado por IA con Wokwi; requisitos, rúbrica y esqueleto del proyecto (M6, 2026-11-07)
 - [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
 - [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado, 9/9 servicios Up tras corregir un incidente real (compose equivocado, 30-sep) (M8)
