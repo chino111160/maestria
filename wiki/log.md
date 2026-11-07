@@ -1158,3 +1158,7 @@ Con la autorización del usuario se instalaron `wokwi-cli` 0.29.1 (script oficia
 ## [2026-11-07] ingest | Práctica 5, Parte 1 (nodo de monitoreo del tablero con FreeRTOS)
 
 Se leyó la guía (PDF sin capa de texto, leído como imagen) y se generó `Practicas/practica_5/01_clase1/` con las plantillas de prompt de la guía: proyecto ESP-IDF, `diagram.json` y `wokwi.toml` de Wokwi, `main.c` con tres tareas (Tabla 3 completada: prioridades 3/2/1, stack 3072) y README con la lista de verificación. Comprobado: `wokwi-cli lint` sin errores, conteos de `xTaskCreate` y `vTaskDelayUntil`, ausencia de `delay(` y `adc1_get_raw`, y la fórmula del NTC. **No se compiló ni simuló**: el comando de Docker fue bloqueado por el sistema de permisos y no se rodeó. Página nueva: [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
+
+## [2026-11-07] ingest | Compilación de la Práctica 5, Parte 1
+
+Con la autorización explícita del usuario se compiló `Practicas/practica_5/01_clase1/` con la imagen `espressif/idf:v5.3` en Docker: sin errores ni advertencias, `clase1.bin` de 0x2f100 bytes. Sigue sin simularse (falta el token de la CLI de Wokwi o la licencia de la extensión). Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).

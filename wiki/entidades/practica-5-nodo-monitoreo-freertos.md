@@ -30,7 +30,7 @@ Prioridades por Rate Monotonic: T_corriente 3, T_temperatura 2, T_panel 1; stack
 
 ## Estado (2026-11-07)
 
-Escritos y comprobados estáticamente: `diagram.json` (lint sin errores), `main.c` (3 `xTaskCreate`, 3 `vTaskDelayUntil`, sin `delay(` ni `adc1_get_raw`), fórmula del NTC. **Sin compilar ni simular**: el comando de Docker con la imagen `espressif/idf:v5.3` (ya presente en el equipo) fue bloqueado por el sistema de permisos de la sesión y no se rodeó. Faltan: compilar, simular en Wokwi (licencia de la extensión) y los puntos de la lista de verificación que dependen de eso.
+Escritos y comprobados: `diagram.json` (lint sin errores), `main.c` (3 `xTaskCreate`, 3 `vTaskDelayUntil`, sin `delay(` ni `adc1_get_raw`), fórmula del NTC y **compilación con ESP-IDF v5.3 en Docker** (imagen `espressif/idf:v5.3`, ya presente; sin errores ni advertencias; binario de 0x2f100 bytes, 82 % de la partición libre; `CONFIG_FREERTOS_HZ=1000`). Primero el sistema de permisos bloqueó el comando de Docker; el usuario lo autorizó explícitamente y se ejecutó. **Sin simular**: falta el token de `wokwi-cli` o la licencia de la extensión de VS Code, y con eso los puntos de la lista de verificación que dependen de la simulación (periodos en el log, LED en menos de 100 ms, relé, 2 minutos sin reinicios).
 
 ## Conexión con el proyecto final y la tesis
 
