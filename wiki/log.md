@@ -1166,3 +1166,7 @@ Con la autorización explícita del usuario se compiló `Practicas/practica_5/01
 ## [2026-11-07] ingest | Simulación de la Práctica 5, Parte 1 en Wokwi
 
 El usuario activó la licencia de la extensión de VS Code y simuló el proyecto; por su captura: circuito completo, `T_corriente` cada 100 ticks exactos, panel correcto en reposo (0,0 A, 24,0 °C, LED y relé apagados) y sin reinicios hasta 1:34. Pendientes de la lista: sobrecorriente, calentamiento, 2 minutos completos. Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
+
+## [2026-11-07] ingest | Práctica 5, Parte 1 verificada con Wokwi CLI
+
+Con un token de Wokwi CI creado por el usuario (el primero se reemplazó porque quedó visible en una captura) se simuló el proyecto por línea de comandos: escenario de reposo y sobrecorriente, variante con el NTC a 60 °C para el relé, y una corrida de 121 s. Todo cumple la lista de verificación de la guía. Hallazgo: el NTC no tiene controles de automatización en Wokwi CLI. Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
