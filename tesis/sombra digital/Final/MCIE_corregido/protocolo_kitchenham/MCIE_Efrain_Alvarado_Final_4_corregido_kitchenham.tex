@@ -1,0 +1,2323 @@
+\documentclass[a4paper,12pt]{article}
+
+% ── Paquetes ─────────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{geometry}
+\geometry{top=3cm, bottom=4cm, left=2.5cm, right=2.5cm}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{pdflscape}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage{comment}
+\usepackage{placeins}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+% babel-spanish: \% dentro de modo matematico (evita "Incompatible glue units")
+\AtBeginDocument{\DeclareRobustCommand{\%}{\ifmmode\mathchar"0025\relax\else\char37\relax\fi}}
+% Datos personales: se leen de datos_personales.tex (local, no versionado)
+\InputIfFileExists{datos_personales}{}{%
+  \providecommand{\cedulaEstudiante}{[cédula: completar en datos\_personales.tex]}%
+  \providecommand{\telefonoEstudiante}{[teléfono: completar en datos\_personales.tex]}}
+\usetikzlibrary{shapes,shapes.geometric,arrows.meta,positioning,fit,backgrounds,calc,babel}
+\hypersetup{
+  linkcolor=black,
+  colorlinks=true
+}
+
+% ── Colores ───────────────────────────────────────────────────────────────────
+\definecolor{blueTitle}{RGB}{0, 51, 102}
+\definecolor{grayText}{RGB}{89, 89, 89}
+\definecolor{colorYOLO}{RGB}{52,152,219}
+\definecolor{colorTrack}{RGB}{39,174,96}
+\definecolor{colorStable}{RGB}{155,89,182}
+\definecolor{colorInfer}{RGB}{230,126,34}
+\definecolor{colorSUMO}{RGB}{192,57,43}
+\definecolor{colorHomo}{RGB}{22,160,133}
+\definecolor{colorCtrl}{RGB}{44,62,80}
+\definecolor{colorZone}{RGB}{241,196,15}
+
+% ── Encabezado y pie de página ────────────────────────────────────────────────
+\setlength{\headheight}{10pt}
+\setlength{\headsep}{3.2cm}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\includegraphics[width=3.5cm]{imagenes/logo.png}\\[1cm]}
+\chead{\textcolor{blueTitle}{\textsc{\small MAESTRÍA EN CIENCIAS DE LA INGENIERÍA ELÉCTRICA CON MENCIÓN EN}}
+\textcolor{blueTitle}{\textsc{\small ELECTRÓNICA Y CONTROL}}}
+\rhead{}
+\cfoot{\thepage}
+
+% ─────────────────────────────────────────────────────────────────────────────
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Portada
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{center}
+    \textbf{DENUNCIA DEL TEMA DE TESIS DE INVESTIGACIÓN}
+\end{center}
+
+\begin{list}{}{}
+    \item \textbf{Nombre completo:} Efrain Adolfo Alvarado Plasencia
+    \item \textbf{Cédula o pasaporte:} \cedulaEstudiante
+    \item \textbf{Número de teléfono:} \telefonoEstudiante
+    \item \textbf{Email:} efrain.alvarado@ucuenca.edu.ec
+    \item \textbf{Título de pregrado y año:} Ingeniería Electrica, 1988
+\end{list}
+
+\section*{Equipo de Supervisión}
+\begin{list}{}{}
+    \item \textbf{Director:} Pablo Andres Barbecho Bautista Ph.D.
+\end{list}
+
+\section*{Título Preliminar de la Tesis:}
+\begin{list}{}{}
+    \item Diseño e implementación de una sombra digital urbana para evaluación de
+          algoritmos de Control Semafórico Adaptativo
+\end{list}
+
+\section*{Revistas a las que el artículo podría ser sometido:}
+\begin{list}{}{}
+    % [AST-13] IF actualizados (JCR 2024) segun el informe de correcciones; verificar antes de someter
+    \item \textit{Smart Cities} (MDPI) (IF\,=\,6.8, JCR~2024, Q1)
+    \item \textit{IET Intelligent Transport Systems} (IF\,=\,2.7, JCR~2024, Q2)
+\end{list}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Resumen
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Resumen}
+
+La ciudad de Cuenca enfrenta una creciente congestión vehicular que afecta
+significativamente la movilidad urbana, principalmente en su centro histórico
+y en las zonas de alta concurrencia turística. Actualmente, la gestión del
+tráfico en la urbe opera mediante esquemas de temporización fija~(TF),
+basados en planes de ciclo prefijados, y sistemas reactivos de Control
+Semafórico Adaptativo~(CSA). No obstante, estas soluciones no responden de
+manera eficiente ante la naturaleza estocástica del tráfico moderno. Por un
+lado, los sistemas de TF carecen de la flexibilidad necesaria para adaptarse
+a las variaciones dinámicas del flujo vehicular y a incidentes imprevistos
+(accidentes, eventos masivos o el paso de vehículos de emergencia), lo que
+provoca extensas colas, demoras innecesarias y un incremento en las
+emisiones contaminantes de CO$_2$ y
+NO$_x$~\cite{barbecho2022privacy}. Por otro lado, aunque los sistemas
+CSA representan un avance significativo al ajustar dinámicamente los ciclos
+semafóricos mediante detectores
+viales~\cite{gartner2001opac, noaeen2022rl}, su
+enfoque se encuentra limitado por la disponibilidad de una red de sensores
+en las intersecciones.
+
+La ciudad de Cuenca utiliza la plataforma comercial \textit{Sydney
+Coordinated Adaptive Traffic System}~(SCATS), administrada por la Empresa
+Pública de Movilidad~(EMOV-EP). Su núcleo es el uso de detectores
+provenientes de cámaras de videovigilancia. A pesar de que éstas generan
+datos de tráfico vehicular en tiempo real, su utilización exclusiva presenta
+una limitación crítica debido a su naturaleza microscópica y localizada.
+Este enfoque aislado restringe la visibilidad del sistema a la longitud de
+la cola en intersecciones específicas, lo que impide detectar el
+macro-contexto del tráfico urbano y propicia el denominado \textit{efecto
+rebote}, desplazando la saturación vehicular hacia los nodos subsecuentes en
+lugar de resolverla. Además, al carecer de una memoria estacional que
+contraste las anomalías instantáneas con los patrones de demanda histórica y
+al sufrir de puntos ciegos insalvables dentro de la red vial global, la
+dependencia unidimensional de la videovigilancia resulta insuficiente para
+una gestión de movilidad eficiente, evidenciando la necesidad imperativa de
+migrar hacia arquitecturas basadas en la fusión de datos.
+
+% [GGG-1] verbos de capacidades del sistema en futuro; [GGG-6] SUMO expandido;
+% [AST-1,14] 2 intersecciones instrumentadas; [AST-2] grafo hibrido de 5 nodos;
+% [AST-17] OpenStreetMap en lugar de Google Maps/Waze; [AST-18b] formula de CPE;
+% [AST-16] anonimizacion LOPDP
+Para abordar esta brecha tecnológica, el presente trabajo propone el diseño
+e implementación de \textbf{SynchroCity}, una sombra digital de tráfico
+urbano para Cuenca que operará mediante tres módulos articulados:
+\textbf{(i)~Módulo de visión por computadora:} cámaras IP estándar
+instaladas en dos intersecciones críticas instrumentadas alimentarán un
+\textit{pipeline} basado en YOLOv8 ejecutado en \textit{hardware} de borde
+(NVIDIA~Jetson~Orin~Nano); los vehículos se detectarán fotograma a fotograma
+con ByteTrack, se clasificarán y contarán al cruzar líneas virtuales de aforo
+por carril y se geoposicionarán mediante proyección homográfica imagen-mundo,
+obteniendo flujos vehiculares con error porcentual de conteo
+$\mathrm{CPE}=|N_{\text{cont}}-N_{\text{real}}|/N_{\text{real}}\times100\,\%
+\leq 5\,\%$, donde $N_{\text{cont}}$ y $N_{\text{real}}$ son los conteos
+automático y de referencia (aforo manual), respectivamente.
+\textbf{(ii)~Módulo de fusión bayesiana:} los conteos de visión se fusionarán
+estadísticamente, ponderados por su incertidumbre, con los registros
+históricos de aforo de EMOV-EP; un grafo híbrido de 5~nodos (2~observados
+directamente y 3~estimados mediante regresión sobre los históricos) alimentará
+un modelo espacio-temporal (STGCN/DCRNN) que extenderá la estimación de flujo
+a las intersecciones sin cámara mediante la correlación entre nodos vecinos,
+con MAPE~$\leq$\,15\,\%.
+\textbf{(iii)~Módulo de co-simulación y evaluación:} la demanda estimada por
+la sombra digital alimentará SUMO (\textit{Simulation of Urban
+MObility})/TraCI, sobre una red vial obtenida de
+OpenStreetMap~\cite{osm2023} (licencia ODbL), donde algoritmos de control
+semafórico adaptativo ---Webster~dinámico y aprendizaje por refuerzo
+(PPO/DQN)--- se compararán con la temporización fija vigente, con el objetivo
+de una reducción del retraso medio $\geq$\,20\,\%, criterio de aceptación que
+se verificará con la prueba de Wilcoxon pareada.
+La plataforma incluirá una interfaz web interactiva y de código abierto que
+visualizará el estado de la red en tiempo real, habilitando ajustes
+preventivos y coordinados sin intervenir sobre la infraestructura física. El
+video capturado se anonimizará (pixelización de matrículas y rostros) antes
+de su almacenamiento, conforme a la LOPDP~\cite{lopdp2021ecuador}.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Introducción
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Introducción}
+
+El crecimiento sostenido de la urbanización en Ecuador ha incrementado
+significativamente la demanda de movilidad, convirtiendo la congestión
+vehicular en uno de los desafíos críticos para la eficiencia del transporte
+urbano. La congestión no solo afecta la productividad económica por la
+pérdida de tiempo en los desplazamientos, sino que repercute directamente en
+la salud pública debido a la concentración de contaminantes en áreas
+densamente pobladas. Factores como la escasa penetración de vehículos
+eléctricos, la calidad de los carburantes y fenómenos como los incendios
+forestales agravan adicionalmente los niveles de emisiones, configurando un
+problema que combina movilidad, medio ambiente y salud.
+
+A pesar de este panorama, de acuerdo con los reportes del GAD Municipal de
+Cuenca~\cite{gadcuenca2023semaforos}, la señalización semafórica de la
+ciudad opera mayoritariamente con planes de ciclos fijos que no responden a
+la variabilidad de la demanda. El sistema SCATS~\cite{sims1980scat},
+implementado en algunos corredores de la ciudad, ajusta dinámicamente la
+duración del verde y de los ciclos semafóricos; su
+efectividad depende de una red de detectores dedicados (cámaras de
+videovigilancia) que alimentan al controlador de tráfico con mediciones en
+tiempo real. En este contexto, se cuenta con un despliegue
+considerable de enlaces de fibra óptica hacia cada intersección monitorizada
+con cámaras de videovigilancia en los principales ejes viales; sin embargo,
+desplegar nueva infraestructura dedicada, lazos de inducción o
+radares representa un costo prohibitivo para
+ciudades como Cuenca.
+
+A lo expuesto se suma que, incluso en las intersecciones instrumentadas, los
+dispositivos de medición in situ son susceptibles a fallos de calibración,
+latencia o interrupciones temporales que degradan la calidad de los datos.
+En consecuencia, cualquier plataforma de monitoreo o control semafórico
+inteligente debe ser capaz de operar con fuentes de información
+heterogéneas, parciales y de fiabilidad variable, y de tomar decisiones bajo
+incertidumbre.
+
+% [GGG-3] Gemelo Digital (GD) definido junto a la replica bidireccional
+En este contexto, la literatura de movilidad urbana clasifica las
+plataformas de réplica digital en tres niveles de integración con el sistema
+físico~\cite{kritzinger2018digital}: el \textit{modelo digital}~(MD), sin
+intercambio de datos; la \textit{Sombra Digital}~(SD), con sincronización
+unidireccional del mundo físico hacia el virtual; y la réplica
+bidireccional completa, conocida como \textit{Gemelo Digital}~(GD), con un
+lazo de actuación sobre la infraestructura~\cite{rasheed2020digital}. El
+presente trabajo se enmarca explícitamente en el nivel SD: replica el estado
+del tráfico de Cuenca en tiempo real a partir de múltiples fuentes
+heterogéneas, sin intervenir sobre la señalización física.
+
+Aunque la literatura reporta el potencial de estas plataformas de réplica
+digital para la gestión de la movilidad
+urbana~\cite{Dembski2020DT, Fuller2020DT},
+los trabajos reportados asumen una cobertura sensorial densa que rara vez
+está disponible, como es el caso de la ciudad de Cuenca. En este sentido,
+una plataforma de este tipo para la ciudad y en particular su adopción para
+gestionar la red semafórica enfrenta desafíos significativos: red de
+sensores limitada (casco urbano y principales arterias de la ciudad).
+
+Este trabajo aborda precisamente esa brecha: se propone una \textbf{Sombra
+Digital basada en fusión de datos heterogéneos} para caracterizar el nivel
+de congestión vehicular de Cuenca y diagnosticar la operación de su control
+semafórico, sin requerir infraestructura sensorial adicional. La premisa
+central es que, en ausencia de una red densa de detectores, la fidelidad de
+la sombra digital no puede descansar en una única fuente de datos: debe
+construirse mediante la fusión estadística de múltiples fuentes imperfectas
+que se complementan y validan mutuamente. La sincronización físico-virtual
+que define a una SD deja así de ser una mera transmisión de mediciones y se
+convierte en un proceso de estimación bajo incertidumbre.
+
+% [AST-17] La red vial abierta (OSM) reemplaza a los servicios externos comerciales
+% [GGG-4] DGM expandido en su primer uso
+\begin{enumerate}
+    \item[(i)] \textbf{Red vial abierta (OpenStreetMap):} la topología, la
+    geometría y las capacidades de los tramos viales se obtienen de
+    OpenStreetMap~\cite{osm2023} (licencia ODbL, compatible con uso
+    académico), se importan a SUMO y sirven para georreferenciar los nodos de
+    la red. Esta fuente sustituye a los servicios externos comerciales (capa de
+    tráfico de Google Maps y Waze), cuyos Términos de Servicio no permiten
+    derivar datos de esa capa y cuyo acceso a datos de congestión requiere un
+    convenio previo; con ello se elimina el riesgo asociado. Aporta la
+    estructura macroscópica de la red.
+
+    \item[(ii)] \textbf{Datos históricos y planes semafóricos:} se procesan
+    los registros históricos y los planes semafóricos provistos por la
+    Dirección de Gestión de Movilidad~(DGM) y la EMOV-EP, sobre los cuales se
+    aplica un filtrado de anomalías y una segmentación espacio-temporal. Esta
+    fuente aporta el contexto estacional y los patrones recurrentes de la
+    demanda.
+
+    \item[(iii)] \textbf{Detectores (cámaras de videovigilancia):} se
+    realiza la inferencia y detección del flujo vehicular sobre el video en
+    tiempo real; los conteos resultantes se depuran, se agregan
+    temporalmente y se georreferencian. Esta fuente aporta la observación
+    microscópica directa en las intersecciones instrumentadas.
+\end{enumerate}
+
+El núcleo de la SD es el Modelo de Fusión de Datos (ver
+Fig.~\ref{fig:dt_arq_vigi}, cuya fila superior corresponde a OpenStreetMap, la
+central a los históricos municipales de la DGM y la inferior a las cámaras),
+que integra las salidas ponderadas de los tres \textit{pipelines} en un ciclo continuo de predicción y actualización: los
+patrones históricos definen la distribución a priori del estado del tráfico,
+mientras que las lecturas en tiempo real del módulo de videovigilancia
+actúan como evidencia para corregir dicha estimación. Cada
+observación recibe un peso estadístico proporcional a la precisión
+característica de su fuente, lo que mitiga el efecto del ruido antes de la
+integración. De esta arquitectura se deriva la propiedad distintiva de la SD
+propuesta: su \textit{degradación controlada}. Ante la falla o ausencia de
+una fuente ---por ejemplo, la videovigilancia---, el modelo no colapsa, sino
+que redistribuye automáticamente el peso hacia las fuentes restantes,
+incrementando la varianza de la estimación de forma proporcional a la
+pérdida de información. La sombra digital mantiene así una representación
+ininterrumpida y coherente del estado del tráfico, adaptándose dinámicamente
+a la disponibilidad real de la infraestructura de medición ---propiedad
+esencial en ciudades donde dicha disponibilidad es, por definición, parcial.
+
+Conforme a la taxonomía anterior, el flujo de datos de la plataforma es
+estrictamente unidireccional (del mundo real al virtual): el sistema puede
+diagnosticar, evaluar y visualizar las ineficiencias de los sistemas de CSA
+actuales como SCATS, pero no interviene directamente sobre la infraestructura
+física ---de ahí su denominación de Sombra Digital.
+Esta delimitación, lejos de ser una debilidad, constituye el camino de
+adopción natural: las tendencias emergentes apuntan hacia plataformas
+activas con lazo bidireccional que integran simuladores de tráfico
+microscópico ---como Eclipse SUMO--- con modelos predictivos de demanda y
+capas de optimización de
+control~\cite{lopez2018sumo, quito2025gemelos}, actuando como
+entorno de entrenamiento de algoritmos de control adaptativo, herramienta de
+diagnóstico de saturaciones emergentes y simulador de escenarios atípicos.
+La SD aquí propuesta sienta las bases de esa evolución: una vez validada la
+fidelidad de la réplica sostenida por fusión de datos, cerrar el lazo de
+control es una extensión natural de la arquitectura, y no un rediseño de la
+misma.
+
+% Figura 1: Arquitectura SD simplificada
+\begin{figure}[htbp]
+    \centering
+    \small\sffamily
+    \begin{tikzpicture}[
+        node distance = 2cm, auto,
+        block/.style={rectangle, draw, fill=blue!5, text width=7.5em,
+                      text centered, rounded corners, minimum height=3em,
+                      font=\small, draw=blue!60, thick},
+        cloud/.style={ellipse, draw, fill=green!5, text width=7em,
+                      text centered, minimum height=2.4em,
+                      font=\footnotesize, draw=green!60, thick},
+        physical/.style={rectangle, draw, fill=orange!10, text width=7.5em,
+                         text centered, minimum height=3em,
+                         font=\small, draw=orange!70, thick}
+    ]
+        \node [physical] (real2) {Mundo Real \\ (Tráfico Vial)};
+
+        \node [cloud, right of=real2, node distance=4.6cm]
+              (cam2) {Cámaras (En Vivo)};
+        \node [cloud, above of=cam2, node distance=1.3cm,
+               fill=purple!5, draw=purple!50]
+              (dgm2) {Histórico DGM};
+        \node [cloud, below of=cam2, node distance=1.3cm,
+               fill=yellow!10, draw=yellow!50]
+              (goog2) {OSM + EMOV-EP};
+
+        \node [block, right of=cam2, node distance=4.6cm,
+               fill=violet!10, draw=violet!80]
+              (sim2) {\textbf{SynchroCity} \\ (Monitoreo Pasivo)};
+
+        \path [draw, -{Stealth}, thick] (real2.east) -- (cam2.west);
+        \path [draw, -{Stealth}, thick] (cam2.east)  -- (sim2.west);
+        \path [draw, -{Stealth}, thick] (dgm2.east)  -| (sim2.north);
+        \path [draw, -{Stealth}, thick] (goog2.east) -| (sim2.south);
+    \end{tikzpicture}
+    \caption{Arquitectura de Sombra Digital con flujo unidireccional de
+             datos multifuente hacia SynchroCity (monitoreo pasivo). A diferencia del
+             Gemelo Digital (GD), no existe lazo de actuación sobre el
+             semáforo real.}
+    \label{fig:caso2_sombra_digital_reducido}
+\end{figure}
+
+% Figura 2: Arquitectura de fusión detallada
+\begin{figure}[htbp]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  src/.style={rectangle, rounded corners=3pt,
+              draw=orange!70!black, fill=yellow!35,
+              text width=1.85cm, align=center,
+              minimum height=1.0cm, font=\tiny\bfseries},
+  prc/.style={rectangle, rounded corners=3pt,
+              draw=green!55!black, fill=green!13,
+              text width=1.85cm, align=center,
+              minimum height=1.0cm, font=\tiny},
+  ref/.style={rectangle, rounded corners=3pt,
+              draw=orange!60!black, fill=orange!18,
+              text width=1.85cm, align=center,
+              minimum height=1.0cm, font=\tiny\bfseries},
+  fus/.style={rectangle, rounded corners=4pt,
+              draw=orange!70!black, fill=yellow!35,
+              text width=1.5cm, align=center,
+              minimum height=5.0cm, font=\tiny\bfseries},
+  trc/.style={rectangle, rounded corners=3pt,
+              draw=colorHomo!75!black, fill=colorHomo!15,
+              text width=1.85cm, align=center,
+              minimum height=1.0cm, font=\tiny},
+  arr/.style={-Stealth, semithick},
+  lin/.style={semithick},
+]
+
+%% ----- FILA 1: OpenStreetMap (red vial abierta) [AST-17] -----
+\node[src] (gm)  at ( 0.00, 3.5) {OpenStreetMap\\(ODbL)};
+\node[prc] (gm1) at ( 2.85, 3.5) {Descarga y\\filtrado de\\la red vial};
+\node[prc] (gm2) at ( 5.70, 3.5) {Construcción\\del grafo\\$G=(V,E)$};
+\node[prc] (gm3) at ( 8.55, 3.5) {Geometría y\\capacidad de\\tramos};
+\node[prc] (gm4) at (11.40, 3.5) {Georref. y\\proyección\\en OSM};
+\node[prc] (gm5) at (14.25, 3.5) {Estructura\\a priori\\del grafo};
+
+\foreach \s/\t in {gm/gm1,gm1/gm2,gm2/gm3,gm3/gm4,gm4/gm5}
+  \draw[arr] (\s) -- (\t);
+
+%% ----- FILA 2: GAD Municipal -----
+\node[src] (gad)  at ( 0.00, 1.5) {GAD Municipal /\\Entidad de\\Tránsito};
+\node[prc] (gad1) at ( 2.85, 1.5) {Registros\\históricos y\\planes semaf.};
+\node[prc] (gad2) at ( 5.70, 1.5) {Preproces.\\y filtrado\\anomalías};
+\node[prc] (gad3) at ( 8.55, 1.5) {Clustering\\y segm.\\espaciotemporal};
+\node[prc] (gad4) at (11.40, 1.5) {Georref. y\\proyección\\en OSM};
+\node[prc] (gad5) at (14.25, 1.5) {Cuantif.\\incertidumbre\\y ponderación};
+
+\foreach \s/\t in {gad/gad1,gad1/gad2,gad2/gad3,gad3/gad4,gad4/gad5}
+  \draw[arr] (\s) -- (\t);
+
+%% ----- FILA 3: Cámara + módulo de inferencia -----
+\node[src] (cam)   at ( 0.00, -0.5) {Cámara de\\videovigilancia};
+\node[ref] (infer) at ( 2.85, -0.5) {Detectores en tiempo real};
+\node[prc] (sv5)   at ( 5.70, -0.5) {Limpieza\\ruido y det.\\anomalías};
+\node[prc] (sv6)   at ( 8.55, -0.5) {Agregación\\temporal};
+\node[trc] (sv7)   at (11.40, -0.5) {Conversión\\SUMO$\to$WGS-84\\(TraCI)};
+\node[prc] (sv8)   at (14.25, -0.5) {Cuantif.\\incertidumbre\\y ponderación};
+
+\foreach \s/\t in {cam/infer,infer/sv5,sv5/sv6,sv6/sv7,sv7/sv8}
+  \draw[arr] (\s) -- (\t);
+
+%% ----- NODO DE FUSIÓN -----
+\node[fus] (fus) at (17.0, 1.5)
+  {Modelo\\de Fusión\\de Datos\\(Inf.\\Bayesiana)};
+
+\coordinate (jT) at (15.6, 3.5);
+\coordinate (jM) at (15.6, 1.5);
+\coordinate (jB) at (15.6, -0.5);
+
+\draw[lin] (gm5.east)  -- (jT);
+\draw[lin] (gad5.east) -- (jM);
+\draw[lin] (sv8.east)  -- (jB);
+\draw[lin] (jT) -- (jB);
+\draw[arr] (jM) -- (fus.west);
+\end{tikzpicture}%
+}
+% [GGG-7] leyenda simplificada: solo el tipo de elemento de cada bloque
+\caption{Arquitectura de fusión de datos de la Sombra Digital con el módulo
+         de inferencia de flujo vehicular integrado. En naranja se indican
+         las fuentes; en verde, el procesamiento; y a la derecha, el modelo
+         de fusión bayesiana.}
+\label{fig:dt_arq_vigi}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Trabajos Previos
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Trabajos Previos}
+
+% [GGG-8,9,10,11,12] redaccion del modo de comunicacion; real-time y hardware on the loop en cursiva
+% [AST-12] Ref. Quito et al. 2025 caracterizada como informe tecnico institucional
+El trabajo previo del grupo de investigación~\cite{quito2025gemelos}\footnote{Presentación
+técnica del grupo DEET, Universidad de Cuenca, con coautoría del director del
+presente proyecto, Ph.D.\ P.\ Barbecho-Bautista; documento institucional no
+publicado en un \emph{venue} indexado.}
+construyó un prototipo de réplica digital bidireccional para una
+intersección semaforizada, integrando un controlador comercial semafórico
+con comunicación bidireccional en tiempo real (\textit{real-time}) o en tiempo
+de simulación (\textit{hardware on the loop}). En el primer caso, el prototipo
+incorpora los datos sintéticos de movilidad al módulo de optimización en
+tiempo real para actualizar instantáneamente los ciclos semafóricos y
+controlar el tráfico de forma proactiva. En el segundo caso, el sistema está
+desconectado del mundo real permitiendo experimentar con estrategias de
+control sin riesgo y a bajo costo. Aquí, los ingenieros de transporte pueden
+configurar ``casos de estudio'' (escenarios como accidentes, construcciones
+o eventos especiales) y evaluar el impacto de las estrategias de control sin
+afectar la operación actual.
+
+Si bien ese prototipo demostró la viabilidad del concepto, su alcance quedó
+circunscrito a tres aspectos que el presente proyecto supera de forma
+directa: el uso exclusivo de tráfico sintético generado por SUMO (\textit{Simulation of Urban MObility}) (sin
+retroalimentación de datos reales), la restricción a una única intersección
+que impide el control adaptativo distribuido, y la dependencia de detectores
+de lazos inductivos simulados, tecnología ausente en la infraestructura vial
+de Cuenca, donde predomina la red de videovigilancia municipal. El presente
+proyecto extiende esa arquitectura previa abordando las tres limitaciones de
+forma simultánea:
+
+% [AST-14] estratificacion: 2 intersecciones con camara / grafo de 5 nodos / red SUMO
+% [GGG-13] STGCN y DCRNN expandidos; [GGG-15] ETL expandido; [AST-17] OSM
+\begin{enumerate}
+    \item \textbf{Red de múltiples intersecciones:} la arquitectura se
+    extiende de una sola intersección a un grafo de \textbf{5~nodos}
+    (2~intersecciones críticas de Cuenca con cámara propia y 3~nodos
+    estimados), sobre la red de la ciudad reconstruida en SUMO. Un módulo de
+    estimación espacio-temporal basado en STGCN (\textit{Spatio-Temporal Graph
+    Convolutional Network}) y DCRNN (\textit{Diffusion Convolutional Recurrent
+    Neural Network}) explota la correlación entre nodos vecinos para extender
+    la estimación a las intersecciones sin cámara.
+
+    \item \textbf{Fuentes de datos heterogéneas:} se integran
+    simultáneamente conteos por visión por computadora y registros históricos
+    de EMOV-EP / GAD~Cuenca, sobre la red vial abierta de
+    OpenStreetMap~\cite{osm2023}, mediante un \textit{pipeline} ETL
+    (\textit{Extract, Transform, Load}) que homogeneiza los flujos a
+    granularidades de 1~min y 5~min, mejorando la cobertura espacial y
+    temporal de la sombra digital en las intersecciones sin cámara.
+
+    \item \textbf{Detectores reales compatibles con cualquier cámara:} se
+    sustituyen los \textit{loops} inductivos simulados por un
+    \textit{pipeline} de visión por computadora (YOLOv8 + ByteTrack) con
+    proyección homográfica imagen--mundo, ejecutado en \textit{hardware} de
+    borde (NVIDIA~Jetson~Orin~Nano), compatible con cualquier cámara IP
+    estándar y validado con el \textit{dataset} \textit{Cuenca-ITS} construido
+    en este proyecto.
+\end{enumerate}
+
+En síntesis, las tres limitaciones identificadas en el trabajo previo
+---movilidad sintética, visión restringida a una intersección y uso de
+detectores inductivos simulados--- son abordadas de manera integral en el
+presente proyecto. Esta evolución queda ilustrada en las
+Figuras~\ref{fig:arq_base} y~\ref{fig:arq_propuesta}.
+
+La Fig.~\ref{fig:arq_base} muestra el prototipo base: un bucle cerrado entre
+el simulador SUMO (tráfico \emph{sintético}), detectores inductivos
+\emph{simulados} y un controlador de ciclo fijo para una \emph{única}
+intersección, sin retroalimentación desde el mundo físico real. Su principal
+limitación es la imposibilidad de validar el control sobre condiciones reales
+de demanda o tipologías vehiculares locales.
+
+La Fig.~\ref{fig:arq_propuesta} ilustra la arquitectura propuesta: cámaras IP
+reales con \textit{pipeline} YOLOv8+ByteTrack en borde aportan datos
+microscópicos reales de 2~intersecciones; la red vial abierta (OpenStreetMap)
+y los registros históricos (EMOV-EP) completan la cobertura; los flujos se
+integran mediante fusión bayesiana en SynchroCity, que replica la operación de
+un grafo de \emph{cinco nodos} (2~observados y 3~estimados) y ofrece un
+entorno de evaluación de algoritmos CSA sobre datos reales. A diferencia del
+prototipo base, el flujo de datos es estrictamente unidireccional (mundo real
+hacia la SD), eliminando el riesgo de intervención sobre la infraestructura
+física. El lazo trazado gris hacia el semáforo real señala la evolución futura
+hacia un Gemelo Digital (GD) completo con control activo, fuera del alcance
+del presente proyecto.
+
+% --- Figura: Proyecto base ---
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, draw, rounded corners=4pt,
+              minimum width=2.8cm, minimum height=1.1cm,
+              align=center, font=\small, inner sep=5pt},
+  arr/.style={-{Stealth}, thick},
+  darr/.style={-{Stealth}, thick, dashed}
+]
+  \node[box, fill=cyan!20]   (sim)   {SUMO\\(tráfico sintético)};
+  \node[box, fill=blue!15,   right=1.3cm of sim]  (loops) {Detectores\\inductivos (sim.)};
+  \node[box, fill=orange!20, right=1.3cm of loops](ctrl)  {Control Semafórico\\Adaptativo};
+  \node[box, fill=red!15,    right=1.3cm of ctrl] (sem)   {Semáforo\\(1 intersección)};
+
+  \draw[arr]  (sim)   -- (loops);
+  \draw[arr]  (loops) -- (ctrl);
+  \draw[arr]  (ctrl)  -- (sem);
+  \draw[darr, bend right=30] (sem) to
+        node[below, font=\footnotesize]{estado simulado} (sim);
+\end{tikzpicture}
+\caption{Arquitectura del proyecto base~\cite{quito2025gemelos}: prototipo
+         de réplica digital de intersección única con tráfico sintético,
+         detectores inductivos simulados y control de ciclo fijo.}
+\label{fig:arq_base}
+\end{figure}
+
+% --- Figura: Presente proyecto (Sombra Digital) ---
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={rectangle, draw, rounded corners=4pt,
+              minimum width=2.5cm, minimum height=1.1cm,
+              align=center, font=\small, inner sep=5pt},
+  arr/.style={-{Stealth}, thick},
+  darr/.style={-{Stealth}, thick, dashed, gray}
+]
+  \node[box, fill=cyan!25]   (cam)   {Cámaras IP\\(Jetson Orin)};
+  \node[box, fill=cyan!20,   right=1.0cm of cam]  (yolo)  {YOLOv8 +\\ByteTrack};
+  \node[box, fill=yellow!20, below=0.8cm of cam]  (apis)  {OpenStreetMap\\(red vial)};
+  \node[box, fill=purple!15, right=1.0cm of yolo] (fusion){Fusión\\Bayesiana};
+  \node[box, fill=orange!25, right=1.0cm of fusion](sumo) {SynchroCity\\(5 nodos)};
+  \node[box, fill=yellow!15, below=0.8cm of sumo] (hist)  {Históricos\\EMOV-EP};
+  \node[box, fill=green!20,  right=1.0cm of sumo] (ctrl)  {Evaluación\\CSA};
+  \node[box, fill=gray!15,   below=0.8cm of ctrl, dashed, draw=gray]
+                             (sem)   {Semáforo real\\(futuro GD)};
+
+  \draw[arr] (cam)    -- (yolo);
+  \draw[arr] (yolo)   -- (fusion);
+  \draw[arr] (apis)   -| ([xshift=-5pt]fusion.south);
+  \draw[arr] (hist.south) -- +(0,-0.3) -| ([xshift=5pt]fusion.south);
+  \draw[arr] (fusion) -- (sumo);
+  \draw[arr] (sumo)   -- (ctrl);
+  \draw[darr] (ctrl)  -- (sem)
+        node[right, midway, font=\footnotesize, gray, align=center]{extensión\\futura};
+\end{tikzpicture}%
+}
+% [GGG-17] leyenda reducida
+\caption{Arquitectura propuesta de SynchroCity: detección por visión, fusión
+         bayesiana multifuente y evaluación comparativa de algoritmos CSA
+         sobre red de 5 nodos.}
+\label{fig:arq_propuesta}
+\end{figure}
+
+
+\subsection{Vacío de investigación}
+
+% [AST-11] PRISMA simplificado -> PRISMA 2020
+La revisión sistemática de literatura (protocolo PRISMA~2020) sobre
+IEEE~Xplore, Scopus, ACM~DL y Web~of~Science identifica tres ejes temáticos
+relevantes: visión por computadora aplicada al control vehicular, fusión de
+datos heterogéneos para estimación de flujo y control semafórico adaptativo
+basado en simulación.
+
+% [GGG-37] ITS expandido en el titulo de la subseccion
+\subsubsection{Control vehicular y visión por computadora en ITS (Sistemas Inteligentes de Transporte, SIT)}
+
+% [GGG-20,21] YOLO y RF-DETR explicados; [AST-12] citas anacronicas (YOLOv3) reemplazadas
+YOLO (\textit{You Only Look Once}) es una familia de detectores de objetos de
+una sola etapa que procesan la imagen completa en un único paso de inferencia,
+logrando alta velocidad sin sacrificar precisión. Variantes modernas como
+YOLO-NAS~\cite{yolonas2023deci} y RF-DETR (\textit{Roboflow Detection
+Transformer})~\cite{robinson2025rfdetr} ---este último basado en arquitectura
+\textit{transformer}--- alcanzan latencias inferiores a 30~ms en
+\textit{hardware} de borde con GPU, lo que los hace viables para aplicaciones
+de conteo y clasificación en tiempo real. El rastreador
+ByteTrack~\cite{zhang2022bytetrack} ---sucesor de esquemas con métrica de
+apariencia como DeepSORT~\cite{wojke2017deepsort}--- mantiene la identidad de
+los objetos ante oclusiones parciales mediante un mecanismo de doble
+asociación que separa las detecciones de alta y baja confianza. No obstante,
+la mayoría de los trabajos reportan resultados sobre \textit{datasets} de
+países desarrollados; los conjuntos de datos de ciudades latinoamericanas
+---con mezcla de tipologías vehiculares (automóviles, motocicletas,
+triciclos, buses)--- son escasos o inexistentes.
+
+\subsubsection{Fusión de datos heterogéneos en redes urbanas}
+
+% [GGG-14] APIs expandido; [GGG-13,19] LSTM, GRU, STGCN y DCRNN expandidos;
+% [GGG-22] "de una" eliminado
+La fusión de datos de tráfico combina habitualmente fuentes de distinta
+granularidad: \textit{APIs} [del inglés \textit{Application Programming
+Interface}] comerciales (Google~Traffic, TomTom~Flow) que ofrecen cobertura
+amplia a nivel de segmento de calle con resolución temporal de
+segundos~\cite{mishra2018google, garciaramirez2020google}, y registros
+históricos municipales (hojas de aforo, contadores de bucle) con mayor
+precisión pero disponibilidad discontinua. Los modelos espacio-temporales más
+representativos ---LSTM (\textit{Long Short-Term Memory}), GRU
+(\textit{Gated Recurrent Unit}), STGCN (\textit{Spatio-Temporal Graph
+Convolutional Network}) y DCRNN (\textit{Diffusion Convolutional Recurrent
+Neural Network})--- han demostrado mejorar la precisión de la predicción de
+flujo respecto a modelos puramente temporales~\cite{yu2018stgcn,
+li2018dcrnn}. Sin embargo, pocos trabajos integran simultáneamente las tres
+fuentes (visión, APIs, histórico) y, entre los trabajos verificados hasta
+ahora (Tabla~\ref{tab:comparacion_lit}), ninguno valida el
+\textit{pipeline} de fusión sobre una red real en ciudades intermedias
+suramericanas; la revisión sistemática del OE1 (Anexo~1) respalda esta brecha:
+entre sus 53 estudios incluidos no se identificó fusión bayesiana de fuentes
+heterogéneas aplicada al control semafórico.
+
+\subsubsection{Control semafórico adaptativo basado en simulación}
+
+Las estrategias CSA van desde Webster~dinámico~\cite{webster1958traffic} hasta controladores de
+aprendizaje por refuerzo (PPO, DQN) que aprenden la política óptima por
+interacción con el
+simulador~\cite{liang2019drl, perezperalta2025ai, noaeen2022rl}. En Cuenca, el
+grupo de investigación ha evaluado en simulación control por refuerzo
+\cite{perezperalta2025ai} y control difuso con \textit{gap-out}
+\cite{perezvargas2025gapfuzzy}, este último sobre una red de la ciudad de
+114~km$^2$ con 361~semáforos, con reducciones de la espera de 60\,\% a 75\,\%
+frente al tiempo fijo. El co-simulador SUMO (\textit{Simulation of Urban
+MObility})/TraCI es el entorno de referencia~\cite{lopez2018sumo}. La
+transferencia sim-to-real continúa siendo un desafío abierto.
+
+% [COR-1.3] Aclaración sobre ausencia de SCATS como baseline
+\noindent\textbf{Nota sobre línea base SCATS:} si bien Cuenca opera
+actualmente el sistema SCATS, sus datos internos de control no están
+disponibles públicamente para la comunidad académica ni para su replicación
+en SUMO. Por ello, se adopta Webster~dinámico adaptativo como \emph{proxy}
+del control clásico, siguiendo la práctica estándar en la literatura cuando
+los datos de sistemas propietarios son inaccesibles.
+
+La pregunta de investigación se sintetiza en:
+% [GGG-25] "sustentada en fusion bayesiana de datos heterogeneos" (sin "la")
+\textit{¿En qué medida una sombra digital sustentada en fusión bayesiana de
+datos heterogéneos puede caracterizar con fidelidad el estado de la red vial
+de Cuenca y constituirse en entorno de evaluación de algoritmos de control
+semafórico adaptativo, reduciendo el retraso vehicular y la huella de
+carbono respecto al control de tiempo fijo?} El presente proyecto aborda esta
+pregunta implementando la plataforma SynchroCity sobre un grafo de cinco nodos
+de la ciudad de Cuenca (2~intersecciones instrumentadas y 3~nodos estimados),
+integrando un módulo de fusión de datos espacio-temporal y evaluando
+controladores adaptativos validados por co-simulación.
+
+
+% [ACT-2026-09] Tabla comparativa reconstruida solo con trabajos cuya existencia se verificó
+%   (DOI comprobado en Crossref o documento revisado). Sustituye las filas anteriores
+%   (Kim, Basile-Guillén, Vargas/Pereira de la versión previa, Zheng, García, Lv), cuyas
+%   referencias no pudieron verificarse.
+La Tabla~\ref{tab:comparacion_lit} sintetiza trabajos representativos cuya
+existencia y datos bibliográficos fueron verificados (DOI comprobado o
+documento revisado). Es una selección ilustrativa: la comparación exhaustiva es
+el producto del OE1. Entre los trabajos incluidos, ninguno combina
+simultáneamente visión por computadora, fuentes externas de datos y registros
+históricos municipales en la red de una ciudad latinoamericana.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Comparación entre trabajos representativos verificados y la propuesta
+SynchroCity (Sí\,=\,aplica, No\,=\,no aplica, n.e.\,=\,no especificado en el
+trabajo). «Multi-inters.»: evaluación sobre más de una intersección;
+«Hist. munic.»: uso de registros históricos de una entidad de tránsito
+municipal. $^{\dagger}$En SynchroCity la fuente externa es OpenStreetMap (datos
+abiertos), pues se descartó la capa de tráfico comercial por sus Términos de
+Servicio.}
+\label{tab:comparacion_lit}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{6.4cm} c c c c c}
+\toprule
+\textbf{Trabajo} & \textbf{Visión PC} & \textbf{APIs ext.}
+                 & \textbf{Hist. munic.} & \textbf{Multi-inters.}
+                 & \textbf{Ciudad latinoam.} \\
+\midrule
+Pérez~Peralta et al.~\cite{perezperalta2025ai} (DQN, intersección real de Cuenca)
+  & No & No & No & No & Sí \\
+Pérez~Vargas et al.~\cite{perezvargas2025gapfuzzy} (CSA difuso, red de Cuenca)
+  & No & No & No & Sí & Sí \\
+Bazán~Guillén et al.~\cite{bazan2025rutge} (generador de tráfico, DRL)
+  & No & No & Sí & Sí & No \\
+Mishra et al.~\cite{mishra2018google} (APIs de Google Maps)
+  & No & Sí & No & n.e. & n.e. \\
+García-Ramírez~\cite{garciaramirez2020google} (Google Traffic, Ecuador)
+  & No & Sí & n.e. & n.e. & Sí \\
+Pradhananga et al.~\cite{pradhananga2025ditat} (gemelo digital + video)
+  & Sí & No & n.e. & Sí & No \\
+Yu et al.~\cite{yu2018stgcn} (STGCN, pronóstico)
+  & No & No & Sí & Sí & No \\
+\midrule
+\textbf{SynchroCity (propuesta)}
+  & \textbf{Sí} & \textbf{Sí}$^{\dagger}$ & \textbf{Sí}
+  & \textbf{Sí} & \textbf{Sí} \\
+\bottomrule
+\end{tabular}}%
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Objetivos
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Objetivos}
+
+\subsection{Objetivo General}
+
+% [GGG-24] "Desarrollar" en lugar de "Diseñar e implementar"
+Desarrollar \textbf{SynchroCity}, una sombra digital de tráfico urbano para
+la ciudad de Cuenca, sustentada en fusión bayesiana de datos heterogéneos
+(visión por computadora, datos abiertos de red vial y registros históricos
+municipales), que caracterice la congestión vehicular en intersecciones
+críticas y sirva como entorno de evaluación comparativa de algoritmos de
+control semafórico adaptativo.
+
+\subsection{Objetivos Específicos}
+
+\begin{itemize}
+    % [AST-11] PRISMA 2020; [GGG-26] OE1 se conserva (ver nota al final de la lista)
+    \item \textbf{OE1.} Realizar la revisión sistemática del estado del arte
+    sobre sombras digitales aplicadas al tráfico urbano, visión por
+    computadora para detección vehicular, fusión de datos heterogéneos en
+    ITS y control semafórico adaptativo, aplicando el protocolo
+    \textbf{PRISMA~2020} sobre las bases de datos académicas: IEEE~Xplore,
+    Scopus, ACM~DL y Web~of~Science.
+
+    % [GGG-27,29] "Desarrollar" (se elimino la frase redundante); [AST-1,14] 2 intersecciones
+    \item \textbf{OE2.} Desarrollar un módulo de visión por computadora para
+    detección, clasificación y conteo de vehículos en \textbf{2~intersecciones
+    críticas de Cuenca instrumentadas con cámara propia}, construyendo el
+    \textit{dataset} \textit{Cuenca-ITS} ($\geq$\,3\,000~fotogramas anotados) y
+    alcanzando un error de conteo CPE~$\leq$\,5\,\% en hora pico.
+
+    % [GGG-28,30] "Desarrollar"; umbral MAPE fuera del enunciado (queda en los criterios de exito)
+    % [AST-2] grafo hibrido de 5 nodos; validacion leave-one-out
+    \item \textbf{OE3.} Desarrollar el modelo de fusión bayesiana y estimación
+    espacio-temporal sobre un \textbf{grafo híbrido de 5~nodos} (2~nodos
+    directamente observados y 3~nodos estimados con regresión sobre los
+    históricos de EMOV-EP), validado mediante \textit{leave-one-out} en los
+    nodos de observación directa.
+
+    \item \textbf{OE4.} Desarrollar el co-simulador SUMO/TraCI de la red de
+    Cuenca a partir de OpenStreetMap~\cite{osm2023}, calibrado con los
+    conteos reales de la sombra digital~(SD) e incorporando el proceso de
+    decisión de Markov (MDP) del agente de aprendizaje por refuerzo con
+    restricciones de seguridad.
+
+    % [AST-15] OE de evaluacion de los algoritmos CSA (restituido)
+    \item \textbf{OE5.} Evaluar y comparar el desempeño de tres esquemas de
+    control ---tiempo fijo (línea base), Webster~dinámico y agente de
+    aprendizaje por refuerzo (PPO/DQN)--- sobre la sombra digital, en métricas
+    de retraso medio (s/veh), longitud de cola (m) y emisiones de
+    CO$_2$ (g/km), verificando la hipótesis mediante prueba de Wilcoxon
+    pareada ($\alpha = 0{,}05$), e incluyendo un estudio de ablación que
+    cuantifique la robustez del sistema ante la ausencia de cada fuente de
+    datos.
+
+    % [GGG-31] OE6: "Publicar y transferir" (antes "Difundir")
+    \item \textbf{OE6.} Publicar y transferir los resultados mediante al menos
+    un artículo en revista Q1/Q2 y una ponencia en conferencia internacional
+    (VEHITS~2027 / IEEE~ITSC~2027), depositando el código fuente, los modelos
+    y el \textit{dataset} \textit{Cuenca-ITS} en un repositorio público
+    reproducible, y socializando los hallazgos con EMOV-EP y el GAD~Cuenca.
+\end{itemize}
+
+% [GGG-26] nota aclaratoria sobre la conservacion del OE1
+\noindent\textit{Nota sobre el OE1.} Aunque en los trabajos de investigación
+la revisión de la literatura suele quedar implícita, se conserva como objetivo
+específico explícito porque el protocolo PRISMA~2020 produce entregables
+tangibles (la matriz de revisión comparativa y el diagrama de flujo) y su
+ejecución formal es exigida por el reglamento de la MCIE.
+% (confirmar la referencia al reglamento antes de entregar; proviene del informe GGG, punto 26)
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Materiales y Métodos
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Materiales y Métodos}
+
+La metodología se organiza en seis fases articuladas con los objetivos
+específicos.
+
+% [AST-11] Kitchenham y Charters (proceso) + PRISMA 2020 (reporte, diagrama de 3 bloques)
+\subsection{Fase 1 — Revisión del estado del arte (OE1)}
+
+Se aplicará el protocolo \textbf{PRISMA~2020}~\cite{page2021prisma} sobre las
+bases IEEE~Xplore, Scopus, ACM~DL y Web~of~Science, con cadenas de búsqueda
+que combinan los descriptores: \textit{digital shadow}, \textit{digital twin},
+\textit{traffic signal control}, \textit{computer vision}, \textit{data
+fusion}, \textit{ITS}, \textit{adaptive signal control}, \textit{Bayesian
+fusion}, \textit{reinforcement learning}, \textit{SUMO}. El proceso de revisión
+sigue las guías de Kitchenham y Charters~\cite{kitchenham2007guidelines} para
+revisiones sistemáticas en ingeniería (protocolo, criterios de inclusión y
+exclusión, lista de verificación de calidad y extracción estructurada de
+datos), y su reporte se ajusta a la declaración
+PRISMA~2020~\cite{page2021statement}, con un diagrama de flujo de tres
+bloques: identificación, cribado e inclusión (Fig.~\ref{fig:prisma}). El flujo
+de selección seguirá las etapas del diagrama PRISMA~2020 (identificación,
+cribado e inclusión; la elegibilidad de texto completo se evalúa dentro del
+cribado), documentando la razón de cada artículo descartado en la fase de
+texto completo. Los criterios de inclusión considerarán: tipo de
+sensor, técnicas de fusión empleadas, métricas reportadas y viabilidad de
+replicación. Los productos de esta fase son una matriz de revisión
+comparativa, el diagrama de flujo PRISMA~2020 y la sección de antecedentes del
+artículo científico. La búsqueda se ejecutó el 27 de octubre de 2026 en
+IEEE~Xplore, Scopus y ACM~DL; Web~of~Science no pudo consultarse por falta de
+acceso a su \textit{Core Collection}, desvío del protocolo que se declara como
+limitación. Los resultados se presentan en el Anexo~1.
+
+% [AST-1,14] 2 intersecciones con camara propia
+\subsection{Fase 2 — Visión por computadora para conteo vehicular (OE2)}
+
+\subsubsection{Adquisición de datos}
+
+Se trabajará con \textbf{2~intersecciones críticas de Cuenca} instrumentadas
+con cámara propia (e.g., Av.~de las Américas + Ordóñez~Lasso, Huayna~Cápac +
+Gran~Colombia), seleccionadas en coordinación con EMOV-EP. Adicionalmente, si
+EMOV-EP facilita acceso a una cámara municipal existente en un tercer punto,
+se instrumentará como tercer nodo de observación directa. La fuente de video
+combinará cámaras IP propias (resolución mínima 1080p, 25~fps) y grabaciones
+obtenidas vía convenio institucional con las cámaras municipales.
+
+% [GGG-40] MQTT y Kafka descritos
+El flujo de datos desde las cámaras hacia el sistema de procesamiento se
+gestionará mediante MQTT (\textit{Message Queuing Telemetry Transport},
+protocolo de mensajería liviano para IoT) o Apache Kafka (plataforma de
+transmisión de datos distribuida de alta capacidad), según el volumen y la
+latencia requeridos en cada intersección. Con estas imágenes se construirá el
+\textit{dataset} \textit{Cuenca-ITS} mediante anotación semi-automática con
+RoboFlow, VGGAnnotator y SAM, etiquetando al menos las clases: automóvil,
+camioneta, bus, motocicleta y triciclo.
+
+\subsubsection{Preprocesamiento (procesamiento de señales e imágenes)}
+
+% [GGG-32] cv2.findHomography reemplazado por lenguaje descriptivo
+El preprocesamiento incluirá: normalización de iluminación (CLAHE,
+corrección gamma), separación espacial y temporal de carriles, reducción de
+ruido (filtro Wiener, NLF) y desentrelazado para video entrelazado. Se
+calculará la matriz de transformación perspectiva (homografía plana) que mapea
+trayectorias en coordenadas imagen a coordenadas métricas reales en el plano
+de la calzada, siguiendo la metodología de~\cite{quito2025gemelos}. La matriz
+homográfica $\mathbf{H}$ de ocho grados de libertad se estima a partir de
+correspondencias punto a punto entre el plano imagen y el plano físico. Se
+definirán máscaras de regiones de interés (ROI) y líneas virtuales de conteo
+por carril.
+
+% [COR-1.8] Error de homografía por pendiente: cuantificación obligatoria
+\paragraph{Limitación de la homografía planar sobre topografía andina.}
+La calibración por homografía plana asume calzada plana. Dado que el centro
+histórico de Cuenca presenta pendientes reales, la proyección imagen-mundo
+introduce un error de posición proporcional a la diferencia de cota entre el
+punto real y el plano de referencia. Se medirá la pendiente real de cada
+intersección instrumentada y se calculará el error máximo de posición
+esperado. Si dicho error supera 0,8~m (umbral de diseño adoptado en este proyecto), se adoptará calibración
+PnP~(\texttt{cv2.solvePnP}) sobre DEM de la calzada para intersecciones
+inclinadas. En caso contrario, se declarará explícitamente el error acotado
+como limitación del método.
+
+\subsubsection{Detección y seguimiento}
+
+% [GGG-33] OSNet; [GGG-34] TensorRT; [AST-12] citas de detectores/rastreador
+Para la detección se compararán tres arquitecturas: YOLOv8x~\cite{ultralytics2023yolov8},
+YOLO-NAS~\cite{yolonas2023deci} y RF-DETR~\cite{robinson2025rfdetr}, todas
+ajustadas sobre \textit{Cuenca-ITS}. Para el seguimiento persistente se
+utilizará ByteTrack~\cite{zhang2022bytetrack} con re-identificación mediante
+OSNet (\textit{Omni-Scale Feature Learning for Person Re-Identification}), red
+de re-identificación visual usada junto con ByteTrack, cuando el
+\textit{hardware} lo permita. La inferencia en borde se ejecutará en
+NVIDIA~Jetson~Orin~Nano~(8~GB) con conversión a TensorRT (biblioteca de
+optimización de inferencia de NVIDIA para \textit{hardware} de borde) para
+maximizar el rendimiento. Las métricas de evaluación serán: mAP50, MOTA, IDF1
+y CPE por intersección.
+
+% [COR-3.3] Consideraciones éticas / LOPDP
+\subsubsection{Consideraciones éticas y protección de datos}
+
+El presente proyecto procesa video de vía pública que puede contener
+matrículas vehiculares e imágenes de peatones, datos susceptibles de
+identificación personal bajo la Ley Orgánica de Protección de Datos
+Personales (LOPDP, Ecuador~2021~\cite{lopdp2021ecuador}). Se implementarán
+las siguientes medidas: \textbf{(a)} pixelización automática de matrículas
+mediante un detector secundario (LPD) y de rostros de peatones mediante
+detector facial, aplicada antes de cualquier almacenamiento persistente;
+\textbf{(b)} el video \emph{raw} no se almacenará en disco; \textbf{(c)} los
+IDs de ByteTrack son seudónimos técnicos secuenciales sin correspondencia
+con identidades vehiculares reales; \textbf{(d)} los datos anonimizados se
+utilizarán exclusivamente para los fines de esta investigación. Se gestionará,
+si la Universidad de Cuenca lo requiere, el aval del comité de ética
+institucional antes de iniciar la campaña de captura.
+
+% [AST-2,14] grafo hibrido 2 + 3 nodos; ARIMA como alternativa
+\subsection{Fase 3 — Estimación espacio-temporal y fusión de datos heterogéneos (OE3)}
+
+\subsubsection{Fuentes, ETL y arquitectura de fusión bayesiana}
+
+% [GGG-15] ETL expandido
+La fusión integra dos flujos de datos de distinta granularidad y procedencia
+sobre la red vial abierta de OpenStreetMap~\cite{osm2023}, que aporta la
+topología del grafo. Un \textit{pipeline} ETL (\textit{Extract, Transform,
+Load}) homogeneiza todas las señales a intervalos de 1~min y 5~min por nodo
+antes de ingresarlas al modelo de fusión:
+
+\begin{itemize}
+    \item \textit{Visión por computadora, nodos de observación directa (2):}
+    los conteos $q_{\text{vis},i}(t)$ y velocidades medias por carril se
+    obtienen del \textit{pipeline} YOLOv8+ByteTrack (Fase~2) en las
+    2~intersecciones con cámara propia. Su varianza de ruido
+    $\sigma^2_{\text{vis}}$ se estima empíricamente sobre el \textit{dataset}
+    \textit{Cuenca-ITS}, evaluando el error de conteo CPE en sesiones de
+    validación con aforo manual.
+
+    \item \textit{Datos históricos municipales y nodos estimados (3):}
+    registros de aforo de la DGM / EMOV-EP, planes semafóricos, incidentes
+    viales, eventos del calendario municipal y GPS de buses del SIT (cuando
+    estén disponibles) se utilizan para construir la distribución
+    \textit{a priori} del estado del tráfico y estimar la varianza de fondo
+    $\sigma^2_{\text{hist}}$ por período estacional. Para los 3~nodos sin
+    cámara propia, la demanda se estima mediante \textbf{regresión lineal
+    múltiple o kriging espacio-temporal} sobre los conteos históricos de
+    EMOV-EP, explotando la correlación con los 2~nodos observados; la varianza
+    de estimación $\sigma^2_{\text{est}}$ se caracteriza por franja horaria.
+    Si el error de estimación supera MAPE~$>$\,15\,\%, se evaluará sustituir
+    STGCN/DCRNN por ARIMA multivariado, dada la limitada cantidad de nodos.
+\end{itemize}
+
+\noindent\textbf{Nivel~1 — Ponderación bayesiana por incertidumbre.}\enspace
+Para cada nodo $i$ y ventana temporal $t$, el flujo fusionado se calcula como
+media ponderada por precisión:
+\begin{equation}
+    \hat{q}_i(t) \;=\;
+    \frac{w_{\text{vis}}\,q_{\text{vis},i}(t)
+        + w_{\text{hist}}\,q_{\text{hist},i}(t)}
+         {w_{\text{vis}} + w_{\text{hist}}},
+    \qquad w_k = \frac{1}{\sigma^2_k}
+\end{equation}
+donde los pesos $w_k$ son inversamente proporcionales a la varianza de cada
+fuente caracterizada en el período de calibración. Si una fuente no está
+disponible su peso se fija a cero y los restantes se renormalizan
+automáticamente, garantizando la \textit{degradación controlada}: la sombra
+digital mantiene una estimación coherente del tráfico aunque alguna fuente
+falle.
+
+% [AST-2] justificacion de la validacion leave-one-out y alternativa ARIMA
+\noindent\textbf{Nivel~2 — Estimación espacio-temporal.}\enspace
+El grafo $G=(V,E)$ con $|V|=5$ nodos (2~observados y 3~estimados) y aristas
+definidas por adyacencia vial sobre la red de OpenStreetMap alimentará el
+modelo STGCN~\cite{yu2018stgcn} (o DCRNN~\cite{li2018dcrnn}) con los flujos
+fusionados disponibles, infiriendo el estado de los nodos no observados
+mediante la correlación espacio-temporal entre vecinos; si el tamaño del grafo
+resulta insuficiente estadísticamente, se recurrirá a kriging espacio-temporal
+o a ARIMA multivariado. La validación se realizará mediante
+\textit{leave-one-out} (LOO): se excluye uno de los 2~nodos observados del
+entrenamiento y se predice su flujo únicamente a partir del nodo restante y
+los históricos; el MAPE resultante debe ser $\leq$\,15\,\% frente al
+\textit{ground-truth} de visión.
+
+% [COR-1.7] Jerarquía ground-truth y error compuesto
+\noindent\textbf{Jerarquía de confianza del \textit{ground-truth}.}\enspace
+La cadena de estimación tiene tres niveles de confianza decreciente: aforo
+manual ($\varepsilon \approx 0$) $\rightarrow$ visión
+CPE~$\leq 5\,\%$ $\rightarrow$ STGCN MAPE~$\leq 15\,\%$. El error total
+compuesto al comparar estimaciones STGCN con la realidad es
+$\varepsilon_{\text{total}} \approx \sqrt{5^2 + 15^2} \approx 15{,}8\,\%$
+(en el mejor caso). Esta incertidumbre compuesta se declarará explícitamente
+en la sección de limitaciones y se comparará con el umbral estándar del
+\textit{silver standard}.
+
+\noindent\textbf{Métricas de calidad.}\enspace
+MAE, RMSE y MAPE del flujo estimado respecto al \textit{ground-truth} de
+visión en los nodos de observación directa; latencia extremo-a-extremo del
+\textit{pipeline}; e incremento de varianza estimada al retirar sucesivamente
+cada fuente, verificando el comportamiento de degradación controlada.
+
+\subsection{Fase 4 — Co-simulación SUMO/TraCI y calibración (OE4)}
+
+% [AST-17] red vial desde OpenStreetMap (licencia ODbL) importada con netconvert
+% [GGG-39] GEH definido con su formula
+La red vial de Cuenca se reconstruirá en SUMO a partir de
+OpenStreetMap~\cite{osm2023} con \texttt{netconvert -{}-osm-files}, con
+refinamiento de geometría y asignación de demanda calibrada con los conteos
+reales de la SD. La interfaz Python-SUMO se instrumenta vía TraCI/LibSUMO; la
+telemetría de simulación se difunde por WebSocket hacia la capa de
+visualización interactiva de SynchroCity. Las series de flujo de la sombra
+digital se publican a un bróker MQTT/Kafka que las distribuye simultáneamente
+al evaluador de algoritmos y al módulo de visualización en navegador web. La
+red se calibrará mediante recocido simulado (\textit{Simulated Annealing}),
+ajustando los parámetros de comportamiento del conductor hasta que el GEH
+(\textit{Geoffrey E. Havers statistic}, índice de bondad de ajuste para flujos
+de tráfico definido como $\text{GEH}=\sqrt{2(M-C)^2/(M+C)}$, con $M$ el flujo
+modelado y $C$ el contado)~$\leq$\,5 para al menos el 85\,\% de los aforos de
+referencia.
+
+\subsubsection*{Especificación formal del MDP del agente RL}
+
+% [COR-1.6] MDP completamente definido
+El agente de aprendizaje por refuerzo (PPO/DQN) opera sobre el Proceso de
+Decisión de Markov~(MDP) $\langle \mathcal{S}, \mathcal{A}, R,
+\mathcal{T}, \gamma \rangle$ definido como sigue:
+
+\begin{itemize}
+    \item \textbf{Espacio de estados $\mathcal{S}$:} para cada intersección,
+    el estado en el instante $t$ incluye: conteos de vehículos por carril en
+    la ventana de 30~s anterior, fase semafórica actual (codificación
+    \textit{one-hot}), tiempo transcurrido en la fase actual, y longitud de
+    cola estimada por aproximación. El vector de estado tiene dimensión
+    $d = 4 \times n_{\text{carriles}} + 2$ por intersección.
+
+    \item \textbf{Espacio de acciones $\mathcal{A}$:} en cada paso de
+    decisión (cada 5~s), el agente elige extender la fase actual en
+    $+\Delta t$ o terminarla y avanzar a la siguiente fase, sujeto a las
+    \textbf{restricciones de seguridad}: verde mínimo $g_{\min}=5$~s, verde
+    máximo $g_{\max}=90$~s, tiempo de despeje \textit{all-red} de 3~s
+    obligatorio en toda transición de fase.
+
+    \item \textbf{Función de recompensa $R$:} recompensa negativa proporcional
+    al retraso acumulado por todos los vehículos en cola dentro del área de
+    la intersección en el paso $t$:
+    $R_t = -\sum_{i} d_i(t)$, donde $d_i(t)$ es el retraso individual del
+    vehículo~$i$.
+
+    \item \textbf{Esquema de agentes:} inicialmente control
+    centralizado (un agente para la red completa); se evaluará la extensión
+    a esquema \textit{Centralized Training Decentralized Execution} (CTDE)
+    si los 5~nodos generan problemas de escalabilidad en el espacio de estado.
+
+    \item \textbf{Análisis de robustez:} dado que el agente se entrena con
+    demanda estimada (MAPE~$\leq$\,15\,\%), se evaluará el impacto de la
+    incertidumbre de estimación sobre la política aprendida, añadiendo
+    perturbaciones gaussianas~$\mathcal{N}(0, 0{,}15\,\bar{q})$ al estado
+    de observación durante el entrenamiento para mejorar la robustez.
+\end{itemize}
+
+\subsection{Fase 5 — Evaluación comparativa de algoritmos CSA (OE5)}
+
+% [COR-1.3] Baseline: Webster dinámico (no solo tiempo fijo puro)
+% [COR-1.4] HBEFA 4.2 con correcciones por altitud y flota local
+% [COR-1.5] Restricción x < 0.85 para Webster
+% [COR-1.9] Umbrales como criterios de aceptación (no resultados)
+La evaluación comparará tres esquemas sobre la sombra digital calibrada:
+
+\begin{itemize}
+    \item \textit{Línea base — Tiempo fijo:} plan vigente de EMOV-EP
+    reproducido en SUMO mediante el archivo \texttt{tlLogic} de la red
+    calibrada (por ejemplo, el ciclo de 90~s con 42~s de verde, 6~s de ámbar y
+    42~s de rojo reportado para la red de Cuenca~\cite{perezvargas2025gapfuzzy}).
+
+    \item \textit{Algoritmo clásico — Webster dinámico
+    adaptativo}~\cite{webster1958traffic}: tiempo de ciclo y distribución de
+    verde calculados iterativamente con la fórmula de Webster para cada
+    período de 15~min. \textbf{Restricción de validez:} la fórmula se aplica
+    solo cuando el grado de saturación $x < 0{,}85$ (la expresión
+    $x^2/[2q(1-x)]$ diverge para $x \to 1$). Para intersecciones del centro
+    histórico con $x \geq 0{,}85$, se adoptará el tiempo de ciclo máximo
+    permitido con distribución proporcional de verde, declarado como
+    limitación del modelo. Webster~dinámico actúa como \emph{proxy} del
+    control adaptativo clásico (SCATS) en ausencia de datos del sistema
+    propietario.
+
+    \item \textit{Algoritmo de RL — PPO/DQN:} agente entrenado según el
+    MDP definido en la Fase~4.
+\end{itemize}
+
+\noindent\textbf{Métricas de evaluación:} retraso medio (s/veh), longitud de
+cola media (m), tiempo de viaje en corredor (s) y emisiones de
+CO$_2$ (g/veh$\cdot$km).
+
+% [COR-1.4] HBEFA 4.2 con factores de corrección locales
+\noindent\textbf{Modelo de emisiones:} se empleará \textbf{HBEFA}
+(\textit{Handbook Emission Factors for Road Transport})~\textbf{4.2}
+\cite{hbefa42} integrado en SUMO, con las siguientes correcciones para las
+condiciones de Cuenca: factor de altitud para 2\,560~m~s.n.m.,
+factor de flota pre-Euro~3 (tecnología predominante en Ecuador), y factor
+por tipo de combustible (gasolina con 500~ppm~S). La reducción de
+CO$_2$~$\geq$\,10\,\% queda condicionada a la validación con este modelo
+ajustado; el valor exacto se reportará tras la experimentación.
+
+% [COR-3.4] Estudio de ablación explícito
+\noindent\textbf{Estudio de ablación (robustez de la SD):}
+se evaluarán tres configuraciones de fuentes de datos para el sistema:
+(A)~visión + históricos; (B)~solo históricos (sin cámara); (C)~solo
+estimación por regresión. Las métricas de precisión de la SD en cada
+configuración se compararán con la configuración completa (A), verificando
+empíricamente la propiedad de degradación controlada.
+
+\noindent\textbf{Réplicas estadísticas:} al menos 30~réplicas por escenario
+para obtener intervalos de confianza del 95\,\%. La hipótesis de mejora
+se verificará con prueba de Wilcoxon pareada ($\alpha = 0{,}05$).
+
+% [COR-2.4] Venues 2027
+\subsection{Fase 6 — Difusión y reporte de resultados (OE6)}
+
+\begin{itemize}
+    \item Redacción del artículo científico para revista Q1/Q2
+    (\textit{Smart Cities} o \textit{IET~ITS}) y ponencia en
+    conferencia (VEHITS~2027, IEEE~ITSC~2027 o similar).
+    El sometimiento a conferencia se planifica para Q3~2027,
+    alineado con los \textit{deadlines} habituales de estas ediciones.
+    \item Publicación del repositorio reproducible en GitHub: modelos
+    entrenados, código fuente de SynchroCity, archivos de red SUMO y
+    \textit{scripts} de análisis estadístico.
+    \item Socialización de resultados con EMOV-EP y GAD~Cuenca.
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Recursos disponibles
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Recursos Disponibles}
+
+\begin{itemize}
+    \item \textbf{Servidor remoto de altas prestaciones (DEET):} procesador
+    AMD~EPYC~7702P de 64~núcleos, 512~GB de RAM y GPU NVIDIA~RTX~3090, para
+    entrenamiento de detectores, experimentos de aprendizaje por refuerzo y
+    simulaciones SUMO en paralelo.
+    \item \textbf{Dispositivo edge:} NVIDIA~Jetson~Orin~Nano~(8~GB) para
+    inferencia en tiempo real en la intersección, con soporte TensorRT.
+    \item \textbf{Software:} SUMO~1.20, Python~3.11, PyTorch,
+    Ultralytics~YOLO, OpenCV, TraCI / LibSUMO, Three.js / Leaflet.js
+    (visualización interactiva SynchroCity).
+    % [AST-17] Google Maps reemplazado por OpenStreetMap + EMOV-EP
+    \item \textbf{Datos y fuentes abiertas:} OpenStreetMap~\cite{osm2023}
+    (licencia ODbL) para la topología vial; datos históricos de la DGM /
+    EMOV-EP vía convenio institucional, tomando como insumo inicial los
+    conteos de movilidad 2023 de la Dirección de Movilidad--EMOV~EP
+    publicados como datos abiertos~\cite{conteos2023cuenca}; y cámaras IP
+    propias del proyecto para las 2~intersecciones instrumentadas.
+    \item \textbf{Repositorio y almacenamiento:} Git institucional UCuenca,
+    Google~Drive y OneDrive~UCuenca para respaldo de \textit{datasets} y
+    modelos entrenados.
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Cronograma
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Cronograma}
+
+La Tabla~\ref{tab:cronograma} describe la secuencia de actividades
+organizada en tres semestres con inicio en julio de 2026 (S1: Jul–Dic~2026;
+S2: Ene–Jun~2027; S3: Jul–Dic~2027). La Tabla~\ref{tab:riesgos} resume los
+principales riesgos del proyecto con sus estrategias de mitigación.
+
+\begin{longtable}{p{0.4cm} p{0.7cm} p{1.3cm} p{5.8cm} c c c}
+\caption{Secuencia de actividades ($\times$\,=\,semestre activo).}
+\label{tab:cronograma}\\
+\toprule
+\textbf{F.} & \textbf{OE} & \textbf{ID} & \textbf{Actividad}
+            & \textbf{S1} & \textbf{S2} & \textbf{S3} \\
+\midrule
+\endfirsthead
+\multicolumn{7}{c}{\tablename\ \thetable{} — continuación} \\
+\toprule
+\textbf{F.} & \textbf{OE} & \textbf{ID} & \textbf{Actividad}
+            & \textbf{S1} & \textbf{S2} & \textbf{S3} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & OE1 & Act~1.1 & Revisión sistemática PRISMA~2020 (SD, fusión, CSA)
+  & $\times$ & & \\
+\midrule
+\multirow{4}{*}{2} & \multirow{4}{*}{OE2}
+  & Act~2.1 & Marco comparativo y reducción del estado del arte
+  & $\times$ & & \\
+& & Act~2.2 & Adquisición de video, anonimización y construcción de
+             \textit{Cuenca-ITS} (2 intersecciones)
+  & $\times$ & $\times$ & \\
+& & Act~2.3 & Entrenamiento y comparación de detectores (YOLOv8 /
+             YOLO-NAS / RF-DETR); cuantificación error homografía
+  & & $\times$ & \\
+& & Act~2.4 & Implementación de seguimiento y conteo en dispositivo edge
+  & & $\times$ & \\
+\midrule
+\multirow{3}{*}{3} & \multirow{3}{*}{OE3}
+  & Act~3.1 & Integración OSM, EMOV-EP y estructuración del grafo de 5~nodos
+  & $\times$ & $\times$ & \\
+& & Act~3.2 & \textit{Pipeline} ETL y diseño del modelo de fusión bayesiana
+  & & $\times$ & \\
+& & Act~3.3 & Validación espacio-temporal LOO y degradación controlada
+  & & $\times$ & \\
+\midrule
+\multirow{3}{*}{4} & \multirow{3}{*}{OE4}
+  & Act~4.1 & Construcción de la red SUMO de Cuenca (OSM + calibración GEH)
+  & & $\times$ & $\times$ \\
+& & Act~4.2 & Implementación MDP RL (PPO/DQN) con restricciones de seguridad
+  & & $\times$ & $\times$ \\
+& & Act~4.3 & Desarrollo de la interfaz visual de SynchroCity
+  & & $\times$ & $\times$ \\
+\midrule
+\multirow{2}{*}{5} & \multirow{2}{*}{OE5}
+  & Act~5.1 & Evaluación comparativa CSA + estudio de ablación
+  & & & $\times$ \\
+& & Act~5.2 & Análisis estadístico (Wilcoxon, IC 95\,\%), emisiones HBEFA~4.2
+  & & & $\times$ \\
+\midrule
+\multirow{2}{*}{6} & \multirow{2}{*}{OE6}
+  & Act~6.1 & Redacción del artículo científico y ponencia
+  & & $\times$ & $\times$ \\
+& & Act~6.2 & Sometimiento a VEHITS~2027 / ITSC~2027 y defensa de tesis
+  & & & $\times$ \\
+\end{longtable}
+
+\begin{longtable}{p{4.2cm} c c p{5.8cm}}
+\caption{Riesgos del proyecto y estrategias de mitigación.}
+\label{tab:riesgos}\\
+\toprule
+\textbf{Riesgo} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Mitigación} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename\ \thetable{} — continuación} \\
+\toprule
+\textbf{Riesgo} & \textbf{Prob.} & \textbf{Impacto} & \textbf{Mitigación} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+No conseguir acceso a cámaras municipales & Media & Alto
+  & Desplegar 2~cámaras IP propias en intersecciones piloto \\
+% [COR-3.4] Riesgo ToS eliminado: se usa OSM con licencia ODbL
+Red vial OSM incompleta o desactualizada & Baja & Medio
+  & Completar manualmente con levantamiento GPS y verificación en campo \\
+Waze for Cities: convenio no aprobado & Media & Bajo
+  & Impacto mínimo: el diseño no depende de esta fuente (OSM + EMOV-EP
+    son las fuentes principales) \\
+Datos históricos EMOV-EP incompletos & Alta & Medio
+  & Cruzar múltiples fuentes; limpieza manual de datos \\
+Costo computacional elevado del RL & Media & Medio
+  & Webster dinámico como respaldo; PPO con paralelismo distribuido \\
+Error de homografía por pendiente $> 0{,}8$~m & Media & Medio
+  & Adoptar calibración PnP sobre DEM para intersecciones inclinadas \\
+Generalización a clases minoritarias (motoc., triciclos) & Alta & Alto
+  & Sobremuestreo de clases raras; \textit{data augmentation} geométrico \\
+\end{longtable}
+
+% [COR-1.9] Renombrado de "Resultados Esperados" → "Criterios de Éxito Verificables"
+\subsection*{Criterios de Éxito Verificables}
+
+% [COR-1.9] Cifras enunciadas como umbrales a priori con prueba estadística
+% [COR-1.4] CO2 condicionado a HBEFA 4.2 con correcciones locales
+Los siguientes criterios de aceptación quedan definidos \emph{a priori} como
+umbrales verificables al concluir la experimentación:
+
+\begin{itemize}
+    \item \textit{Dataset} \textit{Cuenca-ITS} publicado con al menos
+    3\,000~fotogramas anotados en las clases definidas.
+    \item \textit{Pipeline} de visión con $\text{CPE}\leq5\,\%$ en horas pico
+    en las 2~intersecciones instrumentadas.
+    \item Modelo de estimación espacio-temporal con MAPE~$\leq$\,15\,\% en
+    nodos observados (validación LOO) y comportamiento de degradación
+    controlada verificado empíricamente.
+    \item \textbf{Reducción del retraso medio} de al menos un
+    \textbf{20\,\%} bajo el mejor esquema CSA respecto al tiempo fijo,
+    verificada mediante prueba de Wilcoxon pareada ($\alpha=0{,}05$) sobre
+    $\geq$\,30~réplicas de simulación. Este umbral se basa en las mejoras
+    reportadas en simulación para condiciones comparables
+    \cite{araghi2015review, perezvargas2025gapfuzzy, perezperalta2025ai}.
+    \item \textbf{Reducción de emisiones de CO$_2$} estimada con
+    HBEFA~4.2~\cite{hbefa42} ajustado a la flota y altitud de Cuenca; el
+    umbral exacto se determinará tras la calibración del modelo de emisiones.
+    \item Un artículo Q1/Q2 sometido y al menos una ponencia en conferencia
+    internacional (VEHITS~2027 / IEEE~ITSC~2027).
+    \item Plataforma SynchroCity operativa sobre el grafo de 5~nodos de
+    Cuenca, publicada como \textit{open source}.
+\end{itemize}
+
+% [AST-3,5,7,8,4] Limitaciones declaradas explicitamente
+\subsection*{Limitaciones}
+
+\begin{itemize}
+    \item \textit{Alcance:} la sombra digital se valida sobre 2~intersecciones
+    con cámara propia y un grafo de 5~nodos; los 3~nodos estimados dependen de
+    la calidad de los históricos de EMOV-EP y de la regresión utilizada, por lo
+    que los resultados no se extrapolan a toda la ciudad.
+    \item \textit{Error compuesto del \textit{ground-truth}:} la cadena aforo
+    manual $\rightarrow$ visión $\rightarrow$ estimación espacio-temporal
+    acumula un error total aproximado de
+    $\sqrt{5^2+15^2}\approx 15{,}8\,\%$ en el mejor caso.
+    \item \textit{Webster:} la fórmula es válida solo para grado de saturación
+    $x<0{,}85$; para $x\geq0{,}85$ se adopta el ciclo máximo con reparto
+    proporcional del verde, lo que constituye una limitación del modelo.
+    \item \textit{Línea base SCATS:} no se compara directamente con SCATS por
+    la indisponibilidad de los datos del sistema propietario; Webster dinámico
+    actúa como \emph{proxy} del control clásico.
+    \item \textit{Homografía planar:} sobre topografía andina el error de
+    posición está acotado por la pendiente de cada intersección; si supera
+    0,8~m se adopta calibración PnP.
+    \item \textit{Emisiones:} la reducción de CO$_2$ queda condicionada a la
+    validación con el modelo HBEFA~4.2 ajustado a la flota y la altitud de
+    Cuenca.
+\end{itemize}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+% Declaración
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Declaración}
+
+Declaro que el tema de la tesis propuesto es de autoría original y no ha
+sido publicado ni realizado antes.
+\vspace{3cm}
+
+\IfFileExists{imagenes/firma.png}{%
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.3\linewidth]{imagenes/firma.png}
+    \vspace{-2cm}
+\end{figure}}{}
+
+\begin{center}
+    \underline{\hspace{7cm}} \\[0.3cm]
+    \textbf{Efrain Adolfo Alvarado Plasencia} \\
+    Cuenca, 30 de Mayo de 2026
+\end{center}
+
+\subsubsection*{\textbf{Equipo supervisor}}
+
+Declaro haber leído y aprobado el tema de tesis propuesto por el estudiante.
+El tema propuesto está financiado (es decir, existen los recursos disponibles
+para su ejecución), está bien formulado y es posible ejecutarlo en el tiempo
+propuesto.
+\vspace{3cm}
+
+\begin{center}
+    \underline{\hspace{7cm}} \\[0.3cm]
+    \textbf{Ph.D. Pablo Andres Barbecho Bautista} \\
+    Cuenca, 30 de Mayo de 2026
+\end{center}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+% Referencias
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\bibliographystyle{ieeetr}
+\bibliography{referencias}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+% Anexos
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section*{Anexos}
+
+%==========================================================================
+\subsection*{Anexo~1: Revisión Sistemática de Literatura (PRISMA~2020)}
+%==========================================================================
+
+\subsubsection*{1.\enspace Línea de investigación}
+
+Sombras digitales para el control semafórico adaptativo en redes viales
+urbanas mediante visión por computadora y fusión de datos heterogéneos.
+
+\subsubsection*{2.\enspace Planificación de la revisión}
+
+\paragraph{Introducción.}~
+
+\begin{itemize}
+    \item La congestión vehicular en ciudades intermedias latinoamericanas ha
+    crecido de manera sostenida durante la última década, reduciendo la
+    productividad económica, elevando las emisiones de gases contaminantes y
+    deteriorando la calidad de vida de la población.
+    \item Los sistemas de control semafórico de ciclo fijo, prevalentes en la
+    mayoría de ciudades de la región, no responden dinámicamente a la
+    variabilidad de la demanda y generan retrasos innecesarios tanto en horas
+    pico como en horas valle.
+    \item Las \emph{sombras digitales} (SD) han emergido como paradigma
+    tecnológico que permite replicar el estado de un sistema físico en un
+    entorno virtual con flujo de datos unidireccional, posibilitando el
+    diagnóstico y la evaluación de estrategias de control sin riesgo
+    operacional y a bajo costo.
+    \item La visión por computadora ---en particular los detectores YOLO y el
+    rastreador ByteTrack--- ha demostrado ser una alternativa viable y de bajo
+    costo a los sensores inductivos convencionales para adquirir datos de
+    tráfico en tiempo real.
+    \item La fusión de datos heterogéneos (visión por computadora, APIs
+    comerciales de tráfico y registros históricos municipales) permite ampliar
+    la cobertura espacial de la sombra digital a intersecciones sin
+    instrumentación física dedicada.
+    \item Esta revisión sistemática identifica y caracteriza arquitecturas de
+    sombras digitales y técnicas de control semafórico adaptativo que integren
+    visión por computadora y/o fuentes heterogéneas para la optimización del
+    flujo vehicular en contextos urbanos.
+\end{itemize}
+
+\paragraph{Formulación de la pregunta.}~
+
+\medskip
+\noindent\textbf{Enfoque de la pregunta.}\enspace
+Caracterizar las arquitecturas de sombras digitales para tráfico urbano y
+las técnicas de control semafórico adaptativo que emplean visión por
+computadora y/o fusión de datos heterogéneos para optimizar el flujo en
+redes de intersecciones urbanas.
+
+\medskip
+\noindent\textbf{Pregunta.}\enspace
+¿Qué arquitecturas de sombra digital para tráfico urbano y técnicas de
+control semafórico adaptativo han demostrado reducir el retraso vehicular en
+al menos un 15\,\% en redes de intersecciones urbanas instrumentadas con
+visión por computadora o fusión de datos heterogéneos?
+
+
+\paragraph{Protocolo de selección.}
+
+Se previó la búsqueda en IEEE~Xplore, Scopus, ACM~DL y Web~of~Science con los
+descriptores de la Tabla~\ref{tab:palabras_clave}. En la ejecución (27 de
+octubre de 2026) se consultaron las tres primeras; Web~of~Science no pudo
+consultarse por falta de acceso a su \textit{Core Collection} (apartado~4).
+PRISMA~2020 exige declarar las fuentes consultadas, la fecha y la estrategia de
+cada búsqueda, no una base de datos en particular, por lo que el desvío se
+declara como limitación. Se aplican las etapas del diagrama de flujo
+PRISMA~2020 (Fig.~\ref{fig:prisma}) y se documentan las razones de exclusión
+para cada artículo descartado en fase de elegibilidad de texto completo.
+Los metadatos de los registros de ACM~DL (cuya exportación requiere una cuenta
+de pago) se obtuvieron por DOI en OpenAlex~\cite{priem2022openalex}, que además
+se usó para probar las cadenas de búsqueda y para identificar versiones de
+acceso abierto de los textos completos.
+
+\begin{longtable}{p{4.2cm} p{4.5cm} p{4.0cm}}
+\caption{Palabras clave para la revisión sistemática (PRISMA~2020).}
+\label{tab:palabras_clave}\\
+\toprule
+\textbf{Término en castellano} & \textbf{Término en inglés}
+                                & \textbf{Sinónimo en inglés} \\
+\midrule
+\endfirsthead
+\multicolumn{3}{c}{\tablename~\thetable{} --- continuación}\\
+\toprule
+\textbf{Término en castellano} & \textbf{Término en inglés}
+                                & \textbf{Sinónimo en inglés} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sombra digital   & Digital shadow   & Digital twin (passive mode) \\
+Gemelo digital   & Digital twin     & Cyber-physical system \\
+Control semafórico & Traffic signal control & Adaptive signal control \\
+Visión por computadora & Computer vision & Object detection \\
+Fusión de datos  & Data fusion      & Heterogeneous data \\
+Inferencia bayesiana & Bayesian inference & Kalman filter / EKF \\
+Simulación de tráfico & Traffic simulation & Microscopic simulation \\
+Aprendizaje por refuerzo & Reinforcement learning & Deep RL / PPO / DQN \\
+Intersección semaforizada & Signalized intersection & Urban intersection \\
+Sistemas de transporte inteligente & Intelligent transport systems & ITS \\
+\end{longtable}
+
+\subsubsection*{3.\enspace Diagrama de flujo PRISMA~2020}
+
+% [ACT-2026-10] Diagrama y conteos con los datos reales de la búsqueda ejecutada el 27-oct-2026
+%   (Hoja_extraccion_revision_OE1.xlsx). Sustituye a la plantilla con campos «\ldots».
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[
+  box/.style={rectangle, draw, rounded corners=3pt,
+              minimum width=5.8cm, minimum height=1.1cm,
+              align=center, font=\small, inner sep=6pt, fill=blue!5},
+  exc/.style={rectangle, draw, rounded corners=3pt,
+              minimum width=4.6cm, minimum height=1.0cm,
+              align=center, font=\scriptsize, inner sep=5pt, fill=red!8},
+  pen/.style={dashed, fill=gray!10},
+  arr/.style={-{Stealth}, thick},
+  lbl/.style={font=\footnotesize\bfseries, fill=blue!15, rounded corners=2pt,
+              inner sep=3pt}
+]
+  % Fase 1 – Identificación
+  \node[lbl] (h1) at (-4.3, 0)  {IDENTIFICACIÓN};
+  \node[box] (b1) at (0,-1.5) {Registros identificados\\en bases de datos: $n = 1\,489$\\
+     \scriptsize Scopus 877 $\cdot$ IEEE Xplore 576 $\cdot$ ACM DL 36\\ Web of Science 0 (sin acceso)};
+  \node[exc] (e1) at (6.3,-1.5) {Duplicados eliminados\\$n = 369$};
+  \draw[arr] (b1.east) -- (e1.west);
+
+  % Fase 2 – Cribado
+  \node[lbl] (h2) at (-4.3,-3.1) {CRIBADO};
+  \node[box] (b2) at (0,-4.2) {Registros cribados\\(título y resumen): $n = 1\,120$};
+  \node[exc] (e2) at (6.3,-4.2) {Excluidos: $n=387$\\no trata control semafórico urbano: $n=317$\\sin revisión por pares o tipo no válido: $n=70$};
+  \draw[arr] (b1.south) -- (b2.north);
+  \draw[arr] (b2.east)  -- (e2.west);
+
+  % Fase 3 – Elegibilidad
+  \node[lbl] (h3) at (-4.3,-5.7) {ELEGIBILIDAD};
+  \node[box] (b3) at (0,-6.8) {Informes buscados\\para recuperación: $n = 733$\\{\scriptsize (480 incluir, 253 duda)}};
+  \node[exc] (e3) at (6.3,-6.8) {Informes no evaluados:\\$n=625$\\{\scriptsize (texto completo no obtenido)}};
+  \draw[arr] (b2.south) -- (b3.north);
+  \draw[arr] (b3.east)  -- (e3.west);
+  \node[box] (b3b) at (0,-8.7) {Informes evaluados\\(texto completo): $n = 108$};
+  \node[exc] (e3b) at (6.3,-8.7) {Excluidos (texto completo): $n=55$\\EC2 $n=26$ $\cdot$ EC3 $n=29$\\EC1, EC4 y EC5: $n=0$};
+  \draw[arr] (b3.south) -- (b3b.north);
+  \draw[arr] (b3b.east) -- (e3b.west);
+
+  % Fase 4 – Inclusión
+  \node[lbl] (h4) at (-4.3,-10.2) {INCLUSIÓN};
+  \node[box] (b4) at (0,-11.3) {Estudios incluidos en la revisión\\$n = 53$};
+  \draw[arr] (b3b.south) -- (b4.north);
+\end{tikzpicture}
+\caption{Diagrama de flujo PRISMA~2020 del proceso de selección (OE1, Act.~1.1; búsqueda del 27 de octubre de 2026).
+         Fuentes: Scopus, IEEE~Xplore y ACM~DL, 2018--2026; Web of Science no se pudo consultar. Las exclusiones en título
+         y resumen son de un solo revisor (no se calculó el kappa entre revisores; limitación). La lectura de texto
+         completo se cerró con los informes obtenidos (108 de 733); los no evaluados no son una muestra aleatoria
+         (limitación).}
+\label{fig:prisma}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\caption{Registros identificados por base de datos (búsqueda del 27 de octubre de 2026, años 2018--2026).}
+\label{tab:seleccion_inicial}
+\begin{tabular}{lc}
+\toprule
+\textbf{Base de datos} & \textbf{Cantidad de registros} \\
+\midrule
+IEEE Xplore         & 576 \\
+Scopus              & 877 \\
+ACM Digital Library & 36 \\
+Web of Science      & 0 (sin acceso a la \emph{Core Collection}) \\
+\midrule
+\textbf{Total identificado} & \textbf{1\,489} \\
+Duplicados eliminados & 369 \\
+Registros cribados (título y resumen) & 1\,120 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{4.\enspace Estado de la ejecución y estudios semilla verificados}
+
+% [ACT-2026-10] Estado actualizado con la búsqueda ejecutada el 27-oct-2026.
+\paragraph{Estado.} La búsqueda formal se ejecutó el 27 de octubre de 2026 en Scopus, IEEE~Xplore y ACM~DL
+(2018--2026); Web~of~Science no pudo consultarse por falta de acceso a la \emph{Core Collection}, lo que se declara
+como limitación (Tabla~\ref{tab:seleccion_inicial}). Tras eliminar 369 duplicados se cribaron 1\,120 registros por
+título y resumen (387 excluidos) y 733 informes pasaron a texto completo. La lectura de texto completo se cerró
+el 27 de octubre de 2026 con los informes obtenidos: se evaluaron 108, de los cuales 53 cumplen los criterios de
+inclusión (Fig.~\ref{fig:prisma}). Los 625 informes restantes no se evaluaron por no haberse obtenido el texto
+completo y no son una muestra aleatoria (predominan los de acceso abierto), por lo que las conclusiones se limitan
+a los estudios evaluados. El cribado fue realizado por un solo revisor, sin un segundo revisor independiente
+que permita calcular la concordancia (kappa de Cohen), lo que se declara como limitación; PRISMA~2020 pide
+reportar el número de revisores, no exige doble revisión. La extracción de datos y la valoración de
+calidad (ítems Q1 a Q8, escala de 0 a 8) se hicieron con lectura asistida y deben verificarse. Una búsqueda dirigida complementaria posterior, fuera del flujo PRISMA, identificó trabajos
+relevantes que las cadenas del OE1 no habían recuperado; se presentan en el apartado~6 y no se cuentan entre los 53 incluidos.
+
+Como insumo previo se realizó en septiembre de 2026 una búsqueda exploratoria y una revisión de los trabajos del
+grupo de investigación. La Tabla~\ref{tab:extraccion} lista los estudios cuya existencia y datos bibliográficos
+fueron verificados (DOI comprobado en Crossref o documento revisado). Estos estudios constituyen la \emph{semilla}
+de la revisión: no son el conjunto final de inclusión, y las cifras que reportan son las de sus autores, no
+mediciones propias.
+
+\begin{landscape}
+\begin{longtable}{p{0.4cm} p{2.7cm} p{0.7cm} p{4.6cm} p{5.6cm} p{5.0cm}}
+\caption{Estudios semilla verificados para la revisión sistemática (PRISMA~2020).}
+\label{tab:extraccion}\\
+\toprule
+\textbf{N.} & \textbf{Autor(es)} & \textbf{Año} & \textbf{Título}
+            & \textbf{Metodología propuesta}
+            & \textbf{Resultados / Observaciones} \\
+\midrule
+\endfirsthead
+\multicolumn{6}{c}{\tablename~\thetable{} --- continuación}\\
+\toprule
+\textbf{N.} & \textbf{Autor(es)} & \textbf{Año} & \textbf{Título}
+            & \textbf{Metodología propuesta}
+            & \textbf{Resultados / Observaciones} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1  & Pérez~Peralta et al.~\cite{perezperalta2025ai} & 2025
+   & AI-Powered Traffic Signal Control for Lower Emissions in Smart Cities
+   & DQN sobre una intersección real de Cuenca en SUMO; red de 6~entradas,
+     2~capas ocultas de 256 unidades y 4~salidas (fases); recompensas lineal,
+     cuadrática y exponencial; solo datos no sensibles de la infraestructura
+   & La recompensa lineal converge mejor; los autores reportan hasta 50\,\% menos
+     de espera en hora pico (resultado preliminar) \\
+\midrule
+2  & Pérez~Vargas et al.~\cite{perezvargas2025gapfuzzy} & 2025
+   & Gap-Fuzzy Adaptive Signal Control: Enhancing Urban Traffic Efficiency
+   & Controlador difuso tipo Mamdani con \textit{gap-out}; red de Cuenca a escala
+     de ciudad en SUMO (114~km$^2$, 361~semáforos, OSM); ciclo fijo de
+     referencia de 90~s (42~verde, 6~ámbar, 42~rojo); 4~regímenes de demanda,
+     10~semillas
+   & Espera $-60$ a $-75$\,\% y CO$_2$ $-6$ a $-27$\,\% frente al tiempo fijo
+     (HBEFA~3.1); con demanda muy alta el controlador actuado de SUMO lo
+     supera \\
+\midrule
+3  & Bazán~Guillén et al.~\cite{bazan2025rutge} & 2025
+   & RUTGe: Realistic Urban Traffic Generator for Urban Environments Using
+     Deep Reinforcement Learning and SUMO Simulator
+   & Agente PPO que ajusta la inyección de vehículos en SUMO para reproducir
+     perfiles de 24~h a partir de detectores (Barcelona, 45~km$^2$)
+   & Error relativo medio de 5,5\,\% frente a 8,5\,\% de RouteSampler;
+     15~min por 24~h simuladas \\
+\midrule
+4  & Barbecho~Bautista et al.~\cite{barbecho2022privacy} & 2022
+   & Privacy-Aware Vehicle Emissions Control System for Traffic Light
+     Intersections
+   & Agente PPO a bordo del vehículo que modera su velocidad según la fase que
+     difunde el semáforo (IEEE~802.11p); HBEFA3
+   & CO$_2$ $-25$\,\% y NO$_x$ $-38$\,\%; $+20$~s de viaje \\
+\midrule
+5  & Tripp-Barba et al.~\cite{trippbarba2023emissions} & 2023
+   & A comparison of vehicle emissions control strategies for smart cities
+   & Simulación de actualización de rutas, límites de velocidad y penetración
+     de vehículos eléctricos con red vehicular
+   & Actualizar rutas: $-7{,}43$\,\% de CO; sin evidencia de reducción con
+     límites de velocidad; con 30\,\% de vehículos eléctricos se alcanzan
+     niveles seguros de CO \\
+\midrule
+6  & Vela~Romo et al.~\cite{velaromo2026fl} & 2026
+   & Federated Learning Frameworks for Intelligent Transportation Systems: A
+     Comparative Adaptation Analysis
+   & Revisión de 39~estudios ITS; 15~aplicaciones con aprendizaje federado;
+     comparación conceptual de FedGRU, DT+HFL y TFL-CNN
+   & Las arquitecturas jerárquicas asistidas por borde encajan mejor en
+     escalabilidad y latencia (análisis conceptual, sin experimentos nuevos) \\
+\midrule
+7  & Noaeen et al.~\cite{noaeen2022rl} & 2022
+   & Reinforcement learning in urban network traffic signal control: A
+     systematic literature review
+   & Revisión sistemática de aprendizaje por refuerzo para control semafórico
+     en redes urbanas
+   & Referencia metodológica para OE1 y OE5 (no se resumen cifras) \\
+\midrule
+8  & Yu et al.~\cite{yu2018stgcn} & 2018
+   & Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework
+     for Traffic Forecasting
+   & Convoluciones sobre grafos y convoluciones temporales para pronóstico de
+     tráfico en redes viales
+   & Evaluado en conjuntos de datos reales de tráfico; base de STGCN \\
+\midrule
+9  & Li et al.~\cite{li2018dcrnn} & 2018
+   & Diffusion Convolutional Recurrent Neural Network: Data-Driven Traffic
+     Forecasting
+   & Difusión sobre grafo dirigido y unidades recurrentes (DCRNN) para
+     pronóstico espacio-temporal
+   & Mejora consistente de 12--15\,\% sobre las referencias en dos conjuntos
+     de datos reales de redes viales \\
+\midrule
+10 & Pradhananga et al.~\cite{pradhananga2025ditat} & 2025
+   & Digital Twin-Aided Municipal Traffic Control
+   & Video de cámaras de vía $\rightarrow$ volúmenes de tráfico (YOLO);
+     gemelo digital en SUMO para gestión de tráfico municipal
+   & Los autores reportan mejora del desempeño del transporte; alcance
+     (ciudad, número de intersecciones) no especificado en el resumen \\
+\midrule
+11 & Mishra et al.~\cite{mishra2018google} & 2018
+   & Congestion Adaptive Traffic Light Control and Notification Architecture
+     Using Google Maps APIs
+   & Datos de congestión colaborativos de Google para ajustar ciclos
+     semafóricos; prototipo restringido
+   & Sin costo de red de sensores; retardo medio de entrega de 1,5~s
+     (máximo 3~s) \\
+\midrule
+12 & García-Ramírez~\cite{garciaramirez2020google} & 2020
+   & Developing a Traffic Congestion Model based on Google Traffic Data: A
+     Case Study in Ecuador
+   & Datos de vehículos flotantes de Google; ajuste de 6~ecuaciones
+     flujo--densidad y 6~velocidad--densidad
+   & Las ecuaciones permiten estimar tiempos de viaje y congestión; reutilizables
+     en otras ciudades \\
+\end{longtable}
+\end{landscape}
+
+\FloatBarrier
+\subsubsection*{5.\enspace Estudios incluidos}
+
+% [ACT-2026-10] Tabla con los 53 estudios incluidos (Hoja_extraccion_revision_OE1.xlsx, hoja Extracción).
+La Tabla~\ref{tab:incluidos} lista los 53 estudios incluidos, ordenados por año. La mejora es el porcentaje que reportan
+los autores (cada estudio usa su propia métrica, escenario y línea base, por lo que las cifras no son comparables entre
+sí); «--» indica que el estudio no la reporta como porcentaje. $Q$ es la puntuación de calidad de 0 a 8 (Q1 a Q8, cada
+ítem vale 0, 0{,}5 o 1), propuesta con lectura asistida y pendiente de verificación.
+
+\begin{landscape}
+{\footnotesize
+\begin{longtable}{p{0.5cm} p{3.2cm} p{0.8cm} p{1.9cm} p{5.6cm} p{3.2cm} p{2.6cm} p{1.0cm} p{0.8cm}}
+\caption{Estudios incluidos en la revisión sistemática (OE1, texto completo evaluado al 27-oct-2026).}
+\label{tab:incluidos}\\
+\toprule
+\textbf{N.} & \textbf{Estudio} & \textbf{Año} & \textbf{País} & \textbf{Método} & \textbf{Línea base}
+ & \textbf{Validación} & \textbf{Mejora (\%)} & \textbf{$Q$} \\
+\midrule
+\endfirsthead
+\multicolumn{9}{c}{\tablename~\thetable{} --- continuación}\\
+\toprule
+\textbf{N.} & \textbf{Estudio} & \textbf{Año} & \textbf{País} & \textbf{Método} & \textbf{Línea base}
+ & \textbf{Validación} & \textbf{Mejora (\%)} & \textbf{$Q$} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1
+   & Rithesh et al.~\cite{oe1_R0688}
+   & 2018
+   & --
+   & Árbol de decisión con conteo por imagen
+   & --
+   & No reporta
+   & --
+   & 2{,}5 \\
+\midrule
+2
+   & Labib et al.~\cite{oe1_R0650}
+   & 2019
+   & Bangladés
+   & Visión + minería de datos + criterio experto, tiempos variables simulados
+   & Tiempo fijo único
+   & Simulación con datos de video
+   & 40
+   & 5 \\
+\midrule
+3
+   & Astarita et al.~\cite{oe1_R0653}
+   & 2019
+   & Italia
+   & Regulación en tiempo real con FCD, paradigma cooperativo-competitivo
+   & Regulación de tiempo fijo
+   & Prototipo de laboratorio
+   & 25
+   & 5 \\
+\midrule
+4
+   & Muthupalaniappan et al.~\cite{oe1_R0681}
+   & 2019
+   & India
+   & Control dinámico con datos de Google Maps y cámaras
+   & Tiempo fijo
+   & Simulación
+   & --
+   & 4{,}5 \\
+\midrule
+5
+   & Zheng et al.~\cite{oe1_R0857}
+   & 2019
+   & China / EE. UU.
+   & FRAP (competencia de fases con RL)
+   & Tiempo fijo, SOTL y métodos de RL (DQN)
+   & Simulación
+   & --
+   & 6{,}5 \\
+\midrule
+6
+   & Wei et al.~\cite{oe1_R0865}
+   & 2019
+   & China y EE. UU.
+   & PressLight: RL (DQN) con estado y recompensa derivados de Max Pressure
+   & FixedTime, GreenWave, MaxPressure y otros
+   & Simulación con datos reales y sintéticos
+   & --
+   & 6{,}5 \\
+\midrule
+7
+   & Astarita et al.~\cite{oe1_R0673}
+   & 2020
+   & Italia
+   & Sistema FCDATS: regulación semafórica en tiempo real con FCD, de la simulación a un experimento en campo
+   & Escenario sin vehículos conectados
+   & Mixta
+   & 70
+   & 4{,}25 \\
+\midrule
+8
+   & Ng y Kwok~\cite{oe1_R0679}
+   & 2020
+   & China
+   & Detección de objetos + algoritmo evolutivo para umbrales de conmutación
+   & Semáforo de ciclo fijo actual (FCTL)
+   & Simulación
+   & 57
+   & 4 \\
+\midrule
+9
+   & Hurtado-Gómez et al.~\cite{oe1_R0164}
+   & 2021
+   & Colombia
+   & YOLOv3-320 en Raspberry Pi + control semafórico por RL
+   & Tiempo fijo y recomendación básica
+   & Mixta
+   & 50
+   & 6{,}75 \\
+\midrule
+10
+   & Raeis y Leon-Garcia~\cite{oe1_R0238}
+   & 2021
+   & --
+   & DRL con equidad
+   & Max-Pressure, tiempo fijo
+   & Simulación
+   & --
+   & 4{,}5 \\
+\midrule
+11
+   & Singh et al.~\cite{oe1_R0378}
+   & 2021
+   & Taiwán
+   & Recocido cuántico (QUBO)
+   & Ciclo fijo
+   & Simulación
+   & 23{,}65
+   & 5{,}5 \\
+\midrule
+12
+   & Putra et al.~\cite{oe1_R0399}
+   & 2021
+   & --
+   & YOLOv3 + Jetson Nano
+   & --
+   & No reporta
+   & --
+   & 2{,}5 \\
+\midrule
+13
+   & Dave y Panchal~\cite{oe1_R0471}
+   & 2021
+   & --
+   & ETLSA (control para vehículos de emergencia)
+   & EVP-STC y WALABI (mecanismos de preemisión)
+   & Simulación
+   & 67
+   & 5 \\
+\midrule
+14
+   & Ali et al.~\cite{oe1_R0912}
+   & 2021
+   & --
+   & Lógica difusa con Webster modificado
+   & Webster, Webster modificado, lógica difusa
+   & Simulación con datos reales de campo
+   & --
+   & 5 \\
+\midrule
+15
+   & Zhang et al.~\cite{oe1_R0981}
+   & 2021
+   & --
+   & CIL-DDQN (RL independiente débilmente cooperativo)
+   & Otros métodos de control
+   & No reporta
+   & --
+   & 6{,}5 \\
+\midrule
+16
+   & Singh et al.~\cite{oe1_R0226}
+   & 2022
+   & India
+   & CCCITS: fases semafóricas con algoritmos de inspiración natural (PSO, GA, ACO) y retroalimentación colectiva
+   & Algoritmo convencional (Dijkstra)
+   & Simulación
+   & --
+   & 2{,}5 \\
+\midrule
+17
+   & Yoshioka et al.~\cite{oe1_R0249}
+   & 2022
+   & Japón
+   & Cálculo de parámetros de control MODERATO con razón de carga a partir de datos de sondas
+   & Razón de carga medida con detectores
+   & Datos reales (comparación con detectores)
+   & --
+   & 3{,}5 \\
+\midrule
+18
+   & Prathap et al.~\cite{oe1_R0422}
+   & 2022
+   & --
+   & YOLOv4 + temporización por densidad
+   & Otros YOLO y sistemas de predicción
+   & Simulación
+   & --
+   & 3{,}5 \\
+\midrule
+19
+   & Kumarasamy et al.~\cite{oe1_R0121}
+   & 2023
+   & EE. UU.
+   & DGMARL + gemelo digital
+   & Plan coordinado-accionado de la ciudad
+   & Simulación
+   & 44{,}27
+   & 4{,}5 \\
+\midrule
+20
+   & Zhang et al.~\cite{oe1_R0141}
+   & 2023
+   & China
+   & Gemelo digital + TCN con atención para predecir tráfico y fijar fases
+   & Tiempo fijo y Webster
+   & Simulación con datos reales
+   & 27{,}1
+   & 5 \\
+\midrule
+21
+   & Park et al.~\cite{oe1_R0202}
+   & 2023
+   & Corea del Sur
+   & Control sensible al tráfico CVVR con predicción de llegada de colas por carril y prioridad BRT
+   & Control sin V2X (referencia por confirmar)
+   & Simulación
+   & 50
+   & 4{,}5 \\
+\midrule
+22
+   & Zhang et al.~\cite{oe1_R0224}
+   & 2023
+   & China
+   & CTAS: predicción de cola y distancia + algoritmo genético con horizonte rodante (prioridad de buses C-V2X)
+   & L-TSP, PACT y CTA
+   & Simulación con datos medidos
+   & 43{,}9
+   & 4{,}5 \\
+\midrule
+23
+   & Oh y Kim~\cite{oe1_R0225}
+   & 2023
+   & Corea del Sur
+   & Red neuronal que genera tiempos de señal en tiempo real a partir de datos de SI
+   & Método de uso práctico (planes por franja horaria)
+   & Simulación
+   & 22
+   & 3{,}5 \\
+\midrule
+24
+   & Thamilselvam et al.~\cite{oe1_R0252}
+   & 2023
+   & Mónaco
+   & RL multiagente descentralizado con Q-learning profundo
+   & RL de un agente, control actuado y tiempo fijo
+   & Simulación (tráfico sintético y MoST)
+   & --
+   & 6 \\
+\midrule
+25
+   & Cheng et al.~\cite{oe1_R0254}
+   & 2023
+   & China
+   & YOLO-X para flujo + LSTM para predicción + algoritmo Snake Optimization para tiempos
+   & Tiempo fijo; comparado con GA y PSO
+   & Simulación
+   & 23{,}34
+   & 4 \\
+\midrule
+26
+   & Shi et al.~\cite{oe1_R0309}
+   & 2023
+   & --
+   & DRL con autocodificador convolucional (CAE) para el estado de tráfico
+   & Tiempo fijo y control actuado
+   & Simulación
+   & --
+   & 5 \\
+\midrule
+27
+   & Mishra et al.~\cite{oe1_R0331}
+   & 2023
+   & --
+   & Control adaptativo con parámetros fusionados de datos de multitud (Google)
+   & Tiempo fijo
+   & Simulación
+   & --
+   & 4{,}5 \\
+\midrule
+28
+   & Deshpande y Hsieh~\cite{oe1_R0595}
+   & 2023
+   & EE. UU.
+   & Intervalos dinámicos por categoría de volumen con CNN y lógica de escalera (PLC)
+   & Tiempo fijo y semidinámico
+   & Simulación (con implementación en PLC)
+   & 27
+   & 6{,}5 \\
+\midrule
+29
+   & Hassan et al.~\cite{oe1_R0627}
+   & 2023
+   & Pakistán y EAU
+   & DQL multiagente colaborativo
+   & Modelo base MDRL
+   & Mixta
+   & --
+   & 5{,}25 \\
+\midrule
+30
+   & Jaramillo-Alcazar et al.~\cite{oe1_R0789}
+   & 2023
+   & Ecuador
+   & IA + visión por computador + blockchain en modelo de ciudad simulada
+   & --
+   & Simulación
+   & 20
+   & 4{,}5 \\
+\midrule
+31
+   & Dasgupta et al.~\cite{oe1_R0057}
+   & 2024
+   & --
+   & Gemelo digital + ATSC (DT1 y DT2)
+   & Algoritmo adaptativo por densidad
+   & Simulación
+   & 52
+   & 5 \\
+\midrule
+32
+   & Kumarasamy et al.~\cite{oe1_R0113}
+   & 2024
+   & --
+   & DGMARL + gemelo digital
+   & Control accionado
+   & Simulación
+   & 55{,}38
+   & 5 \\
+\midrule
+33
+   & Pang et al.~\cite{oe1_R0165}
+   & 2024
+   & --
+   & RL con módulo de predicción LSTM (Predict-LSTM) bajo retardos de comunicación
+   & Tiempo fijo, SOTL, Webster
+   & Simulación
+   & 38{,}2
+   & 6 \\
+\midrule
+34
+   & Kim y Yoon~\cite{oe1_R0406}
+   & 2024
+   & EE. UU.
+   & MPC con red neuronal para predicción de volumen + GA para pesos
+   & Tiempo fijo de cuatro fases
+   & Simulación (tres cruces basados en una vía real)
+   & 21
+   & 5{,}5 \\
+\midrule
+35
+   & Wang et al.~\cite{oe1_R0502}
+   & 2024
+   & China y EE. UU.
+   & SD3-Light: RL fuera de línea que predice fases y duraciones
+   & Métodos tradicionales y de RL
+   & Simulación con conjuntos de datos abiertos
+   & --
+   & 5{,}5 \\
+\midrule
+36
+   & Zahwa et al.~\cite{oe1_R0531}
+   & 2024
+   & Australia
+   & Controlador semafórico de lógica difusa
+   & Control de tiempo fijo
+   & Simulación (dos intersecciones)
+   & --
+   & 5 \\
+\midrule
+37
+   & Yang et al.~\cite{oe1_R0848}
+   & 2024
+   & China y EE. UU.
+   & MalLight (control coordinado ante fallas de semáforos)
+   & Fixed-Time, MaxPressure, Advanced-PressLight, IDQN
+   & Simulación
+   & 48{,}6
+   & 5{,}5 \\
+\midrule
+38
+   & Ashkanani et al.~\cite{oe1_R0042}
+   & 2025
+   & --
+   & YOLOv11 + reconocimiento de placas con temporización adaptativa (Raspberry Pi y Arduino)
+   & DQN con lógica difusa y tiempo fijo
+   & Simulación
+   & 18{,}46
+   & 5{,}5 \\
+\midrule
+39
+   & Korade et al.~\cite{oe1_R0156}
+   & 2025
+   & India
+   & YOLOv9 + temporización por longitud de cola
+   & Tiempo fijo
+   & No reporta
+   & 77
+   & 3 \\
+\midrule
+40
+   & Skoropad et al.~\cite{oe1_R0337}
+   & 2025
+   & Serbia
+   & DQN y PPO para fases + LSTM, ARIMA y GNN para predicción
+   & Sistema de tiempo fijo y sistema avanzado
+   & Simulación (línea base con datos 2022--2024)
+   & 33
+   & 5 \\
+\midrule
+41
+   & Alruyshid et al.~\cite{oe1_R0388}
+   & 2025
+   & Irak
+   & YOLOv10 con prioridad de emergencias y buses
+   & Tiempo fijo
+   & Simulación
+   & 21{,}64
+   & 5 \\
+\midrule
+42
+   & Wang y Shao~\cite{oe1_R0404}
+   & 2025
+   & China
+   & Webster + PID con parámetros optimizados por GA
+   & Tiempo fijo, control adaptativo en tiempo real y PID sin optimizar
+   & Simulación
+   & 17{,}3
+   & 4{,}5 \\
+\midrule
+43
+   & Nigam et al.~\cite{oe1_R0433}
+   & 2025
+   & India
+   & Detección en paralelo (YOLOv8 y Faster R-CNN), seguimiento ByteTrack, ocupación espacial y LSTM o regresión para predecir el tiempo de verde
+   & YOLOv8 original, YOLOv8 mejorado y Faster R-CNN (solo detección)
+   & No reporta
+   & --
+   & 6 \\
+\midrule
+44
+   & Azfar et al.~\cite{oe1_R0468}
+   & 2025
+   & EE. UU.
+   & MARL con detección por cámaras de infraestructura
+   & Tiempo fijo y accionado
+   & Simulación
+   & --
+   & 6{,}5 \\
+\midrule
+45
+   & Alruwaili et al.~\cite{oe1_R0553}
+   & 2025
+   & Arabia Saudita
+   & LSTM (audio) + ResNet18 (imagen) con fusión; prioridad semafórica en Raspberry Pi
+   & --
+   & Prototipo / evaluación del modelo
+   & --
+   & 5{,}5 \\
+\midrule
+46
+   & Medvei et al.~\cite{oe1_R0560}
+   & 2025
+   & Rumania
+   & YOLOv8 + PPO con comunicación TLS a la nube
+   & Tiempo fijo y otros controladores
+   & Simulación
+   & 30{,}2
+   & 7 \\
+\midrule
+47
+   & Phan et al.~\cite{oe1_R0580}
+   & 2025
+   & Vietnam
+   & Dueling Double DQN (3DQN) con 1 M y 5 M pasos
+   & Control de tiempo fijo
+   & Simulación con demanda real
+   & --
+   & 6 \\
+\midrule
+48
+   & Alanazi et al.~\cite{oe1_R0003}
+   & 2026
+   & --
+   & GCN + RL en gemelo digital borde-nube
+   & Práctica existente (tiempo fijo)
+   & Simulación
+   & 17
+   & 5{,}5 \\
+\midrule
+49
+   & Ceapa et al.~\cite{oe1_R0064}
+   & 2026
+   & --
+   & Agente de IA con sensores IoT simulados (gemelo digital en SUMO)
+   & Tiempo fijo y controlador accionado
+   & Simulación
+   & 15{,}5
+   & 4{,}5 \\
+\midrule
+50
+   & Pavithra et al.~\cite{oe1_R0348}
+   & 2026
+   & India
+   & YOLOv8 en Raspberry Pi + regresión para tiempos de semáforo
+   & Semáforos de tiempo fijo (solo comparación cualitativa)
+   & Prototipo y datos de dron
+   & --
+   & 4 \\
+\midrule
+51
+   & Jha et al.~\cite{oe1_R0389}
+   & 2026
+   & EE. UU.
+   & Rejilla computacional + visión + control de fases adaptativo (puntuación por celda)
+   & Control previo (sin control adaptativo)
+   & Simulación con volúmenes reales de VDOT
+   & 23{,}4
+   & 5{,}5 \\
+\midrule
+52
+   & Kristiawan et al.~\cite{oe1_R0604}
+   & 2026
+   & Indonesia
+   & Detección multimodal (YOLOv5 + audio) en el borde
+   & Solo visión
+   & Campo
+   & --
+   & 5{,}75 \\
+\midrule
+53
+   & Vizcaino y Cosenza~\cite{oe1_R0800}
+   & 2026
+   & Ecuador
+   & Modelo basado en agentes; efecto del ciclo semafórico
+   & Distintas configuraciones de ciclo
+   & Simulación
+   & --
+   & 4 \\
+\end{longtable}
+}
+\end{landscape}
+
+\FloatBarrier
+\paragraph{Calidad metodológica.} La puntuación media fue de 4{,}94 sobre 8 (mediana 5{,}0; rango de 2{,}5 a 7{,}0). Los
+ítems mejor cumplidos fueron los objetivos claros (Q1, 0{,}99) y la línea base explícita (Q4, 0{,}76); los más débiles, la
+validación (Q5, 0{,}49), la variabilidad de las métricas (Q6, 0{,}52), las limitaciones declaradas (Q7, 0{,}50) y la
+disponibilidad de código o datos (Q8, 0{,}23).
+
+\paragraph{Observaciones de la revisión.} Entre los 53 estudios incluidos (2018--2026; 35 de ellos de 2023 en adelante):
+(i)~unos 40 se validan solo en simulación, con SUMO como simulador más usado; solo uno presenta validación en campo
+\cite{oe1_R0604} y tres más validación mixta \cite{oe1_R0164, oe1_R0627, oe1_R0673};
+(ii)~el aprendizaje por refuerzo aparece en 16 estudios, la visión por computadora en 15 y el gemelo digital en 7
+\cite{oe1_R0003, oe1_R0057, oe1_R0121, oe1_R0042, oe1_R0064, oe1_R0113, oe1_R0141}, pero en ninguno se identificó fusión
+bayesiana de fuentes heterogéneas ni una sombra digital con sincronización unidireccional del sistema físico al virtual;
+(iii)~al menos 29 estudios reportan una mejora porcentual en su mejor caso, de 15{,}5 a 77\,\% (mediana de 30\,\%), casi
+siempre frente al control de tiempo fijo, de modo que todos superan el umbral del 15\,\% de la pregunta de revisión sin que
+las cifras sean comparables entre sí (distintas métricas, escenarios y líneas base);
+(iv)~solo dos estudios son de ciudades latinoamericanas \cite{oe1_R0800, oe1_R0164}; y (v)~pocos publican código o datos.
+Los estudios semilla \cite{perezperalta2025ai, perezvargas2025gapfuzzy} añaden que el aprendizaje por refuerzo y el control
+difuso ya se han evaluado en simulaciones de Cuenca, pero sin visión por computadora ni fusión de fuentes. La brecha de
+validación en ciudades andinas latinoamericanas con tráfico mixto y red sensorial limitada, que el presente proyecto busca
+cubrir mediante \textit{Cuenca-ITS} y la plataforma SynchroCity, se confirma dentro de los límites ya indicados: lectura de
+108 de los 733 informes y cribado por un solo revisor, sin kappa entre revisores.
+
+\FloatBarrier
+\subsubsection*{6.\enspace Literatura complementaria (fuera del flujo PRISMA)}
+
+% [ACT-2026-10] Búsqueda dirigida del 28-oct-2026 (Busquedas/busqueda_dirigida.py, OpenAlex).
+Para comprobar los vacíos señalados en las observaciones se hizo, el 28 de octubre de 2026, una búsqueda dirigida en
+OpenAlex~\cite{priem2022openalex} (14 cadenas por tema, 12 resultados por cadena, desde 2018). No forma parte del flujo PRISMA
+ni se aplicaron sobre ella todos los criterios de selección: se usa como fuente complementaria para el marco comparativo y
+la discusión, y ninguno de sus trabajos se cuenta entre los 53 incluidos. Identificó trabajos relevantes que las cadenas del
+OE1 no recuperaron (Tabla~\ref{tab:complementaria}); entre ellos, una sombra digital de movilidad urbana
+\cite{comp_umds}, que acota la novedad de este proyecto: no está en cada pieza (detección, seguimiento, fusión), sino en
+combinar cámara propia, fusión de tres fuentes y una sombra digital como banco de pruebas de control en una ciudad
+intermedia andina. El código del criterio de exclusión entre paréntesis indica por qué el trabajo no entraría en los 53.
+
+{\small
+\begin{longtable}{p{3.2cm} p{0.9cm} p{5.6cm} p{4.7cm}}
+\caption{Literatura complementaria identificada con la búsqueda dirigida (fuera de los 53 estudios incluidos).}
+\label{tab:complementaria}\\
+\toprule
+\textbf{Trabajo} & \textbf{Año} & \textbf{Qué aporta} & \textbf{Relación con SynchroCity} \\
+\midrule
+\endfirsthead
+\multicolumn{4}{c}{\tablename~\thetable{} --- continuación}\\
+\toprule
+\textbf{Trabajo} & \textbf{Año} & \textbf{Qué aporta} & \textbf{Relación con SynchroCity} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Rodríguez-Gómez et al.~\cite{comp_umds} & 2026 & Sombra digital de movilidad urbana (Málaga) que integra datos heterogéneos en tiempo real e históricos y se conecta a SUMO & Antecedente conceptual más cercano de la sombra digital; no trata control semafórico ni visión (EC2) \\
+\midrule
+Zamora y Ticona~\cite{comp_peru} & 2026 & Aprendizaje por refuerzo profundo para control semafórico adaptativo en Perú & Antecedente regional (sin visión ni fusión); su tesis de origen (UTP, 2025) reporta reducciones de espera de 97{,}5 a 98{,}4\,\% en SUMO, magnitud que exige verificar la línea base (solo se leyó el resumen) \\
+\midrule
+Bihanda et al.~\cite{comp_rtdetr} & 2024 & Conteo y seguimiento vehicular con RT-DETR y ByteTrack & Referencia para el módulo de visión del OE2; no trata control (EC2) \\
+\midrule
+Zhang et al.~\cite{comp_homog} & 2024 & Homografía 2D para obtener datos de tráfico de cámaras CCTV & Referencia para cuantificar el error de homografía (OE2); preprint sin revisión por pares (EC1) \\
+\midrule
+Klüber et al.~\cite{comp_bayesv2x} & 2019 & Red bayesiana que fusiona V2X y Bluetooth para estimar el estado del tráfico & Apoyo para la fusión bayesiana del OE3; estimación sin control (EC2) \\
+\midrule
+Papapanagiotou et al.~\cite{comp_kalmanfcd} & 2019 & Filtro de Kalman para estimar giros en intersecciones semaforizadas con vehículos flotantes & Apoyo para la fusión del OE3; estimación sin control (EC2) \\
+\midrule
+Xing et al.~\cite{comp_tsefusion} & 2022 & Revisión de estimación del estado del tráfico con fusión de datos multifuente & Contexto del OE3; revisión (EC3) \\
+\midrule
+Kashinath et al.~\cite{comp_fusionrev} & 2021 & Revisión de métodos de fusión de datos para el análisis de flujo con varios sensores & Contexto del OE3; revisión (EC3) \\
+\midrule
+Contreras y Gamess~\cite{comp_vanet} & 2020 & Conteo en tiempo real de vehículos detenidos en un semáforo con redes vehiculares (Venezuela y EE. UU.) & Contexto regional; sin visión ni control (EC2) \\
+\end{longtable}
+}
+
+\end{document}
