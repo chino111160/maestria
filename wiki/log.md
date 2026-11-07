@@ -1134,3 +1134,7 @@ El usuario pidió una versión menos técnica (nivel principiante) y que el resu
 ## [2026-11-06] query | Kitchenham frente a PRISMA 2020 en el Anexo 1 y guía de repaso v6
 
 Pregunta del usuario: si la revisión PRISMA 2020 del PDF corregido es la del curso de M1 y si coincide con las guías de Kitchenham. Hallazgos: C5 no nombra PRISMA ni Kitchenham (estructura de tipo Kitchenham); el PDF cita PRISMA 2020 y no a Kitchenham; imprecisión de «cuatro fases» (PRISMA 2020 tiene tres bloques); sin registro de protocolo ni segundo revisor. Se corrigió [revision-sistematica-prisma](conceptos/revision-sistematica-prisma.md) (que llamaba PRISMA al contenido de M1), [m1-sistemas-investigacion](modulos/m1-sistemas-investigacion.md), el [índice](index.md) y la [bitácora](tesis/bitacora.md). Se generó la guía v6 (versión corregida con fórmulas y apartado Kitchenham) y una propuesta de redacción en `tesis/sombra digital/Final/MCIE_corregido/`.
+
+## [2026-11-06] sintesis | Presentación de sustentación y copia del .tex con Kitchenham
+
+Se aplicó la oración de Kitchenham y PRISMA 2020 a una copia del `.tex` del protocolo corregido (recompilado, 45 págs.) y se preparó `SynchroCity_sustentacion_protocolo.pptx` (23 diapositivas con notas, ~30 min) a partir de él. Detalle en la [bitácora](tesis/bitacora.md); entrada en el [índice](index.md). Archivos locales en `tesis/sombra digital/Final/MCIE_corregido/`.

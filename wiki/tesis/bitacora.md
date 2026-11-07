@@ -14,6 +14,14 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-11-06] Presentación de sustentación del protocolo corregido y copia del .tex con Kitchenham
+
+Se aplicó la oración propuesta (proceso de revisión según Kitchenham y Charters; reporte según PRISMA 2020 con diagrama de tres bloques) en una **copia** del `.tex` del protocolo corregido, junto con las dos entradas `.bib` (`kitchenham2007guidelines`, `page2021statement`) y el cambio de «cuatro fases/estadios» por «las etapas» en la sección 4.1 y el apartado 2 del Anexo 1. Se recompiló sin errores: 45 páginas (una más que el original, por las dos referencias nuevas). Los originales de `corregido_4_vigente/` no se tocaron. Quedó en `tesis/sombra digital/Final/MCIE_corregido/protocolo_kitchenham/`.
+
+A partir de esa versión se preparó la presentación de sustentación, `SynchroCity_sustentacion_protocolo.pptx`, en `MCIE_corregido/` (23 diapositivas, notas del orador en todas). Dura unos 30,5 min con marcas de tiempo en las notas: marco y problema (3-6), propuesta con seis objetivos y arquitectura (7-9), metodología en seis fases con la revisión sistemática de 53 estudios, la fusión bayesiana y el cronograma (10-17), y cierre con criterios de éxito, riesgos y aportes (18-20); más preguntas (21) y dos de respaldo (preguntas probables del jurado y referencias clave). Reemplaza en contenido a la presentación de 17 diapositivas de la versión obs-director v3, que seguía con cuatro objetivos y la capa de tráfico de Google y Waze.
+
+Advertencias: el ejemplo numérico de fusión (cámara 42 con σ = 2, histórico 50 con σ = 6) es ilustrativo y está rotulado así; las notas suman unas 4 800 palabras (guion y apartes «si preguntan», para ensayar y recortar); la afirmación de que el borrador del protocolo se redactó el mismo día de la búsqueda (27-oct-2026) y no se registró proviene del PDF, no de una confirmación del usuario; los números de ítem de PRISMA y el detalle del diagrama de tres bloques se citaron de memoria y deben verificarse en Page et al. (2021).
+
 ## [2026-11-06] Guía de repaso v6 (versión corregida con fórmulas) y revisión Kitchenham frente a PRISMA 2020
 
 Se revisó si la revisión sistemática del Anexo 1 del PDF corregido coincide con el curso de M1 y con las guías de Kitchenham. Resultado: las diapositivas de M1 no nombran ni PRISMA ni a Kitchenham, pero su estructura coincide con la de Kitchenham y Charters (2007); el PDF cita solo PRISMA 2020 (ref. [28], el artículo de explicación y elaboración) y usa elementos de Kitchenham sin nombrarlos. Detalle y puntos a cuidar (diagrama de tres bloques y no «cuatro fases», borrador de protocolo del mismo día de la búsqueda, segundo revisor, bola de nieve) en [revision-sistematica-prisma](../conceptos/revision-sistematica-prisma.md).
