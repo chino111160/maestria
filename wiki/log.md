@@ -1138,3 +1138,7 @@ Pregunta del usuario: si la revisión PRISMA 2020 del PDF corregido es la del cu
 ## [2026-11-06] sintesis | Presentación de sustentación y copia del .tex con Kitchenham
 
 Se aplicó la oración de Kitchenham y PRISMA 2020 a una copia del `.tex` del protocolo corregido (recompilado, 45 págs.) y se preparó `SynchroCity_sustentacion_protocolo.pptx` (23 diapositivas con notas, ~30 min) a partir de él. Detalle en la [bitácora](tesis/bitacora.md); entrada en el [índice](index.md). Archivos locales en `tesis/sombra digital/Final/MCIE_corregido/`.
+
+## [2026-11-06] sintesis | Cronograma en tres etapas (nov 2026 – dic 2027)
+
+El cronograma de la tesis pasa a tres etapas entre noviembre de 2026 y diciembre de 2027 (E1 nov–feb, E2 mar–jul, E3 ago–dic). Se actualizaron la copia del `.tex`, la presentación de sustentación y la guía de repaso v6 en `MCIE_corregido/`, y en el wiki [cronograma](tesis/cronograma.md), [protocolo](tesis/protocolo.md), el concepto de revisión sistemática, los pendientes y la [bitácora](tesis/bitacora.md).

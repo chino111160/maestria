@@ -14,6 +14,12 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-11-06] Cronograma en tres etapas (nov 2026 – dic 2027) y ajuste de los documentos de `MCIE_corregido/`
+
+Por indicación del usuario, el periodo del cronograma pasa a ser de **noviembre de 2026 a diciembre de 2027 (14 meses)**, repartido en tres etapas: E1 (nov 2026 – feb 2027), E2 (mar – jul 2027) y E3 (ago – dic 2027). Cada actividad de la Tabla 2 pasó de su semestre anterior a la etapa equivalente (S1→E1, S2→E2, S3→E3). Se usa «etapa» para no confundirla con las 6 fases de la metodología. La Act 1.1 (búsqueda del 27-oct-2026) queda antes de abrirse el periodo y se documenta y cierra en E1; el sometimiento a conferencia (tercer trimestre de 2027) cae casi todo en E3.
+
+Se actualizaron la copia del `.tex` con su PDF (45 págs.; commit `94b21e9`), la presentación de sustentación (diapositiva 17 y notas) y la guía de repaso v6 (Bloque 10, tabla de actividades y ejemplos; ahora 67 fórmulas). Además se retiró de esos tres documentos la mención a la concordancia entre revisores: el cribado se describe solo como hecho por un solo revisor, limitación declarada. Se corrigieron [cronograma](cronograma.md), [protocolo](protocolo.md), el concepto de revisión sistemática y los pendientes. Las entradas históricas de esta bitácora y del log no se reescriben.
+
 ## [2026-11-06] Presentación de sustentación del protocolo corregido y copia del .tex con Kitchenham
 
 Se aplicó la oración propuesta (proceso de revisión según Kitchenham y Charters; reporte según PRISMA 2020 con diagrama de tres bloques) en una **copia** del `.tex` del protocolo corregido, junto con las dos entradas `.bib` (`kitchenham2007guidelines`, `page2021statement`) y el cambio de «cuatro fases/estadios» por «las etapas» en la sección 4.1 y el apartado 2 del Anexo 1. Se recompiló sin errores: 45 páginas (una más que el original, por las dos referencias nuevas). Los originales de `corregido_4_vigente/` no se tocaron. Quedó en `tesis/sombra digital/Final/MCIE_corregido/protocolo_kitchenham/`.

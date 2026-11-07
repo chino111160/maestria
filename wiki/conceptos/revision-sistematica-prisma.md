@@ -59,10 +59,10 @@ Puntos a cuidar en el Anexo 1 (detalle en la guía de repaso v6, Bloque 5):
 
 - **«Cuatro fases» del diagrama.** PRISMA 2020 organiza el diagrama en tres bloques (identificación, cribado, inclusión); las cuatro etapas (con elegibilidad aparte) eran de la versión de 2009. El PDF dice «cuatro fases/estadios» en 4.1 y en el apartado 2 del anexo. Verificar en la figura oficial.
 - **Orden del protocolo.** El borrador del protocolo es del 27-oct-2026, el mismo día que la búsqueda; no afirmar que se fijó antes de buscar. No consta registro del protocolo (p. ej. OSF).
-- **Segundo revisor.** El protocolo preveía el 20 % con kappa; no se hizo y está declarado como limitación (Kitchenham también lo recomienda).
+- **Segundo revisor.** No hubo: el cribado lo hizo una sola persona, y está declarado como limitación (Kitchenham también lo recomienda; PRISMA 2020 pide reportar el número de revisores, no exige doble revisión).
 - **Bola de nieve** (Wohlin 2014): no se aplicó; la búsqueda en OpenAlex del 28-oct queda fuera del flujo.
 
-Oración propuesta para la sección 4.1 y entradas `.bib`: `tesis/sombra digital/Final/MCIE_corregido/Propuesta_Kitchenham_PRISMA.docx` (no se modificó el `.tex` del protocolo). Los números de ítem de PRISMA y el detalle del diagrama están citados de memoria y deben comprobarse en Page et al. (2021).
+La oración propuesta para la sección 4.1 y las entradas `.bib` están aplicadas en una **copia** del `.tex` del protocolo: `tesis/sombra digital/Final/MCIE_corregido/protocolo_kitchenham/` (el original de `corregido_4_vigente/` no se modificó). Los números de ítem de PRISMA y el detalle del diagrama están citados de memoria y deben comprobarse en Page et al. (2021).
 
 ## Evaluación asociada: Trabajo Final (40 pts)
 

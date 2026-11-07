@@ -60,4 +60,4 @@ Los de mayor puntaje (6 o más): R0164, R0165, R0252, R0433, R0468, R0560, R0580
 
 - Los 108 evaluados no son una muestra aleatoria (predominan los de acceso abierto y los que se pudieron descargar); queda declarado como limitación en el diagrama PRISMA.
 - Los porcentajes de mejora no son comparables entre sí (distintas métricas, escenarios y líneas base).
-- El cribado de título y resumen aún no tiene el kappa del segundo revisor.
+- El cribado de título y resumen lo hizo un solo revisor, sin segundo revisor independiente; queda declarado como limitación.

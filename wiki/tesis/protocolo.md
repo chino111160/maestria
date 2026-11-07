@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, protocolo, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-18
+fecha_actualizacion: 2026-11-06
 fuentes: 1
 estado: activo
 ---
@@ -71,9 +71,9 @@ El grupo de investigación (Quito, Barbecho, Alvarado — reporte institucional 
 
 Servidor DEET (AMD EPYC 7702P 64 núcleos, 512GB RAM, NVIDIA RTX 3090) para entrenamiento/RL/SUMO paralelo; NVIDIA Jetson Orin Nano (8GB, TensorRT) para inferencia en borde; SUMO 1.20, Python 3.11, PyTorch, Ultralytics YOLO, OpenCV, TraCI/LibSUMO, Three.js/Leaflet.js; Google Maps Platform + Waze for Cities (programa académico); datos DGM/EMOV-EP vía convenio institucional; Git institucional UCuenca + Google Drive/OneDrive.
 
-## Cronograma (3 semestres, jul 2026 – dic 2027)
+## Cronograma (3 etapas, nov 2026 – dic 2027)
 
-S1 (jul-dic 2026): revisión sistemática (OE1), adquisición de datos y construcción Cuenca-ITS (OE2). S2 (ene-jun 2027): módulo de fusión bayesiana y validación espacio-temporal (OE3), inicio de evaluación CSA (OE4). S3 (jul-dic 2027): evaluación CSA completa, redacción de artículo y cierre (OE5). Ver tabla completa en el PDF fuente (Tabla 2).
+E1 (nov 2026 – feb 2027): cierre de la revisión sistemática (OE1), adquisición de datos y construcción Cuenca-ITS (OE2). E2 (mar – jul 2027): módulo de fusión bayesiana y validación espacio-temporal (OE3), inicio de evaluación CSA (OE4). E3 (ago – dic 2027): evaluación CSA completa, redacción de artículo y cierre (OE5). Detalle y ruta crítica en [[cronograma]]; la tabla completa está en la Tabla 2 del protocolo corregido.
 
 **Riesgos principales**: no conseguir acceso a cámaras municipales (mitigación: cámaras IP propias en intersecciones piloto); restricciones de ToS de Google Maps (mitigación: migrar a OSM+TomTom Flow); convenio Waze no aprobado (mitigación: solo Google Maps + históricos); datos históricos incompletos (mitigación: cruce de fuentes + limpieza manual); costo computacional del RL (mitigación: Webster dinámico de respaldo, PPO paralelo); generalización a clases minoritarias como motos/triciclos (mitigación: sobremuestreo + data augmentation).
 
