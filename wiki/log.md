@@ -1150,3 +1150,7 @@ El usuario pidió cuál de los seis temas del enunciado conviene a la tesis; se 
 ## [2026-11-07] ingest | Esqueleto alternativo del Tema 1 (planificación de tiempo real, variante RTA)
 
 A pedido del usuario se preparó el Tema 1 junto al del Tema 6: `M6_.../Proyecto_Final_RTOS_Tema1/` (plantillas de diseño, especificación, verificación, investigación, bitácora e informe IEEE; guía de teoría en lenguaje sencillo; calculadora `scripts/rta.py` probada contra el ejemplo clásico con R = 1, 3, 10). Sin tareas ni firmware elegidos por nadie, porque la rúbrica evalúa las decisiones propias previas al uso de la IA. Se creó el concepto [planificacion-tiempo-real-rta](conceptos/planificacion-tiempo-real-rta.md) y se actualizó la [entidad del proyecto final](entidades/proyecto-final-m6-rtos-verificacion-ia.md). En ambas plantillas de informe se corrigió `\url` sin el paquete `url`; las dos compilan.
+
+## [2026-11-07] ingest | Instalación de Wokwi (CLI y extensión de VS Code)
+
+Con la autorización del usuario se instalaron `wokwi-cli` 0.29.1 (script oficial `install.ps1`, leído antes de ejecutarlo: baja el binario de GitHub a `~/.wokwi/bin` y lo agrega al PATH del usuario) y la extensión *Wokwi for VS Code* 4.1.0. Pendiente del usuario: activar la licencia de la extensión (F1, «Wokwi: Request a new License») y crear el token de la CLI. Detalle en [proyecto-final-m6-rtos-verificacion-ia](entidades/proyecto-final-m6-rtos-verificacion-ia.md).
