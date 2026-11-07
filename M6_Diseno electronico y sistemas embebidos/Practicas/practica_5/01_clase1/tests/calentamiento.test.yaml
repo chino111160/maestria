@@ -1,0 +1,12 @@
+# Variante de la prueba: se usa tests/diagram_caliente.json (NTC a 60 °C desde el arranque),
+# porque el NTC no tiene controles de automatización en Wokwi CLI.
+# Ejecutar: wokwi-cli . --diagram-file tests/diagram_caliente.json --scenario tests/calentamiento.test.yaml --timeout 8000
+name: 'Practica 5 Parte 1 - calentamiento (NTC a 60 C)'
+version: 1
+author: 'Efraín Alvarado'
+steps:
+  - wait-serial: 'Rele ventilador: ENCENDIDO'
+  - expect-pin:
+      part-id: esp
+      name: 25
+      value: 1
