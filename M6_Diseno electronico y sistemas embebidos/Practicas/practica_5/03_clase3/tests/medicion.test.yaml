@@ -1,0 +1,16 @@
+# Práctica 5, Parte 3 (borrador provisional) — medición bajo estrés: NTC a 60 °C (relé encendido,
+# tests/diagram_caliente.json) y potenciómetro al tope (aviso de sobrecorriente en cada ciclo),
+# que es el caso que más stack y más consola usa. Termina con el 4.º informe de T_monitor (t = 40 s),
+# ya con el segundo ciclo de T_temperatura (t = 30 s).
+# Ejecutar: wokwi-cli . --diagram-file tests/diagram_caliente.json --scenario tests/medicion.test.yaml --timeout 55000 --serial-log-file evidencia/serial_medicion.log
+name: 'Practica 5 Parte 3 - medicion bajo estres'
+version: 1
+author: 'Efraín Alvarado'
+steps:
+  - wait-serial: '--- PANEL DEL TABLERO ---'
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - wait-serial: '[MON] ===== t='
+  - wait-serial: '[MON] heap'
+  - wait-serial: '[MON] heap'
+  - wait-serial: '[MON] heap'
+  - wait-serial: '[MON] heap'

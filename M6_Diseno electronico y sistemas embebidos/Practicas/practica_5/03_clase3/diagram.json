@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "author": "Efraín Alvarado - Práctica 5, Parte 1",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -10, "left": -230, "attrs": {} },
+    { "type": "wokwi-ntc-temperature-sensor", "id": "ntc1", "top": 110, "left": -240, "attrs": {} },
+    { "type": "wokwi-pushbutton", "id": "btn1", "top": 230, "left": -230, "attrs": { "color": "green", "bounce": "0" } },
+    { "type": "wokwi-led", "id": "led1", "top": 20, "left": 280, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 90, "left": 255, "attrs": { "value": "220" } },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 180, "left": 270, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "pot1:VCC", "esp:3V3", "red", [] ],
+    [ "pot1:GND", "esp:GND.1", "black", [] ],
+    [ "pot1:SIG", "esp:34", "green", [] ],
+
+    [ "ntc1:VCC", "esp:3V3", "red", [] ],
+    [ "ntc1:GND", "esp:GND.1", "black", [] ],
+    [ "ntc1:OUT", "esp:35", "orange", [] ],
+
+    [ "btn1:1.l", "esp:27", "blue", [] ],
+    [ "btn1:2.l", "esp:GND.1", "black", [] ],
+
+    [ "esp:26", "r1:1", "purple", [] ],
+    [ "r1:2", "led1:A", "purple", [] ],
+    [ "led1:C", "esp:GND.2", "black", [] ],
+
+    [ "relay1:VCC", "esp:3V3", "red", [] ],
+    [ "relay1:GND", "esp:GND.2", "black", [] ],
+    [ "relay1:IN", "esp:25", "gold", [] ]
+  ],
+  "dependencies": {}
+}
