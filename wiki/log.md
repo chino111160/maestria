@@ -1170,3 +1170,7 @@ El usuario activó la licencia de la extensión de VS Code y simuló el proyecto
 ## [2026-11-07] ingest | Práctica 5, Parte 1 verificada con Wokwi CLI
 
 Con un token de Wokwi CI creado por el usuario (el primero se reemplazó porque quedó visible en una captura) se simuló el proyecto por línea de comandos: escenario de reposo y sobrecorriente, variante con el NTC a 60 °C para el relé, y una corrida de 121 s. Todo cumple la lista de verificación de la guía. Hallazgo: el NTC no tiene controles de automatización en Wokwi CLI. Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
+
+## [2026-11-09] ingest | Práctica 5, Partes 2 y 3 (borrador provisional)
+
+Sin las guías de las Partes 2 y 3, se dedujeron de la Parte 1 y de los parámetros del usuario. Parte 2: mutex, consola única por cola, pulsador con interrupción y antirrebote; verificada con Wokwi CLI. Parte 3: T_monitor mide stack, ciclos, CPU y heap; los stacks de 3072 B se ajustaron a 2048 a 2816 B (≈22 % menos) y se re-verificó. Tres interpretaciones mías por revisar (50 ms = carga simulada, núcleos 0/1, prioridades corregidas a Rate Monotonic) y un conflicto abierto (temperatura a 30 s frente a 1 s). Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).

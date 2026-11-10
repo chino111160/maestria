@@ -107,7 +107,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Práctica 4: simulación SPICE en Altium](entidades/practica-4-simulacion-spice-altium.md) — rectificador, filtros RC, sumador con opamps; modelos propios y resultados teórico/simulado (M6, 2026-10-19)
 - [Ejercicio: integridad de potencia con Power Analyzer](entidades/ejercicio-integridad-potencia-power-analyzer.md) — caída de voltaje, densidad de corriente y temperatura sobre la placa de la Práctica 3 (M6, 2026-10-26)
 - [Ejercicio: codiseño Altium–Fusion](entidades/ejercicio-codiseno-altium-fusion.md) — Push/Pull de la placa de la Práctica 2, tres cambios mecánicos, DRC y carcasa sin interferencias (M6, 2026-10-27)
-- [Práctica 5, Parte 1: nodo de monitoreo FreeRTOS](entidades/practica-5-nodo-monitoreo-freertos.md) — tres tareas (100 ms/1 s/1 s) con ADC, LED y relé en Wokwi; escrito y verificado estáticamente, sin compilar (M6, 2026-11-07)
+- [Práctica 5: nodo de monitoreo FreeRTOS (Partes 1 a 3)](entidades/practica-5-nodo-monitoreo-freertos.md) — Parte 1 verificada en Wokwi; Partes 2 y 3 (mutex, consola única, pulsador, medición y ajuste de stacks) como borrador provisional sin las guías (M6, 2026-11-09)
 - [Proyecto final M6: FreeRTOS en ESP32, Tema 6](entidades/proyecto-final-m6-rtos-verificacion-ia.md) — requisitos y rúbrica; esqueletos del Tema 6 (verificación del firmware generado por IA) y del Tema 1 (planificación de tiempo real) con Wokwi (M6, 2026-11-07)
 - [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
