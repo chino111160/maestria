@@ -1,0 +1,16 @@
+# Curso IBM «Tools for quantum advantage» — mis notas por lección
+
+Portada: <https://quantum.cloud.ibm.com/learning/courses/tools-for-quantum-advantage>. Ficha en el wiki: [curso-ibm-tools-for-quantum-advantage](../../wiki/entidades/curso-ibm-tools-for-quantum-advantage.md). Según su portada: explora las herramientas para el camino hacia la ventaja cuántica (supresión, mitigación, detección y corrección de errores); cada método se explica en teoría y se practica con Qiskit; discute en qué escenarios sirve cada uno y cuáles se pueden combinar o entran en conflicto. Instructor, prerrequisitos y versión de Qiskit no aparecen en la portada.
+
+| Lección | Página (slug) | Notas | Estado |
+|---|---|---|---|
+| 1. Introduction | `introduction` | — | pendiente |
+| 2. Noise and errors | `noise-and-errors` | — | pendiente |
+| 3. Error suppression | `error-suppression` | — | pendiente |
+| 4. Error mitigation | `error-mitigation` | — | pendiente |
+| 5. Error correction I | `error-correction-i` | — | pendiente |
+| 6. Error correction II | `error-correction-ii` | — | pendiente |
+| 7. Modern workflows | `modern-workflows` | — | pendiente |
+| Examen | `exam` | — | según la portada, el examen y la insignia siguen en desarrollo y las lecciones se publican por etapas; no lo realizo |
+
+Las páginas las leo con el navegador integrado (texto completo, no resumen) y verifico cada afirmación con scripts en [`../elementos/`](../elementos/) (a partir del 38). Enlaza con [`../curso-ibm-qec/`](../curso-ibm-qec/) (corrección de errores) y [`../curso-ibm-vad/`](../curso-ibm-vad/README.md) (mitigación en VQE).

@@ -1394,3 +1394,7 @@ Leída completa (12 715 caracteres; sin figuras ni respuestas ocultas; hardware 
 ## [2026-11-11] ingest | Curso IBM Quantum Diagonalization Algorithms, página del examen
 
 Leída la página de entrada: 20 preguntas, mínimo 16 correctas, dos intentos antes del bloqueo temporal, encuesta posterior, insignia por Credly (comparte nombre, correo e insignia). No se lanzó ni se realizó el examen y no se compartieron datos personales. Ficha: [[entidades/curso-ibm-quantum-diagonalization-algorithms]].
+
+## [2026-11-11] ingest | Curso IBM Tools for Quantum Advantage, portada e índice
+
+Leída la portada: curso sobre supresión, mitigación, detección y corrección de errores, con 7 lecciones (Introduction, Noise and errors, Error suppression, Error mitigation, Error correction I y II, Modern workflows) y un examen que sigue en desarrollo. Aún ninguna lección leída. Ficha: [[entidades/curso-ibm-tools-for-quantum-advantage]]. Notas en `cuantica/curso-ibm-ventaja/`.
