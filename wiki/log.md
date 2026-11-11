@@ -1262,3 +1262,7 @@ Búsqueda de fuentes para los puntos pendientes. Tres lecturas parciales por sub
 ## [2026-11-11] ingest | Curso IBM General formulation, lección Quantum channels
 
 Cuatro páginas leídas por un subagente (texto vía extractor: fórmulas transcritas). Respaldan canal CPTP, Kraus, Stinespring, Choi y los canales reset, dephasing y despolarizante. No aparecen amortiguamiento de amplitud, bit-flip ni T1/T2. Nuevo script `cuantica/11_canales_kraus.py` (paso 11) que lo comprueba (su parte 7, amortiguamiento de amplitud y T1, es derivación propia). Notas en `cuantica/curso-ibm-general/leccion-2-quantum-channels.md`; ficha en [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]].
+
+## [2026-11-11] ingest | T1/T2 y amortiguamiento de amplitud (Krantz 2019, doc de Qiskit Aer)
+
+Dos lecturas por subagentes: Krantz et al. 2019 (versión ar5iv, parte literal y parte por resumen) y las cuatro páginas de ruido de la doc de Qiskit Aer 0.18.2. Respaldan T1, T2, Tφ, T2 ≤ 2T1 y los Kraus de amortiguamiento de amplitud y de fase; la doc no da la conversión desde t, T1, T2 (la derivé yo) y confunde la población de |0>/|1> en `excited_state_population` (resuelto numéricamente: |1>). Nuevo `cuantica/12_relajacion_t1_t2.py` (paso 12). Siguen sin fuente la universalidad de {H,T,CNOT} y la entropía de entrelazamiento. Ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 5.

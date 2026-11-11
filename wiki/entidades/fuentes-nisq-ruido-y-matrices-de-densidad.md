@@ -39,6 +39,14 @@ Tres fuentes web buscadas el 2026-11-11 para respaldar los puntos que los dos cu
 
 Las cuatro páginas (`introduction`, `quantum-channel-basics`, `representations-of-channels`, `representation-equivalence`) se leyeron completas, pero por un extractor de modelo pequeño: **las fórmulas son su transcripción**, y los circuitos no se vieron. Notas en `cuantica/curso-ibm-general/leccion-2-quantum-channels.md`; comprobado numéricamente con `cuantica/11_canales_kraus.py`. Respalda canal CPTP (la transposición no es CP), Kraus/Stinespring/Choi y su equivalencia, y los canales reset, dephasing y despolarizante (completos y parciales). **No aparecen** amortiguamiento de amplitud, bit-flip, T1/T2 ni «relajación»; con esto la cobertura del curso pasa a 8 de 20 páginas.
 
+## 5. Adenda — T1/T2 y amortiguamiento de amplitud (2026-11-11)
+
+**Krantz et al. (2019), «A Quantum Engineer's Guide to Superconducting Qubits»**, *Appl. Phys. Rev.* 6, 021318, arXiv:1904.06560. Se leyó la versión HTML de ar5iv (no la publicada; el PDF no se pudo leer), en parte: literal la introducción, II.1 a II.3, III.1, III.2.1 a III.2.4 y III.5, y IV hasta IV.5; **III.3.2 en adelante, III.4 y el resto solo por resumen de un modelo**. Respalda: T1 es el tiempo de decaimiento 1/e de la energía (población del excitado ∝ e^(−Γ₁t)), con Γ₁ = Γ↓ + Γ↑; **Γ₂ = 1/T2 = Γ₁/2 + Γφ** (ec. 42; la forma 1/T2 = 1/(2T1) + 1/Tφ es equivalente, con el paso Γφ = 1/Tφ implícito); T2 nunca supera 2T1 (se alcanza sin desfase puro); T2* es el de Ramsey (sensible al ruido cuasi estático), T2E el del eco de Hahn; con ruido 1/f la pérdida de fase es gaussiana y formalmente no se puede escribir e^(−t/T2). Ejemplo de un transmon (Fig. 5): T1 = 85 µs, T2* = 95 o 98 µs (el pie y el texto discrepan), T2E = 120 µs; los tiempos intrínsecos «superan los 100 µs». **No aparecen** el término «amortiguamiento de amplitud», los operadores de Kraus ni la ecuación de Lindblad en lo leído literalmente.
+
+**Documentación de Qiskit Aer 0.18.2** (`thermal_relaxation_error`, `amplitude_damping_error`, `phase_damping_error`, `phase_amplitude_damping_error`; las cuatro leídas completas, sin ejemplos de código). Respalda los Kraus del amortiguamiento de amplitud con parámetro a (A₀ = diag(1, √(1−a)), A₁ = √a |0⟩⟨1|) y del de fase con b (A₀ = diag(1, √(1−b)), A₂ = √b |1⟩⟨1|), y que `thermal_relaxation_error(t1, t2, time)` exige T2 ≤ 2T1 (con T2 ≤ T1 es un reset mixto con unitario; con T1 < T2 ≤ 2T1 es un canal de Kraus general). **La doc no da la conversión de t, T1, T2 a los parámetros.** Además llama a `excited_state_population` población de |0⟩ en una página y de |1⟩ en otra; **lo resolví numéricamente (script 12): es la población de |1⟩ en equilibrio.**
+
+Comprobado con `cuantica/12_relajacion_t1_t2.py`: con a = 1 − e^(−t/T1) la población cae como e^(−t/T1) y la coherencia como e^(−t/2T1); con b = 1 − e^(−2t/Tφ) la coherencia cae como e^(−t/Tφ); su composición da e^(−t/T2) con 1/T2 = 1/(2T1) + 1/Tφ; los Kraus de Aer coinciden con los míos; `thermal_relaxation_error` reproduce e^(−t/T1) y e^(−t/T2) y rechaza T2 = 2,5 T1.
+
 ## Qué respaldan, qué no
 
 | Punto de mis páginas | Estado tras estas fuentes |
@@ -52,7 +60,8 @@ Las cuatro páginas (`introduction`, `quantum-channel-basics`, `representations-
 | La ventaja cuántica útil está por demostrar | **respaldada** (Preskill; cauto con QAOA y VQE) |
 | Mitigación ≠ corrección; extrapolación a ruido cero; lectura por inversión de matriz | **respaldadas** (Cai et al.) |
 | Plegado CX → CX CX CX; «exponencial exacta, lineal subestima» con ruido despolarizante | **sin respaldo textual**: es consecuencia de mi modelo simulado, no del artículo; el artículo solo dice que la inserción de identidades funciona bien con ruido despolarizante y que el ajuste exponencial suele dar menos sesgo que los polinomios |
-| T1 y T2 | **siguen sin respaldo** (ninguna de las tres lo cubre en lo leído) |
+| T1, T2, Tφ, T2 ≤ 2T1, 1/T2 = 1/(2T1) + 1/Tφ | **respaldados** (Krantz et al. 2019, leído en parte; ver adenda 5) |
+| Amortiguamiento de amplitud: Kraus y parámetro | **respaldado** en su forma de Kraus (doc de Qiskit Aer 0.18.2); la relación a = 1 − e^(−t/T1) **no está en ninguna fuente**: es mi derivación, coherente con Krantz |
 | Universalidad de {H, T, CNOT} | **sigue sin respaldo** |
 | Canal = mapa lineal CPTP; Kraus con Σ A†A = I; Stinespring; Choi | **respaldado** (IBM, *Quantum channels*, leída 2026-11-11; ver abajo) |
 | Canales despolarizante y de dephasing (completos y parciales) con sus Kraus | **respaldados**; Kraus de los parciales no los da el curso (los derivé en el script 11) |
