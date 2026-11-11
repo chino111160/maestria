@@ -8,9 +8,9 @@ Portada: <https://quantum.cloud.ibm.com/learning/courses/variational-algorithm-d
 | 2. Reference states | `reference-states` | [leccion-2-reference-states.md](leccion-2-reference-states.md) | leída 2026-11-11 |
 | 3. Ansätze and variational forms | `ansaetze-and-variational-forms` | [leccion-3-ansaetze-and-variational-forms.md](leccion-3-ansaetze-and-variational-forms.md) | leída 2026-11-11 |
 | 4. Cost functions | `cost-functions` | [leccion-4-cost-functions.md](leccion-4-cost-functions.md) | leída 2026-11-11 |
-| 5. Optimization loops | `optimization-loops` | — | pendiente |
+| 5. Optimization loops | `optimization-loops` | [leccion-5-optimization-loops.md](leccion-5-optimization-loops.md) | leída 2026-11-11 |
 | 6. Instances and extensions | `instances-and-extensions` | — | pendiente |
 | 7. Examples and applications | `examples-and-applications` | — | pendiente |
 | Examen | `exam` | — | pendiente; insignia por Credly (se comparten nombre, correo e insignia) |
 
-Las páginas las leo con el navegador integrado (texto de la página completo, no resumen); desde la lección 2 extraigo el LaTeX de las fórmulas, que antes salía roto. Verificación: [`../25_teorema_variacional.py`](../25_teorema_variacional.py) (lección 1) y [`../26_estados_de_referencia.py`](../26_estados_de_referencia.py) (lección 2) y [`../27_ansatz_y_formas_variacionales.py`](../27_ansatz_y_formas_variacionales.py) (lección 3) y [`../28_funciones_de_coste.py`](../28_funciones_de_coste.py) (lección 4).
+Las páginas las leo con el navegador integrado (texto de la página completo, no resumen); desde la lección 2 extraigo el LaTeX de las fórmulas, que antes salía roto. Verificación: [`../25_teorema_variacional.py`](../25_teorema_variacional.py) (lección 1) y [`../26_estados_de_referencia.py`](../26_estados_de_referencia.py) (lección 2) y [`../27_ansatz_y_formas_variacionales.py`](../27_ansatz_y_formas_variacionales.py) (lección 3) y [`../28_funciones_de_coste.py`](../28_funciones_de_coste.py) (lección 4) y [`../elementos/29_bucles_de_optimizacion.py`](../elementos/29_bucles_de_optimizacion.py) (lección 5; los scripts viejos están ahora en `elementos/`).

@@ -1350,3 +1350,7 @@ Leída completa con el navegador integrado (12 237 caracteres, con código, sin 
 ## [2026-11-11] ingest | Curso IBM Variational Algorithm Design, lección 4 (Cost functions)
 
 Leída completa con el navegador integrado (Qiskit 1.1.0 en la página). Respalda: Sampler y Estimator, circuitos auxiliares por Pauli, Σ p λ = ⟨P⟩, coste de VQE (XX − 3YY, mínimo −4), mapeo de max-cut (corte 4 con coeficientes 0,5 y desplazamiento −2,5) y la curva 2 sin²(θ/2) − 1. Nuevo `cuantica/28_funciones_de_coste.py` (paso 28). Sin errores de la página; no reproducidos T-REx, ZNE ni hardware; no confirmados los coeficientes del hamiltoniano de código. Ficha: [[entidades/curso-ibm-variational-algorithm-design]]. Pendiente: lecciones 5 a 7 y examen.
+
+## [2026-11-11] ingest | Curso IBM Variational Algorithm Design, lección 5 (Optimization loops)
+
+Leída completa con el navegador integrado. Respalda: ejemplos SLSQP y BFGS (reproducidos al dígito), costo del optimizador global, bootstrapping, caída de la varianza del gradiente con el número de qubits. No respalda (en simulación exacta): vulnerabilidad a mínimos locales en el ejemplo de 2 qubits (100 % de éxito en 60 inicios) ni «COBYLA menos afectado por mesetas». Nuevo `cuantica/elementos/29_bucles_de_optimizacion.py` (paso 29; los scripts quedaron en `elementos/` por una reorganización ajena a esta sesión). Ficha: [[entidades/curso-ibm-variational-algorithm-design]]. Pendiente: lecciones 6 y 7 y examen.

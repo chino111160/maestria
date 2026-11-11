@@ -25,7 +25,7 @@ Curso de nivel avanzado (según el catálogo de IBM Training) sobre cómo escrib
 | 2. Reference states | **leída 2026-11-11** |
 | 3. Ansätze and variational forms | **leída 2026-11-11** |
 | 4. Cost functions | **leída 2026-11-11** |
-| 5. Optimization loops | pendiente |
+| 5. Optimization loops | **leída 2026-11-11** |
 | 6. Instances and extensions | pendiente |
 | 7. Examples and applications | pendiente |
 | Examen | pendiente |
@@ -48,7 +48,13 @@ Ansatz U_A(θ) := U_V(θ) U_R (referencia fija más forma variacional parametriz
 
 La función de coste traduce el problema a optimización y se evalúa con las primitivas **Sampler** (probabilidades de cadenas, eficiente con distribuciones dispersas) y **Estimator** (⟨H⟩ = Σ w_k ⟨P_k⟩ con circuitos auxiliares por Pauli; eficiente solo con poly(n) términos). Ejemplos: |+⟩ con H = 2X − Z, coste de VQE con TwoLocal y XX − 3YY, y max-cut con `QAOAAnsatz`. Cierra con la estrategia de medición: **supresión de errores** (`optimization_level`) y **mitigación** (`resilience_level`: T-REx y ZNE, con sobrecoste de muestreo). Versiones de la página: Qiskit 1.1.0 y runtime 0.23.0. Notas en `cuantica/curso-ibm-vad/leccion-4-cost-functions.md`.
 
+## Lección 5 — qué dice (paráfrasis)
+
+El optimizador usa el coste para elegir parámetros hasta converger. **Locales** (rápidos, dependen del punto inicial, vulnerables a mínimos locales: SLSQP) frente a **globales** (menos dependientes de la inicialización, mucho más lentos); **bootstrapping** (punto inicial de una optimización previa, global grueso y refinado local); **con gradiente** (BFGS, θ ← θ − η∇C) frente a **sin gradiente** (COBYLA, más robusto con ruido). **Barren plateaus:** la probabilidad de gradiente no nulo cae exponencialmente con los qubits; recomienda bootstrapping, EfficientSU2, mitigación y COBYLA. Ejemplos con XX − 3YY, los tres alcanzan −4. Notas en `cuantica/curso-ibm-vad/leccion-5-optimization-loops.md`.
+
 ## Verificación por simulación
+
+`cuantica/elementos/29_bucles_de_optimizacion.py` (lección 5): los ejemplos de SLSQP (−3,9999999965, 112 evaluaciones) y BFGS (144) **se reproducen al dígito**; COBYLA da 114 evaluaciones frente a 137. **No se ve ningún mínimo local**: 60 inicios al azar de los tres optimizadores llegan a −4 el 100 % de las veces, así que la advertencia sobre mínimos locales no se ilustra en este problema de 2 qubits. El global (`differential_evolution`) cuesta ≈21 000 evaluaciones frente a ≈100 del local. La varianza del gradiente cae con el número de qubits (más rápido con coste global que local), consistente con las mesetas; **«COBYLA menos afectado» no se respalda en el caso exacto** (en una meseta de 8 qubits BFGS bajó a ≈−0,9 y COBYLA a ≈−0,47); no se probó con ruido ni disparos finitos.
 
 `cuantica/28_funciones_de_coste.py` (lección 4): **sin errores de la página**. Estimator y Sampler concuerdan (2 frente a 2 ± 1/√N; error medio 0,0075 con 10⁴ disparos), los circuitos V_k diagonalizan X, Y y Z, Σ p λ = ⟨P⟩, y la descomposición en Paulis tiene 4ⁿ términos para una matriz al azar frente a 2n − 1 en una cadena de Ising. El mínimo de XX − 3YY es −4 y COBYLA lo alcanza. El mapeo de max-cut cuadra con coeficientes 0,5 y desplazamiento −2,5 (corte 4); **no pude confirmar los coeficientes del código de la página**. No se reprodujeron T-REx ni ZNE ni nada en hardware.
 
@@ -60,4 +66,4 @@ La función de coste traduce el problema a optimización y se evalúa con las pr
 
 ## Qué NO cubre lo leído
 
-Lecciones 5 a 7 y examen; cómo escoger referencia, ansatz, coste y optimizador; mitigación de errores; evidencia de ventaja.
+Lecciones 6 y 7 y examen; cómo escoger referencia, ansatz, coste y optimizador; mitigación de errores; evidencia de ventaja.
