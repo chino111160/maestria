@@ -47,6 +47,14 @@ Las cuatro páginas (`introduction`, `quantum-channel-basics`, `representations-
 
 Comprobado con `cuantica/12_relajacion_t1_t2.py`: con a = 1 − e^(−t/T1) la población cae como e^(−t/T1) y la coherencia como e^(−t/2T1); con b = 1 − e^(−2t/Tφ) la coherencia cae como e^(−t/Tφ); su composición da e^(−t/T2) con 1/T2 = 1/(2T1) + 1/Tφ; los Kraus de Aer coinciden con los míos; `thermal_relaxation_error` reproduce e^(−t/T1) y e^(−t/T2) y rechaza T2 = 2,5 T1.
 
+## 6. Adenda — universalidad de {H, T, CNOT} (2026-11-11)
+
+**Boykin, Mor, Pulver, Roychowdhury y Vatan (1999)**, arXiv:quant-ph/9906054. Ojo: el título en arXiv es «On Universal and Fault-Tolerant Quantum Computing»; no pude confirmar la referencia a la revista (*Information Processing Letters* 75, 101, 2000) que yo recordaba. Leída la versión ar5iv hasta ≈ 40 000 de 50 700 caracteres (resumen, secciones 1 a 5, inicio de la bibliografía); **los apéndices A y B no se leyeron literalmente** (el Teorema B.1 sobre la irracionalidad de λ solo está citado desde el texto). Respalda: la base **{H, σ_z^{1/4}, CNOT}**, con σ_z^{1/4} = diag(1, e^{iπ/4}) = T, es universal en sentido **aproximado** (no exacto). La prueba construye dos rotaciones sobre ejes ortogonales de ángulo λπ con **cos(λπ) = cos²(π/8)** y λ irracional (e^{i2πλ} es raíz de x⁴ + x³ + x²/4 + x + 1, no ciclotómico), de modo que sus potencias son densas en un círculo y la descomposición de Euler da densidad en SU(2); con CNOT y el resultado de Barenco et al. (CNOT más SU(2) es universal) concluye la universalidad. La puerta σ_z^{1/2} (S) no hace falta. Sección 4: T se hace tolerante a fallos con el estado ancilla (|0⟩ + e^{iπ/4}|1⟩)/√2, un CNOT, una medición y una S de corrección si da 1 (solo para códigos CSS). No da cotas de longitud para esta base ni umbrales.
+
+**Dawson y Nielsen (2005)**, «The Solovay–Kitaev algorithm», arXiv:quant-ph/0505030. Leída la versión ar5iv: literal hasta la mitad de la sección 5.1 (≈ 40 000 de 58 500 caracteres); 5.2, los lemas 2 y 3, 6 y 7 solo por resumen. Respalda: un conjunto de instrucciones es finito, en SU(d), cerrado bajo inversas y genera un subgrupo denso; **toda U se aproxima con ε con una secuencia de longitud O(log^c(1/ε))**, c ≈ 3,97 (exponente ln 5 / ln(3/2)); tiempo clásico O(log^2,71(1/ε)) con compresión; idea: aproximación recursiva con conmutadores de grupo VWV†W†. No nombra {H,T} ni {H,T,CNOT} como etiquetas ni trata universalidad exacta; usa Hadamard, la puerta π/8 y su inversa como ejemplo.
+
+Comprobado con `cuantica/13_universalidad.py`: W = T⁻¹HTH cumple cos(λπ) = cos²(π/8) = 0,853553 con λ = 0,174443, e^{i2πλ} anula el polinomio, ninguna W^k (k ≤ 20 000) es la identidad; {H, S} genera 24 elementos (grupo de Clifford de 1 qubit, finito, no universal) y {H, T, T⁻¹} no cierra; el mejor error de aproximación de 5 rotaciones al azar baja de 0,28 (longitud 4) a 0,016 (longitud 24); CNOT·(H⊗I)|00⟩ da un Bell que ningún producto de puertas de 1 qubit produce. **No se prueba**: la densidad, la constante c, ni la universalidad de CNOT + SU(2) (citada de Barenco et al. por Boykin).
+
 ## Qué respaldan, qué no
 
 | Punto de mis páginas | Estado tras estas fuentes |
@@ -62,7 +70,8 @@ Comprobado con `cuantica/12_relajacion_t1_t2.py`: con a = 1 − e^(−t/T1) la p
 | Plegado CX → CX CX CX; «exponencial exacta, lineal subestima» con ruido despolarizante | **sin respaldo textual**: es consecuencia de mi modelo simulado, no del artículo; el artículo solo dice que la inserción de identidades funciona bien con ruido despolarizante y que el ajuste exponencial suele dar menos sesgo que los polinomios |
 | T1, T2, Tφ, T2 ≤ 2T1, 1/T2 = 1/(2T1) + 1/Tφ | **respaldados** (Krantz et al. 2019, leído en parte; ver adenda 5) |
 | Amortiguamiento de amplitud: Kraus y parámetro | **respaldado** en su forma de Kraus (doc de Qiskit Aer 0.18.2); la relación a = 1 − e^(−t/T1) **no está en ninguna fuente**: es mi derivación, coherente con Krantz |
-| Universalidad de {H, T, CNOT} | **sigue sin respaldo** |
+| Universalidad (aproximada) de {H, T, CNOT} | **respaldada** (Boykin et al. 1999; ver adenda 6), con la salvedad de que CNOT + SU(2) es universal por Barenco et al., que Boykin solo cita |
+| Longitud de la aproximación O(log^c(1/ε)), c ≈ 3,97 | **respaldada** (Dawson y Nielsen 2005, parte literal); resto del artículo por resumen |
 | Canal = mapa lineal CPTP; Kraus con Σ A†A = I; Stinespring; Choi | **respaldado** (IBM, *Quantum channels*, leída 2026-11-11; ver abajo) |
 | Canales despolarizante y de dephasing (completos y parciales) con sus Kraus | **respaldados**; Kraus de los parciales no los da el curso (los derivé en el script 11) |
 | Amortiguamiento de amplitud, bit-flip | **sin respaldo**: no aparecen en las cuatro páginas |

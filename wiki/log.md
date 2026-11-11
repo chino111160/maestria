@@ -1266,3 +1266,7 @@ Cuatro páginas leídas por un subagente (texto vía extractor: fórmulas transc
 ## [2026-11-11] ingest | T1/T2 y amortiguamiento de amplitud (Krantz 2019, doc de Qiskit Aer)
 
 Dos lecturas por subagentes: Krantz et al. 2019 (versión ar5iv, parte literal y parte por resumen) y las cuatro páginas de ruido de la doc de Qiskit Aer 0.18.2. Respaldan T1, T2, Tφ, T2 ≤ 2T1 y los Kraus de amortiguamiento de amplitud y de fase; la doc no da la conversión desde t, T1, T2 (la derivé yo) y confunde la población de |0>/|1> en `excited_state_population` (resuelto numéricamente: |1>). Nuevo `cuantica/12_relajacion_t1_t2.py` (paso 12). Siguen sin fuente la universalidad de {H,T,CNOT} y la entropía de entrelazamiento. Ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 5.
+
+## [2026-11-11] ingest | Universalidad de {H,T,CNOT} (Boykin 1999, Dawson y Nielsen 2005)
+
+Dos lecturas parciales por subagentes (ar5iv). Respaldan la universalidad aproximada de {H, T, CNOT} con la rotación de ángulo irracional λπ (cos λπ = cos²(π/8)) y el teorema de Solovay–Kitaev (longitud O(log^c(1/ε)), c ≈ 3,97). Los apéndices de Boykin y las secciones 5.2 a 7 de Dawson-Nielsen no se leyeron literalmente; CNOT + SU(2) universal queda como cita de Barenco et al. Nuevo `cuantica/13_universalidad.py` (paso 13). Sigue sin fuente la entropía de entrelazamiento. Ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 6.
