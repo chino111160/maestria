@@ -88,6 +88,6 @@ Medir un qubit del par fija el resultado del otro (correlación perfecta), sin q
 
 ## Próximos pasos del proyecto
 
-1. Página de **programación cuántica**: modelo de circuito, y la misma idea (estado de Bell) en Qiskit, Cirq y PennyLane.
+1. ~~Página de programación cuántica~~ → hecha: [[conceptos/programacion-cuantica-circuitos]].
 2. Fijar el objetivo del proyecto con el usuario (ver "Pendiente de definir" en [[entidades/proyecto-cuantica]]).
 3. Elegir una primera fuente para ingerir y reemplazar `fuentes: 0` por citas verificables.

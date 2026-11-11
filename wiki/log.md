@@ -1178,3 +1178,7 @@ Sin las guías de las Partes 2 y 3, se dedujeron de la Parte 1 y de los parámet
 ## [2026-11-11] sintesis | Mecánica cuántica básica (primera página de conceptos de cuántica)
 
 Consulta del usuario sobre qué sabe el wiki de cuántica: solo existía la página del proyecto, sin conceptos. Se creó [[conceptos/mecanica-cuantica-basica]] (postulados, qubit y esfera de Bloch, bra-ket, puertas, Bell/CNOT, medición y NISQ, conexiones con M3/M4/M7/SynchroCity). Es conocimiento general, sin fuente cruda (`fuentes: 0`). Se enlazó desde [[entidades/proyecto-cuantica]] y el índice. Siguiente: página de programación cuántica.
+
+## [2026-11-11] sintesis | Programación cuántica: circuitos y frameworks
+
+Segunda página de cuántica: [[conceptos/programacion-cuantica-circuitos]] (modelo de circuito, comparación Qiskit/Cirq/PennyLane, algoritmos variacionales, parameter-shift, limitaciones). El código del estado de Bell en los tres frameworks y el gradiente por parameter-shift se ejecutaron en un venv temporal (qiskit 2.6.2, aer 0.18.2, cirq-core 1.7.0, pennylane 0.45.1) y los resultados coinciden con lo esperado. Hallazgos: endianness distinta (Qiskit little-endian), formato de histograma distinto, API de primitivas en Qiskit 2.x. `cuantica/` sigue vacía; falta definir objetivo.

@@ -19,7 +19,7 @@ La carpeta se creó el 2026-10-29 y está vacía; todavía no hay fuentes que in
 ## Páginas de conceptos asociadas
 
 - [[conceptos/mecanica-cuantica-basica]] (2026-11-11) — qubit, puertas, entrelazamiento, medición; fundamentos sin fuente cruda.
-- Pendiente: página de programación cuántica (modelo de circuito; Qiskit vs. Cirq vs. PennyLane).
+- [[conceptos/programacion-cuantica-circuitos]] (2026-11-11) — modelo de circuito, estado de Bell en Qiskit/Cirq/PennyLane (ejecutado), algoritmos variacionales y parameter-shift.
 
 ## Pendiente de definir con el usuario
 
