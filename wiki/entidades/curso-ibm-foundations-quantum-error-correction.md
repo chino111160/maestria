@@ -23,7 +23,7 @@ Cuarto curso de la serie «Understanding quantum information and computation». 
 | 1. Correcting quantum errors (repetición, Shor de 9 qubits, discretización de errores) | **leída 2026-11-11** |
 | 2. The stabilizer formalism (Pauli, observables, repetición revisada, códigos estabilizadores) | **leída 2026-11-11** |
 | 3. Quantum code constructions (CSS, código toroidal, superficie, color, gross) | **leída 2026-11-11** |
-| 4. Fault-tolerant quantum computing (incluye el teorema del umbral) | pendiente |
+| 4. Fault-tolerant quantum computing (propagación de errores, puertas transversales, estados mágicos, teorema del umbral) | **leída 2026-11-11** |
 
 La lectura la hizo un subagente (resumen parafraseado, páginas completas; los circuitos son imágenes que no vio). Las URL de las lecciones 2 a 4 salen de la tabla de contenidos de la portada.
 
@@ -42,11 +42,17 @@ Las Pauli son unitarias y hermíticas y anticonmutan entre sí; las observables 
 
 Un código CSS es un estabilizador con generadores solo-X y solo-Z (Steane: 3+3 de peso 4; Shor: seis ZZ y dos X de peso 6); corrige min(j,k) errores porque corrige X y Z por separado. El código toroidal de Kitaev tiene 2L² qubits en las aristas de un toro L×L, generadores de peso 4 por vértice (X) y por cara (Z), 2L² − 2 independientes, parámetros [[2L², 2, L]], operadores lógicos como lazos que rodean el toro, y se decodifica por emparejamiento de peso mínimo con un umbral cercano al 10 %. Superficie plana (1 qubit), superficie rotada, códigos de color (p. ej. [[19,1,5]]) y el «código gross» [[144,12,12]]. Notas en `cuantica/curso-ibm-qec/leccion-3-quantum-code-constructions.md`.
 
+## Lección 4 — qué dice (paráfrasis)
+
+Modelo de ruido estocástico independiente (línea base; los dispositivos reales tienen correlaciones); «gadgets»; los qubits lógicos nunca se decodifican durante el cálculo. Un CNOT propaga errores (X del control al objetivo, Z al revés). Puertas **transversales**: CNOT entre bloques en cualquier CSS; el código de Steane (y los de color) admite todos los Clifford de forma transversal, con S lógica = S† transversal; T no es transversal en Steane. **Teorema de Eastin–Knill:** con distancia ≥ 2 las puertas transversales no son universales. **T por teleportación de puerta** con el estado mágico T|+> (S de corrección si el resultado es 1) y **destilación** de estados mágicos. Extracción de síndrome tolerante: Shor (estado gato), Steane (solo CSS), Knill (teleportación). **Teorema del umbral:** por debajo de un p_th fijo, un circuito de tamaño N se simula con O(N log^c N) puertas ruidosas; error lógico ≤ C p², p_th = 1/C; concatenar k niveles da (Cp)^(2^k−1) p. Umbral «minúsculo» para Steane con destilación; ≈ 0,1 % a 1 % para códigos de superficie. Sin NISQ, sin mitigación, sin Qiskit. Notas en `cuantica/curso-ibm-qec/leccion-4-fault-tolerant-quantum-computing.md`.
+
 ## Verificación por simulación
 
 El script `cuantica/08_correccion_errores.py` reproduce las cifras de la Lección 1: error de 3 bits 3p²−2p³ y equilibrio 1/2, equilibrio del código de Shor ≈ 0,0323 y la fórmula 1−(1−p)⁹−9p(1−p)⁸, y que dos errores Y cualesquiera hacen fallar el código (0 de 36 pares corregidos). Detalle en [[entidades/proyecto-cuantica]].
 
-El script `cuantica/09_css_toricos.py` comprueba la Lección 3 por fuerza bruta: Shor y Steane son CSS, el código de 5 qubits **no**, y el toroidal da [[8,2,2]] y [[18,2,3]] con 2L² − 2 generadores independientes; el decodificador y el umbral del 10 % no se verificaron. La parte 5 del script 08 comprueba la Lección 2: con los generadores del curso, Shor da [[9,1,3]] y el código de 5 qubits [[5,1,3]].
+El script `cuantica/09_css_toricos.py` comprueba la Lección 3 por fuerza bruta: Shor y Steane son CSS, el código de 5 qubits **no**, y el toroidal da [[8,2,2]] y [[18,2,3]] con 2L² − 2 generadores independientes; el decodificador y el umbral del 10 % no se verificaron. El script `cuantica/10_tolerancia_fallos.py` comprueba la Lección 4: la propagación en CNOT, las puertas transversales de Steane (H, S† como S lógica, CNOT entre bloques; T^⊗7 no es T lógica), la T por teleportación con T|+> (fidelidad 1 en ambos resultados) y la concatenación en el modelo de capacidad de código (puertas perfectas; no es el teorema del umbral). La parte 5 del script 08 comprueba la Lección 2: con los generadores del curso, Shor da [[9,1,3]] y el código de 5 qubits [[5,1,3]].
+
+**Curso completo.** Las cuatro lecciones y la página del examen (20 preguntas, 16 aciertos, insignia en Credly; no realizado) están leídas.
 
 ## Qué NO cubre la Lección 1
 

@@ -170,4 +170,14 @@ Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]] (cuatro pá
 
 **Matiz:** la fórmula «corrige errores de peso hasta (d−1)/2» la enuncia la Lección 2 (no la 3). Que un error Y se trate como X y Z no se escribe explícitamente (Y = iXZ), pero es coherente con la discretización de la Lección 1.
 
+### Corrección de errores, Lección 4 «Fault-tolerant quantum computing» (leída 2026-11-11)
+
+Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]] (cuatro páginas y examen completos; los diagramas no se vieron; sin código de Qiskit).
+
+**Respaldado y comprobado (script 10):** un CNOT propaga X del control al objetivo y Z del objetivo al control; las puertas H y CNOT transversales del código de Steane son lógicas, S lógica = S† transversal, y T^⊗7 no es una T lógica; la T se implementa por teleportación de puerta con un estado mágico T|+>; el **teorema de Eastin–Knill** (transversales no universales, para d ≥ 2) y el **teorema del umbral** (por debajo de un umbral fijo, tamaño O(N log^c N); error lógico ≤ C p²) los enuncia el curso sin demostrar. El umbral de superficie se estima en torno al 0,1 % a 1 %.
+
+**Matiz importante para mi sección 7:** el curso dice que, por debajo del umbral, la computación a gran escala es posible en teoría, y que «no ocurrirá de la noche a la mañana». No habla de NISQ.
+
+**Sigue sin respaldo en ninguna de las 8 lecciones leídas de los dos cursos de IBM:** la universalidad de {H, T, CNOT} (Solovay–Kitaev, aproximación arbitraria) —lo más cercano es que los Clifford + T generan lo universal por teleportación de T, pero no lo dicen—, la esfera de Bloch, T1/T2, el término NISQ y el rango de qubits, la mitigación de errores (ZNE, corrección de lectura) y la traza parcial. Hay que buscar otra fuente para esos puntos.
+
 **Inconsistencia de versiones en el propio curso:** la Lección 1 muestra Qiskit 2.2.3 y las Lecciones 2 y 4 muestran 2.1.1 (las salidas se grabaron en momentos distintos).
