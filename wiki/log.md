@@ -1294,3 +1294,7 @@ Las entradas anteriores daban 20 páginas como total del curso; la lista real su
 ## [2026-11-11] ingest | Curso IBM General formulation, página del examen
 
 Leída por un subagente (solo instrucciones, sin preguntas): 20 preguntas, 16 aciertos para la insignia foundational por Credly, sin límite de tiempo declarado, bloqueo temporal tras dos intentos fallidos. No realizado. Con esto las 17 páginas del curso están leídas (parcialmente por extractor; ver [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 10).
+
+## [2026-11-11] ingest | Curso IBM Fundamentals of quantum algorithms, Lección 1
+
+Portada y las cinco páginas de la Lección 1 (modelo de consultas, Deutsch, Deutsch–Jozsa con Bernstein–Vazirani, Simon) leídas por un subagente, completas; circuitos como imágenes no vistos; Qiskit 2.1.1 en la página de Deutsch. Respaldan U_f, el retroceso de fase, los conteos de consultas (1 frente a 2^{n−1}+1, error 2^{−k+1}) y el post-procesado de Simon (n+10 ejecuciones). Nuevo `cuantica/17_algoritmos_consulta.py` (paso 17). Cubre parte de lo que hacía mi script 03 (Deutsch–Jozsa); Grover, QPE y Shor esperan a las lecciones 3 y 4. Ficha: [[entidades/curso-ibm-fundamentals-of-quantum-algorithms]]; notas en `cuantica/curso-ibm-algoritmos/`.
