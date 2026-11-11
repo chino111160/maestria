@@ -142,4 +142,14 @@ Cinco páginas completas (más la del examen). Los diagramas no los vio el subag
 - **No-señalización:** la Lección 4 no la enuncia. Sí la respalda la Lección 2 (las marginales no pueden depender de medir el otro sistema). El juego CHSH prohíbe la comunicación por regla del juego (velocidad de la luz), no como teorema.
 - Las correlaciones ZZ = +1, XX = +1, YY = −1 de Φ⁺ **no aparecen** en el curso; son ciertas (comprobadas con mi `02_bell_entrelazamiento.py`: ZZ=+1, XX=+1, YY=−1).
 
+### Corrección de errores, Lección 1 (leída 2026-11-11)
+
+Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]], Lección 1 «Correcting quantum errors» (cuatro páginas completas, sin código de Qiskit, circuitos como imágenes no vistas).
+
+**Respaldado:** la fragilidad de la información cuántica y la necesidad de corregir errores para computadores grandes; **discretización de errores** (corregir X, Z e Y basta para cualquier error de un qubit; un canal general tiene operadores de Kraus combinación de I, X, Y, Z); código de repetición y de Shor con síndromes que no colapsan el estado; la cifra ≈ 0,0323 del punto de equilibrio de Shor la **comprobé numéricamente** (1 − (1−p)⁹ − 9p(1−p)⁸ = p en p ≈ 0,0323).
+
+**Parcial:** matrices de densidad y canales de Kraus se usan, pero el curso no define la matriz de densidad ni enuncia hermiticidad ni traza 1; las matrices X y Z mostradas son visiblemente hermíticas, pero no dice «hermítica».
+
+**Sigue sin respaldo en este curso (lección 1):** T1 y T2, el término NISQ y el rango «decenas a cientos de qubits», que la mitigación de errores (ZNE, corrección de lectura) sea distinta de la corrección de errores, y la parametrización de la esfera de Bloch. Lo de mi sección 6 sobre decoherencia y NISQ sigue siendo conocimiento general; las lecciones 2 a 4 de este curso no lo cubrirán probablemente (tratan estabilizadores, códigos y tolerancia a fallos).
+
 **Inconsistencia de versiones en el propio curso:** la Lección 1 muestra Qiskit 2.2.3 y las Lecciones 2 y 4 muestran 2.1.1 (las salidas se grabaron en momentos distintos).

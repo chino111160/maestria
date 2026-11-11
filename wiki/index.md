@@ -95,6 +95,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 
 ## Entidades
 
+- [Curso IBM «Foundations of Quantum Error Correction»](entidades/curso-ibm-foundations-quantum-error-correction.md) — segunda fuente web de `cuantica/`; Lección 1 leída (repetición, Shor, discretización), 2 a 4 pendientes (M3, 2026-11-11)
 - [Curso IBM «Basics of quantum information»](entidades/curso-ibm-basics-of-quantum-information.md) — fuente web del proyecto `cuantica/`; las cuatro lecciones leídas (M3, 2026-11-11)
 - [Proyecto: comparación de 5 metaheurísticas](entidades/proyecto-algoritmos-metaheuristicos.md) — DE/BBO/PBIL/ACO/PSO sobre TSP y optimización continua (M3)
 - [Proyecto: identificación de vocales](entidades/proyecto-identificacion-vocal.md) — MFCC+LDA, 90.9% accuracy (M2)

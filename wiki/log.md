@@ -1234,3 +1234,7 @@ Lección 3 «Quantum circuits» leída por un subagente (cuatro páginas complet
 ## [2026-11-11] ingest | Curso IBM «Basics of quantum information», Lección 4 (curso completo)
 
 Lección 4 «Entanglement in action» y página del examen leídas por un subagente (completas). Respaldan teleportación, superdensa y CHSH (3/4 clásico, cos²(π/8) cuántico); el circuito de `cuantica/03_algoritmos_pequenos.py` es compatible. Matices: la fidelidad 0,5 sin corrección es un promedio sobre resultados; la no-señalización la respalda la Lección 2, no la 4. Con esto el curso queda leído entero; siguen sin respaldo Bloch, Pauli hermíticas, universalidad, traza parcial y ruido. Notas en `cuantica/curso-ibm/leccion-4-entanglement-in-action.md`.
+
+## [2026-11-11] ingest | Curso IBM «Foundations of Quantum Error Correction», Lección 1
+
+Segundo curso de la serie. Portada y Lección 1 (cuatro páginas) leídas por un subagente. Respalda la discretización de errores, los códigos de repetición y de Shor y el uso de operadores de Kraus; no respalda T1/T2, NISQ ni mitigación, que siguen siendo conocimiento general en [[conceptos/mecanica-cuantica-basica]]. La cifra de equilibrio 0,0323 del código de Shor se verificó numéricamente. Notas en `cuantica/curso-ibm-qec/`; ficha [[entidades/curso-ibm-foundations-quantum-error-correction]]. Lecciones 2 a 4 pendientes.
