@@ -24,7 +24,7 @@ Curso de IBM Quantum Learning sobre cómo encaja la computación cuántica en lo
 | 1. Introduction | **leída 2026-11-11** |
 | 2. Classical machine learning review | **leída 2026-11-11** |
 | 3. Data encoding | **leída 2026-11-11, parcial**: ~63 % del texto literal; el resto (ZFM, ZZFM, PFM, hardware) solo como resumen sin verificar |
-| 4. Quantum kernel methods and SVM | pendiente |
+| 4. Quantum kernel methods and SVM | **leída 2026-11-11** |
 | 5. QVCs and QNNs | pendiente |
 | Examen | pendiente |
 
@@ -42,7 +42,13 @@ Notas completas en `cuantica/curso-ibm-qml/leccion-1-y-2-introduccion-y-repaso.m
 
 Seis codificaciones. **Basis** (P bits → P qubits), **amplitude** (N componentes → ⌈log₂N⌉ qubits, |ψ⟩ = (1/α)Σxᵢ|i⟩; ahorro exponencial de espacio al precio de una preparación costosa, O(N) según la página, que puede anular la ventaja), **angle** (R_Y(x), N qubits, profundidad 1, estado producto), **phase** (H y P(x), N qubits, profundidad 2), **dense angle** (dos características por qubit con R_Y y R_Z, N/2 qubits) y **efficient_su2** (8 parámetros con 2 qubits y reps = 1). De segunda mano, sin verificar contra el texto: ZFM (estado producto), ZZFM (puertas R_ZZ entre pares, con una conjetura de dureza clásica), PFM y la codificación hardware-eficiente. Sin versión de Qiskit. Notas en `cuantica/curso-ibm-qml/leccion-3-data-encoding.md`.
 
+## Lección 4 — qué dice (paráfrasis)
+
+El kernel K(x, y) = ⟨Φ(x)|Φ(y)⟩ se estima con un circuito de solapamiento: se aplica Φ(xᵢ) y Φ(xⱼ)† y se mide la **probabilidad de todos 0, que es el kernel al cuadrado**. Se calcula la mitad superior de la matriz (90 × 90, diagonal 1) y la de prueba (30 × 90), y una `SVC(kernel="precomputed")` clasifica: el curso da exactitud de prueba 1,0 en un simulador con un dataset de 14 características. En hardware con 10 características da P = 0,6525 (z_feature_map) y 0,0015 (zz_feature_map); con 42 características y 21 qubits la profundidad de dos qubits es 165 (inviable) y con un mapa personalizado baja a 13, con 0,0138 en `ibm_osaka`. Reglas: profundidad de dos qubits ≤ 10 sin problemas, 50 a 60 es el estado del arte. **El ruido hace caer la lectura como (1 − p)^N.** La página dice explícitamente que el 100 % de exactitud no implica ventaja y que un kernel clásico probablemente lo resolvería. Sin versiones de Qiskit; no usa QSVC ni kernels proyectados. Notas en `cuantica/curso-ibm-qml/leccion-4-quantum-kernel-methods.md`.
+
 ## Verificación por simulación
+
+`cuantica/23_kernels_cuanticos.py` (lección 4, datos sintéticos): P₀ = kernel, el 35 % de la pregunta del curso (0,90¹⁰ = 0,3487), (1 − p)^N en Monte Carlo, la matriz por mitades y las formas 90 × 90 y 30 × 90. `scikit-learn` no está en `.venv`: se usó ridge con kernel precalculado, no SVC. Observación propia, no del curso: el kernel medio entre puntos al azar cae como ≈ 2⁻ⁿ. No se verifica nada de hardware real.
 
 `cuantica/22_codificacion_datos.py` (lección 3): basis, amplitude (la lista de amplitudes del curso coincide; la preparación exacta cuesta 1, 4, 11, 26 y 57 CX con 2 a 6 qubits), angle, phase, dense, el recuento de parámetros de efficient_su2, y de la parte de segunda mano, que `z_feature_map` da un estado producto y `zz_feature_map` equivale a H, P(2x) y R_ZZ y entrelaza. No se verificó PFM, la dureza clásica ni las profundidades en hardware.
 
@@ -50,4 +56,4 @@ Seis codificaciones. **Basis** (P bits → P qubits), **amplitude** (N component
 
 ## Qué NO cubre lo leído
 
-Lecciones 4 y 5 y examen; el 37 % final de la lección 3; versión de Qiskit; instructor; la demostración del resultado de *Nature*; cómo escoger el mapeo de características.
+Lección 5 y examen; el 37 % final de la lección 3; versión de Qiskit; instructor; la demostración del resultado de *Nature*; cómo escoger el mapeo de características.
