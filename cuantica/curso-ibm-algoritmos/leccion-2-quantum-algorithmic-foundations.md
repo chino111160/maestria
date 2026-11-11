@@ -1,0 +1,34 @@
+# Lección 2 — Quantum algorithmic foundations (curso «Fundamentals of quantum algorithms»)
+
+Base: `https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/quantum-algorithmic-foundations/`
+Leída 2026-11-11 (resumen de un subagente; paráfrasis). Las cuatro páginas llegaron completas. **No hay código de Qiskit**: el único código es Python con SymPy (`factorint`) y `math.gcd`, sin versiones. Las figuras de circuitos son imágenes que no se vieron. Vídeo y diapositivas enlazados no leídos.
+
+## introduction
+Fija la base para medir el coste de algoritmos clásicos y cuánticos en el modelo estándar (entradas explícitas, no como oráculo), con aritmética de enteros, mcd y factorización como ejemplos; interesa cómo crece el coste con el tamaño de la instancia. Anuncia como último tema ejecutar computaciones clásicas en ordenadores cuánticos como subrutinas.
+
+## factoring-and-gcd
+- **Factorización:** entrada N ≥ 2, salida su factorización prima (teorema fundamental de la aritmética). **mcd:** entrada dos enteros no negativos (al menos uno positivo), salida su máximo común divisor.
+- Son problemas «relacionados pero muy distintos»; **la página no enuncia ninguna reducción** entre ellos. El mcd es fácil: coste parecido al de multiplicar (algoritmo de Euclides, de hace más de 2000 años; la página no describe sus pasos). Nada descarta un algoritmo clásico rápido de factorización, aunque no se conozca.
+- Código: `factorint(12)` → `{2: 2, 3: 1}`; un número de 46 dígitos se factoriza en unos instantes (`{3: 2, 74519450661011221: 1, 5073729280707932631243580787: 1}`); RSA-1024 (309 dígitos) no terminaría «en la vida humana» y su premio de 100 000 USD (RSA Factoring Challenge, 1991–2007) no se cobró; RSA-250 (829 bits) se factorizó en 2020 con el *number field sieve* y miles de años-núcleo de CPU. La seguridad de RSA se basa en la dificultad de factorizar.
+
+## measuring-computational-cost
+- **Codificación:** cadenas binarias; longitud de un entero lg(N) = 1 si N = 0 y 1 + ⌊log₂ N⌋ si N ≥ 1; la codificación unaria no es razonable (crecimiento exponencial), la lexicográfica sí.
+- **Operaciones elementales (conjunto por defecto):** puertas de un qubit X, Y, Z, H, S, S†, T, T†; CNOT; medida estándar. Es **universal** (aproxima cualquier unitaria con precisión arbitraria; la prueba «no es simple» y no se cubre). Alternativa común: Toffoli, H y S. Tratar todas las puertas de un qubit como elementales se considera poco realista. Circuitos booleanos: AND, OR, NOT y FANOUT.
+- **Medida diferida:** cualquier medida intermedia se aplaza al final añadiendo un qubit auxiliar y un CNOT por medida.
+- **Coste = tamaño** del circuito (número de puertas, FANOUT incluidas); la **profundidad** es el número mínimo de capas. Ejemplo: XOR de dos bits, tamaño 7 y profundidad 4. Un algoritmo es una familia {Cₙ} y t(n) = size(Cₙ); la **uniformidad** exige que describir cada Cₙ sea fácil.
+- **Costes:** suma de n bits 21n − 11 puertas (half adder de 10; full adder de 21 = 2 AND + 2 XOR de 7 + 1 OR + 4 FANOUT); con XOR elemental 9n − 5; sin contar FANOUT 5n − 3; O(n). Multiplicación O(n²) estándar (Schönhage–Strassen O(n lg n lg lg n), práctico solo con decenas de miles de bits); división O(nm); mcd por Euclides O(nm) (hay variantes más rápidas; la profundidad necesaria del mcd se desconoce); **exponenciación modular** por cuadrados repetidos O(km² + nm), O(n³) con n bits en todo (no se calcula N^K primero: tendría exponencialmente muchos bits); **división de prueba** O(2^{n/2}) iteraciones de O(n²) cada una, tamaño O(n² 2^{n/2}); **number field sieve** 2^{O(n^{1/3}(lg n)^{2/3})} (creído, no demostrado), que no encaja del todo en la definición estricta de subexponencial.
+- **Polinomial** = O(nᶜ), aproximación de «eficiente»; la factorización conocida es exponencial. Para ventaja cuántica se prefieren ventajas exponenciales o superpolinómicas; Grover (lección posterior) da una cuadrática.
+- No aparece la reducción a búsqueda de periodo u orden.
+
+## simulating-classical-computations
+- Todo circuito booleano se simula con un circuito cuántico de coste asintótico similar, **limpio** (sin basura).
+- **Toffoli (CCNOT):** determinista y unitaria; en el orden de Qiskit su matriz 8×8 es la identidad salvo que intercambia las filas 4 y 8 (1-based); es la puerta de consulta de AND; no está en el conjunto por defecto pero se construye con H, T, T† y CNOT.
+- AND y OR se simulan con una Toffoli, algunas NOT y un qubit de trabajo en 0 por puerta (quedan dos qubits sobrantes); FANOUT con CNOT; NOT ya está. El circuito R sustituye cada puerta; el número de qubits de trabajo k es el de puertas AND, OR y FANOUT. La basura g puede reordenarse con SWAP (tres CNOT).
+- **Limpieza:** se añaden m qubits, se copia la salida con CNOT y se ejecuta R⁻¹ (cada puerta por su inversa en orden inverso; Toffoli, CNOT y NOT son autoinversas). El circuito Q resultante cumple **Q(|y⟩|0ᵏ⟩|x⟩) = |y ⊕ f(x)⟩|0ᵏ⟩|x⟩** con O(t) puertas, sirve como puerta de consulta (y con retroceso de fase), y los qubits de trabajo se reutilizan. Hay estrategias para reducir qubits de trabajo a costa de circuitos más grandes (no detalladas).
+- **Funciones invertibles:** si f es biyectiva con inversa f⁻¹ existe U|x⟩ = |f(x)⟩, construida con Q_f, Q_{f⁻¹}, n SWAP y k = máximo de los qubits de trabajo; no sirve para invertir funciones sin conocer ya el circuito inverso. La palabra «Bennett» y los términos *compute-copy-uncompute* no aparecen (el procedimiento sí).
+
+## Qué NO aparece
+Qiskit; la reducción de factorización a búsqueda de orden o periodo; Shor (lección 3); los pasos del algoritmo de Euclides y su número de iteraciones; la prueba de universalidad; las imágenes de circuitos.
+
+## Verificación por simulación
+`../18_fundamentos_algoritmicos.py`: la Toffoli intercambia las filas 4 y 8 y se construye exactamente con 15 puertas (H, T, T†, CNOT); AND, OR y FANOUT reversibles con qubit de trabajo; el XOR booleano de 7 puertas tiene profundidad 4; las fórmulas 21n − 11, 9n − 5 y 5n − 3 son aritmética sobre los conteos del curso (half adder de 10, full adder de 21; **no** reconstruí el sumador de 21 puertas: usé un sumador con bloques XOR); el circuito Q se compila a Toffoli, CNOT y NOT sobre un sumador completo y cumple Q(|y⟩|0ᵏ⟩|x⟩) = |y ⊕ f(x)⟩|0ᵏ⟩|x⟩ en las 8 entradas y los 4 valores de y, con basura y trabajo devueltos a 0; la medida diferida (comprobación débil: las dos distribuciones están escritas a mano); y la aritmética (exponenciación modular por cuadrados repetidos coincide con `pow`, con 103 multiplicaciones ≤ 2 lg K; el número de 46 dígitos del curso es 3² · p · q; la división de prueba hace ≈ 2^{n/2} iteraciones sobre primos de 16, 24 y 32 bits). **No se verifica** la universalidad del conjunto de puertas, el number field sieve, RSA-250 ni Schönhage–Strassen.
