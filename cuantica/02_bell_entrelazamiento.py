@@ -15,7 +15,7 @@ from qiskit.quantum_info import Statevector, partial_trace, entropy, Pauli
 
 def bell(nombre: str) -> QuantumCircuit:
     qc = QuantumCircuit(2)
-    # preparar la base: Psi usa X en q1, "-" usa Z/X en q0 antes de H
+    # Psi = X en q1 (anticorrelados); signo "-" = X en q0 antes de H
     if nombre.startswith("Psi"):
         qc.x(1)
     if nombre.endswith("-"):
@@ -69,7 +69,7 @@ from qiskit.primitives import StatevectorSampler
 counts = StatevectorSampler(seed=7).run([qc], shots=2000).result()[0].data.meas.get_counts()
 print(dict(sorted(counts.items())))
 
-print("\n-- Medir solo q0 en base X sigue dando 50/50, pero q1 queda correlacionado --")
+print("\n-- Medir ambos en base X (H antes de medir): la correlacion persiste --")
 qx = bell("Phi+"); qx.h(0); qx.h(1); qx.measure_all()
 cx = StatevectorSampler(seed=7).run([qx], shots=2000).result()[0].data.meas.get_counts()
 print("tras H en ambos:", dict(sorted(cx.items())), "-> otra vez solo 00 y 11")
