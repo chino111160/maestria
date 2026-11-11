@@ -1,0 +1,31 @@
+# Lección 3 — Phase estimation and factoring (curso «Fundamentals of quantum algorithms»)
+
+Base: `https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms/phase-estimation-and-factoring/`
+Leída 2026-11-11 (resumen de un subagente; paráfrasis). Las cuatro páginas llegaron completas, sin truncar. **Sin código de Qiskit ni salidas**: los circuitos son imágenes SVG que no se vieron. Vídeo y diapositivas enlazados no leídos.
+
+## introduction
+Anuncia el problema de estimación de fase, su solución cuántica, el camino a Shor y la transformada de Fourier cuántica.
+
+## phase-estimation-problem
+- Teorema espectral para matrices normales (unitarias y hermíticas lo son): M = Σ λ_k |ψ_k⟩⟨ψ_k|. Un autovalor de una unitaria cumple |λ| = 1.
+- **Problema:** entrada, un circuito unitario U de n qubits y un estado |ψ⟩ de n qubits; **promesa:** |ψ⟩ es autovector de U; salida, una aproximación de θ ∈ [0, 1) con U|ψ⟩ = e^{2πiθ}|ψ⟩. El estado es parte de la entrada; suele ser un subproblema; la precisión depende de la aplicación; θ = 0 y θ = 1 son el mismo punto (θ = 0,999 está a 1/1000 de 0).
+
+## phase-estimation-procedure
+- **Retroceso de fase con un qubit:** H, controlled-U, H sobre el control da p₀ = cos²(πθ), p₁ = sin²(πθ). Dos controlled-U equivalen a controlled-U², con autovalor e^{2πi(2θ)}: informa del segundo bit.
+- **QFT:** QFT_N = (1/√N) Σ ω_N^{xy} |x⟩⟨y| con ω_N = e^{2πi/N}; QFT₂ = H; unitaria por suma geométrica. **Circuito recursivo para N = 2^m:** QFT sobre los m−1 qubits inferiores, fases controladas desde el superior (ángulos de π/2^{m−1} a π/2), H en el superior y una permutación. **Coste:** s_m = s_{m−1} + (2m − 1) = **m²** puertas (las SWAP se reducen a ⌊m/2⌋); O(m²). Descartar rotaciones de ángulo pequeño da un número subcuadrático con poca pérdida de precisión. La inversa invierte cada puerta y el orden.
+- **QPE con m qubits de control:** controlled-U^{2^k} (k = 0..m−1) y QFT⁻¹ sobre el registro de control; el estado previo es |ψ⟩ ⊗ 2^{−m/2} Σ_x e^{2πixθ}|x⟩. Con la implementación ingenua (U^{2^k} repitiendo U) hacen falta **2^m − 1** controlled-U (para algunos U se puede mejorar). Si θ = y/2^m, la medida da y con certeza.
+- **Caso general:** p_y = |2^{−m} Σ_x e^{2πix(θ − y/2^m)}|². **Cotas:** si |θ − y/2^m| ≤ 2^{−(m+1)}, **p_y ≥ 4/π² ≈ 0,405**; si 2^{−m} ≤ |θ − y/2^m| ≤ 1/2, **p_y ≤ 1/4** (cota burda). Para subir la probabilidad se repite el circuito y se toma el resultado más frecuente (decae exponencialmente; sin cota numérica explícita); más qubits de control dan más precisión. Con dos qubits el resultado más probable tiene probabilidad algo mayor que 40 %.
+
+## shor-algorithm
+- **Orden:** Z_N* = {a : mcd(a, N) = 1} es un grupo abeliano (Z_21* tiene 12 elementos). Búsqueda de orden: dados N y a coprimos, el menor r > 0 con a^r ≡ 1 (mod N).
+- **Operador M_a|x⟩ = |ax mod N⟩** (permutación, unitario; |x⟩ para N ≤ x < 2ⁿ con n = lg(N − 1)). **Autovectores:** |ψ_j⟩ = (1/√r) Σ_k ω_r^{−jk} |a^k⟩ con autovalor ω_r^j. M_a se implementa con O(n²) puertas en tres pasos (|x⟩|y⟩ → |x⟩|y ⊕ ax mod N⟩; intercambio de registros; el mismo con a⁻¹); M_a^k se obtiene con la exponenciación modular clásica de b = a^k y el circuito de M_b.
+- **Con el autovector conocido |ψ₁⟩:** θ = 1/r; se recupera r ≈ ⌊2^m/y + 1/2⌋. Ejemplo r = 6: con m = 5 el mejor aproximante 5/32 sale con probabilidad ≈ 68 % y da r = 6; con m = 4 sale 3/16 y 16/3 ≈ 5,33 redondea mal a 5. Basta |y/2^m − 1/r| < 1/(2r(r+1)), o |y/2^m − 1/r| ≤ 1/(2N²); se toma **m = 2 lg N + 1**.
+- **General:** no se puede preparar |ψ₁⟩; se usa **|1⟩ = (1/√r) Σ_k |ψ_k⟩**, que da y/2^m ≈ k/r con k uniforme en {0..r−1}. **Fracciones continuas:** si |α − u/v| < 1/(2N²) con mcd(u, v) = 1, hay a lo sumo una pareja con v ≠ 0 y u, v < N; coste O((lg N)³). Como k y r pueden tener factores comunes, v solo divide a r; el **mínimo común múltiplo de los denominadores** de varias muestras da r con alta probabilidad.
+- **Coste total: O(n³)** (m = O(n) controlled-M_a^k de O(n²), más QFT⁻¹ de O(n²), más aritmética clásica de O(n³)).
+- **Factorización clásica envolvente:** comprobar primalidad, partir pares, detectar potencias perfectas; la búsqueda de orden no ayuda con pares ni potencias de primo. **Para N impar, compuesto y no potencia de primo:** (1) a al azar en {2..N−1}; (2) d = mcd(a, N), si d > 1 se devuelve; (3) r = orden de a (aquí entra QPE); (4) si r es par, d = mcd(a^{r/2} − 1, N), si d > 1 se devuelve; (5) si no, fallo. Fallos: r impar, o r par con mcd = 1. **Con a aleatorio no se falla con probabilidad ≥ 1/2** (la página lo afirma sin demostración completa; su cota usa la letra m con dos sentidos); con t repeticiones, éxito ≥ 1 − 2^{−t}. Justificación: N divide (a^{r/2} − 1)(a^{r/2} + 1).
+
+## Qué NO aparece
+Código de Qiskit y salidas; el número exacto de repeticiones de QPE para una probabilidad dada; el coste en puertas de una descomposición concreta (Clifford+T) o el de las controlled-M_a en puertas básicas; una cota explícita de consultas a U más allá de 2^m − 1; la demostración completa de la cota ≥ 1/2.
+
+## Verificación por simulación
+`../19_fase_y_shor.py` (numpy y Operator de Qiskit): QFT unitaria y QFT₂ = H; el circuito H + fase controlada + SWAP coincide con la DFT para m = 1..5 y tiene ≤ m² puertas (4, 7, 12, 17 frente a 4, 9, 16, 25); retroceso de fase; la fórmula p_y coincide con aplicar QFT⁻¹ (error 1,7e-13 en 100 casos), la certeza si θ = y/2^m, p_y ≥ 4/π² (mínimo observado 0,4059) y p_y ≤ 1/4 (máximo observado 0,0741); con m = 2 el resultado más probable tiene al menos 0,4268; Z_21* (12 elementos), M₂ unitaria, orden 6, los ψ_j con autovalor ω_r^j y |1⟩ = (1/√r) Σ ψ_k; r = 6 con m = 5 (5/32, probabilidad 0,684, recupera 6) y m = 4 (3/16, redondea a 5); distancia mínima entre fracciones con denominador < 21 de 0,00263 > 1/N²; el mcd de los denominadores de 3 muestras da r = 6 en el 82 % de los casos (32 % con una sola); y, para N impar compuesto no potencia de primo entre 15 y 400, la fracción mínima de a que no fallan es 0,56 (N = 341) frente al 1/2 del curso, mientras que N = 9 (potencia de primo) da 2/7. **No se verifica** el coste O(n³) ni la implementación de M_a en O(n²) con circuitos; los resultados de QPE se calculan por álgebra exacta (distribución ideal), no con M_a controlada compilada a puertas.
