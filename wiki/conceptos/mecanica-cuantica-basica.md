@@ -100,4 +100,21 @@ Fuente: [[entidades/curso-ibm-basics-of-quantum-information]], Lección 1 «Sing
 
 **Matiz que corrige mi redacción:** el curso presenta la medición clásica como actualización de conocimiento y no usa la expresión «0 y 1 a la vez». Mi texto ya evitaba esa fórmula; lo mantengo.
 
-**Sin respaldo todavía (viene de mi conocimiento general):** esfera de Bloch y su parametrización, hermiticidad de las Pauli (cierta matemáticamente, el curso no la menciona), irreversibilidad de la medición, no-clonación, entrelazamiento y Bell/CNOT (secciones 5 y 6 enteras), decoherencia/T1/T2, NISQ, matriz de densidad, y la tabla de ventajas de la sección 7. Pendientes de las lecciones 2 a 4 u otra fuente. El orden de bits de Qiskit (little-endian) lo observé en mis propios scripts (`cuantica/02_bell_entrelazamiento.py`), no viene del curso.
+**Sin respaldo todavía (viene de mi conocimiento general; ver abajo lo que añadió la Lección 2 para la sección 5):** esfera de Bloch y su parametrización, hermiticidad de las Pauli (cierta matemáticamente, el curso no la menciona), irreversibilidad de la medición, no-clonación, la sección 6 entera (ruido y decoherencia), decoherencia/T1/T2, NISQ, matriz de densidad, y la tabla de ventajas de la sección 7. Pendientes de las lecciones 2 a 4 u otra fuente. El orden de bits de Qiskit lo observé en mis propios scripts (`cuantica/02_bell_entrelazamiento.py`); la Lección 2 lo confirma (ver abajo).
+
+### Lección 2 «Multiple systems» (leída 2026-11-11)
+
+Leída por un subagente; la página «Quantum information» llegó **truncada** (el último ~17 %, con SWAP, controladas, Fredkin y Toffoli, solo se conoce por un resumen de segunda mano y no se usa aquí).
+
+**Respaldado:** el espacio de estados de un sistema compuesto está indexado por el producto cartesiano de los estados clásicos (2ⁿ para n qubits; el curso no escribe «ℂ^(2ⁿ)»); estado producto = producto tensorial de vectores unitarios; **estado entrelazado = el que no es producto**, con el argumento del coeficiente cero de |01⟩ aplicado a (|00⟩+|11⟩)/√2, y vale también para (3/5)|00⟩+(4/5)|11⟩; los cuatro estados de Bell (Φ±, Ψ±) son entrelazados y forman una base; también GHZ y W. CNOT: invierte el objetivo si el control vale 1 (matriz 4×4 dada). Medición parcial: probabilidad = suma de |amplitudes|² del resultado, y el estado posterior es |a⟩⊗(parte normalizada): colapsa **solo lo necesario**. La probabilidad marginal no puede depender de que se mida el otro sistema, porque permitiría señalizar más rápido que la luz. Orden de Qiskit: los qubits se numeran desde 0 **de derecha a izquierda**; `measure([0])` mide el qubit de más a la derecha. `CX` con `|+⟩⊗|0⟩` da Φ⁺.
+
+**Matices que mi texto debe respetar:**
+- «Producto tensorial» describe solo los estados producto; un estado entrelazado vive en el espacio tensorial pero no es un tensor de estados locales.
+- Para vectores de estado **puros**, el curso equipara entrelazamiento con no ser producto; para estados mixtos dice que es más complicado (matrices de densidad, otro curso).
+- No existe una «marginal» como vector de estado; la reducción requiere matrices de densidad. El curso **no define la traza parcial**: la entropía de entrelazamiento que calculé en `02_bell_entrelazamiento.py` no tiene respaldo en estas lecciones.
+- La correlación perfecta de un par de Bell no se ilustra con el par mismo; el curso lo muestra con GHZ.
+- Solo se trata medición en la base estándar.
+
+**Sin respaldo en las cuatro páginas:** H seguida de CNOT con estos rótulos (el curso aplica CX a |+⟩⊗|0⟩, que es equivalente), y que {H, T, CNOT} sea un conjunto universal (el curso no menciona universalidad ni la puerta T en esta lección). La frase de la sección 5 sobre el conjunto universal sigue viniendo de mi conocimiento general.
+
+**Inconsistencia de versiones en el propio curso:** la Lección 1 muestra Qiskit 2.2.3 y la Lección 2 muestra 2.1.1 (las salidas se grabaron en momentos distintos).

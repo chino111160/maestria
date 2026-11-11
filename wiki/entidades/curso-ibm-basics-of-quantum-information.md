@@ -23,11 +23,11 @@ Primer curso de la serie «Understanding quantum information and computation» d
 | Lección | Estado |
 |---|---|
 | 1. Single systems (introducción, información clásica, información cuántica, implementación en Qiskit) | **leída 2026-11-11** |
-| 2. Multiple systems | pendiente |
+| 2. Multiple systems (introducción, información clásica, información cuántica, implementación en Qiskit) | **leída 2026-11-11** (la página «Quantum information» llegó truncada: falta ~17 %, con SWAP, controladas, Fredkin y Toffoli) |
 | 3. Quantum circuits (circuitos, productos internos y proyecciones, límites: incluye no-clonación según el título de su última página) | pendiente |
 | 4. Entanglement in action (teleportación, codificación superdensa, juego CHSH) | pendiente |
 
-Las lecciones 2 a 4 solo se listaron, no se leyeron. La lectura fue hecha por un subagente que devolvió un resumen parafraseado; yo no vi las páginas directamente.
+Las lecciones 3 y 4 solo se listaron, no se leyeron. La lectura fue hecha por un subagente que devolvió un resumen parafraseado; yo no vi las páginas directamente.
 
 ## Lección 1 — qué dice (paráfrasis)
 
@@ -39,9 +39,13 @@ Las lecciones 2 a 4 solo se listaron, no se leyeron. La lectura fue hecha por un
 - **Puertas de un qubit:** Pauli I, X, Y, Z (X = NOT o «bit flip», Z = «phase flip»); Hadamard H, con H|0⟩=|+⟩, H|1⟩=|−⟩ y su uso para distinguir |+⟩ de |−⟩; fase P_θ = diag(1, e^{iθ}) con S = P_{π/2}, T = P_{π/4}, Z = P_π; y R = HSH, con R² = X («raíz cuadrada de NOT»).
 - **Qiskit (versión 2.2.3):** `Statevector` (con `.is_valid()`, `.measure()` que devuelve resultado y estado posterior, `.sample_counts()`, `.evolve()`), `Operator`, `QuantumCircuit` de 1 qubit. Tras medir, el estado posterior es el vector de la base observado «hasta una fase global».
 
+## Lección 2 — qué dice (paráfrasis)
+
+Producto cartesiano de estados clásicos; producto tensorial de vectores y matrices; estado producto frente a entrelazado (no producto); estados de Bell, GHZ y W; CNOT; medición parcial con colapso «solo hasta donde hace falta»; marginales que no pueden depender de medir el otro sistema (no-señalización); unitarias independientes como producto tensorial. Qiskit: `Statevector.tensor` y `^`, `Operator.tensor`, `measure(qargs)`; los qubits se numeran desde 0 de derecha a izquierda; versión mostrada 2.1.1. Detalle de contraste en [[conceptos/mecanica-cuantica-basica]], «Lección 2».
+
 ## Qué NO cubre la Lección 1
 
-Esfera de Bloch, matrices de densidad y estados mixtos, hermiticidad de las Pauli, no-clonación, decoherencia/T1/T2, entrelazamiento y el orden de bits (endianness) de Qiskit. Esas afirmaciones de mis páginas **siguen sin respaldo de esta fuente**; ver [[conceptos/mecanica-cuantica-basica]] (sección «Fuentes y verificación»).
+Esfera de Bloch, matrices de densidad y estados mixtos, hermiticidad de las Pauli, no-clonación y decoherencia/T1/T2 (tampoco los cubre la Lección 2). Esas afirmaciones de mis páginas **siguen sin respaldo de esta fuente**; ver [[conceptos/mecanica-cuantica-basica]] (sección «Fuentes y verificación»).
 
 ## Ver también
 

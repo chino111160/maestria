@@ -1218,3 +1218,7 @@ Script `cuantica/07_qubo_semaforico.py` (paso 7, opcional) y página [[sintesis/
 ## [2026-11-11] ingest | Curso IBM «Basics of quantum information», Lección 1
 
 Primera fuente externa de `cuantica/` (Nielsen & Chuang no está en el vault, se eligió el curso web de IBM Quantum Learning). Lección 1 «Single systems» leída por un subagente (resumen parafraseado). Contrastada con [[conceptos/mecanica-cuantica-basica]] y [[conceptos/programacion-cuantica-circuitos]]: respalda estado, Born, unitariedad y puertas; no cubre Bloch, no-clonación, entrelazamiento ni ruido, que quedan marcados como sin respaldo en una sección «Fuentes y verificación». Nueva página [[entidades/curso-ibm-basics-of-quantum-information]] con el estado de las lecciones 2 a 4.
+
+## [2026-11-11] ingest | Curso IBM «Basics of quantum information», Lección 2
+
+Lección 2 «Multiple systems» leída por un subagente (la página «Quantum information» llegó truncada, ~17 % solo por resumen y no usado). Respalda estado producto/entrelazado, Bell, CNOT, medición parcial, no-señalización y el orden de Qiskit (qubit 0 a la derecha). Hallazgos para corregir/matizar en [[conceptos/mecanica-cuantica-basica]]: el curso no define la traza parcial (la entropía de entrelazamiento de mi script no tiene respaldo aquí) y no menciona universalidad ni la puerta T. Estado de lecciones en [[entidades/curso-ibm-basics-of-quantum-information]].
