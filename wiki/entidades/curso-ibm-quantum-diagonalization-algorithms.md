@@ -26,7 +26,7 @@ Curso sobre diagonalización de matrices con computación cuántica: parte de m�
 | 3. Quantum Krylov methods | **leída 2026-11-11** |
 | 4. Sample-based quantum diagonalization | **leída 2026-11-11** |
 | 5. Implementing SQD | **leída 2026-11-11** |
-| 6. Sample-based Krylov quantum diagonalization | pendiente |
+| 6. Sample-based Krylov quantum diagonalization | **leída 2026-11-11** |
 | Examen | pendiente |
 
 Lectura con el navegador integrado (texto completo de la página).
@@ -51,7 +51,13 @@ SQD = proyectar H sobre el subespacio generado por bitstrings muestreados y diag
 
 SQD para el N₂ (6-31g, 32 qubits) con el patrón Qiskit de cuatro pasos: ansatz LUCJ inicializado con CCSD, transpilación para heavy-hex, 10 000 shots en un QPU, recuperación de configuraciones autoconsistente y proyección/diagonalización por lotes con `qiskit-addon-sqd`. Resultado: error de 24 mHa, sin precisión química. Notas en `cuantica/curso-ibm-diagonalizacion/leccion-5-sqd-implementation.md`.
 
+## Lección 6 — qué dice (paráfrasis)
+
+SKQD: se muestrean los circuitos de Krylov unitario (Néel + e^{−iH k dt}, Lie-Trotter de 6 pasos) de una cadena XXZ antiferromagnética de 22 espines, se seleccionan los bitstrings con 11 unos y se proyecta H sobre el subespacio acumulado; con r = 5 y 100 000 shots por circuito en un QPU la energía converge hacia −23,934184. Notas en `cuantica/curso-ibm-diagonalizacion/leccion-6-skqd.md`.
+
 ## Verificación por simulación
+
+`cuantica/elementos/37_skqd.py` (lección 6; vector de estado de 22 qubits sin ruido): **un número que no coincide** — la energía «exacta» de la página (−23,934184) no es la del fundamental del modelo (−23,936013; el primer excitado es −23,934933). **Respaldado:** convergencia con r (error 0,108; 0,042; 0,015; 0,0065 para r = 2 a 5, subespacio de 6303 estados), el fundamental es disperso (Néel tiene solapamiento 0,306), un subespacio aleatorio de igual dimensión no mejora a Néel, un dt demasiado pequeño empeora (0,094 con dt = 0,05). **Matiz:** dt = 0,15 sobrepasa π/‖H‖ (0,131; 0,089 con la suma de coeficientes) pese al consejo de la página, sin perjudicar en la versión muestreada (dt = 0,3 da 0,0042). En mi simulación sin ruido no se ejercita la selección posterior. No verificado: hardware, cifras de la gráfica y ventaja.
 
 `cuantica/elementos/36_sqd_implementacion.py` (lección 5; PySCF, ffsim y `qiskit-addon-sqd` no instalados, no se reprodujo el N₂): **un error de la página** — el subespacio no está generado por «máx. 500 vectores» sino que es el producto de cadenas α por β únicas (dimensiones 147² a 796² ≈ 6×10⁵, el 3 % de la dimensión FCI de 19 millones). **Matiz:** el SQD de la página (24 mHa) queda peor que el CCSD que inicializa el ansatz (6,85 mHa), cosa que no menciona. Respaldado: la aritmética de orbitales/qubits y el ejemplo a mano de recuperación. Réplica propia en un Hubbard de 7 sitios: el error lo domina el tamaño del subespacio; la recuperación no mostró mejora clara (una semilla, modelo pequeño).
 
@@ -65,4 +71,4 @@ SQD para el N₂ (6-31g, 32 qubits) con el patrón Qiskit de cuatro pasos: ansat
 
 ## Qué NO cubre lo leído
 
-Lección 6 y examen; escalado, ventaja y hardware.
+El examen; escalado, ventaja y hardware.
