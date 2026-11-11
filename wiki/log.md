@@ -1226,3 +1226,7 @@ Lección 2 «Multiple systems» leída por un subagente (la página «Quantum in
 ## [2026-11-11] ingest | Carpeta cuantica/curso-ibm/
 
 A pedido del usuario se creó `cuantica/curso-ibm/` con un README y las notas parafraseadas de las lecciones 1 y 2 del curso de IBM (lecciones 3 y 4 pendientes). No es copia del curso: son las notas del subagente ordenadas, con URLs. Enlazada desde [[entidades/curso-ibm-basics-of-quantum-information]].
+
+## [2026-11-11] ingest | Curso IBM «Basics of quantum information», Lección 3
+
+Lección 3 «Quantum circuits» leída por un subagente (cuatro páginas completas, sin código de Qiskit). Respalda la convención de orden de Qiskit, fase global, no-clonación y mediciones proyectivas. Matiz aplicado a [[conceptos/mecanica-cuantica-basica]]: la no-clonación demostrada es para clonación perfecta con unitarias, no «ninguna operación». Siguen sin respaldo Bloch, hermiticidad de las Pauli y universalidad de {H,T,CNOT}. Notas en `cuantica/curso-ibm/leccion-3-quantum-circuits.md`.

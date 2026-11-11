@@ -26,10 +26,10 @@ Notas por lección en carpeta propia: [`cuantica/curso-ibm/`](../../cuantica/cur
 |---|---|
 | 1. Single systems (introducción, información clásica, información cuántica, implementación en Qiskit) | **leída 2026-11-11** |
 | 2. Multiple systems (introducción, información clásica, información cuántica, implementación en Qiskit) | **leída 2026-11-11** (la página «Quantum information» llegó truncada: falta ~17 %, con SWAP, controladas, Fredkin y Toffoli) |
-| 3. Quantum circuits (circuitos, productos internos y proyecciones, límites: incluye no-clonación según el título de su última página) | pendiente |
+| 3. Quantum circuits (circuitos, productos internos y proyecciones, límites de la información cuántica) | **leída 2026-11-11** (sin código de Qiskit) |
 | 4. Entanglement in action (teleportación, codificación superdensa, juego CHSH) | pendiente |
 
-Las lecciones 3 y 4 solo se listaron, no se leyeron. La lectura fue hecha por un subagente que devolvió un resumen parafraseado; yo no vi las páginas directamente.
+La lección 4 solo se listó, no se leyó. La lectura fue hecha por un subagente que devolvió un resumen parafraseado; yo no vi las páginas directamente.
 
 ## Lección 1 — qué dice (paráfrasis)
 
@@ -45,9 +45,13 @@ Las lecciones 3 y 4 solo se listaron, no se leyeron. La lectura fue hecha por un
 
 Producto cartesiano de estados clásicos; producto tensorial de vectores y matrices; estado producto frente a entrelazado (no producto); estados de Bell, GHZ y W; CNOT; medición parcial con colapso «solo hasta donde hace falta»; marginales que no pueden depender de medir el otro sistema (no-señalización); unitarias independientes como producto tensorial. Qiskit: `Statevector.tensor` y `^`, `Operator.tensor`, `measure(qargs)`; los qubits se numeran desde 0 de derecha a izquierda; versión mostrada 2.1.1. Detalle de contraste en [[conceptos/mecanica-cuantica-basica]], «Lección 2».
 
+## Lección 3 — qué dice (paráfrasis)
+
+Modelo de circuito y convención completa de Qiskit (qubit 0 arriba y a la derecha); circuito del e-bit y su unitaria; productos internos, ortogonalidad, proyecciones hermíticas e idempotentes y mediciones proyectivas; fase global frente a fase relativa; **teorema de no-clonación** (solo perfecta, con unitarias) e imposibilidad de distinguir con certeza estados no ortogonales. Notas completas en `cuantica/curso-ibm/leccion-3-quantum-circuits.md`; contraste en [[conceptos/mecanica-cuantica-basica]], «Lección 3».
+
 ## Qué NO cubre la Lección 1
 
-Esfera de Bloch, matrices de densidad y estados mixtos, hermiticidad de las Pauli, no-clonación y decoherencia/T1/T2 (tampoco los cubre la Lección 2). Esas afirmaciones de mis páginas **siguen sin respaldo de esta fuente**; ver [[conceptos/mecanica-cuantica-basica]] (sección «Fuentes y verificación»).
+Esfera de Bloch, matrices de densidad y estados mixtos, hermiticidad de las Pauli, no-clonación y decoherencia/T1/T2. La Lección 2 no cubre ninguno de ellos y la 3 cubre solo la no-clonación; la esfera de Bloch, la hermiticidad de las Pauli, la universalidad y el ruido siguen sin respaldo tras las lecciones 1 a 3. Esas afirmaciones de mis páginas **siguen sin respaldo de esta fuente**; ver [[conceptos/mecanica-cuantica-basica]] (sección «Fuentes y verificación»).
 
 ## Ver también
 

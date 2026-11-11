@@ -53,7 +53,7 @@ Cada paso sería un script o notebook en `cuantica/` y, al terminarlo, se ingier
 - Confirmar o ajustar la ruta de aprendizaje y el orden.
 - **2026-11-11, paso 7 (opcional):** `cuantica/07_qubo_semaforico.py`, QUBO de coordinación de 8 intersecciones con QAOA frente a clásicos. Resumen y lectura crítica en [[sintesis/qubo-semaforico-qaoa]]: QAOA supera al azar pero el recocido simulado lo supera a él, y la instancia resultó reducible a min-corte (polinomial).
 - **2026-11-11, primera fuente externa:** Lección 1 del curso [[entidades/curso-ibm-basics-of-quantum-information]] (IBM Quantum Learning), elegido en lugar de Nielsen & Chuang, que no está en el vault. Respalda los fundamentos de estado, medición, unitariedad y puertas de un qubit; entrelazamiento, Bloch y ruido siguen sin fuente.
-- La ruta de seis pasos y el paso 7 están completos; **Lección 2 del curso leída** (entrelazamiento, Bell, CNOT, medición parcial y orden de Qiskit respaldados; sin traza parcial ni universalidad); siguiente tramo: lecciones 3 y 4 del curso de IBM (ingeridas una a una) y, opcionalmente, corrección de errores (código de repetición).
+- La ruta de seis pasos y el paso 7 están completos; **Lección 2 del curso leída** (entrelazamiento, Bell, CNOT, medición parcial y orden de Qiskit respaldados; sin traza parcial ni universalidad); **Lección 3 también leída** (convención de Qiskit, fase global, no-clonación respaldadas; sin Bloch, Pauli hermíticas ni universalidad); siguiente tramo: Lección 4 del curso de IBM y, opcionalmente, corrección de errores (código de repetición).
 - Si más adelante se quiere conectar con automatización + IA (M3/M4/M7) o SynchroCity (QUBO/QAOA del control semafórico), se añade como etapa final; hoy es solo una opción.
 
 ## Nota sobre versionado

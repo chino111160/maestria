@@ -70,7 +70,7 @@ Medir un qubit del par fija el resultado del otro (correlación perfecta), sin q
 ## 6. Medición, ruido y decoherencia
 
 - La medición proyecta el estado y es **irreversible**; por eso se repite el circuito miles de veces (**shots**) para estimar probabilidades. El error estadístico escala como `1/√shots`.
-- **Teorema de no-clonación**: no existe una operación que copie un estado cuántico desconocido. Distinto de lo clásico, donde copiar un bit es trivial.
+- **Teorema de no-clonación**: no existe una unitaria que copie un estado cuántico arbitrario (el curso de IBM lo demuestra por linealidad solo para clonación *perfecta* con un auxiliar en estado fijo; la clonación aproximada queda abierta, y los estados de la base estándar sí se copian con CNOT). Distinto de lo clásico, donde copiar un bit es trivial.
 - **Decoherencia**: la interacción con el entorno degrada la superposición y la fase. Se caracteriza con tiempos `T1` (relajación de amplitud) y `T2` (pérdida de fase). Hoy los dispositivos son **NISQ** (*Noisy Intermediate-Scale Quantum*): decenas a cientos de qubits ruidosos, sin corrección de errores completa.
 - Estados mixtos: cuando hay ruido o ignorancia se usa la **matriz de densidad** `ρ` (hermítica, traza 1) en vez de un ket. Los simuladores con ruido trabajan con `ρ`.
 
@@ -116,5 +116,18 @@ Leída por un subagente; la página «Quantum information» llegó **truncada** 
 - Solo se trata medición en la base estándar.
 
 **Sin respaldo en las cuatro páginas:** H seguida de CNOT con estos rótulos (el curso aplica CX a |+⟩⊗|0⟩, que es equivalente), y que {H, T, CNOT} sea un conjunto universal (el curso no menciona universalidad ni la puerta T en esta lección). La frase de la sección 5 sobre el conjunto universal sigue viniendo de mi conocimiento general.
+
+### Lección 3 «Quantum circuits» (leída 2026-11-11)
+
+Las cuatro páginas se leyeron completas (sin truncamiento); ninguna tiene código de Qiskit.
+
+**Respaldado:** modelo de circuito (izquierda a derecha, medición con cable clásico doble); **convención de Qiskit completa**: el qubit de arriba es el 0 y va en la posición más a la derecha de la cadena (el curso no usa la palabra «little-endian» y la llama «una inversión de una convención más común»); fase global = mismo estado, imposible de distinguir por ninguna operación, mientras |+⟩ y |−⟩ (fase relativa) se distinguen con H; **no-clonación** (prueba por linealidad, ver arriba); estados no ortogonales no se distinguen con certeza, los ortogonales sí; proyecciones y mediciones proyectivas (Π = Π† y Π² = Π, probabilidad ‖Π_kψ‖², estado posterior Π_kψ/‖Π_kψ‖); las proyecciones son hermíticas.
+
+**Matices:**
+- La fase relativa se ilustra solo con |+⟩ frente a |−⟩, no se enuncia como teorema general. «Observable» no es palabra del curso en este sentido.
+- «Medición irreversible» no aparece; que la actualización Π_kψ/‖Π_kψ‖ no sea invertible es inferencia mía.
+- Solo se tratan mediciones proyectivas; las generales (POVM) quedan fuera.
+
+**Sin respaldo en las lecciones 1 a 3:** esfera de Bloch y su parametrización; que las **matrices de Pauli** sean hermíticas y que las observables lo sean (el curso solo dice que las proyecciones son hermíticas); **universalidad de {H, T, CNOT}** (el curso usa H, S, T y CNOT, pero no menciona universalidad, Clifford+T ni Solovay–Kitaev); decoherencia, T1/T2, NISQ, matriz de densidad. La sección 6 y la tabla de la sección 7 siguen siendo de mi conocimiento general.
 
 **Inconsistencia de versiones en el propio curso:** la Lección 1 muestra Qiskit 2.2.3 y la Lección 2 muestra 2.1.1 (las salidas se grabaron en momentos distintos).

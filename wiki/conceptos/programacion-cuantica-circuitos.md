@@ -83,7 +83,7 @@ print(bell())   # [0.5 0.  0.  0.5]  (probabilidades exactas, no muestras)
 
 ### Diferencias que sorprenden al empezar
 
-- **Orden de bits (endianness):** Qiskit es *little-endian* (el qubit 0 es el bit menos significativo de la cadena, `'q1q0'`); Cirq y PennyLane muestran el qubit 0 primero (big-endian). Con un circuito simétrico como Bell no se nota; con otro, sí. Fuente frecuente de errores al comparar frameworks.
+- **Orden de bits (endianness):** Qiskit es *little-endian* (el qubit 0 es el bit menos significativo de la cadena, `'q1q0'`); Cirq y PennyLane muestran el qubit 0 primero (big-endian). Con un circuito simétrico como Bell no se nota; con otro, sí. Fuente frecuente de errores al comparar frameworks. La Lección 3 del curso de IBM confirma la convención de Qiskit (qubit 0 arriba en el diagrama y a la derecha en la cadena) y la califica de «fuente frecuente de confusión».
 - **Formato del histograma:** Qiskit devuelve cadenas (`'11'`), Cirq enteros (`3`), PennyLane un vector de probabilidades de tamaño `2ⁿ`.
 - **API de Qiskit 2.x:** las primitivas (`Sampler`, `Estimator`) son la vía recomendada; el antiguo `execute()` y `qiskit.Aer` directo ya no son la forma actual. Código de tutoriales antiguos suele fallar: revisar la versión.
 - **Muestras vs. exacto:** PennyLane con `probs` o `expval` devuelve el valor exacto en simulador; con `shots=N` en el dispositivo devuelve estimaciones ruidosas, igual que el hardware.
