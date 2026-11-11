@@ -52,7 +52,7 @@ Un bit clásico es 0 o 1. Un **qubit** es un vector unitario en `ℂ²`:
 | **S**, **T** | `diag(1,i)`, `diag(1,e^{iπ/4})` | fases de π/2 y π/4 |
 | **Rx, Ry, Rz(θ)** | `exp(−iθσ/2)` | rotación arbitraria; base de los circuitos **parametrizados** |
 
-Las puertas de Pauli (`X, Y, Z`) y la identidad forman una base de las matrices 2×2. Todas son autovectores-compatibles con la idea de **observable**: las observables son matrices hermíticas (`A = A†`), con autovalores reales = resultados posibles.
+Las puertas de Pauli (`X, Y, Z`) y la identidad forman una base de las matrices 2×2. Además de unitarias, las Pauli son **hermíticas** (`A = A†`): las observables son matrices hermíticas y sus autovalores reales (±1 en las Pauli) son los resultados posibles de la medición.
 
 ## 5. Varios qubits y entrelazamiento
 
