@@ -1270,3 +1270,7 @@ Dos lecturas por subagentes: Krantz et al. 2019 (versión ar5iv, parte literal y
 ## [2026-11-11] ingest | Universalidad de {H,T,CNOT} (Boykin 1999, Dawson y Nielsen 2005)
 
 Dos lecturas parciales por subagentes (ar5iv). Respaldan la universalidad aproximada de {H, T, CNOT} con la rotación de ángulo irracional λπ (cos λπ = cos²(π/8)) y el teorema de Solovay–Kitaev (longitud O(log^c(1/ε)), c ≈ 3,97). Los apéndices de Boykin y las secciones 5.2 a 7 de Dawson-Nielsen no se leyeron literalmente; CNOT + SU(2) universal queda como cita de Barenco et al. Nuevo `cuantica/13_universalidad.py` (paso 13). Sigue sin fuente la entropía de entrelazamiento. Ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 6.
+
+## [2026-11-11] ingest | Entropía de entrelazamiento (Plenio y Virmani 2007)
+
+Lectura parcial por subagente de Plenio y Virmani (ar5iv; literal ≈ 41 % del texto: secciones II a IV y parte de V). Respalda E = S(ρ_A) = S(ρ_B) en puros, forma de Schmidt, log d para el maximalmente entrelazado y 0 para separables; aclara que el artículo no restringe S a puros sino que la fija para puros y construye otras medidas para mixtos. Las páginas de la doc de Qiskit (`entropy`, `entanglement_of_formation`) dieron 404. Nuevo `cuantica/14_entropia_entrelazamiento.py` (paso 14). Ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 7.

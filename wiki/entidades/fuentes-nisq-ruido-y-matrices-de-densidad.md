@@ -55,6 +55,14 @@ Comprobado con `cuantica/12_relajacion_t1_t2.py`: con a = 1 − e^(−t/T1) la p
 
 Comprobado con `cuantica/13_universalidad.py`: W = T⁻¹HTH cumple cos(λπ) = cos²(π/8) = 0,853553 con λ = 0,174443, e^{i2πλ} anula el polinomio, ninguna W^k (k ≤ 20 000) es la identidad; {H, S} genera 24 elementos (grupo de Clifford de 1 qubit, finito, no universal) y {H, T, T⁻¹} no cierra; el mejor error de aproximación de 5 rotaciones al azar baja de 0,28 (longitud 4) a 0,016 (longitud 24); CNOT·(H⊗I)|00⟩ da un Bell que ningún producto de puertas de 1 qubit produce. **No se prueba**: la densidad, la constante c, ni la universalidad de CNOT + SU(2) (citada de Barenco et al. por Boykin).
 
+## 7. Adenda — entropía de entrelazamiento (2026-11-11)
+
+**Plenio y Virmani (2007)**, «An introduction to entanglement measures», arXiv:quant-ph/0504163, *Quant. Inf. Comput.* 7, 1. Leída la versión ar5iv: **literal solo hasta ≈ 79 900 de 194 300 caracteres** (introducción, secciones II a IV completas, y la sección V hasta el inicio del convex roof); el resto (medidas para mixtos, parte gaussiana, multipartito, referencias) llegó por resumen y no lo uso. Respalda: entropía de von Neumann S(ρ) = −tr[ρ log₂ ρ] (ec. 12); **E(|ψ⟩⟨ψ|) = S(tr_A |ψ⟩⟨ψ|) = S(tr_B |ψ⟩⟨ψ|)**, es decir, la misma para los dos lados en un estado puro; forma de Schmidt |ψ⟩ = U_A⊗U_B Σ √αᵢ |i⟩|i⟩ (ec. 10); axioma 1: E del maximalmente entrelazado de dos qudits = log d; axioma 2: E = 0 si el estado es separable; para estados puros la destilación y el coste de entrelazamiento coinciden con esta entropía, y esa es la medida única en el límite asintótico. **Aclaración respecto a mi pregunta:** el artículo no dice que S sea válida «solo» para puros; la fija como la medida de los puros y para mixtos construye otras (coste de formación por convex roof, etc.). **No escribe** −Σαᵢ log₂ αᵢ explícitamente ni «1 ebit» para Bell (ambos los deduje yo del axioma 1 con log₂).
+
+**Documentación de Qiskit:** intenté leer las páginas de `entropy` y `entanglement_of_formation` y devolvieron 404 (también tras el redirect de `docs.quantum.ibm.com`); no hay fuente de la doc.
+
+Comprobado con `cuantica/14_entropia_entrelazamiento.py`: S a mano coincide con `qiskit.quantum_info.entropy` (diferencia 3e-16); S(A) = S(B) en estados puros aleatorios 2×2, 2×4, 3×5, 4×4; los αᵢ son los autovalores de ρ_A y ρ_B y −Σα log₂ α = S; el maximalmente entrelazado da log₂ d (1, 1,585 y 2 bits para d = 2, 3, 4) y el producto 0; cos t|00⟩ + sin t|11⟩ da la entropía binaria h(cos² t); y la mezcla clásica (|00⟩⟨00| + |11⟩⟨11|)/2 es separable (E = 0) pero S(ρ_A) = 1 bit, por lo que S(ρ_A) sola no sirve para estados mixtos. **No se verifica** la monotonía bajo LOCC, la destilación ni el coste.
+
 ## Qué respaldan, qué no
 
 | Punto de mis páginas | Estado tras estas fuentes |
@@ -62,7 +70,7 @@ Comprobado con `cuantica/13_universalidad.py`: W = T⁻¹HTH cumple cos(λπ) = 
 | Parametrización de la esfera de Bloch | **respaldada** (IBM, `bloch-sphere`) |
 | Matriz de densidad: hermítica, traza 1 | **respaldada**, con matiz: semidefinida positiva (IBM, `density-matrix-basics`) |
 | Traza parcial; reducido de Bell = I/2 | **respaldada** (IBM, `multiple-systems`) |
-| Entropía de entrelazamiento (script 02) | **sin respaldo**: el curso no la menciona |
+| Entropía de entrelazamiento (script 02) | **respaldada** (Plenio y Virmani 2007; ver adenda 7), con la salvedad de que el artículo no escribe la fórmula en coeficientes de Schmidt ni dice «1 ebit»: las deduje yo |
 | NISQ y «decenas a cientos de qubits» | **respaldada y afinada**: 50 a unos pocos cientos (Preskill) |
 | Sin corrección de errores completa; ~1000 puertas de 2 qubits | **respaldada** (Preskill, con la cautela de que él mismo la llama ingenua) |
 | La ventaja cuántica útil está por demostrar | **respaldada** (Preskill; cauto con QAOA y VQE) |
