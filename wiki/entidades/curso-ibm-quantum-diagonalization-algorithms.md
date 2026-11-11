@@ -21,7 +21,7 @@ Curso sobre diagonalización de matrices con computación cuántica: parte de m�
 
 | Lección | Estado |
 |---|---|
-| 1. Introduction | pendiente |
+| 1. Introduction | **leída 2026-11-11** |
 | 2. Variational quantum eigensolver | pendiente |
 | 3. Quantum Krylov methods | pendiente |
 | 4. Sample-based quantum diagonalization | pendiente |
@@ -29,8 +29,16 @@ Curso sobre diagonalización de matrices con computación cuántica: parte de m�
 | 6. Sample-based Krylov quantum diagonalization | pendiente |
 | Examen | pendiente |
 
-Solo se ha leído la portada del curso. Todo lo demás está sin leer.
+Lectura con el navegador integrado (texto completo de la página).
+
+## Lección 1 — qué dice (paráfrasis)
+
+Muchos problemas son diagonalizaciones de matrices que superan a los métodos exactos clásicos. Dos usos del ordenador cuántico: **VQE** (valores esperados en cuántico, optimización en clásico) y **SQD** (mediciones que identifican subespacios; la diagonalización de la proyección es clásica). El curso promete discutir qué determina el escalado clásico frente al cuántico. Examen: 20 preguntas, mínimo **70 %** (la página de VAD pedía 80 %). Sin código, cifras ni referencias; todo el potencial es afirmación. Notas en `cuantica/curso-ibm-diagonalizacion/leccion-1-introduction.md`.
+
+## Verificación por simulación
+
+`cuantica/elementos/32_sqd_juguete.py` (lección 1): **ilustración propia, no verificación**. En un Ising de 10 qubits, proyectar H sobre los bitstrings muestreados del fundamental exacto es variacional y mejora con más bitstrings, pero depende de lo concentrado que esté el estado: con g = 0,3 bastan 26 bitstrings (error 2e-2); con g = 2 hacen falta 1 005 de 1 024 para error 0,11.
 
 ## Qué NO cubre lo leído
 
-Las seis lecciones y el examen.
+Lecciones 2 a 6 y examen; escalado, ventaja y hardware.

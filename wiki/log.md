@@ -1366,3 +1366,7 @@ Leída sin iniciar sesión. 20 preguntas, mínimo 16 correctas, dos intentos ant
 ## [2026-11-11] ingest | Curso IBM Quantum Diagonalization Algorithms (portada)
 
 Leída la portada y el índice: 6 lecciones (introduction, vqe, krylov, sqd-overview, sqd-implementation, skqd) y examen con insignia por Credly. Creadas la ficha [[entidades/curso-ibm-quantum-diagonalization-algorithms]] y la carpeta `cuantica/curso-ibm-diagonalizacion/`. Ninguna lección leída todavía.
+
+## [2026-11-11] ingest | Curso IBM Quantum Diagonalization Algorithms, lección 1 (Introduction)
+
+Leída completa (3 822 caracteres, sin código ni cifras). Respalda: nada que verificar; solo la descripción de VQE y SQD y la estructura del curso (examen de 20 preguntas, 70 %). Nuevo `cuantica/elementos/32_sqd_juguete.py` (paso 32), **ilustración propia**: proyectar un Ising de 10 qubits sobre bitstrings muestreados del fundamental exacto converge rápido si el estado es concentrado y casi no ahorra nada si es difuso. Ficha: [[entidades/curso-ibm-quantum-diagonalization-algorithms]].
