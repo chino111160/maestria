@@ -4,13 +4,13 @@ modulo: [M3]
 tags: [cuantica, computacion-cuantica, algebra-lineal, qubit, fundamentos]
 fecha_creacion: 2026-11-11
 fecha_actualizacion: 2026-11-11
-fuentes: 0
+fuentes: 1
 estado: activo
 ---
 
 # Mecánica cuántica básica (lo mínimo para computación cuántica)
 
-Página de fundamentos para el proyecto personal [[entidades/proyecto-cuantica|`cuantica/`]]. **No nace de una fuente cruda del vault** (`fuentes: 0`): es conocimiento general de referencia, escrito al abrir el proyecto. Cuando se ingiera un libro o curso (p. ej. Nielsen & Chuang, o el texto de Qiskit), se citará aquí. La idea central: la computación cuántica es **álgebra lineal sobre números complejos** más una regla probabilística de medición — por eso el puente natural es con M3 (ver `lenear algebra.pdf` y Strang en [[modulos/m3-matematicas-avanzadas]]).
+Página de fundamentos para el proyecto personal [[entidades/proyecto-cuantica|`cuantica/`]]. Escrita al abrir el proyecto con conocimiento general de referencia; el 2026-11-11 se contrastó con la Lección 1 del curso [[entidades/curso-ibm-basics-of-quantum-information|«Basics of quantum information» de IBM]] (ver «Fuentes y verificación» al final). Nielsen & Chuang no está en el vault. La idea central: la computación cuántica es **álgebra lineal sobre números complejos** más una regla probabilística de medición — por eso el puente natural es con M3 (ver `lenear algebra.pdf` y Strang en [[modulos/m3-matematicas-avanzadas]]).
 
 ## 1. Los postulados, en lenguaje de ingeniería
 
@@ -90,4 +90,14 @@ Medir un qubit del par fija el resultado del otro (correlación perfecta), sin q
 
 1. ~~Página de programación cuántica~~ → hecha: [[conceptos/programacion-cuantica-circuitos]].
 2. Fijar el objetivo del proyecto con el usuario (ver "Pendiente de definir" en [[entidades/proyecto-cuantica]]).
-3. Elegir una primera fuente para ingerir y reemplazar `fuentes: 0` por citas verificables.
+3. ~~Elegir una primera fuente~~ → hecha parcialmente: Lección 1 del curso de IBM. Siguen las lecciones 2 (varios sistemas), 3 (circuitos, no-clonación) y 4 (entrelazamiento) para respaldar las secciones 5 y 6.
+
+## Fuentes y verificación
+
+Fuente: [[entidades/curso-ibm-basics-of-quantum-information]], Lección 1 «Single systems» (leída 2026-11-11 por un subagente que devolvió un resumen; no vi las páginas yo mismo).
+
+**Respaldado por la fuente:** qubit como vector unitario complejo; superposición como combinación lineal; notación bra-ket; regla de Born |⟨a|ψ⟩|²; unitariedad como conservación de la norma; matrices de X, Y, Z, H, S, T y la fase P_θ; |+⟩ y |−⟩ se distinguen con H; estado posterior a la medición = vector de la base hasta una fase global.
+
+**Matiz que corrige mi redacción:** el curso presenta la medición clásica como actualización de conocimiento y no usa la expresión «0 y 1 a la vez». Mi texto ya evitaba esa fórmula; lo mantengo.
+
+**Sin respaldo todavía (viene de mi conocimiento general):** esfera de Bloch y su parametrización, hermiticidad de las Pauli (cierta matemáticamente, el curso no la menciona), irreversibilidad de la medición, no-clonación, entrelazamiento y Bell/CNOT (secciones 5 y 6 enteras), decoherencia/T1/T2, NISQ, matriz de densidad, y la tabla de ventajas de la sección 7. Pendientes de las lecciones 2 a 4 u otra fuente. El orden de bits de Qiskit (little-endian) lo observé en mis propios scripts (`cuantica/02_bell_entrelazamiento.py`), no viene del curso.

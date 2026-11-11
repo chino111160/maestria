@@ -4,13 +4,13 @@ modulo: [M3, M4]
 tags: [cuantica, programacion-cuantica, qiskit, cirq, pennylane, circuitos]
 fecha_creacion: 2026-11-11
 fecha_actualizacion: 2026-11-11
-fuentes: 0
+fuentes: 1
 estado: activo
 ---
 
 # Programación cuántica: modelo de circuito y los tres frameworks
 
-Continuación de [[conceptos/mecanica-cuantica-basica]] para el proyecto [[entidades/proyecto-cuantica|`cuantica/`]]. Sin fuente cruda (`fuentes: 0`), pero **el código de esta página se ejecutó el 2026-11-11** en un entorno temporal con las versiones indicadas abajo (no dentro del vault, que aún no tiene `.venv` de cuántica).
+Continuación de [[conceptos/mecanica-cuantica-basica]] para el proyecto [[entidades/proyecto-cuantica|`cuantica/`]]. **El código de esta página se ejecutó el 2026-11-11** (primero en un entorno temporal, luego en `cuantica/.venv`) con las versiones indicadas abajo. Fuente externa: la Lección 1 del curso [[entidades/curso-ibm-basics-of-quantum-information|«Basics of quantum information» de IBM]] respalda el uso de `Statevector` y `Operator` de `qiskit.quantum_info`; el curso muestra Qiskit 2.2.3 y estas páginas se probaron con 2.6.2. El resto (comparación con Cirq y PennyLane, variacionales, limitaciones) es conocimiento general y no está respaldado por esa lección.
 
 ## 1. El modelo de circuito
 
@@ -141,4 +141,4 @@ python -m venv cuantica/.venv
 cuantica/.venv/Scripts/python -m pip install qiskit qiskit-aer cirq-core pennylane
 ```
 
-(El entorno de las pruebas de esta página fue temporal y ajeno al vault.)
+(El entorno de las pruebas iniciales de esta página fue temporal; los scripts de `cuantica/` ya usan `cuantica/.venv`.)

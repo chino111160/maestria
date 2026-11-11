@@ -1214,3 +1214,7 @@ Script `cuantica/06_ruido_mitigacion.py` ejecutado con Qiskit Aer: canales depol
 ## [2026-11-11] sintesis | QUBO semafórico con QAOA
 
 Script `cuantica/07_qubo_semaforico.py` (paso 7, opcional) y página [[sintesis/qubo-semaforico-qaoa]]. Juguete sintético de 8 intersecciones: QAOA baja el costo esperado de 64,8 a ~53,5 pero no mejora con p; el recocido simulado halla el óptimo en 99 % de intentos. Se detectó y corrigió un error propio: la instancia no es «frustrada», es submodular y se reduce a min-corte (verificado en el script). Conclusión para la tesis: formulación QUBO válida, sin evidencia de ventaja cuántica.
+
+## [2026-11-11] ingest | Curso IBM «Basics of quantum information», Lección 1
+
+Primera fuente externa de `cuantica/` (Nielsen & Chuang no está en el vault, se eligió el curso web de IBM Quantum Learning). Lección 1 «Single systems» leída por un subagente (resumen parafraseado). Contrastada con [[conceptos/mecanica-cuantica-basica]] y [[conceptos/programacion-cuantica-circuitos]]: respalda estado, Born, unitariedad y puertas; no cubre Bloch, no-clonación, entrelazamiento ni ruido, que quedan marcados como sin respaldo en una sección «Fuentes y verificación». Nueva página [[entidades/curso-ibm-basics-of-quantum-information]] con el estado de las lecciones 2 a 4.

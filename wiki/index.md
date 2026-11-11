@@ -95,6 +95,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 
 ## Entidades
 
+- [Curso IBM «Basics of quantum information»](entidades/curso-ibm-basics-of-quantum-information.md) — fuente web del proyecto `cuantica/`; Lección 1 leída, 2 a 4 pendientes (M3, 2026-11-11)
 - [Proyecto: comparación de 5 metaheurísticas](entidades/proyecto-algoritmos-metaheuristicos.md) — DE/BBO/PBIL/ACO/PSO sobre TSP y optimización continua (M3)
 - [Proyecto: identificación de vocales](entidades/proyecto-identificacion-vocal.md) — MFCC+LDA, 90.9% accuracy (M2)
 - [Proyecto: clasificador de spam Naive Bayes](entidades/proyecto-clasificador-spam-naive-bayes.md) — 98.89% accuracy (M2)

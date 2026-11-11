@@ -1,0 +1,48 @@
+---
+tipo: entidad
+modulo: [M3]
+tags: [cuantica, curso, ibm-quantum-learning, qiskit, fuente-web]
+fecha_creacion: 2026-11-11
+fecha_actualizacion: 2026-11-11
+fuentes: 1
+estado: activo
+---
+
+# Curso «Basics of quantum information» (IBM Quantum Learning)
+
+Primer curso de la serie «Understanding quantum information and computation» de IBM Quantum Learning. Es la **primera fuente externa** del proyecto [[entidades/proyecto-cuantica]]; sustituye a Nielsen & Chuang, que no está en el vault. Es una fuente **web, no un archivo local**, así que se cita por URL. Se ingiere una lección a la vez.
+
+- Base: <https://quantum.cloud.ibm.com/learning/en/courses/basics-of-quantum-information>
+- Autoría: la portada no nombra autor; John Watrous aparece solo como presentador del vídeo de la Lección 1.
+- Requisitos que declara: álgebra lineal básica, números complejos, conjuntos y funciones.
+- Versión de Qiskit que muestra el curso: **2.2.3** (mis scripts usan 2.6.2).
+- Serie relacionada: *Fundamentals of quantum algorithms*, *General formulation of quantum information*, *Foundations of quantum error correction*.
+
+## Estado de ingestión
+
+| Lección | Estado |
+|---|---|
+| 1. Single systems (introducción, información clásica, información cuántica, implementación en Qiskit) | **leída 2026-11-11** |
+| 2. Multiple systems | pendiente |
+| 3. Quantum circuits (circuitos, productos internos y proyecciones, límites: incluye no-clonación según el título de su última página) | pendiente |
+| 4. Entanglement in action (teleportación, codificación superdensa, juego CHSH) | pendiente |
+
+Las lecciones 2 a 4 solo se listaron, no se leyeron. La lectura fue hecha por un subagente que devolvió un resumen parafraseado; yo no vi las páginas directamente.
+
+## Lección 1 — qué dice (paráfrasis)
+
+- **Clásico:** un sistema tiene un conjunto finito de estados Σ; un bit es Σ={0,1}. Un estado probabilístico es un vector de probabilidades. Medir revela el estado y la descripción pasa a |a⟩; el curso lo presenta como actualización de *conocimiento*, no del sistema. Operaciones: funciones (matrices con un solo 1 por columna) y matrices estocásticas (columnas que suman 1).
+- **Dirac:** |a⟩ ket, ⟨a| bra, ⟨a|b⟩ = 1 si a=b y 0 si no; |b⟩⟨a| es una matriz unitaria elemental. El curso aclara que la notación no es exclusiva de la información cuántica.
+- **Estado cuántico:** vector columna complejo con Σ|αₖ|² = 1 (norma euclídea 1). «Superposición» y «combinación lineal» se tratan como esencialmente sinónimos; el curso no usa la fórmula «0 y 1 a la vez».
+- **Medición (solo en base estándar en esta lección):** la probabilidad del resultado `a` es |⟨a|ψ⟩|² (regla de Born).
+- **Operaciones:** matrices unitarias (U U† = U† U = I), que son exactamente las que llevan vectores unitarios a vectores unitarios. La medición no se trata como operación unitaria.
+- **Puertas de un qubit:** Pauli I, X, Y, Z (X = NOT o «bit flip», Z = «phase flip»); Hadamard H, con H|0⟩=|+⟩, H|1⟩=|−⟩ y su uso para distinguir |+⟩ de |−⟩; fase P_θ = diag(1, e^{iθ}) con S = P_{π/2}, T = P_{π/4}, Z = P_π; y R = HSH, con R² = X («raíz cuadrada de NOT»).
+- **Qiskit (versión 2.2.3):** `Statevector` (con `.is_valid()`, `.measure()` que devuelve resultado y estado posterior, `.sample_counts()`, `.evolve()`), `Operator`, `QuantumCircuit` de 1 qubit. Tras medir, el estado posterior es el vector de la base observado «hasta una fase global».
+
+## Qué NO cubre la Lección 1
+
+Esfera de Bloch, matrices de densidad y estados mixtos, hermiticidad de las Pauli, no-clonación, decoherencia/T1/T2, entrelazamiento y el orden de bits (endianness) de Qiskit. Esas afirmaciones de mis páginas **siguen sin respaldo de esta fuente**; ver [[conceptos/mecanica-cuantica-basica]] (sección «Fuentes y verificación»).
+
+## Ver también
+
+[[conceptos/mecanica-cuantica-basica]], [[conceptos/programacion-cuantica-circuitos]], [[entidades/proyecto-cuantica]]
