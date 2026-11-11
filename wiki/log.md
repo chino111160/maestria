@@ -1290,3 +1290,7 @@ Cuatro páginas leídas por un subagente (extractor: fórmulas transcritas; sin 
 ## [2026-11-11] lint | Corrección del recuento de páginas del curso General formulation
 
 Las entradas anteriores daban 20 páginas como total del curso; la lista real suma 17 (matrices de densidad 5, canales 4, mediciones 4, purificaciones y fidelidad 3, examen 1). Lecturas: 8, 12 y finalmente 16 de 17 (falta el examen). Corregido en la ficha de fuentes y en [[conceptos/mecanica-cuantica-basica]]; las entradas anteriores del log se dejan como están (append-only).
+
+## [2026-11-11] ingest | Curso IBM General formulation, página del examen
+
+Leída por un subagente (solo instrucciones, sin preguntas): 20 preguntas, 16 aciertos para la insignia foundational por Credly, sin límite de tiempo declarado, bloqueo temporal tras dos intentos fallidos. No realizado. Con esto las 17 páginas del curso están leídas (parcialmente por extractor; ver [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 10).
