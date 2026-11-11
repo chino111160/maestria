@@ -1190,3 +1190,7 @@ El usuario definió el objetivo de [[entidades/proyecto-cuantica]]: aprender los
 ## [2026-11-11] ingest | cuantica/: entorno y primer script (qubit y Bloch)
 
 Se creó `cuantica/.venv` (ignorado) con `requirements.txt` y el script `01_qubit_bloch.py` (paso 1 de la ruta). Se ejecutó: las coordenadas de Bloch, la distinción |+>/|-> por fase relativa, HH = I y Rz como fase global dieron lo esperado. Detalle en [[entidades/proyecto-cuantica]]. Primera fuente real de la carpeta.
+
+## [2026-11-11] ingest | cuantica/: paso 2, Bell y entrelazamiento
+
+Script `cuantica/02_bell_entrelazamiento.py` ejecutado: los cuatro estados de Bell tienen entropía de entrelazamiento de 1 bit (el producto |+>|+>, 0), Phi+ da ZZ=XX=+1 y YY=−1, las marginales son 50/50 (no-señalización) y 2000 shots dan solo 00 y 11. Detalle en [[entidades/proyecto-cuantica]]; teoría en [[conceptos/mecanica-cuantica-basica]].
