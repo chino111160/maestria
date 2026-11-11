@@ -26,8 +26,8 @@ Curso de nivel avanzado (según el catálogo de IBM Training) sobre cómo escrib
 | 3. Ansätze and variational forms | **leída 2026-11-11** |
 | 4. Cost functions | **leída 2026-11-11** |
 | 5. Optimization loops | **leída 2026-11-11** |
-| 6. Instances and extensions | pendiente |
-| 7. Examples and applications | pendiente |
+| 6. Instances and extensions | **leída 2026-11-11** |
+| 7. Examples and applications | **leída 2026-11-11** |
 | Examen | pendiente |
 
 Lectura con el navegador integrado (texto completo de la página; las fórmulas salen rotas y se reconstruyen).
@@ -52,7 +52,19 @@ La función de coste traduce el problema a optimización y se evalúa con las pr
 
 El optimizador usa el coste para elegir parámetros hasta converger. **Locales** (rápidos, dependen del punto inicial, vulnerables a mínimos locales: SLSQP) frente a **globales** (menos dependientes de la inicialización, mucho más lentos); **bootstrapping** (punto inicial de una optimización previa, global grueso y refinado local); **con gradiente** (BFGS, θ ← θ − η∇C) frente a **sin gradiente** (COBYLA, más robusto con ruido). **Barren plateaus:** la probabilidad de gradiente no nulo cae exponencialmente con los qubits; recomienda bootstrapping, EfficientSU2, mitigación y COBYLA. Ejemplos con XX − 3YY, los tres alcanzan −4. Notas en `cuantica/curso-ibm-vad/leccion-5-optimization-loops.md`.
 
+## Lección 6 — qué dice (paráfrasis)
+
+Cuatro instancias: **VQE** (plantilla; ejemplo con 2II − 2XX + 3YY − 3ZZ), **SSVQE** (k estados de referencia ortogonales, coste ponderado con w₀ > w₁ > …, ortogonalidad conservada por la unitaria), **VQD** (excitados por penalización β|⟨ψ|ψ_j⟩|² con β > λ₁ − λ₀) y **QSR** (el coste como serie de Fourier; T = Π(2S_i+1) muestras; sobre y submuestreo; una sola llamada al ordenador cuántico). Notas en `cuantica/curso-ibm-vad/leccion-6-instances-and-extensions.md`.
+
+## Lección 7 — qué dice (paráfrasis)
+
+VQE a mano (con referencia, punto inicial y optimizador distintos), VQD sobre dos observables (efecto de las betas, hardware con excitado por debajo del fundamental), H₂ de 2 qubits (VQE y VQD, y por qué un fundamental impreciso contamina los excitados) y max-cut con QAOA. Cierra enviando al examen. Notas en `cuantica/curso-ibm-vad/leccion-7-examples-and-applications.md`.
+
 ## Verificación por simulación
+
+`cuantica/elementos/31_ejemplos_y_aplicaciones.py` (lección 7): **cuatro errores de la página**. (1) Con la referencia H + CX «todos los parámetros a 0» da energía +2, no −6, porque la capa de CX no tiene parámetros. (2) Lo que llama «eigenvalues» del VQD son valores del coste con penalización; con 4 092 disparos en el solapamiento las energías reales del 3.º y 4.º estado son 5,07 y 5,28 (no 5 y 7); con solapamiento exacto sí salen −7, 3,001, 5,038 y 6,971. (3) En H₂, el primer excitado exacto es −1,2446, y el −1,0323 que muestra la página (simulador) está 0,21 por encima. (4) En max-cut escribe el hamiltoniano con coeficientes 1 y suma el desplazamiento −2,5, con lo que «Max-Cut Objective» = −5,09 no es un corte (debería ser −4 con coeficientes 0,5); la partición sí sale bien (los bitstrings de corte 4 suman 0,863 de probabilidad). Reproducido: 127 evaluaciones con referencia H + CX y 117 con BFGS; betas = 1 repite el fundamental. **No reproducido:** que un fundamental impreciso deje el excitado cerca del fundamental (aparece por encima del exacto).
+
+`cuantica/elementos/30_vqe_ssvqe_vqd_qsr.py` (lección 6): VQE da −5,999999986 con 92 evaluaciones (la página 136); SSVQE propio (pesos 4, 2, 1) obtiene −6, 4, 4; **el VQD de la página da 4,02 y 5,61, pero 5,61 no es un autovalor** (los exactos son −6, 4, 4, 6; yo obtengo −6, 4, 4 con 200 evaluaciones tope); β < λ₁ − λ₀ falla (β = 1 repite el fundamental, β = 5 no llega al 4 en el tercero), β ≥ 10,5 funciona; el coste es un polinomio trigonométrico de grado 1 por parámetro (ajuste exacto en malla de 3⁴ puntos, error 4e-15), con ruido el sobremuestreo mejora (0,13 con 2× y 0,035 con 10×) y con T = nº de incógnitas y puntos al azar es inestable. No hardware.
 
 `cuantica/elementos/29_bucles_de_optimizacion.py` (lección 5): los ejemplos de SLSQP (−3,9999999965, 112 evaluaciones) y BFGS (144) **se reproducen al dígito**; COBYLA da 114 evaluaciones frente a 137. **No se ve ningún mínimo local**: 60 inicios al azar de los tres optimizadores llegan a −4 el 100 % de las veces, así que la advertencia sobre mínimos locales no se ilustra en este problema de 2 qubits. El global (`differential_evolution`) cuesta ≈21 000 evaluaciones frente a ≈100 del local. La varianza del gradiente cae con el número de qubits (más rápido con coste global que local), consistente con las mesetas; **«COBYLA menos afectado» no se respalda en el caso exacto** (en una meseta de 8 qubits BFGS bajó a ≈−0,9 y COBYLA a ≈−0,47); no se probó con ruido ni disparos finitos.
 
@@ -66,4 +78,4 @@ El optimizador usa el coste para elegir parámetros hasta converger. **Locales**
 
 ## Qué NO cubre lo leído
 
-Lecciones 6 y 7 y examen; cómo escoger referencia, ansatz, coste y optimizador; mitigación de errores; evidencia de ventaja.
+Examen; cómo escoger referencia, ansatz, coste y optimizador; mitigación de errores; evidencia de ventaja.
