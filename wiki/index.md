@@ -90,6 +90,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Detección de comunidades: Louvain](conceptos/deteccion-comunidades-louvain.md) — modularidad Q, dos fases (M5)
 - [K-means para comunidades en redes](conceptos/k-means-para-comunidades-redes.md) — embedding espectral, spectral clustering (M5)
 - [Teoría de percolación](conceptos/teoria-de-percolacion.md) — componente gigante, criterio Molloy-Reed, paradoja robusto-frágil (M5)
+- [Mecánica cuántica básica](conceptos/mecanica-cuantica-basica.md) — qubit, bra-ket, puertas, entrelazamiento, medición, NISQ; conocimiento general sin fuente cruda (M3, proyecto `cuantica/`, 2026-11-11)
 
 ## Entidades
 

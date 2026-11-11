@@ -16,6 +16,11 @@ Proyecto nuevo del usuario sobre computación cuántica, en la carpeta `cuantica
 
 La carpeta se creó el 2026-10-29 y está vacía; todavía no hay fuentes que ingerir. Esta página existe para que el proyecto quede registrado en el wiki y Claude lo reconozca en próximas sesiones. Cuando haya material (código, notas, papers), se ingiere una fuente a la vez como el resto del vault y esta página se amplía: objetivo, alcance, herramientas y resultados.
 
+## Páginas de conceptos asociadas
+
+- [[conceptos/mecanica-cuantica-basica]] (2026-11-11) — qubit, puertas, entrelazamiento, medición; fundamentos sin fuente cruda.
+- Pendiente: página de programación cuántica (modelo de circuito; Qiskit vs. Cirq vs. PennyLane).
+
 ## Pendiente de definir con el usuario
 
 - Objetivo y alcance concretos del proyecto personal (qué problema o algoritmo cuántico se quiere explorar).

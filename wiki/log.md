@@ -1174,3 +1174,7 @@ Con un token de Wokwi CI creado por el usuario (el primero se reemplazó porque 
 ## [2026-11-09] ingest | Práctica 5, Partes 2 y 3 (borrador provisional)
 
 Sin las guías de las Partes 2 y 3, se dedujeron de la Parte 1 y de los parámetros del usuario. Parte 2: mutex, consola única por cola, pulsador con interrupción y antirrebote; verificada con Wokwi CLI. Parte 3: T_monitor mide stack, ciclos, CPU y heap; los stacks de 3072 B se ajustaron a 2048 a 2816 B (≈22 % menos) y se re-verificó. Tres interpretaciones mías por revisar (50 ms = carga simulada, núcleos 0/1, prioridades corregidas a Rate Monotonic) y un conflicto abierto (temperatura a 30 s frente a 1 s). Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
+
+## [2026-11-11] sintesis | Mecánica cuántica básica (primera página de conceptos de cuántica)
+
+Consulta del usuario sobre qué sabe el wiki de cuántica: solo existía la página del proyecto, sin conceptos. Se creó [[conceptos/mecanica-cuantica-basica]] (postulados, qubit y esfera de Bloch, bra-ket, puertas, Bell/CNOT, medición y NISQ, conexiones con M3/M4/M7/SynchroCity). Es conocimiento general, sin fuente cruda (`fuentes: 0`). Se enlazó desde [[entidades/proyecto-cuantica]] y el índice. Siguiente: página de programación cuántica.
