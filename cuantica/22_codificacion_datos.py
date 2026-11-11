@@ -1,6 +1,6 @@
 """Paso 22: codificacion de datos (curso IBM 'Quantum machine learning', Leccion 3 'Data encoding').
 
-Texto literal leido: ~63 % de la pagina (basis, amplitude, angle, phase, dense angle, parte de efficient_su2 y de ZFM).
+Texto leido: la pagina completa (63 % con el lector y el 37 % final con el navegador integrado; ver seccion 9).
 Resto (ZFM, ZZFM, PFM, hardware-eficiente): solo un resumen generado, SIN verificar contra el texto.
 
 Se verifica:
@@ -117,3 +117,62 @@ b_ = Statevector(ref).data
 print("  zz_feature_map == H + P(2x) + RZZ(2(pi-x0)(pi-x1)) salvo fase global:", abs(abs(np.vdot(a_, b_)) - 1) < 1e-9)
 print(f"  entropia de entrelazamiento ZZFM = {entropy(partial_trace(Statevector(zz), [1])):.4f} (> 0)")
 print("  profundidad tras transpilar a {cx, rz, sx, x}: ZFM", transpile(zfm, basis_gates=["cx", "rz", "sx", "x"]).depth(), "| ZZFM", transpile(zz, basis_gates=["cx", "rz", "sx", "x"]).depth())
+
+# ---- Seccion 9 (anadida tras leer el 37 % final de la pagina con el navegador integrado) ----
+print("\n== 9. Parte final de la pagina: ZFM a mano, RZZ, PFM, conteo de CX ==")
+from qiskit.circuit.library import pauli_feature_map
+from scipy.linalg import expm
+
+# 9a. Ejemplo del curso: x = (pi/2, pi/3); a mano: H y P por qubit; z_feature_map divide por 2 (beta -> P(2 beta))
+qc = QuantumCircuit(2)
+qc.h(0); qc.p(np.pi / 2, 0); qc.h(1); qc.p(np.pi / 3, 1)
+zf1 = z_feature_map(2, reps=1).assign_parameters([0.5 * np.pi / 2, 0.5 * np.pi / 3])
+zf3 = z_feature_map(2, reps=3).assign_parameters([0.5 * np.pi / 2, 0.5 * np.pi / 3])
+ov = lambda a, b: abs(np.vdot(Statevector(a).data, Statevector(b).data)) ** 2
+print(f"  a mano (H,P) == z_feature_map(reps=1) con x/2: |<.|.>|^2 = {ov(qc, zf1):.12f}")
+print(f"  z_feature_map(reps=3) == a mano? |<.|.>|^2 = {ov(qc, zf3):.4f} (el curso: 'claramente un mapeo distinto')")
+
+# 9b. RZZ maximamente entrelazante en theta = pi/2 (entropia de |++> tras RZZ)
+for th in (0.3, np.pi / 4, np.pi / 2, 1.2, np.pi):
+    q = QuantumCircuit(2); q.h([0, 1]); q.rzz(th, 0, 1)
+    print(f"  RZZ({th:.4f}) sobre |++>: entropia de entrelazamiento = {entropy(partial_trace(Statevector(q), [1]), base=2):.4f} bits", end=" | ")
+print()
+q = QuantumCircuit(2); q.rzz(np.pi, 0, 1)
+print("  RZZ(pi) decompuesto:", dict(q.decompose().count_ops()))
+
+# 9c. PFM: la pagina escribe U(x) = exp(i sum_S phi_S(x) prod sigma) con phi_S = x_i (|S|=1) o prod (pi - x_j) (|S|>=2).
+#     Qiskit lo implementa como H y un PRODUCTO de exponenciales, uno por termino (Y en cada qubit, luego XX en pares lineales),
+#     exp(-i (alpha/2) phi_S P). Se comprueba contra pauli_feature_map(paulis=['Y','XX'], entanglement='linear') con 3 caracteristicas.
+Xm, Ym, I2 = np.array([[0, 1], [1, 0]]), np.array([[0, -1j], [1j, 0]]), np.eye(2)
+def op(n, d):
+    M = np.array([[1.0]])
+    for q in reversed(range(n)):             # qiskit: qubit 0 = bit menos significativo
+        M = np.kron(M, d.get(q, I2))
+    return M
+xx = np.array([0.4, 1.1, 2.3])
+Hd = np.array([[1, 1], [1, -1]]) / np.sqrt(2)
+Hn = np.eye(8)
+for q in range(3):
+    Hn = op(3, {q: Hd}) @ Hn
+terms = [(xx[i], op(3, {i: Ym})) for i in range(3)] + [((np.pi - xx[i]) * (np.pi - xx[i + 1]), op(3, {i: Xm, i + 1: Xm})) for i in range(2)]
+psi0 = np.zeros(8, complex); psi0[0] = 1
+for alpha in (2.0, 1.0):
+    sv = Statevector(pauli_feature_map(3, reps=1, entanglement="linear", paulis=["Y", "XX"], alpha=alpha).assign_parameters(xx)).data
+    U = np.eye(8, dtype=complex)
+    for phi, P in terms:
+        U = expm(-1j * (alpha / 2) * phi * P) @ U
+    prod = abs(np.vdot(sv, U @ Hn @ psi0)) ** 2
+    Hs = sum(phi * P for phi, P in terms)
+    suma = max(abs(np.vdot(sv, expm(1j * s_ * k * Hs) @ Hn @ psi0)) ** 2 for s_ in (1, -1) for k in (0.5, 1.0, 2.0))
+    print(f"  alpha={alpha}: |<qiskit | H y producto de exp(-i alpha/2 phi_S P)>|^2 = {prod:.12f} | mejor coincidencia con exp(i s k suma) = {suma:.4f}")
+print("  => el signo y la suma de la formula de la pagina son esquematicos; Qiskit usa exp(-i (alpha/2) phi_S P) por termino, en producto; alpha=2 por defecto")
+sv0 = Statevector(pauli_feature_map(3, reps=1, entanglement="linear", paulis=["Y", "XX"]).assign_parameters(xx))
+print("  entropia de entrelazamiento de q0 con alpha=2 (por defecto):", round(float(entropy(partial_trace(sv0, [1, 2]), base=2)), 4))
+
+# 9d. conteo de CX de la figura de la pagina (n = 3..9, reps = 1)
+print("  CX tras .decompose() (la figura de la pagina; aqui los numeros):")
+print("   n:   ", list(range(3, 10)))
+for nombre, f in (("ZZ", lambda n: zz_feature_map(n, reps=1)), ("Z", lambda n: z_feature_map(n, reps=1)),
+                  ("SU2", lambda n: efficient_su2(n, reps=1)), ("Pauli XX", lambda n: pauli_feature_map(n, reps=1, paulis=["XX"]))):
+    print(f"   {nombre:9s}", [f(n).decompose().count_ops().get("cx", 0) for n in range(3, 10)])
+print("  conjunto nativo de ibm_torino (CZ, ID, RZ, SX, X) no verificable aqui; los N-qubit gates no nativos si: ZZ es de orden 2 (solo RZZ)")

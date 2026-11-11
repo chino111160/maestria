@@ -23,7 +23,7 @@ Curso de IBM Quantum Learning sobre cómo encaja la computación cuántica en lo
 |---|---|
 | 1. Introduction | **leída 2026-11-11** |
 | 2. Classical machine learning review | **leída 2026-11-11** |
-| 3. Data encoding | **leída 2026-11-11, parcial**: ~63 % del texto literal; el resto (ZFM, ZZFM, PFM, hardware) solo como resumen sin verificar |
+| 3. Data encoding | **leída 2026-11-11, completa** (el 37 % final, con ZFM, ZZFM, PFM y hardware, se leyó con el navegador integrado) |
 | 4. Quantum kernel methods and SVM | **leída 2026-11-11** |
 | 5. QVCs and QNNs | **leída 2026-11-11** (completa, vía navegador integrado) |
 | Examen | pendiente |
@@ -38,9 +38,9 @@ Lectura por subagente (paráfrasis; completas; vídeos y diagramas AVIF no visto
 
 Notas completas en `cuantica/curso-ibm-qml/leccion-1-y-2-introduccion-y-repaso.md`.
 
-## Lección 3 — qué dice (paráfrasis; parcial)
+## Lección 3 — qué dice (paráfrasis)
 
-Seis codificaciones. **Basis** (P bits → P qubits), **amplitude** (N componentes → ⌈log₂N⌉ qubits, |ψ⟩ = (1/α)Σxᵢ|i⟩; ahorro exponencial de espacio al precio de una preparación costosa, O(N) según la página, que puede anular la ventaja), **angle** (R_Y(x), N qubits, profundidad 1, estado producto), **phase** (H y P(x), N qubits, profundidad 2), **dense angle** (dos características por qubit con R_Y y R_Z, N/2 qubits) y **efficient_su2** (8 parámetros con 2 qubits y reps = 1). De segunda mano, sin verificar contra el texto: ZFM (estado producto), ZZFM (puertas R_ZZ entre pares, con una conjetura de dureza clásica), PFM y la codificación hardware-eficiente. Sin versión de Qiskit. Notas en `cuantica/curso-ibm-qml/leccion-3-data-encoding.md`.
+Seis codificaciones. **Basis** (P bits → P qubits), **amplitude** (N componentes → ⌈log₂N⌉ qubits, |ψ⟩ = (1/α)Σxᵢ|i⟩; ahorro exponencial de espacio al precio de una preparación costosa, O(N) según la página, que puede anular la ventaja), **angle** (R_Y(x), N qubits, profundidad 1, estado producto), **phase** (H y P(x), N qubits, profundidad 2), **dense angle** (dos características por qubit con R_Y y R_Z, N/2 qubits) y **efficient_su2** (8 parámetros con 2 qubits y reps = 1). **ZFM** (estado producto, simulable clásicamente), **ZZFM** (R_ZZ entre pares con φ = 2(π − x_q)(π − x_p); se conjetura costoso clásicamente), **PFM** (exp(i Σ φ_S P), α = 2 por defecto) y la **codificación hardware-eficiente** (el ZZFM es de segundo orden, un orden N exigiría puertas de N qubits no nativas; entrelazamiento lineal en vez de `full`). Sin versión de Qiskit (la celda final no muestra su salida). Notas en `cuantica/curso-ibm-qml/leccion-3-data-encoding.md`.
 
 ## Lección 4 — qué dice (paráfrasis)
 
@@ -56,10 +56,10 @@ Clasificador binario de imágenes de 8 píxeles (línea horizontal o vertical so
 
 `cuantica/23_kernels_cuanticos.py` (lección 4, datos sintéticos): P₀ = kernel, el 35 % de la pregunta del curso (0,90¹⁰ = 0,3487), (1 − p)^N en Monte Carlo, la matriz por mitades y las formas 90 × 90 y 30 × 90. `scikit-learn` no está en `.venv`: se usó ridge con kernel precalculado, no SVC. Observación propia, no del curso: el kernel medio entre puntos al azar cae como ≈ 2⁻ⁿ. No se verifica nada de hardware real.
 
-`cuantica/22_codificacion_datos.py` (lección 3): basis, amplitude (la lista de amplitudes del curso coincide; la preparación exacta cuesta 1, 4, 11, 26 y 57 CX con 2 a 6 qubits), angle, phase, dense, el recuento de parámetros de efficient_su2, y de la parte de segunda mano, que `z_feature_map` da un estado producto y `zz_feature_map` equivale a H, P(2x) y R_ZZ y entrelaza. No se verificó PFM, la dureza clásica ni las profundidades en hardware.
+`cuantica/22_codificacion_datos.py` (lección 3): basis, amplitude (la lista de amplitudes del curso coincide; la preparación exacta cuesta 1, 4, 11, 26 y 57 CX con 2 a 6 qubits), angle, phase, dense, el recuento de parámetros de efficient_su2, y que `z_feature_map` da un estado producto, `zz_feature_map` equivale a H, P(2x) y R_ZZ y entrelaza, R_ZZ es máximamente entrelazante en π/2, **`pauli_feature_map` es H y un producto de exponenciales exp(−i (α/2) φ_S P) (no exp(i Σ …): la fórmula de la página es esquemática)** y los CX de ZZ y Pauli-XX crecen como n(n−1) frente a n−1 de efficient_su2 y 0 de ZFM. No se verificó la dureza clásica, el conjunto nativo ni las profundidades en hardware.
 
 `cuantica/21_qml_fundamentos.py` (lecciones 1 y 2, datos sintéticos): mapeo a 3D, SVM primal = dual (con un perceptrón dual), kernel de `unitary_overlap` = |⟨φ|ψ⟩|², K simétrica semidefinida positiva con diagonal 1, error de muestreo de 10 000 shots (0,0038, así que 0,8199 frente a 0,821 es ruido), colapso de capas lineales, f_QNN = cos(x + w) con un qubit, y re-subida de datos (error cuadrático medio 0,18 con 3 bloques frente a 0,81 con 1). No reproduce el ejemplo de 7 qubits (requiere el CSV del curso) y no verifica ninguna ventaja cuántica.
 
 ## Qué NO cubre lo leído
 
-Examen; el 37 % final de la lección 3 (se puede completar con el navegador integrado, como la lección 5); versión de Qiskit; instructor; la demostración del resultado de *Nature*; cómo escoger el mapeo de características.
+Examen; versión de Qiskit; instructor; la demostración del resultado de *Nature*; cómo escoger el mapeo de características.
