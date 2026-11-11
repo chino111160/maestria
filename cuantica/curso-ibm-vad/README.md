@@ -5,7 +5,7 @@ Portada: <https://quantum.cloud.ibm.com/learning/courses/variational-algorithm-d
 | Lección | Página (slug) | Notas | Estado |
 |---|---|---|---|
 | 1. Variational algorithms | `variational-algorithms` | [leccion-1-variational-algorithms.md](leccion-1-variational-algorithms.md) | leída 2026-11-11 |
-| 2. Reference states | `reference-states` | — | pendiente |
+| 2. Reference states | `reference-states` | [leccion-2-reference-states.md](leccion-2-reference-states.md) | leída 2026-11-11 |
 | 3. Ansätze and variational forms | `ansaetze-and-variational-forms` | — | pendiente |
 | 4. Cost functions | `cost-functions` | — | pendiente |
 | 5. Optimization loops | `optimization-loops` | — | pendiente |
@@ -13,4 +13,4 @@ Portada: <https://quantum.cloud.ibm.com/learning/courses/variational-algorithm-d
 | 7. Examples and applications | `examples-and-applications` | — | pendiente |
 | Examen | `exam` | — | pendiente; insignia por Credly (se comparten nombre, correo e insignia) |
 
-Las páginas las leo con el navegador integrado (texto de la página completo, no resumen); las fórmulas salen rotas en el texto extraído y se reconstruyen por el enunciado. Verificación: [`../25_teorema_variacional.py`](../25_teorema_variacional.py) (lección 1).
+Las páginas las leo con el navegador integrado (texto de la página completo, no resumen); desde la lección 2 extraigo el LaTeX de las fórmulas, que antes salía roto. Verificación: [`../25_teorema_variacional.py`](../25_teorema_variacional.py) (lección 1) y [`../26_estados_de_referencia.py`](../26_estados_de_referencia.py) (lección 2).
