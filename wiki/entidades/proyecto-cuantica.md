@@ -44,11 +44,12 @@ Cada paso sería un script o notebook en `cuantica/` y, al terminarlo, se ingier
 - Ejecutar con `cuantica/.venv/Scripts/python cuantica/01_qubit_bloch.py`.
 - **2026-11-11, paso 2:** `cuantica/02_bell_entrelazamiento.py` verifica los cuatro estados de Bell (entropía de entrelazamiento 1 bit frente a 0 en el estado producto |+>|+>), las correlaciones de Phi+ (ZZ=+1, XX=+1, YY=−1, ZX=0), la no-señalización (marginales 50/50) y el muestreo (solo 00 y 11, también tras medir en base X). Detalle de endianness: Qiskit etiqueta |q1 q0>; el script reordena a |q0 q1>.
 - **2026-11-11, paso 3:** `cuantica/03_algoritmos_pequenos.py`. Deutsch-Jozsa (n=3): P(000)=1 para f constante y 0 para balanceada, con una sola consulta. Teleportación (medición diferida con CX y CZ controladas): fidelidad de Bob 0,5 sin corrección y 1,0 con ella. Grover (n=3, marcado |101>): P(marcado) = 0,125 / 0,781 / 0,945 / 0,330 / 0,012 para k=0..4, idéntico a sin²((2k+1)θ); el óptimo es k=2 y pasarse empeora.
+- **2026-11-11, paso 4:** `cuantica/04_qft_fase_shor.py`. QFT implementada a mano: coincide con la matriz DFT (error ≤ 2,3e-15 hasta n=4) con O(n²) puertas. Estimación de fase de P(2πφ): φ=1/4 con t=3 da k=2 con P=1 (fase diádica, exacto); φ=1/3 da picos 0,375 / 0,344 / 0,332 para t=3/5/8 (P≈0,68 en el máximo, error ~2⁻ᵗ). Idea de Shor: los autovalores de U|y>=|7y mod 15> tienen fases 0, 1/4, 1/2, 3/4; las fracciones continuas dan denominadores 4 (orden r=4) o 2 (solo un divisor de r), y gcd(7²±1, 15) = 3 y 5. Solo estructura: no se implementó la aritmética modular reversible.
 
 ## Pendiente
 
 - Confirmar o ajustar la ruta de aprendizaje y el orden.
-- Paso 4: QFT y estimación de fase; idea de Shor.
+- Paso 5: VQE y QAOA con PennyLane (gradientes).
 - Si más adelante se quiere conectar con automatización + IA (M3/M4/M7) o SynchroCity (QUBO/QAOA del control semafórico), se añade como etapa final; hoy es solo una opción.
 
 ## Nota sobre versionado

@@ -1198,3 +1198,7 @@ Script `cuantica/02_bell_entrelazamiento.py` ejecutado: los cuatro estados de Be
 ## [2026-11-11] ingest | cuantica/: paso 3, Deutsch-Jozsa, teleportación y Grover
 
 Script `cuantica/03_algoritmos_pequenos.py` ejecutado: Deutsch-Jozsa distingue constante de balanceada con una consulta; la teleportación llega a fidelidad 1,0 solo con las correcciones; Grover sobre 8 elementos alcanza 0,945 con 2 iteraciones y baja con más (coincide con la fórmula teórica). Detalle en [[entidades/proyecto-cuantica]]. Un primer intento falló por imprimir «θ» en la consola de Windows (cp1252); se cambió a ASCII.
+
+## [2026-11-11] ingest | cuantica/: paso 4, QFT, estimación de fase e idea de Shor
+
+Script `cuantica/04_qft_fase_shor.py` ejecutado: la QFT hecha a mano coincide con la DFT; la estimación de fase es exacta para φ diádica y converge como 2⁻ᵗ para φ=1/3; con U|y>=|7y mod 15> las fases propias 0, 1/4, 1/2, 3/4 llevan al orden r=4 y a los factores 3 y 5. Detalle en [[entidades/proyecto-cuantica]]. Limitación: no es un Shor completo.
