@@ -24,7 +24,7 @@ Curso sobre diagonalización de matrices con computación cuántica: parte de m�
 | 1. Introduction | **leída 2026-11-11** |
 | 2. Variational quantum eigensolver | **leída 2026-11-11** |
 | 3. Quantum Krylov methods | **leída 2026-11-11** |
-| 4. Sample-based quantum diagonalization | pendiente |
+| 4. Sample-based quantum diagonalization | **leída 2026-11-11** |
 | 5. Implementing SQD | pendiente |
 | 6. Sample-based Krylov quantum diagonalization | pendiente |
 | Examen | pendiente |
@@ -43,7 +43,13 @@ VQE = hamiltoniano + ansatz + Estimator + optimizador clásico; se apoya en el p
 
 Subespacio de Krylov K_r = span{v, Av, …}, Arnoldi, proyección y diagonalización; justificado por el descenso por gradiente; en clásico gana a la diagonalización completa a partir de cierta dimensión. **KQD:** subespacio unitario generado por U = e^{−iH dt} con Trotter, H̃ y S por test de Hadamard (versión «eficiente» que supone que |0…0⟩ es autoestado), problema de autovalores generalizado con umbral. Ejemplo de hardware: Heisenberg anisotrópico de 10 qubits, subespacio de dimensión 4, energías 10; 5,93; 4,41; 3,92 frente a un «exacto» de 2,39. Coste: shots × G_CP × r². Notas en `cuantica/curso-ibm-diagonalizacion/leccion-3-krylov.md`.
 
+## Lección 4 — qué dice (paráfrasis)
+
+SQD = proyectar H sobre el subespacio generado por bitstrings muestreados y diagonalizar en clásico. Tres casos con una H de 8 × 8 (soporte completo, incompleto, completo más sobrantes), por qué no basta el muestreo uniforme (2³² estados), dependencia de la dispersión de la función de onda y comparación con VQE (un solo circuito, cota superior, tolerancia al ruido). Notas en `cuantica/curso-ibm-diagonalizacion/leccion-4-sqd-overview.md`.
+
 ## Verificación por simulación
+
+`cuantica/elementos/35_sqd_vision_general.py` (lección 4): **respaldado** el 8 × 8 (−0,5357; −0,2111), la H ancha (−1,4267 frente a −2,2081) y la cota superior (0 violaciones en 15 067 proyecciones aleatorias). **Matices:** (1) la «tolerancia al ruido» solo vale si el subespacio contiene todo el soporte del fundamental; con soporte parcial el vector extra recibe amplitud no nula (0,066) y la energía sube; (2) «sin varianza» es cierto dado el subespacio, pero el subespacio es aleatorio: en un Ising de 10 qubits la desviación del error es 0,067 con 50 muestras; (3) la dimensión 65 780 × 65 780 del N₂ coincide con C(26, 5), el número de determinantes por espín, no con la dimensión completa de H (≈ 4,3 × 10⁹); es una inferencia mía. No verificado: 2951 términos de Pauli y 1187 grupos del N₂, ni el número de shots de VQE.
 
 `cuantica/elementos/34_krylov_cuantico.py` (lección 3): **errores de fondo en el ejemplo de hardware.** (1) Con J_X ≠ J_Y, |0…0⟩ no es autoestado de H (‖H|0⟩ − E|0⟩‖ = 6), así que el Hadamard eficiente de la página da matrices H̃ y S distintas de las verdaderas (diferencia 2,15 en H̃ frente a una evolución Trotter directa; con J = (2, 2, 2) coinciden). (2) El «exacto» 2,3915 es el mínimo del bloque de una excitación, no el fundamental de H, que es −35,108; el KQD ideal con evolución exacta ya da 0,54 con d = 4. (3) La cota del Apéndice II omite dt y no se cumple (β = 0,84 frente a 0,26 con δ = 0,5, dt = 0,1745, d = 5). (4) La matriz de prueba no es semidefinida positiva como pide la definición. Respaldado: el ejemplo a mano, el argumento del descenso, el dt = 0,1745 y la ventaja de tiempo a n ≳ 110 en una pasada. No hardware, mitigación ni ventaja.
 
@@ -53,4 +59,4 @@ Subespacio de Krylov K_r = span{v, Av, …}, Arnoldi, proyección y diagonalizac
 
 ## Qué NO cubre lo leído
 
-Lecciones 4 a 6 y examen; escalado, ventaja y hardware.
+Lecciones 5 a 6 y examen; escalado, ventaja y hardware.
