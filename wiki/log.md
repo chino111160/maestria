@@ -1206,3 +1206,7 @@ Script `cuantica/04_qft_fase_shor.py` ejecutado: la QFT hecha a mano coincide co
 ## [2026-11-11] ingest | cuantica/: paso 5, VQE y QAOA con PennyLane
 
 Script `cuantica/05_vqe_qaoa_pennylane.py` ejecutado: VQE converge a la energía exacta (error 7,7e-8) y parameter-shift coincide con backprop; QAOA MaxCut (5 nodos) sube la razón de aproximación de 0,82 a 0,93 con p=1..3 sin garantizar el óptimo. Detalle en [[entidades/proyecto-cuantica]]; teoría en [[conceptos/programacion-cuantica-circuitos]]. Puente a SynchroCity (QUBO) solo como hipótesis.
+
+## [2026-11-11] ingest | cuantica/: paso 6, ruido y mitigación
+
+Script `cuantica/06_ruido_mitigacion.py` ejecutado con Qiskit Aer: canales depolarizante, de amplitud y de fase sobre la esfera de Bloch; decaimiento T1 conforme a la teoría; caída de fidelidad de Bell con la profundidad; ZNE con plegado de CX y corrección de lectura por matriz de calibración. Cierra la ruta de seis pasos de [[entidades/proyecto-cuantica]]. Cautela: el ruido es sintético y depolarizante, favorable a la extrapolación.
