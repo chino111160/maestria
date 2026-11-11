@@ -71,8 +71,8 @@ Medir un qubit del par fija el resultado del otro (correlación perfecta), sin q
 
 - La medición proyecta el estado y es **irreversible**; por eso se repite el circuito miles de veces (**shots**) para estimar probabilidades. El error estadístico escala como `1/√shots`.
 - **Teorema de no-clonación**: no existe una unitaria que copie un estado cuántico arbitrario (el curso de IBM lo demuestra por linealidad solo para clonación *perfecta* con un auxiliar en estado fijo; la clonación aproximada queda abierta, y los estados de la base estándar sí se copian con CNOT). Distinto de lo clásico, donde copiar un bit es trivial.
-- **Decoherencia**: la interacción con el entorno degrada la superposición y la fase. Se caracteriza con tiempos `T1` (relajación de amplitud) y `T2` (pérdida de fase). Hoy los dispositivos son **NISQ** (*Noisy Intermediate-Scale Quantum*): decenas a cientos de qubits ruidosos, sin corrección de errores completa.
-- Estados mixtos: cuando hay ruido o ignorancia se usa la **matriz de densidad** `ρ` (hermítica, traza 1) en vez de un ket. Los simuladores con ruido trabajan con `ρ`.
+- **Decoherencia**: la interacción con el entorno degrada la superposición y la fase. Se caracteriza con tiempos `T1` (relajación de amplitud) y `T2` (pérdida de fase). Hoy los dispositivos son **NISQ** (*Noisy Intermediate-Scale Quantum*): unos 50 a unos pocos cientos de qubits ruidosos (Preskill 2018), sin corrección de errores completa.
+- Estados mixtos: cuando hay ruido o ignorancia se usa la **matriz de densidad** `ρ` (semidefinida positiva, hermítica, traza 1; ver [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]]) en vez de un ket. Los simuladores con ruido trabajan con `ρ`.
 
 ## 7. Qué resultados "se ganan" y cuáles no
 
@@ -181,3 +181,11 @@ Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]] (cuatro pá
 **Sigue sin respaldo en ninguna de las 8 lecciones leídas de los dos cursos de IBM:** la universalidad de {H, T, CNOT} (Solovay–Kitaev, aproximación arbitraria) —lo más cercano es que los Clifford + T generan lo universal por teleportación de T, pero no lo dicen—, la esfera de Bloch, T1/T2, el término NISQ y el rango de qubits, la mitigación de errores (ZNE, corrección de lectura) y la traza parcial. Hay que buscar otra fuente para esos puntos.
 
 **Inconsistencia de versiones en el propio curso:** la Lección 1 muestra Qiskit 2.2.3 y las Lecciones 2 y 4 muestran 2.1.1 (las salidas se grabaron en momentos distintos).
+
+### Estado consolidado (2026-11-11, tras buscar fuentes de NISQ, mitigación y matrices de densidad)
+
+Los bloques anteriores son cronológicos y algunos listan como «sin respaldo» puntos que una fuente posterior cubrió. Fuente de lo nuevo: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]] (tres fuentes, todas leídas solo en parte).
+
+**Respaldado ahora:** la parametrización de la esfera de Bloch y la bola de Bloch (IBM, *General formulation*); la matriz de densidad (traza 1, semidefinida positiva) y la traza parcial con el reducido de un par de Bell = I/2 (IBM); NISQ como 50 a unos pocos cientos de qubits, sin corrección de errores, con ~1000 puertas de dos qubits como regla ingenua, y la ventaja de QAOA y VQE como pregunta abierta (Preskill 2018); la mitigación de errores como reducción de sesgo de valores esperados, distinta de la corrección, con el coste de varianza, la extrapolación a ruido cero y la corrección de lectura por inversión de matriz que no escala (Cai et al. 2023); hermiticidad de las Pauli, no-clonación, entrelazamiento, Bell, CNOT, Clifford no universales, estabilizadores y tolerancia a fallos (los dos cursos de IBM).
+
+**Sigue sin respaldo:** T1 y T2 (ninguna fuente leída los define); la universalidad de {H, T, CNOT}; la entropía de entrelazamiento (la usa mi script 02, el curso de IBM no la menciona); y los canales de ruido despolarizante, de amplitud y de fase con operadores de Kraus (las páginas de canales del curso de IBM *General formulation* no se leyeron). La afirmación del paso 6 de que el ajuste exponencial es exacto y el lineal subestima con ruido despolarizante puro es consecuencia de mi modelo simulado, no de un artículo.
