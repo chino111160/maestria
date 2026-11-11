@@ -1210,3 +1210,7 @@ Script `cuantica/05_vqe_qaoa_pennylane.py` ejecutado: VQE converge a la energía
 ## [2026-11-11] ingest | cuantica/: paso 6, ruido y mitigación
 
 Script `cuantica/06_ruido_mitigacion.py` ejecutado con Qiskit Aer: canales depolarizante, de amplitud y de fase sobre la esfera de Bloch; decaimiento T1 conforme a la teoría; caída de fidelidad de Bell con la profundidad; ZNE con plegado de CX y corrección de lectura por matriz de calibración. Cierra la ruta de seis pasos de [[entidades/proyecto-cuantica]]. Cautela: el ruido es sintético y depolarizante, favorable a la extrapolación.
+
+## [2026-11-11] sintesis | QUBO semafórico con QAOA
+
+Script `cuantica/07_qubo_semaforico.py` (paso 7, opcional) y página [[sintesis/qubo-semaforico-qaoa]]. Juguete sintético de 8 intersecciones: QAOA baja el costo esperado de 64,8 a ~53,5 pero no mejora con p; el recocido simulado halla el óptimo en 99 % de intentos. Se detectó y corrigió un error propio: la instancia no es «frustrada», es submodular y se reduce a min-corte (verificado en el script). Conclusión para la tesis: formulación QUBO válida, sin evidencia de ventaja cuántica.

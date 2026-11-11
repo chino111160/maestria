@@ -51,7 +51,8 @@ Cada paso sería un script o notebook en `cuantica/` y, al terminarlo, se ingier
 ## Pendiente
 
 - Confirmar o ajustar la ruta de aprendizaje y el orden.
-- La ruta de seis pasos está completa; siguiente tramo por decidir: QAOA aplicado a un QUBO de control semafórico (opcional, SynchroCity), corrección de errores (código de repetición), o ingerir un libro (Nielsen & Chuang) para dar fuentes a las páginas de conceptos.
+- **2026-11-11, paso 7 (opcional):** `cuantica/07_qubo_semaforico.py`, QUBO de coordinación de 8 intersecciones con QAOA frente a clásicos. Resumen y lectura crítica en [[sintesis/qubo-semaforico-qaoa]]: QAOA supera al azar pero el recocido simulado lo supera a él, y la instancia resultó reducible a min-corte (polinomial).
+- La ruta de seis pasos y el paso 7 están completos; siguiente tramo por decidir: corrección de errores (código de repetición) o ingerir un libro (Nielsen & Chuang) para dar fuentes a las páginas de conceptos.
 - Si más adelante se quiere conectar con automatización + IA (M3/M4/M7) o SynchroCity (QUBO/QAOA del control semafórico), se añade como etapa final; hoy es solo una opción.
 
 ## Nota sobre versionado
