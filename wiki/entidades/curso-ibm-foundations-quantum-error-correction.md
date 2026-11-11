@@ -21,7 +21,7 @@ Cuarto curso de la serie «Understanding quantum information and computation». 
 | Lección | Estado |
 |---|---|
 | 1. Correcting quantum errors (repetición, Shor de 9 qubits, discretización de errores) | **leída 2026-11-11** |
-| 2. The stabilizer formalism | pendiente |
+| 2. The stabilizer formalism (Pauli, observables, repetición revisada, códigos estabilizadores) | **leída 2026-11-11** |
 | 3. Quantum code constructions (CSS, código tórico, otras familias) | pendiente |
 | 4. Fault-tolerant quantum computing (incluye el teorema del umbral) | pendiente |
 
@@ -34,9 +34,15 @@ La lectura la hizo un subagente (resumen parafraseado, páginas completas; los c
 - **Código de Shor** (9 qubits) = concatenación de ambos; degenerado; corrige X y Z por separado. Con errores Y de probabilidad p por qubit, mejora si p < ≈ 0,0323 (el curso lo califica de poco práctico).
 - **Discretización:** corregir X, Z y Y basta para cualquier error de un qubit; un canal arbitrario se escribe con operadores de Kraus que son combinaciones de I, X, Y, Z.
 
+## Lección 2 — qué dice (paráfrasis)
+
+Las Pauli son unitarias y hermíticas y anticonmutan entre sí; las observables de Pauli dan ±1 y se miden sin colapsar con un qubit de control. Un código estabilizador de n qubits con r generadores conmutantes tiene k = n − r qubits lógicos; el síndrome queda fijado por conmutación o anticonmutación con cada generador; la distancia d es el peso mínimo de un operador no detectable y no trivial, y se corrigen errores de peso hasta (d−1)/2. Lista los ocho generadores del código de Shor, el de Steane [[7,1,3]], el de 5 qubits y otros. Cliffords = H, S, CNOT (no universales); Gottesman–Knill. Notas en `cuantica/curso-ibm-qec/leccion-2-stabilizer-formalism.md`.
+
 ## Verificación por simulación
 
 El script `cuantica/08_correccion_errores.py` reproduce las cifras de la Lección 1: error de 3 bits 3p²−2p³ y equilibrio 1/2, equilibrio del código de Shor ≈ 0,0323 y la fórmula 1−(1−p)⁹−9p(1−p)⁸, y que dos errores Y cualesquiera hacen fallar el código (0 de 36 pares corregidos). Detalle en [[entidades/proyecto-cuantica]].
+
+La parte 5 del mismo script comprueba la Lección 2: con los generadores del curso, Shor da [[9,1,3]] y el código de 5 qubits [[5,1,3]].
 
 ## Qué NO cubre la Lección 1
 

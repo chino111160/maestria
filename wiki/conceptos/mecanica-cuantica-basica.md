@@ -152,4 +152,14 @@ Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]], Lección 1
 
 **Sigue sin respaldo en este curso (lección 1):** T1 y T2, el término NISQ y el rango «decenas a cientos de qubits», que la mitigación de errores (ZNE, corrección de lectura) sea distinta de la corrección de errores, y la parametrización de la esfera de Bloch. Lo de mi sección 6 sobre decoherencia y NISQ sigue siendo conocimiento general; las lecciones 2 a 4 de este curso no lo cubrirán probablemente (tratan estabilizadores, códigos y tolerancia a fallos).
 
+### Corrección de errores, Lección 2 «The stabilizer formalism» (leída 2026-11-11)
+
+Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]] (cuatro páginas completas, sin código de Qiskit).
+
+**Ahora respaldado:** las cuatro matrices I, X, Y, Z son **unitarias y hermíticas** (y anticonmutan entre sí); las observables son matrices hermíticas y una observable de Pauli da resultados ±1 (rango 2^(n−1) por autoespacio), con medición no destructiva mediante un qubit de control; para un error de Pauli sobre un estado del código, los autovalores de los estabilizadores son ±1 deterministas por conmutación o anticonmutación; los ocho generadores del código de Shor (seis ZZ, dos X) son los que usa mi script 08; n = 9 y r = 8 dan k = 1 (el curso no escribe d = 3 para Shor, que comprobé por fuerza bruta: [[9,1,3]]). Los **Clifford** (H, S, CNOT) **no son universales** y T no es Clifford; se enuncia Gottesman–Knill.
+
+**Matiz:** los elementos del grupo con fase ±i no son hermíticos; el curso no usa la palabra «degenerado» (mi lenguaje para errores con igual síndrome y efecto equivalente, que el curso formula como «el producto es proporcional a un elemento del estabilizador»).
+
+**Sigue sin respaldo:** universalidad de {H, T, CNOT} (el curso solo dice que los Clifford no lo son y que T no es Clifford), esfera de Bloch, T1/T2, NISQ, mitigación de errores y la traza parcial.
+
 **Inconsistencia de versiones en el propio curso:** la Lección 1 muestra Qiskit 2.2.3 y las Lecciones 2 y 4 muestran 2.1.1 (las salidas se grabaron en momentos distintos).

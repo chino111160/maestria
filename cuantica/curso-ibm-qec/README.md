@@ -12,11 +12,11 @@ Notas propias (paráfrasis, no copia del texto) del cuarto curso de la serie «U
 | Lección | Páginas | Notas | Estado |
 |---|---|---|---|
 | 1. Correcting quantum errors | introduction, repetition-codes, shor-code, discretization-of-errors | [leccion-1-correcting-quantum-errors.md](leccion-1-correcting-quantum-errors.md) | leída 2026-11-11 |
-| 2. The stabilizer formalism | introduction, pauli-operations-and-observables, repetition-code-revisited, stabilizer-codes | — | pendiente |
+| 2. The stabilizer formalism | introduction, pauli-operations-and-observables, repetition-code-revisited, stabilizer-codes | [leccion-2-stabilizer-formalism.md](leccion-2-stabilizer-formalism.md) | leída 2026-11-11 |
 | 3. Quantum code constructions | introduction, css-codes, toric-code, other-code-families | — | pendiente |
 | 4. Fault-tolerant quantum computing | introduction, approach-to-fault-tolerance, controlling-error-propagation, threshold-theorem | — | pendiente |
 
-URL base de cada lección: `https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/<carpeta>/<página>` con carpetas `correcting-quantum-errors`, `stabilizer-formalism`, `quantum-code-constructions` y `fault-tolerant-quantum-computing`. Solo las de la Lección 1 se leyeron; las demás salen de la tabla de contenidos de la portada.
+URL base de cada lección: `https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/<carpeta>/<página>` con carpetas `correcting-quantum-errors`, `stabilizer-formalism`, `quantum-code-constructions` y `fault-tolerant-quantum-computing`. Solo las de las lecciones 1 y 2 se leyeron; las demás salen de la tabla de contenidos de la portada.
 
 ## Límites
 

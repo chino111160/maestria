@@ -209,3 +209,51 @@ for p in (0.01, 0.0323, 0.1):
           f"   curso 1-(1-p)^9-9p(1-p)^8 = {analitico(p):.5f}")
 print(f"  equilibrio Shor: {equilibrio(flags_s, 9):.4f}   (curso: ~0.0323)")
 print("(por debajo del equilibrio codificar ayuda; por encima, empeora)")
+
+
+# ---------------------------------------------------------------- 5. Formalismo de estabilizadores: n, k, d
+print("\n== 5. Parametros [[n, k, d]] por fuerza bruta (Leccion 2 del curso) ==")
+
+
+def grupo_estabilizador(gens):
+    """Elementos del grupo generado, como pares (x, z) de bits (se ignoran las fases)."""
+    n = gens[0].num_qubits
+    base = Pauli("I" * n)
+    actual = {(tuple(base.x), tuple(base.z)): base}
+    for g in gens:
+        nuevos = {}
+        for k, e in actual.items():
+            h = e.compose(g)
+            nuevos[(tuple(h.x), tuple(h.z))] = h
+        actual.update(nuevos)
+    return actual
+
+
+def parametros(gens, nombre):
+    n = gens[0].num_qubits
+    conmutan = all(a.commutes(b) for a in gens for b in gens)
+    grupo = grupo_estabilizador(gens)
+    r = len(gens)
+    k = n - r
+    # distancia: peso minimo de un Pauli que conmuta con todos los generadores y no esta en el grupo
+    d = None
+    for w in range(1, n + 1):
+        for pos in itertools.combinations(range(n), w):
+            for ps in itertools.product("XYZ", repeat=w):
+                e = pauli(dict(zip(pos, ps)), n)
+                if all(e.commutes(g) for g in gens) and (tuple(e.x), tuple(e.z)) not in grupo:
+                    d = w
+                    break
+            if d:
+                break
+        if d:
+            break
+    print(f"  {nombre}: generadores conmutan = {conmutan}; |grupo| = {len(grupo)} (2^{r} = {2 ** r}); "
+          f"[[n={n}, k={k}, d={d}]]")
+
+
+parametros(est_shor, "Shor")
+est_5q = [Pauli(s) for s in ("XZZXI", "IXZZX", "XIXZZ", "ZXIXZ")]
+parametros(est_5q, "codigo de 5 qubits (generadores del curso)")
+parametros(est_bf, "repeticion de 3 qubits (ZZI, IZZ)")
+print("(d = peso minimo de un Pauli no detectable y no trivial; corrige errores de peso hasta (d-1)/2)")
