@@ -6,10 +6,10 @@ Portada: <https://quantum.cloud.ibm.com/learning/courses/quantum-diagonalization
 |---|---|---|---|
 | 1. Introduction | `introduction` | [leccion-1-introduction.md](leccion-1-introduction.md) | leída 2026-11-11 |
 | 2. Variational quantum eigensolver | `vqe` | [leccion-2-vqe.md](leccion-2-vqe.md) | leída 2026-11-11 |
-| 3. Quantum Krylov methods | `krylov` | — | pendiente |
+| 3. Quantum Krylov methods | `krylov` | [leccion-3-krylov.md](leccion-3-krylov.md) | leída 2026-11-11 |
 | 4. Sample-based quantum diagonalization | `sqd-overview` | — | pendiente |
 | 5. Implementing SQD | `sqd-implementation` | — | pendiente |
 | 6. Sample-based Krylov quantum diagonalization | `skqd` | — | pendiente |
 | Examen | `exam` | — | pendiente; insignia por Credly (se comparten nombre, correo e insignia) |
 
-Las páginas las leo con el navegador integrado (texto completo, no resumen). Prerrequisitos que recomienda: el entorno local según la guía «Get started» y el curso «Basics of Quantum Information» de John Watrous. Verificación: [`../elementos/32_sqd_juguete.py`](../elementos/32_sqd_juguete.py) (lección 1, ilustración propia) y [`../elementos/33_vqe_diagonalizacion.py`](../elementos/33_vqe_diagonalizacion.py) (lección 2). Enlaza con [`../curso-ibm-vad/`](../curso-ibm-vad/README.md) (VQE como algoritmo variacional).
+Las páginas las leo con el navegador integrado (texto completo, no resumen). Prerrequisitos que recomienda: el entorno local según la guía «Get started» y el curso «Basics of Quantum Information» de John Watrous. Verificación: [`../elementos/32_sqd_juguete.py`](../elementos/32_sqd_juguete.py) (lección 1, ilustración propia) y [`../elementos/33_vqe_diagonalizacion.py`](../elementos/33_vqe_diagonalizacion.py) (lección 2) y [`../elementos/34_krylov_cuantico.py`](../elementos/34_krylov_cuantico.py) (lección 3). Enlaza con [`../curso-ibm-vad/`](../curso-ibm-vad/README.md) (VQE como algoritmo variacional).

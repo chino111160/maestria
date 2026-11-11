@@ -23,7 +23,7 @@ Curso sobre diagonalización de matrices con computación cuántica: parte de m�
 |---|---|
 | 1. Introduction | **leída 2026-11-11** |
 | 2. Variational quantum eigensolver | **leída 2026-11-11** |
-| 3. Quantum Krylov methods | pendiente |
+| 3. Quantum Krylov methods | **leída 2026-11-11** |
 | 4. Sample-based quantum diagonalization | pendiente |
 | 5. Implementing SQD | pendiente |
 | 6. Sample-based Krylov quantum diagonalization | pendiente |
@@ -39,7 +39,13 @@ Muchos problemas son diagonalizaciones de matrices que superan a los métodos ex
 
 VQE = hamiltoniano + ansatz + Estimator + optimizador clásico; se apoya en el principio variacional. El Estimator mide grupos de Paulis que conmutan qubit a qubit; el coste pasa de depender de la dimensión (O(N²) por iteración) a depender de la precisión y del número de grupos. Ejemplo de 2 qubits en hardware (COBYLA, 10 000 disparos, 50 iteraciones) que termina en −0,533 frente a −0,7029. Fortalezas (hardware actual, circuitos someros) y debilidades (heurístico, mediciones, ruido, barren plateaus). Compara con ADAPT-VQE, QPE (O(1/ε) frente a O(1/ε²) de VQE), Krylov, SQD, SKQD y QSCI. Notas en `cuantica/curso-ibm-diagonalizacion/leccion-2-vqe.md`.
 
+## Lección 3 — qué dice (paráfrasis)
+
+Subespacio de Krylov K_r = span{v, Av, …}, Arnoldi, proyección y diagonalización; justificado por el descenso por gradiente; en clásico gana a la diagonalización completa a partir de cierta dimensión. **KQD:** subespacio unitario generado por U = e^{−iH dt} con Trotter, H̃ y S por test de Hadamard (versión «eficiente» que supone que |0…0⟩ es autoestado), problema de autovalores generalizado con umbral. Ejemplo de hardware: Heisenberg anisotrópico de 10 qubits, subespacio de dimensión 4, energías 10; 5,93; 4,41; 3,92 frente a un «exacto» de 2,39. Coste: shots × G_CP × r². Notas en `cuantica/curso-ibm-diagonalizacion/leccion-3-krylov.md`.
+
 ## Verificación por simulación
+
+`cuantica/elementos/34_krylov_cuantico.py` (lección 3): **errores de fondo en el ejemplo de hardware.** (1) Con J_X ≠ J_Y, |0…0⟩ no es autoestado de H (‖H|0⟩ − E|0⟩‖ = 6), así que el Hadamard eficiente de la página da matrices H̃ y S distintas de las verdaderas (diferencia 2,15 en H̃ frente a una evolución Trotter directa; con J = (2, 2, 2) coinciden). (2) El «exacto» 2,3915 es el mínimo del bloque de una excitación, no el fundamental de H, que es −35,108; el KQD ideal con evolución exacta ya da 0,54 con d = 4. (3) La cota del Apéndice II omite dt y no se cumple (β = 0,84 frente a 0,26 con δ = 0,5, dt = 0,1745, d = 5). (4) La matriz de prueba no es semidefinida positiva como pide la definición. Respaldado: el ejemplo a mano, el argumento del descenso, el dt = 0,1745 y la ventaja de tiempo a n ≳ 110 en una pasada. No hardware, mitigación ni ventaja.
 
 `cuantica/elementos/33_vqe_diagonalizacion.py` (lección 2): **un error de la página** — `efficient_su2` con 4 qubits y 3 repeticiones tiene 32 parámetros, no 16 (los 16 son de 2 qubits). Respaldado: los dos hamiltonianos y sus energías fundamentales (−1,14598 y −0,70293), 4 parámetros del ansatz, principio variacional, error de muestreo ∝ 1/√M. El H₂ de 4 qubits necesita 5 grupos qubit a qubit (2 con conmutación general); el ejercicio de agrupación de la página tiene mínimo 5. **El −0,533 de hardware no es ruido de disparo** (con 10 000 disparos simulados la energía final es −0,702). No hardware ni los demás métodos.
 
@@ -47,4 +53,4 @@ VQE = hamiltoniano + ansatz + Estimator + optimizador clásico; se apoya en el p
 
 ## Qué NO cubre lo leído
 
-Lecciones 3 a 6 y examen; escalado, ventaja y hardware.
+Lecciones 4 a 6 y examen; escalado, ventaja y hardware.
