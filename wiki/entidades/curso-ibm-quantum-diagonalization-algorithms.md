@@ -25,7 +25,7 @@ Curso sobre diagonalización de matrices con computación cuántica: parte de m�
 | 2. Variational quantum eigensolver | **leída 2026-11-11** |
 | 3. Quantum Krylov methods | **leída 2026-11-11** |
 | 4. Sample-based quantum diagonalization | **leída 2026-11-11** |
-| 5. Implementing SQD | pendiente |
+| 5. Implementing SQD | **leída 2026-11-11** |
 | 6. Sample-based Krylov quantum diagonalization | pendiente |
 | Examen | pendiente |
 
@@ -47,7 +47,13 @@ Subespacio de Krylov K_r = span{v, Av, …}, Arnoldi, proyección y diagonalizac
 
 SQD = proyectar H sobre el subespacio generado por bitstrings muestreados y diagonalizar en clásico. Tres casos con una H de 8 × 8 (soporte completo, incompleto, completo más sobrantes), por qué no basta el muestreo uniforme (2³² estados), dependencia de la dispersión de la función de onda y comparación con VQE (un solo circuito, cota superior, tolerancia al ruido). Notas en `cuantica/curso-ibm-diagonalizacion/leccion-4-sqd-overview.md`.
 
+## Lección 5 — qué dice (paráfrasis)
+
+SQD para el N₂ (6-31g, 32 qubits) con el patrón Qiskit de cuatro pasos: ansatz LUCJ inicializado con CCSD, transpilación para heavy-hex, 10 000 shots en un QPU, recuperación de configuraciones autoconsistente y proyección/diagonalización por lotes con `qiskit-addon-sqd`. Resultado: error de 24 mHa, sin precisión química. Notas en `cuantica/curso-ibm-diagonalizacion/leccion-5-sqd-implementation.md`.
+
 ## Verificación por simulación
+
+`cuantica/elementos/36_sqd_implementacion.py` (lección 5; PySCF, ffsim y `qiskit-addon-sqd` no instalados, no se reprodujo el N₂): **un error de la página** — el subespacio no está generado por «máx. 500 vectores» sino que es el producto de cadenas α por β únicas (dimensiones 147² a 796² ≈ 6×10⁵, el 3 % de la dimensión FCI de 19 millones). **Matiz:** el SQD de la página (24 mHa) queda peor que el CCSD que inicializa el ansatz (6,85 mHa), cosa que no menciona. Respaldado: la aritmética de orbitales/qubits y el ejemplo a mano de recuperación. Réplica propia en un Hubbard de 7 sitios: el error lo domina el tamaño del subespacio; la recuperación no mostró mejora clara (una semilla, modelo pequeño).
 
 `cuantica/elementos/35_sqd_vision_general.py` (lección 4): **respaldado** el 8 × 8 (−0,5357; −0,2111), la H ancha (−1,4267 frente a −2,2081) y la cota superior (0 violaciones en 15 067 proyecciones aleatorias). **Matices:** (1) la «tolerancia al ruido» solo vale si el subespacio contiene todo el soporte del fundamental; con soporte parcial el vector extra recibe amplitud no nula (0,066) y la energía sube; (2) «sin varianza» es cierto dado el subespacio, pero el subespacio es aleatorio: en un Ising de 10 qubits la desviación del error es 0,067 con 50 muestras; (3) la dimensión 65 780 × 65 780 del N₂ coincide con C(26, 5), el número de determinantes por espín, no con la dimensión completa de H (≈ 4,3 × 10⁹); es una inferencia mía. No verificado: 2951 términos de Pauli y 1187 grupos del N₂, ni el número de shots de VQE.
 
@@ -59,4 +65,4 @@ SQD = proyectar H sobre el subespacio generado por bitstrings muestreados y diag
 
 ## Qué NO cubre lo leído
 
-Lecciones 5 a 6 y examen; escalado, ventaja y hardware.
+Lección 6 y examen; escalado, ventaja y hardware.
