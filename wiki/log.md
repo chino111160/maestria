@@ -1182,3 +1182,7 @@ Consulta del usuario sobre qué sabe el wiki de cuántica: solo existía la pág
 ## [2026-11-11] sintesis | Programación cuántica: circuitos y frameworks
 
 Segunda página de cuántica: [[conceptos/programacion-cuantica-circuitos]] (modelo de circuito, comparación Qiskit/Cirq/PennyLane, algoritmos variacionales, parameter-shift, limitaciones). El código del estado de Bell en los tres frameworks y el gradiente por parameter-shift se ejecutaron en un venv temporal (qiskit 2.6.2, aer 0.18.2, cirq-core 1.7.0, pennylane 0.45.1) y los resultados coinciden con lo esperado. Hallazgos: endianness distinta (Qiskit little-endian), formato de histograma distinto, API de primitivas en Qiskit 2.x. `cuantica/` sigue vacía; falta definir objetivo.
+
+## [2026-11-11] sintesis | Objetivo de cuantica/ definido
+
+El usuario definió el objetivo de [[entidades/proyecto-cuantica]]: aprender los fundamentos de computación cuántica, ejecutando solo en simuladores. Se añadió una ruta de aprendizaje propuesta de seis pasos (por confirmar). La conexión con SynchroCity y la maestría queda como etapa opcional final. `cuantica/` sigue vacía.

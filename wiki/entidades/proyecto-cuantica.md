@@ -3,7 +3,7 @@ tipo: entidad
 modulo: []
 tags: [cuantica, computacion-cuantica, proyecto, qiskit, cirq, pennylane, personal]
 fecha_creacion: 2026-10-29
-fecha_actualizacion: 2026-10-29
+fecha_actualizacion: 2026-11-11
 fuentes: 0
 estado: pendiente
 ---
@@ -21,11 +21,28 @@ La carpeta se creó el 2026-10-29 y está vacía; todavía no hay fuentes que in
 - [[conceptos/mecanica-cuantica-basica]] (2026-11-11) — qubit, puertas, entrelazamiento, medición; fundamentos sin fuente cruda.
 - [[conceptos/programacion-cuantica-circuitos]] (2026-11-11) — modelo de circuito, estado de Bell en Qiskit/Cirq/PennyLane (ejecutado), algoritmos variacionales y parameter-shift.
 
-## Pendiente de definir con el usuario
+## Objetivo y alcance (definidos 2026-11-11)
 
-- Objetivo y alcance concretos del proyecto personal (qué problema o algoritmo cuántico se quiere explorar).
-- Cómo se reparten los tres frameworks: Qiskit (IBM), Cirq (Google) y PennyLane (cuántica diferenciable, afín al aprendizaje automático) pueden usarse para comparar la misma idea o cada uno para una parte.
-- Conexión con automatización + IA y con el resto de la maestría (M3 matemáticas avanzadas, M4 ciencia de datos, M7 modelado), y posible relación con SynchroCity (por ejemplo, optimización combinatoria del control semafórico).
+- **Objetivo:** aprender los fundamentos de la computación cuántica con ejercicios graduales. Sin vínculo obligatorio con la tesis.
+- **Ejecución:** solo simuladores locales (sin cuentas ni hardware real). Límite práctico ~30 qubits con vector de estado.
+- **Frameworks:** Qiskit, Cirq y PennyLane según convenga; la comparación entre ellos es secundaria (ver [[conceptos/programacion-cuantica-circuitos]]).
+
+### Ruta de aprendizaje propuesta (a confirmar con el usuario)
+
+1. Qubit, puertas de un qubit y esfera de Bloch (verificar con vector de estado).
+2. Dos qubits: CNOT, estado de Bell, entrelazamiento.
+3. Algoritmos pequeños: Deutsch-Jozsa, teleportación, Grover.
+4. QFT y estimación de fase; idea de Shor.
+5. Variacionales: VQE y QAOA con PennyLane (gradientes).
+6. Ruido: simulación con canales de ruido y mitigación básica.
+
+Cada paso sería un script o notebook en `cuantica/` y, al terminarlo, se ingiere como fuente y se enlaza a las páginas de conceptos.
+
+## Pendiente
+
+- Confirmar o ajustar la ruta de aprendizaje y el orden.
+- Crear `cuantica/.venv` (ignorado en git) y el primer script.
+- Si más adelante se quiere conectar con automatización + IA (M3/M4/M7) o SynchroCity (QUBO/QAOA del control semafórico), se añade como etapa final; hoy es solo una opción.
 
 ## Nota sobre versionado
 
