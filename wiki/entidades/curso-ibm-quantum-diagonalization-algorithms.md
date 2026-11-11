@@ -15,7 +15,7 @@ Curso sobre diagonalización de matrices con computación cuántica: parte de m�
 - Base: <https://quantum.cloud.ibm.com/learning/courses/quantum-diagonalization-algorithms>
 - Público declarado: gente con algo de experiencia en computación cuántica; instructor y versión de Qiskit no aparecen en la portada. Prerrequisitos: guía «Get started» y «Basics of Quantum Information» (John Watrous).
 - Notas por lección: `cuantica/curso-ibm-diagonalizacion/`.
-- Examen en IBM Training con insignia por Credly (se comparten nombre, correo e insignia); no realizado.
+- Examen en IBM Training con insignia por Credly (se comparten nombre, correo e insignia); no realizado. Según su página: 20 preguntas, mínimo 16 correctas (80 %), dos intentos antes del bloqueo temporal, encuesta posterior al curso.
 
 ## Estado de ingestión
 
@@ -27,7 +27,7 @@ Curso sobre diagonalización de matrices con computación cuántica: parte de m�
 | 4. Sample-based quantum diagonalization | **leída 2026-11-11** |
 | 5. Implementing SQD | **leída 2026-11-11** |
 | 6. Sample-based Krylov quantum diagonalization | **leída 2026-11-11** |
-| Examen | pendiente |
+| Examen | página leída 2026-11-11; no realizado |
 
 Lectura con el navegador integrado (texto completo de la página).
 
@@ -71,4 +71,4 @@ SKQD: se muestrean los circuitos de Krylov unitario (Néel + e^{−iH k dt}, Lie
 
 ## Qué NO cubre lo leído
 
-El examen; escalado, ventaja y hardware.
+El examen (solo leí su página de entrada, no las preguntas); escalado, ventaja y hardware.

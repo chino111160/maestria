@@ -1390,3 +1390,7 @@ Leída completa (31 570 caracteres; sin figuras; hardware y PySCF/ffsim/qiskit-a
 ## [2026-11-11] ingest | Curso IBM Quantum Diagonalization Algorithms, lección 6 (SKQD)
 
 Leída completa (12 715 caracteres; sin figuras ni respuestas ocultas; hardware y qiskit-addon-sqd no ejecutados). Simulación propia sin ruido de la cadena XXZ de 22 espines (vector de estado, 100 000 disparos por circuito). **Número que no coincide:** la energía «exacta» de la página (−23,934184) no es el fundamental (−23,936013). Respalda: convergencia con r (error 0,108 → 0,0065 para r = 2 a 5), fundamental disperso (solapamiento de Néel 0,306), el aporte del muestreo de Krylov frente a un subespacio aleatorio, y que un dt pequeño empeora. Matiz: dt = 0,15 sobrepasa π/‖H‖ (0,131) sin perjudicar. Nuevo `cuantica/elementos/37_skqd.py` (paso 37). Ficha: [[entidades/curso-ibm-quantum-diagonalization-algorithms]]. Con esto las 6 lecciones quedan leídas; pendiente: el examen.
+
+## [2026-11-11] ingest | Curso IBM Quantum Diagonalization Algorithms, página del examen
+
+Leída la página de entrada: 20 preguntas, mínimo 16 correctas, dos intentos antes del bloqueo temporal, encuesta posterior, insignia por Credly (comparte nombre, correo e insignia). No se lanzó ni se realizó el examen y no se compartieron datos personales. Ficha: [[entidades/curso-ibm-quantum-diagonalization-algorithms]].
