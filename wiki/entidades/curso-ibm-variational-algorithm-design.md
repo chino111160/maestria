@@ -23,7 +23,7 @@ Curso de nivel avanzado (según el catálogo de IBM Training) sobre cómo escrib
 |---|---|
 | 1. Variational algorithms | **leída 2026-11-11** |
 | 2. Reference states | **leída 2026-11-11** |
-| 3. Ansätze and variational forms | pendiente |
+| 3. Ansätze and variational forms | **leída 2026-11-11** |
 | 4. Cost functions | pendiente |
 | 5. Optimization loops | pendiente |
 | 6. Instances and extensions | pendiente |
@@ -40,7 +40,13 @@ El flujo híbrido tiene tres módulos intercambiables: **función de coste** (co
 
 El **estado de referencia** |ρ⟩ = U_R|0⟩ es el punto de partida fijo (U_R no parametrizado); la página dice que probablemente converge más rápido si se parte de una conjetura o de un dato de una solución óptima, pero no lo mide. Cuatro tipos: **por defecto** (|0⟩^{⊗n}, U_R = I), **clásico** (|001⟩ con una X en el qubit 0), **cuántico** ((|100⟩ + |111⟩)/√2 con H, CNOT y X) y **específico de la aplicación** (el `zz_feature_map` con datos ligados en un clasificador); también una plantilla `TwoLocal` con parámetros ligados. Sin comparaciones numéricas, versiones ni preguntas. Notas en `cuantica/curso-ibm-vad/leccion-2-reference-states.md`.
 
+## Lección 3 — qué dice (paráfrasis)
+
+Ansatz U_A(θ) := U_V(θ) U_R (referencia fija más forma variacional parametrizada). Explorar todo el espacio exigiría D = 2^{2n} parámetros, de ahí la «maldición de la dimensionalidad» y la necesidad de restringir el ansatz con un compromiso entre **velocidad, precisión y ruido**. Ansätze heurísticos: los **N-locales** (`NLocal`, `TwoLocal`, rotaciones y entrelazamiento alternados) y `efficient_su2`; específicos: **QAOA** para max-cut (`QAOAAnsatz`) y un VQC (`zz_feature_map` más `TwoLocal`). **La página afirma que la partición máxima del ejemplo es el nodo 0 frente al resto; no lo es (ver abajo).** Sin versiones ni preguntas. Notas en `cuantica/curso-ibm-vad/leccion-3-ansaetze-and-variational-forms.md`.
+
 ## Verificación por simulación
+
+`cuantica/27_ansatz_y_formas_variacionales.py` (lección 3): **un error de la página** — el grafo del ejemplo de max-cut tiene corte máximo 4 con la partición {0, 2} frente a {1, 3}, y la partición {0} frente al resto que la página llama «clara» corta solo 3; el hamiltoniano sí codifica el corte 4 (mín ⟨H⟩ = −3 = 5 − 2·4). **`NLocal`, `TwoLocal` y `BlueprintCircuit` están en desuso desde Qiskit 2.1** (se eliminarán en Qiskit 3.0) y la página los usa sin avisar. Conteos de parámetros comprobados (`TwoLocal` 30, `efficient_su2` 8, VQC 12); 2^{2n} ≈ parámetros de SU(2ⁿ) (4ⁿ − 1), no de los estados puros (2^{n+1} − 2); un ansatz que no contiene al fundamental no lo alcanza con más capas (solo RY: brecha 0,24 con cualquier número de capas; con RY y RZ la brecha baja de 8,5e-2 a 2,4e-14 al pasar de 0 a 1 repetición); QAOA con `reps=2` llega a un cociente de 0,862 con 200 iteraciones.
 
 `cuantica/26_estados_de_referencia.py` (lección 2): los estados de los ejemplos y las plantillas coinciden exactamente con los del curso; **sobre «converge más rápido»**, partir de la base de menor energía (|10⟩) usó 108 evaluaciones de COBYLA frente a 137 desde la de mayor energía (|00⟩), y las cuatro referencias alcanzaron el fundamental en el 100 % de 20 inicios: señal débil, un problema de 2 qubits. Los avisos de deprecación de `TwoLocal` se suprimieron sin mirarlos.
 
@@ -48,4 +54,4 @@ El **estado de referencia** |ρ⟩ = U_R|0⟩ es el punto de partida fijo (U_R n
 
 ## Qué NO cubre lo leído
 
-Lecciones 3 a 7 y examen; cómo escoger referencia, ansatz, coste y optimizador; mitigación de errores; evidencia de ventaja.
+Lecciones 4 a 7 y examen; cómo escoger referencia, ansatz, coste y optimizador; mitigación de errores; evidencia de ventaja.
