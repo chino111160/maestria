@@ -1194,3 +1194,7 @@ Se creó `cuantica/.venv` (ignorado) con `requirements.txt` y el script `01_qubi
 ## [2026-11-11] ingest | cuantica/: paso 2, Bell y entrelazamiento
 
 Script `cuantica/02_bell_entrelazamiento.py` ejecutado: los cuatro estados de Bell tienen entropía de entrelazamiento de 1 bit (el producto |+>|+>, 0), Phi+ da ZZ=XX=+1 y YY=−1, las marginales son 50/50 (no-señalización) y 2000 shots dan solo 00 y 11. Detalle en [[entidades/proyecto-cuantica]]; teoría en [[conceptos/mecanica-cuantica-basica]].
+
+## [2026-11-11] ingest | cuantica/: paso 3, Deutsch-Jozsa, teleportación y Grover
+
+Script `cuantica/03_algoritmos_pequenos.py` ejecutado: Deutsch-Jozsa distingue constante de balanceada con una consulta; la teleportación llega a fidelidad 1,0 solo con las correcciones; Grover sobre 8 elementos alcanza 0,945 con 2 iteraciones y baja con más (coincide con la fórmula teórica). Detalle en [[entidades/proyecto-cuantica]]. Un primer intento falló por imprimir «θ» en la consola de Windows (cp1252); se cambió a ASCII.
