@@ -32,8 +32,12 @@ Tres fuentes web buscadas el 2026-11-11 para respaldar los puntos que los dos cu
 ## 3. IBM Quantum Learning, «General formulation of quantum information» (parcial)
 
 - Tercer curso de la serie «Understanding quantum information and computation». Portada: <https://quantum.cloud.ibm.com/learning/en/courses/general-formulation-of-quantum-information>. Lecciones: matrices de densidad (5 páginas), canales cuánticos (4), mediciones generales (4: formulaciones, teorema de Naimark, discriminación de estados y tomografía), purificaciones y fidelidad (3), más el examen.
-- **Cobertura:** de las 20 páginas se leyeron 4 completas, todas de «Density matrices» (`density-matrix-basics`, `bloch-sphere`, `multiple-systems`, `convex-combinations`). **No se leyeron** la introducción de matrices de densidad, los 4 de canales (no se puede confirmar Kraus ni los canales despolarizante, de desfase y de amortiguamiento de amplitud), los de mediciones generales (POVM), las purificaciones, la fidelidad ni el examen. Ninguna de las leídas tiene código de Qiskit.
+- **Cobertura:** de las 20 páginas se leyeron 4 completas de «Density matrices» (más las 4 de «Quantum channels», ver adenda) (`density-matrix-basics`, `bloch-sphere`, `multiple-systems`, `convex-combinations`). **No se leyeron** la introducción de matrices de densidad, los 4 de canales (no se puede confirmar Kraus ni los canales despolarizante, de desfase y de amortiguamiento de amplitud), los de mediciones generales (POVM), las purificaciones, la fidelidad ni el examen. Ninguna de las leídas tiene código de Qiskit.
 - **Dice:** una matriz de densidad ρ tiene **traza 1 y es semidefinida positiva** (equivale a ser hermítica con autovalores no negativos); la diagonal da las probabilidades en la base estándar y los términos fuera de la diagonal, la superposición y la fase relativa. Los estados puros son ρ = |ψ⟩⟨ψ| (proyector de rango 1); |ψ⟩ y e^{iθ}|ψ⟩ dan la misma ρ (se elimina la fase global). **Esfera de Bloch:** |ψ⟩ = cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩ con θ ∈ [0, π], φ ∈ [0, 2π); ρ = (I + sin θ cos φ X + sin θ sin φ Y + cos θ Z)/2; |0⟩ y |1⟩ en los polos, |±⟩ en el eje x, |±i⟩ en el eje y; las combinaciones convexas llenan la **bola de Bloch** y el estado completamente mezclado I/2 está en el centro. **Traza parcial:** ρ_A = Tr_B(ρ) = Σ_b (I⊗⟨b|) ρ (I⊗|b⟩); para cada estado de Bell, cada qubit queda en I/2. Un estado es entrelazado si no es mezcla convexa de productos; el curso dice que el entrelazamiento es «mucho más complicado» para estados no puros y **no menciona la entropía de entrelazamiento**. Toda ρ es combinación convexa de estados puros ortogonales (teorema espectral).
+
+## 4. Adenda — IBM, lección «Quantum channels» (leída 2026-11-11)
+
+Las cuatro páginas (`introduction`, `quantum-channel-basics`, `representations-of-channels`, `representation-equivalence`) se leyeron completas, pero por un extractor de modelo pequeño: **las fórmulas son su transcripción**, y los circuitos no se vieron. Notas en `cuantica/curso-ibm-general/leccion-2-quantum-channels.md`; comprobado numéricamente con `cuantica/11_canales_kraus.py`. Respalda canal CPTP (la transposición no es CP), Kraus/Stinespring/Choi y su equivalencia, y los canales reset, dephasing y despolarizante (completos y parciales). **No aparecen** amortiguamiento de amplitud, bit-flip, T1/T2 ni «relajación»; con esto la cobertura del curso pasa a 8 de 20 páginas.
 
 ## Qué respaldan, qué no
 
@@ -50,7 +54,9 @@ Tres fuentes web buscadas el 2026-11-11 para respaldar los puntos que los dos cu
 | Plegado CX → CX CX CX; «exponencial exacta, lineal subestima» con ruido despolarizante | **sin respaldo textual**: es consecuencia de mi modelo simulado, no del artículo; el artículo solo dice que la inserción de identidades funciona bien con ruido despolarizante y que el ajuste exponencial suele dar menos sesgo que los polinomios |
 | T1 y T2 | **siguen sin respaldo** (ninguna de las tres lo cubre en lo leído) |
 | Universalidad de {H, T, CNOT} | **sigue sin respaldo** |
-| Canales de ruido (despolarizante, de amplitud, de fase; Kraus) | sin leer: las páginas de canales del curso de IBM están pendientes |
+| Canal = mapa lineal CPTP; Kraus con Σ A†A = I; Stinespring; Choi | **respaldado** (IBM, *Quantum channels*, leída 2026-11-11; ver abajo) |
+| Canales despolarizante y de dephasing (completos y parciales) con sus Kraus | **respaldados**; Kraus de los parciales no los da el curso (los derivé en el script 11) |
+| Amortiguamiento de amplitud, bit-flip | **sin respaldo**: no aparecen en las cuatro páginas |
 
 ## Ver también
 

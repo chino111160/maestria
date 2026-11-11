@@ -95,7 +95,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 
 ## Entidades
 
-- [Fuentes sobre NISQ, mitigación de errores y matrices de densidad](entidades/fuentes-nisq-ruido-y-matrices-de-densidad.md) — Preskill 2018, Cai et al. 2023 y el curso de IBM *General formulation* (lectura parcial); respalda Bloch, ρ, traza parcial, NISQ y mitigación (M3, 2026-11-11)
+- [Fuentes sobre NISQ, mitigación de errores y matrices de densidad](entidades/fuentes-nisq-ruido-y-matrices-de-densidad.md) — Preskill 2018, Cai et al. 2023 y el curso de IBM *General formulation* (lectura parcial, 8 de 20 páginas); respalda Bloch, ρ, traza parcial, NISQ, mitigación y canales de Kraus (M3, 2026-11-11)
 - [Curso IBM «Foundations of Quantum Error Correction»](entidades/curso-ibm-foundations-quantum-error-correction.md) — segunda fuente web de `cuantica/`; Lección 1 leída (repetición, Shor, discretización), 2 a 4 pendientes (M3, 2026-11-11)
 - [Curso IBM «Basics of quantum information»](entidades/curso-ibm-basics-of-quantum-information.md) — fuente web del proyecto `cuantica/`; las cuatro lecciones leídas (M3, 2026-11-11)
 - [Proyecto: comparación de 5 metaheurísticas](entidades/proyecto-algoritmos-metaheuristicos.md) — DE/BBO/PBIL/ACO/PSO sobre TSP y optimización continua (M3)

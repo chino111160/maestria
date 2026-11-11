@@ -1258,3 +1258,7 @@ Lección 4 y examen leídos por un subagente (completos; diagramas no vistos). R
 ## [2026-11-11] ingest | Fuentes de NISQ, mitigación de errores y matrices de densidad
 
 Búsqueda de fuentes para los puntos pendientes. Tres lecturas parciales por subagentes: Preskill 2018 (NISQ; ≈ mitad leída literalmente), Cai et al. 2023 (mitigación; ≈ 27 % leído) y cuatro páginas de matrices de densidad del curso de IBM *General formulation of quantum information* (de 20). Quedan respaldados: parametrización de Bloch, matriz de densidad, traza parcial, definición y rango de NISQ, mitigación frente a corrección, extrapolación a ruido cero y corrección de lectura. Siguen sin fuente: T1/T2, universalidad de {H,T,CNOT}, entropía de entrelazamiento y los canales de Kraus (páginas de canales sin leer). Detalle y cobertura en [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]]; consolidado en [[conceptos/mecanica-cuantica-basica]].
+
+## [2026-11-11] ingest | Curso IBM General formulation, lección Quantum channels
+
+Cuatro páginas leídas por un subagente (texto vía extractor: fórmulas transcritas). Respaldan canal CPTP, Kraus, Stinespring, Choi y los canales reset, dephasing y despolarizante. No aparecen amortiguamiento de amplitud, bit-flip ni T1/T2. Nuevo script `cuantica/11_canales_kraus.py` (paso 11) que lo comprueba (su parte 7, amortiguamiento de amplitud y T1, es derivación propia). Notas en `cuantica/curso-ibm-general/leccion-2-quantum-channels.md`; ficha en [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]].
