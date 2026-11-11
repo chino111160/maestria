@@ -38,10 +38,15 @@ La carpeta se creó el 2026-10-29 y está vacía; todavía no hay fuentes que in
 
 Cada paso sería un script o notebook en `cuantica/` y, al terminarlo, se ingiere como fuente y se enlaza a las páginas de conceptos.
 
+## Avance
+
+- **2026-11-11:** entorno creado en `cuantica/.venv` (ignorado en git; versiones fijadas en `cuantica/requirements.txt`: qiskit 2.6.2, qiskit-aer 0.18.2, cirq-core 1.7.0, pennylane 0.45.1, matplotlib 3.11.2). Paso 1 hecho: `cuantica/01_qubit_bloch.py` verifica con vector de estado exacto las puertas X, H, S, Ry, la fase relativa (|+> vs. |->), la unitariedad (HH = I) y que Rz sobre |0> es fase global. Salida coherente con [[conceptos/mecanica-cuantica-basica]].
+- Ejecutar con `cuantica/.venv/Scripts/python cuantica/01_qubit_bloch.py`.
+
 ## Pendiente
 
 - Confirmar o ajustar la ruta de aprendizaje y el orden.
-- Crear `cuantica/.venv` (ignorado en git) y el primer script.
+- Paso 2: Bell y entrelazamiento (CNOT).
 - Si más adelante se quiere conectar con automatización + IA (M3/M4/M7) o SynchroCity (QUBO/QAOA del control semafórico), se añade como etapa final; hoy es solo una opción.
 
 ## Nota sobre versionado

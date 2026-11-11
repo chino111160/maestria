@@ -1186,3 +1186,7 @@ Segunda página de cuántica: [[conceptos/programacion-cuantica-circuitos]] (mod
 ## [2026-11-11] sintesis | Objetivo de cuantica/ definido
 
 El usuario definió el objetivo de [[entidades/proyecto-cuantica]]: aprender los fundamentos de computación cuántica, ejecutando solo en simuladores. Se añadió una ruta de aprendizaje propuesta de seis pasos (por confirmar). La conexión con SynchroCity y la maestría queda como etapa opcional final. `cuantica/` sigue vacía.
+
+## [2026-11-11] ingest | cuantica/: entorno y primer script (qubit y Bloch)
+
+Se creó `cuantica/.venv` (ignorado) con `requirements.txt` y el script `01_qubit_bloch.py` (paso 1 de la ruta). Se ejecutó: las coordenadas de Bloch, la distinción |+>/|-> por fase relativa, HH = I y Rz como fase global dieron lo esperado. Detalle en [[entidades/proyecto-cuantica]]. Primera fuente real de la carpeta.

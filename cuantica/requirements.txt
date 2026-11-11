@@ -1,0 +1,5 @@
+qiskit==2.6.2
+qiskit-aer==0.18.2
+cirq-core==1.7.0
+pennylane==0.45.1
+matplotlib==3.11.2
