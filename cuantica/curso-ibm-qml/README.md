@@ -1,0 +1,14 @@
+# Curso IBM «Quantum machine learning» — mis notas por lección
+
+Portada: <https://quantum.cloud.ibm.com/learning/courses/quantum-machine-learning>. Ficha en el wiki: [curso-ibm-quantum-machine-learning](../../wiki/entidades/curso-ibm-quantum-machine-learning.md). Instructor y versión de Qiskit: no aparecen en la portada.
+
+| Lección | Página (slug) | Notas | Estado |
+|---|---|---|---|
+| 1. Introduction | `introduction` | [leccion-1-y-2-introduccion-y-repaso.md](leccion-1-y-2-introduccion-y-repaso.md) | leída 2026-11-11 |
+| 2. Classical machine learning review | `classical-ml-review` | [leccion-1-y-2-introduccion-y-repaso.md](leccion-1-y-2-introduccion-y-repaso.md) | leída 2026-11-11 |
+| 3. Data encoding | `data-encoding` | — | pendiente |
+| 4. Quantum kernel methods and SVM | `quantum-kernel-methods` (el slug no coincide con el nombre) | — | pendiente |
+| 5. QVCs and QNNs | `qvc-qnn` | — | pendiente |
+| Examen | `exam` | — | pendiente; 20 preguntas, mínimo 70 %, dos envíos |
+
+Las lecturas las hacen subagentes (paráfrasis; vídeos e imágenes AVIF no vistos). Verificación: [`../21_qml_fundamentos.py`](../21_qml_fundamentos.py) (lecciones 1 y 2).

@@ -1314,3 +1314,7 @@ Seis páginas leídas por un subagente, completas; sin Qiskit; la ruta con `/en/
 ## [2026-11-11] ingest | Página del examen del curso IBM Fundamentals of quantum algorithms
 
 Leída completa por un subagente, sin iniciar sesión ni abrir el examen. 20 preguntas, mínimo 16, bloqueo temporal tras dos intentos fallidos, insignia de nivel intermedio vía Credly (se comparten nombre, correo e insignia). No indica tiempo, temas ni costo. Examen no realizado. Ficha: [[entidades/curso-ibm-fundamentals-of-quantum-algorithms]].
+
+## [2026-11-11] ingest | Curso IBM Quantum Machine Learning, lecciones 1 y 2
+
+Portada y lista de lecciones leídas por un subagente (instructor y versión de Qiskit no aparecen); Introduction y Classical ML review leídas completas por otro, sin ver vídeos ni diagramas AVIF. Respaldan: alcance CQ, la advertencia de que el entrelazamiento no es paralelismo exponencial, la dequantización, la única prueba de existencia citada (Liu–Arunachalam–Temme, 2021), SVM primal y dual, kernel cuántico, QNN y re-subida de datos, y el formato del examen (20 preguntas, mínimo 70 %). Nuevo `cuantica/21_qml_fundamentos.py` (paso 21, datos sintéticos; no se descargó el CSV del curso). Ficha: [[entidades/curso-ibm-quantum-machine-learning]]. Descubierto al explorar el catálogo de IBM Training: hay otros cursos sin leer (Variational Algorithm Design, Quantum diagonalization, Tools for quantum advantage).
