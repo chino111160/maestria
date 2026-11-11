@@ -15,7 +15,7 @@ Curso de nivel avanzado (según el catálogo de IBM Training) sobre cómo escrib
 - Base: <https://quantum.cloud.ibm.com/learning/courses/variational-algorithm-design>
 - Público declarado: gente con algo de experiencia en computación cuántica; instructor y versión de Qiskit no aparecen en la portada.
 - Notas por lección: `cuantica/curso-ibm-vad/`.
-- Examen en IBM Training con insignia por Credly (se comparten nombre, correo e insignia); no realizado.
+- Examen en IBM Training con insignia por Credly (se comparten nombre, correo e insignia); no realizado. Según su página: 20 preguntas, mínimo 16 correctas (80 %, más exigente que el 70 % del curso de QML), dos intentos y después se bloquea temporalmente; hay una encuesta posterior al curso. No hay contenido de preguntas en la página (el examen está en IBM Training, con inicio de sesión).
 
 ## Estado de ingestión
 
@@ -28,7 +28,7 @@ Curso de nivel avanzado (según el catálogo de IBM Training) sobre cómo escrib
 | 5. Optimization loops | **leída 2026-11-11** |
 | 6. Instances and extensions | **leída 2026-11-11** |
 | 7. Examples and applications | **leída 2026-11-11** |
-| Examen | pendiente |
+| Examen | página leída 2026-11-11; no realizado |
 
 Lectura con el navegador integrado (texto completo de la página; las fórmulas salen rotas y se reconstruyen).
 
