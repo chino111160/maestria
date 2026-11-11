@@ -1310,3 +1310,7 @@ Cuatro páginas leídas por un subagente, completas; sin Qiskit; circuitos como 
 ## [2026-11-11] ingest | Curso IBM Fundamentals of quantum algorithms, Lección 4
 
 Seis páginas leídas por un subagente, completas; sin Qiskit; la ruta con `/en/` y `grovers-algorithm` da 404 (la correcta es `grover-algorithm`). Respaldan la operación G y su rotación de 2θ, t = ⌊π/(4θ)⌋, las cotas de éxito (1 − 1/N, 1 − s/N, s/N), O(√(N/s)) consultas, el caso de s desconocido y la optimalidad asintótica (afirmada). Nuevo `cuantica/20_grover.py` (paso 20); no reproduce que duplicar T falle ni verifica la cota inferior. En la sección 7 de [[conceptos/mecanica-cuantica-basica]], Grover pasa a tener fuente; queda sin fuente el álgebra lineal cuántica. Ficha: [[entidades/curso-ibm-fundamentals-of-quantum-algorithms]].
+
+## [2026-11-11] ingest | Página del examen del curso IBM Fundamentals of quantum algorithms
+
+Leída completa por un subagente, sin iniciar sesión ni abrir el examen. 20 preguntas, mínimo 16, bloqueo temporal tras dos intentos fallidos, insignia de nivel intermedio vía Credly (se comparten nombre, correo e insignia). No indica tiempo, temas ni costo. Examen no realizado. Ficha: [[entidades/curso-ibm-fundamentals-of-quantum-algorithms]].

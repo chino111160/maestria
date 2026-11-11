@@ -15,7 +15,7 @@ Segundo curso de la serie «Understanding quantum information and computation» 
 - Base: <https://quantum.cloud.ibm.com/learning/en/courses/fundamentals-of-quantum-algorithms>
 - Prerrequisitos: la portada no lista; remite al curso *Basics* como primero de la serie (inferencia, no requisito declarado).
 - Notas por lección: `cuantica/curso-ibm-algoritmos/`.
-- Examen en IBM Training; no realizado.
+- Examen en IBM Training; no realizado. Página leída (ver abajo).
 
 ## Estado de ingestión
 
@@ -25,7 +25,7 @@ Segundo curso de la serie «Understanding quantum information and computation» 
 | 2. Quantum algorithmic foundations (factorización y mcd, coste computacional, simular computación clásica) | **leída 2026-11-11** |
 | 3. Phase estimation and factoring (estimación de fase, QFT, Shor) | **leída 2026-11-11** |
 | 4. Grover's algorithm | **leída 2026-11-11** |
-| Examen | pendiente |
+| Examen | página de instrucciones leída 2026-11-11; examen no realizado |
 
 La lectura la hace un subagente (paráfrasis; cinco páginas completas en la Lección 1, circuitos como imágenes no vistas). Los títulos de las lecciones 2 a 4 salen de la tabla de contenidos de la portada.
 
@@ -44,6 +44,10 @@ Coste = **tamaño del circuito** (número de puertas) para entradas de n bits, c
 ## Lección 4 — qué dice (paráfrasis)
 
 G = H^{⊗n} Z_OR H^{⊗n} Z_f = (2|u⟩⟨u| − I) Z_f, con una consulta por iteración (phase kickback). Con sin θ = √(|A₁|/N), G rota 2θ en el plano de |A₀⟩ y |A₁⟩ y G^t|u⟩ = cos((2t+1)θ)|A₀⟩ + sin((2t+1)θ)|A₁⟩. **t = ⌊π/(4θ)⌋**: con una solución, ≈ (π/4)√N y p ≥ 1 − 1/N; con s soluciones, O(√(N/s)) y p ≥ 1 − s/N y p ≥ s/N; usar el t de una solución cuando hay varias hunde el éxito. Con s desconocido: t uniforme en 1..⌊π√N/4⌋ (> 40 %) o T creciente (⌈5T/4⌉ sí, duplicar no, según la página), O(√(N/s)) si hay solución y O(√N) para concluir que no. **Óptimo asintóticamente** en el modelo de consultas (Ω(√N), afirmado sin demostración); generaliza a la amplificación de amplitud. La introducción advierte de que difícilmente será práctica pronto. Sin Qiskit. Notas en `cuantica/curso-ibm-algoritmos/leccion-4-grover-algorithm.md`.
+
+## Página del examen (leída 2026-11-11)
+
+Leída completa por un subagente, sin iniciar sesión ni abrir el examen. Solo trae instrucciones: **20 preguntas, mínimo 16 aciertos**; se realiza en IBM Training (enlace a *fundamentals-of-quantum-algorithms-badge-quiz*); tras no aprobar en **dos intentos** el examen se bloquea temporalmente (no dice cuántos intentos hay en total ni cuánto dura el bloqueo); insignia digital IBM de nivel **intermedio** (la del curso *General formulation* era *foundational*) emitida vía Credly al correo registrado, para lo cual IBM comparte con Credly nombre, correo e insignia. **No indica** límite de tiempo, temas cubiertos, costo, idioma ni supervisión. Puede no estar disponible por mantenimiento. No realizado: compartir nombre y correo con terceros lo decide el usuario.
 
 ## Verificación por simulación
 
