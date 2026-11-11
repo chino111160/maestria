@@ -22,4 +22,6 @@ URL base de cada lección: `https://quantum.cloud.ibm.com/learning/en/courses/fo
 
 Las páginas las leyó un subagente que devolvió un resumen parafraseado; no las vi directamente. Los circuitos de este curso son imágenes SVG que el subagente no pudo ver (solo el texto alternativo). La Lección 1 **no tiene código de Qiskit**.
 
+Verificación por simulación de las cifras de la Lección 1: [`../08_correccion_errores.py`](../08_correccion_errores.py).
+
 Ficha en el wiki: [`wiki/entidades/curso-ibm-foundations-quantum-error-correction.md`](../../wiki/entidades/curso-ibm-foundations-quantum-error-correction.md).

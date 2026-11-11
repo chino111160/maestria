@@ -1238,3 +1238,7 @@ Lección 4 «Entanglement in action» y página del examen leídas por un subage
 ## [2026-11-11] ingest | Curso IBM «Foundations of Quantum Error Correction», Lección 1
 
 Segundo curso de la serie. Portada y Lección 1 (cuatro páginas) leídas por un subagente. Respalda la discretización de errores, los códigos de repetición y de Shor y el uso de operadores de Kraus; no respalda T1/T2, NISQ ni mitigación, que siguen siendo conocimiento general en [[conceptos/mecanica-cuantica-basica]]. La cifra de equilibrio 0,0323 del código de Shor se verificó numéricamente. Notas en `cuantica/curso-ibm-qec/`; ficha [[entidades/curso-ibm-foundations-quantum-error-correction]]. Lecciones 2 a 4 pendientes.
+
+## [2026-11-11] ingest | cuantica/: paso 8, corrección de errores
+
+Script `cuantica/08_correccion_errores.py` ejecutado: repetición de 3 qubits con ancillas, código de fase y Shor de 9 qubits (decodificador ideal por estabilizadores). Las cifras del curso de IBM se reproducen exactamente: equilibrio 0,5 (3 qubits) y 0,0323 (Shor), 0 de 36 pares de errores Y corregidos. Un error propio corregido sobre la marcha: la tabla de correcciones usaba Y en vez de Z en el código de fase. Detalle en [[entidades/proyecto-cuantica]] y [[entidades/curso-ibm-foundations-quantum-error-correction]].

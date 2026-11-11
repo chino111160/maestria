@@ -34,6 +34,10 @@ La lectura la hizo un subagente (resumen parafraseado, páginas completas; los c
 - **Código de Shor** (9 qubits) = concatenación de ambos; degenerado; corrige X y Z por separado. Con errores Y de probabilidad p por qubit, mejora si p < ≈ 0,0323 (el curso lo califica de poco práctico).
 - **Discretización:** corregir X, Z y Y basta para cualquier error de un qubit; un canal arbitrario se escribe con operadores de Kraus que son combinaciones de I, X, Y, Z.
 
+## Verificación por simulación
+
+El script `cuantica/08_correccion_errores.py` reproduce las cifras de la Lección 1: error de 3 bits 3p²−2p³ y equilibrio 1/2, equilibrio del código de Shor ≈ 0,0323 y la fórmula 1−(1−p)⁹−9p(1−p)⁸, y que dos errores Y cualesquiera hacen fallar el código (0 de 36 pares corregidos). Detalle en [[entidades/proyecto-cuantica]].
+
 ## Qué NO cubre la Lección 1
 
 T1/T2, NISQ, mitigación de errores (ZNE, corrección de lectura), la parametrización de la esfera de Bloch, y la definición de matriz de densidad. Contraste con mis páginas en [[conceptos/mecanica-cuantica-basica]], «Lección 1 de corrección de errores».
