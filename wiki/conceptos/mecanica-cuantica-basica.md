@@ -128,7 +128,7 @@ Las cuatro páginas se leyeron completas (sin truncamiento); ninguna tiene códi
 **Matices:**
 - La fase relativa se ilustra solo con |+⟩ frente a |−⟩, no se enuncia como teorema general. «Observable» no es palabra del curso en este sentido.
 - «Medición irreversible» no aparece; que la actualización Π_kψ/‖Π_kψ‖ no sea invertible es inferencia mía.
-- Solo se tratan mediciones proyectivas; las generales (POVM) quedan fuera.
+- Solo se tratan mediciones proyectivas; las generales (POVM) quedan fuera. *(Actualizado 2026-11-11: las cubre la lección «General measurements» del curso *General formulation*; ver [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 8.)*
 
 **Sin respaldo en las lecciones 1 a 3:** esfera de Bloch y su parametrización; que las **matrices de Pauli** sean hermíticas y que las observables lo sean (el curso solo dice que las proyecciones son hermíticas); **universalidad de {H, T, CNOT}** (el curso usa H, S, T y CNOT, pero no menciona universalidad, Clifford+T ni Solovay–Kitaev); decoherencia, T1/T2, NISQ, matriz de densidad. La sección 6 y la tabla de la sección 7 siguen siendo de mi conocimiento general.
 
@@ -209,3 +209,5 @@ Repaso línea por línea de las secciones 1 a 7 contra las fuentes. Cambios hech
 - Derivaciones propias: el plegado CX → CX CX CX y el ajuste exponencial «exacto» (paso 6); a = 1 − e^(−t/T1).
 
 **Lo que está respaldado solo por lecturas parciales o de segunda mano:** Preskill (≈ mitad literal), Cai et al. (≈ 27 %), Krantz (hasta III.3 literal), Boykin (sin apéndices), Dawson-Nielsen (hasta 5.1), Plenio-Virmani (≈ 41 %), el curso *General formulation* (8 de 20 páginas, las de canales por un extractor de modelo pequeño). La documentación de Qiskit sobre `entropy` no se pudo leer (404). Todas las lecturas las hicieron subagentes.
+
+**Mediciones generales (añadido 2026-11-11, tras el repaso final).** Respaldado por el curso *General formulation* de IBM (lección «General measurements», comprobado en el script 15): una medición general es una POVM {P_a} (semidefinidas positivas, ΣP_a = I) con p(a) = Tr(P_a ρ); toda POVM se implementa con un auxiliar en |0⟩, una unitaria y una medición proyectiva del auxiliar (Naimark); el acierto óptimo al distinguir dos estados es 1/2 + (1/2)‖pρ₀ − (1−p)ρ₁‖₁; y la tomografía de un qubit se reconstruye con tres Paulis o con la medición tetraédrica, con un estimador que puede no ser semidefinido positivo. Lo que el cuerpo de esta página llama «medición» en la sección 1 es el caso proyectivo.

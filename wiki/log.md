@@ -1278,3 +1278,7 @@ Lectura parcial por subagente de Plenio y Virmani (ar5iv; literal ≈ 41 % del t
 ## [2026-11-11] lint | Repaso final de las páginas de concepto de cuántica
 
 Repaso línea por línea de [[conceptos/mecanica-cuantica-basica]] y [[conceptos/programacion-cuantica-circuitos]] contra las fuentes leídas. Se corrigieron el cuerpo y el frontmatter (fuentes 10 y 2), la definición de T2, la universalidad aproximada, y se marcaron como conocimiento general sin fuente Shor, Grover, la irreversibilidad de la medición, la generalización de ventaja en control/ML, los barren plateaus y las comparaciones de frameworks. Se comprobó ejecutando el orden de bits en los tres frameworks, 17 GB a 30 qubits y 1/√shots. Se añadió un bloque «Repaso final» a cada página.
+
+## [2026-11-11] ingest | Curso IBM General formulation, lección General measurements
+
+Cuatro páginas leídas por un subagente (extractor: fórmulas transcritas; sin código de Qiskit). Respaldan POVM, Naimark, medición parcial, discriminación de estados (Helstrom–Holevo y condición de Holevo–Yuen–Kennedy–Lax) y tomografía de un qubit por Paulis y por la medición tetraédrica. Nuevo `cuantica/15_mediciones_povm.py` (paso 15): comprueba los ejemplos del curso, la construcción de Naimark, Helstrom en 200 casos aleatorios y la convergencia de la tomografía. Quedan sin leer 8 páginas del curso (introducción de matrices de densidad, purificaciones, fidelidad, examen). Notas en `cuantica/curso-ibm-general/leccion-3-general-measurements.md`; ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 8.
