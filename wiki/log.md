@@ -1202,3 +1202,7 @@ Script `cuantica/03_algoritmos_pequenos.py` ejecutado: Deutsch-Jozsa distingue c
 ## [2026-11-11] ingest | cuantica/: paso 4, QFT, estimación de fase e idea de Shor
 
 Script `cuantica/04_qft_fase_shor.py` ejecutado: la QFT hecha a mano coincide con la DFT; la estimación de fase es exacta para φ diádica y converge como 2⁻ᵗ para φ=1/3; con U|y>=|7y mod 15> las fases propias 0, 1/4, 1/2, 3/4 llevan al orden r=4 y a los factores 3 y 5. Detalle en [[entidades/proyecto-cuantica]]. Limitación: no es un Shor completo.
+
+## [2026-11-11] ingest | cuantica/: paso 5, VQE y QAOA con PennyLane
+
+Script `cuantica/05_vqe_qaoa_pennylane.py` ejecutado: VQE converge a la energía exacta (error 7,7e-8) y parameter-shift coincide con backprop; QAOA MaxCut (5 nodos) sube la razón de aproximación de 0,82 a 0,93 con p=1..3 sin garantizar el óptimo. Detalle en [[entidades/proyecto-cuantica]]; teoría en [[conceptos/programacion-cuantica-circuitos]]. Puente a SynchroCity (QUBO) solo como hipótesis.
