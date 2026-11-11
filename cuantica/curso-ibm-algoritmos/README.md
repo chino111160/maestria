@@ -7,7 +7,7 @@ Segundo curso de la serie «Understanding quantum information and computation».
 | 1. Quantum query algorithms | introduction, query-model-of-computation, deutsch-algorithm, deutsch-jozsa-algorithm, simon-algorithm | [leccion-1-quantum-query-algorithms.md](leccion-1-quantum-query-algorithms.md) | leída 2026-11-11 |
 | 2. Quantum algorithmic foundations | introduction, factoring-and-gcd, measuring-computational-cost, simulating-classical-computations | [leccion-2-quantum-algorithmic-foundations.md](leccion-2-quantum-algorithmic-foundations.md) | leída 2026-11-11 |
 | 3. Phase estimation and factoring | introduction, phase-estimation-problem, phase-estimation-procedure, shor-algorithm | [leccion-3-phase-estimation-and-factoring.md](leccion-3-phase-estimation-and-factoring.md) | leída 2026-11-11 |
-| 4. Grover's algorithm | introduction, unstructured-search, grover-algorithm-description, analysis, number-of-iterations, concluding-remarks | — | pendiente |
+| 4. Grover's algorithm | introduction, unstructured-search, grover-algorithm-description, analysis, number-of-iterations, concluding-remarks | [leccion-4-grover-algorithm.md](leccion-4-grover-algorithm.md) | leída 2026-11-11 |
 | Examen | — | — | pendiente |
 
-Las lecturas las hacen subagentes (paráfrasis; los circuitos son imágenes que no ven). Verificación: [`../17_algoritmos_consulta.py`](../17_algoritmos_consulta.py) (Lección 1) , [`../18_fundamentos_algoritmicos.py`](../18_fundamentos_algoritmicos.py) (Lección 2) y [`../19_fase_y_shor.py`](../19_fase_y_shor.py) (Lección 3).
+Las lecturas las hacen subagentes (paráfrasis; los circuitos son imágenes que no ven). Verificación: [`../17_algoritmos_consulta.py`](../17_algoritmos_consulta.py) (Lección 1) , [`../18_fundamentos_algoritmicos.py`](../18_fundamentos_algoritmicos.py) (Lección 2) y [`../19_fase_y_shor.py`](../19_fase_y_shor.py) (Lección 3) y [`../20_grover.py`](../20_grover.py) (Lección 4).
