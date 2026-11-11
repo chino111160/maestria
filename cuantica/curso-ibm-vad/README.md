@@ -1,0 +1,16 @@
+# Curso IBM «Variational algorithm design» — mis notas por lección
+
+Portada: <https://quantum.cloud.ibm.com/learning/courses/variational-algorithm-design>. Ficha en el wiki: [curso-ibm-variational-algorithm-design](../../wiki/entidades/curso-ibm-variational-algorithm-design.md). Público: gente con algo de experiencia en computación cuántica que quiere escribir algoritmos variacionales con primitivas de IBM. Instructor y versión de Qiskit: no aparecen en la portada.
+
+| Lección | Página (slug) | Notas | Estado |
+|---|---|---|---|
+| 1. Variational algorithms | `variational-algorithms` | [leccion-1-variational-algorithms.md](leccion-1-variational-algorithms.md) | leída 2026-11-11 |
+| 2. Reference states | `reference-states` | — | pendiente |
+| 3. Ansätze and variational forms | `ansaetze-and-variational-forms` | — | pendiente |
+| 4. Cost functions | `cost-functions` | — | pendiente |
+| 5. Optimization loops | `optimization-loops` | — | pendiente |
+| 6. Instances and extensions | `instances-and-extensions` | — | pendiente |
+| 7. Examples and applications | `examples-and-applications` | — | pendiente |
+| Examen | `exam` | — | pendiente; insignia por Credly (se comparten nombre, correo e insignia) |
+
+Las páginas las leo con el navegador integrado (texto de la página completo, no resumen); las fórmulas salen rotas en el texto extraído y se reconstruyen por el enunciado. Verificación: [`../25_teorema_variacional.py`](../25_teorema_variacional.py) (lección 1).
