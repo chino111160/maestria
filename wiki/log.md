@@ -1282,3 +1282,11 @@ Repaso línea por línea de [[conceptos/mecanica-cuantica-basica]] y [[conceptos
 ## [2026-11-11] ingest | Curso IBM General formulation, lección General measurements
 
 Cuatro páginas leídas por un subagente (extractor: fórmulas transcritas; sin código de Qiskit). Respaldan POVM, Naimark, medición parcial, discriminación de estados (Helstrom–Holevo y condición de Holevo–Yuen–Kennedy–Lax) y tomografía de un qubit por Paulis y por la medición tetraédrica. Nuevo `cuantica/15_mediciones_povm.py` (paso 15): comprueba los ejemplos del curso, la construcción de Naimark, Helstrom en 200 casos aleatorios y la convergencia de la tomografía. Quedan sin leer 8 páginas del curso (introducción de matrices de densidad, purificaciones, fidelidad, examen). Notas en `cuantica/curso-ibm-general/leccion-3-general-measurements.md`; ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 8.
+
+## [2026-11-11] ingest | Curso IBM General formulation, purificaciones y fidelidad
+
+Cuatro páginas leídas por un subagente (extractor: fórmulas transcritas; sin código de Qiskit): introducción, purificaciones y fidelidad de la lección 4, más la introducción de matrices de densidad. Respaldan purificación, Schmidt, equivalencia unitaria, fidelidad (sin cuadrado), Fuchs–van de Graaf, medición suave y Uhlmann. Nuevo `cuantica/16_purificacion_fidelidad.py` (paso 16). El curso queda con 16 de 20 páginas leídas (falta el examen y alguna página sin listar). Notas en `cuantica/curso-ibm-general/leccion-4-purifications-and-fidelity.md`; ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 9.
+
+## [2026-11-11] lint | Corrección del recuento de páginas del curso General formulation
+
+Las entradas anteriores daban 20 páginas como total del curso; la lista real suma 17 (matrices de densidad 5, canales 4, mediciones 4, purificaciones y fidelidad 3, examen 1). Lecturas: 8, 12 y finalmente 16 de 17 (falta el examen). Corregido en la ficha de fuentes y en [[conceptos/mecanica-cuantica-basica]]; las entradas anteriores del log se dejan como están (append-only).
