@@ -25,7 +25,7 @@ Curso de IBM Quantum Learning sobre cómo encaja la computación cuántica en lo
 | 2. Classical machine learning review | **leída 2026-11-11** |
 | 3. Data encoding | **leída 2026-11-11, parcial**: ~63 % del texto literal; el resto (ZFM, ZZFM, PFM, hardware) solo como resumen sin verificar |
 | 4. Quantum kernel methods and SVM | **leída 2026-11-11** |
-| 5. QVCs and QNNs | pendiente |
+| 5. QVCs and QNNs | **leída 2026-11-11** (completa, vía navegador integrado) |
 | Examen | pendiente |
 
 Lectura por subagente (paráfrasis; completas; vídeos y diagramas AVIF no vistos).
@@ -46,7 +46,13 @@ Seis codificaciones. **Basis** (P bits → P qubits), **amplitude** (N component
 
 El kernel K(x, y) = ⟨Φ(x)|Φ(y)⟩ se estima con un circuito de solapamiento: se aplica Φ(xᵢ) y Φ(xⱼ)† y se mide la **probabilidad de todos 0, que es el kernel al cuadrado**. Se calcula la mitad superior de la matriz (90 × 90, diagonal 1) y la de prueba (30 × 90), y una `SVC(kernel="precomputed")` clasifica: el curso da exactitud de prueba 1,0 en un simulador con un dataset de 14 características. En hardware con 10 características da P = 0,6525 (z_feature_map) y 0,0015 (zz_feature_map); con 42 características y 21 qubits la profundidad de dos qubits es 165 (inviable) y con un mapa personalizado baja a 13, con 0,0138 en `ibm_osaka`. Reglas: profundidad de dos qubits ≤ 10 sin problemas, 50 a 60 es el estado del arte. **El ruido hace caer la lectura como (1 − p)^N.** La página dice explícitamente que el 100 % de exactitud no implica ventaja y que un kernel clásico probablemente lo resolvería. Sin versiones de Qiskit; no usa QSVC ni kernels proyectados. Notas en `cuantica/curso-ibm-qml/leccion-4-quantum-kernel-methods.md`.
 
+## Lección 5 — qué dice (paráfrasis)
+
+Clasificador binario de imágenes de 8 píxeles (línea horizontal o vertical sobre ruido): f_θ(x) = ⟨0|U†(x) W†(θ) Z^{⊗8} W(θ) U(x)|0⟩ con `z_feature_map` y un ansatz de RY, CX y RX; pérdida MSE y COBYLA con 100 iteraciones. El **ansatz 1** (CX solo en la fila superior) da **60 % de exactitud** en entrenamiento y en prueba; el **ansatz 2** (CX también en la inferior, misma profundidad) da **100 %** en ambos. Escalado a 6 × 6 = 36 qubits: 72 parámetros, profundidad 11 y de dos qubits 5; transpilado a `ibm_brisbane`, de dos qubits 10 en las 9 pruebas; entrenamiento en hardware con solo 10 imágenes y 20 iteraciones, **sin dar exactitud**. La página advierte que con estos datos no se espera ventaja cuántica, describe los barren plateaus (sin medirlos) y sugiere reducir los 72 parámetros. Sin versiones de Qiskit ni preguntas de comprobación. Notas en `cuantica/curso-ibm-qml/leccion-5-qvc-qnn.md`.
+
 ## Verificación por simulación
+
+`cuantica/24_qvc_qnn.py` (lección 5): reproduce el ejemplo de 8 qubits con un simulador propio. Ansatz 1: exactitud de prueba media 0,623 en 5 semillas (curso: 60 %); ansatz 2: 0,973 (curso: 100 %); profundidades de 8 y de 36 qubits y 72 parámetros iguales a los del curso. El reparto de datos y las semillas **no** son los del curso (falta `scikit-learn`). Una regla clásica de una línea clasifica las 200 imágenes al 100 %. No verifica las profundidades transpiladas ni nada de hardware ni los barren plateaus.
 
 `cuantica/23_kernels_cuanticos.py` (lección 4, datos sintéticos): P₀ = kernel, el 35 % de la pregunta del curso (0,90¹⁰ = 0,3487), (1 − p)^N en Monte Carlo, la matriz por mitades y las formas 90 × 90 y 30 × 90. `scikit-learn` no está en `.venv`: se usó ridge con kernel precalculado, no SVC. Observación propia, no del curso: el kernel medio entre puntos al azar cae como ≈ 2⁻ⁿ. No se verifica nada de hardware real.
 
@@ -56,4 +62,4 @@ El kernel K(x, y) = ⟨Φ(x)|Φ(y)⟩ se estima con un circuito de solapamiento:
 
 ## Qué NO cubre lo leído
 
-Lección 5 y examen; el 37 % final de la lección 3; versión de Qiskit; instructor; la demostración del resultado de *Nature*; cómo escoger el mapeo de características.
+Examen; el 37 % final de la lección 3 (se puede completar con el navegador integrado, como la lección 5); versión de Qiskit; instructor; la demostración del resultado de *Nature*; cómo escoger el mapeo de características.
