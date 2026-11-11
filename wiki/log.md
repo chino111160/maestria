@@ -1370,3 +1370,7 @@ Leída la portada y el índice: 6 lecciones (introduction, vqe, krylov, sqd-over
 ## [2026-11-11] ingest | Curso IBM Quantum Diagonalization Algorithms, lección 1 (Introduction)
 
 Leída completa (3 822 caracteres, sin código ni cifras). Respalda: nada que verificar; solo la descripción de VQE y SQD y la estructura del curso (examen de 20 preguntas, 70 %). Nuevo `cuantica/elementos/32_sqd_juguete.py` (paso 32), **ilustración propia**: proyectar un Ising de 10 qubits sobre bitstrings muestreados del fundamental exacto converge rápido si el estado es concentrado y casi no ahorra nada si es difuso. Ficha: [[entidades/curso-ibm-quantum-diagonalization-algorithms]].
+
+## [2026-11-11] ingest | Curso IBM Quantum Diagonalization Algorithms, lección 2 (VQE)
+
+Leída completa (43 758 caracteres; sin vídeo ni respuestas de las preguntas de comprobación). Respalda: energías fundamentales de los dos hamiltonianos, 4 parámetros del ansatz, principio variacional, escalado 1/ε² en disparos. Error de la página: `efficient_su2` de 4 qubits con 3 repeticiones da 32 parámetros, no 16. El resultado de hardware (−0,533 frente a −0,7029) no se explica por ruido de disparo (−0,702 simulado). Nuevo `cuantica/elementos/33_vqe_diagonalizacion.py` (paso 33). Ficha: [[entidades/curso-ibm-quantum-diagonalization-algorithms]]. Pendiente: lecciones 3 a 6 y examen.

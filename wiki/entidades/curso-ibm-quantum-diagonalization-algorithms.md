@@ -22,7 +22,7 @@ Curso sobre diagonalización de matrices con computación cuántica: parte de m�
 | Lección | Estado |
 |---|---|
 | 1. Introduction | **leída 2026-11-11** |
-| 2. Variational quantum eigensolver | pendiente |
+| 2. Variational quantum eigensolver | **leída 2026-11-11** |
 | 3. Quantum Krylov methods | pendiente |
 | 4. Sample-based quantum diagonalization | pendiente |
 | 5. Implementing SQD | pendiente |
@@ -35,10 +35,16 @@ Lectura con el navegador integrado (texto completo de la página).
 
 Muchos problemas son diagonalizaciones de matrices que superan a los métodos exactos clásicos. Dos usos del ordenador cuántico: **VQE** (valores esperados en cuántico, optimización en clásico) y **SQD** (mediciones que identifican subespacios; la diagonalización de la proyección es clásica). El curso promete discutir qué determina el escalado clásico frente al cuántico. Examen: 20 preguntas, mínimo **70 %** (la página de VAD pedía 80 %). Sin código, cifras ni referencias; todo el potencial es afirmación. Notas en `cuantica/curso-ibm-diagonalizacion/leccion-1-introduction.md`.
 
+## Lección 2 — qué dice (paráfrasis)
+
+VQE = hamiltoniano + ansatz + Estimator + optimizador clásico; se apoya en el principio variacional. El Estimator mide grupos de Paulis que conmutan qubit a qubit; el coste pasa de depender de la dimensión (O(N²) por iteración) a depender de la precisión y del número de grupos. Ejemplo de 2 qubits en hardware (COBYLA, 10 000 disparos, 50 iteraciones) que termina en −0,533 frente a −0,7029. Fortalezas (hardware actual, circuitos someros) y debilidades (heurístico, mediciones, ruido, barren plateaus). Compara con ADAPT-VQE, QPE (O(1/ε) frente a O(1/ε²) de VQE), Krylov, SQD, SKQD y QSCI. Notas en `cuantica/curso-ibm-diagonalizacion/leccion-2-vqe.md`.
+
 ## Verificación por simulación
+
+`cuantica/elementos/33_vqe_diagonalizacion.py` (lección 2): **un error de la página** — `efficient_su2` con 4 qubits y 3 repeticiones tiene 32 parámetros, no 16 (los 16 son de 2 qubits). Respaldado: los dos hamiltonianos y sus energías fundamentales (−1,14598 y −0,70293), 4 parámetros del ansatz, principio variacional, error de muestreo ∝ 1/√M. El H₂ de 4 qubits necesita 5 grupos qubit a qubit (2 con conmutación general); el ejercicio de agrupación de la página tiene mínimo 5. **El −0,533 de hardware no es ruido de disparo** (con 10 000 disparos simulados la energía final es −0,702). No hardware ni los demás métodos.
 
 `cuantica/elementos/32_sqd_juguete.py` (lección 1): **ilustración propia, no verificación**. En un Ising de 10 qubits, proyectar H sobre los bitstrings muestreados del fundamental exacto es variacional y mejora con más bitstrings, pero depende de lo concentrado que esté el estado: con g = 0,3 bastan 26 bitstrings (error 2e-2); con g = 2 hacen falta 1 005 de 1 024 para error 0,11.
 
 ## Qué NO cubre lo leído
 
-Lecciones 2 a 6 y examen; escalado, ventaja y hardware.
+Lecciones 3 a 6 y examen; escalado, ventaja y hardware.
