@@ -4,13 +4,13 @@ modulo: [M3, M4]
 tags: [cuantica, programacion-cuantica, qiskit, cirq, pennylane, circuitos]
 fecha_creacion: 2026-11-11
 fecha_actualizacion: 2026-11-11
-fuentes: 1
+fuentes: 2
 estado: activo
 ---
 
 # Programación cuántica: modelo de circuito y los tres frameworks
 
-Continuación de [[conceptos/mecanica-cuantica-basica]] para el proyecto [[entidades/proyecto-cuantica|`cuantica/`]]. **El código de esta página se ejecutó el 2026-11-11** (primero en un entorno temporal, luego en `cuantica/.venv`) con las versiones indicadas abajo. Fuente externa: la Lección 1 del curso [[entidades/curso-ibm-basics-of-quantum-information|«Basics of quantum information» de IBM]] respalda el uso de `Statevector` y `Operator` de `qiskit.quantum_info`; el curso muestra Qiskit 2.2.3 y estas páginas se probaron con 2.6.2. El resto (comparación con Cirq y PennyLane, variacionales, limitaciones) es conocimiento general y no está respaldado por esa lección.
+Continuación de [[conceptos/mecanica-cuantica-basica]] para el proyecto [[entidades/proyecto-cuantica|`cuantica/`]]. **El código de esta página se ejecutó el 2026-11-11** (primero en un entorno temporal, luego en `cuantica/.venv`) con las versiones indicadas abajo. Fuente externa: la Lección 1 del curso [[entidades/curso-ibm-basics-of-quantum-information|«Basics of quantum information» de IBM]] respalda el uso de `Statevector` y `Operator` de `qiskit.quantum_info`; el curso muestra Qiskit 2.2.3 y estas páginas se probaron con 2.6.2. El resto (comparación con Cirq y PennyLane, variacionales, limitaciones) es conocimiento general y no está respaldado por esa lección; el repaso del 2026-11-11 (ver «Repaso final») marca qué se comprobó ejecutando código y qué se respalda con Preskill 2018.
 
 ## 1. El modelo de circuito
 
@@ -83,7 +83,7 @@ print(bell())   # [0.5 0.  0.  0.5]  (probabilidades exactas, no muestras)
 
 ### Diferencias que sorprenden al empezar
 
-- **Orden de bits (endianness):** Qiskit es *little-endian* (el qubit 0 es el bit menos significativo de la cadena, `'q1q0'`); Cirq y PennyLane muestran el qubit 0 primero (big-endian). Con un circuito simétrico como Bell no se nota; con otro, sí. Fuente frecuente de errores al comparar frameworks. La Lección 3 del curso de IBM confirma la convención de Qiskit (qubit 0 arriba en el diagrama y a la derecha en la cadena) y la califica de «fuente frecuente de confusión».
+- **Orden de bits (endianness):** Qiskit es *little-endian* (el qubit 0 es el bit menos significativo de la cadena, `'q1q0'`); Cirq y PennyLane muestran el qubit 0 primero (big-endian). Con un circuito simétrico como Bell no se nota; con otro, sí (comprobado el 2026-11-11 aplicando solo una X al qubit 0: Qiskit da `'01'`, Cirq el vector de bits `[1 0]` (entero 2) y PennyLane `[0 0 1 0]`). Fuente frecuente de errores al comparar frameworks. La Lección 3 del curso de IBM confirma la convención de Qiskit (qubit 0 arriba en el diagrama y a la derecha en la cadena) y la califica de «fuente frecuente de confusión».
 - **Formato del histograma:** Qiskit devuelve cadenas (`'11'`), Cirq enteros (`3`), PennyLane un vector de probabilidades de tamaño `2ⁿ`.
 - **API de Qiskit 2.x:** las primitivas (`Sampler`, `Estimator`) son la vía recomendada; el antiguo `execute()` y `qiskit.Aer` directo ya no son la forma actual. Código de tutoriales antiguos suele fallar: revisar la versión.
 - **Muestras vs. exacto:** PennyLane con `probs` o `expval` devuelve el valor exacto en simulador; con `shots=N` en el dispositivo devuelve estimaciones ruidosas, igual que el hardware.
@@ -122,9 +122,9 @@ Por eso PennyLane es el natural para [[conceptos/fundamentos-de-optimizacion|opt
 ## 5. Limitaciones prácticas del estado actual
 
 - **Simulación clásica:** el vector de estado ocupa `2ⁿ` complejos (16 B c/u en doble precisión): ~16 GB a 30 qubits. Simular más de ~30–35 qubits con estado completo no es práctico en un portátil.
-- **Hardware real:** ruido, conectividad limitada de qubits, profundidad de circuito acotada por decoherencia. Un circuito "bonito" se **transpila** (se reescribe a las puertas y topología nativas), lo que puede aumentar su profundidad.
-- **Barren plateaus:** en circuitos variacionales grandes los gradientes pueden volverse exponencialmente pequeños, y el entrenamiento se estanca.
-- **Sin ventaja demostrada** para tareas típicas de control/ML hoy; ver la advertencia en [[conceptos/mecanica-cuantica-basica]].
+- **Hardware real:** ruido, conectividad limitada de qubits, profundidad de circuito acotada por el ruido (Preskill 2018: regla ingenua de ~1000 puertas de dos qubits, y profundidades «menores de 100, quizá mucho menos» para NISQ; ver [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]]). Un circuito "bonito" se **transpila** (se reescribe a las puertas y topología nativas), lo que puede aumentar su profundidad.
+- **Barren plateaus:** en circuitos variacionales grandes los gradientes pueden volverse exponencialmente pequeños, y el entrenamiento se estanca (conocimiento general; ninguna fuente leída lo trata).
+- **Sin ventaja demostrada** para QAOA y VQE en NISQ (Preskill 2018: «nadie lo sabe»); para control/ML es generalización mía. Ver [[conceptos/mecanica-cuantica-basica]].
 
 ## 6. Cómo se conecta con la maestría
 
@@ -142,3 +142,9 @@ cuantica/.venv/Scripts/python -m pip install qiskit qiskit-aer cirq-core pennyla
 ```
 
 (El entorno de las pruebas iniciales de esta página fue temporal; los scripts de `cuantica/` ya usan `cuantica/.venv`.)
+
+## Repaso final (2026-11-11)
+
+- **Comprobado ejecutando:** los tres códigos de Bell (resultados citados), el orden de bits (X sobre el qubit 0 en los tres frameworks), la regla parameter-shift (cos t → −sin t), y el tamaño del vector de estado (2³⁰ × 16 B ≈ 17 GB; «16 GB» en la sección 5 es 16 GiB).
+- **Respaldado por fuente:** el uso de `Statevector` y `Operator` y la convención de Qiskit (curso de IBM), y los límites de profundidad y la incertidumbre sobre QAOA/VQE (Preskill 2018, lectura parcial).
+- **Conocimiento general sin fuente leída:** la tabla comparativa de frameworks («mejor para» es opinión), que Qiskit 2.x deje atrás `execute()`, la definición de VQE y QAOA, los barren plateaus, que la transpilación puede aumentar la profundidad, y las conexiones con la maestría.

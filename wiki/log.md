@@ -1274,3 +1274,7 @@ Dos lecturas parciales por subagentes (ar5iv). Respaldan la universalidad aproxi
 ## [2026-11-11] ingest | Entropía de entrelazamiento (Plenio y Virmani 2007)
 
 Lectura parcial por subagente de Plenio y Virmani (ar5iv; literal ≈ 41 % del texto: secciones II a IV y parte de V). Respalda E = S(ρ_A) = S(ρ_B) en puros, forma de Schmidt, log d para el maximalmente entrelazado y 0 para separables; aclara que el artículo no restringe S a puros sino que la fija para puros y construye otras medidas para mixtos. Las páginas de la doc de Qiskit (`entropy`, `entanglement_of_formation`) dieron 404. Nuevo `cuantica/14_entropia_entrelazamiento.py` (paso 14). Ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 7.
+
+## [2026-11-11] lint | Repaso final de las páginas de concepto de cuántica
+
+Repaso línea por línea de [[conceptos/mecanica-cuantica-basica]] y [[conceptos/programacion-cuantica-circuitos]] contra las fuentes leídas. Se corrigieron el cuerpo y el frontmatter (fuentes 10 y 2), la definición de T2, la universalidad aproximada, y se marcaron como conocimiento general sin fuente Shor, Grover, la irreversibilidad de la medición, la generalización de ventaja en control/ML, los barren plateaus y las comparaciones de frameworks. Se comprobó ejecutando el orden de bits en los tres frameworks, 17 GB a 30 qubits y 1/√shots. Se añadió un bloque «Repaso final» a cada página.

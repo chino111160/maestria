@@ -4,13 +4,13 @@ modulo: [M3]
 tags: [cuantica, computacion-cuantica, algebra-lineal, qubit, fundamentos]
 fecha_creacion: 2026-11-11
 fecha_actualizacion: 2026-11-11
-fuentes: 1
+fuentes: 10
 estado: activo
 ---
 
 # Mecánica cuántica básica (lo mínimo para computación cuántica)
 
-Página de fundamentos para el proyecto personal [[entidades/proyecto-cuantica|`cuantica/`]]. Escrita al abrir el proyecto con conocimiento general de referencia; el 2026-11-11 se contrastó con la Lección 1 del curso [[entidades/curso-ibm-basics-of-quantum-information|«Basics of quantum information» de IBM]] (ver «Fuentes y verificación» al final). Nielsen & Chuang no está en el vault. La idea central: la computación cuántica es **álgebra lineal sobre números complejos** más una regla probabilística de medición — por eso el puente natural es con M3 (ver `lenear algebra.pdf` y Strang en [[modulos/m3-matematicas-avanzadas]]).
+Página de fundamentos para el proyecto personal [[entidades/proyecto-cuantica|`cuantica/`]]. Escrita al abrir el proyecto con conocimiento general de referencia; el 2026-11-11 se contrastó con los cursos de IBM ([[entidades/curso-ibm-basics-of-quantum-information|Basics]], [[entidades/curso-ibm-foundations-quantum-error-correction|corrección de errores]]) y con las fuentes de [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]]; el repaso final de esta página está en «Repaso final» al final. Las lecturas son en su mayoría parciales o de segunda mano (subagentes). Nielsen & Chuang no está en el vault. La idea central: la computación cuántica es **álgebra lineal sobre números complejos** más una regla probabilística de medición — por eso el puente natural es con M3 (ver `lenear algebra.pdf` y Strang en [[modulos/m3-matematicas-avanzadas]]).
 
 ## 1. Los postulados, en lenguaje de ingeniería
 
@@ -32,7 +32,7 @@ Un bit clásico es 0 o 1. Un **qubit** es un vector unitario en `ℂ²`:
 - `|0⟩ = [1, 0]ᵀ` y `|1⟩ = [0, 1]ᵀ` son la base computacional. `α` y `β` son **amplitudes** (complejas), no probabilidades.
 - **Superposición**: no es "0 y 1 a la vez" en sentido práctico, sino una combinación lineal con amplitudes definidas. Al medir en la base computacional: `P(0) = |α|²`, `P(1) = |β|²`.
 - **Fase**: las amplitudes son complejas, así que `α` y `β` llevan fase. La **fase global** es inobservable; la **fase relativa** sí importa y es la que produce la interferencia.
-- **Esfera de Bloch**: `|ψ⟩ = cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩`. Cada estado puro de un qubit es un punto de la esfera (θ polar, φ azimutal). Las puertas de un qubit son rotaciones de la esfera.
+- **Esfera de Bloch**: `|ψ⟩ = cos(θ/2)|0⟩ + e^{iφ} sin(θ/2)|1⟩`. Cada estado puro de un qubit es un punto de la esfera (θ polar, φ azimutal). Las puertas de un qubit son rotaciones de la esfera (esto último es matemática estándar, no lo leí en una fuente). La parametrización y la bola de Bloch están respaldadas por el curso *General formulation* de IBM.
 
 ## 3. Notación de Dirac (bra-ket)
 
@@ -56,7 +56,7 @@ Las puertas de Pauli (`X, Y, Z`) y la identidad forman una base de las matrices 
 
 ## 5. Varios qubits y entrelazamiento
 
-- Dos qubits viven en `ℂ⁴` (`|00⟩, |01⟩, |10⟩, |11⟩`); `n` qubits en `ℂ^{2ⁿ}`. Este crecimiento exponencial es a la vez el atractivo y la razón por la que simularlos clásicamente es costoso (≈ 30 qubits ya exigen GB de RAM).
+- Dos qubits viven en `ℂ⁴` (`|00⟩, |01⟩, |10⟩, |11⟩`); `n` qubits en `ℂ^{2ⁿ}`. Este crecimiento exponencial es a la vez el atractivo y la razón por la que simularlos clásicamente es costoso (30 qubits en doble precisión son 2³⁰ × 16 B ≈ 17 GB, calculado).
 - **Estado producto**: `|ψ⟩⊗|φ⟩`, se puede factorizar. **Entrelazado**: no se puede.
 - **CNOT** (puerta de 2 qubits): invierte el objetivo si el control es `|1⟩`. Con H + CNOT se obtiene un **estado de Bell**:
 
@@ -64,20 +64,20 @@ Las puertas de Pauli (`X, Y, Z`) y la identidad forman una base de las matrices 
 |0⟩|0⟩ --H(q0)--> (|00⟩+|10⟩)/√2 --CNOT(q0→q1)--> (|00⟩+|11⟩)/√2 = |Φ⁺⟩
 ```
 
-Medir un qubit del par fija el resultado del otro (correlación perfecta), sin que eso permita comunicar información más rápido que la luz. Es el recurso que usan teleportación cuántica, codificación superdensa y la mayoría de algoritmos.
-- Un conjunto universal habitual: `{H, T, CNOT}` (aproxima cualquier unitaria con la precisión deseada).
+Medir un qubit del par fija el resultado del otro (correlación perfecta), sin que eso permita comunicar información más rápido que la luz. Es el recurso de la teleportación cuántica y de la codificación superdensa (ambas en la Lección 4 del curso de IBM); que lo usen «la mayoría de algoritmos» es una generalización mía sin fuente. El curso ilustra la correlación perfecta con GHZ, no con el par de Bell, y la no-señalización sale de la Lección 2.
+- Un conjunto universal habitual: `{H, T, CNOT}`, en sentido **aproximado**: toda unitaria se aproxima con error ε con una secuencia de longitud O(log^c(1/ε)), c ≈ 3,97 (Boykin et al. 1999; Dawson y Nielsen 2005; comprobado en el script 13). Los Clifford ({H, S, CNOT}) no bastan: generan un grupo finito (24 elementos de un qubit).
 
 ## 6. Medición, ruido y decoherencia
 
-- La medición proyecta el estado y es **irreversible**; por eso se repite el circuito miles de veces (**shots**) para estimar probabilidades. El error estadístico escala como `1/√shots`.
+- La medición proyecta el estado; que sea **irreversible** lo infiero yo (el curso no lo dice). Por eso se repite el circuito miles de veces (**shots**) para estimar probabilidades. El error estadístico escala como `1/√shots` (estadística estándar; lo comprobé con una binomial: desviación 0,0504 con 100 disparos y 0,0050 con 10 000 para p = 0,5, frente a 0,05 y 0,005 teóricos).
 - **Teorema de no-clonación**: no existe una unitaria que copie un estado cuántico arbitrario (el curso de IBM lo demuestra por linealidad solo para clonación *perfecta* con un auxiliar en estado fijo; la clonación aproximada queda abierta, y los estados de la base estándar sí se copian con CNOT). Distinto de lo clásico, donde copiar un bit es trivial.
-- **Decoherencia**: la interacción con el entorno degrada la superposición y la fase. Se caracteriza con tiempos `T1` (relajación de amplitud) y `T2` (pérdida de fase). Hoy los dispositivos son **NISQ** (*Noisy Intermediate-Scale Quantum*): unos 50 a unos pocos cientos de qubits ruidosos (Preskill 2018), sin corrección de errores completa.
-- Estados mixtos: cuando hay ruido o ignorancia se usa la **matriz de densidad** `ρ` (semidefinida positiva, hermítica, traza 1; ver [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]]) en vez de un ket. Los simuladores con ruido trabajan con `ρ`.
+- **Decoherencia**: la interacción con el entorno degrada la superposición y la fase. Se caracteriza con tiempos `T1` (relajación de energía: la población del excitado decae como e^(−t/T1)) y `T2` (pérdida de coherencia, con `1/T2 = 1/(2T1) + 1/Tφ`, donde `Tφ` es el desfase puro; siempre `T2 ≤ 2T1`; Krantz et al. 2019). Hoy los dispositivos son **NISQ** (*Noisy Intermediate-Scale Quantum*): unos 50 a unos pocos cientos de qubits ruidosos (Preskill 2018), sin corrección de errores completa.
+- Estados mixtos: cuando hay ruido o ignorancia se usa la **matriz de densidad** `ρ` (semidefinida positiva, hermítica, traza 1; ver [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]]) en vez de un ket. Algunos simuladores con ruido trabajan con `ρ` (afirmación general mía).
 
 ## 7. Qué resultados "se ganan" y cuáles no
 
-- Hay ventajas probadas o fuertemente sospechadas en: factorización (Shor), búsqueda no estructurada (Grover, ganancia cuadrática `√N`), simulación de sistemas cuánticos, ciertos problemas de álgebra lineal.
-- **No** es un acelerador general: la mayoría de tareas de control, procesamiento de señales o aprendizaje automático actuales no tienen ventaja cuántica demostrada. En el estado NISQ actual, esto es sobre todo investigación y aprendizaje.
+- Hay ventajas probadas o fuertemente sospechadas en: factorización (Shor), búsqueda no estructurada (Grover, ganancia cuadrática `√N`), simulación de sistemas cuánticos, ciertos problemas de álgebra lineal. **Ninguna de las fuentes leídas respalda Shor, Grover ni el álgebra lineal cuántica** (son conocimiento general mío; los scripts del proyecto comprueban que los algoritmos funcionan, no que haya ventaja). Preskill 2018 sí nombra la simulación de sistemas cuánticos de muchos cuerpos como el objetivo más natural de ventaja.
+- **No** es un acelerador general. Preskill 2018 deja abierto si QAOA y VQE superan a los métodos clásicos («nadie lo sabe»); que control, procesamiento de señales o aprendizaje automático no tengan ventaja demostrada es una generalización mía coherente con eso. En el estado NISQ actual, esto es sobre todo investigación y aprendizaje.
 
 ## Conexiones con la maestría
 
@@ -90,9 +90,11 @@ Medir un qubit del par fija el resultado del otro (correlación perfecta), sin q
 
 1. ~~Página de programación cuántica~~ → hecha: [[conceptos/programacion-cuantica-circuitos]].
 2. Fijar el objetivo del proyecto con el usuario (ver "Pendiente de definir" en [[entidades/proyecto-cuantica]]).
-3. ~~Elegir una primera fuente~~ → hecha parcialmente: Lección 1 del curso de IBM. Siguen las lecciones 2 (varios sistemas), 3 (circuitos, no-clonación) y 4 (entrelazamiento) para respaldar las secciones 5 y 6.
+3. ~~Elegir una primera fuente~~ → hecha: los dos cursos de IBM (8 lecciones) y las fuentes de la ficha [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]]. Pendiente: leer completo lo que se leyó en parte (ver «Repaso final») y las páginas sin leer del curso *General formulation* (mediciones, purificaciones, fidelidad).
 
 ## Fuentes y verificación
+
+> Los bloques que siguen son un **registro cronológico**: algunos listan como «sin respaldo» puntos que una fuente posterior cubrió. El estado vigente está en «Estado consolidado» y «Repaso final», al final.
 
 Fuente: [[entidades/curso-ibm-basics-of-quantum-information]], Lección 1 «Single systems» (leída 2026-11-11 por un subagente que devolvió un resumen; no vi las páginas yo mismo).
 
@@ -195,3 +197,15 @@ Los bloques anteriores son cronológicos y algunos listan como «sin respaldo» 
 **Respaldada desde 2026-11-11 (cuarta tanda):** la entropía de entrelazamiento E = S(ρ_A) = S(ρ_B) de un estado puro bipartito, con log d para el maximalmente entrelazado y 0 para separables (Plenio y Virmani 2007, lectura parcial; script 14). Solo vale así para puros: con una mezcla clásica S(ρ_A) = 1 bit aun siendo separable. Ver [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]], adenda 7.
 
 **Sigue sin respaldo:** el amortiguamiento de amplitud y el bit-flip (el curso de canales de IBM no los trata). **Respaldado desde 2026-11-11** (IBM, *Quantum channels*, comprobado en el script 11): canal = mapa lineal que conserva la traza y es completamente positivo; Kraus con Σ A†A = I; Stinespring y Choi; canales de reset, dephasing y despolarizante con sus Kraus. La afirmación del paso 6 de que el ajuste exponencial es exacto y el lineal subestima con ruido despolarizante puro es consecuencia de mi modelo simulado, no de un artículo.
+
+### Repaso final (2026-11-11)
+
+Repaso línea por línea de las secciones 1 a 7 contra las fuentes. Cambios hechos en el cuerpo: la cita de Bloch, el tamaño del vector de estado (≈ 17 GB, calculado), el alcance de «teleportación y superdensa» (la generalización a «la mayoría de algoritmos» se marcó como mía), la universalidad aproximada de {H, T, CNOT}, la irreversibilidad de la medición (inferencia mía), la verificación de 1/√shots (binomial), la definición correcta de T1/T2 (T2 es pérdida de coherencia, no solo de fase), y la sección 7.
+
+**Lo que sigue siendo conocimiento general mío, sin fuente leída:**
+- Shor, Grover (ganancia √N) y el álgebra lineal cuántica como ventajas (sección 7); que control, señales o ML «no tienen ventaja» más allá de lo que dice Preskill de QAOA y VQE.
+- Las puertas de un qubit como rotaciones de la esfera de Bloch; que la medición es irreversible; que los simuladores con ruido usan ρ.
+- Las conexiones con M3, M4, M7 y la tesis (hipótesis de exploración); el control cuántico como problema de control óptimo.
+- Derivaciones propias: el plegado CX → CX CX CX y el ajuste exponencial «exacto» (paso 6); a = 1 − e^(−t/T1).
+
+**Lo que está respaldado solo por lecturas parciales o de segunda mano:** Preskill (≈ mitad literal), Cai et al. (≈ 27 %), Krantz (hasta III.3 literal), Boykin (sin apéndices), Dawson-Nielsen (hasta 5.1), Plenio-Virmani (≈ 41 %), el curso *General formulation* (8 de 20 páginas, las de canales por un extractor de modelo pequeño). La documentación de Qiskit sobre `entropy` no se pudo leer (404). Todas las lecturas las hicieron subagentes.
