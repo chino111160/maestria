@@ -18,6 +18,8 @@ Primer curso de la serie «Understanding quantum information and computation» d
 - Versión de Qiskit que muestra el curso: **2.2.3** (mis scripts usan 2.6.2).
 - Serie relacionada: *Fundamentals of quantum algorithms*, *General formulation of quantum information*, *Foundations of quantum error correction*.
 
+Notas por lección en carpeta propia: [`cuantica/curso-ibm/`](../../cuantica/curso-ibm/README.md) (paráfrasis, versionada).
+
 ## Estado de ingestión
 
 | Lección | Estado |

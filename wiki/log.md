@@ -1222,3 +1222,7 @@ Primera fuente externa de `cuantica/` (Nielsen & Chuang no está en el vault, se
 ## [2026-11-11] ingest | Curso IBM «Basics of quantum information», Lección 2
 
 Lección 2 «Multiple systems» leída por un subagente (la página «Quantum information» llegó truncada, ~17 % solo por resumen y no usado). Respalda estado producto/entrelazado, Bell, CNOT, medición parcial, no-señalización y el orden de Qiskit (qubit 0 a la derecha). Hallazgos para corregir/matizar en [[conceptos/mecanica-cuantica-basica]]: el curso no define la traza parcial (la entropía de entrelazamiento de mi script no tiene respaldo aquí) y no menciona universalidad ni la puerta T. Estado de lecciones en [[entidades/curso-ibm-basics-of-quantum-information]].
+
+## [2026-11-11] ingest | Carpeta cuantica/curso-ibm/
+
+A pedido del usuario se creó `cuantica/curso-ibm/` con un README y las notas parafraseadas de las lecciones 1 y 2 del curso de IBM (lecciones 3 y 4 pendientes). No es copia del curso: son las notas del subagente ordenadas, con URLs. Enlazada desde [[entidades/curso-ibm-basics-of-quantum-information]].
