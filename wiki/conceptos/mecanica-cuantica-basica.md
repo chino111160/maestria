@@ -162,4 +162,12 @@ Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]] (cuatro pá
 
 **Sigue sin respaldo:** universalidad de {H, T, CNOT} (el curso solo dice que los Clifford no lo son y que T no es Clifford), esfera de Bloch, T1/T2, NISQ, mitigación de errores y la traza parcial.
 
+### Corrección de errores, Lección 3 «Quantum code constructions» (leída 2026-11-11)
+
+Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]] (cuatro páginas completas, sin código de Qiskit). Esta lección **no cubre** ninguno de los puntos aún sin respaldo de esta página (Bloch, T1/T2, NISQ, mitigación, universalidad, traza parcial); sirve a la sección 7 solo de contexto.
+
+**Respaldado:** Shor y Steane son códigos CSS (generadores solo-X y solo-Z), corregidos por separado en X y Z; el toroidal [[2L², 2, L]] con generadores de peso 4; el código de 5 qubits y el resto aparecen como ejemplos, pero el curso **no dice** que el de 5 qubits no sea CSS (lo comprobé por fuerza bruta: no lo es).
+
+**Matiz:** la fórmula «corrige errores de peso hasta (d−1)/2» la enuncia la Lección 2 (no la 3). Que un error Y se trate como X y Z no se escribe explícitamente (Y = iXZ), pero es coherente con la discretización de la Lección 1.
+
 **Inconsistencia de versiones en el propio curso:** la Lección 1 muestra Qiskit 2.2.3 y las Lecciones 2 y 4 muestran 2.1.1 (las salidas se grabaron en momentos distintos).

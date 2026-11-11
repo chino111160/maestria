@@ -22,7 +22,7 @@ Cuarto curso de la serie «Understanding quantum information and computation». 
 |---|---|
 | 1. Correcting quantum errors (repetición, Shor de 9 qubits, discretización de errores) | **leída 2026-11-11** |
 | 2. The stabilizer formalism (Pauli, observables, repetición revisada, códigos estabilizadores) | **leída 2026-11-11** |
-| 3. Quantum code constructions (CSS, código tórico, otras familias) | pendiente |
+| 3. Quantum code constructions (CSS, código toroidal, superficie, color, gross) | **leída 2026-11-11** |
 | 4. Fault-tolerant quantum computing (incluye el teorema del umbral) | pendiente |
 
 La lectura la hizo un subagente (resumen parafraseado, páginas completas; los circuitos son imágenes que no vio). Las URL de las lecciones 2 a 4 salen de la tabla de contenidos de la portada.
@@ -38,11 +38,15 @@ La lectura la hizo un subagente (resumen parafraseado, páginas completas; los c
 
 Las Pauli son unitarias y hermíticas y anticonmutan entre sí; las observables de Pauli dan ±1 y se miden sin colapsar con un qubit de control. Un código estabilizador de n qubits con r generadores conmutantes tiene k = n − r qubits lógicos; el síndrome queda fijado por conmutación o anticonmutación con cada generador; la distancia d es el peso mínimo de un operador no detectable y no trivial, y se corrigen errores de peso hasta (d−1)/2. Lista los ocho generadores del código de Shor, el de Steane [[7,1,3]], el de 5 qubits y otros. Cliffords = H, S, CNOT (no universales); Gottesman–Knill. Notas en `cuantica/curso-ibm-qec/leccion-2-stabilizer-formalism.md`.
 
+## Lección 3 — qué dice (paráfrasis)
+
+Un código CSS es un estabilizador con generadores solo-X y solo-Z (Steane: 3+3 de peso 4; Shor: seis ZZ y dos X de peso 6); corrige min(j,k) errores porque corrige X y Z por separado. El código toroidal de Kitaev tiene 2L² qubits en las aristas de un toro L×L, generadores de peso 4 por vértice (X) y por cara (Z), 2L² − 2 independientes, parámetros [[2L², 2, L]], operadores lógicos como lazos que rodean el toro, y se decodifica por emparejamiento de peso mínimo con un umbral cercano al 10 %. Superficie plana (1 qubit), superficie rotada, códigos de color (p. ej. [[19,1,5]]) y el «código gross» [[144,12,12]]. Notas en `cuantica/curso-ibm-qec/leccion-3-quantum-code-constructions.md`.
+
 ## Verificación por simulación
 
 El script `cuantica/08_correccion_errores.py` reproduce las cifras de la Lección 1: error de 3 bits 3p²−2p³ y equilibrio 1/2, equilibrio del código de Shor ≈ 0,0323 y la fórmula 1−(1−p)⁹−9p(1−p)⁸, y que dos errores Y cualesquiera hacen fallar el código (0 de 36 pares corregidos). Detalle en [[entidades/proyecto-cuantica]].
 
-La parte 5 del mismo script comprueba la Lección 2: con los generadores del curso, Shor da [[9,1,3]] y el código de 5 qubits [[5,1,3]].
+El script `cuantica/09_css_toricos.py` comprueba la Lección 3 por fuerza bruta: Shor y Steane son CSS, el código de 5 qubits **no**, y el toroidal da [[8,2,2]] y [[18,2,3]] con 2L² − 2 generadores independientes; el decodificador y el umbral del 10 % no se verificaron. La parte 5 del script 08 comprueba la Lección 2: con los generadores del curso, Shor da [[9,1,3]] y el código de 5 qubits [[5,1,3]].
 
 ## Qué NO cubre la Lección 1
 

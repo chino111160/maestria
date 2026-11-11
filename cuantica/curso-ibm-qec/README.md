@@ -13,15 +13,15 @@ Notas propias (paráfrasis, no copia del texto) del cuarto curso de la serie «U
 |---|---|---|---|
 | 1. Correcting quantum errors | introduction, repetition-codes, shor-code, discretization-of-errors | [leccion-1-correcting-quantum-errors.md](leccion-1-correcting-quantum-errors.md) | leída 2026-11-11 |
 | 2. The stabilizer formalism | introduction, pauli-operations-and-observables, repetition-code-revisited, stabilizer-codes | [leccion-2-stabilizer-formalism.md](leccion-2-stabilizer-formalism.md) | leída 2026-11-11 |
-| 3. Quantum code constructions | introduction, css-codes, toric-code, other-code-families | — | pendiente |
+| 3. Quantum code constructions | introduction, css-codes, toric-code, other-code-families | [leccion-3-quantum-code-constructions.md](leccion-3-quantum-code-constructions.md) | leída 2026-11-11 |
 | 4. Fault-tolerant quantum computing | introduction, approach-to-fault-tolerance, controlling-error-propagation, threshold-theorem | — | pendiente |
 
-URL base de cada lección: `https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/<carpeta>/<página>` con carpetas `correcting-quantum-errors`, `stabilizer-formalism`, `quantum-code-constructions` y `fault-tolerant-quantum-computing`. Solo las de las lecciones 1 y 2 se leyeron; las demás salen de la tabla de contenidos de la portada.
+URL base de cada lección: `https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/<carpeta>/<página>` con carpetas `correcting-quantum-errors`, `stabilizer-formalism`, `quantum-code-constructions` y `fault-tolerant-quantum-computing`. Solo las de las lecciones 1 a 3 se leyeron; las demás salen de la tabla de contenidos de la portada.
 
 ## Límites
 
 Las páginas las leyó un subagente que devolvió un resumen parafraseado; no las vi directamente. Los circuitos de este curso son imágenes SVG que el subagente no pudo ver (solo el texto alternativo). La Lección 1 **no tiene código de Qiskit**.
 
-Verificación por simulación de las cifras de la Lección 1: [`../08_correccion_errores.py`](../08_correccion_errores.py).
+Verificación por simulación: cifras de las lecciones 1 y 2 en [`../08_correccion_errores.py`](../08_correccion_errores.py) y de la Lección 3 en [`../09_css_toricos.py`](../09_css_toricos.py).
 
 Ficha en el wiki: [`wiki/entidades/curso-ibm-foundations-quantum-error-correction.md`](../../wiki/entidades/curso-ibm-foundations-quantum-error-correction.md).

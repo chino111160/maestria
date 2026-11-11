@@ -1246,3 +1246,7 @@ Script `cuantica/08_correccion_errores.py` ejecutado: repetición de 3 qubits co
 ## [2026-11-11] ingest | Curso IBM de corrección de errores, Lección 2 (estabilizadores)
 
 Lección 2 leída por un subagente (cuatro páginas completas). Respalda por fin la hermiticidad de las Pauli y los ocho generadores del código de Shor de mi script 08; define código estabilizador (k = n − r, distancia, corrección hasta (d−1)/2); los Clifford no son universales. Se añadió la parte 5 al script `08_correccion_errores.py`: la fuerza bruta de [[n,k,d]] da [[9,1,3]] para Shor y [[5,1,3]] para el código de 5 qubits con los generadores del curso. Siguen sin respaldo: universalidad de {H,T,CNOT}, Bloch, T1/T2, NISQ, mitigación. Notas en `cuantica/curso-ibm-qec/leccion-2-stabilizer-formalism.md`.
+
+## [2026-11-11] ingest | Curso IBM de corrección de errores, Lección 3 (construcción de códigos)
+
+Lección 3 leída por un subagente (cuatro páginas completas): códigos CSS, toroidal [[2L², 2, L]], superficie, color y «gross». Nuevo script `cuantica/09_css_toricos.py` (paso 9): por fuerza bruta sobre GF(2), Shor y Steane son CSS, el código de 5 qubits no lo es, y el toroidal da [[8,2,2]] y [[18,2,3]] con 2L² − 2 generadores independientes, como el curso. El decodificador por emparejamiento y el umbral de ≈ 10 % no se verificaron. Esta lección no respalda ninguno de los puntos pendientes de [[conceptos/mecanica-cuantica-basica]]. Notas en `cuantica/curso-ibm-qec/leccion-3-quantum-code-constructions.md`.
