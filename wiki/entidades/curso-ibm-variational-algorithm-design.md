@@ -24,7 +24,7 @@ Curso de nivel avanzado (según el catálogo de IBM Training) sobre cómo escrib
 | 1. Variational algorithms | **leída 2026-11-11** |
 | 2. Reference states | **leída 2026-11-11** |
 | 3. Ansätze and variational forms | **leída 2026-11-11** |
-| 4. Cost functions | pendiente |
+| 4. Cost functions | **leída 2026-11-11** |
 | 5. Optimization loops | pendiente |
 | 6. Instances and extensions | pendiente |
 | 7. Examples and applications | pendiente |
@@ -44,7 +44,13 @@ El **estado de referencia** |ρ⟩ = U_R|0⟩ es el punto de partida fijo (U_R n
 
 Ansatz U_A(θ) := U_V(θ) U_R (referencia fija más forma variacional parametrizada). Explorar todo el espacio exigiría D = 2^{2n} parámetros, de ahí la «maldición de la dimensionalidad» y la necesidad de restringir el ansatz con un compromiso entre **velocidad, precisión y ruido**. Ansätze heurísticos: los **N-locales** (`NLocal`, `TwoLocal`, rotaciones y entrelazamiento alternados) y `efficient_su2`; específicos: **QAOA** para max-cut (`QAOAAnsatz`) y un VQC (`zz_feature_map` más `TwoLocal`). **La página afirma que la partición máxima del ejemplo es el nodo 0 frente al resto; no lo es (ver abajo).** Sin versiones ni preguntas. Notas en `cuantica/curso-ibm-vad/leccion-3-ansaetze-and-variational-forms.md`.
 
+## Lección 4 — qué dice (paráfrasis)
+
+La función de coste traduce el problema a optimización y se evalúa con las primitivas **Sampler** (probabilidades de cadenas, eficiente con distribuciones dispersas) y **Estimator** (⟨H⟩ = Σ w_k ⟨P_k⟩ con circuitos auxiliares por Pauli; eficiente solo con poly(n) términos). Ejemplos: |+⟩ con H = 2X − Z, coste de VQE con TwoLocal y XX − 3YY, y max-cut con `QAOAAnsatz`. Cierra con la estrategia de medición: **supresión de errores** (`optimization_level`) y **mitigación** (`resilience_level`: T-REx y ZNE, con sobrecoste de muestreo). Versiones de la página: Qiskit 1.1.0 y runtime 0.23.0. Notas en `cuantica/curso-ibm-vad/leccion-4-cost-functions.md`.
+
 ## Verificación por simulación
+
+`cuantica/28_funciones_de_coste.py` (lección 4): **sin errores de la página**. Estimator y Sampler concuerdan (2 frente a 2 ± 1/√N; error medio 0,0075 con 10⁴ disparos), los circuitos V_k diagonalizan X, Y y Z, Σ p λ = ⟨P⟩, y la descomposición en Paulis tiene 4ⁿ términos para una matriz al azar frente a 2n − 1 en una cadena de Ising. El mínimo de XX − 3YY es −4 y COBYLA lo alcanza. El mapeo de max-cut cuadra con coeficientes 0,5 y desplazamiento −2,5 (corte 4); **no pude confirmar los coeficientes del código de la página**. No se reprodujeron T-REx ni ZNE ni nada en hardware.
 
 `cuantica/27_ansatz_y_formas_variacionales.py` (lección 3): **un error de la página** — el grafo del ejemplo de max-cut tiene corte máximo 4 con la partición {0, 2} frente a {1, 3}, y la partición {0} frente al resto que la página llama «clara» corta solo 3; el hamiltoniano sí codifica el corte 4 (mín ⟨H⟩ = −3 = 5 − 2·4). **`NLocal`, `TwoLocal` y `BlueprintCircuit` están en desuso desde Qiskit 2.1** (se eliminarán en Qiskit 3.0) y la página los usa sin avisar. Conteos de parámetros comprobados (`TwoLocal` 30, `efficient_su2` 8, VQC 12); 2^{2n} ≈ parámetros de SU(2ⁿ) (4ⁿ − 1), no de los estados puros (2^{n+1} − 2); un ansatz que no contiene al fundamental no lo alcanza con más capas (solo RY: brecha 0,24 con cualquier número de capas; con RY y RZ la brecha baja de 8,5e-2 a 2,4e-14 al pasar de 0 a 1 repetición); QAOA con `reps=2` llega a un cociente de 0,862 con 200 iteraciones.
 
@@ -54,4 +60,4 @@ Ansatz U_A(θ) := U_V(θ) U_R (referencia fija más forma variacional parametriz
 
 ## Qué NO cubre lo leído
 
-Lecciones 4 a 7 y examen; cómo escoger referencia, ansatz, coste y optimizador; mitigación de errores; evidencia de ventaja.
+Lecciones 5 a 7 y examen; cómo escoger referencia, ansatz, coste y optimizador; mitigación de errores; evidencia de ventaja.
