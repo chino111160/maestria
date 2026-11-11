@@ -27,9 +27,9 @@ Notas por lección en carpeta propia: [`cuantica/curso-ibm/`](../../cuantica/cur
 | 1. Single systems (introducción, información clásica, información cuántica, implementación en Qiskit) | **leída 2026-11-11** |
 | 2. Multiple systems (introducción, información clásica, información cuántica, implementación en Qiskit) | **leída 2026-11-11** (la página «Quantum information» llegó truncada: falta ~17 %, con SWAP, controladas, Fredkin y Toffoli) |
 | 3. Quantum circuits (circuitos, productos internos y proyecciones, límites de la información cuántica) | **leída 2026-11-11** (sin código de Qiskit) |
-| 4. Entanglement in action (teleportación, codificación superdensa, juego CHSH) | pendiente |
+| 4. Entanglement in action (teleportación, codificación superdensa, juego CHSH, Qiskit) | **leída 2026-11-11** |
 
-La lección 4 solo se listó, no se leyó. La lectura fue hecha por un subagente que devolvió un resumen parafraseado; yo no vi las páginas directamente.
+Las cuatro lecciones están leídas (más la página del examen: 20 preguntas, 16 aciertos para la insignia; no lo he hecho). La lectura fue hecha por un subagente que devolvió un resumen parafraseado; yo no vi las páginas directamente.
 
 ## Lección 1 — qué dice (paráfrasis)
 
@@ -48,6 +48,10 @@ Producto cartesiano de estados clásicos; producto tensorial de vectores y matri
 ## Lección 3 — qué dice (paráfrasis)
 
 Modelo de circuito y convención completa de Qiskit (qubit 0 arriba y a la derecha); circuito del e-bit y su unitaria; productos internos, ortogonalidad, proyecciones hermíticas e idempotentes y mediciones proyectivas; fase global frente a fase relativa; **teorema de no-clonación** (solo perfecta, con unitarias) e imposibilidad de distinguir con certeza estados no ortogonales. Notas completas en `cuantica/curso-ibm/leccion-3-quantum-circuits.md`; contraste en [[conceptos/mecanica-cuantica-basica]], «Lección 3».
+
+## Lección 4 — qué dice (paráfrasis)
+
+Teleportación (e-bit + 2 bits clásicos; correcciones X^a y Z^b), codificación superdensa (2 bits con 1 qubit y 1 e-bit; cita Holevo), juego CHSH (3/4 clásico frente a cos²(π/8) ≈ 0,854 cuántico, cota de Tsirelson) y su implementación con Qiskit 2.1.1 (`if_test`, `AerSimulator`; 0,867 cuántico frente a 0,747 clásico en 1000 partidas). Notas en `cuantica/curso-ibm/leccion-4-entanglement-in-action.md`; contraste en [[conceptos/mecanica-cuantica-basica]], «Lección 4».
 
 ## Qué NO cubre la Lección 1
 

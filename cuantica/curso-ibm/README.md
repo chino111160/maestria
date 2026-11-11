@@ -14,7 +14,7 @@ Notas propias (paráfrasis, no copia del texto) del primer curso de la serie «U
 | 1. Single systems | [leccion-1-single-systems.md](leccion-1-single-systems.md) | leída 2026-11-11 |
 | 2. Multiple systems | [leccion-2-multiple-systems.md](leccion-2-multiple-systems.md) | leída 2026-11-11 (una página truncada) |
 | 3. Quantum circuits | [leccion-3-quantum-circuits.md](leccion-3-quantum-circuits.md) | leída 2026-11-11 (sin código de Qiskit) |
-| 4. Entanglement in action | — | pendiente |
+| 4. Entanglement in action | [leccion-4-entanglement-in-action.md](leccion-4-entanglement-in-action.md) | leída 2026-11-11 (incluye el examen, no realizado) |
 
 ## Cómo se leyó y qué límites tiene
 

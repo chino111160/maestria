@@ -1230,3 +1230,7 @@ A pedido del usuario se creó `cuantica/curso-ibm/` con un README y las notas pa
 ## [2026-11-11] ingest | Curso IBM «Basics of quantum information», Lección 3
 
 Lección 3 «Quantum circuits» leída por un subagente (cuatro páginas completas, sin código de Qiskit). Respalda la convención de orden de Qiskit, fase global, no-clonación y mediciones proyectivas. Matiz aplicado a [[conceptos/mecanica-cuantica-basica]]: la no-clonación demostrada es para clonación perfecta con unitarias, no «ninguna operación». Siguen sin respaldo Bloch, hermiticidad de las Pauli y universalidad de {H,T,CNOT}. Notas en `cuantica/curso-ibm/leccion-3-quantum-circuits.md`.
+
+## [2026-11-11] ingest | Curso IBM «Basics of quantum information», Lección 4 (curso completo)
+
+Lección 4 «Entanglement in action» y página del examen leídas por un subagente (completas). Respaldan teleportación, superdensa y CHSH (3/4 clásico, cos²(π/8) cuántico); el circuito de `cuantica/03_algoritmos_pequenos.py` es compatible. Matices: la fidelidad 0,5 sin corrección es un promedio sobre resultados; la no-señalización la respalda la Lección 2, no la 4. Con esto el curso queda leído entero; siguen sin respaldo Bloch, Pauli hermíticas, universalidad, traza parcial y ruido. Notas en `cuantica/curso-ibm/leccion-4-entanglement-in-action.md`.

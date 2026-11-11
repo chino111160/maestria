@@ -130,4 +130,16 @@ Las cuatro páginas se leyeron completas (sin truncamiento); ninguna tiene códi
 
 **Sin respaldo en las lecciones 1 a 3:** esfera de Bloch y su parametrización; que las **matrices de Pauli** sean hermíticas y que las observables lo sean (el curso solo dice que las proyecciones son hermíticas); **universalidad de {H, T, CNOT}** (el curso usa H, S, T y CNOT, pero no menciona universalidad, Clifford+T ni Solovay–Kitaev); decoherencia, T1/T2, NISQ, matriz de densidad. La sección 6 y la tabla de la sección 7 siguen siendo de mi conocimiento general.
 
-**Inconsistencia de versiones en el propio curso:** la Lección 1 muestra Qiskit 2.2.3 y la Lección 2 muestra 2.1.1 (las salidas se grabaron en momentos distintos).
+### Lección 4 «Entanglement in action» (leída 2026-11-11)
+
+Cinco páginas completas (más la del examen). Los diagramas no los vio el subagente.
+
+**Respaldado:** protocolo de **teleportación** (e-bit Φ⁺, CNOT y H de Alice, dos bits clásicos, correcciones X^a y Z^b de Bob con a controlando X y b controlando Z; cada resultado tiene probabilidad 1/4 y B queda siempre en α|0⟩+β|1⟩; recursos: un e-bit y dos bits clásicos; Q queda en |b⟩, no se clona y el e-bit se «quema»); **codificación superdensa** (Z si d, X si c; Bob usa CNOT y H); **juego CHSH** (óptimo clásico 3/4; estrategia cuántica 0,854 = cos²(π/8); el curso nombra la cota de Tsirelson sin demostrarla); el circuito de teleportación de mi script `03_algoritmos_pequenos.py` es compatible: con q0 = Q, q1 = A, q2 = B, mis CX(q1→q2) y CZ(q0→q2) son las correcciones del curso, que el curso hace con control clásico (`if_test`) y yo con medición diferida (equivalencia que el curso no discute).
+
+**Matices:**
+- «Fidelidad 0,5 sin corrección» es un **promedio sobre los cuatro resultados** (el curso no habla de fidelidad); para una entrada concreta, algún resultado puede salir bien sin corregir. Mi script traza sobre q0 y q1 y por eso obtiene ese promedio.
+- «Destruido»: el curso dice que Q «cambia» a |b⟩ por la medición, y que no se clona; no usa la palabra.
+- **No-señalización:** la Lección 4 no la enuncia. Sí la respalda la Lección 2 (las marginales no pueden depender de medir el otro sistema). El juego CHSH prohíbe la comunicación por regla del juego (velocidad de la luz), no como teorema.
+- Las correlaciones ZZ = +1, XX = +1, YY = −1 de Φ⁺ **no aparecen** en el curso; son ciertas (comprobadas con mi `02_bell_entrelazamiento.py`: ZZ=+1, XX=+1, YY=−1).
+
+**Inconsistencia de versiones en el propio curso:** la Lección 1 muestra Qiskit 2.2.3 y las Lecciones 2 y 4 muestran 2.1.1 (las salidas se grabaron en momentos distintos).
