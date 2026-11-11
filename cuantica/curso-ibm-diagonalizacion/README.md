@@ -1,0 +1,15 @@
+# Curso IBM «Quantum diagonalization algorithms» — mis notas por lección
+
+Portada: <https://quantum.cloud.ibm.com/learning/courses/quantum-diagonalization-algorithms>. Ficha en el wiki: [curso-ibm-quantum-diagonalization-algorithms](../../wiki/entidades/curso-ibm-quantum-diagonalization-algorithms.md). Público: gente con algo de experiencia en computación cuántica que quiere usarla para diagonalizar matrices; incluye métodos clásicos de contexto, implementaciones en ordenadores reales y mucha discusión sobre qué determina el escalado clásico frente al cuántico. Instructor y versión de Qiskit: no aparecen en la portada.
+
+| Lección | Página (slug) | Notas | Estado |
+|---|---|---|---|
+| 1. Introduction | `introduction` | — | pendiente |
+| 2. Variational quantum eigensolver | `vqe` | — | pendiente |
+| 3. Quantum Krylov methods | `krylov` | — | pendiente |
+| 4. Sample-based quantum diagonalization | `sqd-overview` | — | pendiente |
+| 5. Implementing SQD | `sqd-implementation` | — | pendiente |
+| 6. Sample-based Krylov quantum diagonalization | `skqd` | — | pendiente |
+| Examen | `exam` | — | pendiente; insignia por Credly (se comparten nombre, correo e insignia) |
+
+Las páginas las leo con el navegador integrado (texto completo, no resumen). Prerrequisitos que recomienda: el entorno local según la guía «Get started» y el curso «Basics of Quantum Information» de John Watrous. Enlaza con [`../curso-ibm-vad/`](../curso-ibm-vad/README.md) (VQE como algoritmo variacional).

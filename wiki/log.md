@@ -1362,3 +1362,7 @@ Leídas completas con el navegador integrado. Nuevos `cuantica/elementos/30_vqe_
 ## [2026-11-11] ingest | Curso IBM Variational Algorithm Design, página del examen
 
 Leída sin iniciar sesión. 20 preguntas, mínimo 16 correctas, dos intentos antes del bloqueo temporal; insignia por Credly con intercambio de nombre y correo. La página no incluye preguntas; el examen no se realiza ni se inicia sesión en IBM por el usuario. Ficha: [[entidades/curso-ibm-variational-algorithm-design]].
+
+## [2026-11-11] ingest | Curso IBM Quantum Diagonalization Algorithms (portada)
+
+Leída la portada y el índice: 6 lecciones (introduction, vqe, krylov, sqd-overview, sqd-implementation, skqd) y examen con insignia por Credly. Creadas la ficha [[entidades/curso-ibm-quantum-diagonalization-algorithms]] y la carpeta `cuantica/curso-ibm-diagonalizacion/`. Ninguna lección leída todavía.
