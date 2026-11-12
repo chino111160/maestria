@@ -1,0 +1,81 @@
+[
+  {
+    "id": "broker",
+    "type": "mqtt-broker",
+    "name": "Broker del laboratorio",
+    "broker": "192.168.1.50",
+    "port": "1883",
+    "clientid": "nodered-alumno",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true
+  },
+  {
+    "id": "tabL10",
+    "type": "tab",
+    "label": "L10 Â· LoRaWAN al tablero",
+    "disabled": false,
+    "info": "mqtt in (ChirpStack) -> function -> mqtt out (planta/lorawan/...)"
+  },
+  {
+    "id": "l10in",
+    "type": "mqtt in",
+    "z": "tabL10",
+    "name": "ChirpStack uplink",
+    "topic": "application/+/device/+/event/up",
+    "qos": "0",
+    "datatype": "json",
+    "broker": "broker",
+    "nl": false,
+    "rap": true,
+    "rh": 0,
+    "inputs": 0,
+    "x": 160,
+    "y": 100,
+    "wires": [
+      [
+        "l10fn"
+      ]
+    ]
+  },
+  {
+    "id": "l10fn",
+    "type": "function",
+    "z": "tabL10",
+    "name": "L10.6 decodificar",
+    "func": "// Practica L10 - Listado L10.6: nodo function de Node-RED detras de un \"mqtt in\" (salida:\n// objeto JSON) suscrito a  application/+/device/+/event/up  en el broker del laboratorio,\n// 192.168.1.50. Con UNA salida hay que devolver [[m1, m2, m3, m4]] (los cuatro, en\n// secuencia, por la misma salida) hacia un \"mqtt out\" sin tema fijo; el [m1, ..., m4] del\n// listado de la guia reparte un mensaje por salida y exige configurar 4 salidas.\n// Salida: los mismos topicos que ya consume el tablero de L9, mas la calidad del enlace.\nlet up = msg.payload;\nlet d = up.uplink_message ? up.uplink_message.decoded_payload    // TTS\n                          : up.object;                           // ChirpStack\nif (!d) { return null; }\nlet meta = up.uplink_message ? up.uplink_message.rx_metadata[0] : up.rxInfo[0];\n\nreturn [[\n  { topic: \"planta/lorawan/temperatura\", payload: d.temperatura },\n  { topic: \"planta/lorawan/nivel\", payload: d.nivel },\n  { topic: \"planta/lorawan/alarma\",\n    payload: (d.alarma_temp || d.alarma_nivel) ? 1 : 0 },\n  { topic: \"planta/lorawan/calidad\",\n    payload: { rssi: meta.rssi, snr: meta.snr, medio: \"LoRaWAN\", ts_nodo: d.ts_iso } }\n]];\n",
+    "outputs": 1,
+    "timeout": 0,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 390,
+    "y": 100,
+    "wires": [
+      [
+        "l10out"
+      ]
+    ]
+  },
+  {
+    "id": "l10out",
+    "type": "mqtt out",
+    "z": "tabL10",
+    "name": "planta/lorawan/*",
+    "topic": "",
+    "qos": "0",
+    "retain": "false",
+    "respTopic": "",
+    "contentType": "",
+    "userProps": "",
+    "correl": "",
+    "expiry": "",
+    "broker": "broker",
+    "x": 620,
+    "y": 100,
+    "wires": []
+  }
+]

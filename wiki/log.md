@@ -1398,3 +1398,7 @@ Leída la página de entrada: 20 preguntas, mínimo 16 correctas, dos intentos a
 ## [2026-11-11] ingest | Curso IBM Tools for Quantum Advantage, portada e índice
 
 Leída la portada: curso sobre supresión, mitigación, detección y corrección de errores, con 7 lecciones (Introduction, Noise and errors, Error suppression, Error mitigation, Error correction I y II, Modern workflows) y un examen que sigue en desarrollo. Aún ninguna lección leída. Ficha: [[entidades/curso-ibm-tools-for-quantum-advantage]]. Notas en `cuantica/curso-ibm-ventaja/`.
+
+## [2026-11-11] ingest | Laboratorio L10: banco virtual del docente (Partes I, III y V)
+
+Instalado el banco `Practicas-Banco-Deet` (Docker, solo local, en `.gitignore`) y configurado ChirpStack v4 (US915 sub-banda 2, perfil clase A, decodificador JS, aplicación y dispositivo). Programas nuevos en `Laboratorio_L10_LoRa/programas_banco/` (esclavo Modbus del Controllino, nodo OTAA con trama de 9 B, flujo de Node-RED). Uplink decodificado 34,2 °C / 53,7 % con alarma de temperatura; autocorrector 7/7. Datos del enlace simulados por el banco. Incidencias: auto-actualización de Docker Desktop y CRLF de git rompiendo el script de PostgreSQL. Sin la AppKey en ningún archivo versionado. Ficha: [[entidades/laboratorio-l10-lora]]. Pendiente: Partes II y IV, retos, y los dos PDF nuevos (`TallerLoRa_P2P_INI`, `Banco3D_L10_LoRaWAN_INI`).

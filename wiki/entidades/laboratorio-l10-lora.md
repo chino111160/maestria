@@ -3,8 +3,8 @@ tipo: entidad
 modulo: [M8]
 tags: [lora, lorawan, esp32, laboratorio, l10, hardware]
 fecha_creacion: 2026-11-04
-fecha_actualizacion: 2026-11-04
-fuentes: 3
+fecha_actualizacion: 2026-11-11
+fuentes: 5
 estado: activo
 ---
 
@@ -49,5 +49,25 @@ El botón bajo la pantalla es el **RESET (EN)**, no el PRG/GPIO0: en la prueba r
 ### Lista de comprobación de campo (2026-11-05)
 `Laboratorio_L10_LoRa/lista_campo/Lista_comprobacion_campo.pdf` (2 págs.): preparación, plan de tres rondas (SF7, SF9, SF12), procedimiento por punto con el comando exacto, hoja de registro, solución de problemas y pasos al volver. Hallazgos al prepararla: el PDR por tiempo del registrador usaba un intervalo fijo (2,05 s) que falseaba SF altos; el transmisor espera 2 s *después* de cada envío, así que el intervalo real es 2 s + tiempo en el aire (SF7 ≈2,04 s medido 2,05; SF12 ≈3,0 s calculado). Corregido. También se creó `enviar_comando.py`. Observación: con los nodos aún más juntos el RSSI fue de −21 dBm (cerca del espacio libre a 1 m), lo que sugiere que los −41,6 dBm anteriores se debían a una separación mayor de la supuesta; por eso la lista insiste en medir y fijar distancia, altura y orientación.
 
+### Banco virtual del docente: Partes I, III y V de la práctica LoRaWAN (2026-11-11)
+**Fuentes nuevas** (en la carpeta del laboratorio, solo locales): `TallerLoRa_P2P_INI.pdf` (taller P2P: canal del grupo 915,9–927,1 MHz, SF10 añadido al barrido, mensaje «Hola LoRa #n» de 12 B, reto de fragmentar una página de ≈2000 caracteres) y `Banco3D_L10_LoRaWAN_INI.pdf` (guía del banco virtual). Pendiente de ingerir con calma, una a una, y de adaptar la lista de campo a esos cambios.
+
+**Instalación.** Clon de `jeanaucapina/Practicas-Banco-Deet` en `Laboratorio_L10_LoRa/Practicas-Banco-Deet/` (material de terceros, 72 MB: **ignorado en git**). Corre en Docker Desktop: 13 contenedores `tab-*` (portal :8090, 3D :8091) más ChirpStack v4 (:8089, con PostgreSQL, Redis y gateway bridge UDP 1700) en el proyecto L10. Cuesta memoria: se apaga con `iniciar.cmd parar`.
+
+**Dos tropiezos útiles.** (1) Docker Desktop se actualizó solo a mitad de la primera construcción y el motor se reinició; bastó esperar y relanzar. (2) Con `core.autocrlf=true` git convirtió los `.sh` a CRLF y el script de inicio de PostgreSQL falló; ChirpStack entraba en bucle de reinicios por «relation gateway does not exist». Solución: `core.autocrlf=false` en el clon, restaurar los 9 `.sh` con LF y recrear los volúmenes (`down -v`, `up -d`).
+
+**Configuración de ChirpStack (hecha con el navegador, el usuario puso su contraseña).** Región US915 con la sub-banda 2 (canales 8–15 + 65, `us915_1`), perfil de dispositivo LoRaWAN 1.0.x clase A con ADR apagado y el decodificador JS del Listado L10.4, aplicación y dispositivo. En 1.0.x ChirpStack guarda la «Application key» en `device_keys.nwk_key` (el campo `app_key` queda en ceros: no es un fallo). La AppKey no se escribe en el wiki ni en los informes; vive solo en el `.ino` local con claves.
+
+**Cableado y programas.** Cables RS-485 Controllino↔ESP32 PLC, USB, antena de 915 MHz (hay que atornillarla o el módulo se «daña» en la simulación) y pasarela por el switch. Los potenciómetros son módulos del 3D: por API solo se les fija el valor (la misma orden que el deslizador del portal), no hay cable físico; se pusieron A0 = 350 y A1 = 550. Programas en `Laboratorio_L10_LoRa/programas_banco/`:
+- `controllino_esclavo_l10.ino` — esclavo Modbus RTU (id 1, 19200 8N1): [0] = A0, [8] = A1, [9] = estado (b0 alarma T fuera de 5–30 °C, b1 alarma de nivel fuera de 20–90 %).
+- `esp32plc_l10_nodo.ino` — maestro Modbus y nodo OTAA clase A (US915 sub-banda 2, DR0 = SF10/125 kHz); trama de 9 B (byte 0 = VER 1 | alarma T | alarma N; TEMP y NIV en décimas, 2 B cada una; marca de tiempo Unix de 4 B; big-endian); un envío al arrancar y luego cada 10 min. Las claves van como marcadores `__JOIN_EUI__` y `__APP_KEY__`.
+- `nodered_flujo_l10.json` — flujo de la Parte V: `mqtt in` (`application/+/device/+/event/up`, broker 192.168.1.50) → *function* del Listado L10.6 → `mqtt out` hacia `planta/lorawan/{temperatura,nivel,alarma,calidad}`.
+
+**Resultado.** Con A0 = 350 y A1 = 550 el uplink sale decodificado: 34,2 °C, 53,7 %, alarma de temperatura activa (34,2 > 30) y de nivel inactiva; coincide con el ejemplo de la guía (la conversión es `c·1000/1023`, así 550 → 53,7 %). **«Comprobar mi solución»: 7/7** (antena y módulo sano, ChirpStack, pasarela con backhaul, unión OTAA solo en la sub-banda 2, trama de 9 B igual a A0/A1, decodificación, y `planta/lorawan/temperatura` publicado). El autocorrector exige un ascendente de menos de 25 min y potenciómetros sin tocar tras el último envío.
+
+**Honestidad de los datos.** Todo esto es **simulado**: el RSSI de −18 dBm y el SNR de 9,8 dB del evento los fabrica el banco, no una radio. No sirven como medida de campo; en un informe hay que decir que vienen del banco virtual. Las medidas reales (Parte 0 y Reto 2 con la Heltec V3 y la pasarela del laboratorio) siguen pendientes.
+
 ## Pendiente
 Hacer las medidas de la Parte 0 (100–600 m, SF 7/9/12, con y sin obstáculo), el mapa de cobertura y el presupuesto de enlace; confirmar el modelo de las placas y quién las configuró; firmware P2P para la Parte 0 (la biblioteca de Heltec o RadioLib lo permiten, sin comprobar); decidir si la Parte 0 se hace con estos nodos; el informe. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).
+
+**Banco virtual (2026-11-11):** quedan la Parte II (inyección de fallos: clave errónea, FSB1), la Parte IV (barrido de SF/DR con el ESP32 del tablero 2 como receptor), los retos 1 y 2, la serie WiFi superpuesta y el indicador de `ts_nodo` en el tablero de L9, ingerir los dos PDF nuevos, y verificar las sensibilidades del SX1262 (SF7 ≈ −124, SF12 ≈ −137 dBm, escritas de memoria).
