@@ -1402,3 +1402,8 @@ Leída la portada: curso sobre supresión, mitigación, detección y corrección
 ## [2026-11-11] ingest | Laboratorio L10: banco virtual del docente (Partes I, III y V)
 
 Instalado el banco `Practicas-Banco-Deet` (Docker, solo local, en `.gitignore`) y configurado ChirpStack v4 (US915 sub-banda 2, perfil clase A, decodificador JS, aplicación y dispositivo). Programas nuevos en `Laboratorio_L10_LoRa/programas_banco/` (esclavo Modbus del Controllino, nodo OTAA con trama de 9 B, flujo de Node-RED). Uplink decodificado 34,2 °C / 53,7 % con alarma de temperatura; autocorrector 7/7. Datos del enlace simulados por el banco. Incidencias: auto-actualización de Docker Desktop y CRLF de git rompiendo el script de PostgreSQL. Sin la AppKey en ningún archivo versionado. Ficha: [[entidades/laboratorio-l10-lora]]. Pendiente: Partes II y IV, retos, y los dos PDF nuevos (`TallerLoRa_P2P_INI`, `Banco3D_L10_LoRaWAN_INI`).
+
+## [2026-11-11] ingest | Laboratorio L10: banco virtual, Parte II (unión y fallos provocados)
+
+Observada la unión sana (JoinAccept a 5 s, DevAddr nueva en cada reunión) y provocados tres fallos: pasarela en FSB 1 (sin tramas), bridge en `us915_0` (ChirpStack aborta por región distinta) y AppKey equivocada (`Invalid MIC`). Banco restaurado y autocorrector 7/7. El mensaje «Join rechazado» del nodo es genérico: sale igual en los tres. Datos del enlace simulados. Ficha: [[entidades/laboratorio-l10-lora]]. Pendiente: Parte IV y retos.
+

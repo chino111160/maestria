@@ -67,7 +67,22 @@ El botón bajo la pantalla es el **RESET (EN)**, no el PRG/GPIO0: en la prueba r
 
 **Honestidad de los datos.** Todo esto es **simulado**: el RSSI de −18 dBm y el SNR de 9,8 dB del evento los fabrica el banco, no una radio. No sirven como medida de campo; en un informe hay que decir que vienen del banco virtual. Las medidas reales (Parte 0 y Reto 2 con la Heltec V3 y la pasarela del laboratorio) siguen pendientes.
 
+### Banco virtual, Parte II: unión OTAA y fallos provocados (2026-11-11)
+Todo en el banco simulado (la pasarela virtual HT-M7603 de 8 canales); los números de RSSI/SNR/tiempo en el aire los genera el banco.
+
+**Pasos 5 y 6: la unión sana.** En la web de la pasarela (`/lora` del portal) y en ChirpStack se ve siempre la misma secuencia: JoinRequest de 23 B en un canal de 125 kHz de 8 a 15, SF10, 370,7 ms en el aire; el **JoinAccept sale 5 s después** (RX1, 33 B, SF10/500 kHz, 113,2 ms); y el primer ascendente (22 B, FCnt 0) llega ~1 s después, con su bajada (13 B, 72,2 ms). Al reiniciar el nodo repite la unión y **la DevAddr cambia cada vez** (00595C74 → 003D59DA → 016BA25C → 01875D8C → 00F1CE00 → 0070570D en esta sesión). Se vieron también JoinRequest en el canal 65 (SF8/500 kHz, 28,3 ms), que es el canal de 500 kHz que ChirpStack deja activo en esta sub-banda.
+
+**Paso 7: tres fallos provocados**, cada uno con su síntoma distinto:
+
+| Fallo | Qué se ve en la pasarela | Qué se ve en ChirpStack | Nodo | Recuperación |
+|---|---|---|---|---|
+| Pasarela en **FSB 1** (canales 0–7 y 64), nodo en sub-banda 2 | **Nada**: ninguna trama nueva (la pasarela no oye los canales 8–15) | Nada | «Join rechazado; reintento en 30 s» | Volver a FSB 2: unido a los ~45 s |
+| Bridge con `REGION=us915_0` | JoinRequest «reenviada al servidor», **sin JoinAccept** | Recibe y **aborta**: «region config ID does not match with device-profile» | Igual | `REGION=us915_1`: unido a los ~15 s |
+| **AppKey equivocada** (clave aleatoria distinta) | JoinRequest reenviada, sin JoinAccept | Recibe y responde **`Invalid MIC`** | Igual | Subir de nuevo el programa correcto: unido a los ~15 s |
+
+Lecciones: (1) el mensaje del nodo «Join rechazado» es genérico de la biblioteca: sale tanto si el servidor rechaza como si nadie contesta, así que **hay que mirar la pasarela y el servidor para saber dónde se cortó el camino**; (2) la pasarela sola ya distingue «no oye» (FSB mal) de «oye pero no hay respuesta» (servidor); (3) el MIC inválido es la forma de ChirpStack de decir «la clave no coincide», sin revelar cuál es la buena. Con el plan de frecuencias del nodo sin fijar (sin `setFrequencyPlan(TTN_US)`) solo ≈1 de cada 8 JoinRequest caería en los canales 8–15 (afirmación de la guía, sin medir aquí). Tras restaurar, «Comprobar mi solución» volvió a dar 7/7.
+
 ## Pendiente
 Hacer las medidas de la Parte 0 (100–600 m, SF 7/9/12, con y sin obstáculo), el mapa de cobertura y el presupuesto de enlace; confirmar el modelo de las placas y quién las configuró; firmware P2P para la Parte 0 (la biblioteca de Heltec o RadioLib lo permiten, sin comprobar); decidir si la Parte 0 se hace con estos nodos; el informe. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).
 
-**Banco virtual (2026-11-11):** quedan la Parte II (inyección de fallos: clave errónea, FSB1), la Parte IV (barrido de SF/DR con el ESP32 del tablero 2 como receptor), los retos 1 y 2, la serie WiFi superpuesta y el indicador de `ts_nodo` en el tablero de L9, ingerir los dos PDF nuevos, y verificar las sensibilidades del SX1262 (SF7 ≈ −124, SF12 ≈ −137 dBm, escritas de memoria).
+**Banco virtual (2026-11-11):** (Parte II hecha) queda la Parte IV (barrido de SF/DR con el ESP32 del tablero 2 como receptor), los retos 1 y 2, la serie WiFi superpuesta y el indicador de `ts_nodo` en el tablero de L9, ingerir los dos PDF nuevos, y verificar las sensibilidades del SX1262 (SF7 ≈ −124, SF12 ≈ −137 dBm, escritas de memoria).
