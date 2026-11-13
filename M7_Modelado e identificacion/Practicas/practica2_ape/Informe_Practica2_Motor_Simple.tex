@@ -1,0 +1,280 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\decimalpoint
+
+\title{Práctica 2: Motor DC, Zona Muerta, Espectro y Modelos AR/ARMA}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En esta práctica se estudia el motor de corriente continua del entrenador de planta (EPC) con la tarjeta myDAQ. Primero se mide cuánta velocidad da el motor para cada voltaje y se descubre que hasta unos 0.5~V no se mueve (zona muerta) y que entre 0.6~V y 3.25~V la velocidad crece en línea recta, a 54.3~rad/s por cada voltio. Después se le aplica un salto de voltaje de 1~V a 3~V y se ajustan a su velocidad dos modelos matemáticos que solo miran el pasado de la propia señal: AR y ARMA. El ARMA acierta un poco más (85.4~\% contra 84.7~\%) y, sobre todo, es el único que deja un error sin patrón. Al frenar el motor con la mano, el modelo cambia, y se explica por qué un modelo fijo no sirve para seguir ese cambio. Por último se revisa que la constante de tiempo que sale de los modelos (0.26~s) no es la del motor (cerca de 0.03~s), y se deja claro qué falta calibrar.
+\end{abstract}
+
+\begin{IEEEkeywords}
+motor DC, zona muerta, periodograma, Yule-Walker, AR, ARMA.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Un modelo matemático se construye a partir de datos medidos. En esta práctica los datos salen de un motor real, y por eso traen ruido y comportamientos que ningún libro anticipa: el motor no arranca con voltajes muy bajos y la señal que lo describe nunca es perfecta. La práctica tiene tres partes: (i) conocer el motor midiendo su respuesta en régimen estable, (ii) mirar su señal de velocidad con el periodograma y (iii) ajustar modelos AR y ARMA. La Tabla~\ref{tab:glosario} explica con palabras sencillas los términos que se usan.
+
+\begin{table}[htbp]
+\caption{Términos usados en el informe}
+\centering
+\small
+\begin{tabular}{p{0.27\linewidth}p{0.63\linewidth}}
+\hline
+\textbf{Término} & \textbf{Qué significa} \\
+\hline
+Zona muerta & Voltajes bajos con los que el motor no se mueve. \\
+Región lineal & Voltajes en los que, al subir el voltaje, la velocidad sube en línea recta. \\
+Encoder & Disco que da 36 pulsos por vuelta; contando pulsos se conoce la velocidad. \\
+Periodograma & Gráfica que muestra qué tan rápido cambia una señal (sus frecuencias). \\
+Modelo AR & La velocidad de ahora se calcula con las velocidades de unos instantes antes. \\
+Modelo ARMA & Igual que el AR, pero también usa los errores de las predicciones anteriores. \\
+FIT & Porcentaje de acierto del modelo: 100~\% es perfecto, 0~\% es igual que adivinar el promedio. \\
+AIC & Nota para elegir el orden del modelo: premia el acierto y castiga la complejidad. \\
+Polo y $\tau$ & Un polo cercano a 1 indica una señal lenta; $\tau$ es el tiempo que tarda en llegar a las dos terceras partes de un cambio. \\
+Residuo y Q & Residuo es lo que el modelo no logra explicar; Q es una nota que dice si ese residuo es solo ruido (Q baja) o todavía tiene un patrón (Q alta). \\
+\hline
+\end{tabular}
+\label{tab:glosario}
+\end{table}
+
+\section{Montaje y medición de la velocidad}
+El motor se conecta a la salida analógica \texttt{ao0} de la myDAQ (0--5~V; el EPC la amplifica a 0--12~V) y la señal del encoder entra por \texttt{ai1}. Los datos se tomaron el 25 de septiembre de 2026 en el laboratorio, con MATLAB y la myDAQ, a 10\,000 muestras por segundo.
+
+Como el encoder da 36 pulsos por vuelta, la velocidad se obtiene contando pulsos en una ventana de tiempo corta:
+\begin{equation}
+\omega=\frac{N}{T_v}\cdot\frac{2\pi}{36}\ \ [\text{rad/s}]
+\label{eq:vel}
+\end{equation}
+donde $N$ es el número de pulsos contados y $T_v=0.02$~s es la ventana. Un pulso de diferencia cambia la velocidad en 8.7~rad/s, así que la velocidad calculada ``tiembla'' unos 4 a 9~rad/s aunque el motor gire parejo. Ese temblor es el ruido de conteo.
+
+Los pulsos son pequeños (unos 0.09~V, Fig.~\ref{fig:escalon}) y la línea base de la señal se mueve más que eso en registros largos. Por eso el umbral para contar se calcula dentro de cada ventana y no sobre todo el registro. A 3~V la señal tiene unos 2100 pulsos por segundo, es decir, unas 4.8 muestras por pulso. Es justo, pero el conteo coincide con la frecuencia que da la transformada de Fourier de la señal cruda (2126~Hz) con 2.5~\% de diferencia.
+
+\textbf{Reserva importante.} El factor de rad/s no se calibró con cronómetro. Además, a 3~V el barrido estático dio 138~rad/s y el salto de la Sección~\ref{sec:escalon} dio 362~rad/s: el mismo voltaje, con 2.6 veces de diferencia. Por eso los valores absolutos de velocidad deben tomarse con cuidado. Las comparaciones entre casos (con y sin freno, AR y ARMA) sí son válidas, porque se midieron igual.
+
+\section{Curva estática: voltaje contra velocidad}
+Se subió el voltaje de 0 a 5~V en pasos de 0.25~V. En cada paso se esperó 1.5~s a que el motor se asentara y se midió la velocidad durante 1~s. La Fig.~\ref{fig:estatica} muestra el resultado y la Tabla~\ref{tab:estatica} resume lo encontrado.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p2_fig1_estatica.png}
+\caption{Velocidad del motor para cada voltaje. Gris: zona muerta. Verde: región lineal usada para la recta.}
+\label{fig:estatica}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Resultados de la curva estática}
+\centering
+\small
+\begin{tabular}{p{0.52\linewidth}p{0.38\linewidth}}
+\hline
+\textbf{Resultado} & \textbf{Valor} \\
+\hline
+Zona muerta & hasta unos 0.5~V \\
+Región lineal & 0.6~V a 3.25~V \\
+Pendiente de la recta & 54.28~rad/s por V \\
+Voltaje de arranque (de la recta) & 0.44~V \\
+Velocidad máxima medida & 150.3~rad/s (a 3.25~V) \\
+\hline
+\end{tabular}
+\label{tab:estatica}
+\end{table}
+
+A 0 V y 0.25 V el motor no gira (el único pulso que se ve es ruido). A 0.5~V apenas empieza (4.2~rad/s) y desde 0.6~V la curva sube en línea recta. La recta se ajustó solo entre 0.6~V y 3.25~V porque, después de 3.25~V, la velocidad medida baja (hasta 126.2~rad/s a 5~V). Eso no es lo que se espera de un motor, cuya velocidad debería seguir subiendo con el voltaje. Si se incluyera ese tramo, la recta daría un voltaje de arranque negativo ($-0.81$~V), sin sentido físico. La causa de la caída no se pudo confirmar: puede ser calentamiento del motor o límite del amplificador del EPC, pero también un error del conteo (Sección~\ref{sec:conclusiones}).
+
+\section{Respuesta al salto y periodograma}\label{sec:escalon}
+Para el resto de la práctica se aplicó un salto de 1~V a 3~V, ambos dentro de la región lineal, y se registró 5~s. La Fig.~\ref{fig:escalon} muestra la señal cruda del encoder (arriba) y la velocidad calculada con ventanas de 20~ms (abajo). Antes del salto la velocidad es de unos 98~rad/s y después se queda en unos 362~rad/s, con un temblor de $\pm$ un pulso. El motor llega a las dos terceras partes del cambio en unos 0.03~s, menos de dos ventanas.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p2_fig2_escalon.png}
+\caption{Salto de 1~V a 3~V. Arriba: 6~ms de la señal cruda (cada punto es una muestra). Abajo: velocidad calculada.}
+\label{fig:escalon}
+\end{figure}
+
+El periodograma (Fig.~\ref{fig:periodograma}) se calculó sobre la velocidad sin tendencia (se le resta la recta que mejor la sigue). El 90~\% de la energía está por debajo de 1.4~Hz y el 99~\% por debajo de 12~Hz: es la energía del salto, que es lento comparado con el muestreo. A partir de unos 7~Hz queda un ``piso'' plano, que es el ruido del conteo. Se ven también dos picos pequeños cerca de 3~Hz y 5~Hz; con un registro de solo 5~s (resolución de 0.2~Hz) no se pueden explicar con seguridad.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p2_fig3_periodograma.png}
+\caption{Periodograma de la velocidad del salto (sin tendencia).}
+\label{fig:periodograma}
+\end{figure}
+
+\section{Modelos AR y ARMA}
+\subsection{Qué se ajusta}
+Un modelo AR de orden $n$ calcula cada velocidad con las $n$ anteriores:
+\begin{equation}
+y_k=a_1y_{k-1}+a_2y_{k-2}+\dots+a_ny_{k-n}+e_k
+\label{eq:ar}
+\end{equation}
+donde $e_k$ es un error sin patrón (ruido blanco). El modelo ARMA añade a eso los $m$ errores anteriores:
+\begin{equation}
+y_k=a_1y_{k-1}+\dots+a_ny_{k-n}+e_k+c_1e_{k-1}+\dots+c_me_{k-m}
+\label{eq:arma}
+\end{equation}
+Los $a_i$ del AR se calculan con las ecuaciones de Yule-Walker, que usan solo la autocorrelación de la señal y se resuelven como un sistema lineal \cite{box,ljung}. El ARMA completo se ajusta con \texttt{armax}.
+
+\subsection{Elección del orden}
+Se probaron órdenes AR de 1 a 10 y se escogió el que tiene el menor AIC. La Fig.~\ref{fig:aic} muestra que el mínimo está en $n=8$, pero el orden 7 empata casi exactamente (4.7503 contra 4.7498) y de 5 en adelante las diferencias son pequeñas. Se usó $n=8$ por ser el mínimo y, para el ARMA, $n=8$ con $m=2$ términos de error. Un modelo mucho más simple, AR(1), llega a 83.6~\% de acierto, solo 1.1 puntos menos: casi todo el acierto viene del propio salto, que domina la variación de la señal.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p2_fig4_aic.png}
+\caption{AIC según el orden del modelo AR.}
+\label{fig:aic}
+\end{figure}
+
+\subsection{Comparación}
+El acierto se mide con el FIT:
+\begin{equation}
+\mathrm{FIT}=100\left(1-\frac{\text{error del modelo}}{\text{variación de los datos}}\right)
+\label{eq:fit}
+\end{equation}
+a un paso (el modelo ve el dato real anterior antes de cada predicción) y a 10 pasos (predice 0.2~s hacia adelante sin ver los datos reales intermedios). La Fig.~\ref{fig:pred} compara las predicciones y la Tabla~\ref{tab:modelos} resume los resultados.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p2_fig5_prediccion.png}
+\caption{Velocidad sin tendencia y predicción a un paso de los dos modelos.}
+\label{fig:pred}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Comparación de modelos (registro sin freno)}
+\centering
+\small
+\begin{tabular}{lccccc}
+\hline
+\textbf{Modelo} & \textbf{FIT} & \textbf{FIT} & \textbf{Q} & \textbf{Límite} & \textbf{¿Pasa?}\\
+ & \textbf{1 paso} & \textbf{10 pasos} & & & \\
+\hline
+AR(8) & 84.7~\% & 48.8~\% & 31.2 & 21.0 & No \\
+ARMA(8,2) & 85.4~\% & 52.1~\% & 14.0 & 18.3 & Sí \\
+\hline
+\end{tabular}
+\label{tab:modelos}
+\end{table}
+
+La diferencia de FIT es pequeña (0.7 puntos a un paso y 3.3 a diez pasos). La diferencia importante está en el residuo (Fig.~\ref{fig:resid}). Con 250 datos, la banda del 95~\% es $\pm0.124$. En los dos modelos hay 2 de 20 barras fuera de la banda, pero la nota Q del AR (31.2) pasa el límite de 21.0 y la del ARMA (14.0) queda por debajo de 18.3. El límite es el valor del 95~\% de la distribución $\chi^2$ con 20 grados de libertad menos los parámetros estimados (8 y 10). En palabras: el error del AR todavía tiene algo de patrón y el del ARMA no.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p2_fig6_residuos.png}
+\caption{Autocorrelación del residuo. Las líneas rojas son la banda del 95~\%.}
+\label{fig:resid}
+\end{figure}
+
+\subsection{Polos y constante de tiempo}
+Cada polo $p$ de un modelo discreto con $T_s=0.02$~s da una constante de tiempo
+\begin{equation}
+\tau=-\frac{T_s}{\ln|p|}
+\label{eq:tau}
+\end{equation}
+El polo más lento del AR(8) es $0.9248$ ($\tau=0.26$~s). En el ARMA(8,2) el par más lento es $0.9377\pm0.0704\mathrm{i}$ ($|p|=0.940$, $\tau=0.33$~s) y aparece además un polo real negativo en $-0.947$ que no tiene pareja en el AR: es un modo que cambia de signo en cada paso, probablemente por el redondeo del conteo de pulsos.
+
+\textbf{Estos valores no coinciden con la respuesta real.} En la Fig.~\ref{fig:escalon} el motor llega a las dos terceras partes del salto en unos 0.03~s, mucho menos que 0.26~s. La razón es que estos modelos no reciben la entrada: solo ven la velocidad. No pueden separar lo que hace el motor de lo que hace el salto de voltaje, y describen en conjunto el aspecto estadístico del registro (el salto, la tendencia que se quitó y el ruido de conteo). Por eso las $\tau$ de los polos sirven para comparar registros entre sí (como en el Reto), pero no son la constante de tiempo del motor. Para obtenerla se necesita un modelo con entrada, que es el tema de la Práctica~3. Además, la ventana de 20~ms es demasiado grande para ver bien un cambio que dura 30~ms.
+
+\section{Reto: efecto del freno}
+Se repitió el salto y se frenó el eje con la mano. La Fig.~\ref{fig:reto} muestra los dos registros. En el registro con freno la velocidad baja a partir de $t\approx3.1$~s, de unos 350 a unos 170~rad/s, y no se recupera antes de que termine el registro. Es decir, el freno quedó aplicado hasta el final y no fue el toque breve de 1 a 2~s que pedía el Reto. Además, en este registro el motor casi no giraba a 1~V (cero antes del salto, contra 98~rad/s en el otro): 1~V está demasiado cerca de la zona muerta y conviene un voltaje inicial más alto.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p2_fig7_reto.png}
+\caption{Arriba: velocidad con y sin freno. Abajo: polos del AR(8) en el plano $z$.}
+\label{fig:reto}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Modelos ajustados a cada registro}
+\centering
+\small
+\begin{tabular}{lcc}
+\hline
+ & \textbf{Sin freno} & \textbf{Con freno} \\
+\hline
+FIT AR(8), 1 paso & 84.7~\% & 90.0~\% \\
+FIT ARMA(8,2), 1 paso & 85.4~\% & 90.8~\% \\
+FIT AR(8), 10 pasos & 48.8~\% & 60.1~\% \\
+FIT ARMA(8,2), 10 pasos & 52.1~\% & 71.4~\% \\
+Polo real más lento del AR & 0.9248 & 0.9629 \\
+$\tau$ de ese polo & 0.26~s & 0.53~s \\
+\hline
+\end{tabular}
+\label{tab:reto}
+\end{table}
+
+Los polos sí cambian de forma apreciable (Fig.~\ref{fig:reto} y Tabla~\ref{tab:reto}): el más lento pasa de 0.9248 a 0.9629, es decir, se acerca a 1 y la señal se vuelve más lenta. El FIT sube con el freno, pero eso no significa que el modelo sea mejor. El FIT se calcula respecto a la variación de los datos, y el registro con freno varía más (sube a 350~rad/s y cae a 170) con una caída suave y fácil de seguir.
+
+¿Puede un modelo AR/ARMA de orden fijo ajustado a todo el registro capturar una perturbación pasajera? No. Calcula un solo conjunto de números para los 5~s completos: si la perturbación es breve, queda diluida en el promedio; si es larga (como aquí), el modelo la toma como el comportamiento normal del motor. Para seguir un cambio en el tiempo se necesitan los mínimos cuadrados recursivos (Práctica~3), que corrigen los parámetros con cada dato nuevo.
+
+\section{Preguntas de análisis}
+\textbf{P1. ¿Por qué un modelo lineal no captura la zona muerta y qué punto de operación se usó?} La zona muerta es una no linealidad estática: por debajo de unos 0.5~V no hay movimiento, y una ecuación lineal como (\ref{eq:ar}) solo describe pequeñas variaciones alrededor de un punto de trabajo, no un umbral. Para evitarlo, el salto se hizo de 1~V a 3~V, dentro de la región lineal, sin cruzar la zona muerta. Los resultados del registro con freno muestran que 1~V es riesgoso, porque ahí el arranque del motor es poco confiable.
+
+\textbf{P2. ¿Por qué el ARMA puede ajustar mejor?} Una señal AR más ruido de medición se comporta como un ARMA. El ruido de conteo de este encoder (un pulso de más o de menos por ventana, Ec.~\ref{eq:vel}) no es completamente blanco, y los términos de error del ARMA lo absorben. El AR solo puede imitarlo añadiendo más retardos. En los datos: el ARMA mejora el FIT entre 0.7 y 3.3 puntos, y es el único que deja un residuo sin patrón (Q de 14.0 contra 31.2).
+
+\textbf{P3. ¿Por qué \texttt{armax} no usa Yule-Walker?} Las ecuaciones de Yule-Walker son lineales en los coeficientes AR y se resuelven con un sistema de ecuaciones. En el ARMA aparecen los errores anteriores $e_{k-1},e_{k-2},\dots$ de la Ec.~(\ref{eq:arma}), que no se miden: dependen de los propios parámetros. Eso hace que el problema deje de ser lineal. Por eso \texttt{armax} busca los parámetros de forma iterativa, minimizando el error de predicción a partir de un punto de arranque, y puede quedar en un mínimo local.
+
+\section{Avance del proyecto}
+El calendario pide preprocesar los datos propios y proponer un modelo estocástico preliminar, coherente con el conjunto de datos de la Práctica~1. Se usaron los últimos 30~s de la fase de enfriamiento de la planta térmica (Fig.~\ref{fig:avance}). La Tabla~\ref{tab:avance} resume cada decisión.
+
+\begin{table}[htbp]
+\caption{Preprocesamiento y modelo preliminar}
+\centering
+\small
+\begin{tabular}{p{0.30\linewidth}p{0.60\linewidth}}
+\hline
+\textbf{Etapa} & \textbf{Decisión} \\
+\hline
+Datos & \texttt{epc\_p1\_sinVent.mat}, temperatura, últimos 30~s (3000 datos a 100~Hz). \\
+Valores atípicos & 9 de 3000 detectados (mediana móvil de 1~s) y reemplazados por interpolación. \\
+Muestreo & Sin reducir: $T_s=0.01$~s. \\
+Tendencia & Se resta una curva de segundo grado: la temperatura baja 1.36~$^\circ$C en 30~s y una recta deja un resto sistemático. \\
+Separación & 70~\% estimación (2100 datos) y 30~\% validación (900 datos), en orden de tiempo. \\
+Orden (AIC) & AR(1) y ARMA(1,1). \\
+Validación & FIT a un paso: $-0.0$~\% (AR) y 0.3~\% (ARMA). \\
+Residuo & ARMA: 1 de 20 barras fuera de la banda ($\pm0.065$): sin patrón. \\
+\hline
+\end{tabular}
+\label{tab:avance}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p2_fig8_avance.png}
+\caption{Arriba: datos y tendencia. Abajo: validación del modelo.}
+\label{fig:avance}
+\end{figure}
+
+El FIT cercano a 0~\% no es un fallo: es el resultado esperado. Después de quitar la tendencia, la desviación baja de 0.40~$^\circ$C a 0.045~$^\circ$C y lo que queda es ruido casi blanco del sensor, que no se puede predecir con su propio pasado. Los residuos sin patrón lo confirman. Para el proyecto final hacen falta datos con entrada y salida reales (el motor con una señal PRBS dentro de la región lineal), que es el objetivo de la Práctica~3.
+
+\section{Conclusiones y limitaciones}\label{sec:conclusiones}
+\begin{enumerate}
+\item El motor tiene una zona muerta hasta unos 0.5~V y una región lineal entre 0.6~V y 3.25~V, con 54.28~rad/s por voltio (Fig.~\ref{fig:estatica}).
+\item Los modelos AR(8) y ARMA(8,2) aciertan 84.7~\% y 85.4~\% a un paso. El ARMA es mejor sobre todo porque su residuo pasa la prueba de blancura (Q = 14.0 contra 18.3), mientras que el del AR no (31.2 contra 21.0).
+\item La $\tau$ de los polos (0.26~s) no es la del motor (cerca de 0.03~s): un modelo sin entrada no puede separarlas. Sirve para comparar registros, no para describir la planta.
+\item Con el freno el polo más lento pasó de 0.9248 a 0.9629. Un modelo de orden fijo no distingue una perturbación pasajera de un cambio de régimen, y eso lleva a los mínimos cuadrados recursivos.
+\item Con la planta térmica, el modelo preliminar es AR(1) y ARMA(1,1) con FIT cercano a 0~\%, porque el resto es ruido: el proyecto necesita datos con entrada.
+\item \textbf{Limitación principal.} La velocidad en rad/s no está calibrada con cronómetro y los dos experimentos no concuerdan (138 y 362~rad/s a 3~V). El barrido estático contó los pulsos con un solo umbral sobre todo el segundo, y con pulsos de 0.09~V una pequeña deriva de la línea base pudo hacer que se perdieran. Eso podría explicar también la caída por encima de 3.25~V. Debe repetirse contando por ventanas cortas y calibrando con cronómetro.
+\end{enumerate}
+
+\begin{thebibliography}{1}
+\bibitem{manual} L.~I. Minchala, \emph{Manual de Laboratorios de Modelado e Identificación de Sistemas (APE)}, Universidad de Cuenca, 2026.
+\bibitem{box} G.~E.~P. Box, G.~M. Jenkins, G.~C. Reinsel y G.~M. Ljung, \emph{Time Series Analysis: Forecasting and Control}, 5.ª ed., Wiley, 2015.
+\bibitem{ljung} L.~Ljung, \emph{System Identification: Theory for the User}, 2.ª ed., Prentice Hall, 1999.
+\end{thebibliography}
+
+\end{document}
