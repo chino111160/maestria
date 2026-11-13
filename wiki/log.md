@@ -1419,3 +1419,7 @@ Tras una captura de ENOVA («Práctica 1: Adquisición y caracterización de ser
 ## [2026-11-13] query | Práctica 1 APE: informe aún menos técnico
 
 El usuario pidió una versión más sencilla (nivel principiante). Se reescribió `Informe_Practica1_Temperatura_Simple.tex`: título «Medir y Conocer una Señal de Temperatura Real», glosario con palabras cotidianas (ruido sin patrón, memoria de la señal, gráfica de frecuencias), sin la fórmula de la autocorrelación ni la banda del 95 %, y con explicaciones en palabras de la tendencia, el ruido y la constante de tiempo; se conservaron todas las cifras, tablas y los cinco criterios de la rúbrica (4 págs.). Se reemplazó el PDF de `Practica1_entrega/`; el ZIP no cambia.
+
+## [2026-11-13] query | Práctica 2 APE: informe aún menos técnico
+
+El usuario pidió el PDF de la Práctica 2 en lenguaje simple, como el de la Práctica 1. Se reescribió `Informe_Practica2_Motor_Simple.tex`: glosario con palabras cotidianas, sin chi-cuadrado, FFT ni la fórmula del FIT; AIC, polos, nota Q y Yule-Walker explicados en palabras; se conservaron todas las cifras, tablas, figuras, las respuestas P1–P3 y los cinco criterios de la rúbrica (5 págs.). Se reemplazó el PDF de `Practica2_entrega/`; el ZIP no cambia.
