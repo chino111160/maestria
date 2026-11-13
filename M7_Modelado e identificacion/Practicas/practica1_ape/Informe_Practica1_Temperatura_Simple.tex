@@ -5,7 +5,7 @@
 \usepackage[utf8]{inputenc}
 \decimalpoint
 
-\title{Práctica 1: Adquisición y Caracterización de una Serie de Temperatura Real}
+\title{Práctica 1: Medir y Conocer una Señal de Temperatura Real}
 
 \author{
 \IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
@@ -18,15 +18,15 @@ Email: efrain.alvarado@ucuenca.edu.ec}
 \maketitle
 
 \begin{abstract}
-Antes de construir un modelo hay que conseguir buenos datos y conocer su ruido. En esta práctica se midió, con la tarjeta myDAQ, la temperatura de la planta térmica del entrenador de planta (EPC): primero se calentó 60~s con un LED y luego se dejó enfriar 120~s. Con los últimos 30~s del enfriamiento se calcularon la media (31.67~$^\circ$C), la varianza, la autocorrelación y el periodograma, y se compararon con los de una serie de ejemplo (el flujo de una válvula). El ruido del sensor resultó muy pequeño (0.046~$^\circ$C) y casi blanco, mientras que la serie de la válvula es lenta y con memoria. Al encender un ventilador, el enfriamiento se hizo entre 4 y 7 veces más rápido (constante de tiempo de unos 31~s contra 180 a 230~s). Por último se propone el conjunto de datos del proyecto final.
+Antes de construir un modelo hay que conseguir buenos datos y saber cuánto ``ruido'' traen. En esta práctica se midió la temperatura de una plancha calentada por un LED (la planta térmica del entrenador EPC): se calentó 60 segundos y se dejó enfriar 120 segundos. Con los últimos 30 segundos del enfriamiento se calcularon el promedio (31.67~$^\circ$C), cuánto varía la señal y si tiene memoria, y se compararon con una señal de ejemplo (el flujo de una válvula). El ruido del sensor resultó pequeñísimo (0.046~$^\circ$C) y sin patrón, mientras que la señal de la válvula es lenta y se parece mucho a sí misma de un instante a otro. Al encender un ventilador, la planta se enfrió entre 4 y 7 veces más rápido. Al final se propone qué datos usar en el proyecto final.
 \end{abstract}
 
 \begin{IEEEkeywords}
-adquisición de datos, serie temporal, autocorrelación, periodograma, ruido de medición.
+medición, temperatura, ruido, autocorrelación, periodograma.
 \end{IEEEkeywords}
 
 \section{Introducción}
-Hasta ahora las series que se estudiaron en el curso eran limpias y venían dadas. En un proyecto real, el primer paso es medirlas: decidir qué medir, con qué instrumento y con qué rapidez, y conocer el ruido propio del sensor antes de suponer ningún modelo. Esta práctica no ajusta todavía un modelo: describe una serie real con estadísticas y gráficas, y sirve de base al proyecto final. La Tabla~\ref{tab:glosario} explica los términos con palabras sencillas.
+Hasta ahora las señales del curso venían ya listas y limpias. En un trabajo real hay que medirlas, y toda medición trae un pequeño ``temblor'' aleatorio que se llama \emph{ruido}. Antes de buscar una fórmula que describa un sistema conviene conocer ese ruido: qué tan grande es y si tiene algún patrón. Esta práctica hace justamente eso con una señal de temperatura. La Tabla~\ref{tab:glosario} explica con palabras sencillas los términos que aparecen.
 
 \begin{table}[htbp]
 \caption{Términos usados en el informe}
@@ -36,80 +36,76 @@ Hasta ahora las series que se estudiaron en el curso eran limpias y venían dada
 \hline
 \textbf{Término} & \textbf{Qué significa} \\
 \hline
-Media y varianza & La media es el valor promedio; la varianza mide cuánto se aleja la señal de ese promedio. \\
-Tendencia & Una subida o bajada lenta de fondo. Quitarla (``detrend'') deja solo las variaciones rápidas. \\
-Ruido blanco & Ruido sin memoria: un dato no dice nada del siguiente. \\
-Autocorrelación (ACF) & Qué tanto se parece la señal a sí misma desplazada unos pasos. En ruido blanco es casi cero. \\
-Banda del 95~\% & Margen dibujado en la ACF: si el ruido es blanco, casi todas las barras caen dentro. \\
-Periodograma & Gráfica de cómo se reparte la energía de la señal entre frecuencias lentas y rápidas. En ruido blanco es plano. \\
-Constante de tiempo $\tau$ & Tiempo que tarda un sistema en recorrer unas dos terceras partes de un cambio. \\
+Media & El promedio de todos los datos. \\
+Varianza & Qué tanto se aleja la señal de su promedio. Cuanto más pequeña, más pareja es la señal. \\
+Tendencia & La subida o bajada lenta de fondo (por ejemplo, una temperatura que va bajando). \\
+Ruido sin patrón & Temblor aleatorio en el que un dato no dice nada del siguiente (ruido blanco). \\
+Autocorrelación & ``Memoria'' de la señal: mide qué tanto se parece a sí misma unos instantes después. Con ruido sin patrón es casi cero. \\
+Gráfica de frecuencias (periodograma) & Muestra si la señal cambia despacio o rápido. Con ruido sin patrón queda plana. \\
+Constante de tiempo $\tau$ & Qué tan lento es un sistema: es el tiempo que tarda en recorrer unas dos terceras partes de un cambio. \\
 \hline
 \end{tabular}
 \label{tab:glosario}
 \end{table}
 
-\section{Montaje y adquisición}
-La planta térmica del EPC tiene un LED de alta luminosidad que calienta y un sensor cuya salida de voltaje da la temperatura:
+\section{Qué se hizo}
+La planta térmica tiene un LED que calienta y un sensor que entrega un voltaje proporcional a la temperatura:
 \begin{equation}
-T\,[^\circ\mathrm{C}]=V\,[\mathrm{V}]\times 100
+\text{temperatura}\,[^\circ\mathrm{C}]=\text{voltaje}\,[\mathrm{V}]\times 100
 \label{eq:temp}
 \end{equation}
-La Tabla~\ref{tab:conexiones} muestra las conexiones con la myDAQ. Los datos se tomaron el 25 de septiembre de 2026 con MATLAB R2026a y se muestrearon a 100 datos por segundo.
+Con una tarjeta de adquisición (NI myDAQ) conectada a MATLAB se leyó ese voltaje 100 veces por segundo y se encendió o apagó el LED y el ventilador. La Tabla~\ref{tab:conexiones} resume las conexiones. Los datos se tomaron el 25 de septiembre de 2026.
 
 \begin{table}[htbp]
-\caption{Conexiones entre el EPC y la myDAQ}
+\caption{Qué se conectó}
 \centering
 \small
-\begin{tabular}{lll}
+\begin{tabular}{ll}
 \hline
-\textbf{EPC} & \textbf{myDAQ} & \textbf{Función} \\
+\textbf{Parte del EPC} & \textbf{Entrada o salida de la myDAQ} \\
 \hline
-TEMP OUT & ai0 (AI0+, AI0$-$) & voltaje del sensor \\
-TEMP IN & port0/line0 & LED (lógica inversa) \\
-VENTILAD IN & port0/line1 & ventilador (Reto) \\
-GND & AGND / DGND & referencia común \\
+Sensor de temperatura & entrada ai0 (lectura) \\
+LED que calienta & salida digital port0/line0 \\
+Ventilador (Reto) & salida digital port0/line1 \\
+Tierra común & AGND / DGND \\
 \hline
 \end{tabular}
 \label{tab:conexiones}
 \end{table}
 
-La secuencia fue: LED encendido 60~s y luego apagado 120~s (enfriamiento natural). Para el Reto se repitió con el ventilador encendido en los últimos 60~s. Un detalle importante del montaje: el retorno del sensor debe ir al terminal AI0$-$ y no a una tierra cualquiera. En un primer intento sin esa conexión, la lectura mostraba un desfase de decenas de grados y un pico de interferencia en 40~Hz, que es la red eléctrica de 60~Hz vista desde un muestreo de 100~Hz. Ese primer registro no se conservó, y los datos de este informe son los de después de corregir el cableado.
+La secuencia fue: LED encendido 60~s y luego apagado 120~s para que la planta se enfriara sola. Para el Reto se repitió con el ventilador encendido en los últimos 60~s.
 
-\section{Respuesta de la planta}
-La Fig.~\ref{fig:respuesta} muestra el registro sin ventilador. La temperatura empezó en 22.4~$^\circ$C, subió casi en línea recta hasta 37.7~$^\circ$C a los 60~s y siguió subiendo unos 5~s después de apagar el LED hasta un máximo de 38.25~$^\circ$C (el propio LED y la planta seguían calientes). Luego bajó hasta 34.2~$^\circ$C a los 120~s y 31.1~$^\circ$C a los 180~s. La temperatura máxima (38.3~$^\circ$C, y 42.7~$^\circ$C en el registro con ventilador) quedó muy por debajo del límite de 80~$^\circ$C del manual.
+\textbf{Un detalle del cableado.} El cable de retorno del sensor debe ir a un terminal específico de la entrada (llamado AI0$-$), no a una tierra cualquiera. En el primer intento no estaba así y la lectura salía desfasada decenas de grados, con una interferencia de la red eléctrica. Ese primer registro no se guardó; los datos de este informe son los tomados después de corregirlo.
+
+\section{Cómo respondió la planta}
+La Fig.~\ref{fig:respuesta} muestra el registro sin ventilador. La temperatura empezó en 22.4~$^\circ$C y subió casi en línea recta hasta 37.7~$^\circ$C en los 60~s. Siguió subiendo unos 5~s más después de apagar el LED, hasta 38.25~$^\circ$C, porque el LED y la plancha seguían calientes. Después fue bajando: 34.2~$^\circ$C a los 120~s y 31.1~$^\circ$C a los 180~s. La temperatura máxima (38.3~$^\circ$C, y 42.7~$^\circ$C con ventilador) quedó muy por debajo del límite de seguridad del manual (80~$^\circ$C).
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{figs/p1_fig2_respuesta.png}
-\caption{Temperatura de la planta sin ventilador. La línea punteada gris marca el tramo de 30~s analizado.}
+\caption{Temperatura de la planta sin ventilador. La línea gris punteada marca los 30~s que se estudian con detalle.}
 \label{fig:respuesta}
 \end{figure}
 
-\section{Análisis estadístico}
-\subsection{Qué se calculó}
-Para una serie de $N$ datos $y_k$ se calcularon la media $\bar y$, la varianza $s^2$ y la autocorrelación a $m$ pasos:
-\begin{equation}
-\rho(m)=\frac{\sum_{k}(y_k-\bar y)(y_{k+m}-\bar y)}{\sum_{k}(y_k-\bar y)^2}
-\label{eq:acf}
-\end{equation}
-La banda del 95~\% de la autocorrelación es $\pm1.96/\sqrt N$.
-Se hizo con dos series: la Parte~A es el flujo de una válvula (501 datos, uno por segundo; es la columna 3 del archivo \texttt{valveProp}, porque la columna 1 es el voltaje de control, es decir, la entrada) y la Parte~B es el tramo estacionario del EPC. Como tramo estacionario se tomaron los \textbf{últimos 30~s del enfriamiento} (3000 datos), donde la planta ya cambia muy despacio. Aun así sigue bajando 1.37~$^\circ$C en esos 30~s, así que se quitó la tendencia antes de medir el ruido.
+\section{Cuánto ruido tiene la señal}
+\subsection{Qué se estudió}
+Se compararon dos señales. La \textbf{Parte A} es el flujo de una válvula (501 datos, uno por segundo; es la columna 3 del archivo \texttt{valveProp}, porque la columna 1 es el voltaje de control, es decir, la entrada). La \textbf{Parte B} son los \textbf{últimos 30 segundos} del enfriamiento de la planta (3000 datos): se eligieron porque ahí la temperatura ya cambia muy despacio y el transitorio quedó atrás. Aun así la temperatura sigue bajando 1.37~$^\circ$C en esos 30~s, así que antes de medir el ruido se le quitó esa bajada de fondo (la tendencia).
 
 \subsection{Resultados}
 \begin{table}[htbp]
-\caption{Estadísticas de las dos series}
+\caption{Resultados de las dos señales}
 \centering
 \small
 \begin{tabular}{lcc}
 \hline
- & \textbf{Válvula} & \textbf{EPC (30 s)} \\
+ & \textbf{Válvula} & \textbf{Planta (30 s)} \\
 \hline
 Número de datos & 501 & 3000 \\
-Media & 2.3438 l/min & 31.671 $^\circ$C \\
-Varianza cruda & 0.1463 & 0.1572 \\
-Varianza sin tendencia lineal & 0.1445 & 0.00248 \\
-Var. sin tendencia (2.º grado) & --- & 0.00211 \\
-Desviación (2.º grado) & --- & 0.046 $^\circ$C \\
+Media (promedio) & 2.3438 l/min & 31.671 $^\circ$C \\
+Varianza tal cual & 0.1463 & 0.1572 \\
+Varianza quitando una recta & 0.1445 & 0.00248 \\
+Varianza quitando una curva & --- & 0.00211 \\
+Ruido (desviación) & --- & 0.046 $^\circ$C \\
 \hline
 \end{tabular}
 \label{tab:estadisticas}
@@ -118,46 +114,46 @@ Desviación (2.º grado) & --- & 0.046 $^\circ$C \\
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{figs/p1_fig1_ejemplo.png}
-\caption{Parte A, flujo de la válvula: serie, autocorrelación con su banda del 95~\% y periodograma.}
+\caption{Parte A, válvula. Arriba: la señal. Centro: su autocorrelación (memoria); las líneas rojas marcan hasta dónde se consideraría ruido sin patrón. Abajo: gráfica de frecuencias.}
 \label{fig:ejemplo}
 \end{figure}
 
-\textbf{Válvula (Fig.~\ref{fig:ejemplo}).} La serie cambia despacio y casi todo el tiempo está en uno de dos niveles. Quitar la tendencia casi no cambia su varianza (0.146 a 0.144), es decir, ya era estable. Su autocorrelación baja muy lentamente y llega a cero recién a los 30~s: 34 de las 40 barras quedan fuera de la banda de $\pm0.088$. Eso es memoria larga, lo contrario del ruido blanco. El periodograma concentra la energía en las frecuencias más bajas y cae unos 20~dB después de 0.1~Hz.
+\textbf{La válvula (Fig.~\ref{fig:ejemplo}).} Su flujo cambia despacio y casi siempre está en uno de dos niveles. Quitarle la tendencia casi no cambia su varianza (de 0.146 a 0.144): ya era una señal pareja. Tiene mucha memoria: su autocorrelación baja muy despacio y recién llega a cero a los 30~s (34 de las 40 barras quedan fuera de las líneas rojas). En la gráfica de frecuencias, la energía está en las frecuencias más bajas. Es lo contrario de un ruido sin patrón.
 
-\textbf{EPC (Fig.~\ref{fig:tramo}).} Aquí la tendencia sí importa: la varianza baja de 0.157 a 0.0025, unas 60 veces menos, y la desviación del ruido es de solo 0.046~$^\circ$C, algo más de un paso del convertidor del instrumento (0.033~$^\circ$C). Quitar una recta deja una autocorrelación de unos 0.15 en los 40 pasos, muy fuera de la banda de $\pm0.036$: sobró la curvatura del enfriamiento, que no es una recta. Al quitar una curva de segundo grado, los valores bajan a 0.07 o menos (los primeros cinco, entre $-0.009$ y 0.023) y solo 10 de 40 barras salen apenas de la banda. El periodograma (Fig.~\ref{fig:periodograma}) es plano de 0 a 50~Hz (alrededor de $-46$~dB) y no tiene ningún pico, ni siquiera en 40~Hz: el ruido es casi blanco y el cableado quedó bien.
+\textbf{La planta (Fig.~\ref{fig:tramo}).} Aquí sí importó quitar la tendencia: la varianza pasó de 0.157 a 0.0025, unas 60 veces menos. Es decir, casi toda la variación que se veía era la temperatura bajando, no ruido. El ruido real del sensor es de apenas 0.046~$^\circ$C, poco más que el escalón mínimo que distingue el instrumento (0.033~$^\circ$C). Resultó un detalle interesante: si solo se quita una \emph{recta}, la memoria sigue alta (autocorrelación de unos 0.15 en todos los desfases), porque el enfriamiento real es una curva y no una recta. Si se quita una \emph{curva} (de segundo grado), la autocorrelación baja a 0.07 o menos y la señal queda casi sin patrón. La gráfica de frecuencias (Fig.~\ref{fig:periodograma}) es plana y sin picos, ni siquiera en 40~Hz: no hay interferencia de la red eléctrica y el cableado quedó bien.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{figs/p1_fig3_tramo.png}
-\caption{Parte B, últimos 30~s: datos con su tendencia (arriba) y autocorrelación después de quitar una recta (izquierda) o una curva de segundo grado (derecha).}
+\caption{Parte B, últimos 30~s. Arriba: datos y su tendencia. Abajo: autocorrelación quitando una recta (izquierda) o una curva (derecha); las líneas rojas marcan el límite del ruido sin patrón.}
 \label{fig:tramo}
 \end{figure}
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{figs/p1_fig3b_periodograma.png}
-\caption{Periodograma del tramo de 30~s sin tendencia.}
+\caption{Gráfica de frecuencias de los 30~s de la planta, sin tendencia. Es plana.}
 \label{fig:periodograma}
 \end{figure}
 
-\textbf{Comparación.} Las dos series no se pueden comparar en magnitud (son procesos distintos), pero sí en carácter: la válvula es lenta y con memoria; el ruido del sensor del EPC, una vez quitada la deriva, es rápido, pequeño y casi sin memoria. Los dos casos muestran que antes de hablar de ruido hay que quitar la tendencia.
+\textbf{Comparación.} No se pueden comparar en tamaño (son procesos distintos), pero sí en carácter: la válvula es lenta y con memoria, mientras que el ruido del sensor de la planta, una vez quitada la tendencia, es muy pequeño y casi sin memoria. En ambos casos hay que quitar primero la tendencia para hablar del ruido.
 
 \section{Reto: efecto del ventilador}
-Se repitió el experimento con el ventilador encendido en los últimos 60~s (Fig.~\ref{fig:reto}). En ese registro la planta empezó más tibia (27.9~$^\circ$C) que en el anterior (22.4~$^\circ$C) y llegó a 42.7~$^\circ$C.
+Se repitió el experimento con el ventilador encendido en los últimos 60~s (Fig.~\ref{fig:reto}). Esta vez la planta empezó más tibia (27.9~$^\circ$C) y llegó a 42.7~$^\circ$C.
 
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=\columnwidth]{figs/p1_fig4_reto.png}
-\caption{Arriba: registro con el ventilador en los últimos 60~s y ajuste exponencial. Abajo: periodogramas del tramo sin ventilador (90--120~s) y con ventilador (150--180~s).}
+\caption{Arriba: registro con ventilador y la curva de enfriamiento ajustada. Abajo: gráficas de frecuencias sin y con ventilador.}
 \label{fig:reto}
 \end{figure}
 
-La constante de tiempo se calculó ajustando a cada enfriamiento la curva
+Para medir qué tan rápido se enfría la planta se ajustó a cada enfriamiento una curva que baja suavemente hacia la temperatura ambiente:
 \begin{equation}
 T(t)=a+b\,e^{-t/\tau}
 \label{eq:tau}
 \end{equation}
-La Tabla~\ref{tab:reto} resume los resultados. Para el enfriamiento natural se usaron los 120~s del primer registro: con solo los 60~s del registro del Reto el ajuste no se pudo resolver (la $\tau$ chocaba con el límite de búsqueda de 1200~s), porque en 60~s la curva se parece demasiado a una recta. Se probaron dos variantes (temperatura final $a$ libre o fija en la ambiente de 22.4~$^\circ$C) y por eso se dan dos valores. La media y la varianza de la tabla salen de dos tramos del mismo registro con ventilador: 90--120~s (todavía sin ventilador) y 150--180~s (con ventilador).
+donde $a$ es la temperatura final y $\tau$ es la constante de tiempo: a mayor $\tau$, más lento el enfriamiento. Para el enfriamiento sin ventilador se usaron los 120~s del primer registro, porque con solo 60~s la curva se parece demasiado a una recta y el ajuste no se puede resolver. Se probaron dos maneras de ajustar (temperatura final libre o fija en la ambiente, 22.4~$^\circ$C), y por eso la Tabla~\ref{tab:reto} da dos valores. La media y la varianza salen del registro con ventilador, en dos tramos de 30~s: de 90 a 120~s (todavía sin ventilador) y de 150 a 180~s (con ventilador).
 
 \begin{table}[htbp]
 \caption{Efecto del ventilador}
@@ -169,63 +165,63 @@ La Tabla~\ref{tab:reto} resume los resultados. Para el enfriamiento natural se u
 \hline
 Tramo analizado & 90--120 s & 150--180 s \\
 Media & 39.33 $^\circ$C & 27.63 $^\circ$C \\
-Varianza cruda & 0.579 & 1.045 \\
-Var. sin tendencia (2.º grado) & 0.00207 & 0.00302 \\
-$\tau$ ($a$ libre) & 230 s & 31.4 s \\
-$\tau$ ($a$ = 22.4 $^\circ$C) & 184 s & 41.6 s \\
+Varianza tal cual & 0.579 & 1.045 \\
+Varianza quitando una curva & 0.00207 & 0.00302 \\
+$\tau$ (final libre) & 230 s & 31.4 s \\
+$\tau$ (final = 22.4 $^\circ$C) & 184 s & 41.6 s \\
 \hline
 \end{tabular}
 \label{tab:reto}
 \end{table}
 
-\textbf{¿Cambia $\tau$?} Sí, mucho: de 184--230~s a 31--42~s, es decir, el ventilador enfría entre 4.4 y 7.3 veces más rápido. El valor sin ventilador es menos seguro que el otro, porque 120~s de enfriamiento no son ni una constante de tiempo.
+\textbf{¿Cambia $\tau$?} Sí, muchísimo: pasa de unos 184--230~s a unos 31--42~s. El ventilador enfría entre 4.4 y 7.3 veces más rápido. El valor sin ventilador es menos seguro, porque 120~s de enfriamiento no alcanzan ni a una constante de tiempo.
 
-\textbf{¿Sube la varianza?} Sí, de 0.0021 a 0.0030 (46~\% más). Puede ser la vibración del ventilador sobre el sensor, o curvatura que quedó sin quitar, porque con el ventilador la temperatura baja más rápido: si solo se quita una recta, la varianza sube de 0.0023 a 0.0077. En el periodograma ambos espectros son planos y casi iguales; el del ventilador queda un poco más alto.
+\textbf{¿Sube la varianza?} Sí, de 0.0021 a 0.0030 (46~\% más). Puede deberse a la vibración del ventilador sobre el sensor, o a que con ventilador la temperatura baja tan rápido que quedó algo de curvatura sin quitar. Las gráficas de frecuencias son casi iguales: la del ventilador queda un poco más alta.
 
-\textbf{Perturbación contra ruido.} El ventilador es sobre todo una \emph{perturbación del proceso}: cambia la dinámica de la planta (la $\tau$ pasa de 200 a 35~s). El ruido de medición es otra cosa: lo que le agrega el sensor a la lectura. Para el modelo eso importa: el ventilador debe tratarse como otra entrada o como un cambio de parámetros, y no como ruido (Unidad~4).
+\textbf{Perturbación contra ruido.} El ventilador es sobre todo una \emph{perturbación}: cambia el comportamiento de la planta (su $\tau$ pasa de unos 200~s a unos 35~s). El \emph{ruido} es otra cosa: es el temblor que el sensor agrega a la lectura. Para armar un modelo conviene tratar el ventilador como otra entrada del sistema y no como ruido.
 
 \section{Preguntas de análisis}
-\textbf{P1. Si la autocorrelación decae lentamente, ¿qué indica?} Indica que la señal tiene memoria: o el proceso sigue cambiando despacio o el ruido no es blanco. En los datos se ven ambos casos. En la válvula la autocorrelación decae durante 30~s porque el proceso es lento. En el EPC, al quitar solo una recta, queda un valor casi constante de 0.15 en 40 pasos: es la curvatura del enfriamiento (deriva residual), y desaparece al quitar una curva de segundo grado. En el primer intento sin el cableado correcto también aparecían picos periódicos. El periodograma ayuda a distinguir: un pico angosto apunta a interferencia eléctrica y energía en frecuencias muy bajas apunta a deriva.
+\textbf{P1. Si la autocorrelación baja lentamente, ¿qué indica?} Indica que la señal tiene memoria: o el proceso todavía está cambiando despacio, o el ruido tiene algún patrón. En los datos aparecen ambos casos. En la válvula baja durante 30~s porque el proceso es lento. En la planta, al quitar solo una recta, queda casi constante en 0.15: es la curvatura del enfriamiento que sobró, y desaparece al quitar una curva. En el primer intento con el cableado mal también se veían picos repetidos. La gráfica de frecuencias ayuda a distinguirlos: un pico angosto apunta a interferencia eléctrica, y energía solo en frecuencias muy bajas apunta a una deriva lenta.
 
-\textbf{P2. ¿En qué se diferencian los periodogramas de las Partes A y B?} El de la válvula (muestreo de 1~Hz, hasta 0.5~Hz) tiene la energía en las frecuencias bajas, como una señal lenta con memoria (Fig.~\ref{fig:ejemplo}). El del EPC (100~Hz, hasta 50~Hz) es plano: ruido casi blanco (Fig.~\ref{fig:periodograma}). Con una interferencia de la red de 60~Hz y muestreo a 100~Hz se vería un pico en 40~Hz (el valor ``reflejado'' $|60-100|$); aquí no hay, pero sí apareció en el primer intento con mala conexión. Además el convertidor analógico-digital da la lectura en pasos de 0.033~$^\circ$C y el ruido es de solo 1.4 pasos, de modo que parte del ruido del EPC es redondeo del instrumento.
+\textbf{P2. ¿En qué se diferencian las gráficas de frecuencias de las Partes A y B?} La de la válvula tiene la energía en las frecuencias bajas, como una señal lenta y con memoria (Fig.~\ref{fig:ejemplo}). La de la planta es plana: ruido casi sin patrón (Fig.~\ref{fig:periodograma}). Si hubiera interferencia de la red eléctrica (60~Hz) y se midiera 100 veces por segundo, aparecería un pico falso en 40~Hz; aquí no aparece, pero sí apareció en el primer intento con el cableado mal. Además, el instrumento lee la temperatura en escalones de 0.033~$^\circ$C y el ruido mide solo 1.4 escalones, así que parte de ese ruido es simple redondeo del instrumento.
 
-\textbf{P3. ¿Por qué descartar el transitorio?} Porque los modelos estocásticos de la Unidad~1 suponen una serie \emph{estacionaria}: con media y autocorrelación que no cambian con el tiempo. En el transitorio la media cambia sin parar (29.9, 36.4 y 32.5~$^\circ$C en cada tercio del registro) y la varianza de todo el registro es de 15.3, unas 100 veces mayor que la del tramo final (0.157). Ese número mediría el escalón y no el ruido.
+\textbf{P3. ¿Por qué descartar el transitorio?} Porque las herramientas del curso suponen una señal \emph{estable}, cuyo promedio y variación no cambian con el tiempo. Durante el transitorio el promedio sube y baja sin parar (29.9, 36.4 y 32.5~$^\circ$C en cada tercio del registro) y la varianza de todo el registro es de 15.3, unas 100 veces mayor que la del tramo final (0.157). Ese número mediría el calentamiento y no el ruido.
 
-\section{Dataset y alcance del proyecto final}
-La Tabla~\ref{tab:dataset} es una propuesta de partida para acordar con el equipo (el trabajo fue individual).
+\section{Datos para el proyecto final}
+La Tabla~\ref{tab:dataset} es una propuesta de partida (el trabajo fue individual) para acordar con el equipo.
 
 \begin{table}[htbp]
-\caption{Propuesta de conjunto de datos}
+\caption{Propuesta de datos para el proyecto}
 \centering
 \small
 \begin{tabular}{p{0.27\linewidth}p{0.63\linewidth}}
 \hline
-\textbf{Elemento} & \textbf{Propuesta} \\
+\textbf{Qué} & \textbf{Propuesta} \\
 \hline
-Sistema & Planta térmica del EPC; alternativa: motor DC (mucho más rápido, $\tau\approx0.03$~s). \\
-Entrada y salida & Entrada: estado del LED (binaria). Salida: temperatura. \\
-Perturbaciones & Ventilador y temperatura ambiente. \\
-Muestreo & Adquirir a 100~Hz y reducir a 1~Hz para identificar (la $\tau$ más corta es de unos 30~s). \\
-Duración & Al menos 3 repeticiones por condición. Sin ventilador, de 600 a 900~s cada una (3 a 4 veces la $\tau$ de unos 200~s); con ventilador bastan 180~s. \\
-Excitación & Escalón y, después, una secuencia binaria pseudoaleatoria (PRBS) sobre el LED. \\
-Modelos & ARX y OE de primer orden; comparar con espacio de estados. \\
-Validación & 70~\% estimación y 30~\% validación, FIT y análisis de residuos. \\
-Riesgos & (1) Conexión a AI0$-$. (2) La deriva térmica y el tramo elegido cambian media y varianza. (3) Los 60~s son poco para $\tau\approx200$~s. (4) Los registros empezaron a distinta temperatura (22.4 y 27.9~$^\circ$C): conviene dejar enfriar la planta entre pruebas. \\
+Sistema & La planta térmica del EPC. Alternativa: el motor DC, que es mucho más rápido ($\tau\approx0.03$~s). \\
+Qué se mueve y qué se mide & Se mueve el LED (encendido o apagado). Se mide la temperatura. \\
+Perturbaciones & El ventilador y la temperatura ambiente. \\
+Rapidez de medición & Medir 100 veces por segundo y luego quedarse con 1 dato por segundo (basta, porque la $\tau$ más corta es de unos 30~s). \\
+Duración & Al menos 3 repeticiones por condición. Sin ventilador, de 10 a 15 minutos cada una (la planta tarda unos 200~s en enfriarse); con ventilador bastan 3 minutos. \\
+Cómo mover el LED & Primero un encendido y apagado simple y después una secuencia aleatoria de encendidos y apagados. \\
+Modelos a probar & Modelos sencillos de primer orden y compararlos con otros más completos. \\
+Cómo comprobarlos & Construirlos con el 70~\% de los datos y probarlos con el 30~\% restante. \\
+Riesgos & (1) El cable de retorno en AI0$-$. (2) Elegir distinto tramo cambia el promedio y la varianza. (3) 60~s de enfriamiento son pocos para una $\tau$ de unos 200~s. (4) Los registros empezaron a distinta temperatura (22.4 y 27.9~$^\circ$C): conviene dejar enfriar la planta entre pruebas. \\
 \hline
 \end{tabular}
 \label{tab:dataset}
 \end{table}
 
-\textbf{¿Es este el comportamiento que se quiere identificar?} Sí: una planta de primer orden con ruido real de sensor, con constante de tiempo medible (30 a 230~s según el ventilador) y ruido pequeño y casi blanco. Sobre ella se aplicarán los modelos AR/ARMA, ARX y de espacio de estados de las unidades siguientes.
+\textbf{¿Es este el comportamiento que se quiere identificar?} Sí: una planta que reacciona de forma sencilla y lenta, con un ruido real de sensor pequeño y sin patrón. Sobre ella se probarán los modelos de las unidades siguientes del curso.
 
 \section{Conclusiones}
 \begin{enumerate}
-\item La planta térmica responde como un sistema de primer orden: de 22.4 a 37.7~$^\circ$C en 60~s con el LED y hasta 31.1~$^\circ$C a los 180~s, con un máximo de 38.25~$^\circ$C que llega 5~s después de apagar el LED.
-\item El ruido del sensor es de 0.046~$^\circ$C (varianza 0.0021 con tendencia de 2.º grado quitada, contra 0.157 sin quitarla): casi todo lo que parecía ruido era deriva térmica.
-\item El ventilador acorta la constante de tiempo de 184--230~s a 31--42~s (entre 4.4 y 7.3 veces) y la varianza sube de 0.0021 a 0.0030.
-\item Quitar solo una recta deja curvatura (autocorrelación de 0.15); el tipo de tendencia que se quita cambia la conclusión sobre el ruido.
-\item Los 60~s de enfriamiento no bastan para estimar $\tau$ sin ventilador: el proyecto necesita registros de 10 a 15~min.
-\item La conexión del retorno del sensor a AI0$-$ es esencial: sin ella aparece un desfase de decenas de grados y una interferencia en 40~Hz.
+\item La planta térmica responde como un sistema sencillo y lento: de 22.4 a 37.7~$^\circ$C en 60~s con el LED y hasta 31.1~$^\circ$C a los 180~s. La temperatura sigue subiendo unos 5~s después de apagar el LED (máximo 38.25~$^\circ$C).
+\item El ruido del sensor es muy pequeño: 0.046~$^\circ$C. Casi toda la variación aparente (varianza 0.157 contra 0.0021) era la temperatura bajando.
+\item El ventilador hace que la planta se enfríe entre 4.4 y 7.3 veces más rápido ($\tau$ de 184--230~s a 31--42~s) y la varianza sube de 0.0021 a 0.0030.
+\item Quitar solo una recta no basta: queda memoria (autocorrelación de 0.15). Conviene quitar una curva. La forma de quitar la tendencia cambia lo que se concluye del ruido.
+\item Con 60~s de enfriamiento no se puede medir bien $\tau$ sin ventilador. Para el proyecto hacen falta registros de 10 a 15 minutos.
+\item El cable de retorno del sensor debe ir a AI0$-$: si no, la lectura sale desfasada decenas de grados y con interferencia eléctrica.
 \end{enumerate}
 
 \begin{thebibliography}{1}
