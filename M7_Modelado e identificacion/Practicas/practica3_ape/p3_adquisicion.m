@@ -19,7 +19,8 @@ Vbajo = 1;  Valto = 3;           % niveles de la PRBS [V]
 % por pulso (se vio en el laboratorio del 14-nov: los pulsos salen con anchos irregulares y se pierden).
 Ts = 0.02;  fsAdq = 20000;  ppr = 36;
 N = 1023;                        % ventanas por registro (periodo completo de la PRBS de 10 bits)
-nVent = round(Ts*fsAdq);         % muestras de adquisicion por ventana (200)
+nVent = round(Ts*fsAdq);         % muestras de adquisicion por ventana (400 a 20 kHz)
+nPad = 5;                        % ventanas extra al final de cada registro (para alinear la lectura)
 tPrevia = 3;                     % s de calentamiento antes de cada registro (motor ya girando)
 
 if exist('d', 'var'), clear d; end     % liberar hardware de una corrida anterior interrumpida
@@ -35,33 +36,40 @@ nivel = @(s) Vbajo + (Valto - Vbajo)*(s + 1)/2;
 uI = nivel(sI);  uV = nivel(sV);  uE = nivel(sE);
 
 try
-    wI = registrar(d, uI, nVent, fsAdq, ppr, Ts, tPrevia, 'PRBS de identificacion');
-    wV = registrar(d, uV, nVent, fsAdq, ppr, Ts, tPrevia, 'PRBS de validacion');
-    wE = registrar(d, uE, nVent, fsAdq, ppr, Ts, tPrevia, 'escalon (Reto)');
+    [yI, wI] = registrar(d, uI, nVent, fsAdq, ppr, Ts, tPrevia, nPad, 'PRBS de identificacion');
+    [yV, wV] = registrar(d, uV, nVent, fsAdq, ppr, Ts, tPrevia, nPad, 'PRBS de validacion');
+    [yE, wE] = registrar(d, uE, nVent, fsAdq, ppr, Ts, tPrevia, nPad, 'escalon (Reto)');
 catch ME
     try, readwrite(d, zeros(round(0.2*fsAdq),1)); catch, end
     rethrow(ME)
 end
 readwrite(d, zeros(round(0.2*fsAdq),1));         % motor a 0 V
 
-save('epc_p3_prbs.mat',    'uI', 'wI', 'uV', 'wV', 'Ts', 'fsAdq', 'ppr', 'Vbajo', 'Valto');
-save('epc_p3_escalon.mat', 'uE', 'wE', 'Ts', 'fsAdq', 'ppr', 'Vbajo', 'Valto');
+% Se guarda tambien la senal CRUDA del encoder (yI, yV, yE): la lectura de ai1 arranca unas decenas
+% de ms despues de la salida ao0 (aviso "Channels ... not synchronized"), y p3_alinear.m corrige ese
+% desfase al analizar. wI, wV, wE son las velocidades SIN corregir (solo para una vista rapida).
+yI = single(yI);  yV = single(yV);  yE = single(yE);
+save('epc_p3_prbs.mat',    'uI', 'wI', 'yI', 'uV', 'wV', 'yV', 'Ts', 'fsAdq', 'ppr', 'Vbajo', 'Valto', 'nPad');
+save('epc_p3_escalon.mat', 'uE', 'wE', 'yE', 'Ts', 'fsAdq', 'ppr', 'Vbajo', 'Valto', 'nPad');
 fprintf('Guardado epc_p3_prbs.mat y epc_p3_escalon.mat\n');
 
 figure;
 t = (0:N-1)'*Ts;
-subplot(3,1,1); stairs(t, uI); ylabel('u (V)'); grid on; title('PRBS de identificacion y respuesta'); xlim([0 5])
+subplot(3,1,1); stairs(t, uI); ylabel('u (V)'); grid on; title('PRBS de identificacion y respuesta (sin alinear)'); xlim([0 5])
 subplot(3,1,2); plot(t, wI);   ylabel('w (rad/s)'); grid on; xlim([0 5])
 subplot(3,1,3); plot(t, wE);   ylabel('w (rad/s)'); xlabel('t (s)'); grid on; title('Respuesta al escalon (Reto)')
 
-function w = registrar(d, u, nVent, fsAdq, ppr, Ts, tPrevia, texto)
+function [y, w] = registrar(d, u, nVent, fsAdq, ppr, Ts, tPrevia, nPad, texto)
 % Lleva el motor al voltaje medio, avisa y registra una secuencia u (un nivel por ventana).
+% Se escriben nPad ventanas EXTRA al final (con el ultimo nivel) por si la lectura llegara a arrancar
+% ANTES que la salida (en el equipo real arranca despues); asi no faltarian datos al alinearla.
     uMedio = mean(u);
     readwrite(d, uMedio*ones(round(tPrevia*fsAdq),1));      % motor estabilizado (se descarta)
     fprintf('Registrando: %s (%.1f s)...\n', texto, numel(u)*Ts);
-    uRapida = repelem(u, nVent);
+    uRapida = [repelem(u, nVent); u(end)*ones(nPad*nVent, 1)];
     y = readwrite(d, uRapida, "OutputFormat", "Matrix");
-    w = velocidad_encoder(y, fsAdq, ppr, Ts);
+    y = y(:);
+    w = velocidad_encoder(y(1:numel(u)*nVent), fsAdq, ppr, Ts);
     w = w(:);
     if numel(w) ~= numel(u)
         error('Se esperaban %d ventanas y salieron %d', numel(u), numel(w));

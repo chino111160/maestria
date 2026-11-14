@@ -2,12 +2,26 @@
 % Lee los registros de p3_adquisicion.m. Con sufijo = '_SIM' usa el ensayo general simulado.
 % Imprime todos los numeros del informe y guarda las figuras en figs/.
 clear; clc; close all;
-sufijo = '_SIM';                                % '' = datos reales del motor ; '_SIM' = ensayo general simulado
+sufijo = '';                                      % '' = datos reales del motor ; '_SIM' = ensayo general simulado
 carpeta = fileparts(mfilename('fullpath'));
 carpetaFigs = fullfile(carpeta, 'figs');  if ~exist(carpetaFigs, 'dir'), mkdir(carpetaFigs); end
 P = load(fullfile(carpeta, ['epc_p3_prbs' sufijo '.mat']));
 E = load(fullfile(carpeta, ['epc_p3_escalon' sufijo '.mat']));
 Ts = P.Ts;  N = numel(P.uI);  t = (0:N-1)'*Ts;
+%% Alineacion de la lectura con la salida (la lectura de ai1 arranca tarde: ver p3_alinear.m)
+wI_sin = P.wI;  uI_sin = P.uI;                 % sin alinear (solo para la figura de la alineacion)
+if isfield(P, 'yI')
+    [P.wI, P.uI, dI] = p3_alinear(P.yI, P.uI, P.fsAdq, P.ppr, Ts);
+    [P.wV, P.uV, dV] = p3_alinear(P.yV, P.uV, P.fsAdq, P.ppr, Ts);
+    [E.wE, E.uE, dE] = p3_alinear(E.yE, E.uE, P.fsAdq, P.ppr, Ts, dI);     % escalon: mismo desfase del equipo
+    M = min([numel(P.wI), numel(P.wV), numel(E.wE)]);                       % mismo largo en los tres registros
+    P.wI = P.wI(1:M); P.uI = P.uI(1:M); P.wV = P.wV(1:M); P.uV = P.uV(1:M); E.wE = E.wE(1:M); E.uE = E.uE(1:M);
+    N = M;  t = (0:N-1)'*Ts;
+    fprintf('Desfase de la lectura respecto a la salida: ident %d muestras (%.1f ms), valid %d (%.1f ms), escalon (usa el de ident) %d ; %d ventanas por registro tras alinear\n', ...
+        dI, 1000*dI/P.fsAdq, dV, 1000*dV/P.fsAdq, dE, M);
+else
+    fprintf('AVISO: este archivo no trae la senal cruda; no se pudo alinear la lectura con la salida.\n');
+end
 fprintf('=== %s ===\n', ['Datos ' ifelse(isempty(sufijo), 'REALES', 'SIMULADOS (ensayo general)')]);
 fprintf('Ts = %.3f s, %d ventanas por registro; niveles PRBS %.1f / %.1f V\n', Ts, N, P.Vbajo, P.Valto);
 
@@ -104,8 +118,47 @@ end
 fprintf('Repitiendo con ruido de cuantizacion extra (%d corridas): desv. de a1 y b1 -> PRBS [%.4f %.4f], escalon [%.4f %.4f] ; sesgo medio de a1 -> PRBS %.4f, escalon %.4f\n', ...
     nrep, std(thP), std(thS), mean(thP(:,1)) - th(1), mean(thS(:,1)) - thE(1));
 
+%% 6) Modelo recomendado ARX [1 2 0] (y el Reto repetido con esa misma estructura)
+% La velocidad de cada ventana se promedia sobre el mismo tramo en que se aplica u(k), asi que u(k) ya
+% actua en w(k) (retardo 0) y ademas u(k-1) sigue influyendo: eso es [1 2 0], no el [1 1 1] del manual.
+n2 = [1 2 0];
+[Ph2, y2, k2] = arx_regresores(wI, uI, n2(1), n2(2), n2(3));
+th2 = ls_por_lotes(Ph2, y2);
+s22 = sum((y2 - Ph2*th2).^2)/(numel(y2) - numel(th2));  ee2 = sqrt(diag(s22*inv(Ph2'*Ph2)));
+yfr2 = simular_arx(th2, uV, wV(1:k2-1), n2(1), n2(2), n2(3));
+fitLibre2 = ajuste_fit(wV(k2:end), yfr2(k2:end));
+[Phv2, yvv2] = arx_regresores(wV, uV, n2(1), n2(2), n2(3));
+fit12 = ajuste_fit(yvv2, Phv2*th2);
+polo2 = -th2(1);  tau2 = -Ts/log(polo2);  gDC2 = (th2(2) + th2(3))/(1 + th2(1));
+rv2 = yvv2 - Phv2*th2;  ac2 = acf_simple(rv2, nc);  lim2 = 1.96/sqrt(numel(rv2));
+fprintf('\n--- ARX [1 2 0] (recomendado) ---\n');
+fprintf('a1 = %8.5f  b1 = %8.4f  b2 = %8.4f ; error estandar +-%.5f / +-%.4f / +-%.4f ; desv. del residuo = %.2f rad/s\n', th2, ee2, sqrt(s22));
+fprintf('Polo = %.4f -> tau = %.4f s ; ganancia DC = (b1+b2)/(1+a1) = %.2f rad/s por V\n', polo2, tau2, gDC2);
+fprintf('Validacion: FIT libre = %.2f %% ; FIT 1 paso = %.2f %% ; residuo: autocorrelacion fuera de +-%.3f: %d de %d retardos\n', ...
+    fitLibre2, fit12, lim2, sum(abs(ac2(2:end)) > lim2), nc);
+[PhE2, yE2, kE2] = arx_regresores(wE, uE, n2(1), n2(2), n2(3));
+thE2 = ls_por_lotes(PhE2, yE2);
+yfE2 = simular_arx(thE2, uV, wV(1:kE2-1), n2(1), n2(2), n2(3));
+fitLibreE2 = ajuste_fit(wV(kE2:end), yfE2(kE2:end));
+fit1E2 = ajuste_fit(yvv2, Phv2*thE2);
+cPRBS2 = cond(Ph2'*Ph2);  cStep2 = cond(PhE2'*PhE2);
+fprintf('Reto con [1 2 0]: PRBS  a1 = %7.4f b1 = %7.3f b2 = %7.3f cond = %.3g FIT libre %.2f %% (1 paso %.2f %%)\n', th2, cPRBS2, fitLibre2, fit12);
+fprintf('                  Escal a1 = %7.4f b1 = %7.3f b2 = %7.3f cond = %.3g FIT libre %.2f %% (1 paso %.2f %%) ; ganancia DC escalon = %.2f\n', ...
+    thE2, cStep2, fitLibreE2, fit1E2, (thE2(2) + thE2(3))/(1 + thE2(1)));
+fprintf('Referencia: pendiente estatica 138.5 rad/s/V (14-nov) ; ganancia del salto 1->3 V = %.1f rad/s/V ; promedio de w en la PRBS = %.1f rad/s (la recta estatica daria %.1f)\n', ...
+    (mean(E.wE(end-200:end)) - mean(E.wE(max(1,find(E.uE > 2, 1) - 30):find(E.uE > 2, 1) - 1)))/2, mean(P.wI), 138.51*(mean(P.uI) - 0.42));
+
 %% Figuras
 estilo = {'LineWidth', 1.2};
+% F1: alineacion (correlacion entre u(k) y w(k+L), antes y despues de alinear)
+f = figure('Position', [100 100 700 300]);
+Ls = -6:6;  rs = zeros(size(Ls));  ra = rs;
+for q = 1:numel(Ls)
+    rs(q) = corr_lag(quitar(uI_sin), quitar(wI_sin), Ls(q));  ra(q) = corr_lag(uI, wI, Ls(q));
+end
+bar(Ls, [rs(:) ra(:)]); grid on; xlabel('retardo L (ventanas): u(k) con w(k+L)'); ylabel('correlacion');
+legend('sin alinear', 'alineada', 'Location', 'northeast'); title('Alineacion de la lectura con la salida');
+exportgraphics(f, fullfile(carpetaFigs, 'p3_fig1_alineacion.png'), 'Resolution', 200);
 % F2: PRBS y respuesta (sincronia)
 f = figure('Position', [100 100 700 420]);
 ax1 = subplot(2,1,1); stairs(t, P.uI, estilo{:}); ylabel('u (V)'); grid on; xlim([0 4]); ylim([0 4]); title('Entrada PRBS y velocidad del motor');
@@ -114,9 +167,10 @@ linkaxes([ax1 ax2], 'x');
 exportgraphics(f, fullfile(carpetaFigs, 'p3_fig2_prbs.png'), 'Resolution', 200);
 % F3: validacion
 f = figure('Position', [100 100 700 380]);
-plot(t, wV + mean(P.wV), 'Color', [0.2 0.2 0.2], estilo{:}); hold on; plot(t, yfr + mean(P.wV), 'Color', [0.85 0.2 0.1], estilo{:});
+plot(t, wV + mean(P.wV), 'Color', [0.2 0.2 0.2], estilo{:}); hold on; plot(t, yfr + mean(P.wV), 'Color', [0.1 0.4 0.8], estilo{:});
+plot(t, yfr2 + mean(P.wV), 'Color', [0.85 0.2 0.1], estilo{:});
 xlim([0 6]); grid on; xlabel('t (s)'); ylabel('w (rad/s)');
-legend('motor (medido)', sprintf('modelo ARX (FIT %.1f %%)', fitLibre), 'Location', 'best'); title('Validacion con una PRBS independiente');
+legend('motor (medido)', sprintf('ARX [1 1 1] (FIT %.1f %%)', fitLibre), sprintf('ARX [1 2 0] (FIT %.1f %%)', fitLibre2), 'Location', 'best'); title('Validacion con una PRBS independiente');
 exportgraphics(f, fullfile(carpetaFigs, 'p3_fig3_validacion.png'), 'Resolution', 200);
 % F4: RLS vs LS
 f = figure('Position', [100 100 700 360]);
@@ -131,18 +185,20 @@ subplot(1,2,1);
 plot(t, wV + mean(P.wV), 'Color', [0.2 0.2 0.2], estilo{:}); hold on;
 plot(t, yfr + mean(P.wV), 'Color', [0.85 0.2 0.1], estilo{:}); plot(t, yfE + mean(P.wV), 'Color', [0.1 0.4 0.8], estilo{:});
 xlim([0 4]); grid on; xlabel('t (s)'); ylabel('w (rad/s)');
-legend('medido', sprintf('PRBS (%.1f %%)', fitLibre), sprintf('escal\\''on (%.1f %%)', fitLibreE), 'Location', 'best'); title('Validacion: PRBS vs escalon');
+legend('medido', sprintf('PRBS (%.1f %%)', fitLibre), sprintf('escalon (%.1f %%)', fitLibreE), 'Location', 'best'); title('Validacion: PRBS vs escalon');
 subplot(1,2,2);
 semilogy([1 2], sv_P, 'o-', [1 2], sv_E, 's-', estilo{:}); grid on; xticks([1 2]); xticklabels({'mayor', 'menor'});
 ylabel('valores singulares de \Phi^T\Phi'); legend('PRBS', 'escalon', 'Location', 'southwest'); title('Informacion en los datos');
 exportgraphics(f, fullfile(carpetaFigs, 'p3_fig5_reto.png'), 'Resolution', 200);
 % F6: residuos
 f = figure('Position', [100 100 700 330]);
-subplot(1,2,1); stem(0:nc, ac, 'filled', 'MarkerSize', 3); hold on; yline(lim, '--r'); yline(-lim, '--r'); grid on; xlabel('retardo'); title('Autocorrelacion del residuo');
-subplot(1,2,2); stem(0:nc, xc, 'filled', 'MarkerSize', 3); hold on; yline(lim, '--r'); yline(-lim, '--r'); grid on; xlabel('retardo'); title('Residuo vs entrada');
+xc2 = zeros(nc+1,1);  for j = 0:nc, xc2(j+1) = corr_lag(uV(k2:end), rv2, j); end
+fprintf('Modelo [1 2 0]: residuo vs entrada fuera de +-%.3f: %d de %d retardos ; autocorrelacion del residuo en el retardo 1 = %.3f\n', lim2, sum(abs(xc2) > lim2), nc+1, ac2(2));
+subplot(1,2,1); stem(0:nc, ac2, 'filled', 'MarkerSize', 3); hold on; yline(lim2, '--r'); yline(-lim2, '--r'); grid on; xlabel('retardo'); title('Autocorrelacion del residuo [1 2 0]');
+subplot(1,2,2); stem(0:nc, xc2, 'filled', 'MarkerSize', 3); hold on; yline(lim2, '--r'); yline(-lim2, '--r'); grid on; xlabel('retardo'); title('Residuo vs entrada [1 2 0]');
 exportgraphics(f, fullfile(carpetaFigs, 'p3_fig6_residuos.png'), 'Resolution', 200);
 
-save(fullfile(carpeta, ['p3_resultados' sufijo '.mat']), 'th', 'thE', 'ee', 'eeE', 'fitLibre', 'fit1', 'fitLibreE', 'fit1E', 'cPRBS', 'cStep', 'polo', 'tauM', 'gDC');
+save(fullfile(carpeta, ['p3_resultados' sufijo '.mat']), 'th', 'thE', 'ee', 'eeE', 'fitLibre', 'fit1', 'fitLibreE', 'fit1E', 'cPRBS', 'cStep', 'polo', 'tauM', 'gDC', 'th2', 'thE2', 'ee2', 'fitLibre2', 'fit12', 'fitLibreE2', 'fit1E2', 'cPRBS2', 'cStep2', 'polo2', 'tau2', 'gDC2', 'dI');
 
 function r = corr_lag(u, y, lag)
 % correlacion (coeficiente) entre u(k) e y(k+lag)
