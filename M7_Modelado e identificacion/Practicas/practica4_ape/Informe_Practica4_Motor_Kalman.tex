@@ -1,0 +1,227 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\decimalpoint
+
+\title{Práctica 4: Del Modelo del Motor DC al Espacio de Estados, Observador de Ackermann y Filtro de Kalman}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+El modelo del motor DC de la Práctica 3 se reescribe en espacio de estados, una forma que guarda en ``memoria'' lo necesario para predecir la velocidad. Se comprueba que el modelo permite ``ver'' sus estados desde la medición del encoder (observabilidad) y se diseña un observador de Ackermann con polos en 0.5. Luego se mide el motor real con 2~V constantes y con un salto de 2~V a 3~V, y se compara la medición cruda con el observador y con un filtro de Kalman. El filtro de Kalman reduce la variación de la velocidad medida de 5.8 a 3.0~rad/s paso a paso y sigue el salto igual de rápido. También se muestra qué hace la relación entre las dos confianzas (modelo y medición) y se responden las tres preguntas de análisis. Como avance del proyecto, el mismo filtro se aplica a los datos de una válvula: reduce a la mitad el ruido del flujo.
+\end{abstract}
+
+\begin{IEEEkeywords}
+espacio de estados, observador, filtro de Kalman, motor DC.
+\end{IEEEkeywords}
+
+\section{Introducción}
+El modelo ARX de la Práctica 3 dice cómo la velocidad de ahora depende de la velocidad anterior y del voltaje. Aquí se escribe de otra forma, con \emph{estados}, que son los números que el modelo necesita recordar para predecir el futuro:
+\begin{equation}
+x(k+1)=Gx(k)+Hu(k),\qquad w(k)=Cx(k)+Du(k)
+\label{eq:ss}
+\end{equation}
+donde $u$ es el voltaje, $w$ la velocidad y $x$ los estados. De ahí salen dos herramientas que estiman los estados usando el modelo y la medición a la vez: el observador de Ackermann (corrige con una ganancia fija) y el filtro de Kalman (corrige con una ganancia que depende de qué tanto se confía en el modelo y en la medición). La Tabla~\ref{tab:glosario} explica los términos.
+
+\begin{table}[htbp]
+\caption{Términos usados en el informe}
+\centering
+\small
+\begin{tabular}{p{0.27\linewidth}p{0.63\linewidth}}
+\hline
+\textbf{Término} & \textbf{Qué significa} \\
+\hline
+Estado & Lo que el modelo guarda para predecir. Aquí son dos números; el primero es la velocidad. \\
+Observabilidad & Poder reconstruir todos los estados mirando solo la salida medida. \\
+Controlabilidad & Poder mover todos los estados con la entrada. \\
+Observador de Ackermann & Un modelo que corre en paralelo al motor y se corrige con el error entre la velocidad medida y la que él predice, con una ganancia fija $K_e$. \\
+Filtro de Kalman & Igual, pero la ganancia cambia con el tiempo según la confianza en el modelo ($Q$) y en la medición ($R$). \\
+$Q$ y $R$ & $Q$: cuánto se sale el motor real del modelo. $R$: cuánto ruido tiene la medición. \\
+Polos del observador & Qué tan rápido se borra el error de estimación: cerca de 0, muy rápido; cerca de 1, muy lento. \\
+\hline
+\end{tabular}
+\label{tab:glosario}
+\end{table}
+
+\section{Parte A: modelo en espacio de estados}
+\subsection{Del ARX a los estados}
+Con los datos alineados de la Práctica 3 (la lectura del encoder arranca 49.2~ms después de la salida de voltaje) se estimó un modelo de dos estados con \texttt{ssest}, y se escribió en la forma en que el primer estado es la velocidad ($C=[1\;0]$):
+\begin{equation}
+G=\begin{bmatrix}1.7818&1\\-0.7918&0\end{bmatrix},\;
+H=\begin{bmatrix}13.31\\-12.40\end{bmatrix},\;
+D=7.787.
+\end{equation}
+Trabaja con variaciones respecto a un punto de trabajo. Su acierto sobre la PRBS de validación (la que no se usó para ajustar) es 74.9~\%. El término directo $D$ es necesario: se ajustó el mismo modelo sin él y el acierto bajó a 33~\%, porque la velocidad de cada ventana es un promedio y el voltaje de esa misma ventana ya la influye.
+
+Sus polos son 0.934 y 0.848 (constantes de tiempo de 0.29~s y 0.12~s) y su ganancia es 99~rad/s por voltio, menor que la de la curva estática (138.5), como ya se vio en la Práctica 3.
+
+\subsection{Controlabilidad y observabilidad}
+Con \texttt{ctrb} y \texttt{obsv}, el rango es 2 de 2 en las dos matrices, también en las coordenadas originales de \texttt{ssest}. Pero los valores singulares dicen más: los de la matriz de observabilidad son 2.23 y 0.448 (sin problema), y los de la de controlabilidad son 23.9 y 0.0018. Esto último se debe a que el modelo tiene un cero en 0.932, casi igual al polo lento 0.934: el voltaje casi no mueve ese modo. En la práctica el motor se comporta casi como uno de primer orden. Como el observador depende de la observabilidad, y esa es buena, el diseño sigue siendo válido.
+
+\subsection{Observador de Ackermann}
+Se pidieron polos en $[0.5\;0.5]$, más rápidos que los del motor (0.93 y 0.85). Con \texttt{acker} se obtuvo $K_e=[0.782;\,-0.542]$, y \texttt{eig(G-Ke*C)} da exactamente $[0.5\;0.5]$. La elección es un punto medio: corrige rápido sin amplificar el ruido (ver P2).
+
+Sobre la PRBS de validación de la Práctica 3 (Fig.~\ref{fig:obs}, arriba), la velocidad medida varía 29.7~rad/s; la diferencia entre la medición y el observador es 6.4~rad/s, y entre la medición y el modelo sin corregir es 8.0~rad/s. El observador sigue mejor porque se corrige con lo que mide.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p4_figA_observador.png}
+\caption{Arriba: observador de Ackermann sobre la PRBS de validación. Abajo: simulación con verdad conocida para comparar polos del observador (P2).}
+\label{fig:obs}
+\end{figure}
+
+\section{Parte B: motor real, observador y filtro de Kalman}
+\subsection{Montaje y datos}
+El cableado es el de la Práctica 3 (\texttt{ao0} al motor, encoder a \texttt{ai1}, y AGND de la tarjeta unido a GND del EPC), a 20\,000 muestras por segundo y ventanas de 20~ms. Se tomaron dos registros de 5~s: voltaje constante de 2~V, y un salto de 2~V a 3~V a los 2~s. Se corrigió el desfase de 49.2~ms de la lectura con el mismo método de la Práctica 3.
+
+Con 2~V constantes el motor giró a 216.6~rad/s, valor cercano a la recta estática (218.8) y muy por debajo del promedio de la PRBS (293). Por eso las variaciones se miden respecto a 216.6~rad/s y no al punto de la PRBS: es otra señal de que el motor no es lineal.
+
+La medición del encoder es un conteo de pulsos, así que solo toma valores escalonados: 209.5, 218.2 y 227.0~rad/s (cada pulso equivale a 8.7~rad/s). Este ruido de conteo es el que se quiere reducir.
+
+\subsection{Ajuste de R y Q}
+$R$ se estimó con el registro de voltaje constante, donde la velocidad no debería cambiar: la desviación fue 3.7~rad/s (3.9 por diferencias entre muestras seguidas, método que no se ve afectado por una deriva lenta), así que $R=15.2$ (rad/s)$^2$; el ruido de cuantización esperado es 2.5~rad/s. $Q$ se tomó como $qI$ y se eligió $q=3.16$ con un criterio objetivo: la innovación normalizada (error de predicción dividido por su incertidumbre esperada) debe valer 1 en promedio. Con el registro del salto dio 0.99; con $q=10^{-4}$ da 65 (el modelo se cree demasiado) y con $q=100$ da 0.34.
+
+\subsection{Comparación}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p4_figB_comparacion.png}
+\caption{Medición cruda, observador de Ackermann y filtro de Kalman, a 2~V constantes (arriba) y con el salto de 2~V a 3~V (abajo).}
+\label{fig:comp}
+\end{figure}
+
+\begin{table}[htbp]
+\caption{Medición cruda, observador y filtro de Kalman}
+\centering
+ootnotesize
+\begin{tabular}{lccc}
+\hline
+ & \textbf{Cruda} & \textbf{Observador} & \textbf{Kalman} \\
+\hline
+2 V: desviación (rad/s) & 3.86 & 3.05 & 2.58 \\
+2 V: variación paso a paso & 5.82 & 4.01 & 3.04 \\
+Salto: variación en la meseta & 5.45 & 3.72 & 3.00 \\
+Salto: tiempo al 90 \% (s) & 0.14 & 0.12 & 0.12 \\
+Salto: subida final (rad/s) & +139.3 & +137.9 & +139.0 \\
+\hline
+\end{tabular}
+\label{tab:comp}
+\end{table}
+
+Los tres siguen el salto igual de rápido (0.12 a 0.14~s) y llegan al mismo valor final (+139~rad/s). El filtro de Kalman es el que menos se mueve cuando la velocidad no cambia: reduce la variación paso a paso de 5.8 a 3.0~rad/s (casi a la mitad) y el observador a 4.0. La razón es que el Kalman ajusta su ganancia con $Q$ y $R$ en vez de usar una fija.
+
+Dos aclaraciones. Primero, no se conoce la velocidad verdadera, así que lo que se mide es qué tan \emph{suave} es la estimación, no qué tan cerca está de la verdad. Segundo, las curvas todavía muestran dientes de sierra (Fig.~\ref{fig:comp}): el ruido de conteo es de $\pm$8.7~rad/s, grande para lo que un modelo de dos estados puede limpiar.
+
+El modelo solo daría +99~rad/s con el salto, y el motor real dio +139. Tanto el observador como el Kalman llegan a +139 porque se corrigen con la medición; es decir, absorben el error del modelo.
+
+\section{Reto: sintonizar Q/R}
+Se repitió el filtro con cuatro relaciones $Q/R$ (Tabla~\ref{tab:reto}, Fig.~\ref{fig:reto}). $K$ es la ganancia en régimen estacionario, calculada con \texttt{dare}.
+
+\begin{table}[htbp]
+\caption{Efecto de Q/R sobre el filtro de Kalman}
+\centering
+ootnotesize
+\begin{tabular}{p{0.30\linewidth}cccc}
+\hline
+\textbf{Q/R} & $K$ & \textbf{Dif.} & \textbf{Suavidad} & $t_{90}$ \\
+\hline
+$10^{-4}$ (modelo) & [0.032, $-$0.025] & 13.4 & 0.13 & 0.26 \\
+0.21 (sintonizado) & [0.638, $-$0.253] & 2.4 & 3.00 & 0.12 \\
+1 (balance) & [0.808, $-$0.190] & 1.5 & 3.98 & 0.14 \\
+$10^{4}$ (medición) & [1.000, $-$0.000] & 0.09 & 5.45 & 0.14 \\
+\hline
+\end{tabular}
+\label{tab:reto}
+\end{table}
+
+``Dif.'' es la desviación entre la medición y la estimación (rad/s), ``Suavidad'' la variación paso a paso en la meseta (rad/s) y $t_{90}$ el tiempo al 90 \% del salto (s).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p4_figB_reto.png}
+\caption{Arriba: estimación para cuatro valores de $Q/R$. Abajo: la ganancia de Kalman $K_k$ se vuelve fija después de unos 5 pasos.}
+\label{fig:reto}
+\end{figure}
+
+\textbf{Q muy pequeña frente a R} (confianza alta en el modelo): $K$ casi cero, la estimación es muy suave pero no sigue al motor real (se queda en +116~rad/s en vez de +139). \textbf{Q muy grande} (confianza en la medición): $K\approx[1,0]$, la estimación es la medición y no filtra nada (suavidad 5.45, igual que la cruda). \textbf{El punto sintonizado} equilibra ambas cosas: sigue el salto y suaviza.
+
+Los límites se comprobaron: con $Q/R=10^{-8}$, $K=[5\times10^{-6},-4\times10^{-6}]$ y con $10^{8}$, $K=[1,0]$. Cuando $Q/R\to0$ el filtro se reduce a \emph{ejecutar el modelo en lazo abierto, ignorando las mediciones}; cuando $Q/R\to\infty$ se reduce a \emph{tomar la medición tal cual} ($C\hat{x}+Du=y$).
+
+\section{Preguntas de análisis}
+\textbf{P1. ¿Cuándo converge la ganancia de Kalman y qué relación tiene con Ackermann?} Converge cuando el sistema es observable, $Q$ y $R$ no cambian en el tiempo y se opera durante suficientes pasos: la incertidumbre $P_k$ deja de cambiar y $K_k$ se queda fija. Aquí $K_k$ pasó de [0.062, 0] en el primer paso a [0.635, $-$0.253] en el quinto y [0.638, $-$0.253] en el paso 50, igual que el valor de \texttt{dare}. Ese $K$ fijo es un observador: sus polos son $0.449\pm0.291j$, y un observador de Ackermann diseñado con esos polos da exactamente la misma ganancia (0.8837, $-$0.5053 en forma de predictor). Es decir, el Kalman en régimen es un Ackermann ``óptimo'': sus polos no se eligen a mano sino que salen de $Q$ y $R$.
+
+\textbf{P2. ¿Polos muy rápidos o muy lentos?} Se probó en una simulación con verdad conocida (ruido de 2.5~rad/s y un error inicial de 40 y $-$30~rad/s, Tabla~\ref{tab:polos}). Los polos muy rápidos (0.05) borran el error en 3 pasos pero dejan pasar el ruido: el error en régimen es 1.95 veces el ruido de la medición, peor que no filtrar. Los muy lentos (0.86, casi los de la planta) filtran muy bien (0.12 veces el ruido) pero tardan 32 pasos (0.64~s) en converger. Los polos 0.5 del manual dan 3 pasos y 0.80 veces el ruido: un compromiso.
+
+\begin{table}[htbp]
+\caption{Polos del observador: velocidad contra ruido}
+\centering
+ootnotesize
+\begin{tabular}{lccc}
+\hline
+\textbf{Polos} & \textbf{Pasos hasta $<$5 \%} & \textbf{Error en régimen} & \textbf{Ruido (veces)} \\
+\hline
+0.05 & 3 (0.06 s) & 4.87 & 1.95 \\
+0.5 & 3 (0.06 s) & 2.01 & 0.80 \\
+0.8 & 16 (0.32 s) & 0.67 & 0.27 \\
+0.86 & 32 (0.64 s) & 0.29 & 0.12 \\
+\hline
+\end{tabular}
+\label{tab:polos}
+\end{table}
+
+\textbf{P3. ¿Por qué verificar \texttt{rank(obsv)}?} Si el par $(G,C)$ no es observable, hay estados que no dejan huella en la salida y ninguna ganancia puede corregirlos. Se probó con $G=\mathrm{diag}(0.9,0.8)$, $C=[1\;0]$ (rango 1 de 2). \texttt{acker} no dio error: solo un aviso de matriz singular y devolvió $K_e=[\mathrm{NaN},\mathrm{Inf}]$, un resultado sin sentido físico (y \texttt{eig(G-Ke*C)} también NaN). Por eso conviene comprobar el rango antes.
+
+\section{Avance del proyecto}
+Se aplicó lo mismo a los datos de la válvula (los de la Tarea~2 y la Práctica 3, $T_s=1$~s). El ARX se convirtió a estados con \texttt{absorbDelay}: el retardo de la entrada pasa a ser estados (2 estados para la posición, 6 para el flujo). Todos son observables y controlables (valores singulares mínimos 0.05 y 0.013 en observabilidad). $R$ se estimó por diferencias con los datos de ajuste y $q=0.032$ con el mismo criterio de innovación (0.97 y 0.91).
+
+\begin{table}[htbp]
+\caption{Filtro de Kalman sobre la válvula (30 \% final de los datos)}
+\centering
+\small
+\begin{tabular}{lcc}
+\hline
+ & \textbf{Posición (rad)} & \textbf{Flujo (l/min)} \\
+\hline
+Estados & 2 & 6 \\
+Ruido de la medición & 0.063 & 0.053 \\
+Ruido tras el filtro & 0.060 & 0.026 \\
+Dif. medición $-$ Kalman & 0.049 & 0.036 \\
+\hline
+\end{tabular}
+\label{tab:valvula}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p4_figC_valvula.png}
+\caption{Medición y estimación del filtro de Kalman para la válvula.}
+\label{fig:valvula}
+\end{figure}
+
+En el flujo, que es más ruidoso, el filtro reduce el ruido a la mitad (0.053 a 0.026~l/min); en la posición, que ya era limpia, casi no cambia.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item El modelo del motor en espacio de estados tiene dos estados, polos 0.934 y 0.848 y acierta 74.9~\% en validación; el término directo $D$ es necesario (sin él, 33~\%).
+\item Es observable (rango 2 de 2, bien condicionado), así que el diseño del observador es válido. Su controlabilidad está al límite numérico por un polo casi cancelado por un cero.
+\item El filtro de Kalman reduce la variación paso a paso de 5.8 a 3.0~rad/s y sigue el salto de voltaje igual de rápido; con $Q/R$ muy pequeño se ignora la medición y con $Q/R$ muy grande se copia la medición.
+\item La ganancia de Kalman se hace fija y coincide con un observador de Ackermann cuyos polos salen de $Q$ y $R$.
+\item Limitaciones: no se conoce la velocidad verdadera (solo se mide suavidad); el ruido de conteo (\textpm8.7~rad/s) deja dientes de sierra; el modelo subestima la ganancia (99 contra 139~rad/s por V) y solo el filtro, al corregirse con la medición, lo compensa; $Q=qI$ depende de las coordenadas elegidas.
+\end{enumerate}
+
+\begin{thebibliography}{1}
+\bibitem{manual} L.~I. Minchala, \emph{Manual de Laboratorios de Modelado e Identificación de Sistemas (APE)}, Universidad de Cuenca, 2026.
+\bibitem{ljung} L.~Ljung, \emph{System Identification: Theory for the User}, 2.ª ed., Prentice Hall, 1999.
+\bibitem{kalman} R.~E. Kalman, ``A new approach to linear filtering and prediction problems,'' \emph{J. Basic Eng.}, vol.~82, pp.~35--45, 1960.
+\end{thebibliography}
+
+\end{document}
