@@ -1,0 +1,229 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\decimalpoint
+
+\title{Práctica 5: Validación Estadística del Modelo de la Válvula y Filtro de Kalman con Datos Frescos del Motor DC}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Un modelo no está terminado hasta que se prueba con datos que no se usaron para construirlo y se comprueba que lo que no logra explicar parece ruido sin patrón. Aquí se hace esa prueba al modelo de la válvula de control del proyecto. El flujo, con un modelo de solo dos números, acierta 68.2~\% con los datos de ajuste y 51.4~\% con los de validación, y sus errores pasan la prueba de ruido blanco. La posición no la pasa: sus errores tienen un patrón claro, y al subir el modelo de un número a dos por cada señal se corrige (acierto de 67.7 a 73.0~\%). Se comparan siete estructuras y se elige con el criterio de parsimonia. Como parte opcional, el filtro de Kalman de la Práctica 4 se prueba sin reajustarlo en una señal nueva del motor: sigue la velocidad con un error de 7.6~rad/s, pero ese error todavía no es ruido blanco puro. Se responden las tres preguntas de análisis.
+\end{abstract}
+
+\begin{IEEEkeywords}
+validación de modelos, residuos, ruido blanco, ARX, filtro de Kalman.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Un modelo que acierta con los datos que ya conoce es como un estudiante que estudió las preguntas del examen: sacar buena nota no demuestra que aprendió. La validación estadística hace dos preguntas: (1) ¿acierta con datos que no vio? y (2) lo que el modelo no explica (los \emph{residuos}), ¿parece ruido sin patrón? Si tiene patrón, el modelo dejó información sin aprovechar. La Tabla~\ref{tab:glosario} explica los términos.
+
+\begin{table}[htbp]
+\caption{Términos usados en el informe}
+\centering
+\small
+\begin{tabular}{p{0.27\linewidth}p{0.63\linewidth}}
+\hline
+\textbf{Término} & \textbf{Qué significa} \\
+\hline
+Validación cruzada & Calcular el modelo con una parte de los datos (aquí 70~\%) y probarlo con el resto (30~\%). \\
+Acierto (FIT) & 100~\% es perfecto; 0~\% es igual que adivinar siempre el promedio. \\
+Residuo & Lo que el modelo no logra explicar: dato medido menos dato predicho. \\
+Ruido blanco & Una señal sin patrón: un valor no ayuda a adivinar el siguiente. \\
+Autocorrelación $\rho(\tau)$ & Qué tanto se parece el residuo a sí mismo $\tau$ instantes después. Con ruido blanco debe ser casi cero. \\
+Prueba de Ljung-Box & Un solo número $Q$ que resume 20 autocorrelaciones; si pasa de 31.41 hay patrón (con 95~\% de confianza). \\
+Sobreajuste & Un modelo con tantos números que aprende hasta el ruido de los datos de ajuste y falla con datos nuevos. \\
+Parsimonia & Entre modelos que aciertan parecido, elegir el más simple. \\
+ARX / ARMAX / OE & Tres formas de modelo. ARX es la más simple; ARMAX agrega un término para el ruido; OE modela solo la salida sin ruido. \\
+\hline
+\end{tabular}
+\label{tab:glosario}
+\end{table}
+
+\section{Parte A: validación del modelo del proyecto}
+\subsection{Qué modelo y qué datos}
+Como modelo del proyecto se usa el de la válvula de control, el mismo de los avances de las Prácticas 3 y 4: voltaje de control de entrada y, de salida, el flujo (l/min) y la posición (rad), con 501 muestras cada 1~s. Se ajusta con las primeras 351 (70~\%) y se valida con las 150 finales (30~\%). El modelo de partida es el ARX de primer orden, $y(k)=-a_1y(k-1)+b_1u(k-n_k)$, con retardos $n_k=6$ para el flujo y $n_k=2$ para la posición.
+
+\subsection{Ajuste en identificación contra validación}
+\begin{table}[htbp]
+\caption{Acierto (FIT, \%) del ARX [1 1 $n_k$] de la válvula}
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+ & \multicolumn{2}{c}{\textbf{Flujo [1 1 6]}} & \multicolumn{2}{c}{\textbf{Posición [1 1 2]}} \\
+ & ajuste & valid. & ajuste & valid. \\
+\hline
+Simulando solo con $u$ & 68.2 & 51.4 & 76.8 & 67.7 \\
+Un paso adelante & 83.8 & 76.5 & 96.5 & 95.2 \\
+Brecha (simulación) & \multicolumn{2}{c}{16.8 puntos} & \multicolumn{2}{c}{9.1 puntos} \\
+\hline
+\end{tabular}
+\label{tab:fitA}
+\end{table}
+
+En los dos casos el acierto baja al pasar a datos nuevos, y más cuando el modelo debe simular solo con el voltaje que cuando predice un paso. El flujo cae más porque es más ruidoso. La Fig.~\ref{fig:valid} muestra por qué: en la validación el flujo medido se queda más arriba que el modelo (2.6 contra 2.3~l/min al comienzo), es decir, el nivel de reposo cambia entre las dos partes de los datos y un modelo de primer orden fijo no lo sigue.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p5_figA_validacion.png}
+\caption{Validación con el 30~\% final de los datos: medido (negro) y simulado por el modelo (rojo).}
+\label{fig:valid}
+\end{figure}
+
+\subsection{Blancura de los residuos}
+Se calcularon los residuos a un paso en los datos de validación y su autocorrelación (Fig.~\ref{fig:res}). La banda de confianza es $\pm0.160$ y el límite de Ljung-Box con 20 retardos es 31.41.
+
+\begin{table}[htbp]
+\caption{Blancura de los residuos de validación}
+\centering
+\small
+\begin{tabular}{lcc}
+\hline
+ & \textbf{Flujo [1 1 6]} & \textbf{Posición [1 1 2]} \\
+\hline
+Ljung-Box $Q$ (lím. 31.41) & 25.5 & 307.6 \\
+Retardos fuera (de 20) & 1 & 7 \\
+$\rho(1)$ & $-0.35$ & $+0.78$ \\
+¿Pasa? & sí & \textbf{no} \\
+\hline
+\end{tabular}
+\label{tab:blancura}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p5_figA_residuos.png}
+\caption{Autocorrelación de los residuos de validación. Las líneas rojas son la banda de confianza del 95~\%.}
+\label{fig:res}
+\end{figure}
+
+El flujo pasa la prueba global (25.5), aunque el retardo 1 sale de la banda con valor negativo. Un valor negativo no suele ser dinámica sin explicar sino ruido en la medición de la salida (ver P2). La posición no pasa: sus residuos tienen una cola larga y positiva ($0.78$, $0.69$, $0.57$, \ldots), señal de que el modelo dejó movimiento sin capturar.
+
+\section{Reto: comparar estructuras de modelo}
+Con el mismo conjunto de ajuste se calcularon siete estructuras y se evaluaron en el mismo conjunto de validación (Tabla~\ref{tab:reto}, Fig.~\ref{fig:reto}). $p$ es el número de parámetros; el AIC mide ajuste y simplicidad a la vez (más bajo es mejor).
+
+\begin{table}[htbp]
+\caption{Estructuras de modelo: validación en la válvula}
+\centering
+\footnotesize
+\begin{tabular}{lcccccc}
+\hline
+\textbf{Estructura} & $p$ & \textbf{Ajuste} & \textbf{Valid.} & $Q$ & $\rho(1)$ & \textbf{AIC} \\
+\hline
+\multicolumn{7}{l}{\emph{Flujo}} \\
+ARX [1 1 6] & 2 & 68.2 & 51.4 & 25.5 & $-0.35$ & $-5.39$ \\
+ARX [2 2 6] & 4 & 66.8 & 50.1 & 11.5 & $-0.19$ & $-5.40$ \\
+ARX [3 3 6] & 6 & 67.1 & 50.3 & 16.0 & $-0.19$ & $-5.42$ \\
+ARMAX [1 1 1 6] & 3 & 66.7 & 50.6 & 13.4 & $-0.21$ & $-5.42$ \\
+ARMAX [2 2 1 6] & 5 & 69.7 & 52.9 & 20.9 & $-0.26$ & $-5.41$ \\
+OE [1 1 6] & 2 & 69.3 & 54.4 & 647.7 & $+0.81$ & $-4.11$ \\
+OE [2 2 6] & 4 & 71.5 & 52.5 & 549.4 & $+0.82$ & $-4.24$ \\
+\multicolumn{7}{l}{\emph{Posición}} \\
+ARX [1 1 2] & 2 & 76.8 & 67.7 & 307.6 & $+0.78$ & $-5.71$ \\
+ARX [2 2 2] & 4 & 83.7 & 73.0 & 31.0 & $-0.12$ & $-7.21$ \\
+ARX [3 3 2] & 6 & 83.5 & 73.8 & 28.9 & $-0.07$ & $-7.20$ \\
+ARMAX [1 1 1 2] & 3 & 79.4 & 71.0 & 106.3 & $+0.18$ & $-6.17$ \\
+ARMAX [2 2 1 2] & 5 & 83.8 & 73.4 & 28.0 & $-0.08$ & $-7.21$ \\
+OE [1 1 2] & 2 & 81.3 & 77.0 & 716.0 & $+0.98$ & $-2.37$ \\
+OE [2 2 2] & 4 & 84.9 & 77.8 & 641.0 & $+0.96$ & $-2.78$ \\
+\hline
+\end{tabular}
+\label{tab:reto}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p5_figR_estructuras.png}
+\caption{Acierto en simulación de cada estructura, con datos de ajuste (azul) y de validación (naranja).}
+\label{fig:reto}
+\end{figure}
+
+\textbf{Flujo: se recomienda ARX [1 1 6].} Es la más simple (2 parámetros), pasa la prueba de blancura (25.5) y subir el orden no mejora la validación (50.1 y 50.3 contra 51.4). El ARMAX [1 1 1 6] baja un poco $Q$ pero acierta menos. Por parsimonia se queda el ARX de primer orden.
+
+\textbf{Posición: se recomienda ARX [2 2 2].} Con un solo número más por señal ($p=4$) el acierto en validación sube de 67.7 a 73.0~\%, $Q$ baja de 307.6 a 31.0 y el AIC mejora mucho ($-5.71\to-7.21$). Pasar a orden 3 apenas mejora (73.8~\%) y el AIC es igual, así que no vale la pena. Ojo: el modelo de posición que se usó en las Prácticas 3 y 4 (ARX [1 1 2]) estaba corto de orden.
+
+\textbf{El OE.} Es el que mejor simula (77.0~\% en la posición con solo 2 parámetros, y 54.4~\% en el flujo), porque se ajusta justo para eso. Pero sus residuos \emph{no} son blancos por construcción (valores de $Q$ de varios cientos): para el OE la prueba correcta no es la autocorrelación del residuo sino su relación con la entrada. Si el uso fuera solo simular para diseñar un controlador, el OE sería la mejor opción; si se quiere un modelo que explique toda la dinámica, el ARX de orden 2 en la posición.
+
+\section{Parte B: filtro de Kalman con datos frescos del motor}
+Se tomó una señal nueva del motor DC: 10~s de una PRBS entre 1~V y 3~V, distinta a las de las Prácticas 3 y 4 (otra toma del registro y otra semilla). Se usó el filtro de Kalman de la Práctica 4 \emph{sin reajustarlo} ($R=15.2$ (rad/s)$^2$, $Q=3.16I$), con el mismo desfase de 49.2~ms en la lectura. Se calculó el error de predicción a un paso, $e(k)=y(k)-C\hat{x}(k|k-1)-Du(k)$.
+
+\begin{table}[htbp]
+\caption{Datos frescos del motor DC (497 ventanas de 20~ms)}
+\centering
+\small
+\begin{tabular}{lc}
+\hline
+Variación de la velocidad medida & 34.0 rad/s \\
+Error de predicción del Kalman, desviación & 7.6 rad/s \\
+Innovación normalizada media (debe ser 1) & 1.38 \\
+$Q$ de Ljung-Box (límite 31.41) & 81.0 \\
+Retardos fuera de $\pm0.088$ (de 20) & 3 \\
+$\rho(1)$ & $-0.31$ \\
+Acierto: modelo solo (simulación) & 66.9~\% \\
+Acierto un paso: Ackermann / Kalman & 78.6~\% / 77.5~\% \\
+\hline
+\end{tabular}
+\label{tab:fresco}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\columnwidth]{figs/p5_figB_kalman_fresco.png}
+\caption{Datos frescos: medición, modelo solo y Kalman (arriba); error de predicción (centro); su autocorrelación (abajo).}
+\label{fig:fresco}
+\end{figure}
+
+El filtro sigue bien la señal nueva: el error de predicción es 7.6~rad/s contra una variación de 34.0, y el modelo solo, sin corregir, acierta 66.9~\% (menos que los 74.9~\% con que se validó en la Práctica 4). Pero el error \emph{no} es ruido blanco: $Q=81.0$ pasa el límite de 31.41, y el retardo 1 es negativo ($-0.31$). La innovación normalizada es 1.38 (debería ser 1), así que con $Q$ y $R$ de la Práctica 4 el filtro es algo optimista sobre su propia precisión. La causa probable es la misma de siempre: el encoder cuenta pulsos y cada ventana se redondea a un paso de 8.7~rad/s, y ese ruido de redondeo no es blanco ni gaussiano como supone el filtro. En esta señal, además, el observador de Ackermann predice igual de bien que el Kalman (78.6 contra 77.5~\%): para predecir un paso, el filtro no gana nada; su ventaja está en suavizar la estimación (Práctica 4).
+
+\section{Preguntas de análisis}
+\textbf{P1. Ajuste mucho mayor que validación.} Lo que explica esa brecha en la Unidad 7 es el \emph{sobreajuste}: con demasiados parámetros el modelo aprende también el ruido de los datos de ajuste y falla con datos nuevos; por eso el orden elegido importa. En la válvula hay brecha (16.8 puntos en el flujo, 9.1 en la posición), pero no es sobreajuste: el modelo del flujo tiene 2 parámetros, no hay de dónde aprender ruido, y al subir el orden no aparece el patrón típico (ajuste sube y validación baja): en el flujo [2 2 6] y [3 3 6] ambos bajan un poco o se quedan igual, y en la posición la validación sube de 67.7 a 73.0. La brecha se debe a que la parte de validación tiene otro nivel de reposo (Fig.~\ref{fig:valid}) y a que el flujo es más ruidoso.
+\textbf{P2. Autocorrelación en el retardo 1 y cambio concreto.} Para la \textbf{posición}, $\rho(1)=+0.78$ con una cola larga: es dinámica sin capturar, y el cambio concreto es subir de ARX [1 1 2] a ARX [2 2 2]. Con un solo término de salida el modelo solo puede producir una exponencial; la posición de la válvula parece tener más de un movimiento lento, y el segundo orden permite representarlos. Resultado: $\rho(1)$ pasa a $-0.12$ y $Q$ de 307.6 a 31.0. Para el \textbf{flujo}, $\rho(1)=-0.35$ (negativo) es otra cosa: ruido en la medición de la salida, que un ARX trata como si fuera dinámica. El cambio es un ARMAX [1 1 1 6], que agrega un término de ruido: $Q$ baja de 25.5 a 13.4 y $\rho(1)$ pasa a $-0.21$ (mejora, pero no desaparece del todo).
+
+\textbf{P3. AR/ARMA, ARX y espacio de estados con Kalman.}
+
+\begin{table}[htbp]
+\caption{Los tres enfoques para el motor DC}
+\centering
+\footnotesize
+\begin{tabular}{p{0.20\linewidth}p{0.25\linewidth}p{0.20\linewidth}p{0.20\linewidth}}
+\hline
+ & \textbf{AR/ARMA (P2)} & \textbf{ARX (P3)} & \textbf{Estados y Kalman (P4)} \\
+\hline
+Qué pide & Solo la salida; el orden (8 por AIC) & Entrada y salida; $[n_a\,n_b\,n_k]$; señal PRBS & El modelo ($G,H,C,D$); polos del observador o $Q$ y $R$ \\
+Qué da & Dinámica y ruido de la salida; no ve la entrada & Polo, ganancia y retardo con incertidumbre; 74.4~\% & Estimación del estado; el ruido baja de 5.8 a 3.0 rad/s \\
+Límite & Su polo (0.26~s) no es el del motor & Sin ruido de medición explícito & Estados sin significado físico salvo el 1.º \\
+\hline
+\end{tabular}
+\label{tab:tres}
+\end{table}
+
+Cada paso pide más información y entrega más: el AR/ARMA solo describe la salida, sin saber qué voltaje se le puso; el ARX liga entrada y salida y da cosas físicas (polo, ganancia); el espacio de estados con Kalman agrega las incertidumbres ($Q$, $R$) y entrega a cambio una estimación robusta al ruido. Lo que ninguno resuelve es la no linealidad del motor: la ganancia varía entre 97 y 139~rad/s por voltio según la señal.
+
+\section{Conclusiones}
+\begin{enumerate}
+\item El modelo del flujo (ARX [1 1 6]) acierta 68.2~\% con los datos de ajuste y 51.4~\% con los de validación, y sus residuos pasan la prueba de ruido blanco (Ljung-Box 25.5 contra 31.41).
+\item El modelo de la posición (ARX [1 1 2]) \emph{no} pasa (Ljung-Box 307.6, $\rho(1)=0.78$). Con ARX [2 2 2] acierta 73.0~\% y pasa la prueba justo (31.0); es el que se recomienda para el modelo final.
+\item La brecha entre ajuste y validación del flujo no es sobreajuste: viene de un cambio de nivel y del ruido de la medición.
+\item El OE es el mejor para simular (77~\% en la posición con 2 parámetros), pero sus residuos no son blancos por construcción.
+\item El filtro de Kalman de la Práctica 4, sin reajustarlo, predice una señal nueva con 7.6~rad/s de error, pero ese error no es ruido blanco (Ljung-Box 81.0), por el ruido de conteo del encoder.
+\item Limitaciones: una sola partición 70/30 de los datos de la válvula; la prueba de Ljung-Box depende del número de retardos elegido (20); y la brecha del flujo no se probó con otros cortes de los datos.
+\end{enumerate}
+
+\begin{thebibliography}{1}
+\bibitem{manual} L.~I. Minchala, \emph{Manual de Laboratorios de Modelado e Identificación de Sistemas (APE)}, Universidad de Cuenca, 2026.
+\bibitem{ljung} L.~Ljung, \emph{System Identification: Theory for the User}, 2.ª ed., Prentice Hall, 1999.
+\bibitem{box} G.~E.~P. Box, G.~M. Jenkins, G.~C. Reinsel y G.~M. Ljung, \emph{Time Series Analysis: Forecasting and Control}, 5.ª ed., Wiley, 2015.
+\end{thebibliography}
+
+\end{document}

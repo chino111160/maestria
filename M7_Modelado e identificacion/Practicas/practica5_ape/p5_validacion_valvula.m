@@ -84,7 +84,7 @@ fR = figure('Position', [100 100 950 420]);
 for s = 1:2
     subplot(1,2,s); T = R(s).T;  nm = R(s).nombres;
     bar(categorical(nm, nm), [T(:,2) T(:,3)]); grid on; ylim([min(0, min(T(:,3))-5) 100]);
-    ylabel('FIT en simulacion (%)'); title(salidas{s,1}); legend('identificacion', 'validacion', 'Location', 'southwest');
+    ylabel('FIT en simulacion (%)'); title(salidas{s,1}); legend('identificacion', 'validacion', 'Location', 'northoutside', 'Orientation', 'horizontal');
     xtickangle(30);
 end
 exportgraphics(fR, fullfile(figs, 'p5_figR_estructuras.png'), 'Resolution', 150);
