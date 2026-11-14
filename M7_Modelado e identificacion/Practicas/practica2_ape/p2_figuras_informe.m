@@ -16,13 +16,13 @@ e = load('epc_p2_estatico.mat');                 % Vs, wss, p, Vlin, VlinSup
 Varr = -e.p(2)/e.p(1);
 idx = e.Vs >= e.Vlin & e.Vs <= e.VlinSup;
 f = figure('Position', [100 100 640 400]); hold on; grid on
-patch([0 0.5 0.5 0], [0 0 170 170], gr, 'FaceAlpha', 0.18, 'EdgeColor', 'none');
-patch([e.Vlin e.VlinSup e.VlinSup e.Vlin], [0 0 170 170], ve, 'FaceAlpha', 0.12, 'EdgeColor', 'none');
+patch([0 0.5 0.5 0], [0 0 470 470], gr, 'FaceAlpha', 0.18, 'EdgeColor', 'none');
+patch([e.Vlin e.VlinSup e.VlinSup e.Vlin], [0 0 470 470], ve, 'FaceAlpha', 0.12, 'EdgeColor', 'none');
 plot(e.Vs, e.wss, 'o-', 'Color', az, 'LineWidth', 1.4, 'MarkerFaceColor', az);
 Vf = linspace(Varr, e.VlinSup, 20);
 plot(Vf, polyval(e.p, Vf), '--', 'Color', ro, 'LineWidth', 1.8);
-text(0.05, 160, 'zona muerta', 'FontSize', 10); text(1.3, 20, 'región lineal', 'FontSize', 10);
-xlabel('Voltaje aplicado (V)'); ylabel('Velocidad del motor (rad/s)'); ylim([0 170]); xlim([0 5])
+text(0.03, 445, 'zona muerta', 'FontSize', 10); text(1.3, 20, 'región lineal', 'FontSize', 10);
+xlabel('Voltaje aplicado (V)'); ylabel('Velocidad del motor (rad/s)'); ylim([0 470]); xlim([0 5])
 legend({'', '', 'medido', 'recta de la región lineal'}, 'Location', 'southeast');
 exportgraphics(f, 'figs/p2_fig1_estatica.png', 'Resolution', res); close(f);
 fprintf('ESTATICA: pendiente %.2f rad/s/V, arranque extrapolado %.2f V, w(3 V)=%.1f, w(3.25 V)=%.1f, w(5 V)=%.1f\n', ...
