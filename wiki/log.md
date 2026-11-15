@@ -1455,3 +1455,7 @@ El usuario tomó la PRBS fresca de 10 s con `p5_adquisicion.m`. Filtro de Kalman
 ## [2026-11-14] ingest | Práctica 2 APE: corregida la constante de tiempo del motor (0.03 s → 0.08 s)
 
 El informe de la P2 decía que el motor recorre 2/3 del salto en ~0.03 s. Ese número salía del registro original contado desde el instante del salto, sin sumar el desfase de 49 ms con que arranca la lectura de la myDAQ (hallazgo de la P3). Recalculado: registro de la P2 63 % en 0.03 s + 0.05 s = ~0.08 s (90 % en 0.11 + 0.05 = 0.16 s); saltos alineados de la P3 (1→3 V) 63 % en 0.06 s y 90 % en 0.16 s, y de la P4 (2→3 V) 0.08 s y 0.18 s. Se corrigieron resumen, sección del escalón, discusión del polo y conclusiones de `Informe_Practica2_Motor_Simple.tex`, se regeneró el PDF y se reemplazó `Practica2_entrega/Informe_Practica2_Motor_DC.pdf` (el ZIP no cambia). Si ya se subió a ENOVA, hay que reenviarlo. Actualizado `modulos/m7-modelado-identificacion.md`.
+
+## [2026-11-15] sintesis | Música clásica para estudiar
+
+Se guardó una selección de música clásica por tipo de tarea (concentración profunda, lectura y síntesis, arranque, repaso) con enlaces de búsqueda a YouTube y Spotify en [[estudio/musica-para-estudiar]].
