@@ -1459,3 +1459,7 @@ El informe de la P2 decía que el motor recorre 2/3 del salto en ~0.03 s. Ese n�
 ## [2026-11-15] sintesis | Música clásica para estudiar
 
 Se guardó una selección de música clásica por tipo de tarea (concentración profunda, lectura y síntesis, arranque, repaso) con enlaces de búsqueda a YouTube y Spotify en [[estudio/musica-para-estudiar]].
+
+## [2026-11-15] query | Dónde aprender música clásica
+
+Búsqueda web de opciones para aprender e interpretar música clásica: Conservatorio José María Rodríguez y Artes Musicales de la U. de Cuenca (presencial) y recursos online (Alison, IMSLP, Musopen, MuseScore). Guardado en [[estudio/donde-aprender-musica-clasica]].
