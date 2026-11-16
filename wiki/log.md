@@ -1487,3 +1487,7 @@ Guía de una fila por página (43 páginas) en Word, `Musica_Clasica/Beethoven_S
 ## [2026-11-16] sintesis | Mozart 35, guía detallada página por página
 
 Guía de una fila por página (36 páginas) en Word, `Musica_Clasica/Word/Mozart_Sinfonia_35_Guia_detallada.docx`. Quedan 15 sinfonías. Ver [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] sintesis | Schubert 8, guia detallada pagina por pagina
+
+Guia Word con una fila por pagina de musica (PDF 5-35, dos movimientos); mismas reservas de fiabilidad. Ver [[estudio/partituras-sinfonias-guias]].
