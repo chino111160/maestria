@@ -1479,3 +1479,7 @@ Lectura guiada de la Sinfonía n.º 5 (páginas 7 y 8 del PDF en detalle) y guí
 ## [2026-11-16] sintesis | Beethoven 5, guía detallada página por página
 
 Guía de una fila por página para las 98 páginas de música (PDF 7–104), en Word (`Musica_Clasica/Beethoven_Sinfonia_5_Guia_detallada.docx`) y como doc en línea. Ver [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] sintesis | Beethoven 1, guía detallada página por página
+
+Guía de una fila por página (43 páginas) en Word, `Musica_Clasica/Beethoven_Sinfonia_1_Guia_detallada.docx`. Quedan 16 sinfonías sin guía detallada. Ver [[estudio/partituras-sinfonias-guias]].
