@@ -1527,3 +1527,7 @@ Guia Word de 63 paginas de la Sinfonia n.o 8 (op. 93), con tabla PDF / que pasa 
 ## [2026-11-16] sintesis | Beethoven 4, guia detallada pagina por pagina
 
 Guia Word de 73 paginas de la Sinfonia n.o 4 (op. 60), con tabla PDF / que pasa / que buscar y aviso de fiabilidad. Ver [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] sintesis | Beethoven 6, guia detallada pagina por pagina
+
+Guia Word de 79 paginas de la Sinfonia n.o 6 «Pastoral» (op. 68), con tabla PDF / que pasa / que buscar y aviso de fiabilidad. Ver [[estudio/partituras-sinfonias-guias]].
