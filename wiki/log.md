@@ -1535,3 +1535,7 @@ Guia Word de 79 paginas de la Sinfonia n.o 6 «Pastoral» (op. 68), con tabla PD
 ## [2026-11-16] sintesis | Beethoven 3, guia detallada pagina por pagina
 
 Guia Word de 89 paginas de la Sinfonia n.o 3 «Heroica» (op. 55), con tabla PDF / que pasa / que buscar y aviso de fiabilidad. Ver [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] sintesis | Beethoven 7, guia detallada pagina por pagina
+
+Guia Word de 89 paginas para la Sinfonia n.º 7 (Poco sostenuto y Vivace, Allegretto, Presto con dos Trios, Allegro con brio); anota que el PDF 72 esta girado 180 grados. Ver [[estudio/partituras-sinfonias-guias]].
