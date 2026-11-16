@@ -10,11 +10,11 @@ estado: activo
 
 # Partituras de sinfonías y guías de lectura
 
-Las 18 partituras descargadas de IMSLP (dominio público) están en `Musica_Clasica/` (carpeta local; los PDF no se versionan). Cada sinfonía tiene una guía por movimiento (tempo, páginas del PDF, qué escuchar) como Claude Doc. Complementa [Dónde aprender música clásica](donde-aprender-musica-clasica.md) y [Música clásica para estudiar](musica-para-estudiar.md).
+Las 18 partituras descargadas de IMSLP (dominio público) están en `Musica_Clasica/PDF/` (carpeta local; los PDF no se versionan). Cada sinfonía tiene una guía por movimiento (tempo, páginas del PDF, qué escuchar) como Claude Doc. Complementa [Dónde aprender música clásica](donde-aprender-musica-clasica.md) y [Música clásica para estudiar](musica-para-estudiar.md).
 
 ## Guías
 
-| Sinfonía | Guía | Archivo en `Musica_Clasica/` |
+| Sinfonía | Guía | Archivo en `Musica_Clasica/PDF/` |
 | --- | --- | --- |
 | Mozart 35 «Haffner» | [guía](https://claude.ai/artifact/3CR34nTZYaApDrdk2izkhv) | `Mozart_Sinfonia_35_Dover_IMSLP979000.pdf` |
 | Mozart 38 «Praga» | [guía](https://claude.ai/artifact/LcAiKuAjbWAzu5T5FtfQjD) | `Mozart_Sinfonia_38_Dover_IMSLP984553.pdf` |
@@ -37,18 +37,18 @@ Las 18 partituras descargadas de IMSLP (dominio público) están en `Musica_Clas
 
 ## Guía página por página
 
-- [Beethoven 5, página por página](https://claude.ai/artifact/PWWPtF5jna3FyGJ41kRF4h) (98 páginas de música, PDF 7–104; Word: `Musica_Clasica/Beethoven_Sinfonia_5_Guia_pagina_por_pagina.docx`). Mapa por movimientos y secciones hecho con miniaturas de todas las páginas; las dos primeras páginas se comentaron con detalle en la conversación. El resto de las sinfonías tiene solo la guía por movimiento.
-- [Beethoven 5, guía detallada](https://claude.ai/artifact/GpdW3TqoFwf1ShjZCmkVdc): una fila por página (PDF 7–104) con qué pasa y qué marca buscar; Word completo con las 98 filas en `Musica_Clasica/Beethoven_Sinfonia_5_Guia_detallada.docx`. Hecha mirando imágenes de las páginas de dos en dos; las dinámicas y marcas citadas se leyeron en la imagen, pero las notas, tonalidades y compases no están verificados (PDF 37–38 con menos detalle). El documento en línea y el Word tienen el mismo texto, con las tablas completas. Los números impresos en la partitura tienen erratas (p. ej. PDF 78 dice 71): usar el número del PDF.
-- Guías detalladas solo en Word (una fila por página, mismo método y mismas reservas que la de Beethoven 5): `Musica_Clasica/Beethoven_Sinfonia_1_Guia_detallada.docx` (43 páginas). Pendientes: las otras 16 sinfonías (unas 1.060 páginas).
+- [Beethoven 5, página por página](https://claude.ai/artifact/PWWPtF5jna3FyGJ41kRF4h) (98 páginas de música, PDF 7–104; Word: `Musica_Clasica/Word/Beethoven_Sinfonia_5_Guia_pagina_por_pagina.docx`). Mapa por movimientos y secciones hecho con miniaturas de todas las páginas; las dos primeras páginas se comentaron con detalle en la conversación. El resto de las sinfonías tiene solo la guía por movimiento.
+- [Beethoven 5, guía detallada](https://claude.ai/artifact/GpdW3TqoFwf1ShjZCmkVdc): una fila por página (PDF 7–104) con qué pasa y qué marca buscar; Word completo con las 98 filas en `Musica_Clasica/Word/Beethoven_Sinfonia_5_Guia_detallada.docx`. Hecha mirando imágenes de las páginas de dos en dos; las dinámicas y marcas citadas se leyeron en la imagen, pero las notas, tonalidades y compases no están verificados (PDF 37–38 con menos detalle). El documento en línea y el Word tienen el mismo texto, con las tablas completas. Los números impresos en la partitura tienen erratas (p. ej. PDF 78 dice 71): usar el número del PDF.
+- Guías detalladas solo en Word (una fila por página, mismo método y mismas reservas que la de Beethoven 5): `Musica_Clasica/Word/Beethoven_Sinfonia_1_Guia_detallada.docx` (43 páginas). Pendientes: las otras 16 sinfonías (unas 1.060 páginas).
 
 ## Versión en Word
 
-Las 18 guías (las 17 de la tabla más la de Mozart 40) también están como `<Compositor>_Sinfonia_<N>_Guia_de_lectura.docx` en `Musica_Clasica/`. Los 17 nuevos se generaron localmente con el mismo texto que los documentos en línea (el exportador devuelve el Word en base64 y copiarlo a mano arriesga corromperlo); no se revisó su aspecto en Word. Los `.docx` y los PDF no se versionan (`.gitignore`); en el repo solo queda esta página y el índice `Musica_Clasica/LEEME_guias_de_lectura.md`.
+Las 18 guías (las 17 de la tabla más la de Mozart 40) también están como `<Compositor>_Sinfonia_<N>_Guia_de_lectura.docx` en `Musica_Clasica/Word/`. Los 17 nuevos se generaron localmente con el mismo texto que los documentos en línea (el exportador devuelve el Word en base64 y copiarlo a mano arriesga corromperlo); no se revisó su aspecto en Word. Los `.docx` y los PDF no se versionan (`.gitignore`); en el repo solo queda esta página y el índice `Musica_Clasica/LEEME_guias_de_lectura.md`.
 
 ## Notas
 
 - Los rangos de páginas salen de miniaturas del PDF; los tempos y comentarios de escucha son los habituales de cada obra, sin verificar página por página. En el 4.º movimiento de Beethoven 9 los límites de sección son los más inciertos.
 - Schubert 8 tiene solo dos movimientos (obra inconclusa); en su PDF las páginas 1–4 y 36 son portada, catálogo y publicidad. Mozart 38 tiene tres movimientos (sin minueto).
 - Método de lectura repetido en todas las guías: primera pasada con violines I y bajos, segunda añadiendo los vientos.
-- Duplicados: en `Musica_Clasica/` sobra un PDF de Beethoven 4 (`IMSLP504078-PMLP1585-…`), y los originales de las primeras nueve siguen en `Varios/partituras_sinfonias/`.
+- Duplicados: en `Musica_Clasica/PDF/` sobra un PDF de Beethoven 4 (`IMSLP504078-PMLP1585-…`), y los originales de las primeras nueve siguen en `Varios/partituras_sinfonias/`.
 - Cómo se descargaron: IMSLP exige aceptar un aviso; se obtuvo la URL del PDF en el navegador y se bajó con `curl`, con permiso explícito del usuario.

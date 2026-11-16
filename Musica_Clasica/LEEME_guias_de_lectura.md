@@ -1,11 +1,11 @@
 
 # Partituras de sinfonías y guías de lectura
 
-Las 18 partituras descargadas de IMSLP (dominio público) están en `Musica_Clasica/` (carpeta local; los PDF no se versionan). Cada sinfonía tiene una guía por movimiento (tempo, páginas del PDF, qué escuchar) como Claude Doc. Complementa [Dónde aprender música clásica](../wiki/estudio/donde-aprender-musica-clasica.md) y [Música clásica para estudiar](../wiki/estudio/musica-para-estudiar.md).
+Las 18 partituras descargadas de IMSLP (dominio público) están en `Musica_Clasica/PDF/` (carpeta local; los PDF no se versionan). Cada sinfonía tiene una guía por movimiento (tempo, páginas del PDF, qué escuchar) como Claude Doc. Complementa [Dónde aprender música clásica](../wiki/estudio/donde-aprender-musica-clasica.md) y [Música clásica para estudiar](../wiki/estudio/musica-para-estudiar.md).
 
 ## Guías
 
-| Sinfonía | Guía | Archivo en `Musica_Clasica/` |
+| Sinfonía | Guía | Archivo en `Musica_Clasica/PDF/` |
 | --- | --- | --- |
 | Mozart 35 «Haffner» | [guía](https://claude.ai/artifact/3CR34nTZYaApDrdk2izkhv) | `Mozart_Sinfonia_35_Dover_IMSLP979000.pdf` |
 | Mozart 38 «Praga» | [guía](https://claude.ai/artifact/LcAiKuAjbWAzu5T5FtfQjD) | `Mozart_Sinfonia_38_Dover_IMSLP984553.pdf` |
@@ -31,7 +31,7 @@ Las 18 partituras descargadas de IMSLP (dominio público) están en `Musica_Clas
 - Los rangos de páginas salen de miniaturas del PDF; los tempos y comentarios de escucha son los habituales de cada obra, sin verificar página por página. En el 4.º movimiento de Beethoven 9 los límites de sección son los más inciertos.
 - Schubert 8 tiene solo dos movimientos (obra inconclusa); en su PDF las páginas 1–4 y 36 son portada, catálogo y publicidad. Mozart 38 tiene tres movimientos (sin minueto).
 - Método de lectura repetido en todas las guías: primera pasada con violines I y bajos, segunda añadiendo los vientos.
-- Duplicados: en `Musica_Clasica/` sobra un PDF de Beethoven 4 (`IMSLP504078-PMLP1585-…`), y los originales de las primeras nueve siguen en `Varios/partituras_sinfonias/`.
+- Duplicados: en `Musica_Clasica/PDF/` sobra un PDF de Beethoven 4 (`IMSLP504078-PMLP1585-…`), y los originales de las primeras nueve siguen en `Varios/partituras_sinfonias/`.
 - Cómo se descargaron: IMSLP exige aceptar un aviso; se obtuvo la URL del PDF en el navegador y se bajó con `curl`, con permiso explícito del usuario.
 
 ## Versión en Word
