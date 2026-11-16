@@ -1495,3 +1495,7 @@ Guia Word con una fila por pagina de musica (PDF 5-35, dos movimientos); mismas 
 ## [2026-11-16] sintesis | Mozart 38, guia detallada pagina por pagina
 
 Guia Word con una fila por pagina (40 paginas, tres movimientos); lectura de baja resolucion, mismas reservas. Ver [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] sintesis | Haydn 94, guia detallada pagina por pagina
+
+Guia Word con una fila por pagina (48 paginas, cuatro movimientos); lectura de baja resolucion, mismas reservas. Ver [[estudio/partituras-sinfonias-guias]].
