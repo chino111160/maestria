@@ -39,7 +39,7 @@ Las 18 partituras descargadas de IMSLP (dominio público) están en `Musica_Clas
 
 - [Beethoven 5, página por página](https://claude.ai/artifact/PWWPtF5jna3FyGJ41kRF4h) (98 páginas de música, PDF 7–104; Word: `Musica_Clasica/Word/Beethoven_Sinfonia_5_Guia_pagina_por_pagina.docx`). Mapa por movimientos y secciones hecho con miniaturas de todas las páginas; las dos primeras páginas se comentaron con detalle en la conversación. El resto de las sinfonías tiene solo la guía por movimiento.
 - [Beethoven 5, guía detallada](https://claude.ai/artifact/GpdW3TqoFwf1ShjZCmkVdc): una fila por página (PDF 7–104) con qué pasa y qué marca buscar; Word completo con las 98 filas en `Musica_Clasica/Word/Beethoven_Sinfonia_5_Guia_detallada.docx`. Hecha mirando imágenes de las páginas de dos en dos; las dinámicas y marcas citadas se leyeron en la imagen, pero las notas, tonalidades y compases no están verificados (PDF 37–38 con menos detalle). El documento en línea y el Word tienen el mismo texto, con las tablas completas. Los números impresos en la partitura tienen erratas (p. ej. PDF 78 dice 71): usar el número del PDF.
-- Guías detalladas solo en Word (una fila por página, mismo método y mismas reservas que la de Beethoven 5): `Musica_Clasica/Word/Beethoven_Sinfonia_1_Guia_detallada.docx` (43 páginas). Pendientes: las otras 16 sinfonías (unas 1.060 páginas).
+- Guías detalladas solo en Word (una fila por página, mismo método y mismas reservas que la de Beethoven 5): `Musica_Clasica/Word/Beethoven_Sinfonia_1_Guia_detallada.docx` (43 páginas) y `Musica_Clasica/Word/Mozart_Sinfonia_35_Guia_detallada.docx` (36 páginas; menos fiable, la edición Dover es pequeña). Pendientes: las otras 15 sinfonías (unas 1.020 páginas).
 
 ## Versión en Word
 
