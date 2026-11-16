@@ -1519,3 +1519,7 @@ Guia Word con una fila por pagina (56 paginas, cuatro movimientos); lectura de b
 ## [2026-11-16] sintesis | Beethoven 2, guia detallada pagina por pagina
 
 Guia Word con una fila por pagina (62 paginas, cuatro movimientos, con letras de ensayo); mismas reservas de fiabilidad. Ver [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] sintesis | Beethoven 8, guia detallada pagina por pagina
+
+Guia Word de 63 paginas de la Sinfonia n.o 8 (op. 93), con tabla PDF / que pasa / que buscar y aviso de fiabilidad. Ver [[estudio/partituras-sinfonias-guias]].
