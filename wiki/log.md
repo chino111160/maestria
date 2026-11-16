@@ -1499,3 +1499,7 @@ Guia Word con una fila por pagina (40 paginas, tres movimientos); lectura de baj
 ## [2026-11-16] sintesis | Haydn 94, guia detallada pagina por pagina
 
 Guia Word con una fila por pagina (48 paginas, cuatro movimientos); lectura de baja resolucion, mismas reservas. Ver [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] sintesis | Schubert 5, guia detallada pagina por pagina
+
+Guia Word con una fila por pagina (48 paginas, cuatro movimientos); mismas reservas de fiabilidad. Ver [[estudio/partituras-sinfonias-guias]].
