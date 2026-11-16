@@ -1467,3 +1467,7 @@ Búsqueda web de opciones para aprender e interpretar música clásica: Conserva
 ## [2026-11-16] sintesis | Partituras de sinfonías y guías de lectura
 
 Se descargaron 18 partituras de IMSLP a `Musica_Clasica/` y se creó una guía por movimiento (Claude Doc) para cada una. Enlaces y notas en [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] sintesis | Guías de sinfonías en Word
+
+Se generaron los 17 Word de las guías por movimiento en `Musica_Clasica/` (junto al de Mozart 40). Documentado en [[estudio/partituras-sinfonias-guias]].

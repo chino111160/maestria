@@ -35,6 +35,10 @@ Las 18 partituras descargadas de IMSLP (dominio público) están en `Musica_Clas
 | Schubert 8 «Inconclusa» | [guía](https://claude.ai/artifact/9bjCofzQ8HKYRed2zmNMud) | `Schubert_Sinfonia_8_Breitkopf_IMSLP1017902.pdf` |
 | Schubert 9 «La Grande» | [guía](https://claude.ai/artifact/5Unq3qqVB2WGCYVS9Yxv6N) | `Schubert_Sinfonia_9_Peters_IMSLP245918.pdf` |
 
+## Versión en Word
+
+Las 18 guías (las 17 de la tabla más la de Mozart 40) también están como `<Compositor>_Sinfonia_<N>_Guia_de_lectura.docx` en `Musica_Clasica/`. Los 17 nuevos se generaron localmente con el mismo texto que los documentos en línea (el exportador devuelve el Word en base64 y copiarlo a mano arriesga corromperlo); no se revisó su aspecto en Word. Los `.docx` y los PDF no se versionan (`.gitignore`); en el repo solo queda esta página y el índice `Musica_Clasica/LEEME_guias_de_lectura.md`.
+
 ## Notas
 
 - Los rangos de páginas salen de miniaturas del PDF; los tempos y comentarios de escucha son los habituales de cada obra, sin verificar página por página. En el 4.º movimiento de Beethoven 9 los límites de sección son los más inciertos.
