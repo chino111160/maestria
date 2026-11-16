@@ -1463,3 +1463,7 @@ Se guardó una selección de música clásica por tipo de tarea (concentración 
 ## [2026-11-15] query | Dónde aprender música clásica
 
 Búsqueda web de opciones para aprender e interpretar música clásica: Conservatorio José María Rodríguez y Artes Musicales de la U. de Cuenca (presencial) y recursos online (Alison, IMSLP, Musopen, MuseScore). Guardado en [[estudio/donde-aprender-musica-clasica]].
+
+## [2026-11-16] sintesis | Partituras de sinfonías y guías de lectura
+
+Se descargaron 18 partituras de IMSLP a `Musica_Clasica/` y se creó una guía por movimiento (Claude Doc) para cada una. Enlaces y notas en [[estudio/partituras-sinfonias-guias]].

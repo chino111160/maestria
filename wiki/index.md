@@ -156,4 +156,5 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Repaso](estudio/repaso.md) — conceptos marcados para repasar.
 - [Música clásica para estudiar](estudio/musica-para-estudiar.md) — selección por tipo de tarea con enlaces de búsqueda a YouTube y Spotify (2026-11-15)
 - [Dónde aprender música clásica](estudio/donde-aprender-musica-clasica.md) — conservatorio y universidad en Cuenca más recursos online para aprender e interpretar (2026-11-15)
+- [Partituras de sinfonías y guías de lectura](estudio/partituras-sinfonias-guias.md) — 18 sinfonías (Mozart, Haydn, Beethoven, Schubert) con guía por movimiento (2026-11-16)
 - [Guía de repaso de la Práctica 4](estudio/guia-repaso-practica-4.md) — 8 capítulos para principiantes: voltaje, filtros, opamp y los seis análisis SPICE (M6, 2026-10-27)
