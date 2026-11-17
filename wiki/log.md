@@ -1563,3 +1563,7 @@ Las tres partes compilan con v6.1 en sus carpetas reales (`esp_driver_gpio`, `bu
 ## [2026-11-16] ingest | Práctica 5, Parte 3 remedida con ESP-IDF v6.1
 
 Se entrega con v6.1, así que se remidieron los stacks (6304 B en total, T_panel 1280 B) y las optimizaciones; `OPT_TEMP_TIMER` resultó casi inútil en v6.1. La cuota de Wokwi CLI se agotó antes de repetir el escenario funcional con el build final. Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
+
+## [2026-11-16] ingest | Práctica 5, informe técnico y ZIP
+
+Informe de 3 páginas en IEEEtran y lenguaje llano (como la Práctica 4) y `Alvarado_Efrain_Practica_5.zip` en `practica_5/entrega/`. Wokwi CLI agotó la cuota del plan gratuito (54 de 50 minutos, ventana móvil de 30 días), por lo que el escenario funcional de la Parte 3 con el build final quedó sin repetir; en VS Code solo se vio el arranque y el panel en reposo. Ver [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
