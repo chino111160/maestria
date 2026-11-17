@@ -1547,3 +1547,7 @@ Guia Word de 104 paginas para la Sinfonia n.º 9 en do mayor (Andante y Allegro 
 ## [2026-11-16] sintesis | Beethoven 9, guia detallada por paginas
 
 Guia Word para la Sinfonia n.º 9 (189 paginas, filas agrupadas); ultima de las 18 sinfonias. Fiable en tempos, textos y dobles barras; PDF 1 a 26 sin revisar a fondo. Ver [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] sintesis | Beethoven 9, PDF 1 a 26 revisados
+
+Se rehicieron las filas del primer movimiento (PDF 1 a 26) de la guía detallada de la Novena de Beethoven: ahora una fila por página, basada en dinámicas, tempos y orquestación legibles. Ver [[estudio/partituras-sinfonias-guias]].
