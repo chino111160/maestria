@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SynchroCity: mapa de la tesis</title>
+<style>
+:root{
+  --bg:#f4f7f9;--card:#ffffff;--ink:#14202e;--mut:#5a6b7b;--line:#d9e2e8;
+  --navy:#12304a;--teal:#1f7a8c;--amber:#d98a1f;--red:#c0392b;--green:#2e8b57;--steel:#5b7a96;
+  --soft:#eaf1f4;--onnavy:#ffffff;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0c1824;--card:#12263a;--ink:#e6eef4;--mut:#9db3c4;--line:#24415a;
+    --navy:#0a1c2c;--teal:#4cc0d6;--amber:#f2a541;--red:#ef7a6c;--green:#5fcf92;--steel:#8fb0cc;
+    --soft:#173149;--onnavy:#ffffff;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0c1824;--card:#12263a;--ink:#e6eef4;--mut:#9db3c4;--line:#24415a;
+  --navy:#0a1c2c;--teal:#4cc0d6;--amber:#f2a541;--red:#ef7a6c;--green:#5fcf92;--steel:#8fb0cc;
+  --soft:#173149;--onnavy:#ffffff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Calibri,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Cambria,Georgia,serif;line-height:1.2;margin:0}
+a{color:var(--teal)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+header.hero{background:var(--navy);color:var(--onnavy);padding:34px 0 26px}
+header.hero h1{font-size:clamp(26px,4.4vw,40px)}
+header.hero .sub{color:#c8d8e4;margin:8px 0 14px;font-size:clamp(15px,2.2vw,19px)}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;border:1px solid #ffffff44;border-radius:999px;padding:3px 11px;color:#dbe7ef}
+.chip.a{background:var(--amber);border-color:var(--amber);color:#14202e;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mut);font-size:14px;padding:5px 10px;border-radius:6px}
+nav a:hover{background:var(--soft);color:var(--ink)}
+nav button{margin-left:auto;font:inherit;font-size:13px;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer}
+section{padding:30px 0 6px}
+section>.wrap>h2{font-size:clamp(21px,3vw,27px);color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) section>.wrap>h2{color:var(--ink)}}
+:root[data-theme="dark"] section>.wrap>h2{color:var(--ink)}
+.lead{color:var(--mut);margin:4px 0 16px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{margin:0 0 6px}
+.card ul{margin:4px 0 0;padding-left:18px}
+.tag{display:inline-block;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;margin-bottom:4px}
+.t-teal{color:var(--teal)}.t-amber{color:var(--amber)}.t-red{color:var(--red)}.t-green{color:var(--green)}.t-steel{color:var(--steel)}
+.hl{background:var(--navy);color:var(--onnavy);border-radius:10px;padding:16px 18px}
+.hl .tag{color:var(--amber)}
+.hl p{margin:0;font-size:clamp(16px,2.2vw,19px)}
+.q{border-left:4px solid var(--amber);padding:2px 0 2px 14px;font-family:Cambria,Georgia,serif;font-size:clamp(17px,2.4vw,20px)}
+/* flujo */
+.flow{display:grid;gap:8px;grid-template-columns:1fr}
+.col{display:flex;flex-direction:column;gap:8px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.step b{display:block;font-size:15.5px}
+.step.src1{border-top:4px solid var(--teal)}.step.src2{border-top:4px solid var(--steel)}.step.src3{border-top:4px solid var(--amber)}
+.step.core{border-top:4px solid var(--navy)}.step.out{border-top:4px solid var(--green)}
+.arrow{align-self:center;color:var(--amber);font-size:26px;text-align:center;line-height:1}
+.arrow::before{content:"↓"}
+@media (min-width:940px){
+  .flow{grid-template-columns:1.15fr auto 1fr auto 1.2fr auto 1fr auto 1.15fr;align-items:center}
+  .arrow::before{content:"→"}
+}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+/* tablas */
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:left;padding:9px 12px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+td.n{font-weight:700;white-space:nowrap;color:var(--teal)}
+.tw{overflow-x:auto}
+.kpi{display:inline-block;background:var(--soft);border-radius:6px;padding:1px 8px;font-weight:600;font-size:14px;white-space:nowrap}
+/* cronograma */
+.stages{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.stage header{padding:10px 14px;color:#fff;font-weight:700}
+.stage.e1 header{background:var(--teal)}.stage.e2 header{background:var(--steel)}.stage.e3 header{background:var(--amber);color:#14202e}
+.stage header small{display:block;font-weight:400;opacity:.9}
+.stage ul{margin:0;padding:10px 14px 12px 30px;font-size:14.5px}
+.done{color:var(--green);font-weight:600}
+dl{margin:0;display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:6px 14px;font-size:15px}
+dt{font-weight:700;color:var(--teal)}dd{margin:0}
+@media (max-width:560px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+footer{padding:28px 0 40px;color:var(--mut);font-size:13.5px}
+@media print{nav,button{display:none}header.hero{padding:14px 0}section{padding:14px 0 0;break-inside:avoid}body{font-size:12px}}
+</style>
+</head>
+<body>
+
+<header class="hero"><div class="wrap">
+  <h1>SynchroCity · mapa de la tesis</h1>
+  <p class="sub">Sombra digital de tráfico urbano en Cuenca para evaluar control semafórico adaptativo</p>
+  <div class="meta">
+    <span class="chip">Efraín Alvarado · MCIE Cohorte IV · Universidad de Cuenca</span>
+    <span class="chip">Director: Ph.D. Pablo Andrés Barbecho Bautista</span>
+    <span class="chip">Protocolo corregido vigente</span>
+    <span class="chip a">Síntesis al 11-nov-2026</span>
+  </div>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#s60">Presentación</a><a href="#s1">Problema</a><a href="#s2">Arquitectura</a><a href="#s3">Objetivos</a>
+  <a href="#s4">Cronograma</a><a href="#s5">Éxito</a><a href="#s6">Riesgos</a><a href="#s7">Aportes</a>
+  <a href="#s8">Maestría</a><a href="#s9">Glosario</a>
+  <button id="th" type="button" title="Cambiar claro/oscuro">Claro / oscuro</button>
+</div></nav>
+
+<section id="s60"><div class="wrap">
+  <h2>Presentación para desarrollo</h2>
+  <div class="hl" style="margin-top:12px"><span class="tag">Idea central</span>
+    <p>Construir una <b>réplica virtual del tráfico</b> de 5 intersecciones de Cuenca, alimentada por <b>cámaras, mapas abiertos y registros históricos</b> combinados según su precisión, y usarla como banco de pruebas en simulación para saber si <b>semáforos adaptativos</b> reducen demoras y emisiones frente al ciclo fijo actual.</p>
+  </div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card"><span class="tag t-teal">1 · Medir</span><p>Dos cámaras con visión por computadora cuentan vehículos por carril (meta: error ≤ 5 %).</p></div>
+    <div class="card"><span class="tag t-steel">2 · Combinar</span><p>La fusión bayesiana pesa cada fuente según su error y estima también 3 intersecciones sin cámara (meta: MAPE ≤ 15 %).</p></div>
+    <div class="card"><span class="tag t-amber">3 · Probar</span><p>En SUMO se comparan tres controles: tiempo fijo, Webster dinámico y aprendizaje por refuerzo (meta: −20 % de demora).</p></div>
+  </div>
+</div></section>
+
+<section id="s1"><div class="wrap">
+  <h2>1 · Del problema a la pregunta</h2>
+  <p class="lead">Por qué existe el proyecto y qué vacío llena.</p>
+  <div class="grid g2">
+    <div class="card"><span class="tag t-red">Problema</span>
+      <p>Congestión creciente en Cuenca. El plan de referencia es un ciclo fijo de 90 s (42 s verde, 6 s ámbar, 42 s rojo) y la ciudad opera SCATS, cuyos datos internos no son públicos: no se puede replicar ni comparar con él.</p></div>
+    <div class="card"><span class="tag t-amber">Vacío (revisión PRISMA 2020)</span>
+      <p>De <b>53 estudios incluidos</b> (búsqueda del 27-oct-2026 en Scopus, IEEE Xplore y ACM DL), ninguno combina fuentes distintas con <b>fusión bayesiana</b> para controlar semáforos, ni propone una sombra digital con sincronización unidireccional en una ciudad latinoamericana. Unos 40 se validan solo en simulación; las mejoras reportadas van de 15,5 a 77 % (mediana 30 %).</p></div>
+  </div>
+  <div class="card" style="margin-top:12px"><span class="tag t-teal">Pregunta de investigación</span>
+    <p class="q">¿En qué medida una sombra digital sustentada en fusión bayesiana de datos heterogéneos puede caracterizar con fidelidad el estado de la red vial de Cuenca y constituirse en entorno de evaluación de algoritmos de control semafórico adaptativo, reduciendo el retraso vehicular y la huella de carbono respecto al control de tiempo fijo?</p></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><span class="tag t-green">Objetivo general</span>
+      <p>Desarrollar SynchroCity: una sombra digital del tráfico de Cuenca que combine cámaras, datos abiertos de red vial y registros históricos municipales, caracterice la congestión y sirva para evaluar algoritmos de control semafórico adaptativo.</p></div>
+    <div class="card"><span class="tag t-steel">Sombra, no gemelo</span>
+      <p>La información fluye <b>solo del mundo real al virtual</b>. La sombra no actúa sobre los semáforos reales; cerrar el lazo (gemelo digital) queda como trabajo futuro.</p></div>
+  </div>
+</div></section>
+
+<section id="s2"><div class="wrap">
+  <h2>2 · Arquitectura: de la cámara a la decisión</h2>
+  <p class="lead">Tres fuentes entran, una sola estimación sale, y sobre ella se prueban los controles.</p>
+  <div class="flow">
+    <div class="col">
+      <div class="step src1"><b>OpenStreetMap</b>Red vial: topología, carriles, geometría (licencia abierta ODbL)</div>
+      <div class="step src2"><b>Históricos EMOV-EP / DGM</b>Aforos, planes semafóricos, calendario: el patrón habitual</div>
+      <div class="step src3"><b>Cámaras (2 intersecciones)</b>YOLOv8 + ByteTrack en un Jetson Orin Nano; conteos por carril</div>
+    </div>
+    <div class="arrow"></div>
+    <div class="step core"><b>ETL</b>Homogeniza todo a ventanas de 1 y 5 minutos por nodo; MQTT o Kafka transportan los conteos</div>
+    <div class="arrow"></div>
+    <div class="col">
+      <div class="step core"><b>Fusión bayesiana · nivel 1</b>Cada fuente pesa 1/σ²; si una falla, el resto se reajusta (degradación controlada)</div>
+      <div class="step core"><b>Estimación espacio-temporal · nivel 2</b>Grafo de 5 nodos (2 observados + 3 estimados); STGCN/DCRNN, con ARIMA como alternativa; validación leave-one-out</div>
+    </div>
+    <div class="arrow"></div>
+    <div class="step out"><b>SOMBRA DIGITAL</b>Estado de la red y su incertidumbre, de lo real a lo virtual. Interfaz web abierta (Three.js / Leaflet)</div>
+    <div class="arrow"></div>
+    <div class="col">
+      <div class="step out"><b>SUMO + TraCI</b>Red de Cuenca desde OSM, calibrada con GEH ≤ 5 en ≥ 85 % de aforos</div>
+      <div class="step out"><b>Tres controles</b>Tiempo fijo · Webster dinámico · RL (PPO/DQN)</div>
+      <div class="step out"><b>Métricas y prueba</b>Demora, colas, tiempo de viaje, CO₂; Wilcoxon pareado; ablación</div>
+    </div>
+  </div>
+  <p class="note">La anonimización va antes de guardar nada: se pixelan matrículas y rostros, no se almacena video crudo y los identificadores de seguimiento son seudónimos (LOPDP, Ecuador 2021). El video no sale del Jetson: se envían solo conteos.</p>
+</div></section>
+
+<section id="s3"><div class="wrap">
+  <h2>3 · Seis objetivos, una cadena</h2>
+  <p class="lead">Cada paso alimenta al siguiente: la visión a la fusión, la fusión al simulador, el simulador a la evaluación.</p>
+  <div class="tw"><table>
+    <thead><tr><th>OE</th><th>Qué se hace</th><th>Meta o entregable</th><th>Etapas</th></tr></thead>
+    <tbody>
+      <tr><td class="n">OE1</td><td>Revisión sistemática PRISMA 2020 sobre sombras digitales, visión vehicular, fusión de datos en ITS y control semafórico adaptativo</td><td>Matriz comparativa de 53 estudios <span class="done">· ejecutada el 27-oct-2026</span></td><td>E1</td></tr>
+      <tr><td class="n">OE2</td><td>Módulo de visión: detectar, clasificar y contar vehículos en 2 intersecciones con cámara propia; construir el dataset <b>Cuenca-ITS</b></td><td><span class="kpi">≥ 3 000 fotogramas</span> <span class="kpi">CPE ≤ 5 %</span> en hora pico</td><td>E1–E2</td></tr>
+      <tr><td class="n">OE3</td><td>Modelo de fusión bayesiana y estimación espacio-temporal sobre el grafo híbrido de 5 nodos</td><td><span class="kpi">MAPE ≤ 15 %</span> (leave-one-out en nodos observados)</td><td>E1–E2</td></tr>
+      <tr><td class="n">OE4</td><td>Co-simulador SUMO/TraCI de Cuenca desde OSM, con el MDP del agente de RL y restricciones de seguridad</td><td>Red calibrada <span class="kpi">GEH ≤ 5 en ≥ 85 %</span> de aforos</td><td>E2–E3</td></tr>
+      <tr><td class="n">OE5</td><td>Comparar tiempo fijo, Webster dinámico y PPO/DQN sobre la sombra; estudio de ablación (quitar cada fuente)</td><td><span class="kpi">−20 % de demora</span>, Wilcoxon pareado (α = 0,05), ≥ 30 réplicas; CO₂ con HBEFA 4.2</td><td>E3</td></tr>
+      <tr><td class="n">OE6</td><td>Publicar y transferir resultados</td><td>Artículo Q1/Q2, ponencia (VEHITS 2027 / IEEE ITSC 2027), repositorio público con código, modelos y dataset</td><td>E2–E3</td></tr>
+    </tbody>
+  </table></div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><span class="tag t-teal">Los controles, en una línea</span>
+      <dl>
+        <dt>Tiempo fijo</dt><dd>Línea base: el plan actual de 90 s, reproducido en SUMO.</dd>
+        <dt>Webster dinámico</dt><dd>Fórmulas clásicas que recalculan ciclo y verde cada 15 min con la demanda estimada; válido solo con saturación x &lt; 0,85. Hace de sustituto de SCATS.</dd>
+        <dt>RL (PPO/DQN)</dt><dd>Agente que aprende por prueba y error: decide cada 5 s extender o cambiar de fase, con verde mínimo 5 s, máximo 90 s y despeje de 3 s; recompensa = menos el retraso acumulado.</dd>
+      </dl></div>
+    <div class="card"><span class="tag t-amber">La comparación justa</span>
+      <p>Misma demanda y mismas semillas para los tres controles. La mejora se contrasta con una prueba de Wilcoxon pareada sobre la <b>reducción relativa</b> de cada réplica frente al 20 % acordado de antemano. Conviene definir antes de correr: cuál es el «mejor esquema», cómo se tratan varios escenarios y que las semillas de evaluación sean distintas de las de entrenamiento.</p></div>
+  </div>
+</div></section>
+
+<section id="s4"><div class="wrap">
+  <h2>4 · Cronograma: noviembre 2026 – diciembre 2027</h2>
+  <p class="lead">Tres etapas.</p>
+  <div class="stages">
+    <div class="stage e1"><header>E1 · Cimientos<small>nov 2026 – feb 2027</small></header><ul>
+      <li>Revisión PRISMA (<span class="done">hecha</span>)</li>
+      <li>Marco comparativo y reducción del estado del arte</li>
+      <li>Adquisición de video, anonimización y arranque de Cuenca-ITS</li>
+      <li>Integración OSM + EMOV-EP y grafo de 5 nodos</li></ul></div>
+    <div class="stage e2"><header>E2 · Visión y fusión<small>mar – jul 2027</small></header><ul>
+      <li>Entrenar y comparar YOLOv8 / YOLO-NAS / RF-DETR; medir error de homografía</li>
+      <li>Seguimiento y conteo en el dispositivo de borde</li>
+      <li>ETL y modelo de fusión; validación leave-one-out y degradación controlada</li>
+      <li>Inicio de la red SUMO, el MDP y la interfaz</li>
+      <li>Redacción del artículo</li></ul></div>
+    <div class="stage e3"><header>E3 · Simulación y cierre<small>ago – dic 2027</small></header><ul>
+      <li>Terminar SUMO, agente de RL e interfaz visual</li>
+      <li>Evaluación comparativa y estudio de ablación</li>
+      <li>Análisis estadístico (Wilcoxon, IC 95 %) y emisiones HBEFA 4.2</li>
+      <li>Sometimiento a VEHITS / ITSC 2027 y defensa de tesis</li></ul></div>
+  </div>
+  <p class="note">Hay dos puntos de riesgo en la ruta: conseguir las cámaras y los datos de EMOV-EP en E1, y el costo de cómputo del RL en E3.</p>
+</div></section>
+
+<section id="s5"><div class="wrap">
+  <h2>5 · Cuándo se considera logrado</h2>
+  <p class="lead">Criterios de aceptación fijados antes de experimentar (hipótesis de trabajo, no resultados).</p>
+  <div class="grid g3">
+    <div class="card"><span class="tag t-teal">Datos</span><p>Dataset Cuenca-ITS publicado con ≥ 3 000 fotogramas anotados en cinco clases.</p></div>
+    <div class="card"><span class="tag t-teal">Visión</span><p>Error de conteo CPE ≤ 5 % en hora pico en las 2 intersecciones instrumentadas.</p></div>
+    <div class="card"><span class="tag t-steel">Fusión</span><p>MAPE ≤ 15 % en nodos observados y degradación controlada verificada empíricamente.</p></div>
+    <div class="card"><span class="tag t-amber">Control</span><p>Reducción de la demora media ≥ 20 % con el mejor esquema adaptativo frente al tiempo fijo, con Wilcoxon pareado (α = 0,05) y ≥ 30 réplicas.</p></div>
+    <div class="card"><span class="tag t-amber">Emisiones</span><p>Reducción de CO₂ con HBEFA 4.2 ajustado a la flota y altitud de Cuenca; el umbral se fija tras calibrar el modelo.</p></div>
+    <div class="card"><span class="tag t-green">Difusión</span><p>Artículo Q1/Q2 sometido, una ponencia internacional y plataforma abierta sobre el grafo de 5 nodos.</p></div>
+  </div>
+  <p class="note">Si alguna meta no se alcanza, se reporta igual: se está evaluando una hipótesis. El 20 % se apoya en las mejoras que reporta la literatura en simulación (mediana de 30 % en la revisión), pero esas cifras no son comparables entre sí.</p>
+</div></section>
+
+<section id="s6"><div class="wrap">
+  <h2>6 · Riesgos y limitaciones</h2>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="tw"><table>
+      <thead><tr><th>Riesgo</th><th>Mitigación</th></tr></thead>
+      <tbody>
+        <tr><td>Sin acceso a cámaras municipales</td><td>2 cámaras IP propias en las intersecciones piloto</td></tr>
+        <tr><td>Mapa OSM incompleto o desactualizado</td><td>Levantamiento con GPS y verificación en campo</td></tr>
+        <tr><td>Waze for Cities: convenio no aprobado</td><td>El diseño no depende de esa fuente</td></tr>
+        <tr><td>Históricos EMOV-EP incompletos</td><td>Cruzar fuentes y limpiar a mano</td></tr>
+        <tr><td>Costo de cómputo del RL</td><td>Webster como respaldo; PPO con paralelismo</td></tr>
+        <tr><td>Error de homografía por pendiente &gt; 0,8 m</td><td>Calibración PnP con el relieve de la calzada</td></tr>
+        <tr><td>Pocas motos y triciclos en los datos</td><td>Más ejemplos y aumento de datos</td></tr>
+      </tbody></table></div>
+    <div class="card" style="border-color:var(--red)"><span class="tag t-red">Limitaciones declaradas</span>
+      <ul>
+        <li>Alcance: 2 intersecciones con cámara y un grafo de 5 nodos; no se extrapola a toda la ciudad.</li>
+        <li>Error compuesto de la cadena aforo → visión → estimación: √(5² + 15²) ≈ 15,8 % en el mejor caso.</li>
+        <li>Sin comparación directa con SCATS (datos no públicos); Webster actúa de sustituto.</li>
+        <li>Webster solo es válido para saturación x &lt; 0,85.</li>
+        <li>Homografía plana sobre topografía andina.</li>
+        <li>Revisión de literatura hecha por una sola persona; Web of Science no pudo consultarse.</li>
+        <li>Resultados en simulación: la transferencia a la calle sigue abierta.</li>
+      </ul></div>
+  </div>
+</div></section>
+
+<section id="s7"><div class="wrap">
+  <h2>7 · Qué aporta</h2>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><span class="tag t-teal">1 · Sombra que resiste fallas</span><p>Sigue funcionando si cae una fuente y avisa cuánta confianza tiene.</p></div>
+    <div class="card"><span class="tag t-teal">2 · Dataset Cuenca-ITS</span><p>Datos abiertos de tráfico mixto andino: autos, camionetas, buses, motos y triciclos.</p></div>
+    <div class="card"><span class="tag t-amber">3 · Banco de pruebas semafórico</span><p>Tres formas de control comparadas con estadística y emisiones locales.</p></div>
+    <div class="card"><span class="tag t-amber">4 · Revisión sistemática</span><p>53 estudios revisados con un método explícito y un vacío identificado.</p></div>
+  </div>
+  <p class="note">Siguiente paso natural: validada la sombra, cerrar el lazo hacia un gemelo digital.</p>
+</div></section>
+
+<section id="s8"><div class="wrap">
+  <h2>8 · Cómo se conecta con la maestría</h2>
+  <p class="lead">La tesis es el punto donde convergen varios módulos.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Módulo</th><th>Qué aporta a SynchroCity</th></tr></thead>
+    <tbody>
+      <tr><td class="n">M1</td><td>Método: revisión sistemática (Kitchenham / PRISMA 2020), planteamiento del problema e hipótesis.</td></tr>
+      <tr><td class="n">M5</td><td>Seis informes que aplican Dijkstra, Floyd-Warshall, Ford-Fulkerson/Edmonds-Karp, K-means, Louvain y Percolación a componentes de SynchroCity. La percolación formaliza la degradación controlada. Esos informes se escribieron con una arquitectura previa (con capa de Google Maps/Waze); el protocolo vigente usa OpenStreetMap.</td></tr>
+      <tr><td class="n">M8</td><td>Capa de datos industriales: OPC UA, suscripciones, calidad del dato (Good/Uncertain/Bad como degradación controlada), registro de datos, MQTT.</td></tr>
+      <tr><td class="n">M4 · M6 · M7</td><td>Conexiones naturales aún sin página propia en el wiki: ciencia de datos (fusión y estimación), sistemas embebidos (inferencia en el Jetson) y modelado e identificación (calibración del simulador).</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section id="s9"><div class="wrap">
+  <h2>9 · Glosario de una línea</h2>
+  <div class="card" style="margin-top:12px"><dl>
+    <dt>Sombra digital</dt><dd>Réplica virtual que se actualiza desde lo real, sin actuar sobre ello.</dd>
+    <dt>CSA</dt><dd>Control semafórico adaptativo: los tiempos se ajustan a la demanda.</dd>
+    <dt>Fusión bayesiana</dt><dd>Combinar fuentes dando más peso a las más precisas (peso = 1/σ²).</dd>
+    <dt>CPE</dt><dd>Error porcentual de conteo: |contado − real| / real.</dd>
+    <dt>MAPE</dt><dd>Error porcentual absoluto medio de la estimación del flujo.</dd>
+    <dt>Leave-one-out</dt><dd>Ocultar un nodo, estimarlo con los demás y compararlo con lo medido.</dd>
+    <dt>GEH</dt><dd>Índice de ajuste entre el flujo simulado y el contado: √(2(M−C)²/(M+C)).</dd>
+    <dt>MDP</dt><dd>Formulación del problema del agente de RL: estados, acciones, recompensa y transición.</dd>
+    <dt>Ablación</dt><dd>Quitar una fuente de datos y medir cuánto empeora el sistema.</dd>
+    <dt>Wilcoxon pareado</dt><dd>Prueba no paramétrica que compara pares de réplicas (fijo vs. adaptativo con la misma semilla).</dd>
+  </dl></div>
+</div></section>
+
+<footer><div class="wrap">
+  Fuente: protocolo corregido vigente (MCIE_Efrain_Alvarado_Final_4_corregido), con el wiki del vault para la conexión con los módulos. Las cifras de los ejemplos y metas son hipótesis de trabajo, no resultados del proyecto.
+</div></footer>
+
+<script>
+(function(){
+  var b=document.getElementById('th'),r=document.documentElement;
+  try{var s=localStorage.getItem('sc-theme');if(s)r.setAttribute('data-theme',s)}catch(e){}
+  b.addEventListener('click',function(){
+    var dark=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+    var n=dark?'light':'dark';r.setAttribute('data-theme',n);
+    try{localStorage.setItem('sc-theme',n)}catch(e){}
+  });
+})();
+</script>
+</body>
+</html>
