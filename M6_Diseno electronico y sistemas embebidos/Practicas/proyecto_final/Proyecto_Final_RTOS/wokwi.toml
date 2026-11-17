@@ -1,0 +1,8 @@
+[wokwi]
+version = 1
+# Según la guía de Wokwi para ESP-IDF: firmware = flasher_args.json y elf = ELF de la aplicación,
+# con el nombre que lleve project(...) en CMakeLists.txt.
+firmware = 'build/flasher_args.json'
+elf = 'build/proyecto_final_rtos.elf'
+# Puerto para depurar con GDB (ver docs/03-verificacion.md, capa 5)
+gdbServerPort = 3333

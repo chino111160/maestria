@@ -1,0 +1,20 @@
+# Escenario de Wokwi CLI (API alpha). El nombre del control del potenciómetro ('position') NO está
+# verificado: confírmalo en docs.wokwi.com (wokwi-potentiometer) antes de confiar en el resultado.
+# Cada nivel espera un resumen de 1 s; los textos esperados salen del formato de tLog en main/main.c.
+name: 'Niveles de carga - Tema 1'
+version: 1
+author: 'Efraín Alvarado'
+steps:
+  - wait-serial: 'ARRANQUE: tres tareas RM'
+  - set-control: { part-id: pot1, name: position, value: 0.20 }
+  - delay: 4000ms
+  - wait-serial: 'factor=0.8'
+  - set-control: { part-id: pot1, name: position, value: 0.53 }
+  - delay: 4000ms
+  - wait-serial: 'factor=1.3'
+  - set-control: { part-id: pot1, name: position, value: 0.67 }
+  - delay: 4000ms
+  - wait-serial: 'factor=1.5'
+  - set-control: { part-id: pot1, name: position, value: 0.80 }
+  - delay: 4000ms
+  - wait-serial: 'PLAZO INCUMPLIDO'

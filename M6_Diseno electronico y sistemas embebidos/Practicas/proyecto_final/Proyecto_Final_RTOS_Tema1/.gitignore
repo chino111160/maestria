@@ -1,0 +1,9 @@
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+*.log
+# Nunca versionar el token de Wokwi
+.env
+*.token

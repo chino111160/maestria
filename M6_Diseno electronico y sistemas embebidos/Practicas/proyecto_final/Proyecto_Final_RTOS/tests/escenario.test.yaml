@@ -1,0 +1,17 @@
+# Escenario de Wokwi CLI (formato documentado como alpha en docs.wokwi.com/wokwi-ci/automation-scenarios).
+# Pasos documentados: wait-serial, delay (con unidad, p. ej. 500ms), set-control, expect-pin, write-serial.
+# No existe un paso "expect-text" dentro del YAML: para eso se usa wait-serial, o el flag --expect-text de la CLI.
+#
+# MARCADOR: coincide con el main.c de arranque. Sustituir por los pasos que salgan de docs/01-diseno.md §4.
+name: 'Marcador - arranque del firmware'
+version: 1
+author: 'Efraín Alvarado'
+steps:
+  - wait-serial: 'MARCADOR: cadena de compilacion y simulacion OK'
+  # Ejemplo de forma (no de contenido), si el circuito tiene un potenciómetro "pot1":
+  # - set-control:
+  #     part-id: pot1
+  #     name: position
+  #     value: 0.8
+  # - delay: 500ms
+  # - wait-serial: 'TODO texto esperado'

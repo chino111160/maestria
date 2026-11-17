@@ -1,0 +1,80 @@
+% Plantilla del informe del proyecto final (enunciado v2): IEEE de conferencia, dos columnas, 4 a 6 páginas,
+% tercera persona impersonal, figuras y tablas numeradas, referencias en formato IEEE (mínimo 6, al menos 3 primarias).
+% Todo lo marcado TODO lo escribe el estudiante.
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{TODO: título (Verificación del firmware generado por IA para ESP32 con FreeRTOS)}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: Diseño Electrónico y Sistemas Embebidos --- Tutor: Ing. Juan Diego Belesaca, MsC.\\
+TODO: mes y año\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+TODO: 150 a 250 palabras. Qué se investigó, qué se demostró en Wokwi, qué se midió y la conclusión principal.
+\end{abstract}
+
+\begin{IEEEkeywords}
+FreeRTOS, ESP32, verificación de firmware, análisis estático, MISRA C, Wokwi.
+\end{IEEEkeywords}
+
+\section{Introducción}
+TODO: problema que resuelve el tema, objetivo y estructura del documento.
+
+\section{Marco teórico}
+TODO: responde las preguntas guía de la Tabla~1 del enunciado (errores típicos de la IA en embebidos; análisis estático; MISRA C; GDB en Wokwi; Wokwi CLI) y su relación con el nodo de monitoreo del curso. Ver \code{docs/05-investigacion.md}.
+
+\section{Metodología}
+TODO: diseño de la demostración (\code{docs/01-diseno.md}), especificación entregada a la IA (\code{docs/02-especificacion-ia.md}) y criterios de verificación (\code{docs/03-verificacion.md}).
+
+\begin{table}[t]
+\caption{TODO: tareas de la demostración.}
+\label{tab:tareas}
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+Tarea & Prioridad & Periodo & Pila & Núcleo \\
+\midrule
+TODO & & & & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Resultados medidos en Wokwi}
+TODO: cada cifra debe poder rastrearse a un archivo de \code{docs/evidencia/}. Incluir la tabla de defectos detectados por capa.
+
+\section{Discusión}
+TODO: qué detectó cada capa y qué dejó pasar; defectos que ninguna herramienta vio; \textbf{limitaciones de la simulación} (obligatorio), incluido si fue posible obtener trazas de ejecución y qué se usó en su lugar.
+
+\section{Conclusiones}
+TODO.
+
+\section*{Declaración de uso de IA}
+TODO: declarar qué herramienta de IA se usó, en qué etapas (generación del código, otras), qué errores produjo y cómo se corrigieron. La bitácora de prompts completa se entrega en el ZIP.
+
+\begin{thebibliography}{00}
+\bibitem{barry} R. Barry, \emph{Mastering the FreeRTOS Real Time Kernel}. TODO: edición, año y editorial.
+\bibitem{espidf} Espressif Systems, ``ESP-IDF Programming Guide,'' TODO: versión y URL de acceso.
+\bibitem{wokwi} Wokwi, ``Wokwi CI documentation,'' \url{https://docs.wokwi.com}, TODO: fecha de consulta.
+% TODO: al menos tres más (cppcheck, clang-tidy, MISRA C, calidad del código generado por IA)
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,7 @@
+[wokwi]
+version = 1
+# Misma configuración que ../wokwi.toml, con las rutas relativas a esta carpeta.
+# La extensión de VS Code busca wokwi.toml junto al diagram.json.
+firmware = '../build/flasher_args.json'
+elf = '../build/proyecto_final_rtos.elf'
+gdbServerPort = 3333
