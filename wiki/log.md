@@ -1567,3 +1567,7 @@ Se entrega con v6.1, así que se remidieron los stacks (6304 B en total, T_panel
 ## [2026-11-16] ingest | Práctica 5, informe técnico y ZIP
 
 Informe de 3 páginas en IEEEtran y lenguaje llano (como la Práctica 4) y `Alvarado_Efrain_Practica_5.zip` en `practica_5/entrega/`. Wokwi CLI agotó la cuota del plan gratuito (54 de 50 minutos, ventana móvil de 30 días), por lo que el escenario funcional de la Parte 3 con el build final quedó sin repetir; en VS Code solo se vio el arranque y el panel en reposo. Ver [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
+
+## [2026-11-17] ingest | Proyecto final de M7: informe del motor DC y validación consolidada
+
+Se asumió el **motor DC del EPC** como proyecto final (el curso no fija el sistema). Nuevo `Practicas/proyecto_final/`: `pf_validacion_motor.m` (cinco modelos ajustados solo con la PRBS de identificación y evaluados en identificación, validación y datos frescos de la Práctica 5), `Informe_Proyecto_Final_Motor_DC.tex/.pdf` (IEEE, 4 págs.) y `Proyecto_final_entrega/` con PDF + ZIP solo MATLAB, probado desde copia limpia. ARX [1 2 0]: FIT 75.5 / 74.3 / 71.1 %; ningún modelo pasa la prueba de blancura en datos frescos y la ganancia queda 30 % bajo la real. Pendiente: confirmar el proyecto y el formato con ENOVA, corregir τ≈0.03 s en el informe de la P1 y preparar la sustentación del 1-dic. Detalle en [m7](modulos/m7-modelado-identificacion.md) y [pendientes](estudio/pendientes.md).
