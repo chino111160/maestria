@@ -168,8 +168,8 @@ Los resultados de cada variante están en `evidencia_idf61/resumen_*.txt` y los 
 
 ## Entregables de la guía
 
-- Proyecto completo en un ZIP con el nombre del estudiante: **pendiente** (hay que excluir `build/` y `sdkconfig`; se puede generar a pedido).
-- Informe técnico en PDF con las tres partes: **pendiente**.
+- Proyecto completo en un ZIP con el nombre del estudiante: **hecho** (`../entrega/Alvarado_Efrain_Practica_5.zip`, sin `build/` ni `sdkconfig`).
+- Informe técnico en PDF con las tres partes: **hecho** (`../entrega/Informe_Practica_5.pdf`, fuente LaTeX en `../entrega/informe_fuente/`).
 
 ## Uso de IA
 

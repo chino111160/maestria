@@ -1,0 +1,188 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\addto\captionsspanish{\renewcommand{\tablename}{Tabla}}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\begin{document}
+
+\title{Nodo de monitoreo de un tablero eléctrico con FreeRTOS en ESP32}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: Diseño Electrónico y Sistemas Embebidos --- Tutor: Ing. Juan Diego Belesaca, MsC.\\
+Noviembre de 2026\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+En esta práctica se programó, en tres partes, un nodo que vigila un tablero eléctrico con un ESP32. El nodo mide la corriente y la temperatura, enciende un LED si la corriente es alta, activa un ventilador si hace calor y muestra el estado en la consola. Primero se dividió el trabajo en tareas; después se agregó una forma ordenada de que las tareas se comuniquen y un pulsador que responde casi al instante; y al final se midió cuánta memoria usa cada tarea y se redujo la memoria reservada de 16\,384 a 6304 bytes. Todo se probó en el simulador Wokwi.
+\end{abstract}
+
+\begin{IEEEkeywords}
+FreeRTOS, ESP32, sistemas embebidos, tareas, Wokwi.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Un sistema embebido hace varias cosas a la vez: mide, decide y muestra. FreeRTOS~\cite{barry} permite escribir cada trabajo como una \emph{tarea} separada y se encarga de repartir el procesador entre ellas. Cada tarea tiene un tiempo de repetición, una \emph{prioridad} (la de mayor prioridad pasa primero) y una cantidad de memoria reservada, llamada \emph{stack}.
+
+El nodo simula un tablero eléctrico. La corriente se representa con un potenciómetro (de 0 a 20~A; la alarma salta sobre 15~A) y la temperatura con un sensor NTC (el ventilador se activa sobre 40~\textdegree C). La práctica tuvo tres partes:
+\begin{itemize}
+\item \textbf{Parte 1:} dividir el programa en tareas.
+\item \textbf{Parte 2:} hacer que las tareas se comuniquen sin desorden y atender un pulsador.
+\item \textbf{Parte 3:} medir la memoria y el procesador que usa cada tarea y mejorar.
+\end{itemize}
+
+\section{Circuito y herramientas}
+El circuito (Tabla~\ref{tab:pines}) se armó en el simulador Wokwi con un ESP32. El programa está escrito en C con ESP-IDF. La guía pedía la versión 5 de ESP-IDF; las Partes 1 y 2 se hicieron con la 5.3 y la Parte 3 con la 6.1. Al final se compilaron las tres con la 6.1 y se repitieron en el simulador las pruebas de las Partes 1 y 2. Esto importa porque la versión 6.1 usa menos stack, así que los números de la Parte 3 valen para ella.
+
+\begin{table}[t]
+\centering
+\caption{Conexiones del circuito.}
+\label{tab:pines}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Componente & Pin del ESP32 & Uso \\
+\midrule
+Potenciómetro & GPIO34 & corriente \\
+Sensor NTC & GPIO35 & temperatura \\
+Pulsador & GPIO27 & apagar la alarma \\
+LED rojo & GPIO26 & alarma \\
+Módulo relé & GPIO25 & ventilador \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Parte 1: tres tareas}
+Se hicieron tres tareas (Tabla~\ref{tab:p1}). La que se repite más seguido tiene la prioridad más alta. Entre la de temperatura y la del panel, que se repiten igual, se dio más prioridad a la temperatura: si se retrasa, el tablero se calienta sin ventilador, mientras que si el panel se retrasa solo se atrasa lo que se muestra.
+
+\begin{table}[t]
+\centering
+\caption{Las tareas de la Parte 1.}
+\label{tab:p1}
+\footnotesize
+\begin{tabular}{@{}lp{3.0cm}rr@{}}
+\toprule
+Tarea & Qué hace & Cada (ms) & Prior. \\
+\midrule
+T\_corriente & Lee la corriente, controla el LED & 100 & 3 \\
+T\_temperatura & Lee la temperatura, controla el relé & 1000 & 2 \\
+T\_panel & Muestra el estado en la consola & 1000 & 1 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Resultados.} En 2 minutos de simulación cada tarea se repitió siempre en su tiempo, sin reinicios ni errores. Al subir el potenciómetro aparece el aviso de sobrecorriente y se enciende el LED; con el sensor a 60~\textdegree C el panel muestra el ventilador \code{ENCENDIDO}.
+
+\textbf{Dos defectos a propósito.} Las tareas compartían datos sin protección y dos tareas escribían en la consola a la vez, así que el panel podía salir mezclado con los avisos. La Parte 2 los corrige.
+
+\section{Parte 2: orden entre tareas y un pulsador}
+Para cada defecto se usó una herramienta de FreeRTOS:
+\begin{itemize}
+\item \textbf{Cola:} una fila donde T\_corriente y T\_temperatura dejan sus lecturas y T\_panel las recoge. Así ya no comparten variables.
+\item \textbf{Mutex:} un turno para usar la consola. Una tarea lo toma antes de escribir y lo devuelve al terminar, y por eso el panel ya no se mezcla.
+\item \textbf{Aviso desde el pulsador:} cuando se presiona, el ESP32 solo avisa a una nueva tarea, T\_alarma, que apaga el LED. La guía pedía responder en menos de 50~ms.
+\end{itemize}
+
+Una decisión importante: el LED se enciende solo en el momento en que la corriente \emph{pasa} de 15~A. Si se encendiera en cada lectura, el pulsador nunca podría apagarlo mientras la corriente siguiera alta.
+
+\textbf{Resultados.} En una prueba de 2 minutos con 33 ráfagas de pulsaciones se obtuvieron 124 paneles ordenados, sin mezclas, y 33 alarmas reconocidas de 33. La respuesta del pulsador tardó entre 19 y 40 microsegundos, muy por debajo de los 50~ms pedidos. Con la versión 6.1 la prueba funcional se repitió y dio el mismo resultado.
+
+\textbf{Una limitación.} La cola de 10 elementos de la guía es corta: entre dos impresiones del panel llegan 10 lecturas de corriente y 1 de temperatura, y la de temperatura se pierde en cada ciclo. El ventilador funciona bien, pero el panel muestra una temperatura vieja. Esto se confirmó en la Parte 3.
+
+\section{Parte 3: medir y mejorar}
+\subsection{Qué se midió}
+Se agregó una tarea que cada 5~s imprime una tabla con la memoria reservada y la que realmente usó cada tarea, la memoria libre del sistema, cuánto procesador usa cada tarea y si la cola perdió lecturas. Antes de cada cambio se escribió qué se esperaba, y el cambio se aceptó solo si la medición lo confirmaba.
+
+\subsection{Menos memoria reservada}
+Cada tarea tenía 3072~bytes de stack. La guía da una regla: tomar lo que la tarea realmente usó y sumarle 30~\%. Había una trampa: dos tareas usaban poco porque casi nunca imprimen, salvo cuando falla la lectura del sensor. Si se ajustaban con esa medición, la primera falla real habría hecho reiniciar el ESP32. Por eso se probó también el caso de falla, y esas tareas subieron de unos 600 a unos 950~bytes de uso.
+
+El resultado (Tabla~\ref{tab:stacks} y Fig.~\ref{fig:stacks}) fue pasar de 16\,384 a 6304~bytes, 61,5~\% menos. Después se hizo una prueba de 2 minutos sin ningún reinicio.
+
+\begin{table}[t]
+\centering
+\caption{Stack de cada tarea (bytes).}
+\label{tab:stacks}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Tarea & Guía & Ajustado \\
+\midrule
+T\_alarma & 3072 & 1152 \\
+T\_corriente & 3072 & 1248 \\
+T\_temperatura & 3072 & 1216 \\
+T\_panel & 3072 & 1280 \\
+T\_monitor & 4096 & 1408 \\
+\midrule
+Total & 16\,384 & \textbf{6304} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\columnwidth]{stacks.png}
+\caption{Memoria reservada antes y después, y el mayor uso medido.}
+\label{fig:stacks}
+\end{figure}
+
+\subsection{Cuatro mejoras probadas}
+Cada una se probó sola (Tabla~\ref{tab:opt}).
+
+\begin{table}[t]
+\centering
+\caption{Resultado de cada mejora.}
+\label{tab:opt}
+\footnotesize
+\begin{tabular}{@{}p{2.1cm}p{5.4cm}@{}}
+\toprule
+Mejora & Qué pasó \\
+\midrule
+Cola más corta (4) & Ahorró solo 76~bytes y perdió más lecturas. No conviene. \\
+Menos avisos de log & No ahorró nada; el programa creció 440~bytes. \\
+Corriente cada 200~ms & Sirvió: la tarea usa casi la mitad de procesador (49,5~\% menos) y la cola ya no pierde lecturas. El LED puede tardar hasta 200~ms. \\
+Timer en vez de tarea & Ahorró mucho menos de lo esperado: con esta versión de ESP-IDF, usar un timer obliga a crear otra tarea del sistema. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Una forma barata de arreglar la cola es hacerla de 12 elementos: cuesta 16~bytes y no pierde ninguna lectura. Con la configuración que se midió completa (stacks ajustados, timer y corriente a 200~ms), la memoria libre mínima subió de 284\,036 a 292\,876~bytes. Con lo aprendido, lo más conveniente habría sido ajustar los stacks y usar la corriente a 200~ms \emph{sin} el timer; esa combinación no se alcanzó a medir.
+
+\subsection{Cuánto dura la batería}
+Con los datos del fabricante~\cite{datasheet}, el nodo gastaría entre 27 y 44~mA, y una batería de 2000~mAh duraría de \textbf{2 a 3 días}. Las mejoras casi no cambian esto (alrededor de 1~\%). Lo que sí lo cambiaría es dejar dormir al procesador entre ciclos: en teoría la batería duraría unos 3 meses. Eso no se implementó; es solo un cálculo.
+
+\section{Limitaciones}
+\begin{itemize}
+\item Todo se probó en simulador. Los tiempos de procesador no son los de una placa real.
+\item Al final, la cuenta gratuita de pruebas automáticas de Wokwi se quedó sin minutos. No se pudo repetir con el programa final el escenario de la alarma y el ventilador de la Parte 3, que habían pasado antes con el mismo código. En el simulador de VS Code se comprobó que el programa final arranca y muestra el panel.
+\item No hay margen en el umbral de 40~\textdegree C: cerca de ese valor el ventilador puede encenderse y apagarse en cada lectura.
+\end{itemize}
+
+\section{Conclusiones}
+\begin{itemize}
+\item Dividir el trabajo en tareas con prioridad según su tiempo de repetición funcionó: ninguna se atrasó en 2 minutos.
+\item La cola, el mutex y el aviso del pulsador resolvieron los defectos de la Parte 1: la consola quedó ordenada y el pulsador responde en microsegundos.
+\item Medir cambió las decisiones: los stacks de la guía eran más del doble de lo necesario, y una mejora que parecía buena casi no sirvió.
+\item Hay que medir también el caso de falla, no solo el funcionamiento normal.
+\item Los valores ajustados valen para la versión de ESP-IDF con la que se midieron.
+\end{itemize}
+
+\section*{Uso de IA}
+El código, las pruebas y las mediciones se hicieron con un asistente de IA a partir de las guías de la práctica, y se comprobaron en el simulador. Lo que se esperaba de cada cambio se escribió antes de medir y los errores de esas predicciones se muestran en el informe.
+
+\begin{thebibliography}{1}
+\bibitem{barry} R. Barry, \emph{Mastering the FreeRTOS Real Time Kernel}, Real Time Engineers Ltd., 2016.
+\bibitem{datasheet} Espressif Systems, \emph{ESP32 Series Datasheet}, v5.3, Tabla 4-2.
+\end{thebibliography}
+
+\end{document}
