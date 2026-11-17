@@ -1551,3 +1551,7 @@ Guia Word para la Sinfonia n.º 9 (189 paginas, filas agrupadas); ultima de las 
 ## [2026-11-16] sintesis | Beethoven 9, PDF 1 a 26 revisados
 
 Se rehicieron las filas del primer movimiento (PDF 1 a 26) de la guía detallada de la Novena de Beethoven: ahora una fila por página, basada en dinámicas, tempos y orquestación legibles. Ver [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] ingest | Práctica 5, Partes 2 y 3 con las guías reales
+
+Llegaron las guías de las Partes 2 y 3 y el Capítulo 5: el diseño real (cola, mutex, notificación desde la ISR, T_alarma; T_monitor, stacks, optimizaciones, energía) difería del borrador del 9-nov, que se retiró a `reciclaje/` y se rehizo. Parte 2 verificada con estrés de 123 s; Parte 3 con tabla 4, predicciones escritas antes de medir (varias fallaron, registradas) y energía con el datasheet del ESP32 v5.3. Hallazgo principal: la cola de 10 elementos hace que el panel nunca actualice la temperatura. Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md) y [medicion-recursos-freertos](conceptos/medicion-recursos-freertos.md).

@@ -3,8 +3,8 @@ tipo: entidad
 modulo: [M6]
 tags: [freertos, esp32, esp-idf, wokwi, adc, rate-monotonic, practica-real]
 fecha_creacion: 2026-11-07
-fecha_actualizacion: 2026-11-09
-fuentes: 1
+fecha_actualizacion: 2026-11-16
+fuentes: 4
 estado: activo
 ---
 
@@ -34,14 +34,17 @@ Escrita, compilada y **verificada en simulación** (ESP-IDF v5.3 en Docker; Wokw
 
 Detalle no obvio: el NTC **no tiene controles de automatización** en Wokwi CLI (un `set-control` sobre él no hace nada y el escenario se queda esperando); el calentamiento se prueba con un diagrama aparte donde el NTC parte a 60 °C. Pendiente solo de confirmación del usuario: el desempate de prioridades T_temperatura 2 frente a T_panel 1, y comprobar a la vista que el módulo de relé conmuta con nivel alto.
 
-## Partes 2 y 3 — borrador provisional (2026-11-09)
+## Partes 2 y 3 — con las guías reales (2026-11-16)
 
-**Las guías de las Partes 2 y 3 no están disponibles** (solo existe el PDF de la Parte 1). Se hicieron como borrador deducido de lo que la Parte 1 anuncia y de los parámetros que dio el usuario: periodos corriente 100 ms, panel 1 s, temperatura 30 s; stack 3072 B; «50 ms» en corriente y temperatura; corriente en un núcleo, temperatura y panel en el otro. Hay que contrastarlo con las guías reales y con el formato de entrega (que la guía dice que se define en la Parte 3).
+El 2026-11-09 se había hecho un borrador de las Partes 2 y 3 sin las guías (parámetros deducidos: temperatura a 30 s, dos núcleos, «50 ms» de carga); al llegar las guías (`Guia_Practica5_Parte2_FreeRTOS.pdf` y `Parte3`, y la teoría de `Capitulo5.pdf`) resultó que **el diseño era otro** y se rehizo desde la Parte 1. Los borradores están en `reciclaje/M6_.../practica_5/` (y en el commit `3bf05ae`).
 
-- **Parte 2** (`02_clase2/`): mutex para los datos compartidos, **una sola tarea** que imprime (T_consola, cola de mensajes completos, el panel viaja en un solo mensaje), pulsador GPIO27 por interrupción con antirrebote de 50 ms y semáforo binario para reconocer la alarma (el `AVISO` se calla, el LED sigue encendido, se rearma al bajar de 15 A). Verificada con Wokwi CLI: 0 avisos entre `RECONOCIDA` y el rearme, paneles completos sin mezclar, relé a 60 °C, 1 arranque.
-- **Parte 3** (`03_clase3/`): T_monitor mide stack libre mínimo, duración de ciclo, intervalo entre inicios, CPU por tarea y heap. Con 3072 B en todas, el uso real fue 1528 a 2132 B; con regla «usado + 25 %, múltiplo de 256» los stacks quedaron en 2560/2560/2560/2048 y 2816 (consola y monitor), unos **3,6 kB (22 %) menos** y todo re-verificado. T_corriente usa 50,1 % del núcleo 0 y termina cada ciclo en 51,1 ms de 100.
-- **Decisiones que tomé yo (a revisar):** «50 ms» = carga de cómputo simulada, no un periodo; «core 1/2» = núcleos 0 y 1; prioridades corregidas a Rate Monotonic (panel 2 por encima de temperatura 1, al revés de lo dicho); el periodo de temperatura de 30 s choca con «Leer temperatura (1s)» de la Parte 1 y de ENOVA.
-- **Lo no obvio:** una espera activa por reloj de pared cuenta como cómputo propio el tiempo en que otra tarea la interrumpe, por eso `consumir_cpu_ms` suma solo saltos cortos de `esp_timer`; la prioridad solo compite dentro del **mismo núcleo**; el log de la CLI de Wokwi pierde saltos de línea entre trozos y parece mezclar líneas aunque cada mensaje sale entero; el stack de T_consola varió entre 2016 y 2064 B según la corrida, así que se usó el peor.
+- **Parte 2** (`02_clase2/`): cola de 10 elementos (tipo, valor, tick) en lugar de globales, mutex de consola, ISR de GPIO27 que solo notifica a **T_alarma** (prioridad 4) con la marca de tiempo, LED y relé en `INPUT_OUTPUT`, aviso como quinta línea del panel, antirrebote de 200 ms. Verificada en Wokwi CLI: estrés de 123 s con 33 ráfagas de pulsaciones, 124 paneles ordenados, latencia de reconocimiento de 19 a 40 µs, 1 solo arranque.
+- **Parte 3** (`03_clase3/`): T_monitor (5 s) con stack, heap, CPU, cola y descartes; stacks ajustados con (asignado − libre) × 1,3 de 16 384 a **12 000 B**; cuatro optimizaciones medidas por separado contra predicciones escritas antes (`predicciones.md`); energía con la Table 4-2 del datasheet del ESP32 v5.3. Tabla 4: heap mínimo 281 616 → 288 648 B, stacks 16 384 → 9664 B (−41 %), firmware +792 B, CPU de la tarea más pesada 0,94 → 0,90 %.
+- **Hallazgos no obvios:** (1) la cola de 10 elementos de la guía hace que el panel **nunca actualice la temperatura** (T_corriente llena la cola antes que T_temperatura escriba; 1 descarte por segundo, 120 en 120 s); la cola de 12 lo resuelve por 24 B. (2) Medir el stack sin forzar el camino de error habría dado ≈ 960 B a T_corriente y desbordado en la primera falla del ADC (imprimir cuesta ≈ 1,7 kB); se forzó con `SIMULAR_ERROR_ADC`. (3) `OPT_LOG_WARN` con `esp_log_level_set` **aumentó** el firmware 388 B. (4) T_monitor es la tarea que más CPU usa (0,94 %), no T_panel. (5) La autonomía la decide dormir, no las optimizaciones: 45–74 h sin light-sleep y ≈ 85–93 días con él; las cuatro optimizaciones mueven menos del 2 %.
+- **Predicciones que fallaron** (y quedan registradas): suma de stacks 8–10 kB (fue 12 kB), tarea más pesada T_panel (fue T_monitor), firmware ±16 B con `OPT_LOG_WARN` (fue +388 B), heap combinado +7,7–8,0 kB (fue +7,0 kB por contar dos veces el stack de T_temperatura).
+- **Pendiente de entrega:** ZIP con el nombre del estudiante e informe técnico en PDF con las tres partes (la práctica es en equipos de dos).
+
+Concepto asociado: [[medicion-recursos-freertos]].
 
 ## Conexión con el proyecto final y la tesis
 
