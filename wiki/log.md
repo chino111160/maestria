@@ -1559,3 +1559,7 @@ Llegaron las guías de las Partes 2 y 3 y el Capítulo 5: el diseño real (cola,
 ## [2026-11-16] ingest | Práctica 5 compilada con ESP-IDF v6.1
 
 Las tres partes compilan con v6.1 en sus carpetas reales (`esp_driver_gpio`, `build` como junction por MAX_PATH) y pasan los escenarios de Wokwi CLI. Stack usado ≈ la mitad que en v5.3. Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
+
+## [2026-11-16] ingest | Práctica 5, Parte 3 remedida con ESP-IDF v6.1
+
+Se entrega con v6.1, así que se remidieron los stacks (6304 B en total, T_panel 1280 B) y las optimizaciones; `OPT_TEMP_TIMER` resultó casi inútil en v6.1. La cuota de Wokwi CLI se agotó antes de repetir el escenario funcional con el build final. Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
