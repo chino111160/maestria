@@ -1543,3 +1543,7 @@ Guia Word de 89 paginas para la Sinfonia n.º 7 (Poco sostenuto y Vivace, Allegr
 ## [2026-11-16] sintesis | Schubert 9, guia detallada pagina por pagina
 
 Guia Word de 104 paginas para la Sinfonia n.º 9 en do mayor (Andante y Allegro ma non troppo, Andante con moto, Scherzo con Trio, Finale); numeracion impresa igual a la del PDF. Ver [[estudio/partituras-sinfonias-guias]].
+
+## [2026-11-16] sintesis | Beethoven 9, guia detallada por paginas
+
+Guia Word para la Sinfonia n.º 9 (189 paginas, filas agrupadas); ultima de las 18 sinfonias. Fiable en tempos, textos y dobles barras; PDF 1 a 26 sin revisar a fondo. Ver [[estudio/partituras-sinfonias-guias]].
