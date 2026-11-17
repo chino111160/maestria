@@ -1555,3 +1555,7 @@ Se rehicieron las filas del primer movimiento (PDF 1 a 26) de la guía detallada
 ## [2026-11-16] ingest | Práctica 5, Partes 2 y 3 con las guías reales
 
 Llegaron las guías de las Partes 2 y 3 y el Capítulo 5: el diseño real (cola, mutex, notificación desde la ISR, T_alarma; T_monitor, stacks, optimizaciones, energía) difería del borrador del 9-nov, que se retiró a `reciclaje/` y se rehizo. Parte 2 verificada con estrés de 123 s; Parte 3 con tabla 4, predicciones escritas antes de medir (varias fallaron, registradas) y energía con el datasheet del ESP32 v5.3. Hallazgo principal: la cola de 10 elementos hace que el panel nunca actualice la temperatura. Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md) y [medicion-recursos-freertos](conceptos/medicion-recursos-freertos.md).
+
+## [2026-11-16] ingest | Práctica 5 compilada con ESP-IDF v6.1
+
+Las tres partes compilan con v6.1 en sus carpetas reales (`esp_driver_gpio`, `build` como junction por MAX_PATH) y pasan los escenarios de Wokwi CLI. Stack usado ≈ la mitad que en v5.3. Detalle en [practica-5-nodo-monitoreo-freertos](entidades/practica-5-nodo-monitoreo-freertos.md).
