@@ -1,73 +1,71 @@
-# Práctica 5, Parte 2 — Datos compartidos, consola única y reconocimiento de alarma (BORRADOR PROVISIONAL)
+# Práctica 5, Parte 2 — Cola, mutex y notificación desde la ISR
 
-> **Provisional.** La guía de la Parte 2 no estaba disponible cuando se hizo esto (solo existe `../practica_5.pdf`, que es la Parte 1). Los requisitos se **dedujeron** de lo que la Parte 1 deja anunciado ("se resuelven en la Parte 2", pulsador sin usar) y de los parámetros que dio Efraín. Cuando llegue la guía real hay que contrastar cada punto y ajustar lo que difiera.
+**Objetivo.** Corregir los dos defectos de la Parte 1 con mecanismos de FreeRTOS: una **cola** para pasar datos entre tareas (en lugar de variables globales), un **mutex** para que la consola tenga un solo escritor, y una **notificación de tarea desde una ISR** para atender el pulsador de reconocimiento de la alarma en menos de 50 ms.
 
-Tutor: Ing. Juan Diego Belesaca, MsC. Mismo circuito y pines que la Parte 1 (`diagram.json` idéntico).
+Enunciado: `../Guia_Practica5_Parte2_FreeRTOS.pdf`. Tutor: Ing. Juan Diego Belesaca, MsC. Parte de `../01_clase1` (que no se modifica). Mismo circuito y pines (`diagram.json` idéntico).
 
-## Qué cambia respecto de la Parte 1
+## Tabla 1 — Arquitectura de tareas
 
-| Problema de la Parte 1 | Solución en la Parte 2 |
-|---|---|
-| Variables globales sin protección | Una estructura `datos_tablero_t` protegida por un **mutex** (`mutex_datos`, con herencia de prioridad). Las secciones críticas solo copian datos: nunca imprimen ni esperan con el mutex tomado. Espera máxima 5 ms; si no lo consigue, avisa y sigue. |
-| Dos tareas escribiendo en la consola | Una sola tarea escribe (**T_consola**). Las demás envían mensajes completos por una **cola** (`consola()` con formato `printf`). El panel de 4 líneas viaja en un solo mensaje, así que sale entero. Si la cola se llena no se bloquea nada: el mensaje se descarta y se cuenta (`mensajes_perdidos`). |
-| Pulsador sin usar | **Interrupción** (flanco de bajada de GPIO27) con **antirrebote por tiempo** (50 ms) que entrega un **semáforo binario**. T_corriente lo consume y marca la alarma como reconocida. |
-
-Comportamiento de la alarma: con sobrecorriente (>15 A) el LED se enciende y se imprime `AVISO` en cada ciclo; al pulsar, se imprime una vez `RECONOCIDA`, el aviso se calla y el LED **sigue encendido** mientras dure la sobrecorriente; al bajar de 15 A la alarma se rearma. Un pulso sin sobrecorriente se descarta.
-
-## Arquitectura (Tabla 3, Parte 2)
-
-| Tarea | Periodo | Prioridad | Núcleo | Stack (B) | Carga simulada |
+| Tarea | Qué hace | Activación | Prioridad | Stack (bytes) | Justificación |
 |---|---|---|---|---|---|
-| T_corriente | 100 ms | 3 | 0 | 3072 | 50 ms |
-| T_consola | por eventos | 1 | 0 | 3072 | — |
-| T_panel | 1 s | 2 | 1 | 3072 | — |
-| T_temperatura | 30 s | 1 | 1 | 3072 | 50 ms |
+| T_alarma | Apaga el LED e imprime el reconocimiento con su latencia | Notificación desde la ISR | 4 | 3072 | Debe responder en menos de 50 ms: es la más urgente aunque no sea periódica |
+| T_corriente | Lee el ADC, enciende el LED con sobrecorriente y envía la lectura a la cola | Cada 100 ms | 3 | 3072 | Periodo más corto entre las periódicas (Rate Monotonic) |
+| T_temperatura | Lee el NTC, controla el relé y envía la lectura a la cola | Cada 1000 ms | 2 | 3072 | Un ventilador que tarda puede dañar el tablero |
+| T_panel | Vacía la cola e imprime el panel con el aviso | Cada 1000 ms | 1 | 3072 | Un retraso solo afecta la visualización |
 
-### Cómo se interpretaron los parámetros (y qué se corrigió)
+Las cuatro corren en el núcleo 0 (la prioridad solo compite dentro de un núcleo).
 
-Efraín dio: "corriente 100 ms, temperatura 30 s, panel 1 s; prioridad I 3, T 2, P 1; stack 3072; I 50 ms core 1, T 50 ms core 2 y P core 2", y pidió corregir lo que estuviera mal. Decisiones tomadas:
+## Tabla 2 — Mecanismos
 
-1. **"50 ms" = carga de cómputo simulada por ciclo** de T_corriente y T_temperatura (no es un periodo). La función `consumir_cpu_ms` solo cuenta tiempo en que la tarea realmente corre; una espera por reloj de pared contaría como cómputo propio el tiempo en que la interrumpe otra tarea.
-2. **"Core 1 / core 2" = núcleos 0 y 1** del ESP32 (que cuenta desde 0).
-3. **Prioridades corregidas a Rate Monotonic.** Dadas T=2 y P=1, el panel (periodo 1 s) quedaba por debajo de la temperatura (periodo 30 s), al revés de Rate Monotonic. Como la prioridad solo compite entre tareas **del mismo núcleo**, al repartirlas queda: núcleo 0 → T_corriente (3) por encima de T_consola (1); núcleo 1 → T_panel (2) por encima de T_temperatura (1). Es la asignación que se pidió, con panel y temperatura intercambiadas. Si la guía exige T=2 y P=1, basta cambiar dos números en `app_main`; en núcleos distintos o con estas cargas la planificabilidad no cambia (ver Parte 3).
-4. **Conflicto abierto:** la Parte 1 y la plataforma ENOVA hablan de "leer temperatura (1 s)"; aquí se usó **30 s** porque lo pidió Efraín. Si 1 s es lo que se evalúa, cambiar `periodo_temperatura_ms`.
+| Problema de la Parte 1 | Mecanismo | Uso en el nodo |
+|---|---|---|
+| Datos compartidos por variables globales | Cola de 10 elementos (tipo, valor y tick) | T_corriente y T_temperatura envían con timeout 0; T_panel recibe sin bloquearse y se queda con el último valor de cada tipo |
+| Panel mezclado en la consola | Mutex de consola | T_panel, T_alarma (y los avisos de error) lo toman antes de imprimir y lo devuelven siempre. Un mutex y no un semáforo binario porque hereda prioridad |
+| Pulsador que debe responder en < 50 ms | Notificación de tarea desde la ISR | La ISR (flanco de bajada de GPIO27, pull-up interno) solo llama a `xTaskNotifyFromISR` con los 32 bits bajos de `esp_timer_get_time()` y a `portYIELD_FROM_ISR` |
 
-## Cómo compilar y simular
+## Decisiones de diseño (las no obvias)
 
-```bash
-idf.py set-target esp32
-idf.py build
-```
+- **El LED se enciende al cruzar el umbral, no en cada ciclo.** La guía pide que se encienda con sobrecorriente y se mantenga hasta el reconocimiento, sin variables globales compartidas. Si T_corriente lo encendiera en cada ciclo con la corriente alta, el reconocimiento no podría apagarlo nunca. Por eso T_corriente recuerda (variable **local**) si el ciclo anterior ya estaba en sobrecorriente y enciende solo en el flanco; el estado "alarma pendiente" vive en el propio LED (por eso GPIO26 y GPIO25 están en modo `INPUT_OUTPUT`: T_panel lee su estado real con `gpio_get_level`). Tras el reconocimiento, con la corriente aún alta, el LED **no** se vuelve a encender; se rearma al bajar de 15 A y volver a subir.
+- **El antirrebote usa la marca de tiempo del flanco**, no la hora a la que T_alarma lo atiende: se ignoran las pulsaciones a menos de 200 ms de la última **atendida**.
+- **La latencia es ISR a tarea** (de la marca de la ISR a que T_alarma ejecuta), medida con `esp_timer_get_time`. Resta de 32 bits sin signo: sigue siendo correcta si el contador se desborda.
+- **T_alarma es la primera tarea en crearse y la interrupción se habilita al final de `app_main`**, para que la ISR nunca notifique a una tarea que no existe.
+- Las impresiones de nombre y tick por ciclo de la Parte 1 quedan desactivadas (`IMPRIMIR_TICK_CICLO 0`).
+- Los cambios respecto de la Parte 1 están marcados en `main/main.c` con `// [CAMBIO-C2]`.
 
-Pruebas con Wokwi CLI (hace falta `WOKWI_CLI_TOKEN`):
+## Verificación (lista de la guía)
 
-```bash
-wokwi-cli . --scenario tests/escenario.test.yaml --timeout 25000 --serial-log-file evidencia/serial_escenario.log
-python -I tests/verificar_log.py evidencia/serial_escenario.log
-wokwi-cli . --diagram-file tests/diagram_caliente.json --scenario tests/calentamiento.test.yaml --timeout 10000 --serial-log-file evidencia/serial_caliente.log
-```
-
-## Verificación (simulada con wokwi-cli, 2026-11-09)
+Simulada con Wokwi CLI el 2026-11-16 (pruebas en `tests/`, registros en `evidencia/`, no versionados).
 
 | Punto | Resultado |
 |---|---|
-| Compila sin errores ni advertencias (ESP-IDF v5.3, Docker) | **Cumple** (`clase2.bin` 0x33460 B, 80 % libre). |
-| Reposo: LED y relé apagados | **Cumple** (`expect-pin` 26 y 25 en 0). |
-| Sobrecorriente: aparece `AVISO` y se enciende el LED | **Cumple** (GPIO26 = 1). |
-| Pulsar el botón: sale `RECONOCIDA`, el aviso se calla, el LED sigue encendido | **Cumple**: 0 avisos entre `RECONOCIDA` y el rearme (`tests/verificar_log.py`); el panel muestra `ENCENDIDO (reconocida)`. |
-| Bajar la corriente: se apaga el LED y se rearma; una nueva sobrecorriente vuelve a avisar | **Cumple**. |
-| El panel sale con sus 4 líneas seguidas | **Cumple**: 4 paneles completos, 0 mezclados con otra salida. |
-| Relé con el NTC a 60 °C | **Cumple** (GPIO25 = 1; `tests/calentamiento.test.yaml`). |
-| Sin reinicios, pánicos, fallos de mutex ni mensajes perdidos | **Cumple** (1 arranque, 0 líneas de error). |
+| El panel sale ordenado al provocar sobrecorriente y pulsar repetidamente | **Cumple**: prueba de estrés de 123 s con 33 ráfagas de 4 pulsaciones y sobrecorriente: 124 paneles, 0 desordenados (`tests/verificar_log.py`) |
+| La latencia de reconocimiento es menor a 50 ms | **Cumple**: 33 de 33 reconocimientos, latencia mínima/media/máxima de 19/22/40 µs. Las pulsaciones repetidas a menos de 200 ms no producen reconocimiento: 33 ráfagas de 4 pulsaciones dieron exactamente 33 |
+| Ninguna variable global se comparte entre tareas | **Cumple, con matiz**: no hay datos de medición globales; los datos viajan por la cola. Quedan a nivel de archivo solo los objetos de sincronización (`cola_lecturas`, `mutex_consola`, `manejador_alarma`, `manejador_adc`) y dos contadores de lecturas descartadas, cada uno escrito por una sola tarea y que nadie más lee en esta parte |
+| Las funciones `FromISR` aparecen solo en la ISR y la ISR no contiene `printf` ni `ESP_LOG` | **Cumple**: `xTaskNotifyFromISR` aparece una vez, dentro de `isr_pulsador`, que tiene 0 `printf` y 0 `ESP_LOG` |
+| `xSemaphoreTake` antes de cada impresión de T_panel y de T_alarma | **Cumple** (panel: una toma por panel completo; alarma: una por reconocimiento) |
+| La simulación funciona 2 minutos de estrés sin reinicios | **Cumple**: 123 s, 1 arranque, 0 líneas de fallo |
+| Compila sin errores ni advertencias | **Cumple** (ESP-IDF v5.3 en Docker): `clase2.bin` 0x30050 B, 81 % libre |
+| Relé con el NTC a 60 °C | **Cumple**: GPIO25 = 1 y el panel muestra `ENCENDIDO` (`tests/calentamiento.test.yaml`) |
+| LED: se enciende con sobrecorriente, se apaga con el pulsador, no se reenciende solo con la corriente alta, se rearma al bajar y subir | **Cumple** (`tests/escenario.test.yaml`) |
 
-## Supuestos y limitaciones
+## Cómo repetirlo
 
-- **El primer panel (t ≈ 86 ms) muestra 0,0 A y 0,0 °C**: sale antes de que las otras tareas hayan escrito sus primeras lecturas. Es solo el primer ciclo.
-- **No se probó un rebote real del pulsador**: el diagrama usa `bounce = "0"`. El antirrebote (50 ms) está programado pero sin comprobar en simulación.
-- **El log de la CLI de Wokwi** a veces pierde el salto de línea en el borde entre dos trozos de la salida serie, y parece que las líneas se mezclan; `verificar_log.py` lo restituye antes de comprobar. Cada mensaje sale entero de la cola (una sola tarea imprime).
-- **Se pierden mensajes si la cola (32 mensajes) se llena**: en las pruebas nunca ocurrió.
-- Sin histéresis en el umbral de 40 °C (igual que en la Parte 1).
+```bash
+idf.py set-target esp32 && idf.py build
+wokwi-cli . --scenario tests/escenario.test.yaml --timeout 25000 --serial-log-file evidencia/serial_escenario.log
+python -I tests/verificar_log.py evidencia/serial_escenario.log --acks 2
+python -I tests/genera_estres.py 33          # genera tests/estres.test.yaml
+wokwi-cli . --scenario tests/estres.test.yaml --timeout 140000 --serial-log-file evidencia/serial_estres.log
+python -I tests/verificar_log.py evidencia/serial_estres.log --acks 33
+wokwi-cli . --diagram-file tests/diagram_caliente.json --scenario tests/calentamiento.test.yaml --timeout 10000
+```
+
+Hace falta `WOKWI_CLI_TOKEN`. El calentamiento usa un diagrama aparte porque el NTC no tiene controles de automatización en Wokwi CLI. Un `wait-serial` solo ve texto que aparece **después** de empezar a esperar, y el reconocimiento se imprime en el instante del pulso: por eso `escenario.test.yaml` no espera ese texto y lo comprueba después sobre el registro.
+
+## Limitación conocida (descubierta al medir en la Parte 3)
+
+**La cola de 10 elementos que pide la guía es demasiado corta para este reparto de periodos, y el panel nunca actualiza la temperatura después de la primera lectura.** Entre dos vaciados de T_panel (1 s) llegan 10 lecturas de corriente y 1 de temperatura. T_corriente (prioridad 3) llena la cola antes de que T_temperatura (2) escriba, y T_panel (1) vacía después: la lectura de temperatura se descarta en cada ciclo. El relé sí funciona (T_temperatura lo controla directamente, antes de encolar), pero el panel mostraría una temperatura vieja. La Parte 3 lo mide (cola 10 de 10, 20 descartadas de temperatura en 20 s) y lo resuelve con una cola de 12 o con `OPT_CORRIENTE_200MS`; ver `../03_clase3/README.md`. En esta parte se dejó el valor de la guía (10) para no cambiar el diseño pedido.
 
 ## Uso de IA
 
-Código, circuito y pruebas generados por un asistente de IA a partir de la Parte 1 y los parámetros dados por el estudiante, sin ediciones manuales. Las interpretaciones de arriba deben revisarse contra la guía real.
+Estructura de ficheros, código y pruebas generados por un asistente de IA a partir de la Parte 1 y la guía de la Parte 2 (plantillas de prompt del Material adicional), sin ediciones manuales posteriores; las decisiones de diseño de arriba son del asistente y deben revisarse.

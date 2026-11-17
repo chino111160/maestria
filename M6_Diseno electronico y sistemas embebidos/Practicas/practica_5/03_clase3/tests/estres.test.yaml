@@ -1,0 +1,799 @@
+# Generado por tests/genera_estres.py. Estrés: sobrecorriente + pulsaciones en ráfaga.
+# Esperado: 33 reconocimientos. Ejecutar: wokwi-cli . --scenario tests/estres.test.yaml --timeout 140000 --serial-log-file evidencia/serial_estres.log
+name: 'Estres 2 minutos'
+version: 1
+author: 'Efraín Alvarado'
+steps:
+  - wait-serial: '--- PANEL DEL TABLERO ---'
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms
+  - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 500ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 50ms
+  - delay: 100ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - delay: 1500ms
+  - set-control: { part-id: pot1, name: position, value: 0 }
+  - delay: 1400ms

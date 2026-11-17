@@ -1,0 +1,7 @@
+﻿Bootloader binary size 0x6640 bytes. 0x9c0 bytes (9%) free.
+clase3.bin binary size 0x28650 bytes. Smallest app partition is 0x100000 bytes. 0xd79b0 bytes (84%) free.
+│ Flash Code            │        68542 │          │                │               │
+│ Flash Data            │        40220 │          │                │               │
+python.exe : Total image size: 165335 bytes (.bin may be padded larger)
+Note: The reported total sizes may be smaller than those in the technical reference manual due to reserved memory and 
+

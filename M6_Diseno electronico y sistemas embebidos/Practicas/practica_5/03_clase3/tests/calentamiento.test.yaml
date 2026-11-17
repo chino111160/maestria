@@ -1,5 +1,5 @@
-# NTC a 60 °C desde el arranque (tests/diagram_caliente.json). La lectura de temperatura ocurre
-# en el primer ciclo de T_temperatura (t=0), y el panel la muestra en su primer ciclo (t=1 s).
+# NTC a 60 °C desde el arranque (tests/diagram_caliente.json): el relé debe activarse y el panel
+# mostrarlo con el estado REAL leído de GPIO25 (modo INPUT_OUTPUT).
 # Ejecutar: wokwi-cli . --diagram-file tests/diagram_caliente.json --scenario tests/calentamiento.test.yaml --timeout 10000
 name: 'Practica 5 Parte 2 - calentamiento (NTC a 60 C)'
 version: 1

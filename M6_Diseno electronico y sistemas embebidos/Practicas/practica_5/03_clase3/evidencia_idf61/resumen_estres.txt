@@ -1,0 +1,21 @@
+﻿t = 120467 ms
+Suma de stacks asignados (tareas T_*): 6304 B
+  T_alarma       asignado  1152  libre min   364  usado   788
+  T_corriente    asignado  1248  libre min   296  usado   952
+  T_temperatura  asignado  1216  libre min   288  usado   928
+  T_panel        asignado  1280  libre min   248  usado  1032
+  T_monitor      asignado  1408  libre min   336  usado  1072
+Heap libre 298292 B | minimo 294076 B
+Cola: maxima 10 de 10; descartadas corriente=0 temperatura=120
+CPU (tiempo absoluto / tiempo desde el arranque):
+  T_monitor       1389900 us   1.15 %
+  T_panel          448641 us   0.37 %
+  T_corriente       87383 us   0.07 %
+  T_alarma          20277 us   0.02 %
+  T_temperatura     13346 us   0.01 %
+Tarea mas pesada: T_monitor 1.15 %
+Paneles completos: 124, desordenados: 0
+Tablas de metricas: 24, mezcladas con otra salida: 0
+Reconocimientos: 33; latencia min/media/max = 20/20/20 us
+Arranques (rst:): 1; lineas de fallo: 0
+RESULTADO: CUMPLE

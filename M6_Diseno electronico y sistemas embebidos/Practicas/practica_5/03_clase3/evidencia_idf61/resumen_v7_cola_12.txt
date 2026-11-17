@@ -1,0 +1,22 @@
+﻿clase3.bin binary size 0x28490 bytes. Smallest app partition is 0x100000 bytes. 0xd7b70 bytes (84%) free.
+Total image size: 164895 bytes (.bin may be padded larger)
+t = 20464 ms
+Suma de stacks asignados (tareas T_*): 16384 B
+  T_alarma       asignado  3072  libre min  2196  usado   876
+  T_corriente    asignado  3072  libre min  2432  usado   640
+  T_temperatura  asignado  3072  libre min  2584  usado   488
+  T_panel        asignado  3072  libre min  2192  usado   880
+  T_monitor      asignado  4096  libre min  3080  usado  1016
+Heap libre 288236 B | minimo 284020 B
+Cola: maxima 11 de 12; descartadas corriente=0 temperatura=0
+CPU (tiempo absoluto / tiempo desde el arranque):
+  T_monitor        186986 us   0.91 %
+  T_panel           84308 us   0.41 %
+  T_corriente       13905 us   0.07 %
+  T_alarma           3730 us   0.02 %
+  T_temperatura      2623 us   0.01 %
+Tarea mas pesada: T_monitor 0.91 %
+Tablas de metricas: 4, mezcladas con otra salida: 0
+Reconocimientos: 6; latencia min/media/max = 19/19/20 us
+Arranques (rst:): 1; lineas de fallo: 0
+RESULTADO: CUMPLE

@@ -1,38 +1,65 @@
-# Práctica 5, Parte 2 (borrador provisional) — prueba automática en Wokwi CLI.
+# Práctica 5, Parte 2 — prueba funcional en Wokwi CLI.
 # Ejecutar: wokwi-cli . --scenario tests/escenario.test.yaml --timeout 20000 --serial-log-file evidencia/serial_escenario.log
-# Comprueba: reposo, sobrecorriente, reconocimiento con el pulsador (el aviso se calla),
-# rearme al bajar la corriente y nueva alarma. El filtrado "sin AVISO tras RECONOCIDA" se
-# comprueba después sobre el log (tests/verificar_log.py).
+# Luego:    python -I tests/verificar_log.py evidencia/serial_escenario.log --acks 2
+# Comprueba: reposo; sobrecorriente enciende el LED y el panel muestra el aviso (quinta línea);
+# el pulsador apaga el LED e imprime la latencia; una ráfaga de pulsaciones cuenta como UNA;
+# con la corriente aún alta el LED no se vuelve a encender solo; al bajar y volver a subir se rearma.
 name: 'Practica 5 Parte 2 - reconocimiento de alarma'
 version: 1
 author: 'Efraín Alvarado'
 steps:
-  # 1. Reposo.
+  # 1. Reposo: LED y relé apagados, panel de 4 líneas.
   - wait-serial: '--- PANEL DEL TABLERO ---'
   - wait-serial: 'LED alarma: APAGADO | Rele ventilador: APAGADO'
   - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - expect-pin: { part-id: esp, name: 25, value: 0 }
 
-  # 2. Sobrecorriente: aparece el aviso y se enciende el LED.
+  # 2. Sobrecorriente: el LED se enciende en <= 100 ms y se mantiene.
   - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 150ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
   - wait-serial: 'AVISO: sobrecorriente'
-  - delay: 250ms
-  - expect-pin: { part-id: esp, name: 26, value: 1 }
 
-  # 3. El operador pulsa el botón: la alarma queda reconocida. El LED sigue encendido.
+  # 3. Un pulso: se apaga el LED y se imprime la latencia.
   - set-control: { part-id: btn1, name: pressed, value: 1 }
-  - delay: 100ms
+  - delay: 30ms
   - set-control: { part-id: btn1, name: pressed, value: 0 }
-  - wait-serial: 'RECONOCIDA'
-  - delay: 1500ms
-  - expect-pin: { part-id: esp, name: 26, value: 1 }
-  - wait-serial: 'LED alarma: ENCENDIDO (reconocida)'
+  # (el texto 'Alarma reconocida' sale en el instante del pulso, antes de que un wait-serial pueda verlo;
+  #  se comprueba después sobre el registro con verificar_log.py)
+  - delay: 50ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
 
-  # 4. La corriente vuelve a lo normal: se apaga el LED y la alarma se rearma.
+  # 4. Con la corriente todavía alta, el LED NO se vuelve a encender solo.
+  - delay: 400ms
+  - expect-pin: { part-id: esp, name: 26, value: 0 }
+  - wait-serial: 'LED alarma: APAGADO'
+
+  # 5. Ráfaga de 5 pulsaciones separadas 40 ms: solo la primera se atiende (las otras < 200 ms).
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 30ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 30ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 30ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 30ms
+  - set-control: { part-id: btn1, name: pressed, value: 1 }
+  - delay: 10ms
+  - set-control: { part-id: btn1, name: pressed, value: 0 }
+  - delay: 600ms
+
+  # 6. Rearme: la corriente baja y vuelve a subir; el LED se enciende de nuevo.
   - set-control: { part-id: pot1, name: position, value: 0 }
   - delay: 300ms
-  - expect-pin: { part-id: esp, name: 26, value: 0 }
-  - wait-serial: 'LED alarma: APAGADO'   # un panel con la corriente normal marca el rearme
-
-  # 5. Nueva sobrecorriente: vuelve a avisar (la alarma anterior ya no cuenta).
   - set-control: { part-id: pot1, name: position, value: 1 }
+  - delay: 150ms
+  - expect-pin: { part-id: esp, name: 26, value: 1 }
   - wait-serial: 'AVISO: sobrecorriente'
