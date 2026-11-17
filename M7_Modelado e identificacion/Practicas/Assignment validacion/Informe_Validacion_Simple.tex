@@ -1,0 +1,185 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+
+\title{Validación del Modelo de una Válvula de Control}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+¿Sirve el modelo con datos nuevos? Un modelo matemático puede parecer perfecto con los datos que se usaron para construirlo y, aun así, fallar cuando recibe datos nuevos. Es como estudiar con las preguntas del examen: se sacan buenas notas, pero eso no demuestra que se haya aprendido. Aquí se examina el modelo de una válvula de control (su flujo y su posición) con datos que no se usaron para construirlo. Se separaron los 501 datos disponibles: 70~\% para construir el modelo y 30~\% para ponerlo a prueba. Se midió qué tan bien acierta y se revisó que lo que le sobra de error no tenga ningún patrón. El modelo más simple de la posición no aprobó la revisión. Al darle un poco más de ``memoria'' (orden 2) sí la aprobó, y su acierto con datos nuevos subió de 65.2~\% a 73.1~\%.
+\end{abstract}
+
+\begin{IEEEkeywords}
+validación de modelos, válvula de control, ajuste, residuos.
+\end{IEEEkeywords}
+
+\section{Introducción}
+Construir un modelo es buscar una fórmula que imite a un sistema real, en este caso una válvula que recibe un voltaje de control y responde con un flujo de líquido y un movimiento de apertura. Para construirlo se usan datos medidos, y ahí aparece el problema: siempre es fácil que el modelo acierte con los datos que ya conoce. Lo que importa es saber si acierta con datos que \emph{no} conoce. A eso se le llama \emph{validar}.
+
+La Tabla~\ref{tab:glosario} explica con palabras sencillas los términos que aparecen más adelante.
+
+\begin{table}[htbp]
+\caption{Términos usados en el informe}
+\centering
+\small
+\begin{tabular}{p{0.27\linewidth}p{0.63\linewidth}}
+\hline
+\textbf{Término} & \textbf{Qué significa} \\
+\hline
+Modelo ARX & Una fórmula que calcula la salida de hoy con la salida de antes, la entrada de hace unos segundos y un número fijo. \\
+Orden $n$ & Cuántos valores del pasado usa el modelo (más orden, más ``memoria''). \\
+FIT & Porcentaje de acierto: 100~\% es perfecto; 0~\% es igual que adivinar siempre el promedio. \\
+Simulación libre & El modelo camina solo, sin ver los datos reales. Si se equivoca, el error se va acumulando. \\
+Predicción a un paso & En cada paso el modelo mira el dato real anterior. Es una prueba más fácil. \\
+Residuo & Lo que le sobra de error: dato real menos lo que predijo el modelo. \\
+Banda del 95~\% & Un margen de tolerancia dibujado en las gráficas: si el modelo es bueno, casi todas las barras caen dentro. \\
+Número Q & Una sola nota para decidir si el residuo es solo ruido. Si pasa de 31.4, no lo es. \\
+\hline
+\end{tabular}
+\label{tab:glosario}
+\end{table}
+
+\section{Cómo se hizo}
+
+\subsection{Los datos y el modelo}
+El registro de la válvula (\texttt{valveProp}) tiene 501 datos, uno por segundo: el voltaje de control $u$, el flujo $q$ (litros por minuto) y la posición $x$ (en radianes). El enunciado menciona el archivo \texttt{valve.txt}; se usó la versión con encabezados de tres columnas.
+
+El modelo de orden 1 dice, en una fórmula:
+\begin{equation}
+y_k=a\,y_{k-1}+b\,u_{k-1-d}+c
+\label{eq:arx}
+\end{equation}
+Es decir: la salida de ahora es una parte de la salida de un segundo antes, más una parte del voltaje que se aplicó hace $d$ segundos (la válvula tarda en reaccionar), más un número fijo $c$ (porque la válvula no vale cero cuando está en reposo). Los números $a$, $b$ y $c$ se calculan con mínimos cuadrados, que escoge los valores que dejan el error total lo más pequeño posible. El modelo de orden 2 es igual, pero usa también los datos de dos segundos antes.
+
+\subsection{Separar los datos: estudiar y examinar}
+Se respetó el orden del tiempo: los primeros 350 datos (70~\%) se usaron para construir el modelo, y los últimos 151 (30~\%) solo para examinarlo. Tanto el retraso $d$ como los números del modelo se escogieron \textbf{únicamente} con los primeros 350 datos. En la parte del examen aparecen niveles de voltaje (5~V y 3~V) que el modelo nunca había visto, así que es un examen de verdad.
+
+\subsection{Medir el acierto (FIT)}
+El FIT compara lo que dice el modelo con los datos reales:
+\begin{equation}
+\mathrm{FIT}=100\left(1-\frac{\text{error del modelo}}{\text{variación de los datos}}\right)
+\label{eq:fit}
+\end{equation}
+Se calcula de dos maneras. En la \emph{simulación libre} el modelo recibe solo el voltaje y camina solo: es la prueba difícil. En la \emph{predicción a un paso} el modelo mira el dato real anterior antes de cada predicción: es la prueba fácil.
+
+\subsection{Revisar lo que sobra (los residuos)}
+Si el modelo es bueno, lo que le sobra de error debe ser puro ruido, sin ningún patrón. Un patrón significaría que al modelo todavía le falta entender algo de la válvula. Se revisan dos cosas, con los 151 datos del examen:
+\begin{itemize}
+\item \textbf{Si el sobrante se parece a sí mismo} unos segundos después (el nombre técnico es autocorrelación). Si el ruido es puro, no debe haber parecido.
+\item \textbf{Si el sobrante se parece al voltaje de entrada} (correlación cruzada). Si el modelo entendió bien cómo el voltaje mueve la válvula, no debe haber parecido.
+\end{itemize}
+Ambas cosas se dibujan para retrasos de 1 a 20 segundos, con una \emph{banda del 95~\%} de $\pm0.160$. Cuando el modelo es bueno, las barras caen casi todas dentro de la banda; con 20 barras es normal que una se salga por casualidad. Además se calcula el número Q, una sola nota que resume las 20 barras. El límite de aprobación es 31.41: si Q es mayor, el sobrante no es ruido puro.
+
+\section{Resultados}
+
+\subsection{Acierto con los datos de estudio y con los del examen}
+\begin{table}[htbp]
+\caption{FIT (\%). Estimación = datos de estudio; validación = datos del examen. Orden 1 (base) y orden 2 (propuesto).}
+\centering
+\begin{tabular}{llcccc}
+\hline
+ & & \multicolumn{2}{c}{Estudio} & \multicolumn{2}{c}{Examen} \\
+Salida & Orden & sim. libre & a un paso & sim. libre & a un paso \\
+\hline
+Flujo $q$ & 1 & 70.8 & 83.3 & 56.6 & 76.7 \\
+Flujo $q$ & 2 & 70.2 & 83.4 & 56.6 & 77.7 \\
+Posición $x$ & 1 & 78.4 & 96.5 & 65.2 & 95.1 \\
+Posición $x$ & 2 & 85.4 & 98.4 & 73.1 & 97.7 \\
+\hline
+\end{tabular}
+\label{tab:fit}
+\end{table}
+
+La Tabla~\ref{tab:fit} da los cuatro números de cada modelo (Fig.~\ref{fig:val}). Lo que se observa:
+\begin{itemize}
+\item En la prueba difícil (simulación libre), el acierto baja unos 12 a 14 puntos en el examen respecto al estudio. Es lo normal: con datos nuevos y sin ayuda, el modelo se equivoca más.
+\item En la prueba fácil (a un paso), la baja es pequeña en la posición (1.4 y 0.7 puntos) y mayor en el flujo (6.6 y 5.7 puntos).
+\item Esa baja es pequeña, así que el modelo \textbf{no se limitó a memorizar} los datos de estudio.
+\end{itemize}
+Hay tres razones por las que el acierto baja en el examen: en la prueba difícil el error se acumula; en el examen la posición se movió en un rango más chico (1.9 a 4.9~rad, contra 1.9 a 5.9~rad en el estudio), y con menos variación el mismo error pesa más; y aparecieron niveles de voltaje nuevos. El flujo tiene más ruido y se movió menos, por eso su acierto es menor.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/v_validacion_matlab.png}
+\caption{Datos del examen (negro), simulación libre (azul) y predicción a un paso (rojo). Izquierda: orden 1; derecha: orden 2.}
+\label{fig:val}
+\end{figure}
+
+\subsection{Revisión de lo que sobra}
+\begin{table}[htbp]
+\caption{Notas Q (límite 31.41) y barras fuera de la banda. Q: parecido del sobrante consigo mismo; Q de entrada: parecido con el voltaje.}
+\centering
+\begin{tabular}{llcccc}
+\hline
+Salida & Orden & Q & fuera & Q entrada & fuera \\
+\hline
+Flujo $q$ & 1 & 25.7 & 1 & 10.0 & 0 \\
+Flujo $q$ & 2 & 12.0 & 0 & 15.0 & 0 \\
+Flujo $q$ & 3 & 22.8 & 2 & 25.8 & 0 \\
+Posición $x$ & 1 & \textbf{308.0} & 9 & \textbf{94.5} & 11 \\
+Posición $x$ & 2 & 28.8 & 2 & 10.4 & 0 \\
+Posición $x$ & 3 & 26.0 & 1 & 9.8 & 0 \\
+\hline
+\end{tabular}
+\label{tab:res}
+\end{table}
+
+\textbf{Posición, orden 1: no aprueba.} Q vale 308, muy por encima del límite de 31.4, y muchas barras salen de la banda (Tabla~\ref{tab:res}, Fig.~\ref{fig:resx}). El sobrante se parece mucho a sí mismo (0.77 un segundo después, y todavía 0.18 siete segundos después) y también tiene un patrón claro respecto al voltaje. En palabras: lo que el modelo no explica no es ruido; es algo del comportamiento de la válvula que el modelo todavía no recoge.
+
+\textbf{Flujo, orden 1: aprueba con una observación.} Q vale 25.7, por debajo del límite, y el sobrante no se parece al voltaje. Solo la primera barra (valor $-0.34$) sale de la banda (Fig.~\ref{fig:resq}). Eso suele pasar por el ruido de medición del propio sensor, y no indica un error del modelo.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/v_residuos_x_matlab.png}
+\caption{Posición. Izquierda: parecido del sobrante consigo mismo; derecha: parecido con el voltaje. Arriba orden 1, abajo orden 2. Las líneas rojas son la banda del 95~\%.}
+\label{fig:resx}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{img/v_residuos_q_matlab.png}
+\caption{Flujo. Izquierda: parecido del sobrante consigo mismo; derecha: parecido con el voltaje. Arriba orden 1, abajo orden 2.}
+\label{fig:resq}
+\end{figure}
+
+\subsection{El cambio propuesto: más memoria para la posición}
+Como el modelo de la posición no aprobó, se propone \textbf{pasar de orden 1 a orden 2}: que el modelo recuerde dos segundos hacia atrás en lugar de uno. La razón es que el sobrante se parecía al voltaje, y eso indica que la parte del modelo que explica cómo el voltaje mueve la válvula está incompleta. Otra opción era describir mejor el ruido (con un modelo llamado ARMAX), pero se descartó porque el problema no estaba en el ruido, y eso no habría arreglado el parecido con el voltaje.
+
+Con el orden 2 la mejora es clara:
+\begin{itemize}
+\item Q baja de 308.0 a 28.8, ahora por debajo del límite de 31.4.
+\item Las barras fuera de la banda (parecido consigo mismo) bajan de 9 a 2, una cantidad que puede darse por casualidad.
+\item Las barras fuera de la banda (parecido con el voltaje) bajan de 11 a 0 (Fig.~\ref{fig:resx}).
+\item El acierto mejora en las cuatro casillas de la Tabla~\ref{tab:fit}; en la prueba difícil del examen sube de 65.2~\% a 73.1~\%.
+\end{itemize}
+Probar con orden 3 no mejora nada más (Q = 26.0), así que el orden 2 es la opción más simple que aprueba. Para el flujo no hace falta cambiar nada: el orden 2 solo mejora Q a 12.0 y mueve el acierto en el examen menos de un punto.
+
+\section{Conclusiones}
+\begin{itemize}
+\item Con datos nuevos el acierto baja, sobre todo en la prueba difícil (12 a 14 puntos). En la prueba fácil la baja es pequeña, así que el modelo no memorizó los datos de estudio.
+\item El modelo de orden 1 de la posición no aprobó la revisión: le falta recoger parte del comportamiento de la válvula. Con orden 2 aprueba y su acierto en el examen sube de 65.2~\% a 73.1~\%.
+\item El flujo aprueba con orden 1; su única barra fuera de la banda se explica por el ruido del sensor.
+\item Aprobar la revisión no garantiza que el modelo sea perfecto: con solo 151 datos de examen, la revisión detecta poco, y el examen no cubre todas las situaciones en que puede trabajar la válvula.
+\end{itemize}
+
+\begin{thebibliography}{3}
+\bibitem{minchala2026}
+L. I. Minchala, ``07\_ModelValidation.pdf,'' Modelado e Identificación de Sistemas, Maestría en Ciencias de la Ingeniería Eléctrica, Universidad de Cuenca, 2026.
+\bibitem{ljung1999}
+L. Ljung, \emph{System Identification: Theory for the User}, 2nd ed. Upper Saddle River, NJ, USA: Prentice Hall, 1999.
+\bibitem{ljungbox1978}
+G. M. Ljung and G. E. P. Box, ``On a measure of lack of fit in time series models,'' \emph{Biometrika}, vol. 65, no. 2, pp. 297--303, 1978.
+\end{thebibliography}
+
+\end{document}
