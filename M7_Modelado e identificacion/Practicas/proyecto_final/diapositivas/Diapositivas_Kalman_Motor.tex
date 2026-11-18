@@ -1,0 +1,358 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\decimalpoint
+\graphicspath{{../informe_final/figs/}}
+
+\usetheme{default}
+\usecolortheme{whale}
+\definecolor{azulU}{RGB}{0,70,127}
+\setbeamercolor{structure}{fg=azulU}
+\setbeamercolor{frametitle}{fg=white,bg=azulU}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber/\inserttotalframenumber\hspace{2mm}\vspace{1mm}}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\Large\bfseries}
+
+\title{Estimación de la velocidad y de la carga de un motor DC con un filtro de Kalman aumentado en línea}
+\subtitle{Proyecto final de Modelado e Identificación de Sistemas, plataforma A: EPC + NI myDAQ}
+\author{Efraín Adolfo Alvarado Plasencia}
+\institute{Maestría en Ciencias de la Ingeniería Eléctrica, Cohorte IV\\Universidad de Cuenca}
+\date{1 de diciembre de 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{1. El problema}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{itemize}
+\item Banda transportadora con motor DC: más carga a igual voltaje $\Rightarrow$ atasco o desgaste.
+\item \textbf{No hay sensor de par.} Solo un encoder de 36 pulsos por vuelta.
+\item Contar pulsos cada $T_s$ da una resolución $\Delta\omega=2\pi/(36\,T_s)$: con $T_s=50$~ms, \textbf{3.5 rad/s}.
+\end{itemize}
+\vspace{2mm}
+\textbf{Qué se estima}
+\begin{itemize}
+\item la velocidad $\omega$,
+\item una \emph{carga equivalente} $d$ (no medida), como variación del ciclo de trabajo.
+\end{itemize}
+\column{0.42\textwidth}
+\begin{block}{Decisión de ingeniería}
+Alarma de mantenimiento predictivo cuando $\hat d$ se mantiene alta.
+\end{block}
+\begin{block}{Idea}
+Modelo identificado del motor + medición cuantizada + estado aumentado con la carga $\Rightarrow$ filtro de Kalman.
+\end{block}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{2. Plataforma y montaje}
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  blk/.style={draw, rounded corners, minimum width=30mm, minimum height=14mm, align=center, fill=azulU!10}]
+\node[blk] (m) at (0,0) {MATLAB R2026a\\Kalman + PWM};
+\node[blk] (d) at (5.6,0) {NI myDAQ};
+\node[blk] (e) at (11.2,0) {EPC\\motor + encoder};
+\draw[-{Latex}, thick] (m) -- node[above, font=\scriptsize]{USB} (d);
+\draw[-{Latex}, thick] ([yshift=3mm]d.east) -- node[above, font=\scriptsize]{DIO1: PWM} ([yshift=3mm]e.west);
+\draw[-{Latex}, thick] ([yshift=-3mm]e.west) -- node[below, font=\scriptsize]{encoder $\to$ ctr0} ([yshift=-3mm]d.east);
+\end{tikzpicture}
+
+\vspace{4mm}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{itemize}
+\item PWM por software con $T_s=50$~ms: ciclo $u\in[0,1]$.
+\item Una lectura del contador y su marca de tiempo por periodo.
+\item Periodo logrado: $\mathbf{0.0500\pm0.0004}$ s (máx. 0.055 s).
+\end{itemize}
+\column{0.48\textwidth}
+\begin{itemize}
+\item Desviaciones frente a la guía: salida digital (no \texttt{ao0}) y $T_s=50$~ms (no 20~ms): más resolución, más retardo.
+\item Seguridad: \texttt{onCleanup} apaga la salida; 12~V al final y se desconectan primero.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{3. Modelo del motor: experimento y estructura}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth]{fig_curva_estatica.png}
+\column{0.47\textwidth}
+\begin{itemize}
+\item Curva estática \emph{no lineal} $\Rightarrow$ modelo en la zona de 25\,\% a 50\,\% ($u_0=0.375$).
+\item Excitación: secuencia binaria al azar; registro B para ajustar y \textbf{otro registro C} para validar.
+\end{itemize}
+\vspace{1mm}
+\[
+y(k)=a\,y(k-1)+b_0u(k)+b_1u(k-1)+c
+\]
+\small
+$a=0.7635$, $b_0=69.2$, $b_1=36.9$ rad/s por unidad de ciclo\\
+$\tau=0.185$ s \quad $K=449$ rad/s por unidad de ciclo
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{4. Validación, residuos y orden}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\includegraphics[width=\textwidth]{fig_modelo_validacion.png}
+\column{0.42\textwidth}
+\begin{itemize}
+\item Ajuste con datos independientes: \textbf{83.8\,\%} (80.2\,\% en identificación).
+\item Residuos \emph{no blancos} (Ljung--Box 136 y 77 contra 37.7), pero \textbf{sin correlación con la entrada}: no queda dinámica de $u$ sin explicar.
+\item 2.º orden: 21.5 $\rightarrow$ 21.1 pulsos/s y 83.7\,\% $\Rightarrow$ se conserva el 1.er orden.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{5. Modelo aumentado y observabilidad}
+\begin{itemize}
+\item La carga es una perturbación equivalente en la entrada, $u\rightarrow u+d$, con $d(k+1)=d(k)+w_d$. Un freno es $d<0$.
+\item Se mide el \textbf{ángulo acumulado} $\theta$ (ruido blanco), no la velocidad (ruido diferenciado, $r(1)=-0.5$).
+\end{itemize}
+\[
+\xi=\begin{bmatrix}\theta\\x\\d\end{bmatrix},\quad
+F=\begin{bmatrix}1&T_sa&T_s(B+b_0)\\0&a&B\\0&0&1\end{bmatrix},\quad H=[1\;0\;0],\quad B=ab_0+b_1
+\]
+\[
+\hat y=y_0+\hat x+b_0(u+\hat d)
+\]
+\begin{alertblock}{Observabilidad}
+$\det[H;HF;HF^2]=T_s^2\,a\,(b_0+b_1)\neq0$ $\Rightarrow$ rango 3 de 3. Se cumple porque \textbf{la ganancia estática no es nula}: el voltaje mueve la velocidad, por eso la carga se distingue.
+\end{alertblock}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{6. Diseño de $R$ y $Q$ con criterio explícito}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\textbf{$R$ (datos, 14 s a velocidad constante)}
+\begin{itemize}
+\item Segundas diferencias del ángulo: $R=0.00606$ rad$^2$.
+\item Cuantización teórica $(2\pi/36)^2/12=0.00254$: $R$ es \textbf{2.4 veces} mayor.
+\item El exceso es el \emph{jitter} de lectura (0.23 ms): $R(k)=R_q+\sigma_t^2v^2$.
+\item Un ajuste polinómico daba 0.26 (52 veces más): absorbía variaciones lentas.
+\end{itemize}
+\column{0.49\textwidth}
+\textbf{$Q=\mathrm{diag}(q_x,q_d)$}
+\begin{itemize}
+\item $q_x=\mathrm{var}_{res}-(1+a^2)R_v=4.78$ (rad/s)$^2$, del residuo de la identificación.
+\item $q_d=f_d\,(0.4/3)^2/4=4.4\times10^{-4}$: $d$ salta como máximo 0.4 en 4 periodos.
+\item $f_x=1$, $f_d=0.1$ por consistencia de la innovación.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{7. Ganancia estacionaria $K_\infty$}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth]{fig_kinf.png}
+\column{0.47\textwidth}
+\[
+K_\infty=[\,0.909,\;9.095,\;0.0815\,]^\top
+\]
+\begin{itemize}
+\item Coincide con la ganancia del filtro en línea en reposo ($[0.910,\,9.099,\,0.0816]^\top$).
+\item Polos del error: $0.235\pm0.35j$ y $0.389$ ($\approx0.055$ s), más rápidos que el motor ($0.185$ s).
+\item El filtro \textbf{confía mucho en el ángulo medido}: casi copia la medición.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{8. Implementación en tiempo real}
+\begin{columns}[T]
+\column{0.52\textwidth}
+Lazo propio, muestra a muestra (cada 50 ms):
+\begin{enumerate}
+\item aplica la PWM de $u(k)$,
+\item espera al fin del periodo,
+\item lee contador y tiempo,
+\item predicción $\xi(k|k-1)$, $P$,
+\item innovación $\nu$, $S$, $K$,
+\item corrección (forma de Joseph),
+\item registra $\hat y$, $\hat d$, $\nu$, NIS.
+\end{enumerate}
+\column{0.44\textwidth}
+\begin{block}{Tiempos medidos}
+Periodo: $0.0500\pm0.0004$ s\\
+Cálculo del filtro: 0.02 ms (máx. 1.87 ms, 3.7\,\% del periodo)
+\end{block}
+La réplica fuera de línea con los datos guardados reproduce el registro en línea con diferencia máxima de \textbf{0.0 rad/s}.
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{9. Escenario de 60 s: la carga estimada}
+\begin{columns}[c]
+\column{0.58\textwidth}
+\includegraphics[width=\textwidth]{fig_carga.png}
+\column{0.39\textwidth}
+\begin{itemize}
+\item Escalones de voltaje y \textbf{dos frenos} a mano.
+\item Sin freno: $\hat d=-0.002$.
+\item Freno suave: $\hat d=-0.165$ (velocidad al 83\,\%).
+\item Freno fuerte: $\hat d=-0.233$ (velocidad al 69\,\%).
+\end{itemize}
+\vspace{1mm}
+\alert{El filtro ve ambos eventos y distingue su nivel.}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{10. Comparación con otros estimadores}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth]{fig_estimadores.png}
+\column{0.47\textwidth}
+\small
+\begin{tabular}{@{}lccc@{}}
+\hline
+RMSE (rad/s) & Total & S/freno & C/freno\\
+\hline
+Cruda & 1.93 & 1.95 & 1.87\\
+Media móvil & 2.14 & 1.97 & 2.57\\
+Ackermann & 2.00 & 1.61 & 2.87\\
+Kalman & 2.17 & 2.15 & 2.25\\
+\hline
+\end{tabular}
+\normalsize
+\vspace{2mm}
+\begin{itemize}
+\item \alert{El Kalman no mejora la velocidad cruda}: unos 75 pulsos por periodo y $K_\infty$ alta.
+\item La referencia usa los mismos conteos: favorece a la cruda.
+\item Su aporte es la \textbf{carga}.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{11. Consistencia del filtro}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\includegraphics[width=\textwidth]{fig_consistencia.png}
+\column{0.42\textwidth}
+\begin{itemize}
+\item NIS medio \textbf{0.64}; intervalo 95\,\% $[0.92,\,1.08]$: \alert{fuera}. $Q$ algo grande (filtro conservador).
+\item 2.5\,\% de muestras sobre 3.84 (se espera 5\,\%).
+\item Innovación: $r(1)=-0.29$ y 5 de 25 retardos fuera: no del todo blanca.
+\item $Q\times0.1$: NIS 1.41 y RMSE 1.92. Ninguna combinación de la rejilla cae dentro del intervalo.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{12. Puntos adicionales: E1, E2, E4 y E7 (en el equipo)}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth]{e1_escenario.png}
+\column{0.47\textwidth}
+\small
+Prueba de 80 s con PI de velocidad sobre $\hat y$ y fallas aplicadas.
+\begin{itemize}
+\item \textbf{E1 FDI} (CUSUM): 0 falsas alarmas en 29 s; encoder congelado detectado en 0.05 s; freno en 0.10--0.15 s; se distingue cuál falló.
+\item \textbf{E2 FTC}: reconfiguración con y sin, en hardware.
+\item \textbf{E4}: $Q$ adaptativa (NIS 1.03 contra 0.19).
+\item \textbf{E7}: ventana con bandas $\pm3\sigma$ y alarmas.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{13. E2: control tolerante a fallas}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth]{e2a_encoder.png}
+\column{0.47\textwidth}
+\small
+\textbf{(a) Encoder congelado}
+\begin{itemize}
+\item Sin corrección: la estimación diverge y el PI sube a $u=0.75$.
+\item Con reconfiguración (predicción $\le3$ s y referencia segura): $u_{\max}=0.40$, error \textbf{62.8 $\rightarrow$ 14.3 rad/s}.
+\end{itemize}
+\textbf{(b) Actuador al 60\,\%} (sin avisar al filtro)
+\begin{itemize}
+\item Compensando con $u=u_{PI}-\hat d$: error 10.0 $\rightarrow$ 5.7 rad/s; recuperación \textbf{8.0 $\rightarrow$ 1.2 s}.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{14. Conclusiones y limitaciones}
+\begin{columns}[T]
+\column{0.52\textwidth}
+\textbf{Conclusiones}
+\begin{itemize}
+\item ARX de 1.er orden validado (83.8\,\%) y carga \emph{observable} como estado aumentado.
+\item Kalman en línea a $0.0500\pm0.0004$ s; la carga distingue freno suave ($-0.165$) y fuerte ($-0.233$).
+\item La velocidad \textbf{no} mejora la cruda: $K_\infty$ explica por qué.
+\item Validado en hardware: FDI, FTC y $Q$ adaptativa.
+\end{itemize}
+\column{0.45\textwidth}
+\textbf{Limitaciones}
+\begin{itemize}
+\item Modelo válido en 25--50\,\% de ciclo.
+\item NIS fuera del intervalo; residuos no blancos.
+\item Referencia con los mismos conteos; sin tacómetro.
+\item Pruebas con falla una sola vez.
+\item La ventana en vivo perturba el lazo (53/1600 periodos $>60$ ms).
+\end{itemize}
+\textbf{Futuro:} $Q$ fina, EKF con zona muerta (E3), LQG (E5).
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\appendix
+\begin{frame}{Respaldo A: efecto de $Q/R$ (barrido sobre los datos)}
+\centering
+\begin{tabular}{ccccc}
+\hline
+$f_{q_x}$ & $f_{q_d}$ & NIS & Retardos fuera & RMSE (rad/s)\\
+\hline
+0.1 & 0.1 & 1.41 & 8 & 1.92\\
+0.1 & 1 & 0.84 & 6 & 2.12\\
+1 & 0.1 & 0.86 & 6 & 1.97\\
+\textbf{1} & \textbf{1} & \textbf{0.64} & \textbf{5} & \textbf{2.17}\\
+1 & 10 & 0.43 & 7 & 2.43\\
+10 & 10 & 0.18 & 7 & 2.55\\
+\hline
+\end{tabular}
+
+\vspace{3mm}
+\begin{itemize}
+\item $Q$ grande o $R$ pequeña: el filtro copia la medición (ruido alto, NIS bajo).
+\item $Q$ pequeña o $R$ grande: el filtro confía en el modelo (más suave, NIS alto, más retardo ante cambios).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Respaldo B: E4 y E7}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth]{e4_adaptativo.png}
+\column{0.47\textwidth}
+\small
+\textbf{E4} (\emph{covariance matching}): $q\leftarrow0.9\,q+0.1\,\overline{(K\nu)^2}$ en 40 muestras.
+\begin{itemize}
+\item Sin fallas del encoder: NIS 1.03 contra 0.19, error igual (2.37 contra 2.39).
+\item Con freno: NIS 3.84 (reacciona con retraso).
+\end{itemize}
+\textbf{E7}: dibujar la ventana cuesta $\approx$43 ms, casi todo el periodo: con ella, 53 de 1600 periodos pasaron de 60 ms y hubo falsas alarmas del encoder. Las pruebas E1/E2/E4 se tomaron sin ventana.
+\end{columns}
+\end{frame}
+
+\end{document}
