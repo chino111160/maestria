@@ -18,7 +18,7 @@ Email: efrain.alvarado@ucuenca.edu.ec}
 \maketitle
 
 \begin{abstract}
-El modelo del motor DC de la Práctica 3 se reescribe en espacio de estados, una forma que guarda en ``memoria'' lo necesario para predecir la velocidad. Se comprueba que el modelo permite ``ver'' sus estados desde la medición del encoder (observabilidad) y se diseña un observador de Ackermann con polos en 0.5. Luego se mide el motor real con 2~V constantes y con un salto de 2~V a 3~V, y se compara la medición cruda con el observador y con un filtro de Kalman. El filtro de Kalman reduce la variación de la velocidad medida de 5.8 a 3.0~rad/s paso a paso y sigue el salto igual de rápido. También se muestra qué hace la relación entre las dos confianzas (modelo y medición) y se responden las tres preguntas de análisis. Como avance del proyecto, el mismo filtro se aplica a los datos de una válvula: reduce a la mitad el ruido del flujo.
+El modelo del motor DC de la Práctica 3 se reescribe en espacio de estados, una forma que guarda en ``memoria'' lo necesario para predecir la velocidad. Se comprueba que el modelo permite ``ver'' sus estados desde la medición del encoder (observabilidad) y se diseña un observador de Ackermann con polos en 0.5. Luego se mide el motor real con 2~V constantes y con un salto de 2~V a 3~V, y se compara la medición cruda con el observador y con un filtro de Kalman. El filtro de Kalman reduce la variación de la velocidad medida de 5.8 a 3.0~rad/s paso a paso y sigue el salto igual de rápido. También se muestra qué hace la relación entre las dos confianzas (modelo y medición) y se responden las tres preguntas de análisis. Como avance del proyecto final, la misma idea se amplía con un estado más (la carga del motor) y se corre en tiempo real: el filtro detecta los dos frenos aplicados a mano, aunque no limpia la velocidad mejor que contar pulsos.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -181,33 +181,39 @@ Los límites se comprobaron: con $Q/R=10^{-8}$, $K=[5\times10^{-6},-4\times10^{-
 \textbf{P3. ¿Por qué verificar \texttt{rank(obsv)}?} Si el par $(G,C)$ no es observable, hay estados que no dejan huella en la salida y ninguna ganancia puede corregirlos. Se probó con $G=\mathrm{diag}(0.9,0.8)$, $C=[1\;0]$ (rango 1 de 2). \texttt{acker} no dio error: solo un aviso de matriz singular y devolvió $K_e=[\mathrm{NaN},\mathrm{Inf}]$, un resultado sin sentido físico (y \texttt{eig(G-Ke*C)} también NaN). Por eso conviene comprobar el rango antes.
 
 \section{Avance del proyecto}
-Se aplicó lo mismo a los datos de la válvula (los de la Tarea~2 y la Práctica 3, $T_s=1$~s). El ARX se convirtió a estados con \texttt{absorbDelay}: el retardo de la entrada pasa a ser estados (2 estados para la posición, 6 para el flujo). Todos son observables y controlables (valores singulares mínimos 0.05 y 0.013 en observabilidad). $R$ se estimó por diferencias con los datos de ajuste y $q=0.032$ con el mismo criterio de innovación (0.97 y 0.91).
+El proyecto final es estimar la velocidad y la carga (por ejemplo, un freno o un atascamiento) del motor del EPC, que es el mismo motor de esta práctica. Lo que se hizo aquí se usó como base y se amplió:
+\begin{itemize}
+\item \textbf{Modelo del motor.} Un modelo ARX de primer orden, hecho con una secuencia de encendidos y apagados al azar y probado con otra secuencia distinta: acierta 83.8~\% con datos nuevos. Se manejó el motor solo con terminales digitales (PWM de 50~ms).
+\item \textbf{Modelo ampliado.} Igual que en la Parte~A, se pasa a estados, pero con tres: ángulo, velocidad y carga. La carga se trata como un cambio escondido en la tensión. Se comprobó que es observable (rango 3 de 3), es decir, que con solo medir el ángulo se puede deducir la carga.
+\item \textbf{Filtro de Kalman.} Es el mismo de la Parte~B, escrito paso a paso y corrido en tiempo real cada 50~ms (el cálculo toma 0.01~ms). Se midió el ruido $R=0.0045$~rad$^2$ y $Q$ se justificó con el error del modelo.
+\end{itemize}
 
 \begin{table}[htbp]
-\caption{Filtro de Kalman sobre la válvula (30 \% final de los datos)}
+\caption{Resultados del avance (prueba de 60 s con dos frenos)}
 \centering
 \small
-\begin{tabular}{lcc}
+\begin{tabular}{lc}
 \hline
- & \textbf{Posición (rad)} & \textbf{Flujo (l/min)} \\
-\hline
-Estados & 2 & 6 \\
-Ruido de la medición & 0.063 & 0.053 \\
-Ruido tras el filtro & 0.060 & 0.026 \\
-Dif. medición $-$ Kalman & 0.049 & 0.036 \\
+Acierto del modelo con datos nuevos & 83.8 \% \\
+Periodo real del lazo & $0.0500 \pm 0.0003$ s \\
+Carga estimada sin freno & 0.006 \\
+Carga estimada con freno 1 y 2 & $-0.46$ y $-0.44$ \\
+Error de velocidad: cruda / Kalman & 2.43 / 2.55 rad/s \\
+Error con freno: Ackermann / Kalman & 8.36 / 3.84 rad/s \\
+NIS (ideal cerca de 1) & 0.73 \\
 \hline
 \end{tabular}
-\label{tab:valvula}
+\label{tab:avance}
 \end{table}
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\columnwidth]{figs/p4_figC_valvula.png}
-\caption{Medición y estimación del filtro de Kalman para la válvula.}
-\label{fig:valvula}
+\includegraphics[width=\columnwidth]{figs/pf_fig_carga.png}
+\caption{Arriba, el voltaje (ciclo de trabajo) aplicado. Abajo, la carga que estima el filtro; las franjas rojas son los dos frenos aplicados a mano.}
+\label{fig:cargaavance}
 \end{figure}
 
-En el flujo, que es más ruidoso, el filtro reduce el ruido a la mitad (0.053 a 0.026~l/min); en la posición, que ya era limpia, casi no cambia.
+El filtro detecta los dos frenos (Fig.~\ref{fig:cargaavance}) y vuelve a cero al soltar. Como en el Reto de esta práctica, el observador de Ackermann se equivoca más que el filtro cuando hay freno (8.36 contra 3.84~rad/s), porque no sabe que existe la carga. En cambio, la velocidad que da el filtro no es mejor que la velocidad cruda (2.55 contra 2.43~rad/s), porque en 50~ms llegan unos 75 pulsos y ya hay poco ruido. Falta repetir la prueba con un freno más suave que el otro, el informe final y las diapositivas.
 
 \section{Conclusiones}
 \begin{enumerate}
@@ -216,6 +222,7 @@ En el flujo, que es más ruidoso, el filtro reduce el ruido a la mitad (0.053 a 
 \item El filtro de Kalman reduce la variación paso a paso de 5.8 a 3.0~rad/s y sigue el salto de voltaje igual de rápido; con $Q/R$ muy pequeño se ignora la medición y con $Q/R$ muy grande se copia la medición.
 \item La ganancia de Kalman se hace fija y coincide con un observador de Ackermann cuyos polos salen de $Q$ y $R$.
 \item Limitaciones: no se conoce la velocidad verdadera (solo se mide suavidad); el ruido de conteo (\textpm8.7~rad/s) deja dientes de sierra; el modelo subestima la ganancia (99 contra 139~rad/s por V) y solo el filtro, al corregirse con la medición, lo compensa; $Q=qI$ depende de las coordenadas elegidas.
+\item Avance del proyecto: al agregar la carga como tercer estado, el filtro de Kalman detecta los frenos aplicados al motor (carga estimada de 0.006 a cerca de $-0.45$), aunque la velocidad que entrega no mejora la medición cruda.
 \end{enumerate}
 
 \begin{thebibliography}{1}
