@@ -2,3 +2,7 @@
 backup_firmware/
 *.bin
 .pio/
+
+# Reto 2: claves de las placas reales
+reto2_nodo/src/claves.h
+tabla_reto2.csv

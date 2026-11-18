@@ -1636,3 +1636,7 @@ Ingerido `Taller3_PLC_fisicos_INI.pdf` (35 láminas; título interno Taller 6, w
 ## [2026-11-18] ingest | Laboratorio L10: Reto 1 (envío por excepción) en el banco virtual
 
 Grabación de 30 min con escenario sintético: 12 envíos, 12 recibidos, alarmas entregadas con 5–42 s de retraso. El primer intento falló en 12 de 13 envíos: la respuesta `DevStatusAns` (3 B) pendiente más la trama de 9 B supera los 11 B del DR0; se arregló con un reintento en DR1. Informe L10 con sección nueva (6 págs.); banco restaurado (7/7). Ficha: [[entidades/laboratorio-l10-lora]]. Pendiente: Reto 2 (presencial), campo y valores `[verificar]`.
+
+## [2026-11-18] ingest | Laboratorio L10: Reto 2 (preparación del campo)
+
+El Reto 2 exige hardware real (2 Heltec V3 + pasarela HT), así que solo se dejó listo lo previo: firmware RadioLib de los nodos (compila, sin probar en placa), registrador de RSSI/SNR/pérdidas desde MQTT (probado con el formato del banco virtual) y guía del día. Ficha: [[entidades/laboratorio-l10-lora]]. Pendiente: ejecutar el reto en el laboratorio, medidas de campo de la Parte 0 y valores `[verificar]`.

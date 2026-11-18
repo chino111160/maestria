@@ -58,6 +58,9 @@ Para completarlo tras las medidas de campo: `python analizar_medidas.py`, copiar
 ## Reto 1 en el banco virtual (envío por excepción)
 `programas_banco/esp32plc_l10_excepcion.ino` (claves como marcadores `__JOIN_EUI__`/`__APP_KEY__`: no se versionan). `resultados_banco/reto1.py` graba 30 min con un escenario **sintético** de temperatura y nivel (necesita el banco levantado y una copia del sketch con claves); `analizar_reto1.py` compara el nodo con la regla ideal y calcula envíos, tiempo en el aire y autonomía por política (supuestos de corriente y pila, no medidos). Resultado: 12 envíos, 12 recibidos; ver el informe (sección IV-I). Aviso: en DR0 una respuesta MAC pendiente (3 B) más la trama de 9 B supera los 11 B; el sketch reintenta en DR1.
 
+## Reto 2 (presencial): preparación
+`reto2_nodo/` (firmware RadioLib para las dos Heltec V3, compila, sin probar en placa; claves en `src/claves.h`, no versionado), `reto2_registro.py` (tabla de RSSI/SNR/pérdidas por punto desde el MQTT de ChirpStack) y la guía del día en `reto2_nodo/LEEME.md`. Necesita la pasarela HT, las dos placas con antena y el UDP 1700 abierto.
+
 ## Copia de seguridad
 `backup_firmware/nodo1_flash_completa_8MB.bin` y `backup_firmware/nodo2_flash_completa_8MB.bin` (8 388 608 bytes cada una). Cada una se leyó **dos veces y las lecturas son idénticas** (mismo sha256, 0 bloques distintos). **Contiene las claves de la red (en la partición `nvs`): no la compartas ni la subas a ningún sitio.**
 
