@@ -8,7 +8,11 @@ clear; clc; close all;
 L = load('pf_kalman_datos.mat');  Ts = L.Ts;  kppr = L.kppr;  y0 = L.y0;  Q = L.Q;
 a = L.a;  b0 = L.b0;  b1 = L.b1;  u0 = L.u0;  u = L.u(:);  reg = L.reg;  freno = L.freno;
 t = reg(:, 1);  y = reg(:, 3);  N = numel(t);
-par = struct('Ts', Ts, 'y0', y0, 'a', a, 'b0', b0, 'b1', b1, 'u0', u0, 'Rq', L.Rq, 'sigt2', L.sigt2, 'Rth', L.Rth, 'Rv', L.Rv);
+par_log = struct('Ts', Ts, 'y0', y0, 'a', a, 'b0', b0, 'b1', b1, 'u0', u0, 'Rq', L.Rq, 'sigt2', L.sigt2, 'Rth', L.Rth, 'Rv', L.Rv);   % valores usados en linea
+% R del angulo recalculada con segundas diferencias del registro estacionario (robusta a variaciones lentas de velocidad)
+dth = L.yr(:) .* diff(L.tr(:));  d2 = diff(dth(round(3/Ts)+1:end));
+Rth = var(d2)/6;  sigt2 = max(Rth - L.Rq, 0)/y0^2;
+par = par_log;  par.Rth = Rth;  par.sigt2 = sigt2;
 z = (reg(:, 10) - L.cnt0)*kppr;                % angulo acumulado medido
 
 %% 1) Temporizacion (R5)
@@ -17,8 +21,9 @@ fprintf('Periodo de lazo: media %.4f s, desviacion %.4f s, maximo %.4f s (nomina
 fprintf('Calculo del filtro por muestra: media %.2f ms, maximo %.2f ms (%.1f %% del periodo)\n', 1e3*mean(reg(:, 9)), 1e3*max(reg(:, 9)), 100*max(reg(:, 9))/Ts);
 
 %% 2) Ruido de medicion (R4)
-fprintf('\nRuido sobre el angulo: R = %.4f rad^2 ; cuantizacion teorica kppr^2/12 = %.4f ; cociente %.1f ; jitter de lectura sigma = %.2f ms\n', ...
-    L.Rth, L.Rq, L.Rth/L.Rq, 1e3*sqrt(L.sigt2));
+fprintf('\nRuido sobre el angulo (segundas diferencias): R = %.5f rad^2 ; cuantizacion teorica kppr^2/12 = %.5f ; cociente %.1f ; jitter de lectura sigma = %.2f ms\n', ...
+    Rth, L.Rq, Rth/L.Rq, 1e3*sqrt(sigt2));
+if abs(L.Rth - Rth) > 0.01*Rth, fprintf('(en linea se uso R = %.4f rad^2, calculada con otro metodo; aqui se re-filtra con el valor de arriba)\n', L.Rth); end
 fprintf('(ruido de la velocidad por diferencias de cuentas, a modo de comparacion: %.3f (rad/s)^2)\n', L.Rv);
 
 %% 3) Referencia fuera de linea (R7): pendiente LS del angulo en ventanas de 2m+1 muestras, centrada
@@ -32,9 +37,10 @@ ok = ~isnan(refm);  ok(1:m+2) = false;  ok(end-m:end) = false;
 cf = false(N, 1);  for i = 1:size(freno, 1), cf(t > freno(i, 1)-1 & t < freno(i, 2)+2) = true; end
 
 %% 4) Estimadores comparados
-[xs, nu, S] = kf_replay(z, u, par, Q);
+[xl, ~, ~] = kf_replay(z, u, par_log, Q);       % coherencia: con los parametros usados en linea debe reproducir el registro
+fprintf('Coherencia con lo registrado en linea: max|yhat - yhat_linea| = %.2e rad/s\n', max(abs(y0 + xl(:, 2) + b0*((u - u0) + xl(:, 3)) - reg(:, 4))));
+[xs, nu, S] = kf_replay(z, u, par, Q);          % filtro con la R corregida
 yh = y0 + xs(:, 2) + b0*((u - u0) + xs(:, 3));  dh = xs(:, 3);
-fprintf('Coherencia con lo registrado en linea: max|yhat - yhat_linea| = %.2e rad/s\n', max(abs(yh - reg(:, 4))));
 % observador de Ackermann (Practica 4) sobre la velocidad medida, sistema aumentado [x; d], polos reales mas rapidos que la planta
 B = a*b0 + b1;  Ga = [a B; 0 1];  Ha = [B; 0];  Ca = [1 b0];
 polos = [0.55 0.65];

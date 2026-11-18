@@ -16,12 +16,13 @@
 %
 % COVARIANZAS (criterio explicito):
 %   R(k) = Rq + sigt2 v(k)^2 : cuantizacion del angulo, Rq = kppr^2/12, mas el jitter del instante de lectura, que crece con
-%        la velocidad v. sigt2 se mide en el registro a velocidad constante (fase 1): varianza del residuo del angulo
-%        (ajuste cuadratico) menos Rq, dividida por y0^2.
+%        la velocidad v. sigt2 se mide en el registro a velocidad constante (fase 1): Rth = var(segundas diferencias del
+%        angulo)/6 (un ajuste polinomico del angulo absorbe las variaciones lentas de la velocidad y sobreestima R unas 50
+%        veces), y sigt2 = (Rth - Rq)/y0^2.
 %   qx = fqx * max(varianza del residuo de identificacion - (1+a^2) Rv, 0.1 Rv)  (Rv = varianza de la velocidad medida en fase 1).
 %   qd = fqd * (Dmax/3)^2/nsub : d puede moverse Dmax = 0.4 (ciclo de trabajo) en nsub = 4 muestras a 3 sigma.
-%   fqx = fqd = 0.1: factores hallados por consistencia de la innovacion (NIS = 0.99 en la corrida del 18-nov); se reconfirman
-%   despues con pf_kalman_analisis.
+%   fqx = 1, fqd = 0.1: factores hallados por consistencia de la innovacion al re-filtrar el registro del 18-nov con la R
+%   corregida (NIS = 1.04 dentro del intervalo); la nueva corrida los valida con datos nuevos (pf_kalman_analisis).
 %
 % FASES: 1) registro en regimen estacionario (14 s a u0) para y0 y R ; 2) escenario de 60 s con el KF en linea, muestra a muestra:
 %   0-8 s: u0 | 8-24 s: 50 % (freno SUAVE de 12 a 16 s) | 24-36 s: 30 % | 36-60 s: 45 % (freno FUERTE de 44 a 49 s).
@@ -57,9 +58,9 @@ for k = 1:N1
 end
 yr = diff(cr)*kppr ./ diff(tr);                % velocidad en rad/s
 y0 = mean(yr(nsk+1:end));  Rv = var(yr(nsk+1:end));
-idx = nsk+1:N1+1;  thr = (cr(idx) - cr(1))*kppr;  tn = (idx-1)*Ts;     % angulo contra el tiempo nominal
-pp = polyfit(tn - mean(tn), thr, 2);
-Rth = sum((thr - polyval(pp, tn - mean(tn))).^2) / (numel(idx) - 3);   % varianza del ruido sobre el angulo
+dth = diff(cr)*kppr;                           % incrementos de angulo por periodo [rad]
+d2 = diff(dth(nsk+1:end));                     % segundas diferencias: th(k) - 2 th(k-1) + th(k-2), var = 6 R para ruido blanco R
+Rth = var(d2)/6;                               % varianza del ruido sobre el angulo (robusta a variaciones lentas de velocidad)
 Rq = kppr^2/12;  sigt2 = max(Rth - Rq, 0)/y0^2;
 fprintf('  y0 = %.1f rad/s ; ruido de la velocidad (referencia): %.3f (rad/s)^2\n', y0, Rv);
 fprintf('  ruido sobre el angulo: R = %.4f rad^2 (cuantizacion teorica %.4f, cociente %.1f) ; jitter de lectura sigma = %.2f ms\n', ...
@@ -67,7 +68,7 @@ fprintf('  ruido sobre el angulo: R = %.4f rad^2 (cuantizacion teorica %.4f, coc
 
 %% Covarianzas
 vare = (p.rmse1*kppr)^2;                       % residuo de prediccion a 1 paso de la identificacion
-fqx = 0.1;  fqd = 0.1;
+fqx = 1.0;  fqd = 0.1;
 qx = fqx*max(vare - (1+a^2)*Rv, 0.1*Rv);
 Dmax = 0.4;  nsub = 4;  qd = fqd*(Dmax/3)^2/nsub;
 Q = diag([qx qd]);  Qxi = Gam*Q*Gam';
@@ -108,7 +109,7 @@ for k = 1:N
     reg(k, :) = [tk, u(k), yraw, yhat, dhat, nu, S, nu^2/S, toc(t0) - tk, cnt];
     w = find(k > s(freno(:, 1)) & k <= s(freno(:, 2)) & mod(k, 5) == 0, 1);     % aviso en vivo durante el freno
     if ~isempty(w)
-        fprintf('        t = %4.1f s   velocidad = %3.0f %% de la esperada (objetivo %d %%)\n', tk, 100*yhat/(y0 + Kdc*(u(k) - u0)), objetivo(w));
+        fprintf('        t = %4.1f s   velocidad = %3.0f %% de la esperada (objetivo %d %%)\n', tk, 100*yraw/(y0 + Kdc*(u(k) - u0)), objetivo(w));
     end
 end
 write(d, 0);
