@@ -64,7 +64,7 @@ n_{pay}&=8+\max\!\Big(\Big\lceil\tfrac{8PL-4SF+28+16\,CRC-20\,IH}{4\,(SF-2\,DE)}
 con $n_p=8$ símbolos de preámbulo, $CRC=1$ si hay CRC de carga (subidas), $IH=0$ con cabecera explícita y $DE=1$ solo en SF11 y SF12 a 125~kHz.
 
 \subsection{Sensibilidad, pérdida y presupuesto de enlace}
-El límite de sensibilidad del receptor es $S=-174+10\log_{10}BW+NF+SNR_{min}$ (dBm). Con $BW=125$~kHz y $NF=6$~dB resulta $-117{,}0$~dBm más el SNR mínimo del SF; con $SNR_{min}=-7{,}5$~dB en SF7 y $-20$~dB en SF12 se obtienen $-124{,}5$ y $-137{,}0$~dBm \verif. La pérdida en espacio libre, con $d$ en m y $f$ en Hz, es $FSPL=20\log_{10}d+20\log_{10}f-147{,}55$, que a 915~MHz y 1~m vale 31,7~dB. En campo se ajusta el modelo log-distancia $PL(d)=PL(d_0)+10\,n\log_{10}(d/d_0)$. El presupuesto y el margen son
+El límite de sensibilidad del receptor es $S=-174+10\log_{10}BW+NF+SNR_{min}$ (dBm). Con $BW=125$~kHz y $NF=6$~dB resulta $-117{,}0$~dBm más el SNR mínimo del SF; con $SNR_{min}=-7{,}5$~dB en SF7 y $-20$~dB en SF12 se obtienen $-124{,}5$ y $-137{,}0$~dBm. Los SNR mínimos coinciden con los publicados por Semtech~\cite{semfaq} y los de los estudios de LoRaWAN; las sensibilidades concuerdan con los $-137$~dBm que se citan para el SX1262 en SF12, pero la tabla de la hoja de datos~\cite{sx1262} no se pudo consultar \verif. La pérdida en espacio libre, con $d$ en m y $f$ en Hz, es $FSPL=20\log_{10}d+20\log_{10}f-147{,}55$, que a 915~MHz y 1~m vale 31,7~dB. En campo se ajusta el modelo log-distancia $PL(d)=PL(d_0)+10\,n\log_{10}(d/d_0)$. El presupuesto y el margen son
 \begin{equation}
 PL=P_{tx}+G_{tx}+G_{rx}-RSSI,\qquad M=RSSI-S(SF).
 \end{equation}
@@ -72,7 +72,7 @@ PL=P_{tx}+G_{tx}+G_{rx}-RSSI,\qquad M=RSSI-S(SF).
 \subsection{LoRaWAN: arquitectura, plan de canales y trama}
 Un \emph{nodo} envía tramas que cualquier \emph{pasarela} en alcance reenvía, sin interpretarlas, a un \emph{servidor de red} que elimina duplicados, autentica, y con ADR ordena el SF; el \emph{servidor de aplicación} recibe la carga descifrada~\cite{ts001}. Los nodos de clase A abren dos ventanas de recepción (RX1 y RX2) tras cada envío~\cite{clase}.
 
-En US915 (RP002~\cite{rp002}) la sub-banda 2 comprende los canales de subida de 125~kHz del 8 al 15 (903,9 a 905,3~MHz) y el de 500~kHz número 65; las ventanas RX1 usan canales de bajada de 500~kHz y $DR_{bajada}=DR_{subida}+10$ con desplazamiento 0. DR0 es SF10/125~kHz, DR1 SF9, DR2 SF8, DR3 SF7 y DR4 SF8/500~kHz; la carga útil máxima en DR0 es de 11~B \verif.
+En US915 (RP002~\cite{rp002}) la sub-banda 2 comprende los canales de subida de 125~kHz del 8 al 15 (903,9 a 905,3~MHz) y el de 500~kHz número 65; las ventanas RX1 usan canales de bajada de 500~kHz y $DR_{bajada}=DR_{subida}+10$ con desplazamiento 0. DR0 es SF10/125~kHz, DR1 SF9, DR2 SF8, DR3 SF7 y DR4 SF8/500~kHz; la carga útil máxima en DR0 es de 11~B (19~B de MACPayload) según la documentación de TTN~\cite{ttnus}, cifra que usa también RadioLib~\cite{radiolib}.
 
 La trama de datos se compone así:
 \begin{align*}
@@ -80,7 +80,7 @@ La trama de datos se compone así:
 \mathrm{MACPayload}&=\mathrm{FHDR}\,|\,\mathrm{FPort}\,|\,\mathrm{FRMPayload},\\
 \mathrm{FHDR}&=\mathrm{DevAddr}\,|\,\mathrm{FCtrl}\,|\,\mathrm{FCnt}\,|\,\mathrm{FOpts}.
 \end{align*}
-Sin \emph{FOpts} y con \emph{FPort}, el encabezado suma $1+4+1+2+1+4=13$~B, de modo que una carga de 9~B da 22~B de trama física (Fig.~\ref{fig:trama}). El JoinRequest ocupa 23~B (MHDR de 1, JoinEUI de 8, DevEUI de 8, DevNonce de 2 y MIC de 4) y el JoinAccept 33~B cuando lleva la lista de canales (CFList de 16~B). En OTAA el MIC del JoinRequest es el CMAC-AES128, con la \emph{AppKey}, de los 19 primeros bytes, y las claves de sesión se derivan cifrando con la \emph{AppKey} un bloque que contiene AppNonce, NetID y DevNonce~\cite{ts001} \verif. Por eso un JoinRequest con una clave distinta de la registrada en el servidor falla en la verificación del MIC, sin que el servidor revele cuál era la buena.
+Sin \emph{FOpts} y con \emph{FPort}, el encabezado suma $1+4+1+2+1+4=13$~B, de modo que una carga de 9~B da 22~B de trama física (Fig.~\ref{fig:trama}). El JoinRequest ocupa 23~B (MHDR de 1, JoinEUI de 8, DevEUI de 8, DevNonce de 2 y MIC de 4) y el JoinAccept 33~B cuando lleva la lista de canales (CFList de 16~B). En OTAA el MIC del JoinRequest es el CMAC-AES128, con la \emph{AppKey}, de los 19 primeros bytes, y las claves de sesión se derivan cifrando con la \emph{AppKey} un bloque que contiene AppNonce (JoinNonce en la 1.0.4), NetID y DevNonce, con el prefijo 0x01 para NwkSKey y 0x02 para AppSKey~\cite{ts001}; el esquema coincide con el de las implementaciones de referencia~\cite{loramac,radiolib}. Por eso un JoinRequest con una clave distinta de la registrada en el servidor falla en la verificación del MIC, sin que el servidor revele cuál era la buena.
 
 \section{Montaje experimental}\label{sec:montaje}
 \subsection{Enlace P2P con nodos reales}
@@ -188,7 +188,7 @@ SF & $T_s$ (ms) & $R_b$ (bit/s) & 8~B (ms) & 22~B (ms) & Periodo 22~B (s) \\
 \end{tabular}
 \end{table}
 
-Con el envío cada 10~min en DR0, el ciclo de trabajo es $370{,}7/600\,000=0{,}062$~\%, muy por debajo del 1~\%; con SF12 sería 0,25~\%. El 1~\% es el criterio de la práctica; según el material del curso, en US915 manda el tiempo de permanencia de 400~ms por canal y no el ciclo de trabajo \verif. Con ello SF11 y SF12 (741,4 y 1\,482,8~ms con 22~B; 991,2~ms con 8~B en SF12) quedan fuera de la subida, y el DR0 (SF10, 370,7~ms) es el más lento permitido.
+Con el envío cada 10~min en DR0, el ciclo de trabajo es $370{,}7/600\,000=0{,}062$~\%, muy por debajo del 1~\%; con SF12 sería 0,25~\%. El 1~\% es el criterio de la práctica; en US915 manda el tiempo de permanencia de 400~ms por canal en los canales de 125~kHz y no el ciclo de trabajo~\cite{ttnus}, que RadioLib aplica igual; no se consultó el texto de RP002. Con ello SF11 y SF12 (741,4 y 1\,482,8~ms con 22~B; 991,2~ms con 8~B en SF12) quedan fuera de la subida, y el DR0 (SF10, 370,7~ms) es el más lento permitido.
 
 \subsection{Enlace P2P a corta distancia}
 Con los nodos a menos de 1~m (sin medir con precisión), SF7, 125~kHz, 915~MHz y 10~dBm se registraron 60~s: 29 paquetes consecutivos (432 a 460), sin pérdidas ni errores de CRC (Cuadro~\ref{tab:cerca}, Fig.~\ref{fig:cerca}). Es una verificación de funcionamiento, no de cobertura, y no entra en el ajuste del modelo.
@@ -335,7 +335,7 @@ Excepción (medido) & 12 & 4,3 & 5--42 \\
 \end{tabular}
 \end{table}
 
-\textbf{Comparación.} En el escenario denso, el envío por excepción usa 4 veces los mensajes de uno cada 10~min y 0,4 veces los de uno por minuto, pero entrega los cuatro cambios de alarma con 5 a 42~s de retraso (medidos), frente al peor caso de 60 y 600~s de los periódicos (cotas teóricas, no medidas). Con una corriente de transmisión de 124~mA, de recepción de 14~mA, reposo de 10~\textmu A y una pila de 2\,400~mAh (valores supuestos, no medidos \verif) y repitiendo el patrón durante un día, la autonomía sale de 0,33~años (1~min), 3,0~años (10~min) y unos 0,8~años (excepción); la extrapolación solo indica el orden de magnitud, porque la planta real no cambiaría cada pocos minutos. El tiempo en el aire diario extrapolado (unos 0,25~\% del día) cumple el 1~\% pero supera los 30~s al día de uso justo de una red pública; la guía de la práctica da otra cifra para el envío por minuto (que ``no cabe ni con 1~\%''), mientras aquí el cálculo da 0,62~\%, así que en ese caso solo el límite de 30~s/día se excede.
+\textbf{Comparación.} En el escenario denso, el envío por excepción usa 4 veces los mensajes de uno cada 10~min y 0,4 veces los de uno por minuto, pero entrega los cuatro cambios de alarma con 5 a 42~s de retraso (medidos), frente al peor caso de 60 y 600~s de los periódicos (cotas teóricas, no medidas). Con una corriente de transmisión de 124~mA, de recepción de 14~mA, reposo de 10~\textmu A y una pila de 2\,400~mAh (valores de la guía del banco, no medidos) y repitiendo el patrón durante un día, la autonomía sale de 0,33~años (1~min), 3,0~años (10~min) y unos 0,8~años (excepción); la extrapolación solo indica el orden de magnitud, porque la planta real no cambiaría cada pocos minutos. El tiempo en el aire diario extrapolado (unos 0,25~\% del día) cumple el 1~\% pero supera los 30~s al día de uso justo de una red pública; la guía de la práctica da otra cifra para el envío por minuto (que ``no cabe ni con 1~\%''), mientras aquí el cálculo da 0,62~\%, así que en ese caso solo el límite de 30~s/día se excede.
 
 \subsection{Medidas de campo y retos}
 \IfFileExists{tabla_medidas.tex}{%
@@ -363,7 +363,7 @@ Excepción (medido) & 12 & 4,3 & 5--42 \\
 \pend{reto 2 de la guía (presencial, con el Heltec V3 y la pasarela real) y fragmentación del mensaje de unos 2\,000 caracteres del taller P2P.}
 
 \section{Discusión y límites}\label{sec:disc}
-\textbf{Diseño de la trama.} Las décimas de grado en 16~bits cubren de 0 a 6\,553,5 con resolución de 0,1, y el truncamiento de $c\cdot1000/1023$ introduce un error menor que 0,1 (350 cuentas dan 34,2 y no 34,21). La marca de 32~bits en segundos Unix se desborda en 2106. El byte de versión permite evolucionar el formato, y 9~B caben en los 11~B del DR0 \verif, por lo que no hace falta un DR mayor.
+\textbf{Diseño de la trama.} Las décimas de grado en 16~bits cubren de 0 a 6\,553,5 con resolución de 0,1, y el truncamiento de $c\cdot1000/1023$ introduce un error menor que 0,1 (350 cuentas dan 34,2 y no 34,21). La marca de 32~bits en segundos Unix se desborda en 2106. El byte de versión permite evolucionar el formato, y 9~B caben en los 11~B del DR0 mientras no haya comandos MAC pendientes (véase el Reto~1), por lo que no hace falta un DR mayor.
 
 \textbf{Qué prueba y qué no prueba el banco.} Prueba que la cadena Modbus~$\rightarrow$~LoRaWAN~$\rightarrow$~MQTT es correcta en formato, contadores, seguridad y servidores. No prueba la cobertura ni la sensibilidad reales: RSSI, SNR y canales son simulados, así que no pueden ir a un presupuesto de enlace real. Lo único medido con radio real es el P2P a 1~m.
 
@@ -373,7 +373,7 @@ Excepción (medido) & 12 & 4,3 & 5--42 \\
 \item El presupuesto usa ganancias de antena supuestas (2~dBi) y sensibilidades de memoria; la potencia efectiva del radio no se midió.
 \item En el P2P los nodos llevan firmware propio; el enlace no es LoRaWAN y no prueba OTAA ni ADR.
 \item Los tiempos de recuperación de los fallos son aproximados (ciclo de reintento de 30~s).
-\item Las referencias normativas (TS001, RP002, hoja de datos del SX1262) se citaron sin haberse consultado al redactar; todo lo marcado \verif{} debe contrastarse con ellas antes de entregar.
+\item No se leyó el texto original de TS001 ni de RP002: sus valores (carga útil de DR0, permanencia de 400~ms, derivación de claves, canales) se contrastaron con la documentación de TTN y con RadioLib y LoRaMac-node. La tabla de sensibilidad de la hoja de datos del SX1262 no se consultó; lo marcado \verif{} debe contrastarse con ella antes de entregar.
 \end{itemize}
 
 \section{Conclusiones}
@@ -385,6 +385,9 @@ Se completaron la Parte~0 en su verificación a corta distancia y las Partes~I a
 \bibitem{sx1262} Semtech, ``SX1261/2 Data Sheet'' (tiempo en el aire y sensibilidad).
 \bibitem{radiolib} J. Gromeš, ``RadioLib: Universal wireless communication library for Arduino.'' [Online]. Available: \url{https://github.com/jgromes/RadioLib}
 \bibitem{chirpstack} ChirpStack, ``ChirpStack v4 documentation.'' [Online]. Available: \url{https://www.chirpstack.io/docs/}
+\bibitem{ttnus} The Things Network, ``LoRaWAN Regional Parameters: US902-928.'' [Online]. Available: \url{https://www.thethingsnetwork.org/docs/lorawan/regional-parameters/us915}
+\bibitem{semfaq} Semtech, ``LoRa FAQ.'' [Online]. Available: \url{https://www.semtech.com/design-support/faq/faq-lora}
+\bibitem{loramac} Semtech, ``LoRaMac-node: reference implementation of a LoRaWAN end-device.'' [Online]. Available: \url{https://github.com/Lora-net/LoRaMac-node}
 \bibitem{clase} ``Clase 13: LoRa y LoRaWAN industrial,'' M8 Informática Industrial, Universidad de Cuenca, 2026.
 \end{thebibliography}
 

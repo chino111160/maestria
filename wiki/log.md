@@ -1640,3 +1640,7 @@ Grabación de 30 min con escenario sintético: 12 envíos, 12 recibidos, alarmas
 ## [2026-11-18] ingest | Laboratorio L10: Reto 2 (preparación del campo)
 
 El Reto 2 exige hardware real (2 Heltec V3 + pasarela HT), así que solo se dejó listo lo previo: firmware RadioLib de los nodos (compila, sin probar en placa), registrador de RSSI/SNR/pérdidas desde MQTT (probado con el formato del banco virtual) y guía del día. Ficha: [[entidades/laboratorio-l10-lora]]. Pendiente: ejecutar el reto en el laboratorio, medidas de campo de la Parte 0 y valores `[verificar]`.
+
+## [2026-11-18] lint | Laboratorio L10: valores `[verificar]` contrastados
+
+DR0 = 11 B, permanencia de 400 ms, derivación de claves 1.0.x y SNR mínimos por SF confirmados con fuentes secundarias (TTN, Semtech FAQ, RadioLib, LoRaMac-node); no se pudo leer ninguna fuente primaria. Sin confirmar: tabla de sensibilidad del SX1262 y el comportamiento del RN2903 real. Las corrientes del cálculo de autonomía eran de la guía del banco, no supuestas. Informe recompilado (6 págs.). Ficha: [[entidades/laboratorio-l10-lora]].

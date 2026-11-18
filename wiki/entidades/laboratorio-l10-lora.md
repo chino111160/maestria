@@ -120,7 +120,20 @@ El Reto 2 es **presencial** (2 Heltec V3 reales + pasarela Heltec HT en tu Chirp
 - `reto2_nodo/LEEME.md`: guía del día: abrir `1700/udp` en el bridge y el firewall, configurar la HT (US915, sub-banda 2, servidor = IP del PC), crear `nodo-a`/`nodo-b`, subir el firmware y medir los 4 puntos (3 m, 10 m, tras pared, otro piso/exterior).
 - Pendiente de confirmar en persona: modelo de las placas, si los potenciómetros están conectados, la HT y su Gateway EUI, la recuperación de sesión (nunca se probó), y la comparación con el modelo del banco (P1–P3: −22, −85, −116 dBm).
 
+### Valores `[verificar]` contrastados (2026-11-18)
+**No se pudo leer ninguna fuente primaria** (TS001, RP002 y la hoja de datos del SX1262 devolvieron 404, tiempo agotado o una página vacía de Salesforce); se contrastó con fuentes secundarias y con implementaciones de referencia (RadioLib 7.8.1 del propio proyecto, LoRaMac-node de Semtech, documentación de TTN, FAQ de Semtech).
+| Valor | Resultado | Fuente |
+|---|---|---|
+| DR0 US915: 11 B de carga útil (M = 19) | **Confirmado** | TTN (US902-928) y la tabla `payloadLenMax` de RadioLib (11, 53, 125, 242, 242). Discrepancia no usada en el informe: TTN da N = 222 en DR3/DR4 y RadioLib/el emulador 242 |
+| Permanencia de 400 ms por canal (canales de 125 kHz) y no ciclo de trabajo en US915 | **Confirmado** (aplicabilidad exacta a TS001/RP002 1.0.4: sin leer el texto original) | TTN, y `dwellTimeUp = 400` para US915 en RadioLib |
+| Claves de sesión 1.0.x: AES con la AppKey de un bloque `0x01/0x02 \| AppNonce \| NetID \| DevNonce`; MIC del JoinRequest con la AppKey (CMAC sobre los 19 B) | **Confirmado el esquema**; el nombre AppNonce pasa a JoinNonce en la 1.0.4 | LoRaMac-node (`LoRaMacCrypto.c`) y RadioLib (`encryptECB` con `appKey`); TTN solo dice «con la AppKey» |
+| SNR mínimo por SF (−7,5 SF7 … −20 SF12) | **Confirmado** en fuentes secundarias | FAQ de Semtech (−20 dB en SF12, ≈2,5 dB por SF) y una revisión en arXiv; no la hoja de datos |
+| Sensibilidad SF7 ≈ −124,5 y SF12 ≈ −137 dBm (derivadas de −174 + 10 log BW + NF + SNR) | **Sin confirmar** con la hoja de datos; una página secundaria cita −137 dBm del SX1262 en SF12, y un extracto parcial en Scribd daba −133 dBm (sin condiciones) | pendiente: bajar el PDF del SX1261/2 (página del producto de Semtech) y leer la tabla de sensibilidad |
+| Corrientes y pila del cálculo de autonomía (124 mA, 14 mA, 10 µA, 2400 mAh) | No eran míos: **vienen de la lámina del reto 1 de la guía del banco** | guía del banco 3D |
+| Respuesta MAC pendiente que bloquea el DR0 en un RN2903 **real** | Sin verificar (solo el emulador del banco lo reproduce) | pendiente: probar en hardware o leer el manual del RN2903 |
+Informe L10: las cifras confirmadas se citan con TTN, Semtech y las implementaciones de referencia; quedan marcados `[verificar]` solo la tabla de sensibilidad del SX1262 y el comportamiento del RN2903 real. La guía de estudio (`Guia_estudio_LoRa.pdf`) sigue diciendo que sus SNR y sensibilidades están de memoria.
+
 ## Pendiente
 Hacer las medidas de la Parte 0 (100–600 m, SF 7/9/12, con y sin obstáculo), el mapa de cobertura y el presupuesto de enlace; confirmar el modelo de las placas y quién las configuró; firmware P2P para la Parte 0 (la biblioteca de Heltec o RadioLib lo permiten, sin comprobar); decidir si la Parte 0 se hace con estos nodos; el informe. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).
 
-**Banco virtual (2026-11-11):** (Partes II y IV y Reto 1 hechos) queda el Reto 2 en campo (firmware y guía listos, ver arriba), la serie WiFi superpuesta y el indicador de `ts_nodo` en el tablero de L9, ingerir los dos PDF nuevos, y verificar las sensibilidades del SX1262 (SF7 ≈ −124, SF12 ≈ −137 dBm, escritas de memoria).
+**Banco virtual (2026-11-11):** (Partes II y IV y Reto 1 hechos) queda el Reto 2 en campo (firmware y guía listos, ver arriba), la serie WiFi superpuesta y el indicador de `ts_nodo` en el tablero de L9, ingerir los dos PDF nuevos, y leer la tabla de sensibilidad de la hoja de datos del SX1262 (SF7 ≈ −124, SF12 ≈ −137 dBm; ver arriba).
