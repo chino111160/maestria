@@ -125,6 +125,6 @@ xlabel('t [s]');  exportgraphics(gcf, 'figs_ext/e2b_actuador.png', 'Resolution',
 figure('Position', [100 100 900 600]);
 subplot(2, 1, 1);  hold on;  grid on;  plot(t, nm_, 'Color', col.e, 'LineWidth', 1.2);  plot(t, na_, 'Color', col.r, 'LineWidth', 1.2);  yline(1, 'k--');  ylim([0 6]);
 ylabel(sprintf('NIS (media de %d muestras)', M));  legend('Q fija', 'Q adaptativa', 'ideal = 1');  xlim([0 80]);
-for a = {ev.f1, ev.f2}, xline(a{1}(1), ':'); xline(a{1}(2), ':'); end
+for a = {ev.f1, ev.f2}, xline(a{1}(1), ':', 'HandleVisibility', 'off'); xline(a{1}(2), ':', 'HandleVisibility', 'off'); end
 subplot(2, 1, 2);  semilogy(t, r(:, 19), 'Color', col.r, 'LineWidth', 1.2);  hold on;  grid on;  yline(L.Q(2, 2), 'k--');  ylabel('q_d adaptativa');  xlabel('t [s]');  xlim([0 80]);
 legend('adaptativa', 'q_d fija');  exportgraphics(gcf, 'figs_ext/e4_adaptativo.png', 'Resolution', 200);
