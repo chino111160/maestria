@@ -13,8 +13,8 @@
 \usetikzlibrary{arrows.meta,positioning,calc}
 \graphicspath{{img/}}
 \newcommand{\code}[1]{\texttt{#1}}
-\newcommand{\pend}[1]{\textbf{\textcolor{red}{[PENDIENTE: #1]}}}
-\newcommand{\verif}{\textcolor{blue}{\textbf{[verificar]}}}
+\newcommand{\pend}[1]{\emph{Pendiente: #1}}
+\newcommand{\verif}{\emph{(sin verificar)}}
 \def\UrlFont{\small\ttfamily}
 
 \begin{document}
@@ -25,13 +25,13 @@
 \IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
 Universidad de Cuenca, Cuenca, Ecuador\\
 Asignatura: M8 Informática Industrial\\
-Noviembre de 2026 --- \textbf{BORRADOR}\\
+Noviembre de 2026\\
 efrain.alvarado@ucuenca.edu.ec}}
 
 \maketitle
 
 \begin{abstract}
-Se documenta el laboratorio L10 en sus dos frentes. El primero es un enlace LoRa punto a punto (P2P) entre dos nodos reales con ESP32-S3 y SX1262, con firmware propio que mide RSSI, SNR y PDR; a menos de 1~m se recibieron 29 paquetes consecutivos sin pérdidas (RSSI medio $-41{,}6$~dBm, SNR medio 12,7~dB, SF7, 125~kHz). El segundo es una red LoRaWAN de extremo a extremo sobre un banco virtual de laboratorio: un nodo de clase A (US915, sub-banda 2, OTAA) lee por Modbus RTU un controlador, empaqueta temperatura, nivel, alarmas y marca de tiempo en una trama de 9~B, y la lleva por una pasarela de 8 canales a un servidor de red ChirpStack y de allí, con Node-RED, a un tablero MQTT. Se describen y comprueban el tiempo en el aire, la unión OTAA, la trama y su decodificador, y se diagnostican tres fallos provocados (plan de frecuencias, región y clave erróneos) por la capa en que aparecen. La verificación automática del banco da 7 de 7. Se añade un barrido de SF7 y SF9 en tres posiciones (20 tramas por celda) y una prueba de SF12 en modo radio. \textbf{Las tramas, canales, RSSI y SNR del banco son simulados}; las medidas de campo (100--600~m) y los retos siguen pendientes.
+Se documenta el laboratorio L10 en dos frentes. Primero, un enlace LoRa punto a punto entre dos nodos reales (ESP32-S3, SX1262): a menos de 1~m llegaron 29 paquetes sin pérdidas y, en campo de 100 a 335~m, la pérdida ajusta un exponente de 2,88 y una nave añade de 16 a 28~dB. Segundo, una red LoRaWAN sobre un banco virtual (US915, OTAA): un nodo de clase A lee un controlador por Modbus RTU y envía una trama de 9~B que llega decodificada a un tablero MQTT. El tiempo en el aire calculado (56,6~ms en SF7 y 370,7~ms en SF10 con 22~B) coincide con el del banco, y el envío por excepción reduce los mensajes de 30 a 12 en 30~min, con retrasos de alarma de 5 a 42~s. RSSI y SNR del banco son simulados; los puntos de 400 a 600~m y el Reto~2 siguen pendientes.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -391,7 +391,7 @@ Los ítems 2, 4, 6, 7 y 8 se resuelven con las ecuaciones de la sección~\ref{se
 \item En el P2P los nodos llevan firmware propio; el enlace no es LoRaWAN y no prueba OTAA ni ADR.
 \item Los tiempos de recuperación de los fallos son aproximados (ciclo de reintento de 30~s).
 \item Los cálculos del \S i (eficiencia, capacidad, clase A, autonomía) usan las corrientes y la pila de la guía del banco, no medidas, y el ítem 5 de ese apartado no se hizo.
-\item No se leyó el texto original de TS001 ni de RP002: sus valores (carga útil de DR0, permanencia de 400~ms, derivación de claves, canales) se contrastaron con la documentación de TTN y con RadioLib y LoRaMac-node. La tabla de sensibilidad de la hoja de datos del SX1262 no se consultó; lo marcado \verif{} debe contrastarse con ella antes de entregar.
+\item No se leyó el texto original de TS001 ni de RP002: sus valores (carga útil de DR0, permanencia de 400~ms, derivación de claves, canales) se contrastaron con la documentación de TTN y con RadioLib y LoRaMac-node. La tabla de sensibilidad de la hoja de datos del SX1262 no se consultó; lo marcado como sin verificar queda sin contrastar con ella.
 \end{itemize}
 
 \section{Conclusiones}
