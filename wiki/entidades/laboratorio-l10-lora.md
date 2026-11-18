@@ -142,6 +142,8 @@ Ya existían: `tabla_medidas.csv` y `mediciones_raw.csv` (573 paquetes) del domi
 - **Para completar:** puntos de 400–600 m, y medir el ruido sin señal (RSSI instantáneo con el TX apagado) para confirmar o descartar el −103,5 dBm.
 
 ## Pendiente
+Guía oficial de esta práctica y su lista de entregables: [[guia-l10-lorawan-oficial]]. El informe cubre ahora también los ítems 2, 4, 6, 7 y 8 del §i y las preguntas del §j (cálculos, 2026-11-18); falta el ítem 5 (latencia de tres medios) y el informe conjunto L9–L10 que pide la guía.
+
 Completar las medidas de la Parte 0 (puntos de 400–600 m y ruido sin señal; las de 100–335 m están hechas), el mapa de cobertura con más puntos y el presupuesto de enlace; confirmar el modelo de las placas y quién las configuró; confirmar con la libreta el obstáculo de P4/P5 en SF9. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).
 
 **Banco virtual (2026-11-11):** (Partes II y IV y Reto 1 hechos) queda el Reto 2 en campo (firmware y guía listos, ver arriba), la serie WiFi superpuesta y el indicador de `ts_nodo` en el tablero de L9, y leer la tabla de sensibilidad de la hoja de datos del SX1262 (SF7 ≈ −124, SF12 ≈ −137 dBm; ver arriba).

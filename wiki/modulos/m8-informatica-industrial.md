@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M8]
 tags: [redes-industriales, industria-4.0, docker, scada]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-10-02
+fecha_actualizacion: 2026-11-18
 fuentes: 6
 estado: activo
 ---
@@ -27,6 +27,7 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 - [x] `Taller2_Practicas_guiadas_otlab_INI.pdf` (2026-09-30/2026-10-02, 70 diapositivas) — **Taller 5: prácticas guiadas del laboratorio** (título interno distinto del nombre de archivo, mismo patrón que `Taller4_...`). Cubre los 5 bloques campo→control→SCADA→tráfico→seguridad más el bloque extra: Modbus (con 2 retos completos), OPC UA (incluida Ignition como cliente), SCADA con Ignition (Device Connections, tags, vista Perspective), captura de tráfico (cifrado vs. claro, estadísticas, `nmap`), honeypot Conpot (ataque simulado + correlación forense), y FUXA + Node-RED + MQTT (pasarela OPC UA/Modbus → bróker, publicación/suscripción verificada) con la comparativa de frecuencia de sondeo de Ignition/FUXA/Node-RED medida en Wireshark. Resuelto por el usuario mismo, tecleando cada paso, con guía detallada por ser nuevo en el tema. Ver [[taller-5-practicas-guiadas-otlab]].
 - [x] `Taller3_PLC_fisicos_INI.pdf` (2026-11-18, 35 láminas; título interno **Taller 6**, en la web «Taller 3b») — **integración de los PLC físicos** (Controllino + ESP32 PLC 14) con ot-lab: red física `192.168.10.0/24`, bridge+NAT vs macvlan, firmware (OpenPLC, Tools40, ArduinoModbus), `mbpoll`, RS485 y pasarela RTU→TCP, MQTT con TLS, ejercicios E8–E14. **Solo leído; no hecho** (exige hardware real). Ver [[taller-6-plc-fisicos]].
 - [x] `Laboratorio_L10_LoRa/TallerLoRa_P2P_INI.pdf` (2026-11-18, 32 láminas) — **Taller LoRa P2P**: un mensaje entre dos Heltec V3 (tiempo en el aire, SF, RSSI/SNR, canales por grupo, buffer del radio), Entregables 1–2 y el reto de fragmentar una página de ≈2000 caracteres. Solo leído; entregables sin hacer. Ver [[taller-lora-p2p]], [[laboratorio-l10-lora]].
+- [x] `ii-l10-guia-v2.pdf` (2026-11-18, 29 págs.) — **guía oficial de la práctica L10** (IIoT de largo alcance con LoRaWAN, RN2903 + ESP32 PLC 14): cinco partes, reto de envío por excepción, rúbrica de 100 + 10 y 10 entregables, informe conjunto con L9. Hecha en el banco virtual con datos simulados; faltan el ítem 5 del §i y piezas de L9. Ver [[guia-l10-lorawan-oficial]], [[laboratorio-l10-lora]].
 
 ## Fuentes de referencia (no ingeridas en detalle)
 
@@ -39,7 +40,7 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 
 ## Entidades relacionadas
 
-[[pablo-barbecho]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]], [[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]], [[taller-6-plc-fisicos]], [[taller-lora-p2p]]
+[[pablo-barbecho]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]], [[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]], [[taller-6-plc-fisicos]], [[taller-lora-p2p]], [[guia-l10-lorawan-oficial]]
 
 ## Conexión con tesis / enfoque IA+automatización
 
