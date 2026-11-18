@@ -1628,3 +1628,7 @@ Reescrito el informe IEEE como `Informe_L10_LoRa_IEEE.tex` (5 págs.) en lugar d
 
 Barrido automatizado de SF7 y SF9 en P1, P2 y P3 (20 envíos por celda, FCnt para asignar recibidos): PDR 100 % salvo P3 (SF7 60 %, SF9 95 %), coherente con el presupuesto de enlace con los parámetros del propio banco. SF12 en modo radio entre tablero 1 y 2: 21/21 recibidos, 991,2 ms calculados frente a ≈1027 ms cronometrados, invisible para la pasarela. Informe L10 ampliado a 6 páginas. Docker estaba apagado y se relevantó el banco; montaje de la Parte III restaurado (7/7). Ficha: [[entidades/laboratorio-l10-lora]]. Pendiente: retos 1 y 2, medidas de campo, PDFs nuevos y valores `[verificar]`.
 
+
+## [2026-11-18] ingest | Taller 6 — Integración de los PLC físicos (Controllino + ESP32)
+
+Ingerido `Taller3_PLC_fisicos_INI.pdf` (35 láminas; título interno Taller 6, web «Taller 3b»): plan de 4 h en 5 bloques, red física 192.168.10.0/24 con NAT o macvlan, firmware con OpenPLC/Tools40/ArduinoModbus, verificación con `mbpoll`, RS485 y pasarela RTU→TCP, MQTT en claro vs TLS, ejercicios E8–E14 con entregable de 4 piezas. No está hecho: exige hardware real; el banco virtual no lo sustituye. Ficha: [[entidades/taller-6-plc-fisicos]]. Fecha de entrega sin fijar en el material.
