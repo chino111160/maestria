@@ -1,0 +1,5 @@
+politica,mensajes_30min,mensajes_dia,aire_s_dia,ciclo_%,cumple_1%,cumple_30s_dia,I_prom_mA,autonomia_dias,autonomia_anios
+cada 1 min,30,1440,533.8,0.618,True,False,0.8228,121.5,0.33
+cada 10 min,3,144,53.4,0.062,True,False,0.0913,1095.6,3.0
+"por excepcion + latido (extrapolado x48, sin el inicial)",12,528,195.7,0.227,True,False,0.308,324.7,0.89
+"por excepcion + latido (extrapolado x48, tal cual)",12,576,213.5,0.247,True,False,0.3351,298.4,0.82

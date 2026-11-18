@@ -1632,3 +1632,7 @@ Barrido automatizado de SF7 y SF9 en P1, P2 y P3 (20 envíos por celda, FCnt par
 ## [2026-11-18] ingest | Taller 6 — Integración de los PLC físicos (Controllino + ESP32)
 
 Ingerido `Taller3_PLC_fisicos_INI.pdf` (35 láminas; título interno Taller 6, web «Taller 3b»): plan de 4 h en 5 bloques, red física 192.168.10.0/24 con NAT o macvlan, firmware con OpenPLC/Tools40/ArduinoModbus, verificación con `mbpoll`, RS485 y pasarela RTU→TCP, MQTT en claro vs TLS, ejercicios E8–E14 con entregable de 4 piezas. No está hecho: exige hardware real; el banco virtual no lo sustituye. Ficha: [[entidades/taller-6-plc-fisicos]]. Fecha de entrega sin fijar en el material.
+
+## [2026-11-18] ingest | Laboratorio L10: Reto 1 (envío por excepción) en el banco virtual
+
+Grabación de 30 min con escenario sintético: 12 envíos, 12 recibidos, alarmas entregadas con 5–42 s de retraso. El primer intento falló en 12 de 13 envíos: la respuesta `DevStatusAns` (3 B) pendiente más la trama de 9 B supera los 11 B del DR0; se arregló con un reintento en DR1. Informe L10 con sección nueva (6 págs.); banco restaurado (7/7). Ficha: [[entidades/laboratorio-l10-lora]]. Pendiente: Reto 2 (presencial), campo y valores `[verificar]`.

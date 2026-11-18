@@ -312,6 +312,31 @@ SF & Pos. & Recib. & PDR (\%) & RSSI (dBm) & SNR (dB) \\
 \subsection{SF12 en modo radio}
 El emisor envió 21 tramas de 8~B en SF12 y el receptor del tablero~2 recibió las 21 (PDR del 100~\%, contador completo de 0 a 20), con un SNR de 9 a 10~dB (media 9,4~dB); los nodos están a unos 3~m. El cronómetro del emisor, de la orden \code{radio tx} a \code{radio\_tx\_ok}, dio de 1\,018 a 1\,055~ms (media 1\,027,3~ms, desviación 10,7~ms) frente a 991,2~ms calculados; la diferencia de unos 36~ms incluye el intercambio por el puerto serie. La pasarela no demoduló ninguna de estas tramas (sus contadores de recepción no cambiaron: 138 y 129), como corresponde a un plan que escucha de SF7 a SF10, y la de 991~ms supera los 400~ms de permanencia.
 
+\subsection{Reto 1: envío por excepción}
+\textbf{Escenario y regla.} El nodo (\code{esp32plc\_l10\_excepcion.ino}) lee el Controllino y transmite la trama de 9~B solo si es la primera lectura, si cambia una alarma, si la temperatura o el nivel difieren $\ge 2{,}0$ de lo \emph{último enviado}, o si pasaron 30~min sin enviar (latido); entre envíos guarda 40~s, el periodo mínimo al 1~\% de ciclo en DR0 (370,7~ms$/0{,}01=37{,}1$~s). Como no hay planta, durante 30~min (31 de grabación) se impusieron al Controllino, cada 5~s por la API del banco, una temperatura y un nivel \emph{sintéticos} (rampas de $+4$, $-3$, $+10$ y $-5$~\textdegree C; caída del nivel de 35 puntos y regreso). Es un escenario inventado para ejercitar la regla, no datos de proceso.
+
+\textbf{Resultado.} El nodo envió 12 tramas y ChirpStack recibió las 12 (FCnt 0 a 11). La regla ideal con la misma serie y los mismos 40~s de separación da 13 eventos y el nodo reproduce los 10 primeros motivos en el mismo orden (\code{ITTTNNATAA}); los dos últimos se desplazan de 16 a 43~s porque el nodo muestrea por Modbus y respeta los 40~s tras el envío anterior. Sin la separación mínima la regla pediría 34 envíos, con ráfagas de menos de 5~s en las rampas, que el 1~\% no admite.
+
+\textbf{Fallo encontrado: la respuesta MAC no cabe en DR0.} En la primera grabación solo llegó el primer envío; los 12 siguientes fallaron en el nodo. Tras el primer ascendente el servidor respondió con una trama de 13~B (un byte de opciones, \code{DevStatusReq}); el nodo debe contestar con \code{DevStatusAns} (3~B) en su siguiente ascendente, y $9+3=12$~B supera los 11~B del DR0, así que el módulo rechaza cada intento (\code{invalid\_data\_len}) y la respuesta pendiente nunca sale. Es el efecto de que los comandos MAC compartan espacio con la carga útil; el emulador lo reproduce y que un RN2903 real actúe igual no se verificó \verif. Se corrigió reintentando una vez en DR1 (SF9, 53~B), que deja salir la respuesta (la grabación repetida muestra ese envío, FCnt 1, en DR1 con 205,8~ms), y volviendo a DR0.
+
+\begin{table}[t]
+\centering
+\caption{Políticas de envío sobre el escenario de 30~min.}
+\label{tab:reto1}
+\scriptsize
+\begin{tabular}{lrrr}
+\toprule
+Política & Envíos & Aire (s) & Retraso máx. de alarma (s) \\
+\midrule
+Cada 1~min & 30 & 11,1 & 60 \\
+Cada 10~min & 3 & 1,1 & 600 \\
+Excepción (medido) & 12 & 4,3 & 5--42 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Comparación.} En el escenario denso, el envío por excepción usa 4 veces los mensajes de uno cada 10~min y 0,4 veces los de uno por minuto, pero entrega los cuatro cambios de alarma con 5 a 42~s de retraso (medidos), frente al peor caso de 60 y 600~s de los periódicos (cotas teóricas, no medidas). Con una corriente de transmisión de 124~mA, de recepción de 14~mA, reposo de 10~\textmu A y una pila de 2\,400~mAh (valores supuestos, no medidos \verif) y repitiendo el patrón durante un día, la autonomía sale de 0,33~años (1~min), 3,0~años (10~min) y unos 0,8~años (excepción); la extrapolación solo indica el orden de magnitud, porque la planta real no cambiaría cada pocos minutos. El tiempo en el aire diario extrapolado (unos 0,25~\% del día) cumple el 1~\% pero supera los 30~s al día de uso justo de una red pública; la guía de la práctica da otra cifra para el envío por minuto (que ``no cabe ni con 1~\%''), mientras aquí el cálculo da 0,62~\%, así que en ese caso solo el límite de 30~s/día se excede.
+
 \subsection{Medidas de campo y retos}
 \IfFileExists{tabla_medidas.tex}{%
 \begin{table}[t]
@@ -335,7 +360,7 @@ El emisor envió 21 tramas de 8~B en SF12 y el receptor del tablero~2 recibió l
 \end{figure*}}{}}{%
 \pend{medidas de campo de la Parte~0 (puntos de 100 a 600~m, con y sin nave, SF 7, 9 y 12) y su análisis: tabla, gráfica RSSI/SNR frente a distancia, mapa de cobertura, exponente $n$, margen $M$ por punto y SF, alcance estimado y pérdida por la nave. Al tenerlas: ejecutar el analizador, copiar \code{tabla\_medidas.tex} y las figuras a esta carpeta y recompilar.}}
 
-\pend{retos 1 y 2 de la guía, y fragmentación del mensaje de unos 2\,000 caracteres del taller P2P.}
+\pend{reto 2 de la guía (presencial, con el Heltec V3 y la pasarela real) y fragmentación del mensaje de unos 2\,000 caracteres del taller P2P.}
 
 \section{Discusión y límites}\label{sec:disc}
 \textbf{Diseño de la trama.} Las décimas de grado en 16~bits cubren de 0 a 6\,553,5 con resolución de 0,1, y el truncamiento de $c\cdot1000/1023$ introduce un error menor que 0,1 (350 cuentas dan 34,2 y no 34,21). La marca de 32~bits en segundos Unix se desborda en 2106. El byte de versión permite evolucionar el formato, y 9~B caben en los 11~B del DR0 \verif, por lo que no hace falta un DR mayor.
@@ -352,7 +377,7 @@ El emisor envió 21 tramas de 8~B en SF12 y el receptor del tablero~2 recibió l
 \end{itemize}
 
 \section{Conclusiones}
-Se completaron la Parte~0 en su verificación a corta distancia y las Partes~I a V del L10 sobre un banco virtual: el nodo se une por OTAA en la sub-banda 2, envía una trama de 9~B con temperatura, nivel y alarmas, el servidor la decodifica y Node-RED la publica en el tablero, con 7 de 7 en la verificación automática. Los tiempos en el aire calculados coinciden con los de la pasarela del banco, y los tres fallos provocados se distinguen por la capa en que aparecen, aunque el nodo los muestre igual. El barrido de SF y posición concuerda con el presupuesto de enlace dentro del banco (PDR 60 y 95~\% en P3 con SF7 y SF9) y el SF12 en modo radio llega al 100~\% con un tiempo en el aire que no cabe en el límite de 400~ms. Faltan las medidas de campo, los retos y el contraste de los valores marcados con la normativa; sin ellos no se pueden dar conclusiones de cobertura.
+Se completaron la Parte~0 en su verificación a corta distancia y las Partes~I a V del L10 sobre un banco virtual: el nodo se une por OTAA en la sub-banda 2, envía una trama de 9~B con temperatura, nivel y alarmas, el servidor la decodifica y Node-RED la publica en el tablero, con 7 de 7 en la verificación automática. Los tiempos en el aire calculados coinciden con los de la pasarela del banco, y los tres fallos provocados se distinguen por la capa en que aparecen, aunque el nodo los muestre igual. El barrido de SF y posición concuerda con el presupuesto de enlace dentro del banco (PDR 60 y 95~\% en P3 con SF7 y SF9) y el SF12 en modo radio llega al 100~\% con un tiempo en el aire que no cabe en el límite de 400~ms. El envío por excepción (Reto~1) entregó los cambios de alarma con 5 a 42~s de retraso con 12 mensajes en 30~min, y destapó que la respuesta MAC pendiente bloquea los envíos en DR0. Faltan las medidas de campo, el Reto~2 y el contraste de los valores marcados con la normativa; sin ellos no se pueden dar conclusiones de cobertura.
 
 \begin{thebibliography}{9}
 \bibitem{ts001} LoRa Alliance, ``LoRaWAN L2 1.0.4 Specification (TS001-1.0.4).''
