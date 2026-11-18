@@ -4,25 +4,30 @@
 %
 % MODELO. El modelo identificado es  y(k) = a y(k-1) + b0 u(k) + b1 u(k-1) + c  (y = velocidad media del periodo k, u = ciclo
 % de trabajo aplicado durante ese mismo periodo). En variables de desviacion respecto al punto de operacion (u0, y0) el
-% termino c desaparece. Con el estado x(k) = y(k) - b0 u(k) se escribe en espacio de estados con alimentacion directa:
-%     x(k+1) = a x(k) + B u(k),  B = a b0 + b1 ;      y(k) = x(k) + b0 u(k)
-% La carga (freno) es una perturbacion equivalente en la entrada, u -> u + d, con d(k+1) = d(k) + wd (caminata aleatoria):
-%     [x;d](k+1) = Ga [x;d](k) + Ha u(k) + w,   Ga = [a B; 0 1],  Ha = [B; 0],   y(k) = Ca [x;d](k) + b0 u(k) + v,  Ca = [1 b0]
-% Observabilidad: det [Ca; Ca Ga] = b0 + b1 = K (1-a) distinto de cero (la ganancia estatica no es nula).
+% termino c desaparece. Con x(k) = y(k) - b0 u(k):   x(k+1) = a x(k) + B u(k),  B = a b0 + b1,   y(k) = x(k) + b0 u(k).
+% La carga (freno) es una perturbacion equivalente en la entrada, u -> u + d, con d(k+1) = d(k) + wd (caminata aleatoria).
+% MEDICION. Se mide el ANGULO acumulado del eje, th(k) = (cuenta acumulada)*kppr, no la velocidad: el ruido de la velocidad
+% obtenida por diferencias de cuentas es un ruido diferenciado (autocorrelacion -0.5 en el retardo 1, no blanco), mientras que
+% el ruido sobre el angulo es blanco. Con th(k) = th(k-1) + Ts (y0 + x(k) + b0 (u(k) + d(k))) el estado aumentado es
+%     xi(k) = [th(k); x(k); d(k)],   xi(k) = F xi(k-1) + G1 u(k-1) + G2 u(k) + Gam [wx; wd] + [Ts y0; 0; 0],   z(k) = th(k) + v
+%     F = [1 Ts a Ts(B+b0); 0 a B; 0 0 1],  G1 = [Ts B; B; 0],  G2 = [Ts b0; 0; 0],  Gam = [Ts Ts b0; 1 0; 0 1],  H = [1 0 0]
+% Observabilidad: rank [H; HF; HF^2] = 3 (det = Ts^2 (b0+b1), distinto de cero porque la ganancia estatica no es nula).
+% Estimacion de la velocidad media del periodo k:  yhat(k) = y0 + x(k|k) + b0 (u(k) + d(k|k)).
 %
 % COVARIANZAS (criterio explicito):
-%   R  = varianza de la velocidad en un registro a velocidad constante (fase 1, 14 s a u0), comparada con la varianza
-%        teorica de cuantizacion (kppr/Ts)^2/12.
-%   qx = varianza del residuo de prediccion a 1 paso de la identificacion menos la parte debida al ruido de medicion,
-%        (1+a^2) R   (el residuo e(k) = v(k) - a v(k-1) + w(k-1) tiene varianza (1+a^2) R + qx).
-%   qd = (Dmax/3)^2/nsub : la caminata aleatoria de d puede moverse Dmax = 0.4 (en ciclo de trabajo) en nsub = 4 muestras a 3 sigma.
-%   Estos valores iniciales se revisan despues con NIS y blancura (pf_kalman_analisis).
+%   R(k) = Rq + sigt2 v(k)^2 : cuantizacion del angulo, Rq = kppr^2/12, mas el jitter del instante de lectura, que crece con
+%        la velocidad v. sigt2 se mide en el registro a velocidad constante (fase 1): varianza del residuo del angulo
+%        (ajuste cuadratico) menos Rq, dividida por y0^2.
+%   qx = fqx * max(varianza del residuo de identificacion - (1+a^2) Rv, 0.1 Rv)  (Rv = varianza de la velocidad medida en fase 1).
+%   qd = fqd * (Dmax/3)^2/nsub : d puede moverse Dmax = 0.4 (ciclo de trabajo) en nsub = 4 muestras a 3 sigma.
+%   fqx = fqd = 0.1: factores hallados por consistencia de la innovacion (NIS = 0.99 en la corrida del 18-nov); se reconfirman
+%   despues con pf_kalman_analisis.
 %
-% FASES: 1) registro en regimen estacionario para y0 y R ; 2) escenario de 60 s con el KF en linea, muestra a muestra:
+% FASES: 1) registro en regimen estacionario (14 s a u0) para y0 y R ; 2) escenario de 60 s con el KF en linea, muestra a muestra:
 %   0-8 s: u0 | 8-24 s: 50 % (freno SUAVE de 12 a 16 s) | 24-36 s: 30 % | 36-60 s: 45 % (freno FUERTE de 44 a 49 s).
-% El script avisa en pantalla cuando aplicar y soltar el freno. Aplicalo poco a poco y NO detengas el motor.
-% Registra tiempos del lazo (Ts media y dispersion, tiempo de calculo del filtro). Guarda pf_kalman_datos.mat.
-% Seguridad: fuente de 12 V al final y desconectarla primero. Termina siempre con la salida en 0.
+% Durante los frenos el script muestra la velocidad como % de la esperada sin freno: objetivo SUAVE ~80 %, FUERTE ~55 %.
+% Aplica el freno poco a poco y NO detengas el motor. Registra Ts media y dispersion y el tiempo de calculo del filtro.
+% Guarda pf_kalman_datos.mat. Seguridad: fuente de 12 V al final y desconectarla primero. Termina siempre con la salida en 0.
 daqreset; clear; clc;
 p = load('pf_modelo_parametros.mat');
 d = daq("ni");
@@ -31,10 +36,12 @@ addinput(d, "myDAQ1", "ctr0", "EdgeCount");
 limpiar = onCleanup(@() apagar(d));
 Ts = p.Tpwm;  kppr = 2*pi/36;                  % periodo [s] y rad por pulso del encoder (36 pulsos por vuelta)
 a = p.a;  b0 = p.b0*kppr;  b1 = p.b1*kppr;     % b0, b1 en rad/s por unidad de ciclo de trabajo
+Kdc = p.K*kppr;                                % ganancia dinamica [rad/s por unidad de ciclo]
 u0 = mean(p.niveles);                          % punto de operacion
 B  = a*b0 + b1;
-Ga = [a B; 0 1];  Ha = [B; 0];  Ca = [1 b0];
-assert(rank([Ca; Ca*Ga]) == 2, 'Modelo aumentado no observable');
+F   = [1 Ts*a Ts*(B+b0); 0 a B; 0 0 1];
+G1  = [Ts*B; B; 0];  G2 = [Ts*b0; 0; 0];  Gam = [Ts Ts*b0; 1 0; 0 1];  H = [1 0 0];
+assert(rank([H; H*F; H*F^2]) == 3, 'Modelo aumentado no observable');
 write(d, 0);
 input('Salida en 0. Conecta la fuente de 12 V del EPC y pulsa Enter... ', 's');
 
@@ -48,56 +55,70 @@ for k = 1:N1
     while toc(t0) < k*Ts, end
     cr(k+1) = read(d, "OutputFormat", "Matrix");  tr(k+1) = toc(t0);
 end
-yr = diff(cr)*kppr ./ diff(tr);                % rad/s
-y0 = mean(yr(nsk+1:end));  R = var(yr(nsk+1:end));
-Rcuant = (kppr/Ts)^2/12;
-fprintf('  y0 = %.1f rad/s,  R = %.3f (rad/s)^2  (cuantizacion teorica %.3f, cociente %.1f)\n', y0, R, Rcuant, R/Rcuant);
+yr = diff(cr)*kppr ./ diff(tr);                % velocidad en rad/s
+y0 = mean(yr(nsk+1:end));  Rv = var(yr(nsk+1:end));
+idx = nsk+1:N1+1;  thr = (cr(idx) - cr(1))*kppr;  tn = (idx-1)*Ts;     % angulo contra el tiempo nominal
+pp = polyfit(tn - mean(tn), thr, 2);
+Rth = sum((thr - polyval(pp, tn - mean(tn))).^2) / (numel(idx) - 3);   % varianza del ruido sobre el angulo
+Rq = kppr^2/12;  sigt2 = max(Rth - Rq, 0)/y0^2;
+fprintf('  y0 = %.1f rad/s ; ruido de la velocidad (referencia): %.3f (rad/s)^2\n', y0, Rv);
+fprintf('  ruido sobre el angulo: R = %.4f rad^2 (cuantizacion teorica %.4f, cociente %.1f) ; jitter de lectura sigma = %.2f ms\n', ...
+    Rth, Rq, Rth/Rq, 1e3*sqrt(sigt2));
 
 %% Covarianzas
 vare = (p.rmse1*kppr)^2;                       % residuo de prediccion a 1 paso de la identificacion
-qx = max(vare - (1+a^2)*R, 0.1*R);
-Dmax = 0.4;  nsub = 4;  qd = (Dmax/3)^2/nsub;
-Q = diag([qx qd]);
-fprintf('  Q = diag(qx = %.3f, qd = %.2e),  R = %.3f\n', qx, qd, R);
+fqx = 0.1;  fqd = 0.1;
+qx = fqx*max(vare - (1+a^2)*Rv, 0.1*Rv);
+Dmax = 0.4;  nsub = 4;  qd = fqd*(Dmax/3)^2/nsub;
+Q = diag([qx qd]);  Qxi = Gam*Q*Gam';
+fprintf('  Q = diag(qx = %.3f, qd = %.2e)\n', qx, qd);
 
 %% Fase 2: escenario de 60 s con el Kalman en linea
 N = round(60/Ts);
 s = @(t) round(t/Ts);                          % segundos -> indice de muestra
 u = u0*ones(1, N);
 u(s(8)+1:s(24)) = 0.50;  u(s(24)+1:s(36)) = 0.30;  u(s(36)+1:N) = 0.45;
-freno = [12 16; 44 49];                        % ventanas de freno [s]: suave y fuerte
+freno = [12 16; 44 49];  objetivo = [80 55];   % ventanas de freno [s] y velocidad objetivo [% de la esperada]
 fprintf('Fase 2: escenario de 60 s. Aplica el freno cuando el script lo indique.\n');
-xh = [0; 0];  P = diag([R, 0.01]);
-reg = zeros(N, 10);                            % [t u y yhat dhat nu S NIS tcalc cnt]
-cnt_prev = read(d, "OutputFormat", "Matrix");  tk_prev = 0;  t0 = tic;
+xh = [0; 0; 0];  P = diag([Rth, Rv, 0.01]);
+reg = zeros(N, 10);                            % [t u y_cruda yhat dhat nu S NIS tcalc cnt]
+cnt0 = read(d, "OutputFormat", "Matrix");  cnt_prev = cnt0;  tk_prev = 0;  ud_prev = 0;  t0 = tic;
 for k = 1:N
-    if k == s(12)+1, fprintf('   >>> APLICA EL FRENO SUAVE poco a poco\n'); end
+    if k == s(12)+1, fprintf('   >>> APLICA EL FRENO SUAVE poco a poco: baja la velocidad a ~%d %%\n', objetivo(1)); end
     if k == s(16)+1, fprintf('   >>> SUELTA EL FRENO\n'); end
-    if k == s(44)+1, fprintf('   >>> APLICA EL FRENO FUERTE poco a poco (sin detener el motor)\n'); end
+    if k == s(44)+1, fprintf('   >>> APLICA EL FRENO FUERTE poco a poco: baja la velocidad a ~%d %% (sin detener el motor)\n', objetivo(2)); end
     if k == s(49)+1, fprintf('   >>> SUELTA EL FRENO\n'); end
-    pwm_periodo(d, u(k), (k-1)*Ts, t0, Ts);       % aplica u(k) durante el periodo k
+    pwm_periodo(d, u(k), (k-1)*Ts, t0, Ts);    % aplica u(k) durante el periodo k
     while toc(t0) < k*Ts, end
     cnt = read(d, "OutputFormat", "Matrix");  tk = toc(t0);
-    y = (cnt - cnt_prev)*kppr/(tk - tk_prev) - y0;   % velocidad media del periodo (desviacion)
-    cnt_prev = cnt;  tk_prev = tk;
+    z = (cnt - cnt0)*kppr;                     % angulo acumulado medido
     ud = u(k) - u0;
-    % correccion
-    nu = y - (Ca*xh + b0*ud);                  % innovacion
-    S = Ca*P*Ca' + R;  K = P*Ca'/S;
-    xh = xh + K*nu;
-    P = (eye(2) - K*Ca)*P*(eye(2) - K*Ca)' + K*R*K';
-    yhat = Ca*xh + b0*ud;  dhat = xh(2);
     % prediccion
-    xh = Ga*xh + Ha*ud;  P = Ga*P*Ga' + Q;
-    reg(k, :) = [tk, u(k), y + y0, yhat + y0, dhat, nu, S, nu^2/S, toc(t0) - tk, cnt];
+    xp = F*xh + G1*ud_prev + G2*ud + [Ts*y0; 0; 0];
+    Pp = F*P*F' + Qxi;
+    % correccion
+    vk = y0 + xp(2) + b0*(ud + xp(3));         % velocidad esperada del periodo -> ruido del angulo
+    Rk = Rq + sigt2*vk^2;
+    nu = z - xp(1);  S = Pp(1, 1) + Rk;  K = Pp(:, 1)/S;
+    xh = xp + K*nu;
+    P = (eye(3) - K*H)*Pp*(eye(3) - K*H)' + K*Rk*K';
+    yhat = y0 + xh(2) + b0*(ud + xh(3));  dhat = xh(3);
+    yraw = (cnt - cnt_prev)*kppr/(tk - tk_prev);
+    cnt_prev = cnt;  tk_prev = tk;  ud_prev = ud;
+    reg(k, :) = [tk, u(k), yraw, yhat, dhat, nu, S, nu^2/S, toc(t0) - tk, cnt];
+    w = find(k > s(freno(:, 1)) & k <= s(freno(:, 2)) & mod(k, 5) == 0, 1);     % aviso en vivo durante el freno
+    if ~isempty(w)
+        fprintf('        t = %4.1f s   velocidad = %3.0f %% de la esperada (objetivo %d %%)\n', tk, 100*yhat/(y0 + Kdc*(u(k) - u0)), objetivo(w));
+    end
 end
 write(d, 0);
 dt = diff([0; reg(:, 1)]);
 fprintf('Listo. Desconecta los 12 V.\n');
 fprintf('Periodo de lazo: media %.4f s, desviacion %.4f s, maximo %.4f s (nominal %.3f s)\n', mean(dt), std(dt), max(dt), Ts);
 fprintf('Tiempo de calculo del filtro: media %.2f ms, maximo %.2f ms\n', 1e3*mean(reg(:, 9)), 1e3*max(reg(:, 9)));
-fprintf('NIS medio = %.2f (esperado ~1), K final = [%.3f %.3f]\n', mean(reg(:, 8)), K);
-save('pf_kalman_datos.mat', 'Ts', 'kppr', 'u0', 'y0', 'R', 'Q', 'a', 'b0', 'b1', 'u', 'reg', 'freno', 'yr', 'tr', 'Rcuant');
+fprintf('NIS medio = %.2f (esperado ~1)\n', mean(reg(:, 8)));
+save('pf_kalman_datos.mat', 'Ts', 'kppr', 'u0', 'y0', 'Rv', 'Rth', 'Rq', 'sigt2', 'Q', 'a', 'b0', 'b1', 'Kdc', 'u', 'reg', 'freno', ...
+    'objetivo', 'cnt0', 'yr', 'tr');
 
 function pwm_periodo(d, u, ti, t0, Ts)
     % Espera el inicio del periodo (ti) y aplica el ciclo de trabajo u dentro del periodo.

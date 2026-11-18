@@ -1,14 +1,15 @@
 % PROYECTO FINAL - KALMAN: ANALISIS FUERA DE LINEA de lo registrado por pf_kalman_en_linea (no usa la myDAQ).
-% 1) Temporizacion del lazo (Ts media y dispersion, tiempo de calculo).   2) R medida frente a la cuantizacion teorica.
+% 1) Temporizacion del lazo (Ts media y dispersion, tiempo de calculo).   2) Ruido de medicion frente a la cuantizacion teorica.
 % 3) Referencia fuera de linea: pendiente por minimos cuadrados del angulo acumulado en ventanas centradas (no causal).
-% 4) Comparacion: medicion cruda, media movil con el mismo retardo efectivo, observador de Ackermann y Kalman: RMSE y error maximo.
+% 4) Comparacion: medicion cruda, media movil (igual ruido residual que el Kalman), observador de Ackermann y Kalman: RMSE, error maximo.
 % 5) Consistencia del Kalman: innovacion de media cero, NIS dentro del intervalo y blancura (autocorrelacion).
-% 6) Barrido de Q (factores sobre qx y qd) re-filtrando los mismos datos: NIS, blancura y RMSE.   7) Estimacion de la carga d.
+% 6) Barrido de Q (factores sobre qx y qd) re-filtrando los mismos datos: NIS, blancura y RMSE.   7) Estimacion de la carga d y nivel de los frenos.
 clear; clc; close all;
-L = load('pf_kalman_datos.mat');  Ts = L.Ts;  kppr = L.kppr;  y0 = L.y0;  R = L.R;  Q = L.Q;
+L = load('pf_kalman_datos.mat');  Ts = L.Ts;  kppr = L.kppr;  y0 = L.y0;  Q = L.Q;
 a = L.a;  b0 = L.b0;  b1 = L.b1;  u0 = L.u0;  u = L.u(:);  reg = L.reg;  freno = L.freno;
 t = reg(:, 1);  y = reg(:, 3);  N = numel(t);
-B = a*b0 + b1;  Ga = [a B; 0 1];  Ha = [B; 0];  Ca = [1 b0];
+par = struct('Ts', Ts, 'y0', y0, 'a', a, 'b0', b0, 'b1', b1, 'u0', u0, 'Rq', L.Rq, 'sigt2', L.sigt2, 'Rth', L.Rth, 'Rv', L.Rv);
+z = (reg(:, 10) - L.cnt0)*kppr;                % angulo acumulado medido
 
 %% 1) Temporizacion (R5)
 dt = diff([0; t]);
@@ -16,39 +17,47 @@ fprintf('Periodo de lazo: media %.4f s, desviacion %.4f s, maximo %.4f s (nomina
 fprintf('Calculo del filtro por muestra: media %.2f ms, maximo %.2f ms (%.1f %% del periodo)\n', 1e3*mean(reg(:, 9)), 1e3*max(reg(:, 9)), 100*max(reg(:, 9))/Ts);
 
 %% 2) Ruido de medicion (R4)
-fprintf('\nR medida = %.3f (rad/s)^2 ; cuantizacion teorica (kppr/Ts)^2/12 = %.3f ; cociente %.1f\n', R, L.Rcuant, R/L.Rcuant);
+fprintf('\nRuido sobre el angulo: R = %.4f rad^2 ; cuantizacion teorica kppr^2/12 = %.4f ; cociente %.1f ; jitter de lectura sigma = %.2f ms\n', ...
+    L.Rth, L.Rq, L.Rth/L.Rq, 1e3*sqrt(L.sigt2));
+fprintf('(ruido de la velocidad por diferencias de cuentas, a modo de comparacion: %.3f (rad/s)^2)\n', L.Rv);
 
 %% 3) Referencia fuera de linea (R7): pendiente LS del angulo en ventanas de 2m+1 muestras, centrada
-theta = (reg(:, 10) - reg(1, 10))*kppr;
 m = 4;  ref = nan(N, 1);
 for k = m+1:N-m
     j = k-m:k+m;  tj = t(j) - mean(t(j));
-    ref(k) = sum(tj .* (theta(j) - mean(theta(j)))) / sum(tj.^2);
+    ref(k) = sum(tj .* (z(j) - mean(z(j)))) / sum(tj.^2);
 end
 refm = nan(N, 1);  refm(2:end) = (ref(1:end-1) + ref(2:end))/2;      % velocidad media del periodo k (punto medio)
 ok = ~isnan(refm);  ok(1:m+2) = false;  ok(end-m:end) = false;
+cf = false(N, 1);  for i = 1:size(freno, 1), cf(t > freno(i, 1)-1 & t < freno(i, 2)+2) = true; end
 
 %% 4) Estimadores comparados
-[yh, dh, nu, S] = kf_replay(y - y0, u - u0, Q, R, Ga, Ha, Ca, b0);   % Kalman (re-ejecutado con el Q del registro)
-yh = yh + y0;
+[xs, nu, S] = kf_replay(z, u, par, Q);
+yh = y0 + xs(:, 2) + b0*((u - u0) + xs(:, 3));  dh = xs(:, 3);
 fprintf('Coherencia con lo registrado en linea: max|yhat - yhat_linea| = %.2e rad/s\n', max(abs(yh - reg(:, 4))));
-% observador de Ackermann del sistema aumentado (predictor), polos reales mas rapidos que la planta
+% observador de Ackermann (Practica 4) sobre la velocidad medida, sistema aumentado [x; d], polos reales mas rapidos que la planta
+B = a*b0 + b1;  Ga = [a B; 0 1];  Ha = [B; 0];  Ca = [1 b0];
 polos = [0.55 0.65];
-O = [Ca; Ca*Ga];  Lack = polyvalm(poly(polos), Ga) * (O \ [0; 1]);
+Lack = polyvalm(poly(polos), Ga) * ([Ca; Ca*Ga] \ [0; 1]);
 xo = [0; 0];  yo = zeros(N, 1);
 for k = 1:N
     ud = u(k) - u0;  yo(k) = Ca*xo + b0*ud;
     xo = Ga*xo + Ha*ud + Lack*((y(k) - y0) - yo(k));
 end
 yo = yo + y0;
-lagKF = retardo(yh, refm, ok);
-M = max(1, round(2*lagKF + 1));                 % media movil con el mismo retardo efectivo: retardo = (M-1)/2
-ym = movmean(y, [M-1 0]);  ym(1:M-1) = y(1:M-1);
+% media movil: se elige M para que su error sin freno iguale al del Kalman (mismo ruido residual) y se compara su retardo
+rKF = rms(yh(ok & ~cf) - refm(ok & ~cf));
+Ms = 1:20;  rM = zeros(size(Ms));
+for i = Ms
+    ymi = movmean(y, [i-1 0]);  rM(i) = rms(ymi(ok & ~cf) - refm(ok & ~cf));
+end
+[~, M] = min(abs(rM - rKF));
+ym = movmean(y, [M-1 0]);
 est = {'medicion cruda', sprintf('media movil (M=%d)', M), 'observador Ackermann', 'Kalman'};
 Y = [y ym yo yh];
 fprintf('\nObservador de Ackermann: polos [%.2f %.2f], L = [%.3f %.3f]\n', polos, Lack);
-fprintf('Retardo efectivo (muestras): KF %.2f, media movil %.2f\n', lagKF, retardo(ym, refm, ok));
-cf = false(N, 1);  for i = 1:size(freno, 1), cf(t > freno(i, 1)-1 & t < freno(i, 2)+2) = true; end
+fprintf('Retardo efectivo (muestras): KF %.2f, media movil %.2f, Ackermann %.2f, cruda %.2f\n', retardo(yh, refm, ok), retardo(ym, refm, ok), ...
+    retardo(yo, refm, ok), retardo(y, refm, ok));
 fprintf('\nComparacion frente a la referencia fuera de linea (rad/s):\n  %-24s %9s %9s %9s %9s\n', 'estimador', 'RMSE', 'max|e|', 'RMSE s/fr', 'RMSE c/fr');
 for i = 1:4
     e = Y(:, i) - refm;
@@ -57,25 +66,32 @@ end
 
 %% 5) Consistencia del Kalman (NIS, innovacion, blancura)
 nis = nu.^2 ./ S;  lim = 1 + [-1 1]*1.96*sqrt(2/N);
-fprintf('\nInnovacion: media %.3f rad/s (desv. %.3f)\n', mean(nu), std(nu));
+fprintf('\nInnovacion del angulo: media %.4f rad (desv. %.4f)\n', mean(nu), std(nu));
 fprintf('NIS medio = %.2f ; intervalo 95 %% [%.2f, %.2f] -> %s ; %.1f %% de muestras sobre 3.84\n', mean(nis), lim, ...
     ternario(mean(nis) >= lim(1) && mean(nis) <= lim(2), 'DENTRO', 'FUERA'), 100*mean(nis > 3.84));
 [r, fuera] = blancura(nu, 25);
 fprintf('Blancura: r(1) = %.2f ; %d de 25 retardos fuera de +-%.3f\n', r(1), fuera, 1.96/sqrt(N));
 
 %% 6) Barrido de Q
-fprintf('\nBarrido de Q (factores sobre qx y qd; R fija):\n  fqx   fqd   NIS medio   lags fuera   RMSE [rad/s]\n');
+fprintf('\nBarrido de Q (factores sobre el qx y qd registrados; R fija):\n  fqx   fqd   NIS medio   lags fuera   RMSE [rad/s]\n');
 for fx = [0.1 1 10]
     for fd = [0.1 1 10]
-        [yb, ~, nub, Sb] = kf_replay(y - y0, u - u0, diag([Q(1,1)*fx Q(2,2)*fd]), R, Ga, Ha, Ca, b0);
+        [xb, nub, Sb] = kf_replay(z, u, par, diag([Q(1,1)*fx Q(2,2)*fd]));
+        yb = y0 + xb(:, 2) + b0*((u - u0) + xb(:, 3));
         [~, fb] = blancura(nub, 25);
-        fprintf('  %4.1f  %4.1f   %8.2f   %9d   %9.2f\n', fx, fd, mean(nub.^2./Sb), fb, rms(yb(ok) + y0 - refm(ok)));
+        fprintf('  %4.1f  %4.1f   %8.2f   %9d   %9.2f\n', fx, fd, mean(nub.^2./Sb), fb, rms(yb(ok) - refm(ok)));
     end
 end
 
-%% 7) Carga estimada y figuras
-fprintf('\nCarga estimada d (ciclo de trabajo equivalente): reposo %.3f, freno suave min %.3f, freno fuerte min %.3f\n', ...
-    mean(dh(t > 2 & t < 8)), min(dh(t > freno(1, 1) & t < freno(1, 2)+1)), min(dh(t > freno(2, 1) & t < freno(2, 2)+1)));
+%% 7) Carga estimada y nivel de los frenos
+yss = y0 + L.Kdc*(u - u0);                     % velocidad esperada sin freno segun el modelo
+fprintf('\nCarga estimada d (ciclo de trabajo equivalente): reposo %.3f', mean(dh(t > 2 & t < 8)));
+nom = {'suave', 'fuerte'};
+for i = 1:size(freno, 1)
+    w = t > freno(i, 1) & t < freno(i, 2)+2;
+    fprintf(' ; freno %s: d minima %.3f, velocidad minima %.0f %% de la esperada (objetivo %d %%)', nom{i}, min(dh(w)), min(100*yh(w)./yss(w)), L.objetivo(i));
+end
+fprintf('\n');
 figure;
 plot(t, y, '.', 'Color', [0.7 0.7 0.7]);  hold on;  plot(t, refm, 'k', t, ym, t, yo, t, yh, 'LineWidth', 1.2);  grid on;
 xlabel('t [s]');  ylabel('velocidad [rad/s]');  title('Estimadores frente a la referencia fuera de linea');
@@ -88,17 +104,21 @@ figure;
 subplot(2, 1, 1);  plot(t, nis);  hold on;  yline(3.84, '--r');  yline(1, 'k');  grid on;  ylabel('NIS');  title('Consistencia');
 subplot(2, 1, 2);  stem(1:25, r);  hold on;  yline([-1 1]*1.96/sqrt(N), '--r');  grid on;  ylabel('autocorrelacion de la innovacion');  xlabel('retardo');
 
-function [yh, dh, nu, S] = kf_replay(yd, ud, Q, R, Ga, Ha, Ca, b0)
-    % Mismo filtro que pf_kalman_en_linea, aplicado a los datos registrados.
-    N = numel(yd);  yh = zeros(N, 1);  dh = yh;  nu = yh;  S = yh;
-    xh = [0; 0];  P = diag([R, 0.01]);
+function [xs, nu, S] = kf_replay(z, u, par, Q)
+    % Mismo filtro que pf_kalman_en_linea (medicion del angulo acumulado), aplicado a los datos registrados.
+    Ts = par.Ts;  a = par.a;  b0 = par.b0;  b1 = par.b1;  y0 = par.y0;  B = a*b0 + b1;
+    F = [1 Ts*a Ts*(B+b0); 0 a B; 0 0 1];  G1 = [Ts*B; B; 0];  G2 = [Ts*b0; 0; 0];  Gam = [Ts Ts*b0; 1 0; 0 1];  H = [1 0 0];
+    Qxi = Gam*Q*Gam';
+    N = numel(z);  xs = zeros(N, 3);  nu = zeros(N, 1);  S = nu;
+    xh = [0; 0; 0];  P = diag([par.Rth, par.Rv, 0.01]);  ud_prev = 0;
     for k = 1:N
-        nu(k) = yd(k) - (Ca*xh + b0*ud(k));
-        S(k) = Ca*P*Ca' + R;  K = P*Ca'/S(k);
-        xh = xh + K*nu(k);
-        P = (eye(2) - K*Ca)*P*(eye(2) - K*Ca)' + K*R*K';
-        yh(k) = Ca*xh + b0*ud(k);  dh(k) = xh(2);
-        xh = Ga*xh + Ha*ud(k);  P = Ga*P*Ga' + Q;
+        ud = u(k) - par.u0;
+        xp = F*xh + G1*ud_prev + G2*ud + [Ts*y0; 0; 0];  Pp = F*P*F' + Qxi;
+        vk = y0 + xp(2) + b0*(ud + xp(3));  Rk = par.Rq + par.sigt2*vk^2;
+        nu(k) = z(k) - xp(1);  S(k) = Pp(1, 1) + Rk;  K = Pp(:, 1)/S(k);
+        xh = xp + K*nu(k);
+        P = (eye(3) - K*H)*Pp*(eye(3) - K*H)' + K*Rk*K';
+        xs(k, :) = xh';  ud_prev = ud;
     end
 end
 
