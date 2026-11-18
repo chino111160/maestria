@@ -37,6 +37,8 @@ fprintf('\nModelo ajustado (Ts = %.4f s):\n  a = %.4f   b0 = %.2f   b1 = %.2f   
 fprintf('  constante de tiempo tau = %.3f s\n  ganancia dinamica K = %.0f pulsos/s por unidad de ciclo (estatica: %.0f)\n', tau, K, Kest);
 fprintf('  error de prediccion a 1 paso (identificacion): RMSE = %.1f pulsos/s\n', rmse1);
 
+save('pf_modelo_parametros.mat', 'a', 'b0', 'b1', 'c', 'K', 'tau', 'Ts', 'Tpwm', 'niveles', 'rmse1');   % lo usa el filtro de Kalman
+
 %% 3) Validacion con los datos independientes (experimento C) y con los propios (B)
 [yB, fitB, rmseB] = simula(theta, vB, uB, k0);
 [yC, fitC, rmseC] = simula(theta, vC, uC, k0);
