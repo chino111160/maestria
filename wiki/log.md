@@ -1648,3 +1648,7 @@ DR0 = 11 B, permanencia de 400 ms, derivación de claves 1.0.x y SNR mínimos po
 ## [2026-11-18] ingest | Laboratorio L10: medidas de campo de la Parte 0 (8-nov-2026) analizadas
 
 Las medidas reales del 8-nov (100–335 m, SF7/9/12, con y sin nave) no se habían analizado. Corregido un fallo del analizador, n = 2,88 con PL(1 m) fijo, nave +16–28 dB, y un ruido implícito de −103,5 dBm (≈13,5 dB sobre el de la fórmula) que explica el PDR bajo con margen aparente. Informe con sección nueva (8 págs.). Pendiente: 400–600 m, ruido sin señal y confirmar el obstáculo de P4/P5 en SF9. Ficha: [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-18] ingest | Taller LoRa P2P (un mensaje entre dos nodos)
+
+Ingerido `TallerLoRa_P2P_INI.pdf` (32 láminas): teoría CSS/SF, fórmula de tiempo en el aire (recalculada: 41,2 / 144,4 / 288,8 / 1155,1 ms, coincide), sketches con la librería de Heltec, lectura de RSSI/SNR, Entregables 1–2 y el reto de fragmentar ≈2000 caracteres (34 paquetes de 62 B: 4,0 / 23,7 / 95 s mínimos en SF7/10/12, cálculo propio). Contraste con la Parte 0: sensibilidades de Heltec concuerdan; la guía supone ruido de −117 dBm y lo medido da −103,5. Entregables sin hacer. Ficha: [[entidades/taller-lora-p2p]].
