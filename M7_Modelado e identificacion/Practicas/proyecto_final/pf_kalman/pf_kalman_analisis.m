@@ -98,6 +98,31 @@ for i = 1:size(freno, 1)
     fprintf(' ; freno %s: d minima %.3f, velocidad minima %.0f %% de la esperada (objetivo %d %%)', nom{i}, min(dh(w)), min(100*yh(w)./yss(w)), L.objetivo(i));
 end
 fprintf('\n');
+%% 8) Observabilidad y ganancia estacionaria K_inf (R3, R4)
+[Fm, ~, ~, Gam, Hm] = modelo_aug(par);  Qxi = Gam*Q*Gam';
+fprintf('\nModelo aumentado [angulo; velocidad; carga d]: rank(obsv(F,H)) = %d de %d\n', rank(obsv(Fm, Hm)), size(Fm, 1));
+Rinf = par.Rq + par.sigt2*y0^2;                % R del angulo a la velocidad de operacion y0
+Pp = dare(Fm', Hm', Qxi, Rinf);                % covarianza a priori en regimen permanente (ecuacion de Riccati)
+Sinf = Hm*Pp*Hm' + Rinf;  Kinf = Pp*Hm'/Sinf;
+Ppost = (eye(3) - Kinf*Hm)*Pp;
+zk = eig(Fm*(eye(3) - Kinf*Hm));               % polos de la dinamica del error de estimacion
+[~, ~, ~, Ks] = kf_replay(z, u, par, Q);  rep = t > 2 & t < 8;
+fprintf('R(y0) = %.5f rad^2 ; S_inf = %.5f rad^2 (desv. de la innovacion %.4f rad)\n', Rinf, Sinf, sqrt(Sinf));
+fprintf('K_inf = [%.4f  %.4f  %.4f]^T   (angulo, velocidad, carga)\n', Kinf);
+fprintf('K medio en reposo (2-8 s) del filtro en linea = [%.4f  %.4f  %.4f]^T\n', mean(Ks(rep, :), 1));
+fprintf('Polos del error de estimacion F(I-K_inf H): %s ; modulos %s ; constantes de tiempo %s s\n', ...
+    mat2str(round(zk.', 4)), mat2str(round(abs(zk).', 4)), mat2str(round(-Ts./log(abs(zk)).', 3)));
+fprintf('Desviaciones tipicas en regimen permanente (posteriori): angulo %.4f rad, velocidad %.3f rad/s, carga %.4f (ciclo de trabajo)\n', sqrt(diag(Ppost)));
+fprintf('Una sorpresa de un pulso (%.4f rad) cambia la velocidad estimada %.3f rad/s y la carga estimada %.4f\n', kppr, Kinf(2)*kppr, Kinf(3)*kppr);
+figure;
+tt = {'K(1): angulo', 'K(2): velocidad', 'K(3): carga d'};
+for i = 1:3
+    subplot(3, 1, i);  plot(t, Ks(:, i), 'LineWidth', 1);  hold on;  yline(Kinf(i), '--r');  grid on;  ylabel(tt{i});
+    if i == 1, title('Ganancia de Kalman en linea y K_{inf} (linea roja, a la velocidad de operacion)'); end
+end
+xlabel('t [s]');
+if ~exist('figs_kalman', 'dir'), mkdir('figs_kalman'); end
+exportgraphics(gcf, fullfile('figs_kalman', 'fig_kinf.png'), 'Resolution', 150);
 figure;
 plot(t, y, '.', 'Color', [0.7 0.7 0.7]);  hold on;  plot(t, refm, 'k', t, ym, t, yo, t, yh, 'LineWidth', 1.2);  grid on;
 xlabel('t [s]');  ylabel('velocidad [rad/s]');  title('Estimadores frente a la referencia fuera de linea');
@@ -110,12 +135,18 @@ figure;
 subplot(2, 1, 1);  plot(t, nis);  hold on;  yline(3.84, '--r');  yline(1, 'k');  grid on;  ylabel('NIS');  title('Consistencia');
 subplot(2, 1, 2);  stem(1:25, r);  hold on;  yline([-1 1]*1.96/sqrt(N), '--r');  grid on;  ylabel('autocorrelacion de la innovacion');  xlabel('retardo');
 
-function [xs, nu, S] = kf_replay(z, u, par, Q)
-    % Mismo filtro que pf_kalman_en_linea (medicion del angulo acumulado), aplicado a los datos registrados.
-    Ts = par.Ts;  a = par.a;  b0 = par.b0;  b1 = par.b1;  y0 = par.y0;  B = a*b0 + b1;
+function [F, G1, G2, Gam, H] = modelo_aug(par)
+    % Matrices del modelo aumentado xi = [angulo; x; d] (mismas que usa pf_kalman_en_linea).
+    Ts = par.Ts;  a = par.a;  b0 = par.b0;  b1 = par.b1;  B = a*b0 + b1;
     F = [1 Ts*a Ts*(B+b0); 0 a B; 0 0 1];  G1 = [Ts*B; B; 0];  G2 = [Ts*b0; 0; 0];  Gam = [Ts Ts*b0; 1 0; 0 1];  H = [1 0 0];
+end
+
+function [xs, nu, S, Ks] = kf_replay(z, u, par, Q)
+    % Mismo filtro que pf_kalman_en_linea (medicion del angulo acumulado), aplicado a los datos registrados.
+    Ts = par.Ts;  b0 = par.b0;  y0 = par.y0;
+    [F, G1, G2, Gam, H] = modelo_aug(par);
     Qxi = Gam*Q*Gam';
-    N = numel(z);  xs = zeros(N, 3);  nu = zeros(N, 1);  S = nu;
+    N = numel(z);  xs = zeros(N, 3);  nu = zeros(N, 1);  S = nu;  Ks = zeros(N, 3);
     xh = [0; 0; 0];  P = diag([par.Rth, par.Rv, 0.01]);  ud_prev = 0;
     for k = 1:N
         ud = u(k) - par.u0;
@@ -124,7 +155,7 @@ function [xs, nu, S] = kf_replay(z, u, par, Q)
         nu(k) = z(k) - xp(1);  S(k) = Pp(1, 1) + Rk;  K = Pp(:, 1)/S(k);
         xh = xp + K*nu(k);
         P = (eye(3) - K*H)*Pp*(eye(3) - K*H)' + K*Rk*K';
-        xs(k, :) = xh';  ud_prev = ud;
+        xs(k, :) = xh';  ud_prev = ud;  Ks(k, :) = K';
     end
 end
 
