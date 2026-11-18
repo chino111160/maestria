@@ -57,6 +57,15 @@ Para saber si el modelo sirve, se probó con \emph{otra} secuencia al azar disti
 \label{fig-valid}
 \end{figure}
 
+También se revisó lo que el modelo \emph{no} explica, los \emph{residuos} (Fig.~\ref{fig-res}). No son del todo ``blancos'' (tienen algo de patrón entre una muestra y la siguiente), algo esperable porque la velocidad se obtiene restando conteos de pulsos. Lo importante es que \emph{no dependen de la entrada} (solo 0 y 1 de 26 valores salen de los límites): no queda ninguna reacción del motor al voltaje sin explicar. Se probó también un modelo de segundo orden: casi no mejora (el error a un paso baja de 21.5 a 21.1 pulsos/s y el acierto con datos nuevos pasa de 83.8~\% a 83.7~\%), y su segundo polo ($-0.19$) es muy rápido y casi no influye. Por eso se queda el primer orden, que es más simple.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_residuos_identificacion.png}
+\caption{Residuos del modelo de primer orden. Arriba y centro: repetición entre muestras (datos de construcción y de comprobación); abajo: relación con la entrada. Las líneas rojas son los límites.}
+\label{fig-res}
+\end{figure}
+
 \section{Agregar la carga al modelo}
 La idea es tratar la carga como si fuera un cambio escondido en la tensión: si el motor se frena, es como si le estuvieran dando menos tensión. A ese cambio escondido se le llama $d$. Si $d$ es negativo, hay un freno; si es cero, no hay carga extra. Como no se sabe cómo cambia $d$, se supone que se mueve poco a poco, con pequeños saltos al azar.
 
@@ -73,6 +82,15 @@ El filtro necesita dos datos de confianza:
 
 \section{El filtro de Kalman}
 El filtro se escribió paso a paso, a mano, sin usar funciones listas. En cada periodo hace dos cosas: \emph{predice} cómo debería estar el motor según el modelo, y luego \emph{corrige} esa predicción con lo que realmente midió el encoder. Calcularlo toma muy poco: $0.02$~ms en promedio y 1.87~ms como máximo, de los 50~ms disponibles.
+
+Si el filtro corriera mucho tiempo con las mismas condiciones, la ganancia $K$ (cuánto corrige con cada medición) se estabilizaría en un valor fijo, $K_\infty$. Se calculó resolviendo la ecuación de Riccati: $K_\infty=[0.909,\;9.095,\;0.0815]^\top$ para el ángulo, la velocidad y la carga. Coincide con la ganancia que usó el filtro en tiempo real en reposo ($[0.910,\;9.099,\;0.0816]^\top$) y casi no cambia durante la prueba (Fig.~\ref{fig-kinf}). Los polos del error de estimación valen $0.235\pm0.35j$ y $0.389$, es decir que el error se corrige en unos $0.055$~s, más rápido que el motor ($0.185$~s). Esto significa que el filtro confía mucho en la medición (corrige casi todo el ángulo en cada paso), y por eso su velocidad se parece tanto a la velocidad cruda. Un pulso de ``sorpresa'' mueve la velocidad estimada $1.59$~rad/s y la carga estimada $0.014$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_kinf.png}
+\caption{Ganancia del filtro durante la prueba (azul) y su valor estacionario $K_\infty$ (rojo). Cambia menos de 2~\% salvo en el arranque.}
+\label{fig-kinf}
+\end{figure}
 
 La prueba dura 60~s: se cambia el ciclo de trabajo varias veces y se aplica el freno de fricción con la mano en dos momentos (de 12 a 16~s, suave, y de 44 a 49~s, fuerte). El programa avisa en pantalla si hay que apretar más o menos para llegar al nivel buscado. El filtro corre en tiempo real durante la prueba y los datos se guardan. Después se vuelve a pasar el filtro por esos datos, fuera de línea, y da exactamente el mismo resultado, que es lo esperado.
 
@@ -189,6 +207,8 @@ Las extensiones E3 (modelo no lineal), E5 (LQG) y E6 (Koopman) se declararon en 
 \begin{itemize}
 \item El modelo solo vale entre 25~\% y 50~\% de ciclo de trabajo, y con el freno la velocidad se sale de esa zona.
 \item El NIS queda por debajo del rango deseado y la sorpresa todavía tiene algo de patrón.
+\item Los residuos del modelo no son blancos del todo (aunque no dependen de la entrada).
+\item La guía pide una resolución de velocidad mejor que la del conteo de pulsos, y con 50~ms y unos 75 pulsos por periodo el filtro no la mejora; su aporte es la carga.
 \item Las pruebas con falla se hicieron una vez; faltan repeticiones para medir mejor los tiempos de detección.
 \item Falta el informe final, las diapositivas y el archivo ZIP con instrucciones.
 \end{itemize}

@@ -11,7 +11,7 @@
 % el ruido sobre el angulo es blanco. Con th(k) = th(k-1) + Ts (y0 + x(k) + b0 (u(k) + d(k))) el estado aumentado es
 %     xi(k) = [th(k); x(k); d(k)],   xi(k) = F xi(k-1) + G1 u(k-1) + G2 u(k) + Gam [wx; wd] + [Ts y0; 0; 0],   z(k) = th(k) + v
 %     F = [1 Ts a Ts(B+b0); 0 a B; 0 0 1],  G1 = [Ts B; B; 0],  G2 = [Ts b0; 0; 0],  Gam = [Ts Ts b0; 1 0; 0 1],  H = [1 0 0]
-% Observabilidad: rank [H; HF; HF^2] = 3 (det = Ts^2 (b0+b1), distinto de cero porque la ganancia estatica no es nula).
+% Observabilidad: rank [H; HF; HF^2] = 3 (det = Ts^2 a (b0+b1), distinto de cero porque a > 0 y la ganancia estatica (b0+b1)/(1-a) no es nula).
 % Estimacion de la velocidad media del periodo k:  yhat(k) = y0 + x(k|k) + b0 (u(k) + d(k|k)).
 %
 % COVARIANZAS (criterio explicito):
