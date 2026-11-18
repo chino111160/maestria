@@ -26,7 +26,7 @@ fprintf('   %5.0f     %7.0f     (%.0f)\n', [100*nivA; vm; vs]);
 vest = interp1(nivA, vm, niveles);             % velocidad estatica en los niveles de la PRBS
 Kest = (vest(2) - vest(1)) / diff(niveles);
 fprintf('Pendiente estatica entre %.0f %% y %.0f %%: %.0f pulsos/s por unidad de ciclo\n', 100*niveles(1), 100*niveles(2), Kest);
-figure;  errorbar(100*nivA, vm, vs, 'o-', 'LineWidth', 1.2);  grid on;
+fig_est = figure;  errorbar(100*nivA, vm, vs, 'o-', 'LineWidth', 1.2);  grid on;
 xlabel('ciclo de trabajo [%]');  ylabel('pulsos/s');  title('Curva estatica del motor (sin freno)');
 
 %% 2) Modelo dinamico (PRBS, experimento B)
@@ -47,7 +47,7 @@ save('pf_modelo_parametros.mat', 'a', 'b0', 'b1', 'c', 'K', 'tau', 'Ts', 'Tpwm',
 fprintf('\nSimulacion libre (el modelo no ve la velocidad medida):\n');
 fprintf('  identificacion (B): ajuste %.1f %%, RMSE %.1f pulsos/s\n', fitB, rmseB);
 fprintf('  validacion     (C): ajuste %.1f %%, RMSE %.1f pulsos/s\n', fitC, rmseC);
-figure;
+fig_val = figure;
 subplot(2, 1, 1);  plot((0:numel(vB)-1)*Ts, vB, (k0-1:numel(vB)-1)*Ts, yB, 'LineWidth', 1);  grid on;
 ylabel('pulsos/s');  title(sprintf('Identificacion (B): ajuste %.1f %%', fitB));  legend('medido', 'modelo');
 subplot(2, 1, 2);  plot((0:numel(vC)-1)*Ts, vC, (k0-1:numel(vC)-1)*Ts, yC, 'LineWidth', 1);  grid on;
@@ -91,6 +91,8 @@ ylabel('autocorr.');  title('Residuos a 1 paso, 1.er orden: validacion (C)');
 subplot(3, 1, 3);  stem(0:nl, RX(2, :), 'filled');  hold on;  yline([-1 1]*1.96/sqrt(numel(E1{2})), '--r');  grid on;
 ylabel('correl. cruzada');  xlabel('retardo [muestras]');  title('Residuo (C) contra entrada');
 if ~exist('figs_modelo', 'dir'), mkdir('figs_modelo'); end
+exportgraphics(fig_est, fullfile('figs_modelo', 'fig_curva_estatica.png'), 'Resolution', 200);
+exportgraphics(fig_val, fullfile('figs_modelo', 'fig_modelo_validacion.png'), 'Resolution', 200);
 exportgraphics(gcf, fullfile('figs_modelo', 'fig_residuos_identificacion.png'), 'Resolution', 150);
 
 function e = resid(theta, y, u, k0)

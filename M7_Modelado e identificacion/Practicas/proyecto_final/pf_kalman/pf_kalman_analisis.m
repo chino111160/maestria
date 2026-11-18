@@ -123,17 +123,22 @@ end
 xlabel('t [s]');
 if ~exist('figs_kalman', 'dir'), mkdir('figs_kalman'); end
 exportgraphics(gcf, fullfile('figs_kalman', 'fig_kinf.png'), 'Resolution', 150);
-figure;
+fig_est = figure;
 plot(t, y, '.', 'Color', [0.7 0.7 0.7]);  hold on;  plot(t, refm, 'k', t, ym, t, yo, t, yh, 'LineWidth', 1.2);  grid on;
 xlabel('t [s]');  ylabel('velocidad [rad/s]');  title('Estimadores frente a la referencia fuera de linea');
 legend('cruda', 'referencia', est{2}, est{3}, est{4});
-figure;
+fig_carga = figure;
 subplot(2, 1, 1);  stairs(t, u, 'LineWidth', 1.2);  grid on;  ylabel('u');  title('Entrada y carga estimada');
 subplot(2, 1, 2);  plot(t, dh, 'LineWidth', 1.2);  grid on;  ylabel('d estimada');  xlabel('t [s]');
 for i = 1:size(freno, 1), xregion(freno(i, 1), freno(i, 2), 'FaceColor', 'r', 'FaceAlpha', 0.12); end
-figure;
+fig_cons = figure;
 subplot(2, 1, 1);  plot(t, nis);  hold on;  yline(3.84, '--r');  yline(1, 'k');  grid on;  ylabel('NIS');  title('Consistencia');
 subplot(2, 1, 2);  stem(1:25, r);  hold on;  yline([-1 1]*1.96/sqrt(N), '--r');  grid on;  ylabel('autocorrelacion de la innovacion');  xlabel('retardo');
+
+%% Figuras del informe (se guardan en figs_kalman/)
+exportgraphics(fig_est, fullfile('figs_kalman', 'fig_estimadores.png'), 'Resolution', 200);
+exportgraphics(fig_carga, fullfile('figs_kalman', 'fig_carga.png'), 'Resolution', 200);
+exportgraphics(fig_cons, fullfile('figs_kalman', 'fig_consistencia.png'), 'Resolution', 200);
 
 function [F, G1, G2, Gam, H] = modelo_aug(par)
     % Matrices del modelo aumentado xi = [angulo; x; d] (mismas que usa pf_kalman_en_linea).
