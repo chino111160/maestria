@@ -1,7 +1,7 @@
 # Guion de la sustentación (15 min + 5 de preguntas)
 
 Proyecto final M7 · Filtro de Kalman en el motor DC del EPC · mar 1-dic-2026, 18h00–21h00.
-Las láminas son las de `Diapositivas_Kalman_Motor.pdf`. Los tiempos suman 15 min.
+Las láminas son las de `Diapositivas_Kalman_Motor.pdf` (versión en lenguaje sencillo, igual que el informe). Los tiempos suman 15 min.
 
 ## Antes de empezar
 - La demostración en vivo depende de si el equipo se puede llevar al aula. Si no, se muestran las figuras y la ventana reproducida (`pf_extensiones_ventana.m`), y se dice claro que los datos se tomaron el 18-nov-2026 en el equipo real.
@@ -13,18 +13,18 @@ Las láminas son las de `Diapositivas_Kalman_Motor.pdf`. Los tiempos suman 15 mi
 |---|--------|--------|-----------|
 | 1 | Portada | 0:15 | Nombre, tema y que el proyecto es individual. |
 | 2 | El problema | 1:45 | Banda transportadora: si algo se atasca, el motor hace más fuerza, pero no hay sensor de par; solo un encoder de 36 pulsos. Con 50 ms la resolución es 3.5 rad/s. Se estiman dos cosas: la velocidad y una carga equivalente *d*. Decisión: alarma de mantenimiento si *d* se mantiene alta. |
-| 3 | Plataforma | 1:00 | MATLAB → myDAQ → EPC. PWM por software de 50 ms en DIO1; el encoder entra al contador. Periodo logrado 0.0500 ± 0.0004 s. **Decir la desviación frente a la guía:** salida digital en vez de `ao0` y 50 ms en vez de 20 ms. |
-| 4 | Modelo: experimento | 1:15 | La curva estática no es una recta, por eso el modelo vale solo entre 25 % y 50 %. Secuencia al azar para identificar y otro registro distinto para validar. Modelo de primer orden, τ = 0.185 s. |
-| 5 | Validación | 1:15 | 83.8 % con datos nuevos. Los residuos no son blancos pero no dependen de la entrada. El segundo orden no mejora, por eso se queda el primero. |
-| 6 | Modelo aumentado | 1:30 | La carga es un cambio escondido en el voltaje (*d* negativo = freno), caminata aleatoria. Se mide el ángulo y no la velocidad para tener ruido blanco. Observable porque la ganancia estática no es cero: det = Ts²·a·(b0+b1). |
-| 7 | R y Q | 1:30 | R medida a velocidad constante con segundas diferencias: 0.00606, 2.4 veces la cuantización, el resto es el *jitter* de lectura. Q con criterio: qx del residuo de la identificación y qd por el salto máximo de la carga. |
-| 8 | K∞ | 1:00 | K∞ = [0.909, 9.095, 0.0815]. Coincide con la del filtro en línea. Polos rápidos: el filtro confía mucho en la medición, por eso casi la copia. |
-| 9 | Tiempo real | 0:45 | Lazo propio, predicción y corrección explícitas. Cálculo de 0.02 ms (máx. 1.87 ms, 3.7 % del periodo). La réplica con los datos guardados da el mismo resultado. |
-| 10 | Carga estimada | 1:15 | Dos frenos a distinto nivel: *d* = −0.165 (suave) y −0.233 (fuerte). Sin freno ≈ 0. **Es el resultado principal.** |
-| 11 | Comparación | 1:15 | Cruda, media móvil, Ackermann y Kalman. **Decir sin rodeos que el Kalman no mejora la velocidad cruda** (2.17 contra 1.93) y por qué: 75 pulsos por periodo y K∞ alta; además la referencia usa los mismos conteos. |
-| 12 | Consistencia | 1:00 | NIS 0.64, fuera del rango [0.92, 1.08]: el filtro es algo desconfiado (Q grande). La sorpresa no es del todo blanca (r(1) = −0.29). Bajando Q diez veces el NIS pasa a 1.41. |
-| 13 | E1, E2, E4, E7 | 0:45 | Prueba de 80 s con PI sobre la estimación y fallas aplicadas. E1: 0 falsas alarmas en 29 s, encoder en 0.05 s, freno en 0.10–0.15 s. |
-| 14 | E2 | 0:45 | Encoder congelado: error 62.8 → 14.3 rad/s con reconfiguración. Actuador al 60 %: recuperación 8.0 → 1.2 s compensando con *d̂*. |
+| 3 | El montaje | 1:00 | MATLAB → myDAQ → EPC. PWM por software de 50 ms en DIO1; el encoder entra al contador. Periodo logrado 0.0500 ± 0.0004 s. **Decir la desviación frente a la guía:** salida digital en vez de `ao0` y 50 ms en vez de 20 ms. |
+| 4 | El modelo del motor | 1:15 | La curva estática no es una recta, por eso el modelo vale solo entre 25 % y 50 %. Secuencia al azar para identificar y otro registro distinto para validar. Modelo de primer orden, τ = 0.185 s. |
+| 5 | ¿Sirve el modelo? | 1:15 | 83.8 % con datos nuevos. Los residuos no son blancos pero no dependen de la entrada. El segundo orden no mejora, por eso se queda el primero. |
+| 6 | Agregar la carga al modelo | 1:30 | La carga es un cambio escondido en el voltaje (*d* negativo = freno), caminata aleatoria. Se mide el ángulo y no la velocidad para tener ruido blanco. Observable porque la ganancia estática no es cero: det = Ts²·a·(b0+b1). |
+| 7 | Cuánto ruido hay y cuánto se equivoca el modelo | 1:30 | R medida a velocidad constante con segundas diferencias: 0.00606, 2.4 veces la cuantización, el resto es el *jitter* de lectura. Q con criterio: qx del residuo de la identificación y qd por el salto máximo de la carga. |
+| 8 | Cuánto corrige el filtro (K∞) | 1:00 | K∞ = [0.909, 9.095, 0.0815]. Coincide con la del filtro en línea. Polos rápidos: el filtro confía mucho en la medición, por eso casi la copia. |
+| 9 | Funcionando en tiempo real | 0:45 | Lazo propio, predicción y corrección explícitas. Cálculo de 0.02 ms (máx. 1.87 ms, 3.7 % del periodo). La réplica con los datos guardados da el mismo resultado. |
+| 10 | La prueba de 60 s: la carga se ve | 1:15 | Dos frenos a distinto nivel: *d* = −0.165 (suave) y −0.233 (fuerte). Sin freno ≈ 0. **Es el resultado principal.** |
+| 11 | ¿Y la velocidad? Comparación con otros métodos | 1:15 | Cruda, media móvil, Ackermann y Kalman. **Decir sin rodeos que el Kalman no mejora la velocidad cruda** (2.17 contra 1.93) y por qué: 75 pulsos por periodo y K∞ alta; además la referencia usa los mismos conteos. |
+| 12 | ¿El filtro está bien ajustado? | 1:00 | NIS 0.64, fuera del rango [0.92, 1.08]: el filtro es algo desconfiado (Q grande). La sorpresa no es del todo blanca (r(1) = −0.29). Bajando Q diez veces el NIS pasa a 1.41. |
+| 13 | Puntos adicionales | 0:45 | Prueba de 80 s con PI sobre la estimación y fallas aplicadas. E1: 0 falsas alarmas en 29 s, encoder en 0.05 s, freno en 0.10–0.15 s. |
+| 14 | Control que se adapta a la falla (E2) | 0:45 | Encoder congelado: error 62.8 → 14.3 rad/s con reconfiguración. Actuador al 60 %: recuperación 8.0 → 1.2 s compensando con *d̂*. |
 | 15 | Conclusiones | 0:45 | Tres ideas: la carga se ve; la velocidad no mejora y se sabe por qué; las extensiones funcionaron en el equipo. Limitaciones: zona 25–50 %, NIS fuera del rango, pruebas con falla una sola vez, ventana en vivo perturba el lazo. |
 
 Respaldos (solo si preguntan): lámina de efecto de Q/R y lámina de E4/E7.
