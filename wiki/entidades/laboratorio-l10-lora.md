@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [lora, lorawan, esp32, laboratorio, l10, hardware]
 fecha_creacion: 2026-11-04
-fecha_actualizacion: 2026-11-11
+fecha_actualizacion: 2026-11-18
 fuentes: 5
 estado: activo
 ---
@@ -81,6 +81,28 @@ Todo en el banco simulado (la pasarela virtual HT-M7603 de 8 canales); los núme
 | **AppKey equivocada** (clave aleatoria distinta) | JoinRequest reenviada, sin JoinAccept | Recibe y responde **`Invalid MIC`** | Igual | Subir de nuevo el programa correcto: unido a los ~15 s |
 
 Lecciones: (1) el mensaje del nodo «Join rechazado» es genérico de la biblioteca: sale tanto si el servidor rechaza como si nadie contesta, así que **hay que mirar la pasarela y el servidor para saber dónde se cortó el camino**; (2) la pasarela sola ya distingue «no oye» (FSB mal) de «oye pero no hay respuesta» (servidor); (3) el MIC inválido es la forma de ChirpStack de decir «la clave no coincide», sin revelar cuál es la buena. Con el plan de frecuencias del nodo sin fijar (sin `setFrequencyPlan(TTN_US)`) solo ≈1 de cada 8 JoinRequest caería en los canales 8–15 (afirmación de la guía, sin medir aquí). Tras restaurar, «Comprobar mi solución» volvió a dar 7/7.
+
+### Banco virtual, Parte IV: barrido de SF y posición, y SF12 en modo radio (2026-11-18)
+Datos del banco (RSSI/SNR/canales simulados). Archivos en `Laboratorio_L10_LoRa/resultados_banco/` (`barrido_sf_posicion.csv`, `barrido_crudo.json`, `sf12_modo_radio.csv`, `barrido.py`, `analizar_barrido.py`) y programas en `programas_banco/` (`esp32plc_l10_barrido.ino`, `esp32plc_l10_sf12_tx.ino`, `esp32plc_l10_sf12_rx.ino`).
+
+**Barrido (20 envíos por celda, DR fijado con `setDR`, ADR apagado, intervalos 6 s en SF7 y 21 s en SF9, por encima de los mínimos del 1 %):**
+
+| SF | Pos. | Recibidos | PDR | RSSI medio (rango) | SNR medio |
+|---|---|---|---|---|---|
+| 7 | P1 | 20 | 100 % | −21,9 (−26 a −17) | 9,6 |
+| 7 | P2 | 20 | 100 % | −85,0 (−91 a −81) | 9,6 |
+| 7 | P3 | 12 | 60 % | −115,8 (−116 a −115) | −5,0 |
+| 9 | P1 | 20 | 100 % | −23,3 (−28 a −18) | 9,5 |
+| 9 | P2 | 20 | 100 % | −85,4 (−90 a −78) | 9,5 |
+| 9 | P3 | 19 | 95 % | −116,2 (−117 a −115) | −7,2 |
+
+Lecturas: (1) el SNR informado satura cerca de 9,5 dB (lo limita el código del banco), así que P1 y P2 solo se distinguen por el RSSI (−63 dB); (2) en P3 el RSSI se aplana en el piso de ruido (−117 dBm) y no discrimina, lo que discrimina es el SNR; (3) el SNR medio de SF7 en P3 está sesgado al alza (las tramas bajo −7,5 dB no llegan); (4) con los parámetros del banco (pérdidas 45,7 / 107,7 / 147,2 dB, 18,5 dBm, 2 dBi, ruido −117 dBm, sombra σ = 3 dB, umbrales −7,5 y −12,5 dB) el presupuesto da señal −23,2 / −85,2 / −124,7 dBm y márgenes −0,2 dB (SF7) y +4,8 dB (SF9), es decir PDR ≈ 47 % y ≈ 95 % frente a 60 % y 95 % medidos: valida el método **dentro del banco**, no la propagación real. El banco usa la misma tabla de SNR mínimo que escribí de memoria (SF7 −7,5, SF9 −12,5, SF12 −20 dB), pero eso no sustituye a la hoja de datos.
+
+**Error de método corregido:** asignar los recibidos a cada celda por la hora daba «21 de 20» porque el nodo sigue enviando durante el cambio de posición; se asignan por FCnt (el envío n lleva FCnt n−1).
+
+**SF12 en modo radio** (US915 no admite SF11–SF12 en la subida): `mac pause` + `radio tx` con 8 B (`SF12` + contador de 4 cifras). Emisor en el tablero 1, receptor (`radio rx 0` con `radio set wdt 0`) en el ESP32 del tablero 2 con antena. 21 enviados, 21 recibidos (100 %, contador completo), SNR 9–10 dB; cronómetro del emisor 1018–1055 ms (media 1027,3) frente a 991,2 ms calculados (la diferencia, ≈ 36 ms, incluye el puerto serie). La pasarela no demoduló ninguna (contadores 138/129 sin cambio). Trampa de programación: `readStringUntil` se rinde a 1 s, así que el receptor imprimía líneas vacías y el emisor no veía `radio_tx_ok`; hay que esperar con `while (!available())`. Los ejemplos `esp32plc_lora_sf12` y `esp32plc_lora_rx` de la guía **no vienen en el clon del banco**: se escribieron desde cero siguiendo el Listado L10.5.
+
+**Otras notas del día:** el motor de Docker estaba apagado (varios días sin usar el banco): hubo que abrir Docker Desktop y ejecutar `docker compose -f tablero/docker-compose.yml --profile pasarela up -d`; Node-RED no vuelve solo (se enciende con `POST /api/openplc?que=nodered&accion=start`) y los potenciómetros se reponen a 0 al reiniciar el Controllino. Al terminar se restauró el montaje de la Parte III (cables, A0 = 350 y A1 = 550, programa del nodo) y el autocorrector volvió a **7/7**. El PC solo tiene dos puertos USB: para el receptor del tablero 2 hubo que quitar el USB del Controllino 1 (`limpiar` + nuevos cables) y luego volver a cablear.
 
 ## Pendiente
 Hacer las medidas de la Parte 0 (100–600 m, SF 7/9/12, con y sin obstáculo), el mapa de cobertura y el presupuesto de enlace; confirmar el modelo de las placas y quién las configuró; firmware P2P para la Parte 0 (la biblioteca de Heltec o RadioLib lo permiten, sin comprobar); decidir si la Parte 0 se hace con estos nodos; el informe. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).

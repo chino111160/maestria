@@ -1624,3 +1624,7 @@ A pedido del usuario (principiante en identificación de sistemas) se generó `P
 
 Reescrito el informe IEEE como `Informe_L10_LoRa_IEEE.tex` (5 págs.) en lugar del borrador L9-L10: ecuaciones, trama y OTAA, tiempos en el aire SF7–SF12, banco virtual (trama de 9 B, Node-RED, 7/7), unión y tres fallos por capas, y separación explícita de datos reales y simulados. Valores de memoria marcados `[verificar]`; campo, Parte IV y retos siguen `[PENDIENTE]`. Ficha: [[entidades/laboratorio-l10-lora]].
 
+## [2026-11-18] ingest | Laboratorio L10: banco virtual, Parte IV (barrido de SF/posición y SF12 en radio)
+
+Barrido automatizado de SF7 y SF9 en P1, P2 y P3 (20 envíos por celda, FCnt para asignar recibidos): PDR 100 % salvo P3 (SF7 60 %, SF9 95 %), coherente con el presupuesto de enlace con los parámetros del propio banco. SF12 en modo radio entre tablero 1 y 2: 21/21 recibidos, 991,2 ms calculados frente a ≈1027 ms cronometrados, invisible para la pasarela. Informe L10 ampliado a 6 páginas. Docker estaba apagado y se relevantó el banco; montaje de la Parte III restaurado (7/7). Ficha: [[entidades/laboratorio-l10-lora]]. Pendiente: retos 1 y 2, medidas de campo, PDFs nuevos y valores `[verificar]`.
+

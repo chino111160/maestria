@@ -31,7 +31,7 @@ efrain.alvarado@ucuenca.edu.ec}}
 \maketitle
 
 \begin{abstract}
-Se documenta el laboratorio L10 en sus dos frentes. El primero es un enlace LoRa punto a punto (P2P) entre dos nodos reales con ESP32-S3 y SX1262, con firmware propio que mide RSSI, SNR y PDR; a menos de 1~m se recibieron 29 paquetes consecutivos sin pérdidas (RSSI medio $-41{,}6$~dBm, SNR medio 12,7~dB, SF7, 125~kHz). El segundo es una red LoRaWAN de extremo a extremo sobre un banco virtual de laboratorio: un nodo de clase A (US915, sub-banda 2, OTAA) lee por Modbus RTU un controlador, empaqueta temperatura, nivel, alarmas y marca de tiempo en una trama de 9~B, y la lleva por una pasarela de 8 canales a un servidor de red ChirpStack y de allí, con Node-RED, a un tablero MQTT. Se describen y comprueban el tiempo en el aire, la unión OTAA, la trama y su decodificador, y se diagnostican tres fallos provocados (plan de frecuencias, región y clave erróneos) por la capa en que aparecen. La verificación automática del banco da 7 de 7. \textbf{Las tramas, canales, RSSI y SNR del banco son simulados}; las medidas de campo (100--600~m), el barrido de SF/DR de la Parte~IV y los retos siguen pendientes.
+Se documenta el laboratorio L10 en sus dos frentes. El primero es un enlace LoRa punto a punto (P2P) entre dos nodos reales con ESP32-S3 y SX1262, con firmware propio que mide RSSI, SNR y PDR; a menos de 1~m se recibieron 29 paquetes consecutivos sin pérdidas (RSSI medio $-41{,}6$~dBm, SNR medio 12,7~dB, SF7, 125~kHz). El segundo es una red LoRaWAN de extremo a extremo sobre un banco virtual de laboratorio: un nodo de clase A (US915, sub-banda 2, OTAA) lee por Modbus RTU un controlador, empaqueta temperatura, nivel, alarmas y marca de tiempo en una trama de 9~B, y la lleva por una pasarela de 8 canales a un servidor de red ChirpStack y de allí, con Node-RED, a un tablero MQTT. Se describen y comprueban el tiempo en el aire, la unión OTAA, la trama y su decodificador, y se diagnostican tres fallos provocados (plan de frecuencias, región y clave erróneos) por la capa en que aparecen. La verificación automática del banco da 7 de 7. Se añade un barrido de SF7 y SF9 en tres posiciones (20 tramas por celda) y una prueba de SF12 en modo radio. \textbf{Las tramas, canales, RSSI y SNR del banco son simulados}; las medidas de campo (100--600~m) y los retos siguen pendientes.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -45,7 +45,8 @@ El laboratorio L10 tiene dos partes complementarias. La \textbf{Parte~0} mide el
 \begin{itemize}
 \item un conjunto reproducible de herramientas para el estudio del enlace P2P (firmware, registrador, analizador);
 \item la implementación completa de la cadena Modbus~$\rightarrow$~LoRaWAN~$\rightarrow$~MQTT con una trama de aplicación de 9~B y su decodificador;
-\item la observación de la unión OTAA capa por capa y el diagnóstico de tres fallos provocados.
+\item la observación de la unión OTAA capa por capa y el diagnóstico de tres fallos provocados;
+\item un barrido de SF y de posición cuyo PDR se contrasta con el presupuesto de enlace, y una prueba de SF12 en modo radio.
 \end{itemize}
 La sección~\ref{sec:fund} resume los fundamentos usados, la \ref{sec:montaje} describe el montaje, la \ref{sec:res} los resultados y la \ref{sec:disc} sus límites.
 
@@ -140,6 +141,9 @@ El \textbf{ESP32 PLC} es maestro Modbus (FC3, registros 0 a 9) y nodo OTAA: fija
 
 El decodificador del servidor (JavaScript) comprueba longitud de 9~B y versión 1, y devuelve \code{temperatura} y \code{nivel} (décimas entre 10), \code{alarma\_temp}, \code{alarma\_nivel} y \code{ts\_nodo} (la marca se fuerza a entero sin signo). Un flujo de Node-RED toma el evento de subida del broker (tema \path{application/+/device/+/event/up}), lo decodifica y publica en los temas \path{planta/lorawan/temperatura}, \path{planta/lorawan/nivel}, \path{planta/lorawan/alarma} y \path{planta/lorawan/calidad}; este último lleva RSSI, SNR y la marca del nodo. La verificación automática del banco comprueba siete criterios: antena y módulo sano, ChirpStack activo, pasarela con respuesta del servidor, unión OTAA solo en la sub-banda 2, trama de 9~B igual a A0 y A1, decodificación correcta y publicación del tema \code{planta/lorawan/temperatura}.
 
+\subsection{Barrido de SF y SF12 en modo radio}
+Para la Parte~IV el nodo se une en DR0, fija el DR con \code{setDR} (el ADR está apagado) y repite la misma trama de 9~B con espaciado fijo: DR3~(SF7) cada 6~s y DR1~(SF9) cada 21~s, por encima de los periodos mínimos al 1~\% del Cuadro~\ref{tab:toa}. La posición (P1, P2, P3) se cambia desde el portal tras 20 envíos. Un script captura los eventos de subida de ChirpStack y el registro del nodo, y asigna los recibidos a cada celda por el contador FCnt (el envío $n$ lleva FCnt $n-1$), no por la hora, que mezclaba envíos de celdas contiguas. Para SF12, que US915 no admite en la subida, se usa el modo radio directo del módulo (\code{mac pause}, \code{radio tx}) con 8~B (``SF12'' y un contador de 4 cifras): el emisor es el nodo del tablero~1 y el receptor el ESP32 del tablero~2 con antena (\code{radio rx 0} con \code{radio set wdt 0}).
+
 \section{Resultados}\label{sec:res}
 \subsection{Procedencia de los datos}
 Como parte de los resultados proviene de un banco simulado y parte de radios reales, el Cuadro~\ref{tab:origen} indica el origen de cada uno.
@@ -156,7 +160,8 @@ Enlace P2P a $<1$~m & \textbf{Real} (dos nodos) \\
 Tiempos en el aire & Calculado \\
 Unión, tramas, MIC, FCnt, fallos, trama de 9~B & Banco (MAC real) \\
 RSSI, SNR, canal, sombra & \textbf{Simulado} \\
-Campo, Parte~IV, retos & Pendiente \\
+Barrido SF/posición, SF12 en radio & Banco (RSSI/SNR simulados) \\
+Campo, retos & Pendiente \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -183,7 +188,7 @@ SF & $T_s$ (ms) & $R_b$ (bit/s) & 8~B (ms) & 22~B (ms) & Periodo 22~B (s) \\
 \end{tabular}
 \end{table}
 
-Con el envío cada 10~min en DR0, el ciclo de trabajo es $370{,}7/600\,000=0{,}062$~\%, muy por debajo del 1~\%; con SF12 sería 0,25~\%. El 1~\% es el criterio de la práctica; la normativa de US915 limita por tiempo de permanencia por canal y no por ciclo de trabajo \verif.
+Con el envío cada 10~min en DR0, el ciclo de trabajo es $370{,}7/600\,000=0{,}062$~\%, muy por debajo del 1~\%; con SF12 sería 0,25~\%. El 1~\% es el criterio de la práctica; según el material del curso, en US915 manda el tiempo de permanencia de 400~ms por canal y no el ciclo de trabajo \verif. Con ello SF11 y SF12 (741,4 y 1\,482,8~ms con 22~B; 991,2~ms con 8~B en SF12) quedan fuera de la subida, y el DR0 (SF10, 370,7~ms) es el más lento permitido.
 
 \subsection{Enlace P2P a corta distancia}
 Con los nodos a menos de 1~m (sin medir con precisión), SF7, 125~kHz, 915~MHz y 10~dBm se registraron 60~s: 29 paquetes consecutivos (432 a 460), sin pérdidas ni errores de CRC (Cuadro~\ref{tab:cerca}, Fig.~\ref{fig:cerca}). Es una verificación de funcionamiento, no de cobertura, y no entra en el ajuste del modelo.
@@ -279,7 +284,35 @@ AppKey distinta de la registrada & Reenvía el JoinRequest; sin JoinAccept & Lo 
 
 La pasarela distingue por sí sola el fallo de radio (no se oye) de los del servidor (se oye pero no hay respuesta); ChirpStack distingue la causa de estos últimos. Los tiempos de recuperación son del ciclo de reintento del nodo (30~s más la unión) y no se midieron con precisión. Tras restaurar cada fallo el banco volvió a 7 de 7.
 
-\subsection{Medidas de campo, Parte~IV y retos}
+\subsection{Barrido de SF y de posición}
+El Cuadro~\ref{tab:barrido} resume las seis celdas (20 envíos cada una). Entre P1 y P2 el RSSI baja unos 63~dB y el SNR informado no cambia (9,5 a 9,6~dB): el receptor del banco satura el SNR cerca de 9,5~dB, de modo que solo el RSSI distingue esas dos posiciones. En P3 el RSSI queda plano alrededor de $-116$~dBm (rango de 2~dB) y aparecen las pérdidas: SF7 entrega 12 de 20 y SF9 19 de 20. Los tiempos en el aire de la pasarela coincidieron con el cálculo en SF9 (205,8~ms); los de SF7 ya habían salido de su lista al terminar.
+
+\begin{table}[t]
+\centering
+\caption{Barrido de SF y posición (20 envíos por celda; RSSI y SNR simulados).}
+\label{tab:barrido}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+SF & Pos. & Recib. & PDR (\%) & RSSI (dBm) & SNR (dB) \\
+\midrule
+7 & P1 & 20 & 100 & $-21{,}9$ ($-26$ a $-17$) & 9,6 \\
+7 & P2 & 20 & 100 & $-85{,}0$ ($-91$ a $-81$) & 9,6 \\
+7 & P3 & 12 & 60 & $-115{,}8$ ($-116$ a $-115$) & $-5{,}0$ \\
+9 & P1 & 20 & 100 & $-23{,}3$ ($-28$ a $-18$) & 9,5 \\
+9 & P2 & 20 & 100 & $-85{,}4$ ($-90$ a $-78$) & 9,5 \\
+9 & P3 & 19 & 95 & $-116{,}2$ ($-117$ a $-115$) & $-7{,}2$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Contraste con el presupuesto de enlace.} La configuración del banco fija las pérdidas por posición en 45,7~dB (P1), 107,7~dB (P2) y 147,2~dB (P3), la potencia máxima del nodo en 18,5~dBm, antenas de 2~dBi, ruido térmico con figura de ruido de 6~dB ($-117{,}0$~dBm a 125~kHz), sombra aleatoria con $\sigma=3$~dB y umbrales de SNR de $-7{,}5$ (SF7) y $-12{,}5$~dB (SF9). Con esos datos la señal esperada es $18{,}5+4-PL$: $-23{,}2$, $-85{,}2$ y $-124{,}7$~dBm, que concuerdan con los RSSI medidos en P1 y P2. En P3 la señal queda por debajo del ruido y el RSSI (suma de señal y ruido) se aplana en el piso de ruido, de ahí que no discrimine. El margen frente a la sensibilidad ($-124{,}5$~dBm en SF7 y $-129{,}5$~dBm en SF9) es de $-0{,}2$ y $+4{,}8$~dB: con una sombra de 3~dB resultan PDR cercanos al 47~\% y al 95~\%, frente a los 60~\% y 95~\% medidos (con 20 envíos la incertidumbre al 95~\% es de unos $\pm 22$ puntos). Además, el SNR medio de las tramas recibidas en SF7 ($-5{,}0$~dB) está sesgado al alza porque las de SNR menor a $-7{,}5$~dB no llegan; el de SF9 ($-7{,}2$~dB) es casi imparcial. Esto valida la lógica del método (margen y ruido) \emph{dentro del banco}; no es una medida de propagación real, porque el modelo de pérdidas es el del propio banco.
+
+\subsection{SF12 en modo radio}
+El emisor envió 21 tramas de 8~B en SF12 y el receptor del tablero~2 recibió las 21 (PDR del 100~\%, contador completo de 0 a 20), con un SNR de 9 a 10~dB (media 9,4~dB); los nodos están a unos 3~m. El cronómetro del emisor, de la orden \code{radio tx} a \code{radio\_tx\_ok}, dio de 1\,018 a 1\,055~ms (media 1\,027,3~ms, desviación 10,7~ms) frente a 991,2~ms calculados; la diferencia de unos 36~ms incluye el intercambio por el puerto serie. La pasarela no demoduló ninguna de estas tramas (sus contadores de recepción no cambiaron: 138 y 129), como corresponde a un plan que escucha de SF7 a SF10, y la de 991~ms supera los 400~ms de permanencia.
+
+\subsection{Medidas de campo y retos}
 \IfFileExists{tabla_medidas.tex}{%
 \begin{table}[t]
 \centering
@@ -302,8 +335,6 @@ La pasarela distingue por sí sola el fallo de radio (no se oye) de los del serv
 \end{figure*}}{}}{%
 \pend{medidas de campo de la Parte~0 (puntos de 100 a 600~m, con y sin nave, SF 7, 9 y 12) y su análisis: tabla, gráfica RSSI/SNR frente a distancia, mapa de cobertura, exponente $n$, margen $M$ por punto y SF, alcance estimado y pérdida por la nave. Al tenerlas: ejecutar el analizador, copiar \code{tabla\_medidas.tex} y las figuras a esta carpeta y recompilar.}}
 
-\pend{Parte~IV: barrido de SF/DR y de posición (P1, P2, P3) con el ESP32 del tablero~2 como receptor, y SF12 en modo radio; verificación del ciclo de trabajo con el tiempo en el aire que da la pasarela.}
-
 \pend{retos 1 y 2 de la guía, y fragmentación del mensaje de unos 2\,000 caracteres del taller P2P.}
 
 \section{Discusión y límites}\label{sec:disc}
@@ -321,7 +352,7 @@ La pasarela distingue por sí sola el fallo de radio (no se oye) de los del serv
 \end{itemize}
 
 \section{Conclusiones}
-Se completaron la Parte~0 en su verificación a corta distancia y las Partes~I, II, III y V del L10 sobre un banco virtual: el nodo se une por OTAA en la sub-banda 2, envía una trama de 9~B con temperatura, nivel y alarmas, el servidor la decodifica y Node-RED la publica en el tablero, con 7 de 7 en la verificación automática. Los tiempos en el aire calculados coinciden con los de la pasarela del banco, y los tres fallos provocados se distinguen por la capa en que aparecen, aunque el nodo los muestre igual. Faltan las medidas de campo, el barrido de la Parte~IV, los retos y el contraste de los valores marcados con la normativa; sin ellos no se pueden dar conclusiones de cobertura.
+Se completaron la Parte~0 en su verificación a corta distancia y las Partes~I a V del L10 sobre un banco virtual: el nodo se une por OTAA en la sub-banda 2, envía una trama de 9~B con temperatura, nivel y alarmas, el servidor la decodifica y Node-RED la publica en el tablero, con 7 de 7 en la verificación automática. Los tiempos en el aire calculados coinciden con los de la pasarela del banco, y los tres fallos provocados se distinguen por la capa en que aparecen, aunque el nodo los muestre igual. El barrido de SF y posición concuerda con el presupuesto de enlace dentro del banco (PDR 60 y 95~\% en P3 con SF7 y SF9) y el SF12 en modo radio llega al 100~\% con un tiempo en el aire que no cabe en el límite de 400~ms. Faltan las medidas de campo, los retos y el contraste de los valores marcados con la normativa; sin ellos no se pueden dar conclusiones de cobertura.
 
 \begin{thebibliography}{9}
 \bibitem{ts001} LoRa Alliance, ``LoRaWAN L2 1.0.4 Specification (TS001-1.0.4).''
