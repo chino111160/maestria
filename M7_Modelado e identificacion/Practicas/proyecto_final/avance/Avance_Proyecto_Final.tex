@@ -1,0 +1,148 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\decimalpoint
+
+\title{Avance del Proyecto Final: Estimar la Velocidad y la Carga de un Motor con un Filtro de Kalman}
+
+\author{
+\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Email: efrain.alvarado@ucuenca.edu.ec}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+En una banda transportadora, si algo se atasca o se desgasta, el motor tiene que hacer más fuerza, pero no hay un sensor que mida esa fuerza (la carga). Lo único que se mide son los pulsos de un encoder. Este avance muestra lo que ya funciona con el entrenador EPC y la tarjeta myDAQ: (1) un modelo sencillo del motor, comprobado con datos que no se usaron para construirlo (acierta 83.8~\%), (2) ese modelo ampliado para que también incluya la carga, y (3) un filtro de Kalman que ya corre en tiempo real y se revisó después con los datos guardados. El filtro detecta bien la carga: se ven claramente los dos frenos que apliqué con la mano. En cambio, no limpia mejor la velocidad que contar pulsos directamente, y el informe explica por qué.
+\end{abstract}
+
+\begin{IEEEkeywords}
+filtro de Kalman, motor DC, estimación de carga, identificación.
+\end{IEEEkeywords}
+
+\section{El problema y el montaje}
+Cuando la carga de un motor aumenta (por un freno, un atascamiento o desgaste), el motor gira más lento con la misma tensión. Si se estima esa carga, se puede avisar antes de que ocurra una falla. El problema es que la carga no se mide: hay que \emph{estimarla}.
+
+El montaje usa el entrenador EPC y la myDAQ, solo con sus terminales digitales. La myDAQ enciende y apaga el motor muy rápido: en cada periodo de 50~ms, el motor está encendido una fracción del tiempo (el \emph{ciclo de trabajo}, entre 0 y 1) y apagado el resto. Así se controla la velocidad. El encoder da 36 pulsos por vuelta y un contador de la myDAQ los cuenta; al final de cada periodo se lee cuántos pulsos hubo.
+
+Se comprobó que el periodo real fue de $0.0500$~s, con una variación de solo $0.3$~ms (el máximo fue $55$~ms).
+
+\section{El modelo del motor}
+Primero se midió la \emph{curva estática}: se dejó el motor a distintos ciclos de trabajo y se anotó su velocidad (Fig.~\ref{fig-estatica}). La curva no es una recta: sube rápido y luego se aplana. Por eso el modelo se hizo para una zona pequeña, entre 25~\% y 50~\% de ciclo de trabajo, donde la curva es casi recta.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_curva_estatica.png}
+\caption{Velocidad del motor (en pulsos por segundo) para cada ciclo de trabajo, sin freno.}
+\label{fig-estatica}
+\end{figure}
+
+El modelo dice que la velocidad de ahora depende de la velocidad anterior y del ciclo de trabajo aplicado:
+\begin{equation}
+y(k)=a\,y(k-1)+b_0\,u(k)+b_1\,u(k-1)+c.
+\end{equation}
+Aquí $y$ es la velocidad y $u$ el ciclo de trabajo. Los números se hallaron con el método de mínimos cuadrados, usando una secuencia de encendidos y apagados al azar (para que el motor ``muestre'' cómo reacciona): $a=0.7635$, $b_0=69.2$ y $b_1=36.9$. El motor tarda unos $0.185$~s en alcanzar su velocidad nueva.
+
+Para saber si el modelo sirve, se probó con \emph{otra} secuencia al azar distinta, que no se usó para construirlo. Con los datos de construcción acierta en 80.2~\% y con los datos nuevos acierta en \textbf{83.8~\%} (Fig.~\ref{fig-valid}). Eso indica que el modelo no está memorizando, sino que funciona con datos nuevos.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_modelo_validacion.png}
+\caption{Velocidad medida (azul) y velocidad que calcula el modelo (naranja). Arriba, datos de construcción; abajo, datos nuevos de comprobación.}
+\label{fig-valid}
+\end{figure}
+
+\section{Agregar la carga al modelo}
+La idea es tratar la carga como si fuera un cambio escondido en la tensión: si el motor se frena, es como si le estuvieran dando menos tensión. A ese cambio escondido se le llama $d$. Si $d$ es negativo, hay un freno; si es cero, no hay carga extra. Como no se sabe cómo cambia $d$, se supone que se mueve poco a poco, con pequeños saltos al azar.
+
+En vez de medir la velocidad, el filtro usa el \emph{ángulo acumulado} del eje (cuántos pulsos van en total). La razón es práctica: la velocidad se calcula restando conteos y eso hace el ruido más complicado, mientras que el ruido del ángulo es simple y es el que el filtro de Kalman espera.
+
+Así el filtro maneja tres cosas a la vez: el ángulo, la velocidad y la carga $d$. Se comprobó que el modelo es \emph{observable}: aunque solo se mide el ángulo, se puede deducir de él la velocidad y la carga. Esto se cumple porque la tensión sí cambia la velocidad del motor.
+
+\section{Cuánto ruido hay: R y Q}
+El filtro necesita dos datos de confianza:
+\begin{itemize}
+\item \textbf{$R$, ruido de la medición.} Se midió con el motor a velocidad constante durante 14~s: $R=0.0045$~rad$^2$. Es poco más que el ruido mínimo que causa contar pulsos enteros ($0.0025$), y el resto se debe a pequeñas variaciones en el instante exacto de lectura.
+\item \textbf{$Q$, qué tanto se equivoca el modelo.} Se calculó con el error que dejó el modelo al construirse, y con la regla de que la carga $d$ puede cambiar hasta 0.4 en cuatro periodos. Los valores finales se afinaron para que el filtro fuera consistente (ver Sec.~\ref{sec-resultados}).
+\end{itemize}
+
+\section{El filtro de Kalman}
+El filtro se escribió paso a paso, a mano, sin usar funciones listas. En cada periodo hace dos cosas: \emph{predice} cómo debería estar el motor según el modelo, y luego \emph{corrige} esa predicción con lo que realmente midió el encoder. Calcularlo toma muy poco: $0.01$~ms en promedio y 1.54~ms como máximo, de los 50~ms disponibles.
+
+La prueba dura 60~s: se cambia el ciclo de trabajo varias veces y se aplica el freno de fricción con la mano en dos momentos (de 12 a 16~s y de 44 a 49~s). El filtro corre en tiempo real durante la prueba y los datos se guardan. Después se vuelve a pasar el filtro por esos datos, fuera de línea, y da exactamente el mismo resultado, que es lo esperado.
+
+\section{Resultados}\label{sec-resultados}
+\textbf{La carga se ve.} La Fig.~\ref{fig-carga} muestra la carga estimada $\hat d$. Sin freno está cerca de cero ($0.006$). Con el primer freno baja hasta $-0.46$ y con el segundo hasta $-0.44$, y vuelve a cero al soltar. Es decir, el filtro detecta los dos frenos.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_carga.png}
+\caption{Arriba, el ciclo de trabajo aplicado. Abajo, la carga estimada; las franjas rojas son los dos frenos.}
+\label{fig-carga}
+\end{figure}
+
+\textbf{La velocidad no mejora.} La Fig.~\ref{fig-est} compara la velocidad cruda (contar pulsos) con el filtro de Kalman y otros dos métodos, frente a una referencia calculada después de la prueba. La Tabla~\ref{tab-rmse} resume qué tan lejos queda cada uno de la referencia (un número menor es mejor).
+
+\begin{table}[t]
+\centering
+\caption{Error frente a la referencia (rad/s)}
+\label{tab-rmse}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\hline
+Método & Total & Sin freno & Con freno\\
+\hline
+Velocidad cruda & 2.43 & 1.93 & 3.53\\
+Media móvil & 2.43 & 1.93 & 3.53\\
+Observador de Ackermann & 4.40 & 1.52 & 8.36\\
+Filtro de Kalman & 2.55 & 1.92 & 3.84\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_estimadores.png}
+\caption{Velocidad estimada con cada método. Las curvas casi se superponen.}
+\label{fig-est}
+\end{figure}
+
+El filtro de Kalman queda casi igual que la velocidad cruda (2.55 contra 2.43). Hay dos razones. Primero, en cada periodo llegan unos 75 pulsos, y con tantos pulsos la velocidad cruda ya es bastante buena. Segundo, la referencia se calculó con los mismos pulsos, así que favorece a la velocidad cruda. La media móvil terminó siendo igual a la cruda (usa una sola muestra). El observador de Ackermann falla más durante los frenos porque no sabe que existe la carga. Por eso, en este montaje, el valor del filtro de Kalman está en \emph{estimar la carga}, no en limpiar la velocidad.
+
+\textbf{¿El filtro es consistente?} Una buena forma de saberlo es mirar la ``sorpresa'' (innovación): lo que el filtro predijo menos lo que midió. Si el filtro está bien ajustado, la sorpresa tiene un tamaño promedio conocido (el NIS debería ser cerca de 1) y no debe tener patrones. Aquí el NIS es $0.73$, un poco bajo (el rango aceptable es de $0.92$ a $1.08$): el filtro desconfía un poco más de lo necesario. La sorpresa tiene poca repetición entre un periodo y el siguiente (Fig.~\ref{fig-cons}), lo cual es bueno, aunque 3 de 25 valores salen un poco fuera de los límites. Al probar otros valores de $Q$ se llega a un NIS de 1.10 casi sin cambiar el error (2.52), así que el ajuste todavía se puede mejorar.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig_consistencia.png}
+\caption{Arriba, el NIS en cada instante (línea roja: valor límite 3.84). Abajo, la repetición de la sorpresa entre periodos; si está entre las líneas rojas, no hay patrón.}
+\label{fig-cons}
+\end{figure}
+
+\section{Limitaciones y lo que falta}
+\begin{itemize}
+\item Los dos frenos salieron casi iguales: el motor bajó a 36~\% y 39~\% de su velocidad esperada, no a los 80~\% y 55~\% que se buscaban. El freno manual es casi de todo o nada. Para la entrega final se repetirá la prueba con un freno claramente más suave que el otro.
+\item El modelo solo vale entre 25~\% y 50~\% de ciclo de trabajo, y con el freno la velocidad se sale de esa zona.
+\item El NIS queda un poco por debajo del rango deseado.
+\item Falta el informe final, las diapositivas, el archivo ZIP con instrucciones y comparar con más métodos. No se declara ninguna extensión para puntos adicionales por ahora.
+\end{itemize}
+
+\section*{Palabras clave en sencillo}
+\footnotesize
+\begin{tabular}{@{}p{0.25\columnwidth}p{0.64\columnwidth}@{}}
+\hline
+\textbf{Ciclo de trabajo} & Fracción del periodo en que el motor está encendido.\\
+\textbf{Encoder} & Sensor que da pulsos al girar el eje; contarlos da la velocidad.\\
+\textbf{Mínimos cuadrados} & Método que busca los números del modelo que dejen el menor error.\\
+\textbf{Observable} & Se pueden deducir los estados escondidos a partir de lo medido.\\
+\textbf{Kalman} & Mezcla lo que predice el modelo con lo que mide el sensor, dando más peso al más confiable.\\
+\textbf{RMSE} & Error típico frente a la referencia.\\
+\textbf{NIS} & Mide si el filtro tiene el nivel de confianza correcto (ideal: cerca de 1).\\
+\hline
+\end{tabular}
+
+\end{document}
