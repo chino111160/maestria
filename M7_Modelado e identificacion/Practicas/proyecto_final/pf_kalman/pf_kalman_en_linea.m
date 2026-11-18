@@ -30,7 +30,12 @@
 % Aplica el freno poco a poco y NO detengas el motor. Registra Ts media y dispersion y el tiempo de calculo del filtro.
 % Guarda pf_kalman_datos.mat. Seguridad: fuente de 12 V al final y desconectarla primero. Termina siempre con la salida en 0.
 daqreset; clear; clc;
-p = load('pf_modelo_parametros.mat');
+f_par = 'pf_modelo_parametros.mat';
+aqui = fileparts(mfilename('fullpath'));
+cand = {f_par, fullfile(aqui, f_par), fullfile(aqui, 'modelos', f_par), fullfile(aqui, '..', 'modelos', f_par), fullfile('modelos', f_par)};
+ok_par = find(cellfun(@isfile, cand), 1);
+assert(~isempty(ok_par), 'No encuentro pf_modelo_parametros.mat (lo crea pf_modelo_analisis, carpeta modelos)');
+p = load(cand{ok_par});
 d = daq("ni");
 addoutput(d, "myDAQ1", "port0/line1", "Digital");
 addinput(d, "myDAQ1", "ctr0", "EdgeCount");
