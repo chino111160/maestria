@@ -1644,3 +1644,7 @@ El Reto 2 exige hardware real (2 Heltec V3 + pasarela HT), así que solo se dej�
 ## [2026-11-18] lint | Laboratorio L10: valores `[verificar]` contrastados
 
 DR0 = 11 B, permanencia de 400 ms, derivación de claves 1.0.x y SNR mínimos por SF confirmados con fuentes secundarias (TTN, Semtech FAQ, RadioLib, LoRaMac-node); no se pudo leer ninguna fuente primaria. Sin confirmar: tabla de sensibilidad del SX1262 y el comportamiento del RN2903 real. Las corrientes del cálculo de autonomía eran de la guía del banco, no supuestas. Informe recompilado (6 págs.). Ficha: [[entidades/laboratorio-l10-lora]].
+
+## [2026-11-18] ingest | Laboratorio L10: medidas de campo de la Parte 0 (8-nov-2026) analizadas
+
+Las medidas reales del 8-nov (100–335 m, SF7/9/12, con y sin nave) no se habían analizado. Corregido un fallo del analizador, n = 2,88 con PL(1 m) fijo, nave +16–28 dB, y un ruido implícito de −103,5 dBm (≈13,5 dB sobre el de la fórmula) que explica el PDR bajo con margen aparente. Informe con sección nueva (8 págs.). Pendiente: 400–600 m, ruido sin señal y confirmar el obstáculo de P4/P5 en SF9. Ficha: [[entidades/laboratorio-l10-lora]].

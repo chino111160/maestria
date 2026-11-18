@@ -337,47 +337,49 @@ Excepción (medido) & 12 & 4,3 & 5--42 \\
 
 \textbf{Comparación.} En el escenario denso, el envío por excepción usa 4 veces los mensajes de uno cada 10~min y 0,4 veces los de uno por minuto, pero entrega los cuatro cambios de alarma con 5 a 42~s de retraso (medidos), frente al peor caso de 60 y 600~s de los periódicos (cotas teóricas, no medidas). Con una corriente de transmisión de 124~mA, de recepción de 14~mA, reposo de 10~\textmu A y una pila de 2\,400~mAh (valores de la guía del banco, no medidos) y repitiendo el patrón durante un día, la autonomía sale de 0,33~años (1~min), 3,0~años (10~min) y unos 0,8~años (excepción); la extrapolación solo indica el orden de magnitud, porque la planta real no cambiaría cada pocos minutos. El tiempo en el aire diario extrapolado (unos 0,25~\% del día) cumple el 1~\% pero supera los 30~s al día de uso justo de una red pública; la guía de la práctica da otra cifra para el envío por minuto (que ``no cabe ni con 1~\%''), mientras aquí el cálculo da 0,62~\%, así que en ese caso solo el límite de 30~s/día se excede.
 
-\subsection{Medidas de campo y retos}
-\IfFileExists{tabla_medidas.tex}{%
-\begin{table}[t]
+\subsection{Medidas de campo de la Parte 0}
+\textbf{Método.} El 8 de noviembre de 2026 se midió el enlace P2P con los dos nodos reales: el transmisor fijo y el receptor, conectado al portátil, llevado a cada punto con la antena vertical y a la misma altura. Se usó 915~MHz, 125~kHz, CR 4/5 y 10~dBm, un envío cada unos 2~s más el tiempo en el aire, 90~s por punto en SF7 y SF9 y 120~s en SF12. Los puntos son P1 a P3 a 100, 200 y 300~m (azimut 90\textdegree, sin obstáculo) y P4 y P5 a 335 y 269~m (azimut 63\textdegree{} y 65\textdegree) con la nave de por medio. Resultan 15 medidas válidas; se descartaron dos intentos sin recepción (P1 en SF9 y SF12, tras reiniciarse el receptor) que se repitieron con éxito. En las filas originales de SF9 los puntos P4 y P5 decían ``sin obstáculo''; se tomaron como ``nave'' por ser los mismos puntos físicos (misma distancia y azimut) que en SF7 y SF12 \verif. Las distancias y azimuts son los anotados en campo. No se midieron los puntos de 400 a 600~m de la guía.
+
+\begin{table*}[t]
 \centering
-\caption{Medidas de campo.}
+\caption{Medidas de campo del 8 de noviembre (RSSI medio y rango; pérdida con 2~dBi por antena; margen frente a la sensibilidad de la fórmula).}
 \label{tab:campo}
 \scriptsize
 \input{tabla_medidas.tex}
-\end{table}
-\IfFileExists{img/fig_rssi_snr_distancia.png}{%
+\end{table*}
+
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{fig_rssi_snr_distancia.png}
-\caption{RSSI y SNR frente a la distancia.}
-\end{figure}}{}
-\IfFileExists{img/mapa_cobertura.png}{%
-\begin{figure*}[t]
-\centering
-\includegraphics[width=0.85\textwidth]{mapa_cobertura.png}
-\caption{Mapa de cobertura.}
-\end{figure*}}{}}{%
-\pend{medidas de campo de la Parte~0 (puntos de 100 a 600~m, con y sin nave, SF 7, 9 y 12) y su análisis: tabla, gráfica RSSI/SNR frente a distancia, mapa de cobertura, exponente $n$, margen $M$ por punto y SF, alcance estimado y pérdida por la nave. Al tenerlas: ejecutar el analizador, copiar \code{tabla\_medidas.tex} y las figuras a esta carpeta y recompilar.}}
+\caption{RSSI y SNR frente a la distancia. Las líneas punteadas son la sensibilidad y el SNR mínimo de cada SF; cuadrados huecos, puntos con la nave de por medio.}
+\label{fig:campo}
+\end{figure}
 
+\textbf{Resultados.} El RSSI depende de la distancia y no del SF, como debe ser: en P1 (100~m) fue de $-70{,}4$, $-84{,}6$ y $-71{,}2$~dBm en SF7, SF9 y SF12 (el de SF9 es atípico, con un mínimo de $-105$~dBm), en P2 de $-76{,}3$, $-75{,}4$ y $-76{,}1$ y en P3 de $-95{,}4$, $-97{,}5$ y $-95{,}7$. La pérdida sin obstáculo crece 6~dB de 100 a 200~m y unos 19~dB de 200 a 300~m, un salto que un modelo de un solo exponente no describe y cuya causa (terreno, vegetación, edificios) no se registró. Con $PL(1\,\mathrm{m})$ fijado en los 31,7~dB del espacio libre, el ajuste de los nueve puntos sin obstáculo da $n=2{,}88$ con residuos de 7,7~dB; son en realidad tres distancias repetidas en tres SF, no nueve puntos independientes. El ajuste libre da $n=3{,}91$ y $PL(1\,\mathrm{m})=8{,}2$~dB, imposible físicamente (el espacio libre da 31,7~dB), señal de que con tres distancias el modelo no está determinado. La nave añade entre 16 y 28~dB (media 21,5) sobre ese modelo. El PDR fue del 100~\% sin obstáculo (98~\% en algunos puntos por el recuento temporal) y, con la nave, de 30 y 91~\% en SF7 (P4 y P5), 64 y 74~\% en SF9 y 100~\% en SF12.
+
+\textbf{El SNR informado y el ruido implícito.} Cerca del transmisor el SNR no informa: con el mismo RSSI ($\approx -71$~dBm) el receptor dio 12,4~dB en SF7 y 4,7~dB en SF12. Solo es útil cuando es menor que cero. Con los 206 paquetes de SNR negativo, $RSSI-SNR$ da un ruido implícito de $-103{,}5$~dBm (desviación de 1,8~dB; $-103{,}6$, $-104{,}1$ y $-103{,}0$ en SF7, SF9 y SF12), unos 13,5~dB por encima de los $-117$~dBm que da la fórmula con $NF=6$~dB. Con ese ruido la sensibilidad efectiva sería $-103{,}5+SNR_{min}$: $-111{,}0$, $-116{,}0$ y $-123{,}5$~dBm en SF7, SF9 y SF12, no los $-124$, $-130$ y $-137$ de la fórmula. Es coherente con lo observado: en P4 con SF7 el RSSI medio ($-112{,}9$~dBm) queda 1,9~dB por debajo de $-111{,}0$ y el PDR fue del 30~\%, mientras que el margen de la fórmula (11~dB) predecía un enlace holgado; en SF12 el RSSI ($-106$~dBm) está 17,5~dB por encima del límite efectivo y el PDR fue del 100~\%. No se midió el ruido directamente (RSSI instantáneo sin señal), de modo que el valor es una inferencia y no explica todos los puntos (SF9 en P4 tiene más margen que en P5 y menos PDR).
+
+\textbf{Qué no se afirma.} No se estima el alcance: solo hay tres distancias, entre 100 y 300~m, y una caída brusca entre las dos últimas. Tampoco se comparan con rigor con el banco virtual, cuyas pérdidas por posición (45,7, 107,7 y 147,2~dB) son las de su propio modelo y no distancias; solo se puede decir que las medidas reales sin obstáculo (84 a 112~dB) y con nave (120 a 129~dB) quedan por debajo de la pérdida de 147~dB que el banco asigna a P3, donde la señal está bajo el ruido.
+
+\subsection{Retos pendientes}
 \pend{reto 2 de la guía (presencial, con el Heltec V3 y la pasarela real) y fragmentación del mensaje de unos 2\,000 caracteres del taller P2P.}
 
 \section{Discusión y límites}\label{sec:disc}
 \textbf{Diseño de la trama.} Las décimas de grado en 16~bits cubren de 0 a 6\,553,5 con resolución de 0,1, y el truncamiento de $c\cdot1000/1023$ introduce un error menor que 0,1 (350 cuentas dan 34,2 y no 34,21). La marca de 32~bits en segundos Unix se desborda en 2106. El byte de versión permite evolucionar el formato, y 9~B caben en los 11~B del DR0 mientras no haya comandos MAC pendientes (véase el Reto~1), por lo que no hace falta un DR mayor.
 
-\textbf{Qué prueba y qué no prueba el banco.} Prueba que la cadena Modbus~$\rightarrow$~LoRaWAN~$\rightarrow$~MQTT es correcta en formato, contadores, seguridad y servidores. No prueba la cobertura ni la sensibilidad reales: RSSI, SNR y canales son simulados, así que no pueden ir a un presupuesto de enlace real. Lo único medido con radio real es el P2P a 1~m.
+\textbf{Qué prueba y qué no prueba el banco.} Prueba que la cadena Modbus~$\rightarrow$~LoRaWAN~$\rightarrow$~MQTT es correcta en formato, contadores, seguridad y servidores. No prueba la cobertura ni la sensibilidad reales: RSSI, SNR y canales son simulados, así que no pueden ir a un presupuesto de enlace real. Lo medido con radio real es el P2P a 1~m y las medidas de campo del 8 de noviembre, ambas con firmware propio y no LoRaWAN.
 
 \textbf{Límites.}
 \begin{itemize}
-\item No hay medidas a distancia, por lo que nada se afirma sobre cobertura ni alcance por SF.
-\item El presupuesto usa ganancias de antena supuestas (2~dBi) y sensibilidades de memoria; la potencia efectiva del radio no se midió.
+\item Las medidas de campo cubren solo 100 a 335~m, con tres distancias sin obstáculo y una pasada por punto y SF; nada se afirma sobre el alcance, y el ruido implícito de $-103{,}5$~dBm es una inferencia.
+\item El presupuesto usa ganancias de antena supuestas (2~dBi) y sensibilidades de la fórmula, no de la hoja de datos; la potencia efectiva del radio no se midió.
 \item En el P2P los nodos llevan firmware propio; el enlace no es LoRaWAN y no prueba OTAA ni ADR.
 \item Los tiempos de recuperación de los fallos son aproximados (ciclo de reintento de 30~s).
 \item No se leyó el texto original de TS001 ni de RP002: sus valores (carga útil de DR0, permanencia de 400~ms, derivación de claves, canales) se contrastaron con la documentación de TTN y con RadioLib y LoRaMac-node. La tabla de sensibilidad de la hoja de datos del SX1262 no se consultó; lo marcado \verif{} debe contrastarse con ella antes de entregar.
 \end{itemize}
 
 \section{Conclusiones}
-Se completaron la Parte~0 en su verificación a corta distancia y las Partes~I a V del L10 sobre un banco virtual: el nodo se une por OTAA en la sub-banda 2, envía una trama de 9~B con temperatura, nivel y alarmas, el servidor la decodifica y Node-RED la publica en el tablero, con 7 de 7 en la verificación automática. Los tiempos en el aire calculados coinciden con los de la pasarela del banco, y los tres fallos provocados se distinguen por la capa en que aparecen, aunque el nodo los muestre igual. El barrido de SF y posición concuerda con el presupuesto de enlace dentro del banco (PDR 60 y 95~\% en P3 con SF7 y SF9) y el SF12 en modo radio llega al 100~\% con un tiempo en el aire que no cabe en el límite de 400~ms. El envío por excepción (Reto~1) entregó los cambios de alarma con 5 a 42~s de retraso con 12 mensajes en 30~min, y destapó que la respuesta MAC pendiente bloquea los envíos en DR0. Faltan las medidas de campo, el Reto~2 y el contraste de los valores marcados con la normativa; sin ellos no se pueden dar conclusiones de cobertura.
+Se completaron la Parte~0 en su verificación a corta distancia y las Partes~I a V del L10 sobre un banco virtual: el nodo se une por OTAA en la sub-banda 2, envía una trama de 9~B con temperatura, nivel y alarmas, el servidor la decodifica y Node-RED la publica en el tablero, con 7 de 7 en la verificación automática. Los tiempos en el aire calculados coinciden con los de la pasarela del banco, y los tres fallos provocados se distinguen por la capa en que aparecen, aunque el nodo los muestre igual. El barrido de SF y posición concuerda con el presupuesto de enlace dentro del banco (PDR 60 y 95~\% en P3 con SF7 y SF9) y el SF12 en modo radio llega al 100~\% con un tiempo en el aire que no cabe en el límite de 400~ms. El envío por excepción (Reto~1) entregó los cambios de alarma con 5 a 42~s de retraso con 12 mensajes en 30~min, y destapó que la respuesta MAC pendiente bloquea los envíos en DR0. Las medidas de campo con radio real (100 a 335~m, SF7, SF9 y SF12) dan un exponente de pérdida de 2,9 con espacio libre fijado, 16 a 28~dB de pérdida adicional por la nave y un ruido implícito de unos $-103{,}5$~dBm, 13,5~dB por encima del que supone la fórmula, de modo que la sensibilidad efectiva queda por encima de la de la hoja de datos. Faltan los puntos de 400 a 600~m, el Reto~2 y la tabla de sensibilidad del SX1262, así que no se estima el alcance.
 
 \begin{thebibliography}{9}
 \bibitem{ts001} LoRa Alliance, ``LoRaWAN L2 1.0.4 Specification (TS001-1.0.4).''

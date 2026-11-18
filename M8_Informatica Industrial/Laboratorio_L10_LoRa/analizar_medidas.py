@@ -63,12 +63,39 @@ def main():
     a.add_argument("--g-rx", type=float, default=2.0)
     a.add_argument("--margen-objetivo", type=float, default=10.0, help="margen de desvanecimiento que se quiere conservar (dB)")
     a.add_argument("--incluir-pruebas", action="store_true")
+    a.add_argument("--pl1-fijo", type=float, default=None, help="fija PL(1 m) en dB (31.7 = espacio libre a 915 MHz) y ajusta solo n; con pocos puntos el ajuste libre da un PL(1 m) sin sentido fisico")
+    a.add_argument("--no-unificar-obstaculo", action="store_true", help="no corregir etiquetas de obstaculo inconsistentes en un mismo punto")
     a.add_argument("--etiqueta", default="", help="texto para los titulos (p. ej. 'DATOS SIMULADOS')")
     r = a.parse_args()
 
     out = Path(r.salida)
     out.mkdir(parents=True, exist_ok=True)
     filas = cargar(r.tabla, r.incluir_pruebas)
+    avisos = []
+    # (a) un intento SIN recepcion que se repitio despues con exito en el mismo punto y SF no es un resultado: se descarta
+    def sin_rx(f):
+        return not ((f["n_rx"] or 0) > 0 and f["rssi_med_dBm"] is not None)
+    ok = {(f["punto"], f["SF"]) for f in filas if not sin_rx(f)}
+    desc = [f for f in filas if sin_rx(f) and (f["punto"], f["SF"]) in ok]
+    if desc:
+        avisos.append("Reintentos sin recepcion descartados (el punto se repitio con exito): " +
+                      ", ".join(f"P{f['punto']} SF{f['SF']} ({f['hora']})" for f in desc))
+        filas = [f for f in filas if f not in desc]
+    # (b) el mismo punto fisico (punto, distancia, azimut) con etiqueta de obstaculo distinta entre SF: se unifica al obstaculo declarado
+    if not r.no_unificar_obstaculo:
+        por_punto = {}
+        for f in filas:
+            por_punto.setdefault((f["punto"], f["distancia_m"], f["azimut_deg"]), []).append(f)
+        for (pt_, dist_, az_), g in por_punto.items():
+            etiquetas = {f["obstaculo"].strip().lower() for f in g}
+            declaradas = {e for e in etiquetas if e not in ("", "no", "ninguno", "sin")}
+            if declaradas and len(etiquetas) > 1:
+                nuevo = sorted(declaradas)[0]
+                cambiadas = [f for f in g if f["obstaculo"].strip().lower() in ("", "no", "ninguno", "sin")]
+                for f in cambiadas:
+                    f["obstaculo"], f["obst"] = nuevo, True
+                avisos.append(f"Obstaculo inconsistente en P{pt_} ({dist_:.0f} m, azimut {az_}): SF " +
+                              ", ".join(str(f["SF"]) for f in cambiadas) + f" decian 'no' y se tomaron como '{nuevo}' (mismo punto fisico); confirmelo con su libreta")
     if not filas:
         raise SystemExit("No hay filas de tipo 'medida' en la tabla (usa --incluir-pruebas para incluir las de prueba).")
     et = (r.etiqueta + " - ") if r.etiqueta else ""
@@ -91,7 +118,11 @@ def main():
     if len({round(d) for d, _ in pts}) >= 3:
         x = np.log10([d for d, _ in pts])
         y = np.array([p for _, p in pts])
-        n_exp, pl1 = np.polyfit(x, y, 1)
+        if r.pl1_fijo is not None:     # PL(1 m) fijado (p. ej. 31,7 dB = espacio libre a 915 MHz): solo se ajusta n
+            pl1 = r.pl1_fijo
+            n_exp = float(np.sum(x * (y - pl1)) / np.sum(x * x))
+        else:
+            n_exp, pl1 = np.polyfit(x, y, 1)
         resid = y - (pl1 + n_exp * x)
         ajuste = dict(n=n_exp / 10.0, pl1=pl1, sigma=float(np.std(resid, ddof=1)) if len(y) > 2 else float("nan"), npts=len(pts))
 
@@ -123,7 +154,7 @@ def main():
                             f["snr_med_dB"], SNR_MIN[f["SF"]], round(f["margen_snr"], 1)])
 
     # ---- alcance estimado por SF ----
-    lineas = [f"{et}Resumen del site survey", "=" * 60, f"Puntos analizados: {len(filas)}  (incluir pruebas: {r.incluir_pruebas})",
+    lineas = [f"{et}Resumen del site survey", "=" * 60, *avisos, "", f"Puntos analizados: {len(filas)}  (incluir pruebas: {r.incluir_pruebas})",
               f"Supuestos: ganancias de antena {r.g_tx}+{r.g_rx} dBi (no medidas); sensibilidades y umbrales de SNR de memoria.", ""]
     alc = {}
     if ajuste:
@@ -131,7 +162,7 @@ def main():
                    f"PL(1 m) = {ajuste['pl1']:.1f} dB, desviacion de los residuos = {ajuste['sigma']:.1f} dB", ""]
         pt = st.mean([f["pot_tx_dBm"] for f in filas if f["pot_tx_dBm"] is not None] or [10.0])
         for sf in sorted({f["SF"] for f in filas if f["SF"]}):
-            bw = next(f["BW_kHz"] for f in filas if f["SF"] == sf)
+            bw = next((f["BW_kHz"] for f in filas if f["SF"] == sf and f["BW_kHz"]), 125.0)
             plmax = pt + gan - sens(sf, bw)
             d_cero = 10 ** ((plmax - ajuste["pl1"]) / (10 * ajuste["n"]))
             d_marg = 10 ** ((plmax - r.margen_objetivo - ajuste["pl1"]) / (10 * ajuste["n"]))
@@ -167,7 +198,7 @@ def main():
             ax[0].errorbar(d, [f["rssi_med_dBm"] for f in g], yerr=[[f["rssi_med_dBm"] - f["rssi_min_dBm"] for f in g], [f["rssi_max_dBm"] - f["rssi_med_dBm"] for f in g]],
                            fmt=mk, color=COLORES[sf], mfc="white" if obst else COLORES[sf], capsize=3, label=etq)
             ax[1].plot(d, [f["snr_med_dB"] for f in g], mk, color=COLORES[sf], mfc="white" if obst else COLORES[sf], label=etq)
-        bw = next(f["BW_kHz"] for f in filas if f["SF"] == sf)
+        bw = next((f["BW_kHz"] for f in filas if f["SF"] == sf and f["BW_kHz"]), 125.0)
         ax[0].axhline(sens(sf, bw), color=COLORES[sf], ls=":", lw=1)
         ax[1].axhline(SNR_MIN[sf], color=COLORES[sf], ls=":", lw=1)
     if ajuste:

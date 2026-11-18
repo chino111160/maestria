@@ -1,0 +1,24 @@
+Resumen del site survey
+============================================================
+Reintentos sin recepcion descartados (el punto se repitio con exito): P1 SF9 (08:58:30), P1 SF12 (09:16:23)
+Obstaculo inconsistente en P4 (335 m, azimut 63.0): SF 9 decian 'no' y se tomaron como 'nave' (mismo punto fisico); confirmelo con su libreta
+Obstaculo inconsistente en P5 (269 m, azimut 65.0): SF 9 decian 'no' y se tomaron como 'nave' (mismo punto fisico); confirmelo con su libreta
+
+Puntos analizados: 15  (incluir pruebas: False)
+Supuestos: ganancias de antena 2.0+2.0 dBi (no medidas); sensibilidades y umbrales de SNR de memoria.
+
+Ajuste log-distancia (puntos sin obstaculo, 9 puntos): n = 2.88, PL(1 m) = 31.7 dB, desviacion de los residuos = 7.7 dB
+
+SF7 (BW 125): perdida maxima admisible 138.0 dB -> alcance teorico 4,962 m (sin margen); con 10 dB de margen de desvanecimiento: 2,228 m
+SF9 (BW 125): perdida maxima admisible 144.0 dB -> alcance teorico 8,021 m (sin margen); con 10 dB de margen de desvanecimiento: 3,602 m
+SF12 (BW 125): perdida maxima admisible 151.0 dB -> alcance teorico 14,047 m (sin margen); con 10 dB de margen de desvanecimiento: 6,308 m
+
+(Extrapolacion del modelo ajustado: orientativa; fuera del rango medido puede fallar mucho.)
+
+Perdida adicional por obstaculo (respecto al modelo ajustado):
+  P5 (269 m, nave, SF7): +21.2 dB
+  P4 (335 m, nave, SF7): +22.6 dB
+  P5 (269 m, nave, SF9): +27.6 dB
+  P4 (335 m, nave, SF9): +21.6 dB
+  P5 (269 m, nave, SF12): +20.1 dB
+  P4 (335 m, nave, SF12): +15.7 dB
