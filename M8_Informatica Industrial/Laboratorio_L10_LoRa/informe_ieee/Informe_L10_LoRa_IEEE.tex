@@ -1,0 +1,335 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noquoting]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\pend}[1]{\textbf{\textcolor{red}{[PENDIENTE: #1]}}}
+\newcommand{\verif}{\textcolor{blue}{\textbf{[verificar]}}}
+\def\UrlFont{\small\ttfamily}
+
+\begin{document}
+
+\title{Laboratorio L10: enlace LoRa punto a punto y red LoRaWAN de extremo a extremo con ChirpStack y Node-RED}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: M8 Informática Industrial\\
+Noviembre de 2026 --- \textbf{BORRADOR}\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+Se documenta el laboratorio L10 en sus dos frentes. El primero es un enlace LoRa punto a punto (P2P) entre dos nodos reales con ESP32-S3 y SX1262, con firmware propio que mide RSSI, SNR y PDR; a menos de 1~m se recibieron 29 paquetes consecutivos sin pérdidas (RSSI medio $-41{,}6$~dBm, SNR medio 12,7~dB, SF7, 125~kHz). El segundo es una red LoRaWAN de extremo a extremo sobre un banco virtual de laboratorio: un nodo de clase A (US915, sub-banda 2, OTAA) lee por Modbus RTU un controlador, empaqueta temperatura, nivel, alarmas y marca de tiempo en una trama de 9~B, y la lleva por una pasarela de 8 canales a un servidor de red ChirpStack y de allí, con Node-RED, a un tablero MQTT. Se describen y comprueban el tiempo en el aire, la unión OTAA, la trama y su decodificador, y se diagnostican tres fallos provocados (plan de frecuencias, región y clave erróneos) por la capa en que aparecen. La verificación automática del banco da 7 de 7. \textbf{Las tramas, canales, RSSI y SNR del banco son simulados}; las medidas de campo (100--600~m), el barrido de SF/DR de la Parte~IV y los retos siguen pendientes.
+\end{abstract}
+
+\begin{IEEEkeywords}
+LoRa, LoRaWAN, OTAA, US915, ChirpStack, Modbus, MQTT, tiempo en el aire, presupuesto de enlace.
+\end{IEEEkeywords}
+
+\section{Introducción}
+LoRa es una modulación de espectro ensanchado de largo alcance y bajo consumo; LoRaWAN define sobre ella la capa de acceso al medio y la seguridad de una red de topología estrella de estrellas~\cite{ts001}. En una planta industrial el valor de esta tecnología está en llevar datos de campo (aquí, el registro de un PLC) a un tablero de supervisión sin cableado, con el compromiso de una tasa de datos muy baja y de un tiempo en el aire que condiciona la capacidad de la red.
+
+El laboratorio L10 tiene dos partes complementarias. La \textbf{Parte~0} mide el enlace de radio entre dos nodos en modo P2P (RSSI, SNR, PDR frente a distancia y SF). Las \textbf{Partes~I a V} construyen una red LoRaWAN: unión OTAA, plan de frecuencias, trama binaria compacta, barrido de SF y distancia, y publicación en el tablero MQTT. Las contribuciones de este trabajo son:
+\begin{itemize}
+\item un conjunto reproducible de herramientas para el estudio del enlace P2P (firmware, registrador, analizador);
+\item la implementación completa de la cadena Modbus~$\rightarrow$~LoRaWAN~$\rightarrow$~MQTT con una trama de aplicación de 9~B y su decodificador;
+\item la observación de la unión OTAA capa por capa y el diagnóstico de tres fallos provocados.
+\end{itemize}
+La sección~\ref{sec:fund} resume los fundamentos usados, la \ref{sec:montaje} describe el montaje, la \ref{sec:res} los resultados y la \ref{sec:disc} sus límites.
+
+\section{Fundamentos}\label{sec:fund}
+\subsection{Modulación LoRa y tiempo en el aire}
+Con ancho de banda $BW$ y factor de dispersión $SF\in\{7,\dots,12\}$, cada símbolo dura
+\begin{equation}
+T_s=\frac{2^{SF}}{BW},\qquad R_b=SF\,\frac{BW}{2^{SF}}\,\frac{4}{4+CR},
+\end{equation}
+con $CR\in\{1,\dots,4\}$ (codificación 4/5 a 4/8). Para 125~kHz y $CR=1$, $R_b$ baja de 5\,469~bit/s en SF7 a 293~bit/s en SF12. El tiempo en el aire de una trama de $PL$ bytes es~\cite{sx1262}
+\begin{align}
+T_{aire}&=(n_p+4{,}25)\,T_s+n_{pay}\,T_s,\\
+n_{pay}&=8+\max\!\Big(\Big\lceil\tfrac{8PL-4SF+28+16\,CRC-20\,IH}{4\,(SF-2\,DE)}\Big\rceil(CR+4),0\Big)
+\end{align}
+con $n_p=8$ símbolos de preámbulo, $CRC=1$ si hay CRC de carga (subidas), $IH=0$ con cabecera explícita y $DE=1$ solo en SF11 y SF12 a 125~kHz.
+
+\subsection{Sensibilidad, pérdida y presupuesto de enlace}
+El límite de sensibilidad del receptor es $S=-174+10\log_{10}BW+NF+SNR_{min}$ (dBm). Con $BW=125$~kHz y $NF=6$~dB resulta $-117{,}0$~dBm más el SNR mínimo del SF; con $SNR_{min}=-7{,}5$~dB en SF7 y $-20$~dB en SF12 se obtienen $-124{,}5$ y $-137{,}0$~dBm \verif. La pérdida en espacio libre, con $d$ en m y $f$ en Hz, es $FSPL=20\log_{10}d+20\log_{10}f-147{,}55$, que a 915~MHz y 1~m vale 31,7~dB. En campo se ajusta el modelo log-distancia $PL(d)=PL(d_0)+10\,n\log_{10}(d/d_0)$. El presupuesto y el margen son
+\begin{equation}
+PL=P_{tx}+G_{tx}+G_{rx}-RSSI,\qquad M=RSSI-S(SF).
+\end{equation}
+
+\subsection{LoRaWAN: arquitectura, plan de canales y trama}
+Un \emph{nodo} envía tramas que cualquier \emph{pasarela} en alcance reenvía, sin interpretarlas, a un \emph{servidor de red} que elimina duplicados, autentica, y con ADR ordena el SF; el \emph{servidor de aplicación} recibe la carga descifrada~\cite{ts001}. Los nodos de clase A abren dos ventanas de recepción (RX1 y RX2) tras cada envío~\cite{clase}.
+
+En US915 (RP002~\cite{rp002}) la sub-banda 2 comprende los canales de subida de 125~kHz del 8 al 15 (903,9 a 905,3~MHz) y el de 500~kHz número 65; las ventanas RX1 usan canales de bajada de 500~kHz y $DR_{bajada}=DR_{subida}+10$ con desplazamiento 0. DR0 es SF10/125~kHz, DR1 SF9, DR2 SF8, DR3 SF7 y DR4 SF8/500~kHz; la carga útil máxima en DR0 es de 11~B \verif.
+
+La trama de datos se compone así:
+\begin{align*}
+\mathrm{PHYPayload}&=\mathrm{MHDR}\,|\,\mathrm{MACPayload}\,|\,\mathrm{MIC},\\
+\mathrm{MACPayload}&=\mathrm{FHDR}\,|\,\mathrm{FPort}\,|\,\mathrm{FRMPayload},\\
+\mathrm{FHDR}&=\mathrm{DevAddr}\,|\,\mathrm{FCtrl}\,|\,\mathrm{FCnt}\,|\,\mathrm{FOpts}.
+\end{align*}
+Sin \emph{FOpts} y con \emph{FPort}, el encabezado suma $1+4+1+2+1+4=13$~B, de modo que una carga de 9~B da 22~B de trama física (Fig.~\ref{fig:trama}). El JoinRequest ocupa 23~B (MHDR de 1, JoinEUI de 8, DevEUI de 8, DevNonce de 2 y MIC de 4) y el JoinAccept 33~B cuando lleva la lista de canales (CFList de 16~B). En OTAA el MIC del JoinRequest es el CMAC-AES128, con la \emph{AppKey}, de los 19 primeros bytes, y las claves de sesión se derivan cifrando con la \emph{AppKey} un bloque que contiene AppNonce, NetID y DevNonce~\cite{ts001} \verif. Por eso un JoinRequest con una clave distinta de la registrada en el servidor falla en la verificación del MIC, sin que el servidor revele cuál era la buena.
+
+\section{Montaje experimental}\label{sec:montaje}
+\subsection{Enlace P2P con nodos reales}
+Se usaron dos nodos con ESP32-S3 (8~MB de flash), radio SX1262 y pantalla OLED, conectados por un puente USB-serie CP2102; por sus textos y porque el radio arrancó con los pines de la placa Heltec WiFi LoRa 32 V3, pertenecen a esa familia (modelo exacto sin confirmar). Antes de modificarlos se hizo una copia de su flash, leída dos veces con resultado idéntico. Con RadioLib~\cite{radiolib} se escribió un programa único con dos roles. El \emph{transmisor} envía cada 2~s un texto ``$n,v$''. El \emph{receptor} barre SF (7 a 12), $BW$ (125, 250 y 500~kHz) y palabra de sincronía (0x12 y 0x34) a 915~MHz hasta un paquete con CRC correcto, fija esos parámetros y registra una línea por paquete (instante, contador, RSSI, SNR, error de frecuencia). Los ajustes se cambian por serie y persisten en la NVS del nodo.
+
+Un registrador guarda cada punto de medida y calcula RSSI (media, extremos y desviación), SNR y PDR, este último por numeración y por tiempo: el primero es optimista en enlaces marginales porque no cuenta lo perdido antes del primer paquete ni después del último. El intervalo entre paquetes es $2\ \mathrm{s}+T_{aire}$, no un valor fijo. Un analizador produce la tabla, las gráficas, el mapa de cobertura y el presupuesto. El plan de la guía es un nodo fijo y uno móvil en seis puntos (100, 200, 400 y 600~m, más 400 y 600~m tras una nave) con SF 7, 9 y 12.
+
+\subsection{Banco virtual LoRaWAN}
+La red LoRaWAN se construyó sobre un banco virtual de laboratorio ejecutado en Docker (Fig.~\ref{fig:arq}). El módulo RN2903 se emula con sus comandos de texto (\code{sys}, \code{mac}, \code{radio}) y con la MAC LoRaWAN~1.0.x (AES-128, MIC, FCnt, ventanas RX1/RX2); la pasarela HT-M7603 de 8 canales usa el \emph{packet forwarder} UDP de Semtech; el aire se calcula por trama con pérdida según la posición (P1: unos 5~m; P2: unos 40~m, dos losas; P3: unos 300~m sin visión directa), sombra aleatoria, ruido, SNR mínimo por SF y colisiones. El servidor de red es un ChirpStack~v4 real~\cite{chirpstack} (con PostgreSQL, Redis y \emph{gateway bridge}) y el tablero es un Node-RED real. \textbf{En consecuencia, RSSI, SNR y la elección de canal que se ven en este informe son simulados}; el contenido de las tramas, el MIC, los contadores y el comportamiento del servidor son los de una implementación real.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[>=Stealth,
+ blk/.style={draw,rounded corners=2pt,minimum width=2.3cm,minimum height=0.95cm,align=center,font=\scriptsize,inner sep=2pt},
+ emu/.style={blk,dashed},
+ lab/.style={font=\tiny,align=center}]
+\node[emu] (c) {Controllino\\esclavo Modbus};
+\node[emu,right=0.72cm of c] (e) {ESP32 PLC\\+ RN2903 (clase A)};
+\node[emu,right=0.72cm of e] (g) {Pasarela\\HT-M7603 (FSB 2)};
+\node[blk,right=0.72cm of g] (b) {Gateway bridge\\+ ChirpStack v4};
+\node[blk,right=0.72cm of b] (n) {Node-RED\\(192.168.1.60)};
+\node[blk,right=0.72cm of n] (t) {Broker 192.168.1.50\\\texttt{planta/lorawan/*}};
+\foreach \a/\b/\l in {c/e/{RS-485\\19200 8N1},e/g/{LoRa US915\\DR0: SF10/125 kHz},g/b/{UDP 1700\\(Semtech)},b/n/{MQTT\\\texttt{event/up}},n/t/{MQTT}}{
+ \draw[->] (\a.east)--(\b.west);
+ \node[lab] at ($(\a.east)!0.5!(\b.west)+(0,0.75)$) {\l};}
+\end{tikzpicture}
+\caption{Arquitectura de la red L10. Trazo discontinuo: dispositivos emulados por el banco; trazo continuo: software real. El enlace de radio y sus RSSI/SNR son simulados.}
+\label{fig:arq}
+\end{figure*}
+
+\subsection{Configuración del servidor y programas}
+En ChirpStack se registró la pasarela por su Gateway~ID y se creó un perfil de dispositivo con región US915 y configuración \code{us915\_1} (sub-banda 2), LoRaWAN~1.0.4, RP002-1.0.3, OTAA, clase A, ADR apagado y un decodificador JavaScript; el dispositivo usa su DevEUI de fábrica, un JoinEUI y una AppKey generada. En LoRaWAN~1.0.x ChirpStack guarda la \emph{Application key} en el campo \code{nwk\_key} del dispositivo y deja \code{app\_key} en ceros, lo que no es un fallo. \textbf{La AppKey no se reproduce en este documento ni se versiona}: en los programas figura como marcador.
+
+El \textbf{Controllino} actúa como esclavo Modbus RTU (dirección 1, 19200~baudios, 8N1) con diez registros: [0]~=~A0, [8]~=~A1 y [9]~=~palabra de estado, con $b_0$ para alarma de temperatura (fuera de 5 a 30~°C) y $b_1$ para alarma de nivel (fuera de 20 a 90~\%). Las entradas analógicas dan 0 a 1023 cuentas y se convierten a décimas con $d=\lfloor c\cdot1000/1023\rfloor$.
+
+El \textbf{ESP32 PLC} es maestro Modbus (FC3, registros 0 a 9) y nodo OTAA: fija el plan de frecuencias de la sub-banda 2, repite el \emph{join} cada 30~s hasta lograrlo, fija DR0 y envía un ascendente al arrancar y después cada 10~min. La trama de aplicación (Fig.~\ref{fig:trama}) es big-endian: byte~0 con versión (4~bits, valor 1), alarma de temperatura ($b_3$), alarma de nivel ($b_2$) y dos bits reservados; \textsc{temp} y \textsc{niv} de 2~B en décimas; y la marca de tiempo Unix UTC de 4~B del reloj DS3231.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\tiny]
+\newcommand{\fld}[5]{\draw (#1*#5,#4) rectangle ({(#1+#2)*#5},{#4-0.5}); \node at ({(#1+#2/2)*#5},{#4-0.25}) {#3};}
+\node[anchor=west,font=\scriptsize] at (0,0.3) {PHYPayload (22 B)};
+\fld{0}{1}{MH}{0}{0.38}\fld{1}{4}{DevAddr}{0}{0.38}\fld{5}{1}{FC}{0}{0.38}
+\fld{6}{2}{FCnt}{0}{0.38}\fld{8}{1}{FP}{0}{0.38}\fld{9}{9}{FRMPayload (9 B)}{0}{0.38}\fld{18}{4}{MIC}{0}{0.38}
+\draw (9*0.38,-0.5)--(0,-1.2); \draw (18*0.38,-0.5)--(8.1,-1.2);
+\node[anchor=west,font=\scriptsize] at (0,-0.85) {};
+\fld{0}{1}{b0}{-1.2}{0.9}\fld{1}{2}{TEMP}{-1.2}{0.9}\fld{3}{2}{NIV}{-1.2}{0.9}\fld{5}{4}{marca de tiempo Unix}{-1.2}{0.9}
+\draw (0,-1.7)--(0,-2.3); \draw (0.9,-1.7)--(4.1,-2.3);
+\draw (0,-2.3) rectangle (2.0,-2.8) node[midway] {VER $=1$};
+\draw (2.0,-2.3) rectangle (2.5,-2.8) node[midway] {$A_T$};
+\draw (2.5,-2.3) rectangle (3.0,-2.8) node[midway] {$A_N$};
+\draw (3.0,-2.3) rectangle (4.1,-2.8) node[midway] {res.};
+\node[anchor=west] at (4.3,-2.55) {$b_7\ldots b_4\ \ b_3\ \ b_2\ \ b_1b_0$};
+\end{tikzpicture}
+\caption{Arriba: trama física con 9~B de carga (MH=MHDR, FC=FCtrl, FP=FPort). Centro: trama de aplicación de 9~B. Abajo: bits del byte~0.}
+\label{fig:trama}
+\end{figure}
+
+El decodificador del servidor (JavaScript) comprueba longitud de 9~B y versión 1, y devuelve \code{temperatura} y \code{nivel} (décimas entre 10), \code{alarma\_temp}, \code{alarma\_nivel} y \code{ts\_nodo} (la marca se fuerza a entero sin signo). Un flujo de Node-RED toma el evento de subida del broker (tema \path{application/+/device/+/event/up}), lo decodifica y publica en los temas \path{planta/lorawan/temperatura}, \path{planta/lorawan/nivel}, \path{planta/lorawan/alarma} y \path{planta/lorawan/calidad}; este último lleva RSSI, SNR y la marca del nodo. La verificación automática del banco comprueba siete criterios: antena y módulo sano, ChirpStack activo, pasarela con respuesta del servidor, unión OTAA solo en la sub-banda 2, trama de 9~B igual a A0 y A1, decodificación correcta y publicación del tema \code{planta/lorawan/temperatura}.
+
+\section{Resultados}\label{sec:res}
+\subsection{Procedencia de los datos}
+Como parte de los resultados proviene de un banco simulado y parte de radios reales, el Cuadro~\ref{tab:origen} indica el origen de cada uno.
+\begin{table}[t]
+\centering
+\caption{Origen de cada resultado.}
+\label{tab:origen}
+\footnotesize
+\begin{tabular}{@{}p{0.50\columnwidth}p{0.40\columnwidth}@{}}
+\toprule
+Resultado & Origen \\
+\midrule
+Enlace P2P a $<1$~m & \textbf{Real} (dos nodos) \\
+Tiempos en el aire & Calculado \\
+Unión, tramas, MIC, FCnt, fallos, trama de 9~B & Banco (MAC real) \\
+RSSI, SNR, canal, sombra & \textbf{Simulado} \\
+Campo, Parte~IV, retos & Pendiente \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tiempo en el aire}
+El Cuadro~\ref{tab:toa} da los valores de las ecuaciones de la sección~\ref{sec:fund} (125~kHz, $CR=1$, $n_p=8$, CRC, cabecera explícita). Con 22~B de trama el SF12 es 26,2 veces más lento que el SF7. Los tiempos que muestra la pasarela del banco coinciden con el cálculo: 370,7~ms para JoinRequest y ascendentes en DR0 (23 y 22~B), 28,3~ms para un JoinRequest de 23~B en SF8/500~kHz, 113,2~ms para el JoinAccept de 33~B en SF10/500~kHz y 72,2~ms para la bajada de 13~B. En el P2P real se midieron 43 a 44~ms en SF7 y 131 a 132~ms en SF9 para cargas de 8~B, frente a 36,1 y 123,9~ms calculados: una diferencia casi constante de 7 a 8~ms que podría deberse al tiempo propio de la orden de transmisión, sin investigar.
+
+\begin{table}[t]
+\centering
+\caption{Tiempo en el aire (125 kHz, 4/5). El periodo mínimo es $T_{aire}/0{,}01$, criterio de ciclo de trabajo del 1~\% de la práctica.}
+\label{tab:toa}
+\footnotesize
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+SF & $T_s$ (ms) & $R_b$ (bit/s) & 8~B (ms) & 22~B (ms) & Periodo 22~B (s) \\
+\midrule
+7 & 1,02 & 5\,469 & 36,1 & 56,6 & 5,7 \\
+8 & 2,05 & 3\,125 & 72,2 & 102,9 & 10,3 \\
+9 & 4,10 & 1\,758 & 123,9 & 205,8 & 20,6 \\
+10 & 8,19 & 977 & 247,8 & 370,7 & 37,1 \\
+11 & 16,38 & 537 & 495,6 & 741,4 & 74,1 \\
+12 & 32,77 & 293 & 991,2 & 1\,482,8 & 148,3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Con el envío cada 10~min en DR0, el ciclo de trabajo es $370{,}7/600\,000=0{,}062$~\%, muy por debajo del 1~\%; con SF12 sería 0,25~\%. El 1~\% es el criterio de la práctica; la normativa de US915 limita por tiempo de permanencia por canal y no por ciclo de trabajo \verif.
+
+\subsection{Enlace P2P a corta distancia}
+Con los nodos a menos de 1~m (sin medir con precisión), SF7, 125~kHz, 915~MHz y 10~dBm se registraron 60~s: 29 paquetes consecutivos (432 a 460), sin pérdidas ni errores de CRC (Cuadro~\ref{tab:cerca}, Fig.~\ref{fig:cerca}). Es una verificación de funcionamiento, no de cobertura, y no entra en el ajuste del modelo.
+
+\begin{table}[t]
+\centering
+\caption{Medida real a corta distancia (SF7, 125 kHz, 915 MHz).}
+\label{tab:cerca}
+\footnotesize
+\begin{tabular}{@{}lr@{}}
+\toprule
+Paquetes recibidos / PDR & 29 / 100 \% \\
+RSSI medio (mínimo a máximo) & $-41{,}6$ dBm ($-45$ a $-40$) \\
+Desviación del RSSI & 1,1 dB \\
+SNR medio (mínimo a máximo) & 12,7 dB (12,0 a 13,8) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_cerca.png}
+\caption{RSSI y SNR por paquete a menos de 1~m.}
+\label{fig:cerca}
+\end{figure}
+
+El RSSI medido es unos 24~dB menor que el esperado en espacio libre a 1~m ($10+2+2-31{,}7=-17{,}7$~dBm con las ganancias supuestas de 2~dBi); la distancia real no se midió y a esa separación pesan la orientación y el acoplamiento de antenas pequeñas. Una observación posterior, sin registro formal, dio $-21$~dBm con los nodos aún más juntos, lo que sugiere que la separación era mayor de lo supuesto. La causa no está establecida.
+
+\subsection{Unión OTAA y primer ascendente}
+En la pasarela y en ChirpStack se observa siempre la misma secuencia (Cuadro~\ref{tab:join}, Fig.~\ref{fig:otaa}): JoinRequest en un canal de 125~kHz, JoinAccept 5~s después (RX1), primer ascendente con FCnt~0 un segundo más tarde y bajada en RX1. En la sesión los ascendentes aparecieron en los canales 8 a 15 y 65, nunca fuera de la sub-banda 2, como corresponde a la máscara de canales del JoinAccept. Cada reinicio del nodo repite la unión y cambia la DevAddr (00595C74, 003D59DA, 016BA25C, 01875D8C, 00F1CE00 y 0070570D en la sesión), porque la sesión y sus claves se renuevan.
+
+\begin{table}[t]
+\centering
+\caption{Un ciclo de unión observado en la pasarela (hora con resolución de 1~s; RSSI y SNR simulados).}
+\label{tab:join}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rlrlrr@{}}
+\toprule
+$t$ (s) & Trama & B & Canal/DR & $T_{aire}$ (ms) & RSSI/SNR \\
+\midrule
+0 & JoinRequest, subida & 23 & 12 / SF10-125 & 370,7 & $-19$ / 9,9 \\
++5 & JoinAccept, bajada & 33 & SF10-500 & 113,2 & --- \\
++6 & Datos FCnt 0, subida & 22 & 14 / SF10-125 & 370,7 & $-22$ / 9,2 \\
++7 & Datos, bajada (RX1) & 13 & SF10-500 & 72,2 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\scriptsize,>=Stealth]
+\node at (0.3,0.2) {Nodo}; \node at (3.4,0.2) {Pasarela}; \node at (6.9,0.2) {ChirpStack};
+\foreach \x in {0.3,3.4,6.9}{\draw[dashed] (\x,-0.1)--(\x,-5.2);}
+\draw[->] (0.3,-0.6)--(3.4,-0.6) node[midway,above,font=\tiny] {JoinRequest};
+\draw[->] (3.4,-0.95)--(6.9,-0.95) node[midway,above,font=\tiny] {PUSH\_DATA};
+\draw[->] (6.9,-1.9)--(3.4,-1.9) node[midway,above,font=\tiny] {PULL\_RESP};
+\draw[->] (3.4,-2.2)--(0.3,-2.2) node[midway,above,font=\tiny] {JoinAccept (RX1)};
+\draw[->] (0.3,-3.2)--(3.4,-3.2) node[midway,above,font=\tiny] {Datos, FCnt 0};
+\draw[->] (3.4,-3.55)--(6.9,-3.55) node[midway,above,font=\tiny] {PUSH\_DATA};
+\draw[->] (6.9,-4.4)--(3.4,-4.4) node[midway,above,font=\tiny] {PULL\_RESP};
+\draw[->] (3.4,-4.7)--(0.3,-4.7) node[midway,above,font=\tiny] {Bajada 13 B (RX1)};
+\node[font=\tiny,anchor=east] at (-0.1,-0.6) {$t=0$};
+\node[font=\tiny,anchor=east] at (-0.1,-2.2) {$+5$ s};
+\node[font=\tiny,anchor=east] at (-0.1,-3.2) {$+6$ s};
+\node[font=\tiny,anchor=east] at (-0.1,-4.7) {$+7$ s};
+\end{tikzpicture}
+\caption{Secuencia de unión OTAA y primer ascendente (Cuadro~\ref{tab:join}).}
+\label{fig:otaa}
+\end{figure}
+
+\subsection{Trama de 9~B y publicación}
+Con A0~$=350$ y A1~$=550$ cuentas el Controllino calcula 342 y 537 décimas, el nodo envía \code{18 01 56 02 19 6A F5 2E 08} (byte~0 = 0x18: versión~1 y alarma de temperatura; 0x0156~=~342; 0x0219~=~537; marca 0x6AF52E08~=~2026-11-12T03:10:00Z, la hora del reloj emulado) y ChirpStack entrega \code{temperatura}~$=34{,}2$, \code{nivel}~$=53{,}7$, \code{alarma\_temp}~$=$~verdadero y \code{alarma\_nivel}~$=$~falso. La alarma de temperatura se activa porque 34,2~°C supera los 30~°C; la de nivel no, porque 53,7~\% está en el rango de 20 a 90~\%. Como el nodo es de clase A, un cambio en un potenciómetro solo se refleja en el siguiente ascendente. Node-RED publicó \code{planta/lorawan/temperatura} (34,2), \code{nivel} (53,7), \code{alarma} (1) y \code{calidad}. La verificación automática dio \textbf{7 de 7}.
+
+\subsection{Fallos provocados y diagnóstico por capas}
+Se provocaron tres fallos de la unión y se observó en qué capa aparece cada uno (Cuadro~\ref{tab:fallos}). En los tres, el nodo solo imprime ``Join rechazado; reintento en 30~s'': el mensaje de la biblioteca es el mismo si el servidor rechaza que si nadie contesta, de modo que el punto del corte se encuentra mirando la pasarela y el servidor.
+
+\begin{table*}[t]
+\centering
+\caption{Fallos de la unión OTAA provocados y su diagnóstico.}
+\label{tab:fallos}
+\footnotesize
+\begin{tabular}{@{}p{0.25\textwidth}p{0.21\textwidth}p{0.30\textwidth}p{0.18\textwidth}@{}}
+\toprule
+Fallo & Pasarela & ChirpStack & Recuperación \\
+\midrule
+Pasarela en FSB~1 (canales 0--7 y 64), nodo en sub-banda 2 & No oye nada: sin tramas nuevas & Nada & Unido a los $\sim$45~s tras volver a FSB~2 \\
+\emph{Gateway bridge} con región \code{us915\_0} & Reenvía el JoinRequest; sin JoinAccept & Lo recibe y aborta: ``region config ID does not match with device-profile'' & Unido a los $\sim$15~s con \code{us915\_1} \\
+AppKey distinta de la registrada & Reenvía el JoinRequest; sin JoinAccept & Lo recibe y responde \code{Invalid MIC} & Unido a los $\sim$15~s al cargar el programa correcto \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+La pasarela distingue por sí sola el fallo de radio (no se oye) de los del servidor (se oye pero no hay respuesta); ChirpStack distingue la causa de estos últimos. Los tiempos de recuperación son del ciclo de reintento del nodo (30~s más la unión) y no se midieron con precisión. Tras restaurar cada fallo el banco volvió a 7 de 7.
+
+\subsection{Medidas de campo, Parte~IV y retos}
+\IfFileExists{tabla_medidas.tex}{%
+\begin{table}[t]
+\centering
+\caption{Medidas de campo.}
+\label{tab:campo}
+\scriptsize
+\input{tabla_medidas.tex}
+\end{table}
+\IfFileExists{img/fig_rssi_snr_distancia.png}{%
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_rssi_snr_distancia.png}
+\caption{RSSI y SNR frente a la distancia.}
+\end{figure}}{}
+\IfFileExists{img/mapa_cobertura.png}{%
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{mapa_cobertura.png}
+\caption{Mapa de cobertura.}
+\end{figure*}}{}}{%
+\pend{medidas de campo de la Parte~0 (puntos de 100 a 600~m, con y sin nave, SF 7, 9 y 12) y su análisis: tabla, gráfica RSSI/SNR frente a distancia, mapa de cobertura, exponente $n$, margen $M$ por punto y SF, alcance estimado y pérdida por la nave. Al tenerlas: ejecutar el analizador, copiar \code{tabla\_medidas.tex} y las figuras a esta carpeta y recompilar.}}
+
+\pend{Parte~IV: barrido de SF/DR y de posición (P1, P2, P3) con el ESP32 del tablero~2 como receptor, y SF12 en modo radio; verificación del ciclo de trabajo con el tiempo en el aire que da la pasarela.}
+
+\pend{retos 1 y 2 de la guía, y fragmentación del mensaje de unos 2\,000 caracteres del taller P2P.}
+
+\section{Discusión y límites}\label{sec:disc}
+\textbf{Diseño de la trama.} Las décimas de grado en 16~bits cubren de 0 a 6\,553,5 con resolución de 0,1, y el truncamiento de $c\cdot1000/1023$ introduce un error menor que 0,1 (350 cuentas dan 34,2 y no 34,21). La marca de 32~bits en segundos Unix se desborda en 2106. El byte de versión permite evolucionar el formato, y 9~B caben en los 11~B del DR0 \verif, por lo que no hace falta un DR mayor.
+
+\textbf{Qué prueba y qué no prueba el banco.} Prueba que la cadena Modbus~$\rightarrow$~LoRaWAN~$\rightarrow$~MQTT es correcta en formato, contadores, seguridad y servidores. No prueba la cobertura ni la sensibilidad reales: RSSI, SNR y canales son simulados, así que no pueden ir a un presupuesto de enlace real. Lo único medido con radio real es el P2P a 1~m.
+
+\textbf{Límites.}
+\begin{itemize}
+\item No hay medidas a distancia, por lo que nada se afirma sobre cobertura ni alcance por SF.
+\item El presupuesto usa ganancias de antena supuestas (2~dBi) y sensibilidades de memoria; la potencia efectiva del radio no se midió.
+\item En el P2P los nodos llevan firmware propio; el enlace no es LoRaWAN y no prueba OTAA ni ADR.
+\item Los tiempos de recuperación de los fallos son aproximados (ciclo de reintento de 30~s).
+\item Las referencias normativas (TS001, RP002, hoja de datos del SX1262) se citaron sin haberse consultado al redactar; todo lo marcado \verif{} debe contrastarse con ellas antes de entregar.
+\end{itemize}
+
+\section{Conclusiones}
+Se completaron la Parte~0 en su verificación a corta distancia y las Partes~I, II, III y V del L10 sobre un banco virtual: el nodo se une por OTAA en la sub-banda 2, envía una trama de 9~B con temperatura, nivel y alarmas, el servidor la decodifica y Node-RED la publica en el tablero, con 7 de 7 en la verificación automática. Los tiempos en el aire calculados coinciden con los de la pasarela del banco, y los tres fallos provocados se distinguen por la capa en que aparecen, aunque el nodo los muestre igual. Faltan las medidas de campo, el barrido de la Parte~IV, los retos y el contraste de los valores marcados con la normativa; sin ellos no se pueden dar conclusiones de cobertura.
+
+\begin{thebibliography}{9}
+\bibitem{ts001} LoRa Alliance, ``LoRaWAN L2 1.0.4 Specification (TS001-1.0.4).''
+\bibitem{rp002} LoRa Alliance, ``LoRaWAN Regional Parameters RP002-1.0.3'' (plan de canales US915).
+\bibitem{sx1262} Semtech, ``SX1261/2 Data Sheet'' (tiempo en el aire y sensibilidad).
+\bibitem{radiolib} J. Gromeš, ``RadioLib: Universal wireless communication library for Arduino.'' [Online]. Available: \url{https://github.com/jgromes/RadioLib}
+\bibitem{chirpstack} ChirpStack, ``ChirpStack v4 documentation.'' [Online]. Available: \url{https://www.chirpstack.io/docs/}
+\bibitem{clase} ``Clase 13: LoRa y LoRaWAN industrial,'' M8 Informática Industrial, Universidad de Cuenca, 2026.
+\end{thebibliography}
+
+\end{document}
