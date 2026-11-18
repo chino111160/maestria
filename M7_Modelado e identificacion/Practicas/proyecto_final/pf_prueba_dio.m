@@ -4,9 +4,10 @@
 % muchas veces (el encoder da ~600 pulsos por segundo). Cambia 'linea' si el cable azul esta en otro DIO.
 clear; clc;
 linea = 0;
+daqreset;                                              % libera la myDAQ si una corrida anterior dejo objetos abiertos
 dio = daq("ni");  addinput(dio, "myDAQ1", "port0/line" + linea, "Digital");
 ao  = daq("ni");  addoutput(ao, "myDAQ1", "ao0", "Voltage");
-limpiar = onCleanup(@() write(ao, 0));
+limpiar = onCleanup(@() cierre(ao));
 for V = [0 1.5]
     write(ao, V);  pause(1.5);                           % deja que el motor llegue a su velocidad
     N = 3000;  x = zeros(N,1);  t0 = tic;
@@ -17,3 +18,7 @@ end
 write(ao, 0);
 disp('Con 0 V: cambios ~0.  Con 1.5 V: muchos cambios (cientos) = la señal del encoder SI llega a DIO.');
 disp('Si con 1.5 V tambien da 0 cambios: revisar DGND (no 5V), que el azul este en el DIO elegido y que el EPC este encendido.');
+
+function cierre(ao)
+    try, write(ao, 0); catch, end
+end

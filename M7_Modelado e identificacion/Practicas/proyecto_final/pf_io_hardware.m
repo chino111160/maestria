@@ -4,6 +4,7 @@ function io = pf_io_hardware()
 %   ENCODER MDC -> ctr0 (contador de hardware en modo EdgeCount: cuenta cada pulso sin depender de la frecuencia de muestreo)
 %   AGND (myDAQ) -> GND (EPC)   <- OBLIGATORIO (sin este cable el motor gira a tope sin obedecer a ao0)
 % Verificar en el equipo: nombres de canales, terminal fisico de ctr0 (se muestra al correr) y tiempo de cada llamada.
+    daqreset;                                          % libera la myDAQ si una corrida anterior dejo objetos abiertos
     d = daq("ni");
     addoutput(d, "myDAQ1", "ao0", "Voltage");
     addinput(d, "myDAQ1", "ctr0", "EdgeCount");
@@ -14,5 +15,10 @@ function io = pf_io_hardware()
     io.ahora = @() toc(t0);
     io.leerCuentas = @() double(read(d, "OutputFormat", "Matrix"));
     io.escribir = @(u) write(d, u);
-    io.cierre = @() write(d, 0);
+    io.cierre = @() apagar(d);
+end
+
+function apagar(d)
+% 0 V en ao0 al terminar (sin aviso si el objeto ya fue cerrado por daqreset)
+    try, write(d, 0); catch, end
 end
