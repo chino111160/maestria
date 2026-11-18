@@ -26,7 +26,7 @@
 %
 % FASES: 1) registro en regimen estacionario (14 s a u0) para y0 y R ; 2) escenario de 60 s con el KF en linea, muestra a muestra:
 %   0-8 s: u0 | 8-24 s: 50 % (freno SUAVE de 12 a 16 s) | 24-36 s: 30 % | 36-60 s: 45 % (freno FUERTE de 44 a 49 s).
-% Durante los frenos el script muestra la velocidad como % de la esperada sin freno: objetivo SUAVE ~80 %, FUERTE ~55 %.
+% Durante los frenos el script muestra la velocidad como % de la esperada sin freno: objetivo SUAVE ~75 %, FUERTE ~50 %.
 % Aplica el freno poco a poco y NO detengas el motor. Registra Ts media y dispersion y el tiempo de calculo del filtro.
 % Guarda pf_kalman_datos.mat. Seguridad: fuente de 12 V al final y desconectarla primero. Termina siempre con la salida en 0.
 daqreset; clear; clc;
@@ -79,15 +79,17 @@ N = round(60/Ts);
 s = @(t) round(t/Ts);                          % segundos -> indice de muestra
 u = u0*ones(1, N);
 u(s(8)+1:s(24)) = 0.50;  u(s(24)+1:s(36)) = 0.30;  u(s(36)+1:N) = 0.45;
-freno = [12 16; 44 49];  objetivo = [80 55];   % ventanas de freno [s] y velocidad objetivo [% de la esperada]
+freno = [12 16; 44 49];  objetivo = [75 50];   % ventanas de freno [s] y velocidad objetivo [% de la esperada]
 fprintf('Fase 2: escenario de 60 s. Aplica el freno cuando el script lo indique.\n');
 xh = [0; 0; 0];  P = diag([Rth, Rv, 0.01]);
 reg = zeros(N, 10);                            % [t u y_cruda yhat dhat nu S NIS tcalc cnt]
 cnt0 = read(d, "OutputFormat", "Matrix");  cnt_prev = cnt0;  tk_prev = 0;  ud_prev = 0;  t0 = tic;
 for k = 1:N
-    if k == s(12)+1, fprintf('   >>> APLICA EL FRENO SUAVE poco a poco: baja la velocidad a ~%d %%\n', objetivo(1)); end
+    if k == s(9)+1,  fprintf('   (prepara la mano: freno SUAVE en 3 s)\n'); end
+    if k == s(12)+1, fprintf('   >>> APLICA EL FRENO SUAVE muy poco a poco: la velocidad debe bajar a ~%d %% y quedarse ahi\n', objetivo(1)); end
     if k == s(16)+1, fprintf('   >>> SUELTA EL FRENO\n'); end
-    if k == s(44)+1, fprintf('   >>> APLICA EL FRENO FUERTE poco a poco: baja la velocidad a ~%d %% (sin detener el motor)\n', objetivo(2)); end
+    if k == s(41)+1, fprintf('   (prepara la mano: freno FUERTE en 3 s)\n'); end
+    if k == s(44)+1, fprintf('   >>> APLICA EL FRENO FUERTE poco a poco: la velocidad debe bajar a ~%d %% (sin detener el motor)\n', objetivo(2)); end
     if k == s(49)+1, fprintf('   >>> SUELTA EL FRENO\n'); end
     pwm_periodo(d, u(k), (k-1)*Ts, t0, Ts);    % aplica u(k) durante el periodo k
     while toc(t0) < k*Ts, end
@@ -107,9 +109,13 @@ for k = 1:N
     yraw = (cnt - cnt_prev)*kppr/(tk - tk_prev);
     cnt_prev = cnt;  tk_prev = tk;  ud_prev = ud;
     reg(k, :) = [tk, u(k), yraw, yhat, dhat, nu, S, nu^2/S, toc(t0) - tk, cnt];
-    w = find(k > s(freno(:, 1)) & k <= s(freno(:, 2)) & mod(k, 5) == 0, 1);     % aviso en vivo durante el freno
+    w = find(k > s(freno(:, 1)) & k <= s(freno(:, 2)) & mod(k, 2) == 0, 1);     % aviso en vivo durante el freno (cada 0.1 s)
     if ~isempty(w)
-        fprintf('        t = %4.1f s   velocidad = %3.0f %% de la esperada (objetivo %d %%)\n', tk, 100*yraw/(y0 + Kdc*(u(k) - u0)), objetivo(w));
+        pct = 100*yraw/(y0 + Kdc*(u(k) - u0));
+        if pct < objetivo(w) - 8, msg = '<<< AFLOJA, estas frenando de mas';
+        elseif pct > objetivo(w) + 8, msg = '>>> aprieta un poco mas';
+        else, msg = 'BIEN, manten asi'; end
+        fprintf('        t = %4.1f s   velocidad = %3.0f %% (objetivo %d %%)   %s\n', tk, pct, objetivo(w), msg);
     end
 end
 write(d, 0);
