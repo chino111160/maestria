@@ -1,7 +1,7 @@
 # Proyecto final M7: enunciado (hito del vie 20-nov-2026, 23:59, aula virtual)
 
 **Plataforma:** A, Entrenador de Planta de Control (EPC, DataLights) + NI myDAQ, motor DC.
-**Grupo / integrantes:** Efraín Alvarado, [completar con los demás integrantes, si los hay].
+**Grupo / integrantes:** Efraín Adolfo Alvarado Plasencia.
 
 ## Enunciado
 
