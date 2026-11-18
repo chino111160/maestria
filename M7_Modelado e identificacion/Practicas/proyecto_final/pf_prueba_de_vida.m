@@ -1,5 +1,7 @@
 % PROYECTO FINAL - PRUEBA DE VIDA del motor DC del EPC con la NI myDAQ.
-% Conexiones: ao0 -> MOTOR DC IN ; ENCODER MDC -> ctr0 ; AGND (myDAQ) -> GND (EPC). Fuente de 12 V conectada al final.
+% Conexiones: ENCODER MDC -> DIO 0 (entrada de ctr0) ; DGND (myDAQ) -> GND (EPC) ;
+%             ao0 -> MOTOR DC IN ; AGND (myDAQ) -> otro GND (EPC). Fuente de 12 V conectada al final.
+% Si no cuenta pulsos con el motor girando, mover el cable del encoder a DIO 1 y luego a DIO 2.
 % Aplica 0, 1, 2 y 3 V y cuenta los pulsos del encoder con el contador de hardware (EdgeCount).
 % Termina siempre con 0 V en ao0.
 daqreset; clear; clc;
