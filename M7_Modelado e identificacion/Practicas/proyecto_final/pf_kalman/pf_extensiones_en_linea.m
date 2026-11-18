@@ -31,7 +31,7 @@ d = daq("ni");
 addoutput(d, "myDAQ1", "port0/line1", "Digital");
 addinput(d, "myDAQ1", "ctr0", "EdgeCount");
 limpiar = onCleanup(@() apagar(d));
-usar_gui = false;                                % E7: ventana en vivo (true la activa; puede retrasar el lazo, revisar el periodo al final)
+usar_gui = true;                               % E7: ventana en vivo (true la activa; puede retrasar el lazo, revisar el periodo al final)
 Ts = p.Tpwm;  kppr = 2*pi/36;
 a = p.a;  b0 = p.b0*kppr;  b1 = p.b1*kppr;  Kdc = p.K*kppr;  tau = p.tau;
 u0 = mean(p.niveles);  B = a*b0 + b1;

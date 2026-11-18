@@ -18,7 +18,7 @@ Email: efrain.alvarado@ucuenca.edu.ec}
 \maketitle
 
 \begin{abstract}
-El modelo del motor DC de la Práctica 3 se reescribe en espacio de estados, una forma que guarda en ``memoria'' lo necesario para predecir la velocidad. Se comprueba que el modelo permite ``ver'' sus estados desde la medición del encoder (observabilidad) y se diseña un observador de Ackermann con polos en 0.5. Luego se mide el motor real con 2~V constantes y con un salto de 2~V a 3~V, y se compara la medición cruda con el observador y con un filtro de Kalman. El filtro de Kalman reduce la variación de la velocidad medida de 5.8 a 3.0~rad/s paso a paso y sigue el salto igual de rápido. También se muestra qué hace la relación entre las dos confianzas (modelo y medición) y se responden las tres preguntas de análisis. Como avance del proyecto final, la misma idea se amplía con un estado más (la carga del motor) y se corre en tiempo real: el filtro detecta los dos frenos aplicados a mano, aunque no limpia la velocidad mejor que contar pulsos.
+El modelo del motor DC de la Práctica 3 se reescribe en espacio de estados, una forma que guarda en ``memoria'' lo necesario para predecir la velocidad. Se comprueba que el modelo permite ``ver'' sus estados desde la medición del encoder (observabilidad) y se diseña un observador de Ackermann con polos en 0.5. Luego se mide el motor real con 2~V constantes y con un salto de 2~V a 3~V, y se compara la medición cruda con el observador y con un filtro de Kalman. El filtro de Kalman reduce la variación de la velocidad medida de 5.8 a 3.0~rad/s paso a paso y sigue el salto igual de rápido. También se muestra qué hace la relación entre las dos confianzas (modelo y medición) y se responden las tres preguntas de análisis. Como avance del proyecto final, la misma idea se amplía con un estado más (la carga del motor) y se corre en tiempo real: el filtro detecta los dos frenos aplicados a mano (uno suave y otro fuerte), aunque no limpia la velocidad mejor que contar pulsos.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -185,7 +185,7 @@ El proyecto final es estimar la velocidad y la carga (por ejemplo, un freno o un
 \begin{itemize}
 \item \textbf{Modelo del motor.} Un modelo ARX de primer orden, hecho con una secuencia de encendidos y apagados al azar y probado con otra secuencia distinta: acierta 83.8~\% con datos nuevos. Se manejó el motor solo con terminales digitales (PWM de 50~ms).
 \item \textbf{Modelo ampliado.} Igual que en la Parte~A, se pasa a estados, pero con tres: ángulo, velocidad y carga. La carga se trata como un cambio escondido en la tensión. Se comprobó que es observable (rango 3 de 3), es decir, que con solo medir el ángulo se puede deducir la carga.
-\item \textbf{Filtro de Kalman.} Es el mismo de la Parte~B, escrito paso a paso y corrido en tiempo real cada 50~ms (el cálculo toma 0.01~ms). Se midió el ruido $R=0.0045$~rad$^2$ y $Q$ se justificó con el error del modelo.
+\item \textbf{Filtro de Kalman.} Es el mismo de la Parte~B, escrito paso a paso y corrido en tiempo real cada 50~ms (el cálculo toma 0.02~ms). Se midió el ruido $R=0.0061$~rad$^2$ y $Q$ se justificó con el error del modelo.
 \end{itemize}
 
 \begin{table}[htbp]
@@ -195,12 +195,12 @@ El proyecto final es estimar la velocidad y la carga (por ejemplo, un freno o un
 \begin{tabular}{lc}
 \hline
 Acierto del modelo con datos nuevos & 83.8 \% \\
-Periodo real del lazo & $0.0500 \pm 0.0003$ s \\
-Carga estimada sin freno & 0.006 \\
-Carga estimada con freno 1 y 2 & $-0.46$ y $-0.44$ \\
-Error de velocidad: cruda / Kalman & 2.43 / 2.55 rad/s \\
-Error con freno: Ackermann / Kalman & 8.36 / 3.84 rad/s \\
-NIS (ideal cerca de 1) & 0.73 \\
+Periodo real del lazo & $0.0500 \pm 0.0004$ s \\
+Carga estimada sin freno & $-0.002$ \\
+Carga estimada con freno suave y fuerte & $-0.165$ y $-0.233$ \\
+Error de velocidad: cruda / Kalman & 1.93 / 2.17 rad/s \\
+Error con freno: Ackermann / Kalman & 2.87 / 2.25 rad/s \\
+NIS (ideal cerca de 1) & 0.64 \\
 \hline
 \end{tabular}
 \label{tab:avance}
@@ -213,7 +213,9 @@ NIS (ideal cerca de 1) & 0.73 \\
 \label{fig:cargaavance}
 \end{figure}
 
-El filtro detecta los dos frenos (Fig.~\ref{fig:cargaavance}) y vuelve a cero al soltar. Como en el Reto de esta práctica, el observador de Ackermann se equivoca más que el filtro cuando hay freno (8.36 contra 3.84~rad/s), porque no sabe que existe la carga. En cambio, la velocidad que da el filtro no es mejor que la velocidad cruda (2.55 contra 2.43~rad/s), porque en 50~ms llegan unos 75 pulsos y ya hay poco ruido. Falta repetir la prueba con un freno más suave que el otro, el informe final y las diapositivas.
+El filtro detecta los dos frenos (Fig.~\ref{fig:cargaavance}), distingue el suave (la velocidad cae a 83~\%) del fuerte (a 69~\%) y vuelve a cero al soltar. Como en el Reto de esta práctica, el observador de Ackermann se equivoca más que el filtro cuando hay freno (2.87 contra 2.25~rad/s), porque no sabe que existe la carga. En cambio, la velocidad que da el filtro no es mejor que la velocidad cruda (2.17 contra 1.93~rad/s), porque en 50~ms llegan unos 75 pulsos y ya hay poco ruido.
+
+Con el mismo montaje se probaron en el equipo cuatro extensiones: detección de fallas (el encoder congelado se detecta en una muestra y el freno en 0.10 a 0.15~s, sin falsas alarmas), control que se adapta a la falla (el error con el encoder congelado baja de 62.8 a 14.3~rad/s), filtro que ajusta su confianza y una ventana en vivo. Los detalles están en el informe de avance del proyecto. Falta el informe final y las diapositivas.
 
 \section{Conclusiones}
 \begin{enumerate}
@@ -222,7 +224,7 @@ El filtro detecta los dos frenos (Fig.~\ref{fig:cargaavance}) y vuelve a cero al
 \item El filtro de Kalman reduce la variación paso a paso de 5.8 a 3.0~rad/s y sigue el salto de voltaje igual de rápido; con $Q/R$ muy pequeño se ignora la medición y con $Q/R$ muy grande se copia la medición.
 \item La ganancia de Kalman se hace fija y coincide con un observador de Ackermann cuyos polos salen de $Q$ y $R$.
 \item Limitaciones: no se conoce la velocidad verdadera (solo se mide suavidad); el ruido de conteo (\textpm8.7~rad/s) deja dientes de sierra; el modelo subestima la ganancia (99 contra 139~rad/s por V) y solo el filtro, al corregirse con la medición, lo compensa; $Q=qI$ depende de las coordenadas elegidas.
-\item Avance del proyecto: al agregar la carga como tercer estado, el filtro de Kalman detecta los frenos aplicados al motor (carga estimada de 0.006 a cerca de $-0.45$), aunque la velocidad que entrega no mejora la medición cruda.
+\item Avance del proyecto: al agregar la carga como tercer estado, el filtro de Kalman detecta los frenos aplicados al motor (carga estimada de cerca de 0 a $-0.17$ con el freno suave y $-0.23$ con el fuerte), aunque la velocidad que entrega no mejora la medición cruda.
 \end{enumerate}
 
 \begin{thebibliography}{1}

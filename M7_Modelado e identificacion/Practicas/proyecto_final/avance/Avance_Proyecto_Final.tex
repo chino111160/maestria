@@ -18,7 +18,7 @@ Email: efrain.alvarado@ucuenca.edu.ec}
 \maketitle
 
 \begin{abstract}
-En una banda transportadora, si algo se atasca o se desgasta, el motor tiene que hacer más fuerza, pero no hay un sensor que mida esa fuerza (la carga). Lo único que se mide son los pulsos de un encoder. Este avance muestra lo que ya funciona con el entrenador EPC y la tarjeta myDAQ: (1) un modelo sencillo del motor, comprobado con datos que no se usaron para construirlo (acierta 83.8~\%), (2) ese modelo ampliado para que también incluya la carga, y (3) un filtro de Kalman que ya corre en tiempo real y se revisó después con los datos guardados. El filtro detecta bien la carga: se ven claramente los dos frenos que apliqué con la mano. En cambio, no limpia mejor la velocidad que contar pulsos directamente, y el informe explica por qué.
+En una banda transportadora, si algo se atasca o se desgasta, el motor tiene que hacer más fuerza, pero no hay un sensor que mida esa fuerza (la carga). Lo único que se mide son los pulsos de un encoder. Este avance muestra lo que ya funciona con el entrenador EPC y la tarjeta myDAQ: (1) un modelo sencillo del motor, comprobado con datos que no se usaron para construirlo (acierta 83.8~\%), (2) ese modelo ampliado para que también incluya la carga, y (3) un filtro de Kalman que corre en tiempo real y se revisó después con los datos guardados. El filtro detecta la carga: se distinguen los dos frenos aplicados a mano, uno suave y otro fuerte. En cambio, no limpia mejor la velocidad que contar pulsos directamente, y el informe explica por qué. Además, ya se probaron en el equipo cuatro extensiones: detección de fallas, control que sigue funcionando si falla el encoder, filtro que ajusta solo su confianza y una ventana en vivo.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -30,7 +30,7 @@ Cuando la carga de un motor aumenta (por un freno, un atascamiento o desgaste), 
 
 El montaje usa el entrenador EPC y la myDAQ, solo con sus terminales digitales. La myDAQ enciende y apaga el motor muy rápido: en cada periodo de 50~ms, el motor está encendido una fracción del tiempo (el \emph{ciclo de trabajo}, entre 0 y 1) y apagado el resto. Así se controla la velocidad. El encoder da 36 pulsos por vuelta y un contador de la myDAQ los cuenta; al final de cada periodo se lee cuántos pulsos hubo.
 
-Se comprobó que el periodo real fue de $0.0500$~s, con una variación de solo $0.3$~ms (el máximo fue $55$~ms).
+Se comprobó que el periodo real fue de $0.0500$~s, con una variación de solo $0.4$~ms (el máximo fue $55$~ms).
 
 \section{El modelo del motor}
 Primero se midió la \emph{curva estática}: se dejó el motor a distintos ciclos de trabajo y se anotó su velocidad (Fig.~\ref{fig-estatica}). La curva no es una recta: sube rápido y luego se aplana. Por eso el modelo se hizo para una zona pequeña, entre 25~\% y 50~\% de ciclo de trabajo, donde la curva es casi recta.
@@ -67,22 +67,22 @@ Así el filtro maneja tres cosas a la vez: el ángulo, la velocidad y la carga $
 \section{Cuánto ruido hay: R y Q}
 El filtro necesita dos datos de confianza:
 \begin{itemize}
-\item \textbf{$R$, ruido de la medición.} Se midió con el motor a velocidad constante durante 14~s: $R=0.0045$~rad$^2$. Es poco más que el ruido mínimo que causa contar pulsos enteros ($0.0025$), y el resto se debe a pequeñas variaciones en el instante exacto de lectura.
-\item \textbf{$Q$, qué tanto se equivoca el modelo.} Se calculó con el error que dejó el modelo al construirse, y con la regla de que la carga $d$ puede cambiar hasta 0.4 en cuatro periodos. Los valores finales se afinaron para que el filtro fuera consistente (ver Sec.~\ref{sec-resultados}).
+\item \textbf{$R$, ruido de la medición.} Se midió con el motor a velocidad constante durante 14~s: $R=0.0061$~rad$^2$. Es 2.4 veces el ruido mínimo que causa contar pulsos enteros ($0.0025$); el resto se debe a pequeñas variaciones en el instante exacto de lectura.
+\item \textbf{$Q$, qué tanto se equivoca el modelo.} Se calculó con el error que dejó el modelo al construirse ($q_x=4.8$) y con la regla de que la carga $d$ puede cambiar hasta 0.4 en cuatro periodos ($q_d=4.4\times10^{-4}$). Los valores finales se afinaron para que el filtro fuera consistente (ver Sec.~\ref{sec-resultados}).
 \end{itemize}
 
 \section{El filtro de Kalman}
-El filtro se escribió paso a paso, a mano, sin usar funciones listas. En cada periodo hace dos cosas: \emph{predice} cómo debería estar el motor según el modelo, y luego \emph{corrige} esa predicción con lo que realmente midió el encoder. Calcularlo toma muy poco: $0.01$~ms en promedio y 1.54~ms como máximo, de los 50~ms disponibles.
+El filtro se escribió paso a paso, a mano, sin usar funciones listas. En cada periodo hace dos cosas: \emph{predice} cómo debería estar el motor según el modelo, y luego \emph{corrige} esa predicción con lo que realmente midió el encoder. Calcularlo toma muy poco: $0.02$~ms en promedio y 1.87~ms como máximo, de los 50~ms disponibles.
 
-La prueba dura 60~s: se cambia el ciclo de trabajo varias veces y se aplica el freno de fricción con la mano en dos momentos (de 12 a 16~s y de 44 a 49~s). El filtro corre en tiempo real durante la prueba y los datos se guardan. Después se vuelve a pasar el filtro por esos datos, fuera de línea, y da exactamente el mismo resultado, que es lo esperado.
+La prueba dura 60~s: se cambia el ciclo de trabajo varias veces y se aplica el freno de fricción con la mano en dos momentos (de 12 a 16~s, suave, y de 44 a 49~s, fuerte). El programa avisa en pantalla si hay que apretar más o menos para llegar al nivel buscado. El filtro corre en tiempo real durante la prueba y los datos se guardan. Después se vuelve a pasar el filtro por esos datos, fuera de línea, y da exactamente el mismo resultado, que es lo esperado.
 
 \section{Resultados}\label{sec-resultados}
-\textbf{La carga se ve.} La Fig.~\ref{fig-carga} muestra la carga estimada $\hat d$. Sin freno está cerca de cero ($0.006$). Con el primer freno baja hasta $-0.46$ y con el segundo hasta $-0.44$, y vuelve a cero al soltar. Es decir, el filtro detecta los dos frenos.
+\textbf{La carga se ve.} La Fig.~\ref{fig-carga} muestra la carga estimada $\hat d$. Sin freno está cerca de cero ($-0.002$). Con el freno suave baja hasta $-0.165$ (la velocidad cae a 83~\% de la esperada) y con el fuerte hasta $-0.233$ (a 69~\%), y vuelve a cero al soltar. Es decir, el filtro detecta los dos frenos y distingue su nivel.
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{figs/fig_carga.png}
-\caption{Arriba, el ciclo de trabajo aplicado. Abajo, la carga estimada; las franjas rojas son los dos frenos.}
+\caption{Arriba, el ciclo de trabajo aplicado. Abajo, la carga estimada; las franjas rojas son los dos frenos (suave y fuerte).}
 \label{fig-carga}
 \end{figure}
 
@@ -97,10 +97,10 @@ La prueba dura 60~s: se cambia el ciclo de trabajo varias veces y se aplica el f
 \hline
 Método & Total & Sin freno & Con freno\\
 \hline
-Velocidad cruda & 2.43 & 1.93 & 3.53\\
-Media móvil & 2.43 & 1.93 & 3.53\\
-Observador de Ackermann & 4.40 & 1.52 & 8.36\\
-Filtro de Kalman & 2.55 & 1.92 & 3.84\\
+Velocidad cruda & 1.93 & 1.95 & 1.87\\
+Media móvil (4 muestras) & 2.14 & 1.97 & 2.57\\
+Observador de Ackermann & 2.00 & 1.61 & 2.87\\
+Filtro de Kalman & 2.17 & 2.15 & 2.25\\
 \hline
 \end{tabular}
 \end{table}
@@ -112,9 +112,9 @@ Filtro de Kalman & 2.55 & 1.92 & 3.84\\
 \label{fig-est}
 \end{figure}
 
-El filtro de Kalman queda casi igual que la velocidad cruda (2.55 contra 2.43). Hay dos razones. Primero, en cada periodo llegan unos 75 pulsos, y con tantos pulsos la velocidad cruda ya es bastante buena. Segundo, la referencia se calculó con los mismos pulsos, así que favorece a la velocidad cruda. La media móvil terminó siendo igual a la cruda (usa una sola muestra). El observador de Ackermann falla más durante los frenos porque no sabe que existe la carga. Por eso, en este montaje, el valor del filtro de Kalman está en \emph{estimar la carga}, no en limpiar la velocidad.
+El filtro de Kalman queda casi igual que la velocidad cruda (2.17 contra 1.93). Hay dos razones. Primero, en cada periodo llegan unos 75 pulsos, y con tantos pulsos la velocidad cruda ya es bastante buena. Segundo, la referencia se calculó con los mismos pulsos, así que favorece a la velocidad cruda. Con freno, el filtro queda mejor que la media móvil (2.25 contra 2.57) y que el observador de Ackermann (2.87), que no sabe que existe la carga. Por eso, en este montaje, el valor del filtro de Kalman está en \emph{estimar la carga}, no en limpiar la velocidad.
 
-\textbf{¿El filtro es consistente?} Una buena forma de saberlo es mirar la ``sorpresa'' (innovación): lo que el filtro predijo menos lo que midió. Si el filtro está bien ajustado, la sorpresa tiene un tamaño promedio conocido (el NIS debería ser cerca de 1) y no debe tener patrones. Aquí el NIS es $0.73$, un poco bajo (el rango aceptable es de $0.92$ a $1.08$): el filtro desconfía un poco más de lo necesario. La sorpresa tiene poca repetición entre un periodo y el siguiente (Fig.~\ref{fig-cons}), lo cual es bueno, aunque 3 de 25 valores salen un poco fuera de los límites. Al probar otros valores de $Q$ se llega a un NIS de 1.10 casi sin cambiar el error (2.52), así que el ajuste todavía se puede mejorar.
+\textbf{¿El filtro es consistente?} Una buena forma de saberlo es mirar la ``sorpresa'' (innovación): lo que el filtro predijo menos lo que midió. Si el filtro está bien ajustado, la sorpresa tiene un tamaño promedio conocido (el NIS debería ser cerca de 1) y no debe tener patrones. Aquí el NIS es $0.64$, bajo (el rango aceptable es de $0.92$ a $1.08$): el filtro desconfía más de lo necesario. La sorpresa tiene una repetición negativa entre un periodo y el siguiente ($-0.29$, Fig.~\ref{fig-cons}) y 5 de 25 valores salen fuera de los límites, así que todavía queda algo de patrón. Al probar $Q$ más chica (0.1 veces) el NIS sube a 1.41 y el error baja a 1.92: el ajuste todavía se puede mejorar.
 
 \begin{figure}[t]
 \centering
@@ -123,12 +123,74 @@ El filtro de Kalman queda casi igual que la velocidad cruda (2.55 contra 2.43). 
 \label{fig-cons}
 \end{figure}
 
+\section{Extensiones probadas en el equipo}
+Con el mismo montaje se hizo una segunda prueba de 80~s, con un controlador PI de velocidad que usa la velocidad estimada por el filtro (Fig.~\ref{fig-e1}). Se aplicaron fallas de forma controlada: un freno a mano, una lectura del encoder congelada (emulada por software) y una pérdida del 40~\% de la fuerza del actuador (el voltaje escrito se multiplica por 0.6, sin avisar al filtro). La Tabla~\ref{tab-ext} resume los resultados.
+
+\begin{table}[t]
+\centering
+\caption{Resultados de las extensiones (prueba de 80 s)}
+\label{tab-ext}
+\footnotesize
+\begin{tabular}{@{}p{0.55\columnwidth}p{0.39\columnwidth}@{}}
+\hline
+\textbf{E1 Detección de fallas} & \\
+Falsas alarmas en 29 s sin falla & 0\\
+Encoder congelado, detectado en & 0.05 s (1 muestra)\\
+Aumento de carga, detectado en & 0.10 a 0.15 s\\
+\hline
+\textbf{E2 Control tolerante a fallas} & Sin / con\\
+Encoder: error de velocidad real & 62.8 / 14.3 rad/s\\
+Encoder: voltaje máximo & 0.75 / 0.40\\
+Actuador al 60~\%: error & 10.0 / 5.7 rad/s\\
+Actuador: tiempo para volver a $\pm5$ rad/s & 8.0 / 1.2 s\\
+\hline
+\textbf{E4 Filtro adaptativo} & Fija / adaptativa\\
+NIS (ideal 1), sin fallas del encoder & 0.19 / 1.03\\
+Error de velocidad & 2.39 / 2.37 rad/s\\
+\hline
+\textbf{E7 Ventana en vivo} & \\
+Periodos pasados de 60 ms & 53 de 1600\\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/e1_escenario.png}
+\caption{Prueba de 80 s: velocidad (arriba), carga estimada con las alarmas (centro) y los dos detectores (abajo). Las franjas marcan cada falla aplicada.}
+\label{fig-e1}
+\end{figure}
+
+\textbf{E1: detectar y distinguir fallas.} Dos detectores acumulan la desviación (método CUSUM): uno sobre la carga estimada y otro sobre la sorpresa del filtro. Los umbrales se fijaron con la parte sin fallas del principio y no hubo ninguna falsa alarma. Un encoder congelado se nota en una sola muestra, porque la sorpresa se dispara de golpe; un freno cambia la carga poco a poco y se detecta en 0.10 a 0.15~s. Así se distingue una falla de otra. Limitación: cuando el filtro no se reconfigura, sigue creyendo en la lectura congelada, la sorpresa vuelve a ser normal y la alarma de carga se activa por error (26 muestras).
+
+\textbf{E2: control que se adapta a la falla.} Si falla el encoder, el control sigue unos 3~s con la predicción del modelo y luego baja la velocidad de forma segura (Fig.~\ref{fig-e2a}). Sin esto, la estimación se descontrola y el control sube el voltaje al máximo; con esto, el error baja de 62.8 a 14.3~rad/s. Si el actuador pierde fuerza, compensar con la carga estimada ($u=u_{PI}-\hat d$) reduce el error a casi la mitad y la recuperación pasa de 8.0 a 1.2~s.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/e2a_encoder.png}
+\caption{Encoder congelado sin reconfiguración (arriba) y con ella (abajo).}
+\label{fig-e2a}
+\end{figure}
+
+\textbf{E4: el filtro ajusta su confianza.} Un segundo filtro corre en paralelo y calcula $Q$ con las propias correcciones del filtro. En los tramos sin fallas del encoder el NIS queda en 1.03 (el filtro fijo da 0.19), con el mismo error de velocidad. Limitación: ante un cambio brusco, como el freno, se adapta con retraso y el NIS sube a 3.84.
+
+\textbf{E7: ventana en vivo.} Se hizo una ventana que muestra la medición, la estimación, las bandas de $\pm3$ desviaciones del filtro y las alarmas (Fig.~\ref{fig-e7}). Dibujarla cuesta unos 43~ms, casi el periodo completo: con la ventana, 53 de 1600 periodos pasaron de 60~ms (máximo 143~ms) y aparecieron falsas alarmas del encoder. Por eso las pruebas de E1, E2 y E4 se tomaron sin la ventana; es un compromiso entre ver el proceso y mantener el tiempo.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/e7_ventana.png}
+\caption{Ventana en vivo, reproducida con los datos de la prueba.}
+\label{fig-e7}
+\end{figure}
+
+Las extensiones E3 (modelo no lineal), E5 (LQG) y E6 (Koopman) se declararon en el enunciado, pero no se probaron en el equipo; con E1, E2 y E4 ya se llega al máximo de puntos adicionales.
+
 \section{Limitaciones y lo que falta}
 \begin{itemize}
-\item Los dos frenos salieron casi iguales: el motor bajó a 36~\% y 39~\% de su velocidad esperada, no a los 80~\% y 55~\% que se buscaban. El freno manual es casi de todo o nada. Para la entrega final se repetirá la prueba con un freno claramente más suave que el otro.
 \item El modelo solo vale entre 25~\% y 50~\% de ciclo de trabajo, y con el freno la velocidad se sale de esa zona.
-\item El NIS queda un poco por debajo del rango deseado.
-\item Falta el informe final, las diapositivas, el archivo ZIP con instrucciones y comparar con más métodos. Se declaran las extensiones E1 a E7 para puntos adicionales (máximo +2.0): detección de fallas (E1), control tolerante a fallas (E2), estimación no lineal (E3), filtro adaptativo (E4), LQG (E5), Koopman (E6) y una interfaz en tiempo real (E7).
+\item El NIS queda por debajo del rango deseado y la sorpresa todavía tiene algo de patrón.
+\item Las pruebas con falla se hicieron una vez; faltan repeticiones para medir mejor los tiempos de detección.
+\item Falta el informe final, las diapositivas y el archivo ZIP con instrucciones.
 \end{itemize}
 
 \end{document}
