@@ -1667,3 +1667,6 @@ Plan de laboratorio para el jueves 19-nov (`M8_Informatica Industrial/Taller3b_e
 
 ## [2026-11-18] ingest | Guía oficial de L10 movida a la carpeta de la práctica
 `ii-l10-guia-v2.pdf` pasó de la raíz de `M8_Informatica Industrial/` a `M8_Informatica Industrial/Laboratorio_L10_LoRa/`. Se actualizó la ruta en `wiki/entidades/guia-l10-lorawan-oficial.md` y se añadió la fila en el `LEEME.md` de la carpeta.
+
+## [2026-11-18] ingest | Reto 2 de la L10: plan del laboratorio
+Se armó `M8_Informatica Industrial/Laboratorio_L10_LoRa/reto2_nodo/PLAN_laboratorio.md` a partir de las láminas 50–54 del banco 3D y del `LEEME.md` del reto: preparación en casa (puente UDP 1700, firewall, alta de `nodo-a`/`nodo-b`, claves por placa, predicciones escritas antes de medir), pasarela HT, unión OTAA, medidas en cuatro puntos con `reto2_registro.py`, evidencia y comparación con el banco virtual. Nada se probó con hardware; lo deducido va marcado «mío, sin probar».

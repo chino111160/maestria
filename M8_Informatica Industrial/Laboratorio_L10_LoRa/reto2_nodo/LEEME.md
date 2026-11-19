@@ -9,6 +9,7 @@ Reto **presencial** de la práctica L10 (láminas 50–54 del PDF del banco 3D).
 |---|---|
 | `platformio.ini`, `src/main.cpp` | Firmware del nodo: OTAA, US915 sub-banda 2, DR0 (SF10), ADR apagado, FPort 1, la misma trama de 9 B del banco virtual. **Compila** (RadioLib 7.8.1, 13 % de flash); **no se ha probado en una placa**. |
 | `src/claves.ejemplo.h` | Plantilla de claves. Cópiala a `src/claves.h` (en `.gitignore`) y pon el DevEUI y la AppKey de **cada** placa. |
+| `PLAN_laboratorio.md` | Plan del día del reto: preparación en casa, pasarela, unión, cuatro puntos, evidencia y qué hacer al volver |
 | `../reto2_registro.py` | Escucha el MQTT del ChirpStack y escribe una fila por nodo y punto en `tabla_reto2.csv`. Probado solo con el banco virtual (formato de los eventos). |
 
 ## Antes de energizar (lámina 51)
