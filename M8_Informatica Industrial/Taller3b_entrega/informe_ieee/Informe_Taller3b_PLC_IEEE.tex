@@ -1,0 +1,139 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{xcolor}
+\graphicspath{{img/}}
+\newcommand{\code}[1]{\texttt{#1}}
+% Marca de dato por medir. Al terminar, se reemplaza el contenido o se borra la marca.
+\newcommand{\pend}[1]{\textbf{\textcolor{red}{[POR MEDIR: #1]}}}
+% Lo que la guía dice que debe salir; no es una medida propia.
+\newcommand{\esp}[1]{\emph{Esperado según la guía: #1}}
+\def\UrlFont{\small\ttfamily}
+
+\begin{document}
+
+\title{Integración de PLC físicos (Controllino y ESP32 PLC 14) con un laboratorio OT en contenedores: Modbus TCP, Modbus RTU y MQTT}
+
+\author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
+\IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
+Universidad de Cuenca, Cuenca, Ecuador\\
+Asignatura: M8 Informática Industrial\\
+Noviembre de 2026 --- \textbf{\textcolor{red}{PLANTILLA SIN DATOS MEDIDOS}}\\
+efrain.alvarado@ucuenca.edu.ec}}
+
+\maketitle
+
+\begin{abstract}
+\pend{resumen de 150 palabras como máximo, al terminar: qué se conectó, qué se midió (latencia del PLC real frente al simulado, costo de la pasarela, efecto de TLS) y qué se concluye}
+\end{abstract}
+
+\begin{IEEEkeywords}
+Modbus TCP, Modbus RTU, RS-485, MQTT, TLS, Controllino, ESP32, Wireshark, seguridad en redes industriales.
+\end{IEEEkeywords}
+
+\section{Introducción}
+En el laboratorio de la práctica anterior todo era simulado: los equipos de campo eran programas dentro de contenedores. Este trabajo sustituye parte de ellos por \textbf{hardware real} de nivel 0 y 1 de la pirámide de automatización: un Controllino y un ESP32 PLC 14. El SCADA (Ignition, FUXA, Node-RED, OpenPLC) lee y escribe en esos equipos por Modbus TCP, por Modbus RTU sobre RS-485 y por MQTT~\cite{modbus_spec,modbus_tcp,mqtt}. Para el SCADA el cambio es invisible; para el cable y para el analizador de tráfico no lo es. Es la primera vez en el curso que una escritura Modbus tiene un efecto físico: un relé que conmuta.
+
+El informe sigue los cuatro bloques de la guía y los ejercicios E8 a E14. Cada ejercicio termina en una evidencia: una captura de tráfico con su filtro, un pantallazo con los campos señalados, un párrafo de conclusiones y el fragmento de configuración que se tocó.
+
+\section{Montaje y topología}
+\subsection{Equipos realmente usados}
+\pend{modelo del Controllino (MAXI, MEGA o MINI; el MINI no tiene Ethernet ni RS-485 y cambia el reparto), versión del ESP32 PLC 14, fuente de 24 V, switch (si es gestionable o no), adaptador USB-Ethernet y adaptador USB-RS485, equipo anfitrión y sistema operativo}
+
+\subsection{Dos redes}
+La guía separa dos redes. La de los contenedores (\code{172.28.0.0/24}) agrupa los niveles 2 y 3: Ignition, FUXA, Node-RED, OpenPLC, el servidor Mosquitto y el equipo Modbus simulado. La red física (\code{192.168.10.0/24}) agrupa los niveles 0 y 1 y usa una tarjeta de red dedicada (el adaptador USB-Ethernet). El cuadro~\ref{tab:ips} resume las direcciones previstas.
+
+\begin{table}[t]
+\centering
+\caption{Direcciones de la red física (según la guía).}
+\label{tab:ips}
+\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+Equipo & Dirección & Papel \\
+\midrule
+Anfitrión (NIC dedicada) & \code{192.168.10.1} & Docker y capturas \\
+Controllino & \code{192.168.10.11} & Esclavo Modbus TCP o RTU \\
+ESP32 PLC 14 & \code{192.168.10.12} & Esclavo TCP, pasarela, MQTT \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Los PLC no llevan puerta de enlace: un equipo de nivel 0 o 1 sin ruta de salida es una decisión de seguridad. El USB solo sirve para programar y para el monitor serie; la alimentación es de 24 V. Los contenedores llegan a los PLC por uno de dos caminos: \emph{bridge} con traducción de direcciones (por defecto) o \emph{macvlan} (solo Linux). \pend{camino usado y por qué; captura de \code{docker network ls} y de la tabla de direcciones del anfitrión}
+
+\subsection{Cableado}
+\pend{fotografía del montaje con los dos PLC, el switch, la fuente de 24 V y los cables; dibujo del cableado RS-485 (A con A, B con B, masa común, resistencias de 120 $\Omega$ en ambos extremos)}
+
+\section{Firmware y verificación}
+El ESP32 usa la librería Tools40 (esclavo TCP y maestro RTU); el Controllino MAXI usa \code{ArduinoModbus} con \code{Ethernet} y expone ocho coils, ocho entradas discretas y ocho registros de retención. Se verifica desde el anfitrión con \code{mbpoll}: leer cuatro coils, escribir el coil 0 y ver el relé conmutar.
+
+\pend{versiones de las placas y librerías; fragmento del \code{loop} del Controllino y del ESP32 que copia entradas y coils; salida de \code{mbpoll} contra \code{.11} y \code{.12}; foto o video corto del relé}
+
+\esp{el éxito no está en la pantalla, sino en el relé; si ambos equipos responden, el bloque está completo}
+
+\section{Pasarela Modbus RTU a TCP}
+Ignition consulta por Modbus TCP al ESP32, que actúa a la vez como esclavo TCP y como maestro RTU; este habla por RS-485 a 19\,200 baudios, 8N1, con el Controllino como esclavo RTU de identificador 1. El ESP32 copia los registros leídos a su propia tabla TCP. Es el mismo patrón de los \emph{gateways} industriales comerciales y del nodo LoRaWAN de la práctica L10, con otra capa física.
+
+\pend{esquema del flujo SCADA $\rightarrow$ TCP $\rightarrow$ ESP32 $\rightarrow$ RS-485 $\rightarrow$ Controllino; captura con el sniffer serie (identificador, código de función, CRC y silencio entre tramas); fragmento del firmware de la pasarela}
+
+\section{MQTT desde el ESP32}
+El ESP32 publica un nivel cada segundo y se suscribe a un tópico de comandos contra el Mosquitto del laboratorio, al puerto publicado en el anfitrión. El patrón se invierte respecto de Modbus: el SCADA no pregunta; el dispositivo publica y quien necesita el dato se suscribe~\cite{mqtt}. Se repite con un \emph{listener} cifrado (8883) con un certificado autofirmado.
+
+\pend{configuración de Mosquitto (\code{listener}, \code{cafile}, \code{certfile}, \code{keyfile}); captura del PUBLISH en claro con tópico y valor legibles; captura con TLS}
+
+\section{Ejercicios E8 a E14}
+El cuadro~\ref{tab:ej} resume qué pide cada ejercicio y qué resultado anticipa la guía. La columna de resultados queda por completar con datos propios; no se llena con los valores de la guía.
+
+\begin{table*}[t]
+\centering
+\caption{Ejercicios del taller: lo que se mide, lo que anticipa la guía y lo medido.}
+\label{tab:ej}
+\footnotesize
+\begin{tabular}{@{}l p{4.4cm} p{5.6cm} p{4.2cm}@{}}
+\toprule
+Ej. & Qué se mide & Esperado según la guía & Medido \\
+\midrule
+E8 & Latencia (\code{tcp.time\_delta}) de \code{modbus-sim}, OpenPLC y Controllino sondeados a la vez & El Controllino es un orden de magnitud más lento; el periodo de sondeo no puede bajar del tiempo del esclavo más lento & \pend{tiempos} \\
+E9 & Port mirroring frente a captura en la NIC del anfitrión & El espejo ve solo el tráfico del puerto del PLC; la NIC ve además ARP, ESP32 y MQTT & \pend{} \\
+E10 & Ethernet frente a WiFi: latencia, \emph{jitter}, retransmisiones, con y sin interferencia & WiFi sirve para telemetría, no para lazos con plazo & \pend{} \\
+E11 & Tiempo extra de la pasarela frente a consulta TCP directa & Un viaje completo por RS-485 más el proceso del ESP32; si sale cero se lee una copia en caché & \pend{} \\
+E12 & Segmentación con \code{nftables}: solo TCP 502 desde Ignition & Regla en FORWARD, no en INPUT & \pend{} \\
+E13 & Escritura no autorizada y regla de detección & Alertar por códigos 5, 6, 15 y 16 hacia el 502 desde otra IP & \pend{} \\
+E14 & MQTT en claro frente a TLS & Con TLS siguen visibles tamaño, periodicidad y SNI & \pend{} \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Cada ejercicio se documenta con el mismo formato. Se muestra a continuación para E8; los demás se repiten igual.
+
+\subsection{E8: equipo simulado frente a real}
+\begin{itemize}
+\item \textbf{Captura:} \pend{nombre del \code{.pcapng}, filtro de visualización guardado, tamaño y huella}.
+\item \textbf{Pantallazo:} \pend{figura con los campos señalados}.
+\item \textbf{Conclusiones:} \pend{un párrafo respaldado por los tiempos medidos}.
+\item \textbf{Configuración tocada:} \pend{fragmento, no el archivo completo}.
+\end{itemize}
+
+\subsection{E9 a E14}
+\pend{repetir el formato de E8 para cada uno; si algún ejercicio no se pudo hacer, dejarlo escrito con el motivo (por ejemplo, sin switch gestionable no hay port mirroring)}
+
+\section{Problemas y lecciones}
+\pend{fallos reales del montaje (por ejemplo, polaridad A/B, resistencias de terminación, direcciones, NAT, certificados) y cómo se resolvieron}
+
+\section{Conclusiones}
+\pend{al menos tres conclusiones, cada una respaldada por un dato propio}
+
+\begin{thebibliography}{9}
+\bibitem{modbus_spec} Modbus Organization, ``Modbus Application Protocol Specification V1.1b3.''
+\bibitem{modbus_tcp} Modbus Organization, ``Modbus Messaging on TCP/IP Implementation Guide V1.0b.''
+\bibitem{mqtt} OASIS, ``MQTT Version 3.1.1.''
+\end{thebibliography}
+
+\end{document}

@@ -14,6 +14,12 @@ Guía del docente ([[pablo-barbecho]]) de una sesión de **4 horas** sobre el la
 
 **Estado: NO hecho.** Es un taller que exige **hardware real** (los dos PLC, fuente de 24 V, switch, adaptador USB-Ethernet y USB-RS485). Solo está leído e ingerido. El banco virtual del docente (Practicas-Banco-Deet, el de L9/L10) tiene un Controllino y un ESP32 PLC emulados, pero con otro flujo de trabajo (se suben sketches por el portal/API) y **sin** cable, relé ni captura de paquetes reales; no sustituye este taller. *(Lectura propia, no confirmada con el docente.)*
 
+## Qué se ha hecho hasta ahora (2026-11-18)
+
+1. **Lectura e ingesta de la guía** (35 láminas): esta página, más las filas en el índice, la bitácora, la página del módulo y `pendientes.md`.
+2. **Plantilla del informe** (2026-11-18): `Taller3b_entrega/informe_ieee/Informe_Taller3b_PLC_IEEE.tex` (IEEE, 3 págs.) y `Taller3b_entrega/LEEME.md` con la hoja de evidencias por ejercicio. La web admite **un solo PDF** (máx. 15 MB) en la tarjeta «Taller 3b» (sin fecha límite, informe «Pendiente»), así que todo va en un informe, como el del Taller 5. La plantilla trae solo lo ya redactable (introducción, montaje previsto, descripción de cada bloque, tabla E8–E14 con lo que anticipa la guía) y deja cada dato propio con la marca roja `[POR MEDIR: …]`.
+3. **No se hizo nada con hardware:** ni cableado, ni firmware, ni `mbpoll`, ni capturas, ni E8–E14. No existe ningún dato medido de este taller.
+
 ## Qué cambia respecto al Taller 5
 
 El laboratorio deja de ser simulado: Ignition, FUXA y el OpenPLC de Docker leen y escriben en **hardware de nivel 0/1** por Modbus TCP, Modbus RTU (RS485) y MQTT. El SCADA no nota la diferencia; el cable y Wireshark, sí. Es la primera vez en el curso que una escritura Modbus tiene efecto físico: **el relé hace clic**.

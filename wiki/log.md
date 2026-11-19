@@ -1658,3 +1658,6 @@ La guía de la plataforma A acepta un video de respaldo (≤ 3 min, sin cortes e
 
 ## [2026-11-18] ingest | Guía oficial de la práctica L10 (ii-l10-guia-v2.pdf)
 Ingerida la guía oficial de L10 (29 págs.; RN2903 con ESP32 PLC 14; 5 partes, reto, rúbrica de 100 + 10 y 10 entregables) en [[entidades/guia-l10-lorawan-oficial]]. Se comparó con lo hecho en el banco virtual: partes I–V y reto hechos con datos simulados; se añadieron al informe (9 págs.) los ítems 2, 4, 6, 7 y 8 del §i y las cuatro preguntas del §j (cálculos propios, no medidas; las hipótesis del §d no se escribieron antes y el informe lo dice). Quedan: ítem 5 (latencia de tres medios, necesita L7 y L9), serie WiFi en el tablero, foto con antena y croquis, repositorio con README e informe conjunto L9–L10 (fecha `[FECHA]` sin definir).
+
+## [2026-11-18] ingest | Taller 3b (PLC físicos): plantilla del informe
+Se armó la plantilla de un solo informe IEEE para el Taller 3b (`M8_Informatica Industrial/Taller3b_entrega/`, 3 págs., con marcas `[POR MEDIR]` y la hoja de evidencias E8–E14 en `LEEME.md`). El taller sigue sin hacerse: no hay datos medidos. Ver [[entidades/taller-6-plc-fisicos]].
