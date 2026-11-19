@@ -1,6 +1,6 @@
 # Taller 3b (en el PDF «Taller 6»): integración de los PLC físicos
 
-Guía: `../Taller3_PLC_fisicos_INI.pdf` (35 láminas). Resumen en el wiki: `wiki/entidades/taller-6-plc-fisicos.md`.
+Todo el material de esta práctica está en esta carpeta: la guía (`Taller3_PLC_fisicos_INI.pdf`, 35 láminas), la plantilla del informe (`informe_ieee/`) y este archivo. Resumen en el wiki: `wiki/entidades/taller-6-plc-fisicos.md`.
 
 ## Estado (2026-11-18)
 

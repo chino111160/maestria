@@ -10,7 +10,7 @@ estado: pendiente
 
 # Taller 6 — Integración de los PLC físicos (Controllino + ESP32 PLC 14) (M8)
 
-Guía del docente ([[pablo-barbecho]]) de una sesión de **4 horas** sobre el laboratorio `ot-lab` ya en marcha ([[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]]). El archivo se llama `Taller3_PLC_fisicos_INI.pdf` (35 láminas; la web del curso lo muestra como «Taller 3b»), pero el título interno es **«Taller 6 — Integración de los PLC físicos»**: mismo desajuste nombre/título que ya se vio con los Talleres 4 y 5. Fuente cruda: `M8_Informatica Industrial/Taller3_PLC_fisicos_INI.pdf` (copiada desde Descargas; el PDF está en `.gitignore`).
+Guía del docente ([[pablo-barbecho]]) de una sesión de **4 horas** sobre el laboratorio `ot-lab` ya en marcha ([[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]]). El archivo se llama `Taller3_PLC_fisicos_INI.pdf` (35 láminas; la web del curso lo muestra como «Taller 3b»), pero el título interno es **«Taller 6 — Integración de los PLC físicos»**: mismo desajuste nombre/título que ya se vio con los Talleres 4 y 5. Fuente cruda: `M8_Informatica Industrial/Taller3b_entrega/Taller3_PLC_fisicos_INI.pdf` (movida el 2026-11-18 a la carpeta única de esta práctica, junto con la plantilla del informe; el PDF está en `.gitignore`).
 
 **Estado: NO hecho.** Es un taller que exige **hardware real** (los dos PLC, fuente de 24 V, switch, adaptador USB-Ethernet y USB-RS485). Solo está leído e ingerido. El banco virtual del docente (Practicas-Banco-Deet, el de L9/L10) tiene un Controllino y un ESP32 PLC emulados, pero con otro flujo de trabajo (se suben sketches por el portal/API) y **sin** cable, relé ni captura de paquetes reales; no sustituye este taller. *(Lectura propia, no confirmada con el docente.)*
 
