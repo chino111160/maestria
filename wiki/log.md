@@ -1664,3 +1664,6 @@ Se armó la plantilla de un solo informe IEEE para el Taller 3b (`M8_Informatica
 
 ## [2026-11-18] ingest | Taller 3b: plan del laboratorio y firmware de partida
 Plan de laboratorio para el jueves 19-nov (`M8_Informatica Industrial/Taller3b_entrega/PLAN_laboratorio.md`) y los esqueletos de esclavo Modbus TCP del Controllino y del ESP32 tomados de la guía (`firmware/`, sin probar en placa). Ver [[entidades/taller-6-plc-fisicos]].
+
+## [2026-11-18] ingest | Guía oficial de L10 movida a la carpeta de la práctica
+`ii-l10-guia-v2.pdf` pasó de la raíz de `M8_Informatica Industrial/` a `M8_Informatica Industrial/Laboratorio_L10_LoRa/`. Se actualizó la ruta en `wiki/entidades/guia-l10-lorawan-oficial.md` y se añadió la fila en el `LEEME.md` de la carpeta.

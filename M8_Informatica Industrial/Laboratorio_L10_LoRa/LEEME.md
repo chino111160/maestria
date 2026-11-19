@@ -3,6 +3,7 @@
 ## Qué hay aquí
 | Elemento | Para qué |
 |---|---|
+| `ii-l10-guia-v2.pdf` | Guía oficial de la práctica L10 (29 págs.); resumen en `wiki/entidades/guia-l10-lorawan-oficial.md` |
 | `.venv/` | Entorno de Python con `meshtastic`, `pyserial` y `esptool` (no se versiona) |
 | `leer_nodo_at.py` | Lee el mensaje de arranque del nodo por el puerto serie y hace consultas de solo lectura; **oculta las claves** (AppKey, NwkSKey, AppSKey). Opción `--reset` = reinicio normal |
 | `backup_firmware/` | **Copia completa de la memoria flash (8 MB) del nodo 1** — NO se versiona (`.gitignore`) |
