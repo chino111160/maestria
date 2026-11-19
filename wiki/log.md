@@ -1661,3 +1661,6 @@ Ingerida la guía oficial de L10 (29 págs.; RN2903 con ESP32 PLC 14; 5 partes, 
 
 ## [2026-11-18] ingest | Taller 3b (PLC físicos): plantilla del informe
 Se armó la plantilla de un solo informe IEEE para el Taller 3b (`M8_Informatica Industrial/Taller3b_entrega/`, 3 págs., con marcas `[POR MEDIR]` y la hoja de evidencias E8–E14 en `LEEME.md`). El taller sigue sin hacerse: no hay datos medidos. Ver [[entidades/taller-6-plc-fisicos]].
+
+## [2026-11-18] ingest | Taller 3b: plan del laboratorio y firmware de partida
+Plan de laboratorio para el jueves 19-nov (`M8_Informatica Industrial/Taller3b_entrega/PLAN_laboratorio.md`) y los esqueletos de esclavo Modbus TCP del Controllino y del ESP32 tomados de la guía (`firmware/`, sin probar en placa). Ver [[entidades/taller-6-plc-fisicos]].

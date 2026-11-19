@@ -18,7 +18,8 @@ Guía del docente ([[pablo-barbecho]]) de una sesión de **4 horas** sobre el la
 
 1. **Lectura e ingesta de la guía** (35 láminas): esta página, más las filas en el índice, la bitácora, la página del módulo y `pendientes.md`.
 2. **Plantilla del informe** (2026-11-18): `Taller3b_entrega/informe_ieee/Informe_Taller3b_PLC_IEEE.tex` (IEEE, 3 págs.) y `Taller3b_entrega/LEEME.md` con la hoja de evidencias por ejercicio. La web admite **un solo PDF** (máx. 15 MB) en la tarjeta «Taller 3b» (sin fecha límite, informe «Pendiente»), así que todo va en un informe, como el del Taller 5. La plantilla trae solo lo ya redactable (introducción, montaje previsto, descripción de cada bloque, tabla E8–E14 con lo que anticipa la guía) y deja cada dato propio con la marca roja `[POR MEDIR: …]`.
-3. **No se hizo nada con hardware:** ni cableado, ni firmware, ni `mbpoll`, ni capturas, ni E8–E14. No existe ningún dato medido de este taller.
+3. **Plan del laboratorio y programas de partida** (2026-11-18, para el jueves 19-nov, con Controllino y ESP32 PLC 14 confirmados): `Taller3b_entrega/PLAN_laboratorio.md` (antes de salir, los cuatro bloques con tiempos, evidencias por ejercicio, imprevistos) y `firmware/` con el esclavo TCP del Controllino y del ESP32 copiados de las láminas 17–18 (**sin probar en placa**). Las partes específicas de Windows con Docker en WSL2 (IP del adaptador, `mbpoll`, sniffer serie sin `socat`, cortafuegos en vez de `nftables`) están marcadas como adaptaciones sin probar. El esclavo RTU del Controllino y el maestro RTU del ESP32 no están en las láminas y no se escribieron.
+4. **No se hizo nada con hardware:** ni cableado, ni firmware, ni `mbpoll`, ni capturas, ni E8–E14. No existe ningún dato medido de este taller.
 
 ## Qué cambia respecto al Taller 5
 
