@@ -22,7 +22,7 @@ Segundo curso de la serie «Understanding quantum information and computation» 
 | Lección | Estado |
 |---|---|
 | 1. Quantum query algorithms (Deutsch, Deutsch–Jozsa, Bernstein–Vazirani, Simon) | **leída 2026-11-11; releída directa 2026-11-22** |
-| 2. Quantum algorithmic foundations (factorización y mcd, coste computacional, simular computación clásica) | **leída 2026-11-11** |
+| 2. Quantum algorithmic foundations (factorización y mcd, coste computacional, simular computación clásica) | **leída 2026-11-11; releída directa 2026-11-22** |
 | 3. Phase estimation and factoring (estimación de fase, QFT, Shor) | **leída 2026-11-11** |
 | 4. Grover's algorithm | **leída 2026-11-11** |
 | Examen | página de instrucciones leída 2026-11-11; examen no realizado |
@@ -58,6 +58,10 @@ Leída completa por un subagente, sin iniciar sesión ni abrir el examen. Solo t
 ## Relectura directa de la Lección 1 (2026-11-22)
 
 `cuantica/elementos/52_algoritmos_de_consulta.py` (59 comprobaciones, con los fragmentos de Qiskit de la página ejecutados con `Statevector`) respalda la puerta de consulta como permutación, Deutsch (los cuatro circuitos y los estados intermedios), Deutsch–Jozsa (36 funciones aleatorias con el `dj_query` de la página; error probabilístico 2^{−k+1}), Bernstein–Vazirani (el mismo circuito da s), Simon (el ejemplo s = 011, probabilidades uniformes en {y : y·s = 0} para todo s con n = 2 a 4, post-procesado por Gauss mod 2: fallo 1/3 000 con k = n + 10) y un argumento de conteo coherente con la cota clásica de Simon. Sin errores de la página. Pendiente: relectura de las lecciones 2 a 4.
+
+## Relectura directa de la Lección 2 (2026-11-22)
+
+`cuantica/elementos/53_fundamentos_algoritmicos.py` (52 comprobaciones) respalda los números de la página (RSA1024 de 309 cifras y 1024 bits, RSA250 = p·q con p, q primos, `factorint` de 46 cifras, gcd = RSA1024), las codificaciones, los circuitos booleanos (XOR 7 puertas y profundidad 4, semisumador 10, sumador completo 21, sumador de n bits 21n − 11, y con XOR elemental 9n − 5 y 5n − 3), la potenciación modular por cuadrados repetidos, la medición diferida, la Toffoli y las puertas AND, OR y FANOUT, la construcción de Q con limpieza de basura (usable como puerta de consulta en Deutsch–Jozsa) y U|x⟩ = |f(x)⟩ para permutaciones aleatorias con Q_f, SWAP y Q_{f⁻¹}. Sin errores de la página. Pendiente: relectura de las lecciones 3 y 4.
 
 ## Qué NO cubre la Lección 1
 
