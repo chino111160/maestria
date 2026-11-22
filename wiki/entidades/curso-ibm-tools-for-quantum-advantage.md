@@ -25,7 +25,7 @@ Curso sobre las herramientas para obtener resultados útiles con ordenadores cu�
 | 2. Noise and errors | **leída 2026-11-22** |
 | 3. Error suppression | **leída 2026-11-22** |
 | 4. Error mitigation | **leída 2026-11-22** |
-| 5. Error correction I | pendiente |
+| 5. Error correction I | **leída 2026-11-22** |
 | 6. Error correction II | pendiente |
 | 7. Modern workflows | pendiente |
 | Examen | portada leída 2026-11-11; no realizado |
@@ -62,6 +62,14 @@ Mitigación de errores a posteriori: M3 y TREX para la lectura, ZNE (plegado de 
 
 `cuantica/elementos/41_mitigacion_de_errores.py`: **respaldado** — el ejercicio de TREX (⟨Z⟩ 0,09 → 0 con twirling), el ajuste lineal de ZNE (0,959), el «26 %» del M3, el PEC a mano (α = 1,1875, β = −0,0625, γ = 1,375; Monte Carlo 0,499 frente a 0,5) y los valores ideales 0,66514 y 0,71818. **Errores de la página** — (1) el «2,9 % más cerca» y «0,4 % del ideal» de TREX en 20 qubits no salen de sus datos (4,2 puntos; error relativo 5,67 % → 1,09 %), y el qubit que empeora es el 3, no el 16; (2) los comentarios «Clifford» etiquetan rotaciones que no lo son y «RZ(π/8) ≈ T» es falso (T = RZ(π/4)); (3) el PEC «a mano» usa la ⟨Z⟩ ideal como calibración, pero α y β salen solo de p (circular); (4) el twirling de medida por sí solo deja el valor amortiguado en 0,89 del ideal: hace falta la calibración de TREX. No verificado: hardware, las sobrecargas «≈ 5» y «≈ 60» y el ejemplo de Bell de M3 (no repetido).
 
+## Lección 5 — qué dice (paráfrasis)
+
+Detección de errores con post-selección: simetría sobre la cadena medida (GHZ), código `[[4,2,2]]` con síndromes al final, checks de Pauli coherentes (CPC) y códigos espacio-temporales con `qiskit-paulice`, con experimentos en ibm_marrakesh (GHZ de 10 qubits, Bell lógico, carga Clifford de 20 qubits con 10 estabilizadores). Idea: descartar los disparos que fallan un check en vez de corregir, a cambio de menos disparos. Notas en `cuantica/curso-ibm-ventaja/leccion-5-error-correction-i.md`.
+
+## Verificación por simulación (lección 5)
+
+`cuantica/elementos/42_deteccion_de_errores.py`: **respaldado exactamente** — el espacio de código y la tabla de síndromes del `[[4,2,2]]`, la carga de 20 qubits (220 puertas, profundidad 18, 48 CZ), L = −IIIIIIIIIIIYZZIIIIII, el circuito CPC (232 puertas, profundidad 28), 6 de 60 errores detectados a mitad de circuito (2w/3n), la red por la derecha con 1104 CZ (23 veces la carga) y las tablas de hardware en lo aritmético. **Inexactitudes de la página** — (1) los 679 falsos aceptados del `[[4,2,2]]` no pueden venir en su mayoría de errores de peso 2 indetectables (XX, YY, ZZ; 18 de 54), que dejan la paridad par, mientras que el 92,8 % tiene paridad impar (lectura o X tras el check ZZZZ); (2) «cerca de R: qubit 9, 10» cuando R = Z₈Z₉. Matices: techo de Hellinger 0,9092 frente a 0,9071; la ganancia por sobrecarga de la escalera P1 a P9 tiene su máximo en P4. No verificado: hardware, `qiskit-paulice`, «236×» y «10×».
+
 ## Qué NO cubre lo leído
 
-Lecciones 5 a 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
+Lecciones 6 y 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
