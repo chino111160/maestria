@@ -1,7 +1,7 @@
 # Lección 2 — The stabilizer formalism
 
 Base: `https://quantum.cloud.ibm.com/learning/en/courses/foundations-of-quantum-error-correction/stabilizer-formalism/`
-Leída 2026-11-11 (resumen de un subagente; paráfrasis). Las cuatro páginas se leyeron completas; los circuitos son imágenes no vistas. **Sin código ni versión de Qiskit.**
+Leída 2026-11-11 (resumen de un subagente; paráfrasis) y releída directamente 2026-11-22 (ver el final). Las cuatro páginas se leyeron completas; los circuitos son imágenes no vistas. **Sin código ni versión de Qiskit.**
 
 ## introducción (`.../introduction`)
 
@@ -34,3 +34,18 @@ Solo anuncia: observables de Pauli, el código de repetición como código estab
 ## Verificación por simulación
 
 `../08_correccion_errores.py`, parte 5: con los generadores del curso, Shor da [[9,1,3]] (256 elementos en el grupo), el código de 5 qubits da [[5,1,3]] (16 elementos) y la repetición de 3 qubits contra todos los Pauli da [[3,1,1]].
+
+
+## Relectura directa (2026-11-22)
+
+Releí las cuatro páginas yo mismo con el navegador integrado (≈ 34 000 caracteres de `stabilizer-codes` incluidos; las figuras y los diagramas no se ven y la extracción de texto pierde exponentes y subíndices). El resumen de arriba se confirma. Añadidos de la relectura:
+- La página razona que la corrección elegida para cada síndrome es la de **peso mínimo** (empates: cualquiera) y que una operación C corrige E si CE es proporcional a un elemento del estabilizador; con r elementos en el estabilizador, cada C corrige r distintos errores de Pauli y el resto de las clases queda sin corregir salvo que n = r. Demostración de «peso < d/2»: CE tiene el síndrome trivial y peso < d, luego está en el estabilizador.
+- Reconoce que hallar el error de peso mínimo para un síndrome es difícil en general (incluso para códigos clásicos) y que la codificación sí es eficiente por Clifford; «diseñar códigos con buena corrección eficiente es parte del arte».
+
+## Verificación por simulación (relectura)
+
+`../elementos/45_formalismo_estabilizador.py` (NumPy y Qiskit):
+- **Respaldado:** (1) dos Paulis conmutan si y solo si el número de posiciones en conflicto es par; todo observable de Pauli tiene autovalores ±1 con multiplicidad 2^(n−1). (2) La medida no destructiva con un control (H, P controlada, H) da exactamente la probabilidad de +1 (0,876076) y deja los datos en la proyección del estado. (3) Dimensión 2^(n−r) con proyector igual al promedio del estabilizador para repetición de 3, el de 5 qubits, Steane y [[4,2,2]]; con −I en el grupo el espacio de código queda vacío. (4) Los 21 errores de peso 1 del Steane tienen 21 síndromes distintos y no nulos; la distancia es 3; la regla de peso mínimo corrige los 21; el codificador con 3 H y 9 CNOT deja +1 en los seis generadores. (5) Un Clifford envía los 64 Paulis de 3 qubits a 64 Paulis distintos. (6) Cada síndrome recibe 4^n/2^r Paulis (16, 256, 64, 64).
+- **Matices:** en el Steane, la corrección de peso mínimo **falla** en 147 de los 189 errores de peso 2, como cabe con d = 3; el recuento de clases equivalentes por síndrome es 4^(n−r) (4 en repetición, Steane y el de 5 qubits; 16 en el [[4,2,2]]); el texto extraído lo escribe sin el exponente legible, así que lo cito con esta cuenta mía.
+- **Errores o inexactitudes de la página:** ninguno encontrado en lo calculable.
+- **No verificado:** la complejidad O(n²/log n) del codificador, la dureza del decodificador y todo lo que está en figuras.
