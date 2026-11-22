@@ -22,7 +22,7 @@ Cuarto curso de la serie «Understanding quantum information and computation». 
 |---|---|
 | 1. Correcting quantum errors (repetición, Shor de 9 qubits, discretización de errores) | **leída 2026-11-11** |
 | 2. The stabilizer formalism (Pauli, observables, repetición revisada, códigos estabilizadores) | **leída 2026-11-11; releída directa 2026-11-22** |
-| 3. Quantum code constructions (CSS, código toroidal, superficie, color, gross) | **leída 2026-11-11** |
+| 3. Quantum code constructions (CSS, código toroidal, superficie, color, gross) | **leída 2026-11-11; releída directa 2026-11-22** |
 | 4. Fault-tolerant quantum computing (propagación de errores, puertas transversales, estados mágicos, teorema del umbral) | **leída 2026-11-11** |
 
 La lectura la hizo un subagente (resumen parafraseado, páginas completas; los circuitos son imágenes que no vio). Las URL de las lecciones 2 a 4 salen de la tabla de contenidos de la portada.
@@ -53,6 +53,8 @@ El script `cuantica/08_correccion_errores.py` reproduce las cifras de la Lecció
 El script `cuantica/09_css_toricos.py` comprueba la Lección 3 por fuerza bruta: Shor y Steane son CSS, el código de 5 qubits **no**, y el toroidal da [[8,2,2]] y [[18,2,3]] con 2L² − 2 generadores independientes; el decodificador y el umbral del 10 % no se verificaron. El script `cuantica/10_tolerancia_fallos.py` comprueba la Lección 4: la propagación en CNOT, las puertas transversales de Steane (H, S† como S lógica, CNOT entre bloques; T^⊗7 no es T lógica), la T por teleportación con T|+> (fidelidad 1 en ambos resultados) y la concatenación en el modelo de capacidad de código (puertas perfectas; no es el teorema del umbral). La parte 5 del script 08 comprueba la Lección 2: con los generadores del curso, Shor da [[9,1,3]] y el código de 5 qubits [[5,1,3]].
 
 **Relectura directa de la lección 2 (2026-11-22).** `cuantica/elementos/45_formalismo_estabilizador.py` respalda todo lo calculable: conmutación por paridad, observables ±1 de rango 2^(n−1), medida con un control, dimensión 2^(n−r) y proyector como promedio del estabilizador (repetición, 5 qubits, Steane, `[[4,2,2]]`), condición −I, 21 síndromes distintos del Steane, distancia 3, Clifford que conjuga Paulis en Paulis, 4^n/2^r Paulis por síndrome y codificador del Steane con 3 H y 9 CNOT. Matiz: la regla de peso mínimo falla en 147 de 189 errores de peso 2 (d = 3). Sin errores de la página.
+
+**Relectura directa de la lección 3 (2026-11-22).** `cuantica/elementos/46_codigos_css_y_toricos.py` respalda el Hamming `[7,4,3]` y su dual, la compatibilidad CSS y el espacio de código como superposición de u ⊕ D_X, la corrección del Steane contra los 21 errores de un qubit, el toroidal (rango 2L² − 2, k = 2, distancia L = 3 y 4), el criterio de lazos por líneas (1200/1200) y el rotado (9 y 25 qubits, k = 1). Matiz: simulando emparejamiento de peso mínimo para bit-flip las curvas se cruzan en p ≈ 0,10; ese es el umbral solo de X, no el de errores de Pauli con X, Y, Z equiprobables (≈ 0,15 por cuenta, no simulado). Sin errores de la página; no verificado el `[[19,1,5]]` de color.
 
 **Curso completo.** Las cuatro lecciones y la página del examen (20 preguntas, 16 aciertos, insignia en Credly; no realizado) están leídas.
 

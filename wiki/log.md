@@ -1705,3 +1705,7 @@ Leída completa (21 097 caracteres; visión general sin código; sin vídeo, fig
 ## [2026-11-22] ingest | Curso IBM Foundations of QEC, lección 2 (relectura directa)
 
 Relectura directa de las cuatro páginas de `stabilizer-formalism` (el curso se había ingerido el 2026-11-11 por resumen de subagente). Verificada con NumPy y Qiskit (`cuantica/elementos/45_formalismo_estabilizador.py`, paso 45). **Respalda** todo lo calculable (conmutación, observables, medida con un control, dimensión y proyector, síndromes y distancia del Steane, Clifford, reparto 4^n/2^r, codificador). **Matiz:** la corrección de peso mínimo falla en 147 de 189 errores de peso 2 del Steane (d = 3). Sin errores de la página. Ficha: [[entidades/curso-ibm-foundations-quantum-error-correction]]. Pendiente: relecturas de las lecciones 3 y 4.
+
+## [2026-11-22] ingest | Curso IBM Foundations of QEC, lección 3 (relectura directa)
+
+Relectura directa de las cuatro páginas de `quantum-code-constructions`. Verificada con NumPy y networkx (`cuantica/elementos/46_codigos_css_y_toricos.py`, paso 46). **Respalda** Hamming y dual, CSS y espacio de código, Steane 21/21, toroidal (2L² − 2, k = 2, d = L = 3 y 4), criterio de lazos 1200/1200, rotado d = 3 y 5. **Matiz:** el umbral ≈ 10 % simulado con blossom es el de bit-flip (cruce en p ≈ 0,10, L = 4, 6, 8); con X, Y, Z equiprobables sería ≈ 0,15 por cuenta. No verificado: `[[19,1,5]]` de color. Ficha: [[entidades/curso-ibm-foundations-quantum-error-correction]]. Pendiente: relectura de la lección 4.
