@@ -27,7 +27,7 @@ Curso sobre las herramientas para obtener resultados útiles con ordenadores cu�
 | 4. Error mitigation | **leída 2026-11-22** |
 | 5. Error correction I | **leída 2026-11-22** |
 | 6. Error correction II | **leída 2026-11-22** |
-| 7. Modern workflows | pendiente |
+| 7. Modern workflows | **leída 2026-11-22** |
 | Examen | portada leída 2026-11-11; no realizado |
 
 Lectura con el navegador integrado (texto completo de la página). ## Lección 1 — qué dice (paráfrasis)
@@ -78,6 +78,14 @@ Cuándo es la corrección con decodificación la herramienta adecuada: código d
 
 `cuantica/elementos/43_correccion_de_errores_y_qldpc.py`: **respaldado** — la repetición (síndromes, cruce en p = 1/2), el ajuste de superficie (d = 21, 881 qubits), la tabla k d²/n, la construcción BB con sus polinomios (H_X H_Zᵀ = 0, k = 12, filas de peso 6, columnas de peso 3), las distancias exactas 6 de `[[72,12,6]]` y del toroidal de 144 (el gross: d ≥ 7, el 12 queda citado), la inyección de T (m = 0 → T, m = 1 → T† y S lo corrige) y el 35 del 15 a 1. **Inexactitudes menores** — la tabla de búsqueda mezcla X + Z (gross) con «por tipo» (el resto); el ejemplo de destilación usa un error crudo de 10⁻² mientras que la parte 2 usa 10⁻³; 288 frente a 2892 compara d = 12 con d = 11 (con d = 12 serían 3444). No verificado: simulación circuital del artículo BB, hoja de ruta y fechas, resultados de 2026 que cita.
 
+## Lección 7 — qué dice (paráfrasis)
+
+Visión general (sin código) de las herramientas modernas: modelo de ejecución dirigida (Samplomatic define recetas por cajas del circuito y Executor las ejecuta), mapeadores de optimización y fermiónico, fórmulas multiproducto, AQC-Tensor, transpilación, retropropagación de operadores, absorción de ruido propagado (PNA), corte de circuitos, conos de luz sombreados (SLC) y NoiseLearnerV3. Notas en `cuantica/curso-ibm-ventaja/leccion-7-modern-workflows.md`.
+
+## Verificación por simulación (lección 7)
+
+`cuantica/elementos/44_flujos_modernos.py`: **respaldado** — Z₅ retropropagado por la escalera de CNOT es ZZZZZZ y mantiene el valor esperado, ningún error de Pauli fuera del cono de luz cambia la medida, y las MPF de 2.º orden dan más precisión con circuitos más cortos (error 0,0037 con profundidad 4 frente a 0,041 del Trotter simple). **Inexactitudes** — (1) un canal no unitario tipo T1 en un qubit tras la última puerta no puede afectar a la medida de otro qubit (no señalización; con un par de Bell las marginales no cambian), así que no es una excepción al cono de luz, como dice la página; (2) las etapas de transpilación van en Qiskit como layout, routing, translation (la página pone traducción antes del enrutamiento). Omite el sobremuestreo del corte de circuitos. No verificado: Samplomatic, Executor, NoiseLearnerV3, SLC, PNA y AQC-Tensor (no instalados).
+
 ## Qué NO cubre lo leído
 
-Lección 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
+Solo el examen (en desarrollo, no realizado) y las partes plegadas, respuestas ocultas, vídeos y figuras de cada lección; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas, y cualquier ejecución en hardware.
