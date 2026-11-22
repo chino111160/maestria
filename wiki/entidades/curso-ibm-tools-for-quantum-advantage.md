@@ -26,7 +26,7 @@ Curso sobre las herramientas para obtener resultados útiles con ordenadores cu�
 | 3. Error suppression | **leída 2026-11-22** |
 | 4. Error mitigation | **leída 2026-11-22** |
 | 5. Error correction I | **leída 2026-11-22** |
-| 6. Error correction II | pendiente |
+| 6. Error correction II | **leída 2026-11-22** |
 | 7. Modern workflows | pendiente |
 | Examen | portada leída 2026-11-11; no realizado |
 
@@ -70,6 +70,14 @@ Detección de errores con post-selección: simetría sobre la cadena medida (GHZ
 
 `cuantica/elementos/42_deteccion_de_errores.py`: **respaldado exactamente** — el espacio de código y la tabla de síndromes del `[[4,2,2]]`, la carga de 20 qubits (220 puertas, profundidad 18, 48 CZ), L = −IIIIIIIIIIIYZZIIIIII, el circuito CPC (232 puertas, profundidad 28), 6 de 60 errores detectados a mitad de circuito (2w/3n), la red por la derecha con 1104 CZ (23 veces la carga) y las tablas de hardware en lo aritmético. **Inexactitudes de la página** — (1) los 679 falsos aceptados del `[[4,2,2]]` no pueden venir en su mayoría de errores de peso 2 indetectables (XX, YY, ZZ; 18 de 54), que dejan la paridad par, mientras que el 92,8 % tiene paridad impar (lectura o X tras el check ZZZZ); (2) «cerca de R: qubit 9, 10» cuando R = Z₈Z₉. Matices: techo de Hellinger 0,9092 frente a 0,9071; la ganancia por sobrecarga de la escalera P1 a P9 tiene su máximo en P4. No verificado: hardware, `qiskit-paulice`, «236×» y «10×».
 
+## Lección 6 — qué dice (paráfrasis)
+
+Cuándo es la corrección con decodificación la herramienta adecuada: código de repetición, código de superficie y cota BPT, códigos qLDPC bivariate-bicycle (gross `[[144,12,12]]` con 288 físicos frente a ≈ 2900 de la superficie), computación universal (inyección de T, destilación 15 a 1), decodificadores (emparejamiento, BP + OSD, Relay-BP), hoja de ruta modular de IBM y el marco de ventaja de Lanes et al. con un modelo esquemático del punto de cruce. Notas en `cuantica/curso-ibm-ventaja/leccion-6-error-correction-ii.md`.
+
+## Verificación por simulación (lección 6)
+
+`cuantica/elementos/43_correccion_de_errores_y_qldpc.py`: **respaldado** — la repetición (síndromes, cruce en p = 1/2), el ajuste de superficie (d = 21, 881 qubits), la tabla k d²/n, la construcción BB con sus polinomios (H_X H_Zᵀ = 0, k = 12, filas de peso 6, columnas de peso 3), las distancias exactas 6 de `[[72,12,6]]` y del toroidal de 144 (el gross: d ≥ 7, el 12 queda citado), la inyección de T (m = 0 → T, m = 1 → T† y S lo corrige) y el 35 del 15 a 1. **Inexactitudes menores** — la tabla de búsqueda mezcla X + Z (gross) con «por tipo» (el resto); el ejemplo de destilación usa un error crudo de 10⁻² mientras que la parte 2 usa 10⁻³; 288 frente a 2892 compara d = 12 con d = 11 (con d = 12 serían 3444). No verificado: simulación circuital del artículo BB, hoja de ruta y fechas, resultados de 2026 que cita.
+
 ## Qué NO cubre lo leído
 
-Lecciones 6 y 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
+Lección 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
