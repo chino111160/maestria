@@ -22,7 +22,7 @@ Curso sobre las herramientas para obtener resultados útiles con ordenadores cu�
 | Lección | Estado |
 |---|---|
 | 1. Introduction | **leída 2026-11-22** |
-| 2. Noise and errors | pendiente |
+| 2. Noise and errors | **leída 2026-11-22** |
 | 3. Error suppression | pendiente |
 | 4. Error mitigation | pendiente |
 | 5. Error correction I | pendiente |
@@ -38,6 +38,14 @@ Define la ventaja cuántica (salida verificable y separación cuántica en efici
 
 `cuantica/elementos/38_twirling_ruido.py` (lección 1; un qubit, NumPy): solo la afirmación sobre el twirling es comprobable y **se respalda** — tras el twirling la matriz chi de un error coherente queda diagonal (probabilidades 0,99/0,01), con la misma fidelidad de proceso; la infidelidad crece como n² sin twirling (0,71 con n = 20) y casi linealmente con él (0,048). **Matiz:** el twirling no mejora el canal, solo cambia cómo se acumula; en el amortiguamiento de amplitud pierde el sesgo hacia |0⟩ (0,8 → 0,9). No verificable: la definición de ventaja, el continuo de técnicas y la combinación entre ellas.
 
+## Lección 2 — qué dice (paráfrasis)
+
+Distingue ruido, error e incertidumbre estadística; fuentes de ruido (térmico, diafonía, puertas imperfectas, ruido de lectura); experimentos de relajación T1 y de acumulación de error coherente en ibm_boston con modelo de Aer; clasificación SPAM, coherente e incoherente; matrices de densidad, canales CPTP y Kraus (relajación, desfase, Pauli); errores coherentes como unitarios; ECR, propagación de errores y Shaded Lightcones. Notas en `cuantica/curso-ibm-ventaja/leccion-2-noise-and-errors.md`.
+
+## Verificación por simulación (lección 2)
+
+`cuantica/elementos/39_ruido_y_errores.py`: **errores de la página** — (1) el canal de desfase con p = 1 − e^{−t/T2} da una coherencia ½(2e^{−t/T2} − 1) que se vuelve negativa (el desfase real da ½e^{−t/T2}); (2) el texto compara 0,392 y «60 puertas» con los números de la propia página, que dan 3920 puertas = 0,97 T1 y 0,3776; (3) contradice la regla del CNOT al decir que en ECR los Z del objetivo no se propagan al control; (4) dice que el ZZ no se cancela con el eco porque conmuta, pero la X de eco anticonmuta con ZZ. **Respaldado:** el modelo T1 de Aer, las Kraus de relajación, la sobrerrotación coherente (⟨Z⟩ = cos(0,05 d), negativo desde d ≈ 31; el estocástico apenas baja) y las reglas del CNOT. Matices físicos: 10⁻²⁴ J ↔ 72 mK, un transmon real de 5 GHz ↔ 240 mK y ≈ 20 µeV. No verificado: hardware y fórmulas rotas por la extracción.
+
 ## Qué NO cubre lo leído
 
-Lecciones 2 a 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
+Lecciones 3 a 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.

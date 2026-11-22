@@ -5,7 +5,7 @@ Portada: <https://quantum.cloud.ibm.com/learning/courses/tools-for-quantum-advan
 | Lección | Página (slug) | Notas | Estado |
 |---|---|---|---|
 | 1. Introduction | `introduction` | [leccion-1-introduction.md](leccion-1-introduction.md) | leída 2026-11-22 |
-| 2. Noise and errors | `noise-and-errors` | — | pendiente |
+| 2. Noise and errors | `noise-and-errors` | [leccion-2-noise-and-errors.md](leccion-2-noise-and-errors.md) | leída 2026-11-22 |
 | 3. Error suppression | `error-suppression` | — | pendiente |
 | 4. Error mitigation | `error-mitigation` | — | pendiente |
 | 5. Error correction I | `error-correction-i` | — | pendiente |
@@ -13,4 +13,4 @@ Portada: <https://quantum.cloud.ibm.com/learning/courses/tools-for-quantum-advan
 | 7. Modern workflows | `modern-workflows` | — | pendiente |
 | Examen | `exam` | — | según la portada, el examen y la insignia siguen en desarrollo y las lecciones se publican por etapas; no lo realizo |
 
-Las páginas las leo con el navegador integrado (texto completo, no resumen) y verifico cada afirmación con scripts en [`../elementos/`](../elementos/) (a partir del 38): [`../elementos/38_twirling_ruido.py`](../elementos/38_twirling_ruido.py) (lección 1). Enlaza con [`../curso-ibm-qec/`](../curso-ibm-qec/) (corrección de errores) y [`../curso-ibm-vad/`](../curso-ibm-vad/README.md) (mitigación en VQE).
+Las páginas las leo con el navegador integrado (texto completo, no resumen) y verifico cada afirmación con scripts en [`../elementos/`](../elementos/) (a partir del 38): [`../elementos/38_twirling_ruido.py`](../elementos/38_twirling_ruido.py) (lección 1) y [`../elementos/39_ruido_y_errores.py`](../elementos/39_ruido_y_errores.py) (lección 2). Enlaza con [`../curso-ibm-qec/`](../curso-ibm-qec/) (corrección de errores) y [`../curso-ibm-vad/`](../curso-ibm-vad/README.md) (mitigación en VQE).
