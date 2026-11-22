@@ -1729,3 +1729,7 @@ Relectura directa de las cuatro páginas de `general-measurements`. Verificada c
 ## [2026-11-22] ingest | Curso IBM General formulation of QI, lección 4 (relectura directa)
 
 Relectura directa de las tres páginas de `purifications-and-fidelity`; con ella termina la relectura directa de las cuatro lecciones del curso (ingerido el 2026-11-11 por subagente). Verificada con NumPy (`cuantica/elementos/51_purificaciones_y_fidelidad.py`, paso 51, 91 comprobaciones). **Respalda** purificaciones, Schmidt, equivalencia unitaria, superdense coding, el núcleo del argumento de bit commitment, HJW con la medición explícita, fidelidad (monotonía, Fuchs–van de Graaf), medición suave y Uhlmann. Sin errores de la página. Ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]].
+
+## [2026-11-22] ingest | Curso IBM Fundamentals of quantum algorithms, lección 1 (relectura directa)
+
+Relectura directa de las cinco páginas de `quantum-query-algorithms`. Verificada con NumPy y Qiskit (`cuantica/elementos/52_algoritmos_de_consulta.py`, paso 52, 59 comprobaciones, incluidos los fragmentos de código de la página). **Respalda** la puerta de consulta, Deutsch, Deutsch–Jozsa (error probabilístico 2^{−k+1}), Bernstein–Vazirani y Simon (probabilidades y post-procesado mod 2; la cota clásica solo como conteo). Sin errores de la página. Ficha: [[entidades/curso-ibm-fundamentals-of-quantum-algorithms]]. Pendiente: relectura de las lecciones 2 a 4.
