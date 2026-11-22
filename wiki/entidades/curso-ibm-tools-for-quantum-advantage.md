@@ -23,7 +23,7 @@ Curso sobre las herramientas para obtener resultados útiles con ordenadores cu�
 |---|---|
 | 1. Introduction | **leída 2026-11-22** |
 | 2. Noise and errors | **leída 2026-11-22** |
-| 3. Error suppression | pendiente |
+| 3. Error suppression | **leída 2026-11-22** |
 | 4. Error mitigation | pendiente |
 | 5. Error correction I | pendiente |
 | 6. Error correction II | pendiente |
@@ -46,6 +46,14 @@ Distingue ruido, error e incertidumbre estadística; fuentes de ruido (térmico,
 
 `cuantica/elementos/39_ruido_y_errores.py`: **errores de la página** — (1) el canal de desfase con p = 1 − e^{−t/T2} da una coherencia ½(2e^{−t/T2} − 1) que se vuelve negativa (el desfase real da ½e^{−t/T2}); (2) el texto compara 0,392 y «60 puertas» con los números de la propia página, que dan 3920 puertas = 0,97 T1 y 0,3776; (3) contradice la regla del CNOT al decir que en ECR los Z del objetivo no se propagan al control; (4) dice que el ZZ no se cancela con el eco porque conmuta, pero la X de eco anticonmuta con ZZ. **Respaldado:** el modelo T1 de Aer, las Kraus de relajación, la sobrerrotación coherente (⟨Z⟩ = cos(0,05 d), negativo desde d ≈ 31; el estocástico apenas baja) y las reglas del CNOT. Matices físicos: 10⁻²⁴ J ↔ 72 mK, un transmon real de 5 GHz ↔ 240 mK y ≈ 20 µeV. No verificado: hardware y fórmulas rotas por la extracción.
 
+## Lección 3 — qué dice (paráfrasis)
+
+Supresión y adaptación del ruido: desacoplamiento dinámico (XX para desfase puro, XY4/XY8 en general; solo para reposos largos) con un experimento de Ramsey de 10 qubits en ibm_fez, y twirling de Pauli de las puertas de dos qubits (pares CX, GHZ sin mejora, circuito RTZ). Dice que el twirling remodela el ruido coherente en estocástico, no lo reduce. Notas en `cuantica/curso-ibm-ventaja/leccion-3-error-suppression.md`.
+
+## Verificación por simulación (lección 3)
+
+`cuantica/elementos/40_supresion_de_errores.py`: **errores de la página** — (1) la explicación de por qué el twirling empeora el GHZ es inconsistente: el twirling de Pauli de un error ZZ solo da {I, ZZ} (sin X, Y), y con el modelo de la página la fidelidad del GHZ es 1,0000 con y sin twirling; (2) «el primer retardo equivale a unas 100 puertas» es en realidad 20; «más de un 20 % mejor» solo desde el tercer punto (12; 14; 20; 29; 41 %); (3) la tabla «DD(XY4)» imprime los datos de XX; (4) la «profundidad de dos qubits» 15 cuenta las barreras (son 10 CZ). **Respaldado:** XX refocaliza el ruido estático en Z, XY4 deja el estado invariante, XX no cubre el ruido en X (0,87 de media frente a 0,998 de XY4), los 16 twirls del CNOT son exactos y el twirling frena la acumulación coherente (⟨X⟩ de −0,42 a +0,82 en 5 capas). No verificado: hardware y el ajuste de juguete a los datos de la página (no concluyente).
+
 ## Qué NO cubre lo leído
 
-Lecciones 3 a 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
+Lecciones 4 a 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
