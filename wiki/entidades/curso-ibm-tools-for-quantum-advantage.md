@@ -24,7 +24,7 @@ Curso sobre las herramientas para obtener resultados útiles con ordenadores cu�
 | 1. Introduction | **leída 2026-11-22** |
 | 2. Noise and errors | **leída 2026-11-22** |
 | 3. Error suppression | **leída 2026-11-22** |
-| 4. Error mitigation | pendiente |
+| 4. Error mitigation | **leída 2026-11-22** |
 | 5. Error correction I | pendiente |
 | 6. Error correction II | pendiente |
 | 7. Modern workflows | pendiente |
@@ -54,6 +54,14 @@ Supresión y adaptación del ruido: desacoplamiento dinámico (XX para desfase p
 
 `cuantica/elementos/40_supresion_de_errores.py`: **errores de la página** — (1) la explicación de por qué el twirling empeora el GHZ es inconsistente: el twirling de Pauli de un error ZZ solo da {I, ZZ} (sin X, Y), y con el modelo de la página la fidelidad del GHZ es 1,0000 con y sin twirling; (2) «el primer retardo equivale a unas 100 puertas» es en realidad 20; «más de un 20 % mejor» solo desde el tercer punto (12; 14; 20; 29; 41 %); (3) la tabla «DD(XY4)» imprime los datos de XX; (4) la «profundidad de dos qubits» 15 cuenta las barreras (son 10 CZ). **Respaldado:** XX refocaliza el ruido estático en Z, XY4 deja el estado invariante, XX no cubre el ruido en X (0,87 de media frente a 0,998 de XY4), los 16 twirls del CNOT son exactos y el twirling frena la acumulación coherente (⟨X⟩ de −0,42 a +0,82 en 5 capas). No verificado: hardware y el ajuste de juguete a los datos de la página (no concluyente).
 
+## Lección 4 — qué dice (paráfrasis)
+
+Mitigación de errores a posteriori: M3 y TREX para la lectura, ZNE (plegado de puertas, PEA) y PEC (cuasi-probabilidades, coste γ² exponencial en la profundidad), con experimentos en ibm_fez (GHZ, RX(7π/8) en 20 qubits, Hamiltoniano tipo Ising de 6 y 30 qubits) y un ejemplo a mano de PEC con un canal despolarizante. Dice que ZNE y PEC son alternativas, no capas, y que DD interfiere con ambas. Notas en `cuantica/curso-ibm-ventaja/leccion-4-error-mitigation.md`.
+
+## Verificación por simulación (lección 4)
+
+`cuantica/elementos/41_mitigacion_de_errores.py`: **respaldado** — el ejercicio de TREX (⟨Z⟩ 0,09 → 0 con twirling), el ajuste lineal de ZNE (0,959), el «26 %» del M3, el PEC a mano (α = 1,1875, β = −0,0625, γ = 1,375; Monte Carlo 0,499 frente a 0,5) y los valores ideales 0,66514 y 0,71818. **Errores de la página** — (1) el «2,9 % más cerca» y «0,4 % del ideal» de TREX en 20 qubits no salen de sus datos (4,2 puntos; error relativo 5,67 % → 1,09 %), y el qubit que empeora es el 3, no el 16; (2) los comentarios «Clifford» etiquetan rotaciones que no lo son y «RZ(π/8) ≈ T» es falso (T = RZ(π/4)); (3) el PEC «a mano» usa la ⟨Z⟩ ideal como calibración, pero α y β salen solo de p (circular); (4) el twirling de medida por sí solo deja el valor amortiguado en 0,89 del ideal: hace falta la calibración de TREX. No verificado: hardware, las sobrecargas «≈ 5» y «≈ 60» y el ejemplo de Bell de M3 (no repetido).
+
 ## Qué NO cubre lo leído
 
-Lecciones 4 a 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
+Lecciones 5 a 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
