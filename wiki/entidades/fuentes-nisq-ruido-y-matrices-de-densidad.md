@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M3]
 tags: [cuantica, nisq, ruido, mitigacion-de-errores, matrices-de-densidad, fuentes-web]
 fecha_creacion: 2026-11-11
-fecha_actualizacion: 2026-11-11
+fecha_actualizacion: 2026-11-22
 fuentes: 3
 estado: activo
 ---
@@ -99,3 +99,8 @@ Leída completa por un subagente (sin iniciar sesión ni abrir el examen). La p�
 ## Ver también
 
 [[conceptos/mecanica-cuantica-basica]], [[entidades/proyecto-cuantica]], [[entidades/curso-ibm-foundations-quantum-error-correction]], [[entidades/curso-ibm-basics-of-quantum-information]]
+
+
+## 11. Adenda — relectura directa del curso *General formulation* (2026-11-22)
+
+A partir del 2026-11-22 las lecciones del curso se releen una a una de forma directa (el 2026-11-11 se ingirieron por un subagente y un extractor pequeño). Estado y notas en `cuantica/curso-ibm-general/README.md`. **Lección 1 (matrices de densidad), releída entera:** `cuantica/elementos/48_matrices_de_densidad.py` respalda las condiciones de densidad y PSD, los estados puros y su fidelidad, las combinaciones convexas con el estado I/2 independiente de la base, el teorema espectral y la propiedad cíclica de la traza, la parametrización de Bloch (incluido que el qutrit no es una bola), los cuatro Bell con reducidos I/2, las tres formas de la traza parcial y la no señalización. Sin errores de la página; la matriz de |v⟩⟨v| se lee mal en el texto extraído pero el TeX original es correcto. Pendiente: relectura directa de las lecciones 2 a 4.
