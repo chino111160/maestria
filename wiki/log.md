@@ -1673,3 +1673,7 @@ Se armó `M8_Informatica Industrial/Laboratorio_L10_LoRa/reto2_nodo/PLAN_laborat
 
 ## [2026-11-19] ingest | L10: laboratorio real con el ChirpStack compartido (guardado el 20-nov)
 Material nuevo en Descargas (no versionado): `Guia_Gateway_Comun_Tenants.pdf`, `Guia_Configuracion_Paso_a_Paso.pdf` y el firmware `NodoHeltecL10.ino` (sin leer `credenciales.h`). El 19-nov se creó el tenant, el perfil y la aplicación en el ChirpStack del docente (`192.168.8.101:8089`) y el panel mostró un dispositivo activo en DR3. Se explicó la práctica completa con teoría; el usuario la deja ahí y continúa el **miércoles 25-nov-2026** (ver `estudio/pendientes.md`). El plan `reto2_nodo/PLAN_laboratorio.md` queda parcialmente superado: la pasarela es la común del docente y el firmware es el suyo.
+
+## [2026-11-22] ingest | Curso IBM Tools for Quantum Advantage, lección 1 (Introduction)
+
+Leída completa (3189 caracteres; conceptual, sin código ni figuras). Define ventaja cuántica y las cuatro familias de herramientas (supresión, mitigación, detección, corrección). Solo el twirling de Pauli es comprobable: respaldado con un qubit (chi diagonal tras el twirling, misma fidelidad de proceso, infidelidad de n² a casi lineal); matiz: no mejora el canal y pierde el sesgo del amortiguamiento de amplitud. Nuevo `cuantica/elementos/38_twirling_ruido.py` (paso 38). Ficha: [[entidades/curso-ibm-tools-for-quantum-advantage]]. Pendiente: lecciones 2 a 7.

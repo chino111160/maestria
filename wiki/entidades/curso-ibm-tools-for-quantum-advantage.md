@@ -21,7 +21,7 @@ Curso sobre las herramientas para obtener resultados útiles con ordenadores cu�
 
 | Lección | Estado |
 |---|---|
-| 1. Introduction | pendiente |
+| 1. Introduction | **leída 2026-11-22** |
 | 2. Noise and errors | pendiente |
 | 3. Error suppression | pendiente |
 | 4. Error mitigation | pendiente |
@@ -30,8 +30,14 @@ Curso sobre las herramientas para obtener resultados útiles con ordenadores cu�
 | 7. Modern workflows | pendiente |
 | Examen | portada leída 2026-11-11; no realizado |
 
-Lectura con el navegador integrado (texto completo de la página). Solo he leído la portada y el índice; ninguna lección todavía.
+Lectura con el navegador integrado (texto completo de la página). ## Lección 1 — qué dice (paráfrasis)
+
+Define la ventaja cuántica (salida verificable y separación cuántica en eficiencia, coste o precisión) y presenta cuatro familias de herramientas en un continuo hacia la tolerancia a fallos: supresión, mitigación, detección y corrección; con fronteras difusas (detección con descarte de disparos; el twirling de Pauli como «adaptación del ruido»). Dice que las técnicas se pueden combinar. Es conceptual, sin código ni cifras. Notas en `cuantica/curso-ibm-ventaja/leccion-1-introduction.md`.
+
+## Verificación por simulación
+
+`cuantica/elementos/38_twirling_ruido.py` (lección 1; un qubit, NumPy): solo la afirmación sobre el twirling es comprobable y **se respalda** — tras el twirling la matriz chi de un error coherente queda diagonal (probabilidades 0,99/0,01), con la misma fidelidad de proceso; la infidelidad crece como n² sin twirling (0,71 con n = 20) y casi linealmente con él (0,048). **Matiz:** el twirling no mejora el canal, solo cambia cómo se acumula; en el amortiguamiento de amplitud pierde el sesgo hacia |0⟩ (0,8 → 0,9). No verificable: la definición de ventaja, el continuo de técnicas y la combinación entre ellas.
 
 ## Qué NO cubre lo leído
 
-Las siete lecciones y el examen.
+Lecciones 2 a 7 y el examen; cifras de tasas de error, costes de muestreo y criterios para escoger entre técnicas.
