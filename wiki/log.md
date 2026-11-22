@@ -1721,3 +1721,7 @@ Relectura directa de las cinco páginas de `density-matrices` (el curso se habí
 ## [2026-11-22] ingest | Curso IBM General formulation of QI, lección 2 (relectura directa)
 
 Relectura directa de las cuatro páginas de `quantum-channels`. Verificada con NumPy (`cuantica/elementos/49_canales_cuanticos.py`, paso 49). **Respalda** todo lo calculable: transposición no CP, reset y dephasing sobre la mitad de un Bell, los tres circuitos de Stinespring, los seis conjuntos de Kraus (Ω con 4), las Choi citadas, la recuperación de Φ desde J y la demostración de equivalencia con canales aleatorios (2→2, 2→3, 3→2). Sin errores de la página; confirmado que no menciona T1, amortiguamiento de amplitud ni bit-flip. Ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]]. Pendiente: relectura de las lecciones 3 y 4.
+
+## [2026-11-22] ingest | Curso IBM General formulation of QI, lección 3 (relectura directa)
+
+Relectura directa de las cuatro páginas de `general-measurements`. Verificada con NumPy (`cuantica/elementos/50_mediciones_generales.py`, paso 50, 90 comprobaciones). **Respalda** los ejemplos de medición, la medición como canal (Kraus, Choi), las mediciones parciales, el teorema de Naimark con POVM aleatorios (incluida la libertad de las no destructivas), Helstrom, HYKL (tetraedrica y trine óptimas) y la tomografía Pauli y tetraedrica (el estimador puede no ser PSD). Sin errores de la página. Ficha: [[entidades/fuentes-nisq-ruido-y-matrices-de-densidad]]. Pendiente: relectura de la lección 4.
