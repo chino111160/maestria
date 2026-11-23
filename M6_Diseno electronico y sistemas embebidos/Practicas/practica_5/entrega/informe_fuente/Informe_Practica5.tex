@@ -43,7 +43,7 @@ El nodo simula un tablero eléctrico. La corriente se representa con un potenci�
 \end{itemize}
 
 \section{Circuito y herramientas}
-El circuito (Tabla~\ref{tab:pines}) se armó en el simulador Wokwi con un ESP32. El programa está escrito en C con ESP-IDF. La guía pedía la versión 5 de ESP-IDF; las Partes 1 y 2 se hicieron con la 5.3 y la Parte 3 con la 6.1. Al final se compilaron las tres con la 6.1 y se repitieron en el simulador las pruebas de las Partes 1 y 2. Esto importa porque la versión 6.1 usa menos stack, así que los números de la Parte 3 valen para ella.
+El circuito (Tabla~\ref{tab:pines}) se armó en el simulador Wokwi con un ESP32. El programa está escrito en C con ESP-IDF, el programa de desarrollo del fabricante del chip. La guía pedía la versión 5 de ESP-IDF; las Partes 1 y 2 se hicieron con la 5.3 y la Parte 3 con la 6.1. Al final se compilaron las tres con la 6.1 y se repitieron en el simulador las pruebas de las Partes 1 y 2. Esto importa porque la versión 6.1 usa menos stack, así que los números de la Parte 3 valen para ella.
 
 \begin{table}[t]
 \centering
@@ -98,7 +98,7 @@ Una decisión importante: el LED se enciende solo en el momento en que la corrie
 
 \textbf{Resultados.} En una prueba de 2 minutos con 33 ráfagas de pulsaciones se obtuvieron 124 paneles ordenados, sin mezclas, y 33 alarmas reconocidas de 33. La respuesta del pulsador tardó entre 19 y 40 microsegundos, muy por debajo de los 50~ms pedidos. Con la versión 6.1 la prueba funcional se repitió y dio el mismo resultado.
 
-\textbf{Una limitación.} La cola de 10 elementos de la guía es corta: entre dos impresiones del panel llegan 10 lecturas de corriente y 1 de temperatura, y la de temperatura se pierde en cada ciclo. El ventilador funciona bien, pero el panel muestra una temperatura vieja. Esto se confirmó en la Parte 3.
+\textbf{Una limitación.} La cola de 10 elementos de la guía es corta: entre dos impresiones del panel llegan 10 lecturas de corriente y 1 de temperatura, y la de temperatura se pierde cada segundo. El ventilador funciona bien, pero el panel muestra una temperatura vieja. Esto se confirmó en la Parte 3.
 
 \section{Parte 3: medir y mejorar}
 \subsection{Qué se midió}
@@ -114,10 +114,10 @@ Se agregó una tarea, T\_monitor, que cada 5~s imprime las métricas de la Tabla
 Métrica & Qué responde & Cómo se obtiene \\
 \midrule
 Stack libre mínimo por tarea & ¿Le sobra o le falta memoria a cada tarea? & \code{uxTaskGetStackHighWaterMark} (en bytes) \\
-Memoria libre (heap), actual y mínima & ¿Cuánta quedó libre y cuánta en el peor momento? & \code{heap\_caps\_get\_free\_size} y \code{heap\_caps\_get\_minimum\_free\_size} \\
+Memoria libre del sistema (\emph{heap}), actual y mínima & ¿Cuánta quedó libre y cuánta en el peor momento? & \code{heap\_caps\_get\_free\_size} y \code{heap\_caps\_get\_minimum\_free\_size} \\
 Uso de procesador por tarea & ¿Qué tarea gasta más tiempo? & \code{vTaskGetRunTimeStats} \\
 Cola: ocupación máxima y lecturas perdidas & ¿La cola tiene el tamaño adecuado? & Contadores que llevan las propias tareas; T\_monitor solo los lee \\
-Tamaño del firmware & ¿Cabe en la memoria flash con margen? & \code{idf.py size} \\
+Tamaño del firmware (el programa guardado en el chip) & ¿Cabe en la memoria flash con margen? & \code{idf.py size} \\
 \bottomrule
 \end{tabular}
 \end{table*}
@@ -184,15 +184,15 @@ Se probaron las cuatro mejoras de la guía, cada una sola (Tabla~\ref{tab:opt}).
 \toprule
 Mejora & Qué se gana & Qué se paga & Predicción (escrita antes) & Qué pasó \\
 \midrule
-\code{OPT\_TEMP\_TIMER}: un timer en vez de la tarea de temperatura & Una tarea y su stack menos & El timer debe ser corto y no puede esperar & +3,3 a 3,6~kB de memoria libre; firmware $\pm$0,5~kB & +648~B de memoria y +2284~B de firmware. \textbf{No se cumplió.} \\
-\code{OPT\_COLA\_CORTA}: cola de 4 en vez de 10 & Un poco de memoria & Más lecturas perdidas & +72~B; unas 7 lecturas perdidas por segundo & +76~B y 7 por segundo. \textbf{Se cumplió.} \\
-\code{OPT\_LOG\_WARN}: solo avisos en el log & Memoria flash & Menos información para depurar & Sin cambio medible ($\pm$16~B) & El firmware creció 440~B. \textbf{No se cumplió.} \\
-\code{OPT\_CORRIENTE\_200MS}: corriente cada 200~ms & Menos procesador y energía & Respuesta más lenta ante una sobrecorriente & Procesador de T\_corriente a la mitad; cola sin pérdidas & 49,5~\% menos procesador y 0 lecturas perdidas. \textbf{Se cumplió.} \\
+Un timer en vez de la tarea de temperatura (\code{\scriptsize OPT\_TEMP\_TIMER}) & Una tarea y su stack menos & El timer debe ser corto y no puede esperar & +3,3 a 3,6~kB de memoria libre; firmware $\pm$0,5~kB & +648~B de memoria y +2284~B de firmware. \textbf{No se cumplió.} \\
+Cola de 4 en vez de 10 (\code{\scriptsize OPT\_COLA\_CORTA}) & Un poco de memoria & Más lecturas perdidas & +72~B; unas 7 lecturas perdidas por segundo & +76~B y 7 por segundo. \textbf{Se cumplió.} \\
+Solo avisos en el registro de mensajes (\code{\scriptsize OPT\_LOG\_WARN}) & Memoria flash & Menos información para depurar & Sin cambio medible ($\pm$16~B) & El firmware creció 440~B. \textbf{No se cumplió.} \\
+Corriente cada 200~ms (\code{\scriptsize OPT\_CORRIENTE\_200MS}) & Menos procesador y energía & Respuesta más lenta ante una sobrecorriente & Procesador de T\_corriente a la mitad; cola sin pérdidas & 49,5~\% menos procesador y 0 lecturas perdidas. \textbf{Se cumplió.} \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-Con esta versión de ESP-IDF, la tarea de timers del sistema \emph{no existe} si el programa no usa ningún timer. Por eso la mejora del timer no quita una tarea: cambia una por otra (la de timers lleva 2048~bytes de stack y una cola), y casi no ahorra. Además, la cola de 10 elementos perdía la lectura de temperatura en cada ciclo; una cola de 12 elementos lo arregla por 16~bytes y sin perder nada, y la corriente cada 200~ms también lo arregla.
+Un timer es un reloj que ejecuta una función cada cierto tiempo. En esta versión, usarlo obliga al sistema a crear su propia tarea de apoyo, que gasta casi lo mismo que se ahorra; por eso la mejora casi no sirvió. Además, la cola de 10 elementos perdía la lectura de temperatura cada segundo; una cola de 12 elementos lo arregla por 16~bytes y sin perder nada, y la corriente cada 200~ms también lo arregla.
 
 La Tabla~\ref{tab:final} compara la línea base con la configuración medida completa (stacks ajustados, timer y corriente a 200~ms).
 
@@ -216,19 +216,19 @@ Tamaño del firmware (bytes) & 164\,895 & 167\,175 & Timer & $\pm$0,5~kB & No: +
 Con lo aprendido, la combinación más conveniente habría sido ajustar los stacks y usar la corriente a 200~ms \emph{sin} el timer; esa combinación no se alcanzó a medir.
 
 \subsection{Energía}
-La guía da dos ecuaciones. La corriente promedio es
+Para estimar cuánto dura una batería, la guía da dos ecuaciones. La corriente promedio es
 \begin{equation}
 I_{prom}=\frac{I_{act}\,t_{act}+I_{rep}\,t_{rep}}{T}
 \end{equation}
-y la autonomía de la batería es
+donde $I_{act}$ y $t_{act}$ son la corriente y el tiempo con el procesador trabajando, $I_{rep}$ y $t_{rep}$ los del reposo, y $T$ el periodo total. La autonomía de la batería es
 \begin{equation}
 \text{Autonomía}=\frac{C_{bat}}{I_{prom}}.
 \end{equation}
-Se usó una batería de $C_{bat}=2000$~mAh y las corrientes del datasheet del ESP32~\cite{datasheet}: de 27 a 44~mA con el procesador encendido y 0,8~mA con el procesador dormido (\emph{light sleep}). Con las tareas medidas, el procesador está activo $t_{act}\approx 4{,}7$~ms de cada segundo (0,5~\%).
+Se usó una batería de $C_{bat}=2000$~mAh y las corrientes de la hoja de datos del fabricante~\cite{datasheet}: de 27 a 44~mA con el procesador encendido y 0,8~mA con el procesador dormido (modo \emph{light sleep}). Con las tareas medidas, el procesador está activo $t_{act}\approx 4{,}7$~ms de cada segundo (0,5~\%).
 
 \begin{itemize}
 \item \textbf{Como está el programa} (el procesador no duerme): $I_{prom}$ es de 27 a 44~mA y la batería dura de \textbf{45 a 74~horas} (2 a 3 días).
-\item \textbf{Con \emph{light sleep}} entre ciclos (solo un cálculo, no está implementado): $I_{prom}\approx 1$~mA y la batería duraría unos 83 a 90 días.
+\item \textbf{Si el procesador durmiera} entre trabajos, en modo \emph{light sleep} (solo un cálculo, no está implementado): $I_{prom}\approx 1$~mA y la batería duraría unos 83 a 90 días.
 \end{itemize}
 
 \textbf{Qué mejora reduce cada término de la ecuación (1):}
@@ -263,7 +263,7 @@ Cada cambio de la Tabla~\ref{tab:final} tiene una predicción escrita antes & Cu
 \begin{itemize}
 \item Todo se probó en simulador. Los tiempos de procesador no son los de una placa real.
 \item Al final, la cuenta gratuita de pruebas automáticas de Wokwi se quedó sin minutos. No se pudo repetir con el programa final el escenario de la alarma y el ventilador de la Parte 3, que habían pasado antes con el mismo código. En el simulador de VS Code se comprobó que el programa final arranca y muestra el panel.
-\item No hay margen en el umbral de 40~\textdegree C: cerca de ese valor el ventilador puede encenderse y apagarse en cada lectura.
+\item El ventilador se enciende y se apaga justo en 40~\textdegree C, sin una zona intermedia: cerca de ese valor puede encenderse y apagarse sin parar.
 \end{itemize}
 
 \section{Conclusiones}
