@@ -1749,3 +1749,7 @@ El submódulo `SLR/` (plantilla IEEE vacía) quedó como artículo de 5 páginas
 ## [2026-11-24] ingest | Digital_Shadows: SUMO no se actualiza (caída desde 1.18) y límites verificados
 
 Se intentó subir SUMO a 1.28.0; el pipeline de visión hace caer SUMO desde la 1.18.0 (bisección con reproducción determinista de 982 comandos TraCI; 1.17.0 corre pero cambia `exit_frames` de 8 vehículos), así que se mantiene 1.12.0. Se verificó `--strict-net` en ejecución (21 238/22/740), se midió el margen de congelamiento (≤ 1,035 m) y se cotejó el artículo (sin mención de tramos fuera de red; Tabla II de visión no reproducida con el evaluador del repo). Páginas actualizadas: [Digital_Shadows](entidades/digital-shadows-repositorio.md) y [bitácora](tesis/bitacora.md).
+
+## [2026-11-24] sintesis | Riesgo técnico: fijar SUMO 1.12.0
+
+Se añadió a [cronograma](tesis/cronograma.md) un riesgo técnico fuera de la Tabla 3 del protocolo: SUMO se cae (segfault) desde la 1.18.0; mitigación, fijar 1.12.0 y seguir el issue [eclipse-sumo/sumo#19197](https://github.com/eclipse-sumo/sumo/issues/19197). Detalle en [Digital_Shadows](entidades/digital-shadows-repositorio.md).

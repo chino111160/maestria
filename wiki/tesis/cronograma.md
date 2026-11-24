@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, cronograma, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-11-06
+fecha_actualizacion: 2026-11-24
 fuentes: 1
 estado: activo
 ---
@@ -33,6 +33,15 @@ El periodo es de **14 meses**, de noviembre de 2026 a diciembre de 2027, reparti
 | Datos históricos incompletos/inconsistentes | Media | Medio–Alto | Cruzar múltiples fuentes; limpieza manual |
 | Costo computacional elevado del RL | — | — | Webster dinámico como respaldo; PPO con paralelismo distribuido |
 | Generalización a clases minoritarias (motos, triciclos) | Alta | — | Sobremuestreo de clases raras; data augmentation geométrico y fotométrico |
+
+### Riesgo técnico añadido: versión de SUMO (no está en la Tabla 3)
+
+Añadido el 2026-11-24 a partir de la demo de [Digital_Shadows](../entidades/digital-shadows-repositorio.md); no figura en el protocolo.
+
+- **Riesgo:** SUMO hace caer el proceso (segfault) desde la **1.18.0** hasta la 1.28.0, la última, con dos vehículos en conflicto dentro de un cruce con enlaces internos. La sombra de visión del grupo se cae sin mensaje con cualquiera de esas versiones. La reproducción mínima no usa TraCI, así que el fallo es de SUMO y no del pipeline. Si la red SUMO de SynchroCity (Act 4.1, etapa E2) tiene cruces con giros a la izquierda de varios carriles, podría tocarlo; no se ha comprobado con esa red.
+- **Mitigación:** **fijar SUMO 1.12.0** (`eclipse-sumo`, `traci` y `sumolib` en la misma versión) en cada entorno y en la documentación de la tesis, y no actualizar con `pip install` sin versión. 1.17.0 tampoco es un reemplazo exacto: cambia `exit_frames` en 8 vehículos del demo.
+- **Estado:** reportado a SUMO como [eclipse-sumo/sumo#19197](https://github.com/eclipse-sumo/sumo/issues/19197) (2026-11-24, sin respuesta). Revisarlo antes de cualquier cambio de versión; si se actualiza, repetir la prueba `docs/sumo_crash_1_18/run_repro.sh` de Digital_Shadows y comparar los resultados con 1.12.0.
+- **Pendiente:** confirmar con el director que la red del grupo publicada en el issue no es problema.
 
 ## Ver también
 
