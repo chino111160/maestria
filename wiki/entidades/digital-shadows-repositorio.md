@@ -4,7 +4,7 @@ modulo: [M8]
 tags: [tesis, synchrocity, sombra-digital, sumo, traci, wsl, validacion, grupo-de-investigacion]
 fecha_creacion: 2026-11-24
 fecha_actualizacion: 2026-11-24
-fuentes: 1
+fuentes: 2
 estado: activo
 ---
 
@@ -13,7 +13,7 @@ estado: activo
 Repositorio de código y datos del artículo «Vision- and V2I-based Digital Shadows of a Signalized Intersection» (Barbecho, Delgado y Dominguez, U. Cuenca), del grupo del director de la tesis ([Pablo Barbecho](pablo-barbecho.md)). Es un antecedente directo, del propio grupo, de la sombra digital de [SynchroCity](../tesis/protocolo.md): una sombra de una intersección semaforizada de Cuenca (la «Rusia») sobre SUMO. La relación exacta con cada objetivo específico no se ha analizado todavía.
 
 - **Ubicación:** `tesis/sombra digital/Desarrollo y produccion/Digital_Shadows/` (130 MB). Tiene su propio git; el repo principal lo ignora. La copia del usuario es `chino111160/Digital_Shadows`.
-- **Fuente de esta página:** la sesión del 2026-11-23/24, en la que se preparó el entorno, se ejecutaron las dos demos y se corrigió lo que impedía correrlas. No se leyó el artículo; lo descrito del método viene del código y de la ejecución.
+- **Fuentes de esta página:** la sesión del 2026-11-23/24 (entorno, dos demos, correcciones) y el artículo en PDF (`tesis/sombra digital/Desarrollo y produccion/Vision and V2I-based Digital Shadows of a.pdf`, 8 págs.), leído el 24-nov solo para cotejar los límites de abajo. La descripción del método viene del código y de la ejecución; la relación con cada objetivo de la tesis sigue sin analizarse.
 
 ## Las dos sombras
 
@@ -27,7 +27,7 @@ El criterio de causalidad se vigila con una **guardia** (`modo = assert`): ning�
 ## Entorno en WSL2 (Ubuntu, sin sudo)
 
 - Todo vive en `~/ds`: `uv` → Python 3.10 → `~/ds/venv`, y un clon en `~/ds/Digital_Shadows` (saltos de línea LF).
-- **SUMO 1.12.0 es obligatorio** (`eclipse-sumo`, `traci` y `sumolib` 1.12.0). Con 1.28 el pipeline cae con código 245 sin mensaje, incluso sin ventanas.
+- **SUMO 1.12.0 es la versión soportada** (`eclipse-sumo`, `traci` y `sumolib` 1.12.0; la que fija el README del repo). **No se actualizó**: el pipeline de visión hace caer SUMO (código 245, sin mensaje, también sin ventanas) desde la 1.18.0 hasta la 1.28.0, la última; ver [«Actualizar SUMO»](#actualizar-sumo-por-que-no-se-subio-de-version).
 - Scripts nuevos en el repo: `scripts/wsl/setup_wsl.sh` (instala el entorno) y `scripts/wsl/run_demo.sh` con los modos `vision`, `vision-gui`, `messages [CSV]`, `messages-smoke` y `readout`.
 - Las ventanas SUMO-GUI salen por WSLg (`DISPLAY=:0`); los visores 3D se abren en el navegador de Windows.
 - Desde la copia de Windows hay que pasar los `.sh` por `sed 's/\r$//'` al clon (`core.autocrlf=true` los deja con CRLF y los rompe).
@@ -69,13 +69,26 @@ Procedencia de los estados V2I: 17 576 interpolados, 4 208 observados y 216 inci
 
 Verificado: en modo sin ventanas, TERM antes de terminar → 143 y sesión completa → 0; con las dos ventanas reales, cerrarlas a mano → `codigo de salida del lanzador = 0` (corrida `demo_095040`, 2026-11-24).
 
-## Límites
+## Actualizar SUMO: por qué no se subió de versión
 
-- `--strict-net` no se probó en ejecución; solo se comprobó que 762 = 740 + 22 y que los OK no cambian.
-- La tolerancia de 1,5 m sale de la medición en estas tres aristas; con otra red hay que revisarla.
-- De la demo de visión solo se verificó la sonda de causalidad, no las métricas del artículo.
-- No se ha cotejado con el artículo qué dice de los tramos fuera de red.
-- El origen del código 4 sigue sin explicación; lo más probable es el cierre manual de las ventanas.
+El 2026-11-24 se intentó pasar a la última versión (PyPI `eclipse-sumo` 1.28.0). La sombra de mensajes funciona con ella (mismas métricas que con 1.12, salvo 517 rutas diferidas frente a 525), pero la de visión no.
+
+- **Síntoma:** `--readout` muere en `simulationStep` con `Connection closed by SUMO`; el proceso de SUMO sale con 245 (= −11 mod 256, probable SIGSEGV; la señal no se observó directamente).
+- **Reproducción determinista:** se grabaron los 982 comandos TraCI de estado de la sesión y se repiten sobre la red de la Rusia sin el pipeline de visión. Bisección: sin caída en 1.12.0, 1.14.1, 1.16.0 y 1.17.0; **cae desde la 1.18.0** (probadas 1.18, 1.20, 1.22, 1.24, 1.26, 1.27 y 1.28).
+- **Qué no es:** no lo causa un `changeTarget` fallido. 1.28 solo cambia el texto del error («unreachable» en vez de «No route found»); comprobar la alcanzabilidad para no hacer esa llamada no evita la caída (probado y descartado). Tampoco cambian el resultado las opciones de colisión, `--ignore-junction-blocker`, `--lanechange.duration` ni el reenrutado.
+- **Qué la necesita:** los vehículos `v0` y `v12` vivos a la vez, y el `remove`+`add` de `v0` seguido de `moveToXY` al cruce. Desaparece con `--no-internal-links true` (interviene el manejo de carriles internos), pero eso cambia el modelo, así que no es solución; con pasos ≥ 0,05 s tampoco cae, pero el pipeline depende de pasos de 1 ms.
+- **1.17.0 tampoco sirve como reemplazo:** pasa la sonda (70 dibujados, 3 `remove+add` / 63 `changeTarget`, igual que 1.12) y dibuja los mismos carriles, pero `exit_frames` cambia en los 8 vehículos que salen al sur (unos 140 fotogramas menos).
+- **Decisión:** se queda 1.12.0. La reproducción y la bisección quedaron en `docs/sumo_crash_1_18/` del repo (sin commit todavía). No se ha reportado a SUMO.
+
+## Límites verificados
+
+1. **`--strict-net`, probado en ejecución** (`causal_player.py` sobre `mc_2Hz_P00.csv`, 180 s, SUMO 1.12.0): por defecto 21 238 OK / 0 / 0, 762 `FUERA_DE_RED`, error 0,081 m; con `--strict-net` 21 238 / 22 WARN / 740 FAIL, error 28,47 m. Es el resultado original, así que la reclasificación no altera los OK.
+2. **Tolerancia de 1,5 m:** en los 762 ticks el punto leído por SUMO queda a ≤ 1,035 m del final del carril (mínimo ≈ 0 m) y el máximo es casi igual en las tres aristas (−E3 1,008, −E5 1,019, −E6 1,035) pese a medir 91, 65 y 41 m, así que no depende del largo de la arista. Deja ~0,46 m de holgura. **Sin resolver:** el ~1 m no se pudo reproducir en un experimento sintético (con `keepRoute=2` SUMO deja el vehículo fuera de red en el punto exacto), por lo que no se sabe cómo varía con otro tipo de vehículo o con otra red; con otra red hay que volver a medirlo con este mismo análisis.
+3. **Métricas del artículo (visión):** no reproducidas. El artículo (8 págs.) da la Tabla II sobre la grabación completa de 282,7 s: detección 104/106 = 0,981, ruta completa 100/106 = 0,943. La demo corre el tramo de 180 s. `scripts/evaluate_shadow_fidelity.py` sobre ese tramo da 70 vehículos de sombra y 73 cruces de referencia (el artículo también dice 73 en el tramo etiquetado), pero 67 emparejados y 6 pérdidas con sus ventanas de 1,0/1,25 s, y 68 y 5 con la ventana de 1,9 s del artículo. El artículo implica ≈ 71 de 73 en el tramo (inferencia: 104 menos los 33 de fuera del tramo). Ese evaluador es un emparejador anterior (categorías completo/parcial/fantasma, no el húngaro con bandas léxicas del artículo); el script que produce la Tabla II no se encontró en el repo.
+4. **Tramos fuera de red en el artículo:** no hay mención. En las 8 páginas no aparecen las aristas sin salida, `FUERA_DE_RED` ni la clasificación OK/WARN/FAIL; el error de posición del artículo es el de GPS (0, 1,5 y 5 m) en los mensajes. La validación contra la lectura de SUMO es del repo, no una métrica publicada. Sí coincide la escala de la corrida: 62 vehículos reconstruidos en la ventana de 180 s, 59 cruzan. El escenario de la demo (`mc_2Hz_P00`: 2 msg/s, 0 % de pérdida) no es el de reporte del artículo (2 msg/s, 50 % de pérdida, 1,5 m de GPS), y su Tabla I (detección 0,814) necesita además el emparejador y 50 repeticiones, que no se ejecutaron.
+5. **Causa de la caída de SUMO ≥ 1.18:** acotada (sección anterior) pero no explicada; no se miró el código fuente de SUMO ni se minimizó la reproducción.
+
+Sigue sin explicación el código 4 de una ejecución anterior del lanzador; lo más probable es el cierre manual de las ventanas.
 
 ## Enlaces
 

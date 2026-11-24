@@ -1745,3 +1745,7 @@ Se preparó en WSL2 el repositorio `Digital_Shadows` del director (SUMO 1.12.0 o
 ## [2026-11-24] ingest | Artículo del SLR (OE1) y PR al director
 
 El submódulo `SLR/` (plantilla IEEE vacía) quedó como artículo de 5 páginas en inglés y en español con las cifras del Anexo 1 (53 estudios de 1 489 registros), contrastado con el PDF del protocolo sin contradicciones; PR [Pbarbecho/SLR---Efrain#1](https://github.com/Pbarbecho/SLR---Efrain/pull/1) abierto desde un fork propio. Páginas nuevas: [Artículo del SLR](entidades/slr-articulo-oe1.md); pendientes de tesis añadidos en [pendientes](estudio/pendientes.md).
+
+## [2026-11-24] ingest | Digital_Shadows: SUMO no se actualiza (caída desde 1.18) y límites verificados
+
+Se intentó subir SUMO a 1.28.0; el pipeline de visión hace caer SUMO desde la 1.18.0 (bisección con reproducción determinista de 982 comandos TraCI; 1.17.0 corre pero cambia `exit_frames` de 8 vehículos), así que se mantiene 1.12.0. Se verificó `--strict-net` en ejecución (21 238/22/740), se midió el margen de congelamiento (≤ 1,035 m) y se cotejó el artículo (sin mención de tramos fuera de red; Tabla II de visión no reproducida con el evaluador del repo). Páginas actualizadas: [Digital_Shadows](entidades/digital-shadows-repositorio.md) y [bitácora](tesis/bitacora.md).
