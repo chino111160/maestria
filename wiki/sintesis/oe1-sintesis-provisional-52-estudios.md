@@ -3,7 +3,7 @@ tipo: sintesis
 modulo: [M4, M7, M8]
 tags: [tesis, oe1, prisma, control-semaforico, sombra-digital, fusion-de-datos]
 fecha_creacion: 2026-10-27
-fecha_actualizacion: 2026-10-27
+fecha_actualizacion: 2026-11-24
 fuentes: 108
 estado: activo
 ---
@@ -61,3 +61,7 @@ Los de mayor puntaje (6 o más): R0164, R0165, R0252, R0433, R0468, R0560, R0580
 - Los 108 evaluados no son una muestra aleatoria (predominan los de acceso abierto y los que se pudieron descargar); queda declarado como limitación en el diagrama PRISMA.
 - Los porcentajes de mejora no son comparables entre sí (distintas métricas, escenarios y líneas base).
 - El cribado de título y resumen lo hizo un solo revisor, sin segundo revisor independiente; queda declarado como limitación.
+
+## Véase también
+
+[Artículo del SLR (OE1) en formato IEEE](../entidades/slr-articulo-oe1.md) — la redacción de esta revisión en inglés y español, alineada con el Anexo 1, con el PR abierto al director (2026-11-24).

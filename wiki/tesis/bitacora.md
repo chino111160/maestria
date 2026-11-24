@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, bitacora, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-11-06
+fecha_actualizacion: 2026-11-24
 estado: activo
 ---
 
@@ -13,6 +13,14 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 **Nota**: las entradas hasta ahora son **reconstruidas** a partir de fechas de modificación de archivos y contenido de `tesis/` — no son un relato en primera persona del usuario. Reemplazar/ampliar con las entradas reales conforme el usuario las dicte.
 
 ---
+
+## [2026-11-24] SLR del OE1 redactado y enviado al director; demo de Digital_Shadows corriendo en WSL
+
+**SLR.** La plantilla IEEE vacía del repositorio del director (`tesis/sombra digital/Desarrollo y produccion/SLR/`) quedó convertida en un artículo de 5 páginas, en inglés y en español, con las cifras del Anexo 1 (53 estudios incluidos de 1 489 registros) y las 44 referencias verificadas del protocolo. Se contrastó con el Anexo 1 sin hallar contradicciones. El 24-nov se abrió el PR [Pbarbecho/SLR---Efrain#1](https://github.com/Pbarbecho/SLR---Efrain/pull/1) desde un fork propio. Detalle y decisiones abiertas (coautoría, destino, segundo revisor) en [Artículo del SLR](../entidades/slr-articulo-oe1.md).
+
+**Digital_Shadows.** Se preparó en WSL2 (Ubuntu sin sudo, SUMO 1.12.0) el repositorio de la sombra digital del grupo y se ejecutaron sus dos demos con éxito: visión (sonda causal PASS, 70 vehículos) y mensajes V2I (guardia PASS, 0 violaciones en 26 426 accesos). Los 740 FAIL de la validación resultaron ser ticks más allá del final de tres aristas de salida sin continuación en la red; se reclasificaron como `FUERA_DE_RED` y el error de posición pasó de 28,47 m a 0,081 m. Cambios subidos a la copia del usuario. Detalle en [Digital_Shadows](../entidades/digital-shadows-repositorio.md).
+
+Para la tesis: el hueco que marca el SLR (fusión bayesiana + sombra unidireccional) es el que SynchroCity pretende cubrir, y la demo del grupo da una referencia concreta de cómo se implementa la sincronización causal físico → virtual en SUMO.
 
 ## [2026-11-06] Cronograma en tres etapas (nov 2026 – dic 2027) y ajuste de los documentos de `MCIE_corregido/`
 

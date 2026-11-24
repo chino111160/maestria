@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [profesor]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-22
+fecha_actualizacion: 2026-11-24
 fuentes: 3
 estado: activo
 ---
@@ -48,3 +48,8 @@ Fechas confirmadas por el horario oficial (`formato_horario_profesores Pablo Bar
 - `Clase 1 - Redes industriales e Industria 4.0.pdf` (2026-09-16) — ver [[redes-industriales-fundamentos]], [[industria-4-0]]
 - `Clase 2 - Piramide CIM y redes de control vs datos.pdf` (2026-09-16) — ver [[piramide-cim-y-modelo-purdue]], [[redes-de-control-vs-redes-de-datos]]
 - `formato_horario_profesores Pablo Barbecho-signed.pdf` (2026-09-22) — horario oficial firmado, usado para fechar S1 y S2 de la hoja de ruta arriba
+
+## Repositorios del grupo (director de tesis)
+
+- **`Digital_Shadows`** — código y datos del artículo «Vision- and V2I-based Digital Shadows of a Signalized Intersection» (Barbecho, Delgado y Dominguez): [página](digital-shadows-repositorio.md). Demo corriendo en WSL desde 2026-11-24.
+- **`SLR---Efrain`** (privado) — repositorio de la revisión sistemática del OE1; el PR #1 con la versión en inglés y español está abierto a su revisión: [página](slr-articulo-oe1.md).

@@ -146,6 +146,8 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Proyecto Julia: detección de anomalías/botnets en redes](entidades/proyecto-julia-deteccion-anomalias-redes.md) — centralidad, SIR con cuarentena, Louvain (M5)
 - [SynchroCity — algoritmos de M5 aplicados a la tesis](entidades/synchrocity-algoritmos-m5.md) — arquitectura completa de la Sombra Digital de tráfico (M5, tesis)
 - [Proyecto de computación cuántica](entidades/proyecto-cuantica.md) — proyecto personal en Qiskit, Cirq y PennyLane (`cuantica/`, versionado); objetivo: aprender fundamentos, solo simuladores; ruta de aprendizaje propuesta, aún sin fuentes (2026-11-11)
+- [Digital_Shadows: repositorio del grupo y demo en WSL](entidades/digital-shadows-repositorio.md) — sombras de visión y de mensajes V2I de la intersección Rusia en SUMO; entorno WSL2 con SUMO 1.12, los 740 FAIL explicados (`FUERA_DE_RED`) y lanzador con código 0 (M8, tesis, 2026-11-24)
+- [Artículo del SLR (OE1) y PR al director](entidades/slr-articulo-oe1.md) — revisión PRISMA 2020 de 53 estudios en inglés y español (IEEE), alineada con el Anexo 1; PR#1 en `Pbarbecho/SLR---Efrain` y decisiones abiertas (M1, tesis, 2026-11-24)
 
 ## Síntesis
 

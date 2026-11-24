@@ -1737,3 +1737,11 @@ Relectura directa de las cinco páginas de `quantum-query-algorithms`. Verificad
 ## [2026-11-22] ingest | Curso IBM Fundamentals of quantum algorithms, lección 2 (relectura directa)
 
 Relectura directa de las cuatro páginas de `quantum-algorithmic-foundations`. Verificada con NumPy y Qiskit (`cuantica/elementos/53_fundamentos_algoritmicos.py`, paso 53, 52 comprobaciones). **Respalda** los números de la página (RSA1024, RSA250 = p·q, gcd), las codificaciones, los circuitos booleanos (21n − 11, 9n − 5, 5n − 3), la potenciación modular, la medición diferida, Toffoli y las puertas AND/OR/FANOUT, Q con limpieza de basura y U|x⟩ = |f(x)⟩ con Q_f y Q_{f⁻¹}. **Matiz:** mi simulador copia cables en vez de invertirlos in situ, por lo que usa más qubits de trabajo que la página. Sin errores de la página. Ficha: [[entidades/curso-ibm-fundamentals-of-quantum-algorithms]]. Pendiente: relectura de las lecciones 3 y 4.
+
+## [2026-11-24] ingest | Digital_Shadows: repositorio del grupo, demo en WSL y validación FUERA_DE_RED
+
+Se preparó en WSL2 el repositorio `Digital_Shadows` del director (SUMO 1.12.0 obligatorio; con 1.28 el pipeline cae) y se ejecutaron las dos demos: visión (sonda causal PASS, 70 vehículos) y mensajes V2I (guardia PASS, 26 426 accesos, 0 violaciones). Los 740 FAIL de la validación eran ticks más allá del final de las aristas sin salida `-E3`, `-E5` y `-E6`; se reclasificaron como `FUERA_DE_RED` (error máximo 28,47 → 0,081 m) y el lanzador pasó a salir con código 0 (verificado con las dos ventanas SUMO-GUI reales). Cambios subidos a la copia del usuario. Páginas nuevas: [Digital_Shadows](entidades/digital-shadows-repositorio.md); bitácora e índice actualizados.
+
+## [2026-11-24] ingest | Artículo del SLR (OE1) y PR al director
+
+El submódulo `SLR/` (plantilla IEEE vacía) quedó como artículo de 5 páginas en inglés y en español con las cifras del Anexo 1 (53 estudios de 1 489 registros), contrastado con el PDF del protocolo sin contradicciones; PR [Pbarbecho/SLR---Efrain#1](https://github.com/Pbarbecho/SLR---Efrain/pull/1) abierto desde un fork propio. Páginas nuevas: [Artículo del SLR](entidades/slr-articulo-oe1.md); pendientes de tesis añadidos en [pendientes](estudio/pendientes.md).
