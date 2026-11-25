@@ -6,6 +6,8 @@ Marca de confianza: lo que viene de la guía o de este `LEEME.md` no lleva marca
 
 > Si no hay pasarela HT disponible el día del reto, la lámina 54 dice que quien solo tiene la virtual no lo hace. Confirma antes con el docente que la HT, su IP y su Gateway EUI estarán ahí.
 
+> **Actualización 25-nov-2026: este plan quedó superado en parte.** En el laboratorio real (19-nov) el docente usa **una sola pasarela común**, ya registrada en su ChirpStack (`192.168.8.101:8089`), y **su firmware** (`../NodoHeltecL10/NodoHeltecL10.ino`). Cada estudiante trabaja en su propio tenant y **no registra la pasarela**. Así que sobran los pasos 0 (puente 1700, cortafuegos, `reto2_nodo/src/main.cpp`), 2 y 3 de este plan. Siguen valiendo los puntos, la evidencia y la comparación con el banco. Las herramientas para ese día están en `../LEEME.md`, sección «Laboratorio del 25-nov-2026».
+
 ## 0. En casa, antes de salir (nada de esto necesita el hardware)
 
 - [ ] **Abrir el puente a la LAN.** En `Practicas-Banco-Deet/tablero/run/pc/l10/docker-compose.yml`, dentro del servicio `chirpstack-gateway-bridge`, añadir `ports: ["1700:1700/udp"]`, y relanzar: `docker compose -p l10 up -d chirpstack-gateway-bridge`.

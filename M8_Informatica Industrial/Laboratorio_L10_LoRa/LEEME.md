@@ -91,3 +91,23 @@ Al prepararla se corrigieron dos cosas: (1) el registrador calculaba el PDR por 
 
 ## Banco virtual: resultados y programas (2026-11)
 `programas_banco/`: esclavo del Controllino, nodo OTAA (Parte III), flujo de Node-RED, programa del barrido (Parte IV) y emisor/receptor SF12 en modo radio; todos con marcadores en lugar de claves. `resultados_banco/`: tabla y datos crudos del barrido, resultados del SF12 y los scripts que los generan (`barrido.py` necesita copias de `esp32plc_l10_barrido.ino` con las claves y el DR, que no se versionan). Los datos de RSSI/SNR del banco son **simulados**.
+
+## Laboratorio del 25-nov-2026: firmware del docente y ChirpStack compartido
+Para cambiar los datos simulados del informe por medidas reales, con `NodoHeltecL10/NodoHeltecL10.ino` y el servidor del docente (`192.168.8.101:8089`). Las dos herramientas se probaron **sin placa**: el registrador serie con el puerto de bucle `loop://` de pyserial y el registro MQTT con un broker falso local. **No se han probado con el nodo ni con el broker del docente.**
+
+| Script | Qué hace |
+|---|---|
+| `registro_serie.py` | Monitor serie con registro. Guarda todo en `resultados/serie/<etiqueta>_<fecha>.log` con la hora del PC (los `.log` no se versionan) y las líneas `TX,...` en un `.csv` con la hora del PC y el punto. Deja escribir los comandos del firmware (`?`, `dr 3`, `adr`, `periodo 30`, `modo exc`, `sb 1`). Comandos propios: `#punto ...` (marca el punto), `#nota ...` (apunte en el `.log`) y `#salir`. Cuando ve `JoinAccept OK` imprime el tiempo de unión (Parte II). Abre el puerto sin mover DTR/RTS para no reiniciar la placa; si aun así se reinicia, la placa vuelve a DR3 con ADR encendido. |
+| `reto2_registro.py` | Igual que antes con el banco (`docker exec`), y además lee el **broker MQTT remoto** con `--host 192.168.8.101 [--port 1883] [--usuario U]`. Se suscribe **solo a tus DevEUI** (`up` y `join`). Imprime cada ascendente en vivo y guarda los eventos crudos en `resultados/eventos/<fecha>_<punto>.jsonl`. `--b` es opcional. Avisa si el RSSI satura y si el DR cambió durante la medida (ADR). Con `--entrada archivo.jsonl` vuelve a resumir esos eventos crudos. Necesita `paho-mqtt` (instalado en `.venv` el 25-nov). |
+
+Uso (PowerShell, desde esta carpeta):
+
+```powershell
+.\.venv\Scripts\python.exe registro_serie.py --listar
+.\.venv\Scripts\python.exe registro_serie.py --com COM3 --etiqueta nodoA
+.\.venv\Scripts\python.exe reto2_registro.py --punto "P1 3 m SF7" --duracion 420 --host 192.168.8.101 --a <DevEUI>
+```
+
+- **El registrador serie solo sirve con el nodo conectado al portátil**: unión, fallo con `sb 1`, fijar el DR, Reto 1 con `modo exc` y los puntos cercanos. Cuando el nodo se aleja con su batería, los datos salen del servidor: Events en la web o `reto2_registro.py`, si el broker es accesible.
+- **Que el broker del docente acepte conexiones en el 1883 es una suposición.** Hay que preguntarlo. Si no lo acepta, quedan las capturas o el JSON de la pestaña Events.
+- No mezclar `registro_serie.py` con el monitor de Arduino a la vez: un puerto COM solo lo puede abrir un programa.

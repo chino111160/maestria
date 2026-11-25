@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [lora, lorawan, esp32, laboratorio, l10, hardware]
 fecha_creacion: 2026-11-04
-fecha_actualizacion: 2026-11-18
+fecha_actualizacion: 2026-11-25
 fuentes: 5
 estado: activo
 ---
@@ -116,7 +116,8 @@ Escenario **sintético** (no es dato de planta): durante 30 min (31 de grabació
 ### Reto 2: preparación del campo (2026-11-18)
 El Reto 2 es **presencial** (2 Heltec V3 reales + pasarela Heltec HT en tu ChirpStack; la lámina 54 dice que quien solo tiene la pasarela virtual no lo hace). **No se hizo nada con hardware**; se dejó listo lo que sí se podía:
 - `reto2_nodo/` (proyecto PlatformIO): nodo LoRaWAN con RadioLib 7.8.1 (OTAA 1.0.x, US915 sub-banda 2, DR0, ADR apagado, FPort 1, la misma trama de 9 B, potenciómetros en GPIO2/GPIO3 o valores fijos con `-DPOTENCIOMETROS=0`, marca de tiempo `millis()/1000` por falta de RTC, nonces y sesión guardados en NVS). **Compila** (13 % de flash); **no probado en placa**. Las claves van en `src/claves.h`, que está en `.gitignore` (plantilla `claves.ejemplo.h`).
-- `reto2_registro.py`: escucha los eventos MQTT del ChirpStack, agrupa por DevEUI y escribe por punto y nodo recibidos, pérdidas por huecos de FCnt, RSSI y SNR **medidos por la pasarela** (filtro `--gw` para la HT real); avisa si RSSI ≥ −30 dBm (saturación). Probado solo con un evento real del banco virtual (formato).
+- `reto2_registro.py`: escucha los eventos MQTT del ChirpStack, agrupa por DevEUI y escribe por punto y nodo recibidos, pérdidas por huecos de FCnt, RSSI y SNR **medidos por la pasarela** (filtro `--gw` para la HT real); avisa si RSSI ≥ −30 dBm (saturación). Probado solo con un evento real del banco virtual (formato). **Ampliado el 25-nov-2026** para leer también el broker MQTT remoto del ChirpStack compartido (`--host 192.168.8.101`): se suscribe solo a tus DevEUI, imprime cada ascendente en vivo y guarda los eventos crudos en `resultados/eventos/`. Probado con un broker falso local, no con el del docente.
+- `registro_serie.py` (25-nov-2026): monitor serie para el firmware del docente. Guarda las líneas `TX,...` con la hora del PC y el punto, deja escribir `dr`, `modo`, `periodo` y `sb`, y mide el tiempo de unión. Probado con el puerto de bucle de pyserial, no con la placa.
 - `reto2_nodo/LEEME.md`: guía del día: abrir `1700/udp` en el bridge y el firewall, configurar la HT (US915, sub-banda 2, servidor = IP del PC), crear `nodo-a`/`nodo-b`, subir el firmware y medir los 4 puntos (3 m, 10 m, tras pared, otro piso/exterior).
 - **Plan del día (2026-11-18):** `reto2_nodo/PLAN_laboratorio.md` con lo que se hace en casa (puente UDP 1700, firewall, alta de `nodo-a`/`nodo-b`, claves por placa, predicciones antes de medir), la pasarela HT, el *join*, los cuatro puntos, la evidencia y la comparación con el banco. Sigue sin probarse nada en hardware.
 - Pendiente de confirmar en persona: modelo de las placas, si los potenciómetros están conectados, la HT y su Gateway EUI, la recuperación de sesión (nunca se probó), y la comparación con el modelo del banco (P1–P3: −22, −85, −116 dBm).

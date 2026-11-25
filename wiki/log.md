@@ -1756,3 +1756,13 @@ Se añadió a [cronograma](tesis/cronograma.md) un riesgo técnico fuera de la T
 
 ## [2026-11-25] query | L10: estado de la entrega
 En la web la tarjeta «Práctica L10» figura «cerrada» (plazo sáb 21-nov 09:00) con el informe del 18-nov 18:55: no se reemplazó tras el laboratorio del 19-nov. La tarjeta «Práctica L10 · banco 3D» de Extras tiene un enlace nuevo, `Guia_Lab_LoRaWAN_ChirpStack.pdf` (sin descargar ni leer). El firmware del docente se versionó el 21-nov en `Laboratorio_L10_LoRa/NodoHeltecL10/` (commit 425b187, `credenciales.h` fuera de git).
+
+## [2026-11-25] ingest | L10: herramientas para el laboratorio real del 25-nov
+Para cambiar los datos simulados del informe por medidas reales con el firmware del docente:
+- `registro_serie.py` (nuevo): monitor serie con registro de las líneas `TX,...`, comandos del firmware y tiempo de unión.
+- `reto2_registro.py` (ampliado): lee también el broker MQTT remoto (`--host`), suscrito solo a los DevEUI propios, con eventos crudos en `resultados/eventos/`.
+- `paho-mqtt` 2.2.0 instalado en `.venv`.
+
+Pruebas, todas sin hardware: el registrador con `loop://` y el registro MQTT con un broker falso local. No se sabe si el broker del docente acepta conexiones en el 1883.
+
+`reto2_nodo/PLAN_laboratorio.md` lleva ahora un aviso: la pasarela común y el firmware del docente dejan sin efecto sus pasos 0, 2 y 3. Detalle en [laboratorio L10](entidades/laboratorio-l10-lora.md).
