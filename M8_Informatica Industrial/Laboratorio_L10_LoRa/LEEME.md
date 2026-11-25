@@ -112,4 +112,21 @@ Uso (PowerShell, desde esta carpeta):
 - **Que el broker del docente acepte conexiones en el 1883 es una suposición.** Hay que preguntarlo. Si no lo acepta, quedan las capturas o el JSON de la pestaña Events.
 - No mezclar `registro_serie.py` con el monitor de Arduino a la vez: un puerto COM solo lo puede abrir un programa.
 
-**Prueba en casa del 25-nov:** la placa con el firmware del docente es la de MAC `10:51:db:51:b2:8c` (DevEUI `1051DBFFFE51B28C`), el antiguo «nodo 2» que tenía el P2P TX. El nodo 1 (`9c:13:9e:a0:71:24`) no se ha vuelto a revisar. Sin pasarela al alcance, la placa lleva 172 intentos de *join* fallidos con `-1116`, que es lo esperado. `registro_serie.py` lee la placa y el comando `?` responde. La primera apertura del puerto no recibió nada en 10 minutos, y no se sabe por qué. El laboratorio pasa al jueves 26-nov.
+**Prueba en casa del 25-nov:** la placa con el firmware del docente es la de MAC `10:51:db:51:b2:8c` (DevEUI `1051DBFFFE51B28C`), el antiguo «nodo 2» que tenía el P2P TX. El nodo 1 (`9c:13:9e:a0:71:24`) tenía el P2P RX; **el 25-nov se le cargó el firmware del docente** con credenciales propias (DevEUI `9C139EFFFEA07124`, AppKey nueva y aleatoria) desde `nodos_pio/`, para usarlo como segundo nodo. Arranca bien y pide el *join*. **Falta registrarlo en ChirpStack**: aplicación «Heltec Efrain», mismo perfil; los datos están en `nodos_pio/credenciales/nodo1/para_chirpstack.txt`, que no se versiona. Ninguna de las dos placas tiene ya el P2P; para la Parte 0 hay que volver a cargar `p2p_nodo`. Sin pasarela al alcance, la placa lleva 172 intentos de *join* fallidos con `-1116`, que es lo esperado. `registro_serie.py` lee la placa y el comando `?` responde. La primera apertura del puerto no recibió nada en 10 minutos, y no se sabe por qué. El laboratorio pasa al jueves 26-nov.
+
+## `nodos_pio/`: el firmware del docente con PlatformIO, una clave por placa
+`src/NodoHeltecL10.ino` es una copia del `.ino` del docente, sin `credenciales.h` al lado. Cada entorno toma sus credenciales de `credenciales/<nodo>/` con `-I`; esa carpeta está fuera de git.
+
+| Entorno | Placa |
+|---|---|
+| `nodo1` | MAC `9c:13:9e:a0:71:24` |
+| `nodo2` | MAC `10:51:db:51:b2:8c`, con una copia de su `credenciales.h` |
+
+Las dos placas aparecen como COM3, así que antes de cargar hay que confirmar la MAC:
+
+```powershell
+..\.venv\Scripts\python.exe -m esptool --port COM3 read-mac
+..\.venv\Scripts\pio.exe run -e nodo1 -t upload --upload-port COM3
+```
+
+Se compila con RadioLib 8 y el núcleo Arduino de la plataforma `espressif32` instalada; el docente indica el núcleo 3.x. Ocupa el 14,6 % de la flash. Si el docente cambia su `.ino`, hay que volver a copiarlo a `src/`.

@@ -1769,3 +1769,10 @@ Pruebas, todas sin hardware: el registrador con `loop://` y el registro MQTT con
 
 ## [2026-11-25] query | L10: prueba del nodo desde casa
 La placa con el firmware del docente es la de MAC `10:51:db:51:b2:8c`, el antiguo nodo 2. Desde casa no hay pasarela al alcance: 172 intentos de *join* fallidos (`-1116`), que es lo esperado. Configuración que imprime `?`: sub-banda 2, ADR encendido y periodo de 60 s. `registro_serie.py` lee la placa. El laboratorio pasa al jueves 26-nov. Ver [pendientes](estudio/pendientes.md).
+
+## [2026-11-25] ingest | L10: segundo nodo con el firmware del docente
+Proyecto `Laboratorio_L10_LoRa/nodos_pio/` en PlatformIO, con el `.ino` del docente y un entorno por placa (`nodo1` y `nodo2`), cada uno con su `credenciales.h` fuera de git.
+- Al nodo 1 (`9c:13:9e:a0:71:24`), que tenía el P2P RX, se le cargó el firmware del docente con una AppKey nueva generada en local, tras confirmar la MAC con esptool.
+- Arranca, muestra el DevEUI `9C139EFFFEA07124` e intenta el *join*. Desde casa falla, como es de esperar.
+- Falta registrarlo en ChirpStack.
+- Ninguna placa conserva el P2P.
