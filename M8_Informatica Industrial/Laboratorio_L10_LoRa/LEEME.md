@@ -130,3 +130,6 @@ Las dos placas aparecen como COM3, así que antes de cargar hay que confirmar la
 ```
 
 Se compila con RadioLib 8 y el núcleo Arduino de la plataforma `espressif32` instalada; el docente indica el núcleo 3.x. Ocupa el 14,6 % de la flash. Si el docente cambia su `.ino`, hay que volver a copiarlo a `src/`.
+
+## `pasarela_real/`: tus Heltec en tu propio ChirpStack
+`docker-compose.puerto1700.yml` publica el UDP 1700 de la pila `l10` sin tocar el repositorio del banco. `prueba_udp1700.py` comprueba con un PUSH_DATA falso que el puente responde. El `LEEME.md` de esa carpeta tiene el registro en `localhost:8089` y los pasos del laboratorio. Hace falta una pasarela física que apunte al PC; la común solo con permiso del docente, y hay que devolverla a `192.168.8.101` al terminar. El 25-nov se probó en local, sin la pasarela.

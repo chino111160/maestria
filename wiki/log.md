@@ -1776,3 +1776,13 @@ Proyecto `Laboratorio_L10_LoRa/nodos_pio/` en PlatformIO, con el `.ino` del doce
 - Arranca, muestra el DevEUI `9C139EFFFEA07124` e intenta el *join*. Desde casa falla, como es de esperar.
 - Falta registrarlo en ChirpStack.
 - Ninguna placa conserva el P2P.
+
+## [2026-11-25] ingest | L10: nodos reales hacia el ChirpStack propio
+Carpeta `Laboratorio_L10_LoRa/pasarela_real/` para usar la pila `l10` del banco con una pasarela física:
+- un archivo extra de compose que publica el UDP 1700, sin modificar el repositorio de terceros;
+- un script de prueba con un PUSH_DATA de Semtech;
+- una guía de registro y del laboratorio.
+
+Probado en local: PUSH_ACK, y el evento `stats` publicado en `us915_1/...`. El cortafuegos ya admite UDP a `com.docker.backend.exe`.
+
+Sin probar: el acceso desde la LAN del laboratorio y el descendente del JoinAccept a través de Docker Desktop. Requiere permiso del docente para redirigir la HT común; al terminar hay que devolverla a `192.168.8.101`.

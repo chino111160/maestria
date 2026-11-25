@@ -1,0 +1,6 @@
+# Se suma al docker-compose.yml de la pila l10 (Practicas-Banco-Deet/tablero/run/pc/l10) SIN modificarlo:
+# publica el UDP 1700 del gateway bridge en el PC para que una pasarela FISICA de la LAN le envie (Semtech UDP).
+# La pasarela virtual del banco sigue entrando por la red interna (192.168.1.80:1700) como antes.
+services:
+  chirpstack-gateway-bridge:
+    ports: ["1700:1700/udp"]
