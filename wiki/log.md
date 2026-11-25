@@ -1766,3 +1766,6 @@ Para cambiar los datos simulados del informe por medidas reales con el firmware 
 Pruebas, todas sin hardware: el registrador con `loop://` y el registro MQTT con un broker falso local. No se sabe si el broker del docente acepta conexiones en el 1883.
 
 `reto2_nodo/PLAN_laboratorio.md` lleva ahora un aviso: la pasarela común y el firmware del docente dejan sin efecto sus pasos 0, 2 y 3. Detalle en [laboratorio L10](entidades/laboratorio-l10-lora.md).
+
+## [2026-11-25] query | L10: prueba del nodo desde casa
+La placa con el firmware del docente es la de MAC `10:51:db:51:b2:8c`, el antiguo nodo 2. Desde casa no hay pasarela al alcance: 172 intentos de *join* fallidos (`-1116`), que es lo esperado. Configuración que imprime `?`: sub-banda 2, ADR encendido y periodo de 60 s. `registro_serie.py` lee la placa. El laboratorio pasa al jueves 26-nov. Ver [pendientes](estudio/pendientes.md).

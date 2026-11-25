@@ -111,3 +111,5 @@ Uso (PowerShell, desde esta carpeta):
 - **El registrador serie solo sirve con el nodo conectado al portátil**: unión, fallo con `sb 1`, fijar el DR, Reto 1 con `modo exc` y los puntos cercanos. Cuando el nodo se aleja con su batería, los datos salen del servidor: Events en la web o `reto2_registro.py`, si el broker es accesible.
 - **Que el broker del docente acepte conexiones en el 1883 es una suposición.** Hay que preguntarlo. Si no lo acepta, quedan las capturas o el JSON de la pestaña Events.
 - No mezclar `registro_serie.py` con el monitor de Arduino a la vez: un puerto COM solo lo puede abrir un programa.
+
+**Prueba en casa del 25-nov:** la placa con el firmware del docente es la de MAC `10:51:db:51:b2:8c` (DevEUI `1051DBFFFE51B28C`), el antiguo «nodo 2» que tenía el P2P TX. El nodo 1 (`9c:13:9e:a0:71:24`) no se ha vuelto a revisar. Sin pasarela al alcance, la placa lleva 172 intentos de *join* fallidos con `-1116`, que es lo esperado. `registro_serie.py` lee la placa y el comando `?` responde. La primera apertura del puerto no recibió nada en 10 minutos, y no se sabe por qué. El laboratorio pasa al jueves 26-nov.
