@@ -1753,3 +1753,6 @@ Se intentó subir SUMO a 1.28.0; el pipeline de visión hace caer SUMO desde la 
 ## [2026-11-24] sintesis | Riesgo técnico: fijar SUMO 1.12.0
 
 Se añadió a [cronograma](tesis/cronograma.md) un riesgo técnico fuera de la Tabla 3 del protocolo: SUMO se cae (segfault) desde la 1.18.0; mitigación, fijar 1.12.0 y seguir el issue [eclipse-sumo/sumo#19197](https://github.com/eclipse-sumo/sumo/issues/19197). Detalle en [Digital_Shadows](entidades/digital-shadows-repositorio.md).
+
+## [2026-11-25] query | L10: estado de la entrega
+En la web la tarjeta «Práctica L10» figura «cerrada» (plazo sáb 21-nov 09:00) con el informe del 18-nov 18:55: no se reemplazó tras el laboratorio del 19-nov. La tarjeta «Práctica L10 · banco 3D» de Extras tiene un enlace nuevo, `Guia_Lab_LoRaWAN_ChirpStack.pdf` (sin descargar ni leer). El firmware del docente se versionó el 21-nov en `Laboratorio_L10_LoRa/NodoHeltecL10/` (commit 425b187, `credenciales.h` fuera de git).
