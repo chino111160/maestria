@@ -1,0 +1,8 @@
+[wokwi]
+version = 1
+# Referencia: firmware de la Práctica 5, Parte 2 (practica_5/02_clase2), compilado con ESP-IDF v5.5.6
+firmware = 'build/flasher_args.json'
+elf = 'build/clase2.elf'
+gdbServerPort = 3333
+# Consola serie por red (puerto 4001, distinto del 4000 de la Práctica 5) para ../scripts/capturar_serie.py --puerto 4001
+rfc2217ServerPort = 4001

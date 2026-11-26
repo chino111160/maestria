@@ -1,0 +1,20 @@
+﻿Análisis estático de main\main.c  (etiqueta: v1_ia, 2026-11-26 13:10)
+cppcheck 2.22.0: 0 hallazgos
+MISRA C 2012 (complemento de cppcheck, subconjunto): 78 hallazgos
+    35  misra-c2012-17.7
+    16  misra-c2012-21.6
+     8  misra-c2012-15.6
+     6  misra-c2012-15.5
+     3  misra-c2012-14.4
+     2  misra-c2012-2.5
+     2  misra-c2012-10.1
+     2  misra-c2012-8.9
+     2  misra-c2012-12.1
+     1  misra-c2012-8.4
+     1  misra-c2012-10.4
+clang-tidy (esp-clang): 23 hallazgos en main\; errores de compilación en todo el análisis: 0
+     8  readability-braces-around-statements
+     7  readability-identifier-length
+     5  readability-uppercase-literal-suffix
+     2  readability-math-missing-parentheses
+     1  readability-redundant-casting

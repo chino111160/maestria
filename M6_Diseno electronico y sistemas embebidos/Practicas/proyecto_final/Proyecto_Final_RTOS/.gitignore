@@ -7,3 +7,5 @@ dependencies.lock
 # Nunca versionar el token de Wokwi
 .env
 *.token
+# build\ puede ser un enlace (junction) a C:\b\...; sin la barra final también se ignora
+build
