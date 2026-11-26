@@ -1871,3 +1871,15 @@ Entregables:
 - Push a GitHub el 26-nov; el repositorio es privado, así que falta dar acceso al tutor.
 
 Actualizados: [pendientes](estudio/pendientes.md), [M6](modulos/m6-diseno-electronico-sistemas-embebidos.md) e [index](index.md).
+
+## [2026-11-26] query | Ensayo de la demo del proyecto final M6
+
+Se ensayaron con el usuario las tres partes de la demo en vivo: la versión corregida, I1 (reinicio en bucle) e I2 (búsqueda de palabras clave). Todo salió como dice el guion: latencia de 18 µs, relé encendido a 59,4 °C, y `CONFLICT!` + `abort()` en I1.
+
+Problemas encontrados y resueltos:
+- En la terminal de VS Code, Windows bloqueaba los scripts: se ejecutan con `-ExecutionPolicy Bypass`.
+- La terminal hereda el entorno de Git Bash (`MSYSTEM` y la ruta duplicada `Path`/`PATH`): ESP-IDF abortaba y ninja no encontraba `ccache`. Ahora se compila sin ccache.
+- Las tildes salían rotas: se usa `Get-Content -Encoding UTF8`.
+- La perilla del potenciómetro hay que arrastrarla; un clic no la mueve.
+
+Ver [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md) y [pendientes](estudio/pendientes.md).
