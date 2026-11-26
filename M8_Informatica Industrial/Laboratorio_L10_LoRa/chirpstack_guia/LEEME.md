@@ -11,7 +11,7 @@ Despliegue de la **Parte II** de `../Guia_Lab_LoRaWAN_ChirpStack.pdf`, págs. 15
 
 Si PowerShell responde que «la ejecución de scripts está deshabilitada», lánzalo así: `powershell -ExecutionPolicy Bypass -File .\desplegar.ps1 -Estado`. La directiva de ejecución solo cambia para ese comando.
 
-**Tramas de «LoRaWAN frames» a CSV**, con hora, frecuencia, SF/BW, RSSI, SNR, FCnt y PHYPayload: `..\.venv\Scripts\python.exe tramas_redis.py ..esultados	ramas_<fecha>.csv`. Redis solo guarda las últimas, así que hay que exportarlas al acabar cada sesión.
+**Tramas de «LoRaWAN frames» a CSV**, con hora, frecuencia, SF/BW, RSSI, SNR, FCnt y PHYPayload: `..\.venv\Scripts\python.exe tramas_redis.py ..\resultados\tramas_<fecha>.csv`. Redis solo guarda las últimas, así que hay que exportarlas al acabar cada sesión.
 
 | Contenedor | Imagen | Puerto en el PC |
 |---|---|---|
