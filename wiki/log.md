@@ -1813,3 +1813,17 @@ No se logró el join propio, porque otros grupos devolvían la pasarela común a
 
 El curso usa ya la sub-banda 1 (`.101` + Channels 0-7,64), y esa es la configuración a restaurar. Queda pendiente un turno pactado de unos 10 minutos. Detalle en [guía Lab ChirpStack](entidades/guia-lab-lorawan-chirpstack.md).
 
+## [2026-11-25] ingest | Datos reales del laboratorio L10 compilados
+Se juntaron los datos reales del 25-nov en `Laboratorio_L10_LoRa/resultados/datos_reales_20261125.md`. Archivos:
+- `tx_nodo2_20261125.csv`: 19 ascendentes del nodo 2.
+- `tramas_chirpstack_20261125.csv`: 23 tramas exportadas de Redis con el nuevo `chirpstack_guia/tramas_redis.py`.
+- `informe_ieee/tablas_reales_20261125.tex`: tres cuadros (contenedores, que es la Tabla 11.8; ascendentes con ToA medido frente al calculado; tramas con RSSI y SNR).
+
+Resultados:
+- El ToA medido coincide con la fórmula a menos de 1 ms: DR3 56 ms, DR4 SF8/500 25–28 ms, DR0 370 ms.
+- Intervalo medio entre envíos: 71,9 s.
+- Unión OTAA en 49,6 s.
+- RSSI del nodo 2 en la pasarela: −44 dBm; SNR 14–16 dB.
+
+Temperatura y nivel son simulados por el firmware.
+

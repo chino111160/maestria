@@ -1,0 +1,62 @@
+% Tablas con datos REALES del laboratorio del 25-nov-2026 (nodo 2 + pasarela HT-M7603 comun).
+% Fuente: ../resultados/datos_reales_20261125.md. Listas para \input{tablas_reales_20261125} (booktabs).
+% Temperatura y nivel NO son medidas: el firmware del docente los simula (USE_POTS 0).
+
+\begin{table}[t]
+\centering
+\caption{Contenedores del ChirpStack propio (guía, Tabla~11.8), red \texttt{iot\_net} (172.22.0.0/16), 25-nov-2026.}
+\label{tab:contenedores}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Contenedor & Imagen, versión & Puerto en el PC \\
+\midrule
+\texttt{postgres} & postgres 14.24 & --- \\
+\texttt{redis} & redis 7.4.12 & --- \\
+\texttt{mi\_mqtt} & mosquitto 2.1.2 & 1883/tcp \\
+\texttt{chirpstack-gateway-bridge} & gateway-bridge 4.1.2 & 1700/udp \\
+\texttt{chirpstack} & chirpstack 4.20.0 & 8080/tcp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Ascendentes reales del nodo~2 (radio real; temperatura y nivel simulados por el firmware). ToA medido por el nodo frente al calculado.}
+\label{tab:tx_reales}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+DR & Modulación, MHz & $n$ & ToA med. & ToA calc. & $\Delta t$ (s) \\
+\midrule
+DR3 & SF7/125, 903,9--904,9 & 2 & 56 & 56,6 & --- \\
+DR4 & SF8/500, 903,0 & 13 & 25 (28)\textsuperscript{a} & 25,7 (28,3) & 71,9 \\
+DR0 & SF10/125, 902,3 & 4 & 370 & 370,7 & 78,5 \\
+\bottomrule
+\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{ToA en ms. $\Delta t$: intervalo medio entre envíos (periodo de 60~s + 0--20~s aleatorios). \textsuperscript{a}FCnt 0 y 1: 23~B por un comando MAC en FOpts.}
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Tramas reales recibidas por el ChirpStack propio a través de la pasarela HT-M7603, 25-nov-2026.}
+\label{tab:tramas_reales}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrlrr@{}}
+\toprule
+Tipo & DevAddr / DevEUI & FCnt & DR & RSSI & SNR \\
+\midrule
+Datos & 008F6BB0 & 33 & SF8/500 & $-44$ & 15,8 \\
+Datos & 008F6BB0 & 34 & SF8/500 & $-45$ & 15,0 \\
+Datos & 008F6BB0 & 35 & SF8/500 & $-44$ & 14,3 \\
+\midrule
+Join $\times 9$ & 3c0f02fffeecb26c & --- & SF10/125 & $-40{,}8$ & 13,3 \\
+Join $\times 6$ & aca704fffe092f5c & --- & SF10/125 & $-53{,}2$ & 13,2 \\
+Join $\times 5$ & 0004a30b0114531a & --- & SF10, SF8/500 & $-23{,}6$ & 12,7 \\
+\bottomrule
+\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{RSSI en dBm y SNR en dB (medias en las filas de JoinRequest). Datos del nodo~2 a las 20:26:06, 20:27:12 y 20:28:30, en 903,0~MHz; JoinRequest de nodos de otros grupos entre las 20:24 y las 20:28.}
+\end{tabular}
+\end{table}
