@@ -1786,3 +1786,13 @@ Carpeta `Laboratorio_L10_LoRa/pasarela_real/` para usar la pila `l10` del banco 
 Probado en local: PUSH_ACK, y el evento `stats` publicado en `us915_1/...`. El cortafuegos ya admite UDP a `com.docker.backend.exe`.
 
 Sin probar: el acceso desde la LAN del laboratorio y el descendente del JoinAccept a través de Docker Desktop. Requiere permiso del docente para redirigir la HT común; al terminar hay que devolverla a `192.168.8.101`.
+
+## [2026-11-25] ingest | Guía «Lab LoRaWAN ChirpStack» y despliegue propio
+Se leyó la guía nueva de la web (cap. 11 del manual, 16 págs.): cada grupo con su propio ChirpStack v4 y su pasarela HT-M7603, en `us915_0`. Erratas anotadas.
+
+Despliegue de la Parte II con `Laboratorio_L10_LoRa/chirpstack_guia/desplegar.ps1`:
+- cinco contenedores con los nombres y puertos de la Tabla 11.8;
+- plantilla del repositorio oficial `chirpstack-docker` (commit 91a7826), clonado con permiso del usuario;
+- probado con un PUSH_DATA falso por `192.168.8.240:1700`.
+
+El PC estaba en la Wi-Fi de la pasarela común (`HT-M7603-11DB`, IP 192.168.8.240). El puerto 1700 pasó de la pila `l10` a este despliegue. Página: [guía Lab ChirpStack](entidades/guia-lab-lorawan-chirpstack.md).

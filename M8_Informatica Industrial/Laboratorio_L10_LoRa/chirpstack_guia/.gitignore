@@ -1,0 +1,4 @@
+# Repositorio oficial clonado (de terceros) y datos/secretos locales: fuera de git
+chirpstack-docker/
+.secreto_api
+configuration/mosquitto/data/
