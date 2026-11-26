@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M6]
 tags: [electronica, pcb, altium, sistemas-embebidos]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-10-05
+fecha_actualizacion: 2026-11-26
 fuentes: 9
 estado: activo
 ---
@@ -42,7 +42,7 @@ Al revisar los archivos untracked `ejemplos/06-esquema-jerarquico/README6.md` y 
 
 ## Entidades relacionadas
 
-[[juan-diego-belesaca]], [[proyecto-serie-ejemplos-altium]], [[practica-1-fuente-dual-7805-7812]], [[practica-2-shield-arduino-tps562201]], [[practica-3-fuente-amplificador-microcontrolador]], [[proyecto-final-m6-rtos-verificacion-ia]] (proyecto final: FreeRTOS en ESP32 con Wokwi, Tema 6)
+[[juan-diego-belesaca]], [[proyecto-serie-ejemplos-altium]], [[practica-1-fuente-dual-7805-7812]], [[practica-2-shield-arduino-tps562201]], [[practica-3-fuente-amplificador-microcontrolador]], [[proyecto-final-m6-rtos-verificacion-ia]] (proyecto final: verificación del firmware generado por IA en FreeRTOS/ESP32 con Wokwi, Tema 6; listo para el 30-nov-2026)
 
 ## Conexión con tesis / enfoque IA+automatización
 

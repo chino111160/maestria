@@ -3,8 +3,8 @@ tipo: entidad
 modulo: [M6]
 tags: [freertos, esp32, wokwi, verificacion, ia, cppcheck, misra, proyecto-final]
 fecha_creacion: 2026-11-07
-fecha_actualizacion: 2026-11-07
-fuentes: 1
+fecha_actualizacion: 2026-11-26
+fuentes: 4
 estado: activo
 ---
 
@@ -34,11 +34,49 @@ Preguntas guía: errores típicos de la IA en embebidos, análisis estático (cp
 - MISRA C es un estándar de pago: el cppcheck libre aporta el complemento pero no el texto de las reglas, así que habrá que acotar a un subconjunto.
 - El repositorio del curso con `diagram.json` y el «nodo de monitoreo» no están en el vault; el esqueleto trae un marcador.
 
-## Estado del esqueleto
+## Estado (2026-11-26): listo para entregar el lunes 30-nov
+
+Todo está en `Proyecto_Final_RTOS/` y subido a GitHub (repositorio privado `chino111160/maestria`, push del 26-nov). **Falta que el usuario agregue al tutor como colaborador** para que pueda abrir el enlace.
+
+Lo que se entrega:
+- **ZIP:** `entrega/Efrain_Adolfo_Alvarado_Plasencia.zip`, con tres PDF:
+  - las diapositivas (12);
+  - el informe IEEE de 4 págs. (`informe/Informe_Proyecto_RTOS.tex`);
+  - la bitácora de prompts de 4 págs. (`informe/Bitacora_Prompts.tex`), que incluye tal cual el prompt y los supuestos de la IA.
+- **Guion:** `diapositivas/Guion_Sustentacion.md`, con la exposición (~13 min), la demo de 5 min con plan B y preguntas probables.
+- **Script de demo:** `scripts/demo_variante.ps1 <base|I1..I6>` cambia de variante, compila e imprime la huella del ELF.
+
+### Qué se hizo
+
+- **Caso:** el nodo de monitoreo del tablero de la Práctica 5, Parte 2 ([[practica-5-nodo-monitoreo-freertos]]), con cuatro tareas, cola, mutex e ISR. Su firmware hace de **referencia**.
+- **Especificación:** R1–R11, de comportamiento.
+- **IA generadora:** Claude Opus 5.5, con un solo prompt (26-nov, ≈ 13:04).
+- **Siete capas:** compilación, cppcheck, clang-tidy, MISRA C (subconjunto del complemento de cppcheck), simulación, medición y revisión manual.
+- **Ronda 1 (código de la IA tal cual):** compiló sin advertencias, pasó lo automático y pasó la simulación.
+  - **D3:** la IA desfasó el arranque de las tareas por su cuenta. Es mejor diseño: el panel muestra la temperatura real.
+  - **D4:** efecto secundario no declarado: el primer panel dice 0.0 C. La revisión manual lo predijo y la simulación lo confirmó.
+  - **D5:** la IA afirmó, citando la documentación de ESP-IDF, que el ADC *oneshot* no es *thread-safe*. Es falso: la documentación de v5.5 lo garantiza. La primera revisión manual se lo creyó, y solo se detectó al leer la fuente.
+  - **Versión corregida:** v1c.
+- **Ronda 2 (seis defectos inyectados en la v1c):**
+  - cppcheck y clang-tidy detectaron 0 de 6.
+  - El compilador vio solo I1 (ADC legado), con un simple aviso; en la simulación, I1 se reinicia en bucle.
+  - MISRA vio solo I6 (retorno de `xQueueSend` ignorado).
+  - **I2–I5 (concurrencia y tiempo real) pasaron también la simulación:** `xTaskNotify` en la ISR, panel sin mutex, `vTaskDelay` y stack de 1024 B (sobran 52 B). Solo los vio la revisión manual.
+- **Conclusión:** las herramientas ven lo superficial; los defectos de tiempo real solo los encuentra una revisión guiada por una lista de errores típicos. La simulación sirve para confirmar o medir, no para descubrir.
+
+### Lo no obvio aprendido en la ejecución
+
+- **Wokwi para VS Code no siempre recarga el firmware** al reiniciar. Antes de cada captura hay que comprobar que la línea `ELF file SHA256:` coincide con el sha256 de `build/proyecto_final_rtos.elf`. Para arrancar, usar ■ y luego F1 → *Start Simulator*, no el botón de reinicio. Dos capturas se invalidaron por esto (están en `reciclaje/`).
+- `Copy-Item` conserva la fecha del archivo original, así que ninja no recompila. Después de copiar una variante a `main/main.c` hay que tocar su `LastWriteTime`.
+- Mezclar el driver legado del ADC con el nuevo provoca `ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver`, luego `abort()` y un reinicio en bucle.
+- `adc_oneshot_read()` es *thread-safe* (docs de ESP-IDF v5.5, sección *Thread Safety*), pero no se puede llamar desde una ISR.
+- La cuota gratuita de Wokwi CLI se agotó, así que la consola se capturó por RFC2217 (puerto 4000) con estímulos a mano.
+
+## Estado del esqueleto (histórico)
 
 Creado el 2026-11-07, sin firmware ni decisiones de diseño a propósito (la rúbrica evalúa las decisiones propias registradas antes de usar la IA). Contiene README con el orden de trabajo, plantillas `docs/01..05` (diseño, especificación para la IA, verificación en capas con catálogo de defectos, bitácora de prompts, investigación), scripts de PowerShell (compilar con Docker, análisis estático, simulación), un escenario de prueba marcador y la plantilla del informe IEEE. **No se compiló ni se simuló nada.** Herramientas: `wokwi-cli` 0.29.1 (en `~/.wokwi/bin`, agregado al PATH del usuario) y la extensión de VS Code *Wokwi for VS Code* 4.1.0 se instalaron el 2026-11-07; faltan la licencia de la extensión y el token de la CLI (los crea el usuario en su cuenta de Wokwi) y siguen sin instalar cppcheck y clang-tidy; ESP-IDF se usaría por Docker. Decisión pendiente: caso de aplicación (nodo del curso, o controlador de semáforo ligado a SynchroCity, que habría que justificar y consultar con el tutor).
 
-## Alternativa preparada: Tema 1, planificación de tiempo real (variante RTA)
+## Alternativa preparada: Tema 1, planificación de tiempo real (variante RTA) — no usada
 
 Preparado también el 2026-11-07 en `M6_.../Practicas/proyecto_final/Proyecto_Final_RTOS_Tema1/`, por si se prefiere el Tema 1 (mejor encaje técnico con la tesis; el 6 encaja mejor con el perfil del usuario). Se elige **uno** de los dos. Mismo criterio: sin tareas ni firmware elegidos por nadie. Aporta una guía de teoría en lenguaje sencillo y la calculadora `scripts/rta.py` (cota de Liu y Layland, cota hiperbólica y tiempos de respuesta), verificada contra el ejemplo clásico (R = 1, 3, 10). Teoría en [[planificacion-tiempo-real-rta]]. Puntos finos del tema en ESP32: dos núcleos frente al modelo de un procesador, tick de 10 ms por defecto, turnos entre tareas de igual prioridad y la forma de consumir C. Las dos plantillas de informe compilan (se corrigió en ambas un comando de URL sin su paquete).
 

@@ -1849,3 +1849,25 @@ Comprobado el mismo día:
 - En la red original, la conexión `E1_1 → -E3_1` (por `:J5_20_0`) está fuera de secuencia.
 
 Falta comprobar que la sombra de visión da los mismos resultados con la red regenerada y el visto bueno del director. Se actualizaron [Digital_Shadows](entidades/digital-shadows-repositorio.md) y el riesgo técnico de [cronograma](tesis/cronograma.md).
+
+## [2026-11-26] ingest | Proyecto final M6 (Tema 6): verificación terminada y entrega lista
+
+Se completó el proyecto final de Sistemas Embebidos, Tema 6: verificación del firmware generado por IA. La página es [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md).
+
+Cómo se hizo:
+- Claude Opus 5.5 generó el firmware del nodo de la Práctica 5 con un solo prompt.
+- Se verificó en siete capas y en dos rondas.
+
+Resultados:
+- **Ronda 1.** El código de la IA pasó lo automático y la simulación, pero tenía dos problemas:
+  - un efecto secundario no declarado (D4: el primer panel muestra 0.0 C);
+  - una justificación con cita falsa sobre el ADC (D5), que la primera revisión manual aceptó.
+- **Ronda 2 (seis defectos inyectados).**
+  - cppcheck y clang-tidy detectaron 0 de 6; el compilador y MISRA, uno cada uno.
+  - Los cuatro defectos de tiempo real pasaron también la simulación; solo los encontró la revisión manual.
+
+Entregables:
+- Informe IEEE de 4 págs., 12 diapositivas, bitácora de prompts en PDF, guion de sustentación y el ZIP `Efrain_Adolfo_Alvarado_Plasencia.zip`.
+- Push a GitHub el 26-nov; el repositorio es privado, así que falta dar acceso al tutor.
+
+Actualizados: [pendientes](estudio/pendientes.md), [M6](modulos/m6-diseno-electronico-sistemas-embebidos.md) e [index](index.md).

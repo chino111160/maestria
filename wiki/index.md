@@ -119,7 +119,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Ejercicio: integridad de potencia con Power Analyzer](entidades/ejercicio-integridad-potencia-power-analyzer.md) — caída de voltaje, densidad de corriente y temperatura sobre la placa de la Práctica 3 (M6, 2026-10-26)
 - [Ejercicio: codiseño Altium–Fusion](entidades/ejercicio-codiseno-altium-fusion.md) — Push/Pull de la placa de la Práctica 2, tres cambios mecánicos, DRC y carcasa sin interferencias (M6, 2026-10-27)
 - [Práctica 5: nodo de monitoreo FreeRTOS (Partes 1 a 3)](entidades/practica-5-nodo-monitoreo-freertos.md) — tres partes hechas y verificadas en Wokwi: tareas, cola/mutex/ISR y medición y ajuste de recursos; falta el ZIP y el informe (M6, 2026-11-16)
-- [Proyecto final M6: FreeRTOS en ESP32, Tema 6](entidades/proyecto-final-m6-rtos-verificacion-ia.md) — requisitos y rúbrica; esqueletos del Tema 6 (verificación del firmware generado por IA) y del Tema 1 (planificación de tiempo real) con Wokwi (M6, 2026-11-07)
+- [Proyecto final M6: FreeRTOS en ESP32, Tema 6](entidades/proyecto-final-m6-rtos-verificacion-ia.md) — Tema 6, verificación del firmware generado por IA: 7 capas y 2 rondas. Las herramientas no ven los defectos de tiempo real; solo la revisión manual. Informe, diapositivas y ZIP listos para el 30-nov (M6, 2026-11-26)
 - [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8
 - [Registro de instalación Docker+WSL2 (OT-Lab)](entidades/entorno-ot-lab-docker.md) — entorno propio verificado, 9/9 servicios Up tras corregir un incidente real (compose equivocado, 30-sep) (M8)
