@@ -124,7 +124,7 @@ Tiempo objetivo: unos **13 min** de exposición. Al lado de cada diapositiva va 
 > - **NTC:** con un clic aparece un deslizador de temperatura.
 > - **Comandos:** se escriben en una terminal **powershell** abierta con el **+** del panel Terminal. La *Wokwi Terminal* no acepta comandos.
 > - **Compilación:** I1 tarda unos 30 s. El script compila sin ccache y limpia las variables que deja Git Bash (`MSYSTEM`, la `PATH` duplicada), porque sin eso fallaba en la terminal de VS Code.
-> - **Al arrancar I1:** las marcas de tiempo saltan hacia atrás (de ~33 000 a ~16 000 ms), y eso hace visible el reinicio en bucle.
+> - **Al arrancar I1:** en un primer arranque, las líneas de inicio marcan pocos milisegundos; aquí marcan miles (`I (16685) cpu_start…`). El chip ya llevaba un rato encendido y está arrancando otra vez: es uno de los reinicios del bucle. Que el cargador de arranque marque ~33 000 y la aplicación ~16 000 no es otro reinicio: es el mismo instante contado con relojes distintos (33 367 / 16 685 = 2,0).
 
 > Si algo falla (el simulador no arranca o la compilación tarda), usar el **plan B** de cada parte: mostrar el log guardado en `docs/evidencia/`. No intentar arreglar nada en vivo.
 
