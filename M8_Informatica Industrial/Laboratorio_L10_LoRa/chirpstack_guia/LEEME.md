@@ -22,7 +22,10 @@ Despliegue de la **Parte II** de `../Guia_Lab_LoRaWAN_ChirpStack.pdf`, págs. 15
 - ChirpStack se suscribe a `us915_0/gateway/+/event/+`.
 - Un PUSH_DATA falso a `192.168.8.240:1700` (`../pasarela_real/prueba_udp1700.py`) llega a ChirpStack. Lo rechaza con «Object does not exist» porque esa pasarela no está registrada, que es lo esperado.
 - La web responde en el puerto 8080.
-- **Todavía sin la pasarela real ni los nodos.**
+- **En el laboratorio, 25-nov, de 19:40 a 20:45:**
+  - Quedaron registrados la pasarela `40d63cfffe8411db`, el perfil `Heltec V3 us915_0`, la aplicación «Heltec reales» y `nodo2`, con la AppKey verificada.
+  - Tramas reales de radio llegaron a ChirpStack: un *uplink* de `nodo2` y JoinRequest de nodos de otros grupos.
+  - **No hubo join propio.** La pasarela es compartida y otros grupos la devolvían a `192.168.8.101` a los 3–5 minutos. Hace falta **un turno pactado de unos 10 minutos** (pasos 2.3, 3 y 5 de abajo).
 
 ## Diferencias con la guía (erratas y ajustes)
 | Guía | Aquí | Por qué |
@@ -39,6 +42,8 @@ Despliegue de la **Parte II** de `../Guia_Lab_LoRaWAN_ChirpStack.pdf`, págs. 15
 La plantilla viene del repositorio oficial clonado en `chirpstack-docker/` (commit 91a7826, fuera de git). La copia adaptada está en `configuration/`.
 
 ## En el laboratorio (con la pasarela HT)
+> **La pasarela es común.** Redirigirla deja sin red a los demás grupos, que la recuperan en minutos. **Pacta un turno** con el docente o con los grupos. Si deja de llegar tráfico, mira primero en `192.168.8.1` a qué servidor apunta.
+
 1. **PC en la red de la pasarela.** Conéctate a su Wi-Fi (`HT-M7603-11DB`, la común) y anota tu IP con `ipconfig`. El 25-nov era `192.168.8.240`.
 2. **Web de la pasarela, `http://192.168.8.1`.** **Antes de tocar nada, haz una foto de la configuración**: hoy apunta al servidor del docente, `192.168.8.101`, en la sub-banda 2. Después:
    - modo **Packet Forwarder**;
@@ -56,7 +61,7 @@ La plantilla viene del repositorio oficial clonado en `chirpstack-docker/` (comm
 6. **Registro automático:** `..\.venv\Scripts\python.exe ..\reto2_registro.py --host 127.0.0.1 --punto "..." --a 1051DBFFFE51B28C --gw 40d63cfffe8411db`. Usa el broker `mi_mqtt`, publicado en el 1883 del PC.
 
 ## Al terminar (si usaste la pasarela común)
-1. Devuelve la pasarela a la configuración de la foto: servidor `192.168.8.101` y Channels 8-15,65.
-2. Vuelve a poner los nodos en la sub-banda 2 con `sb 2`.
+1. Devuelve la pasarela a la configuración **que use el curso ese día**. El 25-nov ya era `192.168.8.101` con **Channels 0-7,64** (sub-banda 1); el 19-nov era 8-15,65. Mírala antes de cambiarla.
+2. Deja los nodos en esa misma sub-banda (`sb 1` o `sb 2`).
 3. Comprueba con el docente que la pasarela vuelve a estar *online* en su servidor.
 4. Para usar otra vez el puerto 1700 con la pila `l10` del banco: `.\desplegar.ps1 -Parar` y luego el comando de `../pasarela_real/LEEME.md`.

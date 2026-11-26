@@ -37,11 +37,36 @@ Fuente: `M8_Informatica Industrial/Laboratorio_L10_LoRa/Guia_Lab_LoRaWAN_ChirpSt
 - Los nodos se quedan con el firmware del docente de L10, `NodoHeltecL10.ino`. Se pasan a la sub-banda 1 con `sb 1`, y el perfil lleva MAC 1.0.4 y el códec de 9 B. No se usa el sketch de la guía.
 - Ese mismo día el usuario se conectó a la Wi-Fi `HT-M7603-11DB`, que es la pasarela común `40d63cfffe8411db`.
 
+## Sesión en el laboratorio (25-nov-2026, 19:40–20:45)
+**Configurado en el ChirpStack propio (`localhost:8080`):**
+- tenant «Lab LoRaWAN Alvarado» y región `us915_0`;
+- pasarela `40d63cfffe8411db`;
+- perfil `Heltec V3 us915_0` (US915, MAC 1.0.4, RP002-1.0.3, OTAA, códec JS de 9 B);
+- aplicación «Heltec reales» y dispositivo `nodo2` (`1051DBFFFE51B28C`), con la AppKey comprobada contra `credenciales.h` sin mostrarla.
+
+**Comprobado:** el camino radio → pasarela → `192.168.8.240:1700` → puente → ChirpStack funciona con tramas reales.
+- A las 19:56, ChirpStack recibió un *uplink* de `nodo2`. Lo descartó con «No device-session exists for dev_addr 008f6bb0» porque esa sesión era del servidor del docente.
+- Entre las 20:24 y las 20:28 recibió JoinRequest de tres nodos de otros grupos y los rechazó con «Unknown device».
+
+**No conseguido:** el join de `nodo2` en el servidor propio. La pasarela es **compartida** y otros grupos la devolvían a `192.168.8.101` a los 3–5 minutos de cada cambio. Hubo tres ventanas: 19:40–19:44, 19:53–19:56 y 20:24–20:28. Tanto el join de las 19:46 (tras `sb 1`: DevAddr `008F6BB0`, 49,6 s, DR4/SF8, 903,0 MHz, ToA 25–28 ms) como el de las ~20:36 (DR0/SF10, 902,3 MHz, ToA 370 ms) los atendió el servidor del docente.
+
+**Lecciones:**
+- Hay que pactar un turno con el docente o con los grupos antes de redirigir la pasarela. Sin turno, a cada grupo se le cortan los nodos.
+- El curso usa ya la **sub-banda 1**: a las 20:17 la pasarela estaba en `192.168.8.101` con *Channels 0-7,64*. Esa es la configuración a restaurar, no la 8-15,65 del 19-nov.
+- Si la pasarela deja de enviar, primero hay que mirar en su web a qué servidor apunta, antes de sospechar de Docker o del *packet forwarder*.
+- El registrador puede dejar de mostrar líneas aunque el nodo siga transmitiendo: el de las 19:43 se quedó mudo a las 20:00 y el nodo seguía enviando a las 20:28.
+- El reloj de la pasarela está en junio de 2026: las métricas de Redis salen con claves `202606...`.
+
 ## Pendiente
-- Configurar la pasarela, después de fotografiar su configuración y devolverla al terminar.
-- Registrar la pasarela y los nodos.
-- Tablas 11.8 y 11.9, y la prueba de ADR.
+- **Turno de unos 10 minutos con la pasarela.** Pasos:
+  1. Poner `192.168.8.240` en la pasarela.
+  2. Desenchufar y volver a enchufar `nodo2`.
+  3. Ver el join en Events y los *uplinks*, y hacer las capturas: Tabla 11.9, Regions, pasarela *online* y LoRaWAN frames.
+  4. Devolver la pasarela a `.101` con Channels 0-7,64.
+- Tabla 11.8 (`.\desplegar.ps1 -Estado`): se puede sacar en casa.
+- Prueba de ADR.
 - La cuenta de TTS.
 - Preguntar al docente si exige su sketch.
+- Al terminar la práctica, regenerar la AppKey de `nodo2`: quedó expuesta en una captura de la conversación.
 
 Relacionado: [[guia-l10-lorawan-oficial]], [[laboratorio-l10-lora]], [[chirpstack]].

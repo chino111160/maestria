@@ -1803,3 +1803,13 @@ A las 19:40 el usuario reconfiguró la pasarela común `40d63cfffe8411db` desde 
 - **ahora:** Channels 0-7,64 y servidor `192.168.8.240`, la IP del PC en la Wi-Fi `HT-M7603-11DB`.
 
 El puente publicó `state/conn` y `event/stats` en `us915_0/...` y ChirpStack actualizó la pasarela: está *online* en el despliegue de la guía. **Al terminar hay que restaurar la configuración anterior.**
+
+## [2026-11-25] ingest | Laboratorio: ChirpStack propio con la pasarela compartida
+Sesión de 19:40 a 20:45. En el ChirpStack propio quedaron registrados el perfil `Heltec V3 us915_0`, la aplicación «Heltec reales» y `nodo2`, con la AppKey verificada.
+
+Se comprobó que las tramas reales de radio llegan a ChirpStack: un *uplink* de `nodo2` y JoinRequest de nodos de otros grupos.
+
+No se logró el join propio, porque otros grupos devolvían la pasarela común a `192.168.8.101` a los 3–5 minutos de cada cambio. Los joins de `nodo2` (19:46, DR4/SF8; ~20:36, DR0/SF10) los atendió el servidor del docente.
+
+El curso usa ya la sub-banda 1 (`.101` + Channels 0-7,64), y esa es la configuración a restaurar. Queda pendiente un turno pactado de unos 10 minutos. Detalle en [guía Lab ChirpStack](entidades/guia-lab-lorawan-chirpstack.md).
+
