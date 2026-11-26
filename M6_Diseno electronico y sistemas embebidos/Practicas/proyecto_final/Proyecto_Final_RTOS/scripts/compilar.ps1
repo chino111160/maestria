@@ -1,4 +1,4 @@
-# Compila el proyecto con ESP-IDF dentro de Docker (no hace falta instalar ESP-IDF en Windows).
+﻿# Compila el proyecto con ESP-IDF dentro de Docker (no hace falta instalar ESP-IDF en Windows).
 # Uso:  .\scripts\compilar.ps1            (desde la carpeta Proyecto_Final_RTOS)
 # Verifica antes que exista la etiqueta de la imagen en hub.docker.com/r/espressif/idf
 param(

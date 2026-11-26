@@ -6,3 +6,5 @@ firmware = 'build/flasher_args.json'
 elf = 'build/proyecto_final_rtos.elf'
 # Puerto para depurar con GDB (ver docs/03-verificacion.md, capa 5)
 gdbServerPort = 3333
+# Consola serie por red para capturarla con scripts/capturar_serie.py (simulador de VS Code)
+rfc2217ServerPort = 4000

@@ -1,0 +1,3 @@
+﻿C:\Users\chino\Documents\maestria\M6_Diseno electronico y sistemas embebidos\Practicas\proyecto_final\Proyecto_Final_RTOS\main\main.c:10: [style] misra-c2012-8.4: misra violation (use --rule-texts=<file> to get proper output)
+C:\Users\chino\Documents\maestria\M6_Diseno electronico y sistemas embebidos\Practicas\proyecto_final\Proyecto_Final_RTOS\main\main.c:12: [style] misra-c2012-17.7: misra violation (use --rule-texts=<file> to get proper output)
+C:\Users\chino\Documents\maestria\M6_Diseno electronico y sistemas embebidos\Practicas\proyecto_final\Proyecto_Final_RTOS\main\main.c:12: [style] misra-c2012-21.6: misra violation (use --rule-texts=<file> to get proper output)

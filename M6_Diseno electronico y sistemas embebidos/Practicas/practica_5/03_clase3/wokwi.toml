@@ -2,3 +2,5 @@
 version = 1
 firmware = 'build/flasher_args.json'
 elf = 'build/clase3.elf'
+# Consola serie por red para capturarla con scripts/capturar_serie.py (simulador de VS Code)
+rfc2217ServerPort = 4000

@@ -14,6 +14,12 @@ El enunciado recomienda: «primero el comportamiento en Wokwi, luego la búsqued
 | 6 | Depuración | GDB sobre Wokwi (puerto 3333) | causa de un fallo ya observado | ☐ |
 | 7 | Revisión manual | lectura de cada línea | lo que ninguna herramienta ve | ☐ |
 
+**Estado de las herramientas (comprobado el 2026-11-26):**
+- Capa 1: `.\scripts\compilar_v55.ps1` (ESP-IDF v5.5.6 nativo; el enunciado pide v5.x).
+- Capas 2, 3 y 4: `.\scripts\analisis_estatico.ps1 -Etiqueta <versión>` corre cppcheck 2.22.0, clang-tidy con esp-clang (sin errores de cabeceras) y el complemento MISRA C 2012, y deja `cppcheck_`, `clang-tidy_`, `misra_` y `analisis_<etiqueta>.txt` en `docs/evidencia/`.
+- Capa 5: el simulador de Wokwi para VS Code + `scripts/capturar_serie.py` (puerto RFC2217 4000), porque la cuota de Wokwi CLI está agotada hasta ≈ 7-dic. Probado con la Práctica 5: «PASA».
+- Capa 6: GDB por el puerto 3333 (`gdbServerPort` en `wokwi.toml`), con *Wokwi: Start Simulator and Wait for Debugger*.
+
 Notas por verificar antes de prometer nada en el informe:
 - **MISRA C** es un estándar de pago. cppcheck libre trae el complemento pero no el texto de las reglas: habrá que acotar a un subconjunto y decirlo. TODO: qué subconjunto se pudo aplicar.
 - **clang-tidy** sobre código de ESP32 (Xtensa) puede fallar con el clang del sistema por los indicadores del compilador cruzado. Se usa `build/compile_commands.json`. TODO: comprobar si funciona o si hay que limitarlo a verificar sintaxis genérica.

@@ -1,4 +1,4 @@
-# Capa 5: simulación automática con Wokwi CLI. Requiere wokwi-cli y la variable WOKWI_CLI_TOKEN
+﻿# Capa 5: simulación automática con Wokwi CLI. Requiere wokwi-cli y la variable WOKWI_CLI_TOKEN
 # (token que creas tú en wokwi.com/dashboard/ci; no se escribe en ningún archivo del proyecto).
 # Cuidado: el plan gratuito da 50 min de simulación por ventana móvil de 30 días.
 param(
