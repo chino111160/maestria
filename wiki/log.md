@@ -1839,3 +1839,13 @@ Corrección importante: el ToA que imprime el nodo es el que calcula RadioLib (`
 
 El PDF compilado no se subió a la web: el plazo cerró el 21-nov.
 
+
+## [2026-11-26] ingest | SUMO #19197: el mantenedor atribuye la caída a la red
+
+Jakob Erdmann (`namdre`) respondió en [eclipse-sumo/sumo#19197](https://github.com/eclipse-sumo/sumo/issues/19197) que la red de Rusia tiene carriles internos con nombres y orden inconsistentes, que se modificó después de que netedit la escribiera y que debe reconstruirse con la última versión de netconvert/netedit.
+
+Comprobado el mismo día:
+- Al volver a guardar la red con `netconvert -s` (1.12.0 o 1.28.0), el repro deja de caer en 1.12, 1.17, 1.18 y 1.28.
+- En la red original, la conexión `E1_1 → -E3_1` (por `:J5_20_0`) está fuera de secuencia.
+
+Falta comprobar que la sombra de visión da los mismos resultados con la red regenerada y el visto bueno del director. Se actualizaron [Digital_Shadows](entidades/digital-shadows-repositorio.md) y el riesgo técnico de [cronograma](tesis/cronograma.md).

@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, cronograma, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-11-24
+fecha_actualizacion: 2026-11-26
 fuentes: 1
 estado: activo
 ---
@@ -40,8 +40,9 @@ Añadido el 2026-11-24 a partir de la demo de [Digital_Shadows](../entidades/dig
 
 - **Riesgo:** SUMO hace caer el proceso (segfault) desde la **1.18.0** hasta la 1.28.0, la última, con dos vehículos en conflicto dentro de un cruce con enlaces internos. La sombra de visión del grupo se cae sin mensaje con cualquiera de esas versiones. La reproducción mínima no usa TraCI, así que el fallo es de SUMO y no del pipeline. Si la red SUMO de SynchroCity (Act 4.1, etapa E2) tiene cruces con giros a la izquierda de varios carriles, podría tocarlo; no se ha comprobado con esa red.
 - **Mitigación:** **fijar SUMO 1.12.0** (`eclipse-sumo`, `traci` y `sumolib` en la misma versión) en cada entorno y en la documentación de la tesis, y no actualizar con `pip install` sin versión. 1.17.0 tampoco es un reemplazo exacto: cambia `exit_frames` en 8 vehículos del demo.
-- **Estado:** reportado a SUMO como [eclipse-sumo/sumo#19197](https://github.com/eclipse-sumo/sumo/issues/19197) (2026-11-24, sin respuesta). Revisarlo antes de cualquier cambio de versión; si se actualiza, repetir la prueba `docs/sumo_crash_1_18/run_repro.sh` de Digital_Shadows y comparar los resultados con 1.12.0.
-- **Pendiente:** confirmar con el director que la red del grupo publicada en el issue no es problema.
+- **Estado:** reportado a SUMO como [eclipse-sumo/sumo#19197](https://github.com/eclipse-sumo/sumo/issues/19197) (2026-11-24). El 2026-11-26 el mantenedor respondió que **el problema está en la red, no en SUMO**: es una red de netedit editada después de guardarla, con carriles internos inconsistentes. Se verificó que, al volver a guardar la red con `netconvert`, el repro deja de caer en todas las versiones. El riesgo baja: la causa es la red y se corrige regenerándola.
+- **Lección para la Act 4.1:** generar y modificar la red de SynchroCity siempre con netconvert/netedit, sin tocar a mano o por script el `.net.xml` ya escrito. Si hace falta un cambio, editar las fuentes (nod/edg/con o OSM) y volver a generar la red.
+- **Pendiente:** confirmar con el director que la red del grupo publicada en el issue no es problema; preguntarle cómo se añadió la conexión `E1_1 → -E3_1` y si acepta regenerar la red; comprobar que la sombra de visión da los mismos resultados con la red regenerada antes de dejar 1.12.0.
 
 ## Ver también
 

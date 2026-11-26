@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [tesis, synchrocity, sombra-digital, sumo, traci, wsl, validacion, grupo-de-investigacion]
 fecha_creacion: 2026-11-24
-fecha_actualizacion: 2026-11-24
+fecha_actualizacion: 2026-11-26
 fuentes: 2
 estado: activo
 ---
@@ -79,6 +79,12 @@ El 2026-11-24 se intentó pasar a la última versión (PyPI `eclipse-sumo` 1.28.
 - **Qué la necesita:** dos vehículos que van a enlaces en conflicto del mismo cruce (`E1 -E3` y `E1 -E6`) y están en el mismo carril de `E1`; ni TraCI, ni `moveToXY`, ni semáforo, ni el paso de simulación influyen (el `moveToXY` y el `remove`+`add` que parecían necesarios en la reproducción de 982 comandos eran un artefacto). Desaparece con `--no-internal-links true` (interviene el manejo de carriles internos), pero eso cambia el modelo, así que no es solución; también desaparece al regenerar el cruce con `netconvert`, así que depende de la geometría interna exacta.
 - **1.17.0 tampoco sirve como reemplazo:** pasa la sonda (70 dibujados, 3 `remove+add` / 63 `changeTarget`, igual que 1.12) y dibuja los mismos carriles, pero `exit_frames` cambia en los 8 vehículos que salen al sur (unos 140 fotogramas menos).
 - **Decisión:** se queda 1.12.0. La reproducción mínima, la bisección y el borrador del issue (`ISSUE.md`) quedaron en `docs/sumo_crash_1_18/` del repo. El 2026-11-24 se presentó como [eclipse-sumo/sumo#19197](https://github.com/eclipse-sumo/sumo/issues/19197) desde la cuenta del usuario, con la red (generada con netedit 1.12.0, del repo del director) incrustada en el texto; el director no lo había confirmado. No se encontró un issue existente igual (el #13994, también de 1.18.0, es de sublane y `moveToXY`). Pendiente: revisar si responden o lo corrigen antes de pasar de 1.12.0.
+- **Respuesta del mantenedor (2026-11-26):** Jakob Erdmann (`namdre`) contestó en el issue que **el fallo está en la red, no en SUMO**. Según él, los nombres y el orden de los carriles internos son inconsistentes y el error desaparece al abrir y guardar la red con netedit 1.12.0. Cree que un proceso propio la modificó después de que netedit la escribiera y recomienda reconstruirla con la última versión de netconvert/netedit. **Verificado el mismo día:**
+  - Al volver a guardar la red con `netconvert -s` (1.12.0 o 1.28.0), el repro sale con 0 en 1.12.0, 1.17.0, 1.18.0 y 1.28.0. Con la red original sigue cayendo desde la 1.18.0.
+  - En la red original, la conexión `E1_1 → -E3_1` (por `:J5_20_0`) está al final de la lista y fuera de secuencia, lo que indica que se añadió a mano o por script después de guardar con netedit. El giro a la izquierda `E1_2 → -E6` va por `:J5_11_0` → `:J5_17_0`.
+  - Al volver a guardar, se mantienen las mismas 5 conexiones desde `E1`, pero se renumeran los carriles internos (p. ej., `:J5_9_2`, `:J5_12_0`) y cambian algunas formas (`shape`).
+  - netconvert 1.12.0 avisa de conexiones múltiples hacia `-E3_1`, `-E5_0` y `-E3_0`.
+  - **No probado:** si la sombra de visión da los mismos resultados con la red regenerada; si da los mismos, esa sería la vía para dejar 1.12.0. Cambiar la red publicada del repo del director requiere su visto bueno.
 
 ## Límites verificados
 
