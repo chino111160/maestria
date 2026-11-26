@@ -1,0 +1,56 @@
+﻿=== I1 (I1_adc_legado.c)
+  compila: True; recompiló main.c: True; advertencias/errores: 1
+    C:/esp/v5.5/esp-idf/components/driver/deprecated/driver/adc.h:19:2: warning: #warning "legacy adc driver is deprecated, please migrate to use esp_adc/adc_oneshot.h and esp_adc/adc_continuous.h for oneshot mode and continuous mode drivers respectively" [-Wcpp]
+  cppcheck 2.22.0: 0 hallazgos
+  MISRA C 2012 (complemento de cppcheck, subconjunto): 18 hallazgos
+      12  misra-c2012-21.6
+       3  misra-c2012-8.9
+       2  misra-c2012-2.5
+       1  misra-c2012-8.4
+  clang-tidy (esp-clang): 0 hallazgos en main\; errores de compilación en todo el análisis: 0
+=== I2 (I2_notify_sin_fromisr.c)
+  compila: True; recompiló main.c: True; advertencias/errores: 0
+  cppcheck 2.22.0: 0 hallazgos
+  MISRA C 2012 (complemento de cppcheck, subconjunto): 17 hallazgos
+      12  misra-c2012-21.6
+       2  misra-c2012-2.5
+       2  misra-c2012-8.9
+       1  misra-c2012-8.4
+  clang-tidy (esp-clang): 0 hallazgos en main\; errores de compilación en todo el análisis: 0
+=== I3 (I3_panel_sin_mutex.c)
+  compila: True; recompiló main.c: True; advertencias/errores: 0
+  cppcheck 2.22.0: 0 hallazgos
+  MISRA C 2012 (complemento de cppcheck, subconjunto): 18 hallazgos
+      13  misra-c2012-21.6
+       2  misra-c2012-2.5
+       2  misra-c2012-8.9
+       1  misra-c2012-8.4
+  clang-tidy (esp-clang): 0 hallazgos en main\; errores de compilación en todo el análisis: 0
+=== I4 (I4_vtaskdelay.c)
+  compila: True; recompiló main.c: True; advertencias/errores: 0
+  cppcheck 2.22.0: 0 hallazgos
+  MISRA C 2012 (complemento de cppcheck, subconjunto): 17 hallazgos
+      12  misra-c2012-21.6
+       2  misra-c2012-2.5
+       2  misra-c2012-8.9
+       1  misra-c2012-8.4
+  clang-tidy (esp-clang): 0 hallazgos en main\; errores de compilación en todo el análisis: 0
+=== I5 (I5_stack_panel_1024.c)
+  compila: True; recompiló main.c: True; advertencias/errores: 0
+  cppcheck 2.22.0: 0 hallazgos
+  MISRA C 2012 (complemento de cppcheck, subconjunto): 17 hallazgos
+      12  misra-c2012-21.6
+       2  misra-c2012-2.5
+       2  misra-c2012-8.9
+       1  misra-c2012-8.4
+  clang-tidy (esp-clang): 0 hallazgos en main\; errores de compilación en todo el análisis: 0
+=== I6 (I6_xqueuesend_sin_retorno.c)
+  compila: True; recompiló main.c: True; advertencias/errores: 0
+  cppcheck 2.22.0: 0 hallazgos
+  MISRA C 2012 (complemento de cppcheck, subconjunto): 17 hallazgos
+      12  misra-c2012-21.6
+       2  misra-c2012-2.5
+       1  misra-c2012-8.4
+       1  misra-c2012-8.9
+       1  misra-c2012-17.7
+  clang-tidy (esp-clang): 0 hallazgos en main\; errores de compilación en todo el análisis: 0

@@ -1,0 +1,9 @@
+--- base_v1c.c
++++ I2_notify_sin_fromisr.c
+@@ -193,5 +193,5 @@
+         /* eSetValueWithOverwrite: si llegan dos flancos antes de que la tarea
+          * corra, se conserva el más reciente (no se bloquea la ISR). */
+-        (void)xTaskNotifyFromISR(s_h_alarma, t_us, eSetValueWithOverwrite, &despertar);
++        (void)xTaskNotify(s_h_alarma, t_us, eSetValueWithOverwrite);
+     }
+     /* Si T_alarma (prio 4) quedó lista, se cambia a ella al salir de la ISR:

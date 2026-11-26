@@ -1,0 +1,9 @@
+--- base_v1c.c
++++ I4_vtaskdelay.c
+@@ -283,5 +283,5 @@
+         /* Periodo exacto sin deriva: se suma el periodo al instante teórico
+          * anterior, no al instante actual. */
+-        vTaskDelayUntil(&previo, pdMS_TO_TICKS(PERIODO_CORRIENTE_MS));
++        vTaskDelay(pdMS_TO_TICKS(PERIODO_CORRIENTE_MS));
+     }
+ }

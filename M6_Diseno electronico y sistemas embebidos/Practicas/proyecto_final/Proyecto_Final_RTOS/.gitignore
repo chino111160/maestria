@@ -9,3 +9,5 @@ dependencies.lock
 *.token
 # build\ puede ser un enlace (junction) a C:\b\...; sin la barra final también se ignora
 build
+# Los logs de consola de la verificación son evidencia del informe: sí se versionan
+!docs/evidencia/**/serial-*.log

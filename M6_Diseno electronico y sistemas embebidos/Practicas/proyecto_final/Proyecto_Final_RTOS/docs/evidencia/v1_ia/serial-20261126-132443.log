@@ -1,0 +1,836 @@
+     405 | --- PANEL DEL TABLERO ---
+     405 | Corriente: 0.0 A
+     405 | Temperatura: 24.0 C
+     405 | LED alarma: APAGADO | Rele ventilador: APAGADO
+    1421 | --- PANEL DEL TABLERO ---
+    1421 | Corriente: 0.0 A
+    1421 | Temperatura: 24.0 C
+    1421 | LED alarma: APAGADO | Rele ventilador: APAGADO
+    2452 | --- PANEL DEL TABLERO ---
+    2452 | Corriente: 0.0 A
+    2452 | Temperatura: 24.0 C
+    2452 | LED alarma: APAGADO | Rele ventilador: APAGADO
+    3468 | --- PANEL DEL TABLERO ---
+    3468 | Corriente: 0.0 A
+    3468 | Temperatura: 24.0 C
+    3468 | LED alarma: APAGADO | Rele ventilador: APAGADO
+    4500 | --- PANEL DEL TABLERO ---
+    4500 | Corriente: 0.0 A
+    4500 | Temperatura: 24.0 C
+    4500 | LED alarma: APAGADO | Rele ventilador: APAGADO
+    5530 | --- PANEL DEL TABLERO ---
+    5530 | Corriente: 0.0 A
+    5530 | Temperatura: 24.0 C
+    5530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+    6546 | --- PANEL DEL TABLERO ---
+    6546 | Corriente: 0.0 A
+    6546 | Temperatura: 24.0 C
+    6546 | LED alarma: APAGADO | Rele ventilador: APAGADO
+    7562 | --- PANEL DEL TABLERO ---
+    7562 | Corriente: 0.0 A
+    7562 | Temperatura: 24.0 C
+    7562 | LED alarma: APAGADO | Rele ventilador: APAGADO
+    8577 | --- PANEL DEL TABLERO ---
+    8577 | Corriente: 0.0 A
+    8577 | Temperatura: 24.0 C
+    8577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+    9405 | --- PANEL DEL TABLERO ---
+    9405 | Corriente: 0.0 A
+    9405 | Temperatura: 24.0 C
+    9405 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   10421 | --- PANEL DEL TABLERO ---
+   10421 | Corriente: 0.0 A
+   10421 | Temperatura: 24.0 C
+   10421 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   11452 | --- PANEL DEL TABLERO ---
+   11452 | Corriente: 0.0 A
+   11452 | Temperatura: 24.0 C
+   11452 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   12468 | --- PANEL DEL TABLERO ---
+   12468 | Corriente: 0.0 A
+   12468 | Temperatura: 24.0 C
+   12468 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   13500 | --- PANEL DEL TABLERO ---
+   13500 | Corriente: 0.0 A
+   13500 | Temperatura: 24.0 C
+   13500 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   14515 | --- PANEL DEL TABLERO ---
+   14515 | Corriente: 0.0 A
+   14515 | Temperatura: 24.0 C
+   14515 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   15546 | --- PANEL DEL TABLERO ---
+   15546 | Corriente: 0.0 A
+   15546 | Temperatura: 24.0 C
+   15546 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   16562 | --- PANEL DEL TABLERO ---
+   16562 | Corriente: 0.0 A
+   16562 | Temperatura: 24.0 C
+   16562 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   17593 | --- PANEL DEL TABLERO ---
+   17593 | Corriente: 0.0 A
+   17593 | Temperatura: 24.0 C
+   17593 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   18405 | --- PANEL DEL TABLERO ---
+   18405 | Corriente: 0.0 A
+   18405 | Temperatura: 24.0 C
+   18405 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   19421 | --- PANEL DEL TABLERO ---
+   19421 | Corriente: 0.0 A
+   19421 | Temperatura: 24.0 C
+   19421 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   20452 | --- PANEL DEL TABLERO ---
+   20452 | Corriente: 0.8 A
+   20452 | Temperatura: 24.0 C
+   20452 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   21483 | --- PANEL DEL TABLERO ---
+   21483 | Corriente: 7.9 A
+   21483 | Temperatura: 24.0 C
+   21483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   22515 | --- PANEL DEL TABLERO ---
+   22515 | Corriente: 20.0 A
+   22515 | Temperatura: 24.0 C
+   22515 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   22515 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   23530 | --- PANEL DEL TABLERO ---
+   23530 | Corriente: 20.0 A
+   23530 | Temperatura: 24.0 C
+   23530 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   23530 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   24562 | --- PANEL DEL TABLERO ---
+   24562 | Corriente: 20.0 A
+   24562 | Temperatura: 24.0 C
+   24562 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   24562 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   25593 | --- PANEL DEL TABLERO ---
+   25593 | Corriente: 20.0 A
+   25593 | Temperatura: 24.0 C
+   25593 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   25593 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   26405 | --- PANEL DEL TABLERO ---
+   26405 | Corriente: 20.0 A
+   26405 | Temperatura: 24.0 C
+   26625 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   26625 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   27452 | --- PANEL DEL TABLERO ---
+   27452 | Corriente: 20.0 A
+   27452 | Temperatura: 24.0 C
+   27452 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   27452 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   28483 | --- PANEL DEL TABLERO ---
+   28483 | Corriente: 20.0 A
+   28483 | Temperatura: 24.0 C
+   28483 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   28483 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   29515 | --- PANEL DEL TABLERO ---
+   29515 | Corriente: 20.0 A
+   29515 | Temperatura: 24.0 C
+   29515 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   29515 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   30546 | --- PANEL DEL TABLERO ---
+   30546 | Corriente: 20.0 A
+   30546 | Temperatura: 24.0 C
+   30546 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   30546 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   31562 | --- PANEL DEL TABLERO ---
+   31562 | Corriente: 20.0 A
+   31562 | Temperatura: 24.0 C
+   31562 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   31562 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   32593 | --- PANEL DEL TABLERO ---
+   32593 | Corriente: 20.0 A
+   32593 | Temperatura: 24.0 C
+   32593 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+   32593 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   32593 | Alarma reconocida, latencia: 19 us
+   33405 | --- PANEL DEL TABLERO ---
+   33405 | Corriente: 20.0 A
+   33405 | Temperatura: 24.0 C
+   33405 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   33405 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   34421 | --- PANEL DEL TABLERO ---
+   34421 | Corriente: 20.0 A
+   34421 | Temperatura: 24.0 C
+   34421 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   34421 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   35437 | --- PANEL DEL TABLERO ---
+   35437 | Corriente: 20.0 A
+   35437 | Temperatura: 24.0 C
+   35437 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   35437 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   35843 | Alarma reconocida, latencia: 19 us
+   36452 | --- PANEL DEL TABLERO ---
+   36452 | Corriente: 20.0 A
+   36452 | Temperatura: 24.0 C
+   36452 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   36452 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   37468 | --- PANEL DEL TABLERO ---
+   37468 | Corriente: 20.0 A
+   37468 | Temperatura: 24.0 C
+   37468 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   37468 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   38483 | --- PANEL DEL TABLERO ---
+   38483 | Corriente: 20.0 A
+   38483 | Temperatura: 24.0 C
+   38483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   38483 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   39500 | --- PANEL DEL TABLERO ---
+   39500 | Corriente: 20.0 A
+   39500 | Temperatura: 24.0 C
+   39500 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   39500 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   39905 | Alarma reconocida, latencia: 19 us
+   40530 | --- PANEL DEL TABLERO ---
+   40530 | Corriente: 20.0 A
+   40530 | Temperatura: 24.0 C
+   40530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   40530 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   41546 | --- PANEL DEL TABLERO ---
+   41546 | Corriente: 20.0 A
+   41546 | Temperatura: 24.0 C
+   41546 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   41546 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   42562 | --- PANEL DEL TABLERO ---
+   42562 | Corriente: 20.0 A
+   42562 | Temperatura: 24.0 C
+   42562 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   42562 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   43577 | --- PANEL DEL TABLERO ---
+   43577 | Corriente: 20.0 A
+   43577 | Temperatura: 24.0 C
+   43577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   43577 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   44593 | --- PANEL DEL TABLERO ---
+   44593 | Corriente: 20.0 A
+   44593 | Temperatura: 24.0 C
+   44593 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   44593 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   45405 | --- PANEL DEL TABLERO ---
+   45405 | Corriente: 20.0 A
+   45405 | Temperatura: 24.0 C
+   45405 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   45608 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   46421 | --- PANEL DEL TABLERO ---
+   46421 | Corriente: 20.0 A
+   46421 | Temperatura: 24.0 C
+   46421 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   46421 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   47437 | --- PANEL DEL TABLERO ---
+   47437 | Corriente: 20.0 A
+   47437 | Temperatura: 24.0 C
+   47437 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   47437 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   48483 | --- PANEL DEL TABLERO ---
+   48483 | Corriente: 20.0 A
+   48483 | Temperatura: 24.0 C
+   48483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   48483 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+   49515 | --- PANEL DEL TABLERO ---
+   49515 | Corriente: 19.6 A
+   49515 | Temperatura: 24.0 C
+   49515 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   49515 | AVISO: sobrecorriente 19.6 A (limite 15.0 A)
+   50546 | --- PANEL DEL TABLERO ---
+   50546 | Corriente: 5.8 A
+   50546 | Temperatura: 24.0 C
+   50546 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   51577 | --- PANEL DEL TABLERO ---
+   51577 | Corriente: 0.0 A
+   51577 | Temperatura: 24.0 C
+   51577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   52593 | --- PANEL DEL TABLERO ---
+   52593 | Corriente: 0.0 A
+   52593 | Temperatura: 24.0 C
+   52593 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   53421 | --- PANEL DEL TABLERO ---
+   53421 | Corriente: 0.0 A
+   53421 | Temperatura: 24.0 C
+   53421 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   54437 | --- PANEL DEL TABLERO ---
+   54437 | Corriente: 0.0 A
+   54437 | Temperatura: 24.0 C
+   54437 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   55468 | --- PANEL DEL TABLERO ---
+   55468 | Corriente: 0.0 A
+   55468 | Temperatura: 24.0 C
+   55468 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   56483 | --- PANEL DEL TABLERO ---
+   56483 | Corriente: 0.0 A
+   56483 | Temperatura: 24.0 C
+   56483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   57515 | --- PANEL DEL TABLERO ---
+   57515 | Corriente: 0.0 A
+   57515 | Temperatura: 24.0 C
+   57515 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   58530 | --- PANEL DEL TABLERO ---
+   58530 | Corriente: 0.0 A
+   58530 | Temperatura: 24.0 C
+   58530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   59546 | --- PANEL DEL TABLERO ---
+   59546 | Corriente: 0.0 A
+   59546 | Temperatura: 24.0 C
+   59546 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   60593 | --- PANEL DEL TABLERO ---
+   60593 | Corriente: 0.0 A
+   60593 | Temperatura: 24.0 C
+   60593 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   61405 | --- PANEL DEL TABLERO ---
+   61405 | Corriente: 0.0 A
+   61405 | Temperatura: 24.0 C
+   61405 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   62421 | --- PANEL DEL TABLERO ---
+   62421 | Corriente: 0.0 A
+   62421 | Temperatura: 24.0 C
+   62421 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   63437 | --- PANEL DEL TABLERO ---
+   63437 | Corriente: 0.0 A
+   63437 | Temperatura: 24.0 C
+   63437 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   64452 | --- PANEL DEL TABLERO ---
+   64452 | Corriente: 0.0 A
+   64452 | Temperatura: 24.0 C
+   64452 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   65483 | --- PANEL DEL TABLERO ---
+   65483 | Corriente: 0.0 A
+   65483 | Temperatura: 24.0 C
+   65483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   66500 | --- PANEL DEL TABLERO ---
+   66500 | Corriente: 0.0 A
+   66500 | Temperatura: 24.0 C
+   66500 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   67515 | --- PANEL DEL TABLERO ---
+   67515 | Corriente: 0.0 A
+   67515 | Temperatura: 40.3 C
+   67515 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   68530 | --- PANEL DEL TABLERO ---
+   68530 | Corriente: 0.0 A
+   68530 | Temperatura: 49.8 C
+   68530 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   69546 | --- PANEL DEL TABLERO ---
+   69546 | Corriente: 0.0 A
+   69546 | Temperatura: 57.2 C
+   69546 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   70562 | --- PANEL DEL TABLERO ---
+   70562 | Corriente: 0.0 A
+   70562 | Temperatura: 60.9 C
+   70562 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   71405 | --- PANEL DEL TABLERO ---
+   71405 | Corriente: 0.0 A
+   71405 | Temperatura: 60.9 C
+   71405 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   72437 | --- PANEL DEL TABLERO ---
+   72437 | Corriente: 0.0 A
+   72437 | Temperatura: 60.9 C
+   72437 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   73452 | --- PANEL DEL TABLERO ---
+   73452 | Corriente: 0.0 A
+   73452 | Temperatura: 60.9 C
+   73452 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   74483 | --- PANEL DEL TABLERO ---
+   74483 | Corriente: 0.0 A
+   74483 | Temperatura: 60.9 C
+   74483 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   75500 | --- PANEL DEL TABLERO ---
+   75500 | Corriente: 0.0 A
+   75500 | Temperatura: 60.9 C
+   75500 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   76515 | --- PANEL DEL TABLERO ---
+   76515 | Corriente: 0.0 A
+   76515 | Temperatura: 60.9 C
+   76515 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   77546 | --- PANEL DEL TABLERO ---
+   77546 | Corriente: 0.0 A
+   77546 | Temperatura: 60.9 C
+   77546 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   78577 | --- PANEL DEL TABLERO ---
+   78577 | Corriente: 0.0 A
+   78593 | Temperatura: 60.9 C
+   78593 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   79405 | --- PANEL DEL TABLERO ---
+   79405 | Corriente: 0.0 A
+   79405 | Temperatura: 60.9 C
+   79405 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   80421 | --- PANEL DEL TABLERO ---
+   80421 | Corriente: 0.0 A
+   80421 | Temperatura: 60.9 C
+   80421 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   81452 | --- PANEL DEL TABLERO ---
+   81452 | Corriente: 0.0 A
+   81452 | Temperatura: 60.9 C
+   81452 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   82468 | --- PANEL DEL TABLERO ---
+   82468 | Corriente: 0.0 A
+   82468 | Temperatura: 60.9 C
+   82468 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   83483 | --- PANEL DEL TABLERO ---
+   83483 | Corriente: 0.0 A
+   83483 | Temperatura: 60.9 C
+   83483 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   84500 | --- PANEL DEL TABLERO ---
+   84500 | Corriente: 0.0 A
+   84500 | Temperatura: 60.9 C
+   84500 | LED alarma: APAGADO | Rele ventilador: ENCENDIDO
+   85515 | --- PANEL DEL TABLERO ---
+   85515 | Corriente: 0.0 A
+   85515 | Temperatura: 36.6 C
+   85515 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   86530 | --- PANEL DEL TABLERO ---
+   86530 | Corriente: 0.0 A
+   86530 | Temperatura: 22.6 C
+   86530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   87546 | --- PANEL DEL TABLERO ---
+   87546 | Corriente: 0.0 A
+   87546 | Temperatura: 28.5 C
+   87546 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   88562 | --- PANEL DEL TABLERO ---
+   88562 | Corriente: 0.0 A
+   88562 | Temperatura: 25.5 C
+   88562 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   89577 | --- PANEL DEL TABLERO ---
+   89577 | Corriente: 0.0 A
+   89577 | Temperatura: 24.8 C
+   89577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   90390 | --- PANEL DEL TABLERO ---
+   90390 | Corriente: 0.0 A
+   90390 | Temperatura: 24.8 C
+   90593 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   91608 | --- PANEL DEL TABLERO ---
+   91608 | Corriente: 0.0 A
+   91608 | Temperatura: 24.8 C
+   91608 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   92421 | --- PANEL DEL TABLERO ---
+   92421 | Corriente: 0.0 A
+   92421 | Temperatura: 24.8 C
+   92625 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   93437 | --- PANEL DEL TABLERO ---
+   93437 | Corriente: 0.0 A
+   93437 | Temperatura: 24.8 C
+   93437 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   94468 | --- PANEL DEL TABLERO ---
+   94468 | Corriente: 0.0 A
+   94468 | Temperatura: 24.8 C
+   94468 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   95483 | --- PANEL DEL TABLERO ---
+   95483 | Corriente: 0.0 A
+   95483 | Temperatura: 24.8 C
+   95483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   96500 | --- PANEL DEL TABLERO ---
+   96500 | Corriente: 0.0 A
+   96500 | Temperatura: 24.8 C
+   96500 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   97530 | --- PANEL DEL TABLERO ---
+   97530 | Corriente: 0.0 A
+   97530 | Temperatura: 24.8 C
+   97530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   98546 | --- PANEL DEL TABLERO ---
+   98546 | Corriente: 0.0 A
+   98546 | Temperatura: 24.8 C
+   98546 | LED alarma: APAGADO | Rele ventilador: APAGADO
+   99562 | --- PANEL DEL TABLERO ---
+   99562 | Corriente: 0.0 A
+   99562 | Temperatura: 24.8 C
+   99562 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  100577 | --- PANEL DEL TABLERO ---
+  100577 | Corriente: 0.0 A
+  100577 | Temperatura: 24.8 C
+  100577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  101608 | --- PANEL DEL TABLERO ---
+  101608 | Corriente: 0.0 A
+  101608 | Temperatura: 24.8 C
+  101608 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  102437 | --- PANEL DEL TABLERO ---
+  102437 | Corriente: 0.0 A
+  102437 | Temperatura: 24.8 C
+  102437 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  103468 | --- PANEL DEL TABLERO ---
+  103468 | Corriente: 0.0 A
+  103468 | Temperatura: 24.8 C
+  103468 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  104483 | --- PANEL DEL TABLERO ---
+  104483 | Corriente: 2.9 A
+  104483 | Temperatura: 24.8 C
+  104483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  105515 | --- PANEL DEL TABLERO ---
+  105515 | Corriente: 18.5 A
+  105515 | Temperatura: 24.8 C
+  105515 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+  105515 | AVISO: sobrecorriente 18.5 A (limite 15.0 A)
+  106546 | --- PANEL DEL TABLERO ---
+  106546 | Corriente: 20.0 A
+  106546 | Temperatura: 24.8 C
+  106546 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+  106546 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  107593 | --- PANEL DEL TABLERO ---
+  107593 | Corriente: 20.0 A
+  107593 | Temperatura: 24.8 C
+  107593 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+  107593 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  108625 | --- PANEL DEL TABLERO ---
+  108625 | Corriente: 20.0 A
+  108625 | Temperatura: 24.8 C
+  108625 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+  108625 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  109437 | --- PANEL DEL TABLERO ---
+  109437 | Corriente: 20.0 A
+  109437 | Temperatura: 24.8 C
+  109640 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+  109640 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  110468 | --- PANEL DEL TABLERO ---
+  110468 | Corriente: 20.0 A
+  110468 | Temperatura: 24.8 C
+  110468 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+  110468 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  111483 | --- PANEL DEL TABLERO ---
+  111483 | Corriente: 20.0 A
+  111483 | Temperatura: 24.8 C
+  111483 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+  111483 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  112500 | --- PANEL DEL TABLERO ---
+  112500 | Corriente: 20.0 A
+  112500 | Temperatura: 24.8 C
+  112500 | LED alarma: ENCENDIDO | Rele ventilador: APAGADO
+  112500 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  113530 | Alarma reconocida, latencia: 19 us
+  113530 | --- PANEL DEL TABLERO ---
+  113530 | Corriente: 20.0 A
+  113530 | Temperatura: 24.8 C
+  113530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  113530 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  113952 | Alarma reconocida, latencia: 19 us
+  114577 | Alarma reconocida, latencia: 19 us
+  114577 | --- PANEL DEL TABLERO ---
+  114577 | Corriente: 20.0 A
+  114577 | Temperatura: 24.8 C
+  114577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  114577 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  115000 | Alarma reconocida, latencia: 39 us
+  115405 | Alarma reconocida, latencia: 19 us
+  115608 | --- PANEL DEL TABLERO ---
+  115608 | Corriente: 20.0 A
+  115608 | Temperatura: 24.8 C
+  115608 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  115608 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  116046 | Alarma reconocida, latencia: 20 us
+  116468 | Alarma reconocida, latencia: 19 us
+  116468 | --- PANEL DEL TABLERO ---
+  116468 | Corriente: 20.0 A
+  116468 | Temperatura: 24.8 C
+  116468 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  116468 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  116875 | Alarma reconocida, latencia: 19 us
+  117280 | Alarma reconocida, latencia: 19 us
+  117483 | --- PANEL DEL TABLERO ---
+  117483 | Corriente: 20.0 A
+  117483 | Temperatura: 24.8 C
+  117483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  117483 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  117687 | Alarma reconocida, latencia: 19 us
+  118500 | --- PANEL DEL TABLERO ---
+  118500 | Corriente: 20.0 A
+  118500 | Temperatura: 24.8 C
+  118500 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  118500 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  119515 | --- PANEL DEL TABLERO ---
+  119515 | Corriente: 20.0 A
+  119515 | Temperatura: 24.8 C
+  119515 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  119515 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  120546 | --- PANEL DEL TABLERO ---
+  120546 | Corriente: 20.0 A
+  120546 | Temperatura: 24.8 C
+  120546 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  120546 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  121577 | --- PANEL DEL TABLERO ---
+  121577 | Corriente: 20.0 A
+  121577 | Temperatura: 24.8 C
+  121577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  121577 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  122608 | --- PANEL DEL TABLERO ---
+  122608 | Corriente: 20.0 A
+  122608 | Temperatura: 24.8 C
+  122608 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  122608 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  123437 | --- PANEL DEL TABLERO ---
+  123437 | Corriente: 20.0 A
+  123437 | Temperatura: 24.8 C
+  123640 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  123640 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  124468 | --- PANEL DEL TABLERO ---
+  124468 | Corriente: 20.0 A
+  124468 | Temperatura: 24.8 C
+  124468 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  124468 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  125500 | --- PANEL DEL TABLERO ---
+  125500 | Corriente: 20.0 A
+  125500 | Temperatura: 24.8 C
+  125500 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  125500 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  126515 | --- PANEL DEL TABLERO ---
+  126515 | Corriente: 20.0 A
+  126515 | Temperatura: 24.8 C
+  126515 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  126515 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  127546 | --- PANEL DEL TABLERO ---
+  127546 | Corriente: 20.0 A
+  127546 | Temperatura: 24.8 C
+  127546 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  127546 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  128562 | --- PANEL DEL TABLERO ---
+  128562 | Corriente: 20.0 A
+  128562 | Temperatura: 24.8 C
+  128562 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  128562 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  129608 | --- PANEL DEL TABLERO ---
+  129608 | Corriente: 20.0 A
+  129608 | Temperatura: 24.8 C
+  129608 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  129608 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  130640 | --- PANEL DEL TABLERO ---
+  130640 | Corriente: 20.0 A
+  130640 | Temperatura: 24.8 C
+  130640 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  130640 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  131452 | --- PANEL DEL TABLERO ---
+  131452 | Corriente: 20.0 A
+  131452 | Temperatura: 24.8 C
+  131452 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  131452 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  132483 | --- PANEL DEL TABLERO ---
+  132483 | Corriente: 20.0 A
+  132483 | Temperatura: 24.8 C
+  132483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  132483 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  133515 | --- PANEL DEL TABLERO ---
+  133515 | Corriente: 20.0 A
+  133515 | Temperatura: 24.8 C
+  133515 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  133515 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  134530 | --- PANEL DEL TABLERO ---
+  134530 | Corriente: 20.0 A
+  134530 | Temperatura: 24.8 C
+  134530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  134530 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  135562 | --- PANEL DEL TABLERO ---
+  135562 | Corriente: 20.0 A
+  135562 | Temperatura: 24.8 C
+  135562 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  135562 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  136577 | --- PANEL DEL TABLERO ---
+  136577 | Corriente: 20.0 A
+  136577 | Temperatura: 24.8 C
+  136577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  136577 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  137593 | --- PANEL DEL TABLERO ---
+  137593 | Corriente: 20.0 A
+  137593 | Temperatura: 24.8 C
+  137593 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  137593 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  138625 | --- PANEL DEL TABLERO ---
+  138625 | Corriente: 20.0 A
+  138625 | Temperatura: 24.8 C
+  138625 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  138625 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  139437 | --- PANEL DEL TABLERO ---
+  139437 | Corriente: 20.0 A
+  139437 | Temperatura: 24.8 C
+  139437 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  139640 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  140452 | --- PANEL DEL TABLERO ---
+  140452 | Corriente: 20.0 A
+  140452 | Temperatura: 24.8 C
+  140452 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  140452 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  141468 | --- PANEL DEL TABLERO ---
+  141468 | Corriente: 20.0 A
+  141468 | Temperatura: 24.8 C
+  141468 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  141468 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  142500 | --- PANEL DEL TABLERO ---
+  142500 | Corriente: 20.0 A
+  142500 | Temperatura: 24.8 C
+  142500 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  142500 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  143530 | --- PANEL DEL TABLERO ---
+  143530 | Corriente: 20.0 A
+  143530 | Temperatura: 24.8 C
+  143530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  143530 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  144546 | --- PANEL DEL TABLERO ---
+  144546 | Corriente: 20.0 A
+  144546 | Temperatura: 24.8 C
+  144546 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  144546 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  145577 | --- PANEL DEL TABLERO ---
+  145577 | Corriente: 20.0 A
+  145577 | Temperatura: 24.8 C
+  145577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  145577 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  146608 | --- PANEL DEL TABLERO ---
+  146608 | Corriente: 20.0 A
+  146608 | Temperatura: 24.8 C
+  146608 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  146608 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  147625 | --- PANEL DEL TABLERO ---
+  147625 | Corriente: 20.0 A
+  147625 | Temperatura: 24.8 C
+  147625 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  147625 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  148452 | --- PANEL DEL TABLERO ---
+  148452 | Corriente: 20.0 A
+  148452 | Temperatura: 24.8 C
+  148671 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  148671 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  149483 | --- PANEL DEL TABLERO ---
+  149483 | Corriente: 20.0 A
+  149483 | Temperatura: 24.8 C
+  149483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  149483 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  150515 | --- PANEL DEL TABLERO ---
+  150515 | Corriente: 20.0 A
+  150515 | Temperatura: 24.8 C
+  150515 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  150515 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  151530 | --- PANEL DEL TABLERO ---
+  151530 | Corriente: 20.0 A
+  151530 | Temperatura: 24.8 C
+  151530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  151530 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  152577 | --- PANEL DEL TABLERO ---
+  152577 | Corriente: 20.0 A
+  152577 | Temperatura: 24.8 C
+  152577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  152577 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  153608 | --- PANEL DEL TABLERO ---
+  153608 | Corriente: 20.0 A
+  153608 | Temperatura: 24.8 C
+  153608 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  153608 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  154640 | --- PANEL DEL TABLERO ---
+  154640 | Corriente: 20.0 A
+  154640 | Temperatura: 24.8 C
+  154640 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  154640 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  155671 | --- PANEL DEL TABLERO ---
+  155671 | Corriente: 20.0 A
+  155671 | Temperatura: 24.8 C
+  155671 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  155671 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  156483 | --- PANEL DEL TABLERO ---
+  156483 | Corriente: 20.0 A
+  156483 | Temperatura: 24.8 C
+  156687 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  156687 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  157515 | --- PANEL DEL TABLERO ---
+  157515 | Corriente: 20.0 A
+  157515 | Temperatura: 24.8 C
+  157515 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  157515 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  158530 | --- PANEL DEL TABLERO ---
+  158530 | Corriente: 20.0 A
+  158530 | Temperatura: 24.8 C
+  158530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  158530 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  159577 | --- PANEL DEL TABLERO ---
+  159577 | Corriente: 20.0 A
+  159577 | Temperatura: 24.8 C
+  159577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  159577 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  160593 | --- PANEL DEL TABLERO ---
+  160593 | Corriente: 20.0 A
+  160593 | Temperatura: 24.8 C
+  160593 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  160593 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  161608 | --- PANEL DEL TABLERO ---
+  161608 | Corriente: 20.0 A
+  161625 | Temperatura: 24.8 C
+  161625 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  161625 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  162655 | --- PANEL DEL TABLERO ---
+  162655 | Corriente: 20.0 A
+  162655 | Temperatura: 24.8 C
+  162655 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  162655 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  163468 | --- PANEL DEL TABLERO ---
+  163671 | Corriente: 20.0 A
+  163671 | Temperatura: 24.8 C
+  163671 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  163671 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  164483 | --- PANEL DEL TABLERO ---
+  164483 | Corriente: 20.0 A
+  164483 | Temperatura: 24.8 C
+  164687 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  164687 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  165515 | --- PANEL DEL TABLERO ---
+  165515 | Corriente: 20.0 A
+  165515 | Temperatura: 24.8 C
+  165515 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  165515 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  166562 | --- PANEL DEL TABLERO ---
+  166562 | Corriente: 20.0 A
+  166562 | Temperatura: 24.8 C
+  166562 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  166562 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  167577 | --- PANEL DEL TABLERO ---
+  167577 | Corriente: 20.0 A
+  167577 | Temperatura: 24.8 C
+  167577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  167577 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  168593 | --- PANEL DEL TABLERO ---
+  168593 | Corriente: 20.0 A
+  168593 | Temperatura: 24.8 C
+  168593 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  168593 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  169608 | --- PANEL DEL TABLERO ---
+  169608 | Corriente: 20.0 A
+  169608 | Temperatura: 24.8 C
+  169608 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  169608 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  170625 | --- PANEL DEL TABLERO ---
+  170625 | Corriente: 20.0 A
+  170625 | Temperatura: 24.8 C
+  170625 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  170625 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  171640 | --- PANEL DEL TABLERO ---
+  171640 | Corriente: 20.0 A
+  171640 | Temperatura: 24.8 C
+  171640 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  171640 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  172671 | --- PANEL DEL TABLERO ---
+  172671 | Corriente: 20.0 A
+  172671 | Temperatura: 24.8 C
+  172671 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  172671 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  173483 | --- PANEL DEL TABLERO ---
+  173483 | Corriente: 20.0 A
+  173483 | Temperatura: 24.8 C
+  173483 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  173687 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  174500 | --- PANEL DEL TABLERO ---
+  174500 | Corriente: 20.0 A
+  174500 | Temperatura: 24.8 C
+  174500 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  174500 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  175530 | --- PANEL DEL TABLERO ---
+  175530 | Corriente: 20.0 A
+  175530 | Temperatura: 24.8 C
+  175530 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  175530 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  176562 | --- PANEL DEL TABLERO ---
+  176562 | Corriente: 20.0 A
+  176562 | Temperatura: 24.8 C
+  176562 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  176562 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  177577 | --- PANEL DEL TABLERO ---
+  177577 | Corriente: 20.0 A
+  177577 | Temperatura: 24.8 C
+  177577 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  177577 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  178593 | --- PANEL DEL TABLERO ---
+  178593 | Corriente: 20.0 A
+  178593 | Temperatura: 24.8 C
+  178593 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  178593 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)
+  179625 | --- PANEL DEL TABLERO ---
+  179625 | Corriente: 20.0 A
+  179625 | Temperatura: 24.8 C
+  179625 | LED alarma: APAGADO | Rele ventilador: APAGADO
+  179625 | AVISO: sobrecorriente 20.0 A (limite 15.0 A)

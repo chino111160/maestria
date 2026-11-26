@@ -1,0 +1,8 @@
+﻿Análisis estático de main\main.c  (etiqueta: I2, 2026-11-26 14:20)
+cppcheck 2.22.0: 0 hallazgos
+MISRA C 2012 (complemento de cppcheck, subconjunto): 17 hallazgos
+    12  misra-c2012-21.6
+     2  misra-c2012-2.5
+     2  misra-c2012-8.9
+     1  misra-c2012-8.4
+clang-tidy (esp-clang): 0 hallazgos en main\; errores de compilación en todo el análisis: 0

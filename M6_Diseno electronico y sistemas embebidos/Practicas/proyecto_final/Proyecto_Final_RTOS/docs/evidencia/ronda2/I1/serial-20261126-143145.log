@@ -1,0 +1,1162 @@
+     202 | I (6876) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+     218 | I (6899) boot: Loaded app from partition at offset 0x10000
+     218 | I (6907) cpu_start: Multicore app
+     218 | I (3455) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+     218 | I (3456) cpu_start: Pro cpu start user code
+     218 | I (3456) cpu_start: cpu freq: 160000000 Hz
+     218 | I (3458) app_init: Application information:
+     218 | I (3461) app_init: Project name:     proyecto_final_rtos
+     218 | I (3466) app_init: App version:      3ab8873-dirty
+     218 | I (3471) app_init: Compile time:     Nov 26 2026 13:39:27
+     218 | I (3476) app_init: ELF file SHA256:  4402ba912...
+     218 | I (3480) app_init: ESP-IDF:          v5.5.6
+     218 | I (3484) efuse_init: Min chip rev:     v0.0
+     218 | I (3488) efuse_init: Max chip rev:     v3.99 
+     218 | I (3492) efuse_init: Chip rev:         v3.0
+     218 | I (3497) heap_init: Initializing. RAM available for dynamic allocation:
+     218 | I (3503) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+     218 | I (3508) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+     625 | I (3513) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+     625 | I (3519) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+     625 | I (3525) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+     625 | I (3531) spi_flash: detected chip: winbond
+     625 | I (3533) spi_flash: flash io: dio
+     625 | E (3537) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+     625 | 
+    1235 | abort() was called at PC 0x400da298 on core 0
+    1235 | 
+    1235 | 
+    1235 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+    1235 | 
+    1235 | 
+    1235 | 
+    1235 | 
+    1235 | ELF file SHA256: 4402ba912
+    1235 | 
+    1235 | Rebooting...
+    1235 | ets Jul 29 2019 12:21:46
+    1235 | 
+    1235 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+    1235 | configsip: 0, SPIWP:0xee
+    1235 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+    1235 | mode:DIO, clock div:2
+    1235 | load:0x3fff0030,len:6180
+    1235 | load:0x40078000,len:15852
+    1235 | load:0x40080400,len:3876
+    1235 | entry 0x4008063c
+    1235 | I (7178) boot: ESP-IDF v5.5.6 2nd stage bootloader
+    1235 | I (7179) boot: compile time Nov 26 2026 13:39:39
+    1235 | I (7180) boot: chip revision: v3.0
+    1235 | I (7180) boot.esp32: SPI Speed      : 40MHz
+    1235 | I (7183) boot.esp32: SPI Mode       : DIO
+    1235 | I (7187) boot.esp32: SPI Flash Size : 2MB
+    1235 | I (7191) boot: Partition Table:
+    1235 | I (7193) boot: ## Label            Usage          Type ST Offset   Length
+    1235 | I (7200) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+    1235 | I (7207) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+    1452 | I (7213) boot:  2 factory          factory app      00 00 00010000 00100000
+    1452 | I (7221) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+    1452 | I (7280) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+    1452 | I (7296) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+    1452 | I (7318) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+    1656 | I (7412) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+    1656 | I (7474) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+    1860 | I (7497) boot: Loaded app from partition at offset 0x10000
+    1860 | I (7505) cpu_start: Multicore app
+    1860 | I (3754) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+    1860 | I (3755) cpu_start: Pro cpu start user code
+    1860 | I (3755) cpu_start: cpu freq: 160000000 Hz
+    1860 | I (3757) app_init: Application information:
+    1860 | I (3761) app_init: Project name:     proyecto_final_rtos
+    1860 | I (3766) app_init: App version:      3ab8873-dirty
+    1860 | I (3770) app_init: Compile time:     Nov 26 2026 13:39:27
+    1860 | I (3775) app_init: ELF file SHA256:  4402ba912...
+    1860 | I (3780) app_init: ESP-IDF:          v5.5.6
+    1860 | I (3784) efuse_init: Min chip rev:     v0.0
+    1860 | I (3788) efuse_init: Max chip rev:     v3.99 
+    2062 | I (3792) efuse_init: Chip rev:         v3.0
+    2062 | I (3796) heap_init: Initializing. RAM available for dynamic allocation:
+    2062 | I (3802) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+    2062 | I (3807) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+    2062 | I (3812) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+    2062 | I (3818) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+    2672 | I (3824) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+    2672 | I (3831) spi_flash: detected chip: winbond
+    2672 | I (3833) spi_flash: flash io: dio
+    2672 | E (3836) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+    2672 | 
+    2672 | abort() was called at PC 0x400da298 on core 0
+    2672 | 
+    2672 | 
+    2875 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+    2875 | 
+    2875 | 
+    2875 | 
+    2875 | 
+    2875 | ELF file SHA256: 4402ba912
+    2875 | 
+    2875 | Rebooting...
+    2875 | ets Jul 29 2019 12:21:46
+    2875 | 
+    2875 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+    2875 | configsip: 0, SPIWP:0xee
+    2875 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+    2875 | mode:DIO, clock div:2
+    2875 | load:0x3fff0030,len:6180
+    2875 | load:0x40078000,len:15852
+    2875 | load:0x40080400,len:3876
+    2875 | entry 0x4008063c
+    2875 | I (7777) boot: ESP-IDF v5.5.6 2nd stage bootloader
+    2875 | I (7777) boot: compile time Nov 26 2026 13:39:39
+    2875 | I (7778) boot: chip revision: v3.0
+    2875 | I (7779) boot.esp32: SPI Speed      : 40MHz
+    2875 | I (7781) boot.esp32: SPI Mode       : DIO
+    2875 | I (7785) boot.esp32: SPI Flash Size : 2MB
+    2875 | I (7789) boot: Partition Table:
+    2875 | I (7792) boot: ## Label            Usage          Type ST Offset   Length
+    2875 | I (7798) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+    2875 | I (7805) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+    2875 | I (7812) boot:  2 factory          factory app      00 00 00010000 00100000
+    2875 | I (7819) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+    3077 | I (7878) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+    3077 | I (7895) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+    3077 | I (7916) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+    3281 | I (8010) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+    3281 | I (8073) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+    3281 | I (8096) boot: Loaded app from partition at offset 0x10000
+    3500 | I (8104) cpu_start: Multicore app
+    3500 | I (4053) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+    3500 | I (4054) cpu_start: Pro cpu start user code
+    3500 | I (4055) cpu_start: cpu freq: 160000000 Hz
+    3500 | I (4056) app_init: Application information:
+    3500 | I (4060) app_init: Project name:     proyecto_final_rtos
+    3500 | I (4065) app_init: App version:      3ab8873-dirty
+    3500 | I (4069) app_init: Compile time:     Nov 26 2026 13:39:27
+    3500 | I (4074) app_init: ELF file SHA256:  4402ba912...
+    3500 | I (4079) app_init: ESP-IDF:          v5.5.6
+    3500 | I (4083) efuse_init: Min chip rev:     v0.0
+    3500 | I (4087) efuse_init: Max chip rev:     v3.99 
+    3500 | I (4091) efuse_init: Chip rev:         v3.0
+    3500 | I (4096) heap_init: Initializing. RAM available for dynamic allocation:
+    3500 | I (4101) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+    3702 | I (4107) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+    3702 | I (4112) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+    3702 | I (4117) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+    3906 | I (4123) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+    3906 | I (4130) spi_flash: detected chip: winbond
+    3906 | I (4132) spi_flash: flash io: dio
+    4516 | E (4135) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+    4516 | 
+    4516 | abort() was called at PC 0x400da298 on core 0
+    4516 | 
+    4516 | 
+    4516 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+    4516 | 
+    4516 | 
+    4516 | 
+    4516 | 
+    4516 | ELF file SHA256: 4402ba912
+    4516 | 
+    4516 | Rebooting...
+    4516 | ets Jul 29 2019 12:21:46
+    4718 | 
+    4718 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+    4718 | configsip: 0, SPIWP:0xee
+    4718 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+    4718 | mode:DIO, clock div:2
+    4718 | load:0x3fff0030,len:6180
+    4718 | load:0x40078000,len:15852
+    4718 | load:0x40080400,len:3876
+    4718 | entry 0x4008063c
+    4718 | I (8375) boot: ESP-IDF v5.5.6 2nd stage bootloader
+    4718 | I (8375) boot: compile time Nov 26 2026 13:39:39
+    4718 | I (8377) boot: chip revision: v3.0
+    4718 | I (8377) boot.esp32: SPI Speed      : 40MHz
+    4718 | I (8380) boot.esp32: SPI Mode       : DIO
+    4718 | I (8383) boot.esp32: SPI Flash Size : 2MB
+    4718 | I (8388) boot: Partition Table:
+    4718 | I (8390) boot: ## Label            Usage          Type ST Offset   Length
+    4718 | I (8397) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+    4718 | I (8403) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+    4718 | I (8410) boot:  2 factory          factory app      00 00 00010000 00100000
+    4718 | I (8417) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+    4937 | I (8476) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+    4937 | I (8493) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+    4937 | I (8515) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+    4937 | I (8609) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+    5141 | I (8671) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+    5141 | I (8694) boot: Loaded app from partition at offset 0x10000
+    5141 | I (8702) cpu_start: Multicore app
+    5141 | I (4353) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+    5141 | I (4353) cpu_start: Pro cpu start user code
+    5141 | I (4354) cpu_start: cpu freq: 160000000 Hz
+    5141 | I (4355) app_init: Application information:
+    5141 | I (4359) app_init: Project name:     proyecto_final_rtos
+    5141 | I (4364) app_init: App version:      3ab8873-dirty
+    5141 | I (4369) app_init: Compile time:     Nov 26 2026 13:39:27
+    5141 | I (4374) app_init: ELF file SHA256:  4402ba912...
+    5141 | I (4378) app_init: ESP-IDF:          v5.5.6
+    5141 | I (4382) efuse_init: Min chip rev:     v0.0
+    5360 | I (4386) efuse_init: Max chip rev:     v3.99 
+    5360 | I (4390) efuse_init: Chip rev:         v3.0
+    5360 | I (4395) heap_init: Initializing. RAM available for dynamic allocation:
+    5360 | I (4400) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+    5360 | I (4406) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+    5360 | I (4411) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+    5766 | I (4416) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+    5766 | I (4422) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+    5766 | I (4429) spi_flash: detected chip: winbond
+    5766 | I (4431) spi_flash: flash io: dio
+    5985 | E (4434) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+    5985 | 
+    5985 | abort() was called at PC 0x400da298 on core 0
+    5985 | 
+    5985 | 
+    6187 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+    6187 | 
+    6187 | 
+    6187 | 
+    6187 | 
+    6187 | ELF file SHA256: 4402ba912
+    6187 | 
+    6187 | Rebooting...
+    6187 | ets Jul 29 2019 12:21:46
+    6187 | 
+    6187 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+    6187 | configsip: 0, SPIWP:0xee
+    6187 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+    6187 | mode:DIO, clock div:2
+    6187 | load:0x3fff0030,len:6180
+    6187 | load:0x40078000,len:15852
+    6187 | load:0x40080400,len:3876
+    6187 | entry 0x4008063c
+    6187 | I (8973) boot: ESP-IDF v5.5.6 2nd stage bootloader
+    6187 | I (8974) boot: compile time Nov 26 2026 13:39:39
+    6187 | I (8975) boot: chip revision: v3.0
+    6187 | I (8976) boot.esp32: SPI Speed      : 40MHz
+    6187 | I (8978) boot.esp32: SPI Mode       : DIO
+    6187 | I (8982) boot.esp32: SPI Flash Size : 2MB
+    6187 | I (8986) boot: Partition Table:
+    6391 | I (8988) boot: ## Label            Usage          Type ST Offset   Length
+    6391 | I (8995) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+    6391 | I (9002) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+    6391 | I (9008) boot:  2 factory          factory app      00 00 00010000 00100000
+    6391 | I (9016) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+    6391 | I (9075) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+    6391 | I (9091) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+    6391 | I (9113) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+    6593 | I (9207) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+    6797 | I (9269) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+    6797 | I (9292) boot: Loaded app from partition at offset 0x10000
+    6797 | I (9301) cpu_start: Multicore app
+    6797 | I (4652) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+    6797 | I (4653) cpu_start: Pro cpu start user code
+    6797 | I (4653) cpu_start: cpu freq: 160000000 Hz
+    6797 | I (4654) app_init: Application information:
+    6797 | I (4658) app_init: Project name:     proyecto_final_rtos
+    6797 | I (4663) app_init: App version:      3ab8873-dirty
+    6797 | I (4668) app_init: Compile time:     Nov 26 2026 13:39:27
+    6797 | I (4673) app_init: ELF file SHA256:  4402ba912...
+    7016 | I (4677) app_init: ESP-IDF:          v5.5.6
+    7016 | I (4681) efuse_init: Min chip rev:     v0.0
+    7016 | I (4685) efuse_init: Max chip rev:     v3.99 
+    7016 | I (4689) efuse_init: Chip rev:         v3.0
+    7016 | I (4694) heap_init: Initializing. RAM available for dynamic allocation:
+    7016 | I (4700) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+    7016 | I (4705) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+    7016 | I (4710) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+    7016 | I (4715) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+    7016 | I (4721) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+    7016 | I (4728) spi_flash: detected chip: winbond
+    7625 | I (4730) spi_flash: flash io: dio
+    7827 | E (4733) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+    7827 | 
+    7827 | abort() was called at PC 0x400da298 on core 0
+    7827 | 
+    7827 | 
+    7827 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+    7827 | 
+    7827 | 
+    7827 | 
+    7827 | 
+    7827 | ELF file SHA256: 4402ba912
+    7827 | 
+    7827 | Rebooting...
+    7827 | ets Jul 29 2019 12:21:46
+    7827 | 
+    7827 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+    7827 | configsip: 0, SPIWP:0xee
+    7827 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+    7827 | mode:DIO, clock div:2
+    7827 | load:0x3fff0030,len:6180
+    7827 | load:0x40078000,len:15852
+    7827 | load:0x40080400,len:3876
+    7827 | entry 0x4008063c
+    7827 | I (9572) boot: ESP-IDF v5.5.6 2nd stage bootloader
+    7827 | I (9572) boot: compile time Nov 26 2026 13:39:39
+    7827 | I (9573) boot: chip revision: v3.0
+    7827 | I (9574) boot.esp32: SPI Speed      : 40MHz
+    7827 | I (9577) boot.esp32: SPI Mode       : DIO
+    7827 | I (9580) boot.esp32: SPI Flash Size : 2MB
+    7827 | I (9584) boot: Partition Table:
+    7827 | I (9587) boot: ## Label            Usage          Type ST Offset   Length
+    8031 | I (9593) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+    8031 | I (9600) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+    8031 | I (9607) boot:  2 factory          factory app      00 00 00010000 00100000
+    8031 | I (9614) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+    8031 | I (9673) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+    8031 | I (9690) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+    8031 | I (9712) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+    8235 | I (9806) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+    8437 | I (9868) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+    8437 | I (9891) boot: Loaded app from partition at offset 0x10000
+    8437 | I (9899) cpu_start: Multicore app
+    8437 | I (4951) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+    8437 | I (4952) cpu_start: Pro cpu start user code
+    8437 | I (4952) cpu_start: cpu freq: 160000000 Hz
+    8437 | I (4953) app_init: Application information:
+    8437 | I (4957) app_init: Project name:     proyecto_final_rtos
+    8437 | I (4962) app_init: App version:      3ab8873-dirty
+    8437 | I (4967) app_init: Compile time:     Nov 26 2026 13:39:27
+    8437 | I (4972) app_init: ELF file SHA256:  4402ba912...
+    8437 | I (4976) app_init: ESP-IDF:          v5.5.6
+    8437 | I (4980) efuse_init: Min chip rev:     v0.0
+    8437 | I (4984) efuse_init: Max chip rev:     v3.99 
+    8437 | I (4988) efuse_init: Chip rev:         v3.0
+    8437 | I (4993) heap_init: Initializing. RAM available for dynamic allocation:
+    8437 | I (4999) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+    8437 | I (5004) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+    9047 | I (5009) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+    9047 | I (5015) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+    9047 | I (5021) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+    9047 | I (5027) spi_flash: detected chip: winbond
+    9047 | I (5029) spi_flash: flash io: dio
+    9047 | E (5032) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+    9047 | 
+    9047 | abort() was called at PC 0x400da298 on core 0
+    9047 | 
+    9047 | 
+    9452 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+    9452 | 
+    9452 | 
+    9452 | 
+    9452 | 
+    9452 | ELF file SHA256: 4402ba912
+    9452 | 
+    9452 | Rebooting...
+    9452 | ets Jul 29 2019 12:21:46
+    9452 | 
+    9452 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+    9452 | configsip: 0, SPIWP:0xee
+    9452 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+    9452 | mode:DIO, clock div:2
+    9452 | load:0x3fff0030,len:6180
+    9452 | load:0x40078000,len:15852
+    9452 | load:0x40080400,len:3876
+    9452 | entry 0x4008063c
+    9452 | I (10170) boot: ESP-IDF v5.5.6 2nd stage bootloader
+    9452 | I (10171) boot: compile time Nov 26 2026 13:39:39
+    9452 | I (10172) boot: chip revision: v3.0
+    9452 | I (10172) boot.esp32: SPI Speed      : 40MHz
+    9672 | I (10175) boot.esp32: SPI Mode       : DIO
+    9672 | I (10179) boot.esp32: SPI Flash Size : 2MB
+    9672 | I (10183) boot: Partition Table:
+    9672 | I (10186) boot: ## Label            Usage          Type ST Offset   Length
+    9672 | I (10192) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+    9672 | I (10199) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+    9672 | I (10206) boot:  2 factory          factory app      00 00 00010000 00100000
+    9672 | I (10213) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+    9672 | I (10273) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+    9672 | I (10289) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+    9672 | I (10311) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+    9875 | I (10405) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+    9875 | I (10467) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   10077 | I (10490) boot: Loaded app from partition at offset 0x10000
+   10077 | I (10498) cpu_start: Multicore app
+   10077 | I (5251) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   10077 | I (5252) cpu_start: Pro cpu start user code
+   10077 | I (5252) cpu_start: cpu freq: 160000000 Hz
+   10077 | I (5253) app_init: Application information:
+   10077 | I (5257) app_init: Project name:     proyecto_final_rtos
+   10077 | I (5262) app_init: App version:      3ab8873-dirty
+   10077 | I (5267) app_init: Compile time:     Nov 26 2026 13:39:27
+   10077 | I (5272) app_init: ELF file SHA256:  4402ba912...
+   10077 | I (5276) app_init: ESP-IDF:          v5.5.6
+   10077 | I (5280) efuse_init: Min chip rev:     v0.0
+   10077 | I (5284) efuse_init: Max chip rev:     v3.99 
+   10281 | I (5288) efuse_init: Chip rev:         v3.0
+   10281 | I (5293) heap_init: Initializing. RAM available for dynamic allocation:
+   10281 | I (5299) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   10281 | I (5304) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   10281 | I (5309) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   10281 | I (5315) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   10906 | I (5320) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   10906 | I (5327) spi_flash: detected chip: winbond
+   10906 | I (5329) spi_flash: flash io: dio
+   10906 | E (5332) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   10906 | 
+   10906 | abort() was called at PC 0x400da298 on core 0
+   10906 | 
+   10906 | 
+   11110 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   11110 | 
+   11110 | 
+   11110 | 
+   11110 | 
+   11110 | ELF file SHA256: 4402ba912
+   11110 | 
+   11110 | Rebooting...
+   11110 | ets Jul 29 2019 12:21:46
+   11110 | 
+   11110 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   11110 | configsip: 0, SPIWP:0xee
+   11110 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   11110 | mode:DIO, clock div:2
+   11110 | load:0x3fff0030,len:6180
+   11110 | load:0x40078000,len:15852
+   11110 | load:0x40080400,len:3876
+   11110 | entry 0x4008063c
+   11110 | I (10770) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   11110 | I (10770) boot: compile time Nov 26 2026 13:39:39
+   11110 | I (10772) boot: chip revision: v3.0
+   11110 | I (10772) boot.esp32: SPI Speed      : 40MHz
+   11110 | I (10775) boot.esp32: SPI Mode       : DIO
+   11110 | I (10779) boot.esp32: SPI Flash Size : 2MB
+   11110 | I (10783) boot: Partition Table:
+   11110 | I (10786) boot: ## Label            Usage          Type ST Offset   Length
+   11110 | I (10792) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   11110 | I (10799) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   11110 | I (10806) boot:  2 factory          factory app      00 00 00010000 00100000
+   11110 | I (10813) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   11312 | I (10872) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   11312 | I (10889) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   11312 | I (10911) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   11312 | I (11005) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   11516 | I (11067) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   11516 | I (11090) boot: Loaded app from partition at offset 0x10000
+   11516 | I (11098) cpu_start: Multicore app
+   11516 | I (5551) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   11516 | I (5551) cpu_start: Pro cpu start user code
+   11516 | I (5552) cpu_start: cpu freq: 160000000 Hz
+   11516 | I (5553) app_init: Application information:
+   11516 | I (5557) app_init: Project name:     proyecto_final_rtos
+   11516 | I (5562) app_init: App version:      3ab8873-dirty
+   11718 | I (5567) app_init: Compile time:     Nov 26 2026 13:39:27
+   11718 | I (5572) app_init: ELF file SHA256:  4402ba912...
+   11718 | I (5576) app_init: ESP-IDF:          v5.5.6
+   11718 | I (5580) efuse_init: Min chip rev:     v0.0
+   11718 | I (5584) efuse_init: Max chip rev:     v3.99 
+   11718 | I (5588) efuse_init: Chip rev:         v3.0
+   11718 | I (5593) heap_init: Initializing. RAM available for dynamic allocation:
+   11937 | I (5598) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   11937 | I (5604) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   11937 | I (5609) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   11937 | I (5614) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   11937 | I (5620) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   11937 | I (5627) spi_flash: detected chip: winbond
+   11937 | I (5629) spi_flash: flash io: dio
+   12547 | E (5632) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   12547 | 
+   12547 | abort() was called at PC 0x400da298 on core 0
+   12547 | 
+   12547 | 
+   12547 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   12547 | 
+   12547 | 
+   12547 | 
+   12547 | 
+   12547 | ELF file SHA256: 4402ba912
+   12547 | 
+   12547 | Rebooting...
+   12547 | ets Jul 29 2019 12:21:46
+   12547 | 
+   12547 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   12547 | configsip: 0, SPIWP:0xee
+   12547 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   12547 | mode:DIO, clock div:2
+   12547 | load:0x3fff0030,len:6180
+   12547 | load:0x40078000,len:15852
+   12547 | load:0x40080400,len:3876
+   12547 | entry 0x4008063c
+   12547 | I (11370) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   12547 | I (11370) boot: compile time Nov 26 2026 13:39:39
+   12547 | I (11371) boot: chip revision: v3.0
+   12547 | I (11372) boot.esp32: SPI Speed      : 40MHz
+   12547 | I (11375) boot.esp32: SPI Mode       : DIO
+   12547 | I (11378) boot.esp32: SPI Flash Size : 2MB
+   12547 | I (11383) boot: Partition Table:
+   12547 | I (11385) boot: ## Label            Usage          Type ST Offset   Length
+   12547 | I (11392) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   12750 | I (11399) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   12750 | I (11405) boot:  2 factory          factory app      00 00 00010000 00100000
+   12750 | I (11413) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   12750 | I (11472) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   12750 | I (11489) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   12750 | I (11510) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   12968 | I (11604) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   12968 | I (11667) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   13187 | I (11690) boot: Loaded app from partition at offset 0x10000
+   13187 | I (11698) cpu_start: Multicore app
+   13187 | I (5851) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   13187 | I (5851) cpu_start: Pro cpu start user code
+   13187 | I (5852) cpu_start: cpu freq: 160000000 Hz
+   13187 | I (5853) app_init: Application information:
+   13187 | I (5857) app_init: Project name:     proyecto_final_rtos
+   13187 | I (5862) app_init: App version:      3ab8873-dirty
+   13187 | I (5866) app_init: Compile time:     Nov 26 2026 13:39:27
+   13187 | I (5872) app_init: ELF file SHA256:  4402ba912...
+   13187 | I (5876) app_init: ESP-IDF:          v5.5.6
+   13187 | I (5880) efuse_init: Min chip rev:     v0.0
+   13187 | I (5884) efuse_init: Max chip rev:     v3.99 
+   13187 | I (5888) efuse_init: Chip rev:         v3.0
+   13187 | I (5893) heap_init: Initializing. RAM available for dynamic allocation:
+   13187 | I (5898) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   13187 | I (5904) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   13187 | I (5909) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   13797 | I (5914) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   13797 | I (5920) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   13797 | I (5927) spi_flash: detected chip: winbond
+   13797 | I (5929) spi_flash: flash io: dio
+   13797 | E (5932) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   13797 | 
+   13797 | abort() was called at PC 0x400da298 on core 0
+   13797 | 
+   13797 | 
+   14202 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   14202 | 
+   14202 | 
+   14202 | 
+   14202 | 
+   14202 | ELF file SHA256: 4402ba912
+   14202 | 
+   14202 | Rebooting...
+   14202 | ets Jul 29 2019 12:21:46
+   14202 | 
+   14202 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   14202 | configsip: 0, SPIWP:0xee
+   14202 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   14202 | mode:DIO, clock div:2
+   14202 | load:0x3fff0030,len:6180
+   14202 | load:0x40078000,len:15852
+   14202 | load:0x40080400,len:3876
+   14202 | entry 0x4008063c
+   14202 | I (11969) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   14202 | I (11970) boot: compile time Nov 26 2026 13:39:39
+   14202 | I (11971) boot: chip revision: v3.0
+   14202 | I (11971) boot.esp32: SPI Speed      : 40MHz
+   14202 | I (11974) boot.esp32: SPI Mode       : DIO
+   14202 | I (11978) boot.esp32: SPI Flash Size : 2MB
+   14202 | I (11982) boot: Partition Table:
+   14202 | I (11985) boot: ## Label            Usage          Type ST Offset   Length
+   14202 | I (11992) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   14422 | I (11998) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   14422 | I (12005) boot:  2 factory          factory app      00 00 00010000 00100000
+   14422 | I (12013) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   14422 | I (12072) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   14422 | I (12088) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   14422 | I (12110) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   14625 | I (12204) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   14827 | I (12266) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   14827 | I (12289) boot: Loaded app from partition at offset 0x10000
+   14827 | I (12298) cpu_start: Multicore app
+   14827 | I (6150) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   14827 | I (6151) cpu_start: Pro cpu start user code
+   14827 | I (6151) cpu_start: cpu freq: 160000000 Hz
+   14827 | I (6153) app_init: Application information:
+   15047 | I (6157) app_init: Project name:     proyecto_final_rtos
+   15047 | I (6162) app_init: App version:      3ab8873-dirty
+   15047 | I (6166) app_init: Compile time:     Nov 26 2026 13:39:27
+   15047 | I (6171) app_init: ELF file SHA256:  4402ba912...
+   15047 | I (6176) app_init: ESP-IDF:          v5.5.6
+   15047 | I (6180) efuse_init: Min chip rev:     v0.0
+   15047 | I (6184) efuse_init: Max chip rev:     v3.99 
+   15047 | I (6188) efuse_init: Chip rev:         v3.0
+   15047 | I (6193) heap_init: Initializing. RAM available for dynamic allocation:
+   15047 | I (6198) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   15047 | I (6204) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   15047 | I (6209) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   15047 | I (6214) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   15047 | I (6220) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   15656 | I (6227) spi_flash: detected chip: winbond
+   15656 | I (6229) spi_flash: flash io: dio
+   15656 | E (6232) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   15656 | 
+   15656 | abort() was called at PC 0x400da298 on core 0
+   15656 | 
+   15656 | 
+   15860 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   15860 | 
+   15860 | 
+   15860 | 
+   15860 | 
+   15860 | ELF file SHA256: 4402ba912
+   15860 | 
+   15860 | Rebooting...
+   15860 | ets Jul 29 2019 12:21:46
+   15860 | 
+   15860 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   15860 | configsip: 0, SPIWP:0xee
+   15860 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   15860 | mode:DIO, clock div:2
+   15860 | load:0x3fff0030,len:6180
+   15860 | load:0x40078000,len:15852
+   15860 | load:0x40080400,len:3876
+   15860 | entry 0x4008063c
+   15860 | I (12569) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   15860 | I (12569) boot: compile time Nov 26 2026 13:39:39
+   15860 | I (12571) boot: chip revision: v3.0
+   15860 | I (12571) boot.esp32: SPI Speed      : 40MHz
+   15860 | I (12574) boot.esp32: SPI Mode       : DIO
+   15860 | I (12578) boot.esp32: SPI Flash Size : 2MB
+   15860 | I (12582) boot: Partition Table:
+   15860 | I (12585) boot: ## Label            Usage          Type ST Offset   Length
+   15860 | I (12591) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   15860 | I (12598) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   15860 | I (12605) boot:  2 factory          factory app      00 00 00010000 00100000
+   15860 | I (12612) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   16077 | I (12671) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   16077 | I (12688) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   16077 | I (12710) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   16297 | I (12804) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   16297 | I (12866) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   16297 | I (12889) boot: Loaded app from partition at offset 0x10000
+   16297 | I (12897) cpu_start: Multicore app
+   16516 | I (6450) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   16516 | I (6451) cpu_start: Pro cpu start user code
+   16516 | I (6451) cpu_start: cpu freq: 160000000 Hz
+   16516 | I (6453) app_init: Application information:
+   16516 | I (6457) app_init: Project name:     proyecto_final_rtos
+   16516 | I (6462) app_init: App version:      3ab8873-dirty
+   16516 | I (6466) app_init: Compile time:     Nov 26 2026 13:39:27
+   16516 | I (6471) app_init: ELF file SHA256:  4402ba912...
+   16516 | I (6476) app_init: ESP-IDF:          v5.5.6
+   16516 | I (6480) efuse_init: Min chip rev:     v0.0
+   16516 | I (6483) efuse_init: Max chip rev:     v3.99 
+   16516 | I (6488) efuse_init: Chip rev:         v3.0
+   16516 | I (6492) heap_init: Initializing. RAM available for dynamic allocation:
+   16516 | I (6498) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   16718 | I (6503) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   16718 | I (6508) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   16718 | I (6514) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   16718 | I (6520) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   16718 | I (6527) spi_flash: detected chip: winbond
+   16718 | I (6529) spi_flash: flash io: dio
+   16718 | E (6532) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   16718 | 
+   17343 | abort() was called at PC 0x400da298 on core 0
+   17343 | 
+   17343 | 
+   17343 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   17343 | 
+   17343 | 
+   17343 | 
+   17343 | 
+   17343 | ELF file SHA256: 4402ba912
+   17343 | 
+   17343 | Rebooting...
+   17343 | ets Jul 29 2019 12:21:46
+   17343 | 
+   17343 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   17343 | configsip: 0, SPIWP:0xee
+   17343 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   17343 | mode:DIO, clock div:2
+   17343 | load:0x3fff0030,len:6180
+   17343 | load:0x40078000,len:15852
+   17343 | load:0x40080400,len:3876
+   17343 | entry 0x4008063c
+   17343 | I (13169) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   17343 | I (13169) boot: compile time Nov 26 2026 13:39:39
+   17343 | I (13170) boot: chip revision: v3.0
+   17343 | I (13171) boot.esp32: SPI Speed      : 40MHz
+   17343 | I (13174) boot.esp32: SPI Mode       : DIO
+   17343 | I (13178) boot.esp32: SPI Flash Size : 2MB
+   17343 | I (13182) boot: Partition Table:
+   17343 | I (13184) boot: ## Label            Usage          Type ST Offset   Length
+   17343 | I (13191) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   17562 | I (13198) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   17562 | I (13204) boot:  2 factory          factory app      00 00 00010000 00100000
+   17562 | I (13212) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   17562 | I (13271) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   17562 | I (13288) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   17562 | I (13309) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   17766 | I (13403) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   17766 | I (13466) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   17968 | I (13489) boot: Loaded app from partition at offset 0x10000
+   17968 | I (13497) cpu_start: Multicore app
+   17968 | I (6750) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   17968 | I (6751) cpu_start: Pro cpu start user code
+   17968 | I (6751) cpu_start: cpu freq: 160000000 Hz
+   17968 | I (6753) app_init: Application information:
+   17968 | I (6756) app_init: Project name:     proyecto_final_rtos
+   17968 | I (6761) app_init: App version:      3ab8873-dirty
+   17968 | I (6766) app_init: Compile time:     Nov 26 2026 13:39:27
+   17968 | I (6771) app_init: ELF file SHA256:  4402ba912...
+   17968 | I (6776) app_init: ESP-IDF:          v5.5.6
+   17968 | I (6779) efuse_init: Min chip rev:     v0.0
+   18172 | I (6783) efuse_init: Max chip rev:     v3.99 
+   18172 | I (6787) efuse_init: Chip rev:         v3.0
+   18172 | I (6792) heap_init: Initializing. RAM available for dynamic allocation:
+   18172 | I (6798) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   18172 | I (6803) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   18172 | I (6808) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   18781 | I (6814) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   18781 | I (6820) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   18781 | I (6826) spi_flash: detected chip: winbond
+   18781 | I (6829) spi_flash: flash io: dio
+   18781 | E (6832) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   18781 | 
+   18781 | abort() was called at PC 0x400da298 on core 0
+   18781 | 
+   18781 | 
+   19187 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   19187 | 
+   19187 | 
+   19187 | 
+   19187 | 
+   19187 | ELF file SHA256: 4402ba912
+   19187 | 
+   19187 | Rebooting...
+   19187 | ets Jul 29 2019 12:21:46
+   19187 | 
+   19187 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   19187 | configsip: 0, SPIWP:0xee
+   19187 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   19187 | mode:DIO, clock div:2
+   19187 | load:0x3fff0030,len:6180
+   19187 | load:0x40078000,len:15852
+   19187 | load:0x40080400,len:3876
+   19187 | entry 0x4008063c
+   19187 | I (13768) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   19187 | I (13769) boot: compile time Nov 26 2026 13:39:39
+   19187 | I (13770) boot: chip revision: v3.0
+   19187 | I (13771) boot.esp32: SPI Speed      : 40MHz
+   19187 | I (13773) boot.esp32: SPI Mode       : DIO
+   19187 | I (13777) boot.esp32: SPI Flash Size : 2MB
+   19187 | I (13781) boot: Partition Table:
+   19187 | I (13784) boot: ## Label            Usage          Type ST Offset   Length
+   19187 | I (13791) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   19187 | I (13797) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   19187 | I (13804) boot:  2 factory          factory app      00 00 00010000 00100000
+   19391 | I (13812) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   19391 | I (13871) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   19391 | I (13887) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   19391 | I (13909) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   19593 | I (14003) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   19593 | I (14065) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   19812 | I (14088) boot: Loaded app from partition at offset 0x10000
+   19812 | I (14097) cpu_start: Multicore app
+   19812 | I (7050) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   19812 | I (7051) cpu_start: Pro cpu start user code
+   19812 | I (7051) cpu_start: cpu freq: 160000000 Hz
+   19812 | I (7052) app_init: Application information:
+   19812 | I (7056) app_init: Project name:     proyecto_final_rtos
+   19812 | I (7061) app_init: App version:      3ab8873-dirty
+   19812 | I (7066) app_init: Compile time:     Nov 26 2026 13:39:27
+   19812 | I (7071) app_init: ELF file SHA256:  4402ba912...
+   19812 | I (7075) app_init: ESP-IDF:          v5.5.6
+   19812 | I (7079) efuse_init: Min chip rev:     v0.0
+   19812 | I (7083) efuse_init: Max chip rev:     v3.99 
+   19812 | I (7087) efuse_init: Chip rev:         v3.0
+   20031 | I (7092) heap_init: Initializing. RAM available for dynamic allocation:
+   20031 | I (7098) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   20031 | I (7103) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   20031 | I (7108) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   20031 | I (7114) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   20031 | I (7119) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   20031 | I (7126) spi_flash: detected chip: winbond
+   20641 | I (7128) spi_flash: flash io: dio
+   20641 | E (7131) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   20641 | 
+   20641 | abort() was called at PC 0x400da298 on core 0
+   20641 | 
+   20641 | 
+   20641 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   20641 | 
+   20641 | 
+   20641 | 
+   20641 | 
+   20641 | ELF file SHA256: 4402ba912
+   20641 | 
+   20641 | Rebooting...
+   20641 | ets Jul 29 2019 12:21:46
+   20641 | 
+   20641 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   20641 | configsip: 0, SPIWP:0xee
+   20641 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   20641 | mode:DIO, clock div:2
+   20641 | load:0x3fff0030,len:6180
+   20641 | load:0x40078000,len:15852
+   20641 | load:0x40080400,len:3876
+   20641 | entry 0x4008063c
+   20843 | I (14368) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   20843 | I (14368) boot: compile time Nov 26 2026 13:39:39
+   20843 | I (14370) boot: chip revision: v3.0
+   20843 | I (14370) boot.esp32: SPI Speed      : 40MHz
+   20843 | I (14373) boot.esp32: SPI Mode       : DIO
+   20843 | I (14377) boot.esp32: SPI Flash Size : 2MB
+   20843 | I (14381) boot: Partition Table:
+   20843 | I (14384) boot: ## Label            Usage          Type ST Offset   Length
+   20843 | I (14390) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   20843 | I (14397) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   20843 | I (14404) boot:  2 factory          factory app      00 00 00010000 00100000
+   20843 | I (14411) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   20843 | I (14470) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   20843 | I (14487) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   21062 | I (14509) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   21062 | I (14603) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   21266 | I (14665) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   21266 | I (14688) boot: Loaded app from partition at offset 0x10000
+   21266 | I (14696) cpu_start: Multicore app
+   21266 | I (7350) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   21266 | I (7351) cpu_start: Pro cpu start user code
+   21266 | I (7351) cpu_start: cpu freq: 160000000 Hz
+   21266 | I (7352) app_init: Application information:
+   21266 | I (7356) app_init: Project name:     proyecto_final_rtos
+   21266 | I (7361) app_init: App version:      3ab8873-dirty
+   21266 | I (7366) app_init: Compile time:     Nov 26 2026 13:39:27
+   21266 | I (7371) app_init: ELF file SHA256:  4402ba912...
+   21266 | I (7375) app_init: ESP-IDF:          v5.5.6
+   21485 | I (7379) efuse_init: Min chip rev:     v0.0
+   21485 | I (7383) efuse_init: Max chip rev:     v3.99 
+   21485 | I (7387) efuse_init: Chip rev:         v3.0
+   21485 | I (7392) heap_init: Initializing. RAM available for dynamic allocation:
+   21485 | I (7397) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   21485 | I (7403) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   21702 | I (7408) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   21702 | I (7413) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   21702 | I (7419) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   21702 | I (7426) spi_flash: detected chip: winbond
+   21702 | I (7428) spi_flash: flash io: dio
+   21702 | E (7431) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   21702 | 
+   21702 | abort() was called at PC 0x400da298 on core 0
+   21702 | 
+   22110 | 
+   22110 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   22110 | 
+   22110 | 
+   22110 | 
+   22110 | 
+   22110 | ELF file SHA256: 4402ba912
+   22110 | 
+   22110 | Rebooting...
+   22110 | ets Jul 29 2019 12:21:46
+   22110 | 
+   22110 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   22327 | configsip: 0, SPIWP:0xee
+   22327 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   22327 | mode:DIO, clock div:2
+   22327 | load:0x3fff0030,len:6180
+   22327 | load:0x40078000,len:15852
+   22327 | load:0x40080400,len:3876
+   22327 | entry 0x4008063c
+   22327 | I (14968) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   22327 | I (14968) boot: compile time Nov 26 2026 13:39:39
+   22327 | I (14969) boot: chip revision: v3.0
+   22327 | I (14970) boot.esp32: SPI Speed      : 40MHz
+   22327 | I (14973) boot.esp32: SPI Mode       : DIO
+   22327 | I (14977) boot.esp32: SPI Flash Size : 2MB
+   22327 | I (14981) boot: Partition Table:
+   22327 | I (14983) boot: ## Label            Usage          Type ST Offset   Length
+   22327 | I (14990) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   22327 | I (14997) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   22327 | I (15004) boot:  2 factory          factory app      00 00 00010000 00100000
+   22327 | I (15011) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   22327 | I (15070) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   22547 | I (15087) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   22547 | I (15109) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   22547 | I (15203) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   22766 | I (15265) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   22766 | I (15288) boot: Loaded app from partition at offset 0x10000
+   22766 | I (15296) cpu_start: Multicore app
+   22766 | I (7650) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   22766 | I (7650) cpu_start: Pro cpu start user code
+   22766 | I (7651) cpu_start: cpu freq: 160000000 Hz
+   22766 | I (7652) app_init: Application information:
+   22766 | I (7656) app_init: Project name:     proyecto_final_rtos
+   22766 | I (7661) app_init: App version:      3ab8873-dirty
+   22766 | I (7666) app_init: Compile time:     Nov 26 2026 13:39:27
+   22766 | I (7671) app_init: ELF file SHA256:  4402ba912...
+   22766 | I (7675) app_init: ESP-IDF:          v5.5.6
+   22968 | I (7679) efuse_init: Min chip rev:     v0.0
+   22968 | I (7683) efuse_init: Max chip rev:     v3.99 
+   22968 | I (7687) efuse_init: Chip rev:         v3.0
+   22968 | I (7692) heap_init: Initializing. RAM available for dynamic allocation:
+   22968 | I (7697) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   22968 | I (7703) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   22968 | I (7708) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   23593 | I (7713) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   23593 | I (7719) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   23593 | I (7726) spi_flash: detected chip: winbond
+   23593 | I (7728) spi_flash: flash io: dio
+   23593 | E (7731) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   23593 | 
+   23593 | abort() was called at PC 0x400da298 on core 0
+   23593 | 
+   23593 | 
+   23797 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   23797 | 
+   23797 | 
+   23797 | 
+   23797 | 
+   23797 | ELF file SHA256: 4402ba912
+   23797 | 
+   23797 | Rebooting...
+   24000 | ets Jul 29 2019 12:21:46
+   24000 | 
+   24000 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   24000 | configsip: 0, SPIWP:0xee
+   24000 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   24000 | mode:DIO, clock div:2
+   24000 | load:0x3fff0030,len:6180
+   24000 | load:0x40078000,len:15852
+   24000 | load:0x40080400,len:3876
+   24000 | entry 0x4008063c
+   24000 | I (15567) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   24000 | I (15568) boot: compile time Nov 26 2026 13:39:39
+   24000 | I (15569) boot: chip revision: v3.0
+   24000 | I (15570) boot.esp32: SPI Speed      : 40MHz
+   24000 | I (15572) boot.esp32: SPI Mode       : DIO
+   24000 | I (15576) boot.esp32: SPI Flash Size : 2MB
+   24000 | I (15581) boot: Partition Table:
+   24000 | I (15583) boot: ## Label            Usage          Type ST Offset   Length
+   24000 | I (15590) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   24000 | I (15596) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   24000 | I (15603) boot:  2 factory          factory app      00 00 00010000 00100000
+   24000 | I (15611) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   24000 | I (15670) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   24202 | I (15687) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   24202 | I (15708) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   24202 | I (15802) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   24422 | I (15864) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   24422 | I (15888) boot: Loaded app from partition at offset 0x10000
+   24422 | I (15896) cpu_start: Multicore app
+   24422 | I (7949) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   24422 | I (7950) cpu_start: Pro cpu start user code
+   24422 | I (7951) cpu_start: cpu freq: 160000000 Hz
+   24422 | I (7952) app_init: Application information:
+   24641 | I (7956) app_init: Project name:     proyecto_final_rtos
+   24641 | I (7961) app_init: App version:      3ab8873-dirty
+   24641 | I (7965) app_init: Compile time:     Nov 26 2026 13:39:27
+   24641 | I (7970) app_init: ELF file SHA256:  4402ba912...
+   24641 | I (7975) app_init: ESP-IDF:          v5.5.6
+   24641 | I (7979) efuse_init: Min chip rev:     v0.0
+   24641 | I (7983) efuse_init: Max chip rev:     v3.99 
+   24641 | I (7987) efuse_init: Chip rev:         v3.0
+   24641 | I (7992) heap_init: Initializing. RAM available for dynamic allocation:
+   24641 | I (7997) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   24641 | I (8003) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   24641 | I (8008) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   24641 | I (8013) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   24641 | I (8019) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   25266 | I (8026) spi_flash: detected chip: winbond
+   25266 | I (8028) spi_flash: flash io: dio
+   25266 | E (8031) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   25266 | 
+   25266 | abort() was called at PC 0x400da298 on core 0
+   25266 | 
+   25266 | 
+   25485 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   25485 | 
+   25485 | 
+   25485 | 
+   25485 | 
+   25485 | ELF file SHA256: 4402ba912
+   25485 | 
+   25485 | Rebooting...
+   25485 | ets Jul 29 2019 12:21:46
+   25485 | 
+   25485 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   25485 | configsip: 0, SPIWP:0xee
+   25485 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   25485 | mode:DIO, clock div:2
+   25485 | load:0x3fff0030,len:6180
+   25485 | load:0x40078000,len:15852
+   25485 | load:0x40080400,len:3876
+   25485 | entry 0x4008063c
+   25485 | I (16167) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   25485 | I (16168) boot: compile time Nov 26 2026 13:39:39
+   25485 | I (16169) boot: chip revision: v3.0
+   25485 | I (16169) boot.esp32: SPI Speed      : 40MHz
+   25485 | I (16172) boot.esp32: SPI Mode       : DIO
+   25485 | I (16176) boot.esp32: SPI Flash Size : 2MB
+   25485 | I (16180) boot: Partition Table:
+   25485 | I (16183) boot: ## Label            Usage          Type ST Offset   Length
+   25485 | I (16189) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   25485 | I (16196) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   25485 | I (16203) boot:  2 factory          factory app      00 00 00010000 00100000
+   25485 | I (16210) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   25687 | I (16270) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   25687 | I (16286) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   25687 | I (16308) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   25891 | I (16402) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   25891 | I (16464) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   25891 | I (16487) boot: Loaded app from partition at offset 0x10000
+   25891 | I (16495) cpu_start: Multicore app
+   25891 | I (8249) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   25891 | I (8250) cpu_start: Pro cpu start user code
+   25891 | I (8250) cpu_start: cpu freq: 160000000 Hz
+   25891 | I (8252) app_init: Application information:
+   25891 | I (8256) app_init: Project name:     proyecto_final_rtos
+   25891 | I (8261) app_init: App version:      3ab8873-dirty
+   25891 | I (8265) app_init: Compile time:     Nov 26 2026 13:39:27
+   26093 | I (8270) app_init: ELF file SHA256:  4402ba912...
+   26093 | I (8275) app_init: ESP-IDF:          v5.5.6
+   26093 | I (8279) efuse_init: Min chip rev:     v0.0
+   26093 | I (8283) efuse_init: Max chip rev:     v3.99 
+   26093 | I (8287) efuse_init: Chip rev:         v3.0
+   26093 | I (8292) heap_init: Initializing. RAM available for dynamic allocation:
+   26093 | I (8297) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   26312 | I (8303) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   26312 | I (8307) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   26312 | I (8313) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   26312 | I (8319) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   26312 | I (8326) spi_flash: detected chip: winbond
+   26312 | I (8328) spi_flash: flash io: dio
+   26312 | E (8331) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   26922 | 
+   26922 | abort() was called at PC 0x400da298 on core 0
+   26922 | 
+   26922 | 
+   26922 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   26922 | 
+   26922 | 
+   26922 | 
+   26922 | 
+   26922 | ELF file SHA256: 4402ba912
+   26922 | 
+   26922 | Rebooting...
+   26922 | ets Jul 29 2019 12:21:46
+   26922 | 
+   26922 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   26922 | configsip: 0, SPIWP:0xee
+   26922 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   26922 | mode:DIO, clock div:2
+   26922 | load:0x3fff0030,len:6180
+   26922 | load:0x40078000,len:15852
+   26922 | load:0x40080400,len:3876
+   26922 | entry 0x4008063c
+   26922 | I (16767) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   26922 | I (16767) boot: compile time Nov 26 2026 13:39:39
+   26922 | I (16769) boot: chip revision: v3.0
+   26922 | I (16769) boot.esp32: SPI Speed      : 40MHz
+   26922 | I (16772) boot.esp32: SPI Mode       : DIO
+   26922 | I (16776) boot.esp32: SPI Flash Size : 2MB
+   26922 | I (16780) boot: Partition Table:
+   26922 | I (16782) boot: ## Label            Usage          Type ST Offset   Length
+   26922 | I (16789) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   27125 | I (16796) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   27125 | I (16803) boot:  2 factory          factory app      00 00 00010000 00100000
+   27125 | I (16810) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   27125 | I (16869) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   27125 | I (16886) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   27125 | I (16908) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   27343 | I (17002) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   27343 | I (17064) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   27547 | I (17087) boot: Loaded app from partition at offset 0x10000
+   27547 | I (17095) cpu_start: Multicore app
+   27547 | I (8549) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   27547 | I (8550) cpu_start: Pro cpu start user code
+   27547 | I (8550) cpu_start: cpu freq: 160000000 Hz
+   27547 | I (8552) app_init: Application information:
+   27547 | I (8556) app_init: Project name:     proyecto_final_rtos
+   27547 | I (8561) app_init: App version:      3ab8873-dirty
+   27547 | I (8565) app_init: Compile time:     Nov 26 2026 13:39:27
+   27547 | I (8570) app_init: ELF file SHA256:  4402ba912...
+   27547 | I (8575) app_init: ESP-IDF:          v5.5.6
+   27547 | I (8579) efuse_init: Min chip rev:     v0.0
+   27547 | I (8582) efuse_init: Max chip rev:     v3.99 
+   27547 | I (8587) efuse_init: Chip rev:         v3.0
+   27547 | I (8591) heap_init: Initializing. RAM available for dynamic allocation:
+   27547 | I (8597) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   27547 | I (8602) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   27547 | I (8607) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   28156 | I (8613) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   28156 | I (8619) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   28156 | I (8626) spi_flash: detected chip: winbond
+   28156 | I (8628) spi_flash: flash io: dio
+   28156 | E (8631) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   28156 | 
+   28156 | abort() was called at PC 0x400da298 on core 0
+   28156 | 
+   28156 | 
+   28375 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   28375 | 
+   28375 | 
+   28375 | 
+   28375 | 
+   28375 | ELF file SHA256: 4402ba912
+   28375 | 
+   28375 | Rebooting...
+   28375 | ets Jul 29 2019 12:21:46
+   28375 | 
+   28375 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   28375 | configsip: 0, SPIWP:0xee
+   28375 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   28577 | mode:DIO, clock div:2
+   28577 | load:0x3fff0030,len:6180
+   28577 | load:0x40078000,len:15852
+   28577 | load:0x40080400,len:3876
+   28577 | entry 0x4008063c
+   28577 | I (17367) boot: ESP-IDF v5.5.6 2nd stage bootloader
+   28577 | I (17367) boot: compile time Nov 26 2026 13:39:39
+   28577 | I (17368) boot: chip revision: v3.0
+   28577 | I (17369) boot.esp32: SPI Speed      : 40MHz
+   28577 | I (17372) boot.esp32: SPI Mode       : DIO
+   28577 | I (17375) boot.esp32: SPI Flash Size : 2MB
+   28577 | I (17380) boot: Partition Table:
+   28577 | I (17382) boot: ## Label            Usage          Type ST Offset   Length
+   28577 | I (17389) boot:  0 nvs              WiFi data        01 02 00009000 00006000
+   28577 | I (17396) boot:  1 phy_init         RF data          01 01 0000f000 00001000
+   28577 | I (17402) boot:  2 factory          factory app      00 00 00010000 00100000
+   28577 | I (17410) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=0a218h ( 41496) map
+   28577 | I (17469) esp_image: segment 1: paddr=0001a240 vaddr=3ffb0000 size=02834h ( 10292) load
+   28781 | I (17486) esp_image: segment 2: paddr=0001ca7c vaddr=40080000 size=0359ch ( 13724) load
+   28781 | I (17507) esp_image: segment 3: paddr=00020020 vaddr=400d0020 size=1226ch ( 74348) map
+   28781 | I (17601) esp_image: segment 4: paddr=00032294 vaddr=4008359c size=0a038h ( 41016) load
+   28985 | I (17663) esp_image: segment 5: paddr=0003c2d4 vaddr=50000000 size=00020h (    32) load
+   28985 | I (17687) boot: Loaded app from partition at offset 0x10000
+   28985 | I (17695) cpu_start: Multicore app
+   28985 | I (8849) cpu_start: GPIO 3 and 1 are used as console UART I/O pins
+   28985 | I (8850) cpu_start: Pro cpu start user code
+   28985 | I (8850) cpu_start: cpu freq: 160000000 Hz
+   28985 | I (8851) app_init: Application information:
+   28985 | I (8855) app_init: Project name:     proyecto_final_rtos
+   29187 | I (8860) app_init: App version:      3ab8873-dirty
+   29187 | I (8865) app_init: Compile time:     Nov 26 2026 13:39:27
+   29187 | I (8870) app_init: ELF file SHA256:  4402ba912...
+   29187 | I (8874) app_init: ESP-IDF:          v5.5.6
+   29187 | I (8878) efuse_init: Min chip rev:     v0.0
+   29187 | I (8882) efuse_init: Max chip rev:     v3.99 
+   29187 | I (8886) efuse_init: Chip rev:         v3.0
+   29187 | I (8891) heap_init: Initializing. RAM available for dynamic allocation:
+   29187 | I (8897) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM
+   29187 | I (8902) heap_init: At 3FFB3140 len 0002CEC0 (179 KiB): DRAM
+   29187 | I (8907) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM
+   29187 | I (8913) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM
+   29187 | I (8919) heap_init: At 4008D5D4 len 00012A2C (74 KiB): IRAM
+   29187 | I (8925) spi_flash: detected chip: winbond
+   30000 | I (8927) spi_flash: flash io: dio
+   30000 | E (8930) ADC: CONFLICT! driver_ng is not allowed to be used with the legacy driver
+   30000 | 
+   30000 | abort() was called at PC 0x400da298 on core 0
+   30000 | 
+   30000 | 
+   30000 | Backtrace: 0x40085409:0x3ffe3b50 0x400853d1:0x3ffe3b70 0x4008b865:0x3ffe3b90 0x400da298:0x3ffe3c00 0x400d1aab:0x3ffe3c20 0x400d1b92:0x3ffe3c40 0x40081299:0x3ffe3c60 0x40079812:0x3ffe3c90 |<-CORRUPTED
+   30000 | 
+   30000 | 
+   30000 | 
+   30000 | 
+   30000 | ELF file SHA256: 4402ba912
+   30000 | 
+   30000 | Rebooting...
+   30000 | ets Jul 29 2019 12:21:46
+   30000 | 
+   30000 | rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+   30000 | configsip: 0, SPIWP:0xee
+   30000 | clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+   30000 | mode:DIO, clock div:2
+   30000 | load:0x3fff0030,len:6180
+   30000 | load:0x40078000,len:15852
+   30000 | load:0x40080400,len:3876
+   30000 | entry 0x4008063c

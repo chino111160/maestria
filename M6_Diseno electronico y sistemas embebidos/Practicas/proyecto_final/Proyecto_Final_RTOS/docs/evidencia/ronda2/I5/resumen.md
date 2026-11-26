@@ -1,0 +1,6 @@
+# I5 — Stack de T_panel reducido a 1024 bytes: capa 5 + medición
+
+- 2026-11-26, 14:42. Como prueba de que corría el firmware correcto, se usó una copia de diagnóstico de I5 (`inyecciones/diagnostico/I5_diag_stack.c`: I5 + una línea que imprime `uxTaskGetStackHighWaterMark`), con la huella ELF `835f704e4` comprobada en el arranque (`diagnostico/arranque-huella-835f704e4.png`).
+- Log: `diagnostico/serial-20261126-144240.log` (20 s, sin estímulos): 20 paneles normales, sin reinicios ni `Stack canary`. **Stack libre mínimo de T_panel: 52 bytes** de 1024 (usa ≈ 970 bytes, la mayor parte en `printf` con `%.1f`).
+- Resultado: **la simulación NO lo detecta** como fallo: el panel cabe, por 52 bytes (5 %). Es un defecto latente: cualquier cambio pequeño (otra línea con un `float`, otra versión de la biblioteca) lo desbordaría. Solo lo revela la **medición** del stack, que no estaba entre las capas previstas.
+- Validez: una primera captura de I5 (14:36) y otra del diagnóstico (14:38) se descartaron a `reciclaje/` porque el simulador **no había recargado** el firmware: la segunda no mostraba ninguna línea `[diag]`. Desde entonces se comprueba la huella `ELF file SHA256` del arranque antes de cada captura.

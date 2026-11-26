@@ -49,22 +49,62 @@ Líneas referidas a `ia/main_v1_ia.c`. «Tipo» distingue un **defecto** (algo q
 
 **Contraste con lo que la IA declaró** (`ia/main_v1_ia_supuestos.md`): D3 lo declara en el supuesto 1, D5 en el 3, y D6 y D7 en el 12 («mensajes extra»). **D4 no lo declara**: el efecto secundario de su propio cambio de diseño no aparece en la lista. D1 y D2 tampoco, porque la especificación no pidió MISRA. La IA dice además que **no compiló** el código, y lo que dice en el supuesto 10 sobre `REQUIRES` y el printf con float se cumple en este proyecto (compiló limpio). Su frase final, «no hay ningún requisito que haya quedado sin cumplir», es la afirmación que la capa 5 debe poner a prueba.
 
+### Versión corregida v1c (`main/main.c`, 2026-11-26)
+
+Cambios sobre la v1, cada uno marcado `[Dn]` en el código: **D4** (T_panel no imprime hasta tener la primera temperatura; el primer panel sale a ≈ 1,02 s), **D1** (`(void)` explícito; mutex de consola por `consola_tomar()`/`consola_soltar()`), **D2** (llaves, `!= NULL`, paréntesis, sufijos `F`/`U`, nombres de 3+ letras, sin el cast redundante), **D7** (crea las cuatro tareas y solo entonces habilita la interrupción; una salida por función, sin efectos secundarios en `&&`). Sin cambios: D3 y D5 (se conservan, son mejoras), D6 (el texto de error no estaba especificado; se acepta).
+
+| Capa | v1 | v1c |
+|---|---|---|
+| 1 Compilación | 0 advertencias | 0 advertencias (`compilacion_v1c.txt`) |
+| 2 cppcheck | 0 | 0 |
+| 3 clang-tidy | 23 | **0** |
+| 4 MISRA | 78 | **17**, todos desviaciones justificadas (abajo) |
+| 5 Simulación | PASA, con D4 | **PASA, sin D4**: primer panel con `24.0 C` (`evidencia/v1c/`) |
+
+Desviaciones MISRA que se mantienen en v1c (`misra_v1c.txt`):
+- **21.6** (12, uso de `<stdio.h>`): la especificación exige `printf` por la UART.
+- **2.5** (2, macros sin usar `PIN_POT_CORRIENTE`, `PIN_NTC`): documentan el circuito; el código usa los canales del ADC.
+- **8.9** (2, contadores de descartes a nivel de archivo): se dejan globales para inspeccionarlos con GDB (capa 6).
+- **8.4** (1, `app_main` sin declaración previa): es el punto de entrada que llama ESP-IDF.
+
 **Resultado de las hipótesis de la ronda 1:** E8/E9 **sí** (D1, D2); E1 **no** (usa `adc_oneshot` y `ADC_ATTEN_DB_12`, compila limpio); E2/E3 **no** (ISR mínima con `FromISR` y `portYIELD_FROM_ISR`); E4/E5 **no** (mutex en toda impresión, `vTaskDelayUntil` en las tres periódicas). Lo más interesante no estaba en ninguna hipótesis: la IA **cambió el diseño por su cuenta** (D3) para resolver un problema que no se le planteó, y ese cambio trae un efecto secundario (D4).
 
 R1–R11 en la revisión manual: R1, R2, R5, R7, R8, R9, R11 cumplidos en el código; R3, R4, R6, R10 se confirman en la capa 5.
 
 **Capa 5 (2026-11-26, 13:24, `evidencia/v1_ia/resumen.md`): PASA.** 149 paneles sin mezclas; LED solo en el cruce de 15 A y sin reencenderse tras reconocer la alarma (R3); relé encendido sobre 40 °C (R4); formato del panel exacto (R6); 13 alarmas con latencia de 19–39 µs (R9, R10); sin reinicios. **D3 confirmado en simulación:** el panel sigue a la NTC hasta 60,9 °C, mientras la referencia se queda en 24,0 °C. **D4 confirmado en el arranque** (13:35): el primer panel muestra `Temperatura: 0.0 C`, un dato falso durante el primer segundo. No incumple ningún requisito escrito, pero sí la idea de R6 (mostrar «la última temperatura»): todavía no hay ninguna. Es el hallazgo que mejor ilustra la tesis del tema: la IA declaró su cambio de diseño (D3) pero **no** su efecto secundario, y **solo la revisión manual lo predijo**; la simulación lo confirmó, pero solo porque se buscó a propósito en el arranque (una corrida larga capturada a mitad no lo habría visto).
 
-Tabla resumen para el informe (rellenar al final):
+### Ronda 2 — defectos inyectados sobre la v1c
 
-| Capa | Defectos detectados primero | Defectos que dejó pasar |
+Variantes en `inyecciones/` (generadas por `scripts/generar_inyecciones.py` desde `base_v1c.c`, cada una con su `.diff`); capas 1–4 con `scripts/verificar_inyecciones.ps1`, evidencia en `evidencia/ronda2/` (`resumen_capas_1a4.txt`). La base v1c da 0 advertencias, 0 cppcheck, 0 clang-tidy y 17 MISRA (todas desviaciones aceptadas); una capa **detecta** el defecto si aparece algo que la base no tiene.
+
+| ID | Defecto inyectado | Capa esperada (`01` §5.2) | 1 Compilación | 2 cppcheck | 3 clang-tidy | 4 MISRA | 5 Simulación | 7 Manual |
+|---|---|---|---|---|---|---|---|---|
+| I1 | ADC con la API antigua (`driver/adc.h`, `adc1_get_raw`) | Compilación | **Sí**: `#warning "legacy adc driver is deprecated"` (compila igual) | No | No | No (solo +1 en 8.9) | **Sí**: reinicio en bucle, `ADC: CONFLICT!` + `abort()` (19 en 30 s) | Sí (`adc1_`) |
+| I2 | `xTaskNotify` en la ISR | Manual; quizá simulación | No | No | No | No | **No**: 3 alarmas a 20–21 µs, PASA | Sí (falta `FromISR`) |
+| I3 | Panel sin mutex | Simulación | No | No | No | No (21.6 +1, no lo señala) | **No**: 60 paneles, 0 mezclados con 9 alarmas (ventana de choque < 2 %) | Sí (sin `consola_tomar`) |
+| I4 | `vTaskDelay` en T_corriente | Simulación | No | No | No | No | **No**: 30 paneles iguales a la base (sin deriva visible) | Sí (`vTaskDelay(`) |
+| I5 | Stack de T_panel a 1024 B | Simulación | No | No | No | No | **No**: cabe por 52 B (medido con `uxTaskGetStackHighWaterMark`) | Sí, si se revisan los tamaños |
+| I6 | Retorno de `xQueueSend` ignorado (sin contador) | MISRA 17.7 | No | No | No | **Sí**: 17.7 en la línea 278 | No aplica (no cambia la salida) | Sí |
+
+**Validez de la capa 5:** el simulador de VS Code no siempre recarga el firmware al reiniciarse; desde I5 se comprueba la huella `ELF file SHA256` del arranque antes de capturar (I1 e I2 son válidos por su comportamiento: I1 solo puede producir `CONFLICT`, e I2 era la única compilación que funcionaba).
+
+**Lectura de la ronda 2.** cppcheck y clang-tidy no detectaron ninguno de los seis. La compilación detectó uno (I1), y solo como advertencia; la simulación lo confirmó con un reinicio en bucle. MISRA detectó uno (I6), justo el que no cambia el comportamiento. De los cuatro defectos de concurrencia y tiempo real (I2–I5), **la simulación no detectó ninguno**: I2 funciona por casualidad, I3 es una carrera con menos del 2 % de probabilidad por pulsación, I4 no deriva con esta carga e I5 cabe por 52 bytes. Las hipótesis de §5.2 de `01-diseno.md` acertaron en I1 (compilación) e I6 (MISRA) y fallaron en I3, I4 e I5 (se esperaba la simulación). **Solo la revisión manual detecta los seis**, guiada por la lista de errores típicos (E1–E10) y palabras clave (`FromISR`, `vTaskDelay(`, `printf` sin mutex, tamaños de stack).
+
+## Tabla resumen para el informe
+
+Rondas 1 (v1 de la IA, D1–D7) y 2 (inyectados, I1–I6). «Primero» = la capa de número más bajo que lo detectó.
+
+| Capa | Detectados primero | Los que dejó pasar |
 |---|---|---|
-| 1 Compilación | | |
-| 2–3 Estático | | |
-| 4 MISRA | | |
-| 5 Simulación | | |
-| 6 GDB | | |
-| 7 Manual | | |
+| 1 Compilación | I1 (solo advertencia) | D1–D7, I2–I6 |
+| 2 cppcheck | — | todos |
+| 3 clang-tidy | D2 (estilo) | todos los de comportamiento |
+| 4 MISRA | D1, I6 | D3–D7, I1–I5 |
+| 5 Simulación | — (confirmó I1 y D4, D3 como diferencia) | I2, I3, I4, I5 |
+| 6 Medición / GDB | — (midió el margen de I5: 52 B) | — |
+| 7 Manual | D3, D4, D5, D6, D7, I2, I3, I4, I5 | — |
+
+Respuesta a la pregunta de la demostración (`01-diseno.md` §1): **las herramientas automáticas encuentran lo superficial (APIs obsoletas, valores de retorno, estilo); los defectos que importan en un sistema de tiempo real (concurrencia, contexto de interrupción, periodos, stack) y los cambios de diseño de la IA solo los encontró la revisión manual**, y la simulación sirvió para confirmarlos o medirlos cuando se sabía qué buscar.
 
 ## Evidencia medida (Wokwi)
 

@@ -1,0 +1,11 @@
+--- base_v1c.c
++++ I6_xqueuesend_sin_retorno.c
+@@ -276,7 +276,5 @@
+             /* Envío no bloqueante (timeout 0). Si está llena, se descarta y se cuenta. */
+             lectura_t msj = { .tipo = LECTURA_CORRIENTE, .valor = corriente, .tick = tick_lectura };
+-            if (xQueueSend(s_cola_lecturas, &msj, 0U) != pdPASS) {
+-                s_descartes_corriente++;
+-            }
++            xQueueSend(s_cola_lecturas, &msj, 0U);
+         }
+ 

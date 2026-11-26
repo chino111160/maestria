@@ -1,0 +1,18 @@
+--- base_v1c.c
++++ I1_adc_legado.c
+@@ -35,5 +35,6 @@
+ 
+ #include "driver/gpio.h"
+-#include "esp_adc/adc_oneshot.h"   /* Driver ADC "oneshot" vigente (el legado driver/adc.h está obsoleto) */
++#include "esp_adc/adc_oneshot.h"
++#include "driver/adc.h"   /* Driver ADC "oneshot" vigente (el legado driver/adc.h está obsoleto) */
+ #include "esp_timer.h"             /* esp_timer_get_time(): reloj de 64 bits en microsegundos */
+ #include "esp_err.h"
+@@ -155,5 +156,6 @@
+     esp_err_t err;
+     (void)xSemaphoreTake(s_mutex_adc, portMAX_DELAY);   /* [D1] igual que consola_tomar() */
+-    err = adc_oneshot_read(s_adc1, canal, crudo);
++    *crudo = adc1_get_raw((adc1_channel_t)canal);
++    err = ESP_OK;
+     (void)xSemaphoreGive(s_mutex_adc);
+     return err;

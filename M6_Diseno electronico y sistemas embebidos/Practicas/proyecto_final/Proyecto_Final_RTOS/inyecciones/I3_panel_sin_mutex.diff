@@ -1,0 +1,15 @@
+--- base_v1c.c
++++ I3_panel_sin_mutex.c
+@@ -373,5 +373,4 @@
+             /* Todo el panel dentro de una sola sección crítica del mutex de
+              * consola: ninguna otra tarea puede intercalar texto (R7). */
+-            consola_tomar();
+             (void)printf("--- PANEL DEL TABLERO ---\n");
+             (void)printf("Corriente: %.1f A\n", (double)ultima_corriente);
+@@ -384,5 +383,5 @@
+                              (double)ultima_corriente, (double)LIMITE_CORRIENTE_A);
+             }
+-            consola_soltar();
++            (void)fflush(stdout);
+         }
+ 

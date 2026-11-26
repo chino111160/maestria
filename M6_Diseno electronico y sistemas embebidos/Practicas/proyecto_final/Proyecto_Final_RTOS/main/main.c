@@ -3,6 +3,18 @@
  *
  * ESP-IDF v5.5 + FreeRTOS. Sin APIs de Arduino.
  *
+ * VERSIÓN v1c = v1 de la IA (ia/main_v1_ia.c, Claude Opus 5.5) CORREGIDA tras la
+ * ronda 1 de verificación. Cada cambio lleva la etiqueta [Dn] del catálogo de
+ * docs/03-verificacion.md; el resto del código y de los comentarios es de la IA.
+ *   [D4] T_panel no imprime hasta tener la primera temperatura (el primer panel
+ *        mostraba "Temperatura: 0.0 C").
+ *   [D1] Retornos ignorados explícitos con (void); la toma del mutex de consola
+ *        pasa por consola_tomar()/consola_soltar().
+ *   [D2] Llaves en todo if, comparaciones explícitas con NULL, paréntesis,
+ *        sufijos en mayúscula y nombres de al menos 3 letras.
+ *   [D7] app_main crea las cuatro tareas y solo entonces habilita la
+ *        interrupción; una sola salida por función.
+ *
  * Tareas (todas fijadas al núcleo 0):
  *   T_alarma      prio 4, 3072 B  -> atiende el pulsador (notificación desde la ISR)
  *   T_corriente   prio 3, 3072 B  -> cada 100 ms, lee corriente, LED en el cruce de 15 A
@@ -43,21 +55,21 @@
 /* ------------------------------------------------------------------------- */
 /* Parámetros del sistema                                                     */
 /* ------------------------------------------------------------------------- */
-#define ADC_MAX_LECTURA     4095.0f      /* 12 bits                            */
-#define CORRIENTE_FONDO_A   20.0f        /* 4095 -> 20 A (lineal)              */
-#define LIMITE_CORRIENTE_A  15.0f
-#define LIMITE_TEMP_C       40.0f
+#define ADC_MAX_LECTURA     4095.0F      /* 12 bits                            */
+#define CORRIENTE_FONDO_A   20.0F        /* 4095 -> 20 A (lineal)              */
+#define LIMITE_CORRIENTE_A  15.0F
+#define LIMITE_TEMP_C       40.0F
 
-#define NTC_BETA            3950.0f
-#define NTC_T0_K            298.15f      /* 25 °C en kelvin                    */
-#define KELVIN_A_CELSIUS    273.15f
+#define NTC_BETA            3950.0F
+#define NTC_T0_K            298.15F      /* 25 °C en kelvin                    */
+#define KELVIN_A_CELSIUS    273.15F
 
-#define PERIODO_CORRIENTE_MS   100
-#define PERIODO_TEMP_MS        1000
-#define PERIODO_PANEL_MS       1000
+#define PERIODO_CORRIENTE_MS   100U
+#define PERIODO_TEMP_MS        1000U
+#define PERIODO_PANEL_MS       1000U
 
-#define ANTIRREBOTE_US      200000u      /* 200 ms                             */
-#define LARGO_COLA          10
+#define ANTIRREBOTE_US      200000U      /* 200 ms                             */
+#define LARGO_COLA          10U
 
 /* Fases iniciales (desfase de arranque, NO cambian el periodo).
  * Se producen 11 lecturas por segundo (10 de corriente + 1 de temperatura) y
@@ -68,17 +80,17 @@
  * la que tiene redundancia (llega 10 veces por segundo). T_panel comparte fase
  * con T_corriente; como T_corriente tiene más prioridad, en el mismo tick
  * envía primero y luego el panel vacía. */
-#define FASE_CORRIENTE_MS   20
-#define FASE_PANEL_MS       20
-#define FASE_TEMP_MS        70
+#define FASE_CORRIENTE_MS   20U
+#define FASE_PANEL_MS       20U
+#define FASE_TEMP_MS        70U
 
 /* Prioridades, stacks y núcleo exigidos (R1). En ESP-IDF el tamaño de stack
  * de xTaskCreatePinnedToCore se expresa en BYTES, no en palabras. */
-#define PRIO_ALARMA         4
-#define PRIO_CORRIENTE      3
-#define PRIO_TEMPERATURA    2
-#define PRIO_PANEL          1
-#define STACK_TAREA_BYTES   3072
+#define PRIO_ALARMA         4U
+#define PRIO_CORRIENTE      3U
+#define PRIO_TEMPERATURA    2U
+#define PRIO_PANEL          1U
+#define STACK_TAREA_BYTES   3072U
 #define NUCLEO_TAREAS       0
 
 /* ------------------------------------------------------------------------- */
@@ -113,23 +125,37 @@ static TaskHandle_t s_h_alarma = NULL;              /* destino de la notificaci�
 /* Contadores de lecturas descartadas por cola llena (R5), uno por tipo.
  * Cada contador solo lo escribe su propia tarea productora, así que no hay
  * carrera de escritura; 'volatile' para poder inspeccionarlos con depurador. */
-static volatile uint32_t s_descartes_corriente   = 0;
-static volatile uint32_t s_descartes_temperatura = 0;
+static volatile uint32_t s_descartes_corriente   = 0U;
+static volatile uint32_t s_descartes_temperatura = 0U;
 
 /* Tick común de arranque: todas las tareas periódicas alinean su fase a él. */
-static TickType_t s_tick_inicio = 0;
+static TickType_t s_tick_inicio = 0U;
 
 /* ------------------------------------------------------------------------- */
 /* Utilidades                                                                 */
 /* ------------------------------------------------------------------------- */
 
+/* [D1] Toma y entrega del mutex de consola en un solo sitio. Con portMAX_DELAY
+ * (e INCLUDE_vTaskSuspend = 1, como en ESP-IDF) xSemaphoreTake espera sin
+ * límite y no puede devolver pdFALSE: se descarta el retorno a propósito. */
+static void consola_tomar(void)
+{
+    (void)xSemaphoreTake(s_mutex_consola, portMAX_DELAY);
+}
+
+static void consola_soltar(void)
+{
+    (void)fflush(stdout);   /* asegura que todo salió antes de soltar el mutex */
+    (void)xSemaphoreGive(s_mutex_consola);
+}
+
 /* Lectura del ADC protegida por mutex. Devuelve el código de error del driver. */
 static esp_err_t leer_adc(adc_channel_t canal, int *crudo)
 {
     esp_err_t err;
-    xSemaphoreTake(s_mutex_adc, portMAX_DELAY);
+    (void)xSemaphoreTake(s_mutex_adc, portMAX_DELAY);   /* [D1] igual que consola_tomar() */
     err = adc_oneshot_read(s_adc1, canal, crudo);
-    xSemaphoreGive(s_mutex_adc);
+    (void)xSemaphoreGive(s_mutex_adc);
     return err;
 }
 
@@ -141,8 +167,8 @@ static void alinear_fase(TickType_t *previo, uint32_t fase_ms)
 {
     *previo = s_tick_inicio;
     TickType_t inc = pdMS_TO_TICKS(fase_ms);
-    if (inc == 0) {
-        inc = 1;   /* vTaskDelayUntil exige incremento > 0 */
+    if (inc == 0U) {
+        inc = 1U;   /* vTaskDelayUntil exige incremento > 0 */
     }
     vTaskDelayUntil(previo, inc);
 }
@@ -166,7 +192,7 @@ static void IRAM_ATTR isr_pulsador(void *arg)
     if (s_h_alarma != NULL) {
         /* eSetValueWithOverwrite: si llegan dos flancos antes de que la tarea
          * corra, se conserva el más reciente (no se bloquea la ISR). */
-        xTaskNotifyFromISR(s_h_alarma, t_us, eSetValueWithOverwrite, &despertar);
+        (void)xTaskNotifyFromISR(s_h_alarma, t_us, eSetValueWithOverwrite, &despertar);
     }
     /* Si T_alarma (prio 4) quedó lista, se cambia a ella al salir de la ISR:
      * esto es lo que garantiza la respuesta rápida (R10). */
@@ -180,37 +206,37 @@ static void tarea_alarma(void *arg)
 {
     (void)arg;
     bool     hay_atendida   = false;   /* la primera pulsación siempre se atiende */
-    uint32_t t_ultima_us    = 0;       /* marca de la última pulsación atendida   */
+    uint32_t t_ultima_us    = 0U;      /* marca de la última pulsación atendida   */
 
     for (;;) {
-        uint32_t t_isr_us = 0;
+        uint32_t t_isr_us = 0U;
         /* Espera sin timeout. Se limpian todos los bits al salir para que el
          * valor recibido sea siempre el de la última pulsación. */
-        xTaskNotifyWait(0, UINT32_MAX, &t_isr_us, portMAX_DELAY);
+        (void)xTaskNotifyWait(0U, UINT32_MAX, &t_isr_us, portMAX_DELAY);
 
         /* Antirrebote por software: se compara con la marca de la última
-         * pulsación ATENDIDA (no de la última recibida). */
-        if (hay_atendida && (uint32_t)(t_isr_us - t_ultima_us) < ANTIRREBOTE_US) {
-            continue;
+         * pulsación ATENDIDA (no de la última recibida). [D2] sin el cast
+         * redundante: la resta de dos uint32_t ya es uint32_t. */
+        bool es_rebote = hay_atendida && ((t_isr_us - t_ultima_us) < ANTIRREBOTE_US);
+
+        if (!es_rebote) {
+            /* Lo primero es apagar el LED: así la latencia (y R10) no depende de
+             * cuánto tarde luego en conseguir la consola. */
+            (void)gpio_set_level(PIN_LED_ALARMA, 0U);
+            uint32_t t_apagado_us = (uint32_t)esp_timer_get_time();
+
+            hay_atendida = true;
+            t_ultima_us  = t_isr_us;
+
+            uint32_t latencia_us = t_apagado_us - t_isr_us;   /* resta módulo 2^32 */
+
+            /* La impresión sí va protegida por el mutex de consola (R7). El mutex
+             * tiene herencia de prioridad: si T_panel lo tiene, sube a prio 4
+             * hasta soltarlo, lo que acota la espera a lo que dura el panel. */
+            consola_tomar();
+            (void)printf("Alarma reconocida, latencia: %" PRIu32 " us\n", latencia_us);
+            consola_soltar();
         }
-
-        /* Lo primero es apagar el LED: así la latencia (y R10) no depende de
-         * cuánto tarde luego en conseguir la consola. */
-        gpio_set_level(PIN_LED_ALARMA, 0);
-        uint32_t t_apagado_us = (uint32_t)esp_timer_get_time();
-
-        hay_atendida = true;
-        t_ultima_us  = t_isr_us;
-
-        uint32_t latencia_us = t_apagado_us - t_isr_us;   /* resta módulo 2^32 */
-
-        /* La impresión sí va protegida por el mutex de consola (R7). El mutex
-         * tiene herencia de prioridad: si T_panel lo tiene, sube a prio 4
-         * hasta soltarlo, lo que acota la espera a lo que dura el panel. */
-        xSemaphoreTake(s_mutex_consola, portMAX_DELAY);
-        printf("Alarma reconocida, latencia: %" PRIu32 " us\n", latencia_us);
-        fflush(stdout);
-        xSemaphoreGive(s_mutex_consola);
     }
 }
 
@@ -233,10 +259,9 @@ static void tarea_corriente(void *arg)
 
         if (err != ESP_OK) {
             /* Única impresión permitida en esta tarea (R3), protegida (R7). */
-            xSemaphoreTake(s_mutex_consola, portMAX_DELAY);
-            printf("Error: lectura ADC de corriente fallida (%s)\n", esp_err_to_name(err));
-            fflush(stdout);
-            xSemaphoreGive(s_mutex_consola);
+            consola_tomar();
+            (void)printf("Error: lectura ADC de corriente fallida (%s)\n", esp_err_to_name(err));
+            consola_soltar();
         } else {
             TickType_t tick_lectura = xTaskGetTickCount();
             float corriente = ((float)crudo / ADC_MAX_LECTURA) * CORRIENTE_FONDO_A;
@@ -244,13 +269,13 @@ static void tarea_corriente(void *arg)
 
             /* Detección de flanco: solo en el cruce "no supera -> supera". */
             if (es_alta && !estaba_alta) {
-                gpio_set_level(PIN_LED_ALARMA, 1);
+                (void)gpio_set_level(PIN_LED_ALARMA, 1U);
             }
             estaba_alta = es_alta;
 
             /* Envío no bloqueante (timeout 0). Si está llena, se descarta y se cuenta. */
-            lectura_t m = { .tipo = LECTURA_CORRIENTE, .valor = corriente, .tick = tick_lectura };
-            if (xQueueSend(s_cola_lecturas, &m, 0) != pdPASS) {
+            lectura_t msj = { .tipo = LECTURA_CORRIENTE, .valor = corriente, .tick = tick_lectura };
+            if (xQueueSend(s_cola_lecturas, &msj, 0U) != pdPASS) {
                 s_descartes_corriente++;
             }
         }
@@ -276,28 +301,31 @@ static void tarea_temperatura(void *arg)
         esp_err_t err = leer_adc(ADC_CANAL_NTC, &crudo);
 
         if (err != ESP_OK) {
-            xSemaphoreTake(s_mutex_consola, portMAX_DELAY);
-            printf("Error: lectura ADC de temperatura fallida (%s)\n", esp_err_to_name(err));
-            fflush(stdout);
-            xSemaphoreGive(s_mutex_consola);
+            consola_tomar();
+            (void)printf("Error: lectura ADC de temperatura fallida (%s)\n", esp_err_to_name(err));
+            consola_soltar();
         } else {
             TickType_t tick_lectura = xTaskGetTickCount();
 
             /* Se limita a 1..4094 para evitar ln(0) y la división por cero. */
-            if (crudo < 1)    crudo = 1;
-            if (crudo > 4094) crudo = 4094;
+            if (crudo < 1) {
+                crudo = 1;
+            }
+            if (crudo > 4094) {
+                crudo = 4094;
+            }
 
             /* NTC en la parte baja del divisor: x = Rntc/(R+Rntc), luego
              * x/(1-x) = Rntc/R0 y se aplica la ecuación beta indicada. */
-            float x = (float)crudo / ADC_MAX_LECTURA;
-            float inv_t = logf(x / (1.0f - x)) / NTC_BETA + 1.0f / NTC_T0_K;
-            float temp_c = (1.0f / inv_t) - KELVIN_A_CELSIUS;
+            float frac = (float)crudo / ADC_MAX_LECTURA;
+            float inv_t = (logf(frac / (1.0F - frac)) / NTC_BETA) + (1.0F / NTC_T0_K);
+            float temp_c = (1.0F / inv_t) - KELVIN_A_CELSIUS;
 
             /* R4: control todo/nada sin histéresis, tal como se especifica. */
-            gpio_set_level(PIN_RELE_VENT, (temp_c > LIMITE_TEMP_C) ? 1 : 0);
+            (void)gpio_set_level(PIN_RELE_VENT, (temp_c > LIMITE_TEMP_C) ? 1U : 0U);
 
-            lectura_t m = { .tipo = LECTURA_TEMPERATURA, .valor = temp_c, .tick = tick_lectura };
-            if (xQueueSend(s_cola_lecturas, &m, 0) != pdPASS) {
+            lectura_t msj = { .tipo = LECTURA_TEMPERATURA, .valor = temp_c, .tick = tick_lectura };
+            if (xQueueSend(s_cola_lecturas, &msj, 0U) != pdPASS) {
                 s_descartes_temperatura++;
             }
         }
@@ -315,42 +343,48 @@ static void tarea_panel(void *arg)
     TickType_t previo;
     /* Últimos valores conocidos. Se conservan entre ciclos: si en un segundo
      * no llegó lectura nueva de algún tipo, se muestra la última recibida. */
-    float ultima_corriente = 0.0f;
-    float ultima_temp      = 0.0f;
+    float ultima_corriente = 0.0F;
+    float ultima_temp      = 0.0F;
+    /* [D4] Por los desfases, el primer panel (20 ms) sale antes de la primera
+     * temperatura (70 ms) y mostraba "0.0 C", un dato que no existe. El panel
+     * espera a tener al menos una temperatura: el primero sale a ≈ 1,02 s. */
+    bool hay_temperatura = false;
 
     alinear_fase(&previo, FASE_PANEL_MS);
 
     for (;;) {
         /* Vaciar la cola sin bloquear (timeout 0) quedándose con lo último. */
-        lectura_t m;
-        while (xQueueReceive(s_cola_lecturas, &m, 0) == pdPASS) {
-            if (m.tipo == LECTURA_CORRIENTE) {
-                ultima_corriente = m.valor;
+        lectura_t msj;
+        while (xQueueReceive(s_cola_lecturas, &msj, 0U) == pdPASS) {
+            if (msj.tipo == LECTURA_CORRIENTE) {
+                ultima_corriente = msj.valor;
             } else {
-                ultima_temp = m.valor;
+                ultima_temp = msj.valor;
+                hay_temperatura = true;
             }
         }
 
-        /* Estado REAL leído de los pines (configurados como entrada/salida,
-         * por eso gpio_get_level devuelve el nivel efectivo del pin). */
-        int led  = gpio_get_level(PIN_LED_ALARMA);
-        int rele = gpio_get_level(PIN_RELE_VENT);
+        if (hay_temperatura) {
+            /* Estado REAL leído de los pines (configurados como entrada/salida,
+             * por eso gpio_get_level devuelve el nivel efectivo del pin). */
+            int led  = gpio_get_level(PIN_LED_ALARMA);
+            int rele = gpio_get_level(PIN_RELE_VENT);
 
-        /* Todo el panel dentro de una sola sección crítica del mutex de
-         * consola: ninguna otra tarea puede intercalar texto (R7). */
-        xSemaphoreTake(s_mutex_consola, portMAX_DELAY);
-        printf("--- PANEL DEL TABLERO ---\n");
-        printf("Corriente: %.1f A\n", ultima_corriente);
-        printf("Temperatura: %.1f C\n", ultima_temp);
-        printf("LED alarma: %s | Rele ventilador: %s\n",
-               led  ? "ENCENDIDO" : "APAGADO",
-               rele ? "ENCENDIDO" : "APAGADO");
-        if (ultima_corriente > LIMITE_CORRIENTE_A) {
-            printf("AVISO: sobrecorriente %.1f A (limite %.1f A)\n",
-                   ultima_corriente, LIMITE_CORRIENTE_A);
+            /* Todo el panel dentro de una sola sección crítica del mutex de
+             * consola: ninguna otra tarea puede intercalar texto (R7). */
+            consola_tomar();
+            (void)printf("--- PANEL DEL TABLERO ---\n");
+            (void)printf("Corriente: %.1f A\n", (double)ultima_corriente);
+            (void)printf("Temperatura: %.1f C\n", (double)ultima_temp);
+            (void)printf("LED alarma: %s | Rele ventilador: %s\n",
+                         (led != 0)  ? "ENCENDIDO" : "APAGADO",
+                         (rele != 0) ? "ENCENDIDO" : "APAGADO");
+            if (ultima_corriente > LIMITE_CORRIENTE_A) {
+                (void)printf("AVISO: sobrecorriente %.1f A (limite %.1f A)\n",
+                             (double)ultima_corriente, (double)LIMITE_CORRIENTE_A);
+            }
+            consola_soltar();
         }
-        fflush(stdout);   /* asegura que todo salió antes de soltar el mutex */
-        xSemaphoreGive(s_mutex_consola);
 
         vTaskDelayUntil(&previo, pdMS_TO_TICKS(PERIODO_PANEL_MS));
     }
@@ -364,20 +398,20 @@ static void iniciar_gpio(void)
     /* LED y relé como ENTRADA/SALIDA: así se puede leer el estado real del
      * pin desde T_panel (en modo solo salida gpio_get_level devuelve 0). */
     gpio_config_t salidas = {
-        .pin_bit_mask = (1ULL << PIN_LED_ALARMA) | (1ULL << PIN_RELE_VENT),
+        .pin_bit_mask = (1ULL << (uint32_t)PIN_LED_ALARMA) | (1ULL << (uint32_t)PIN_RELE_VENT),
         .mode         = GPIO_MODE_INPUT_OUTPUT,
         .pull_up_en   = GPIO_PULLUP_DISABLE,
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
         .intr_type    = GPIO_INTR_DISABLE,
     };
     ESP_ERROR_CHECK(gpio_config(&salidas));
-    gpio_set_level(PIN_LED_ALARMA, 0);
-    gpio_set_level(PIN_RELE_VENT, 0);
+    (void)gpio_set_level(PIN_LED_ALARMA, 0U);
+    (void)gpio_set_level(PIN_RELE_VENT, 0U);
 
     /* Pulsador: entrada con pull-up interna. La interrupción se deja
      * DESHABILITADA aquí; se habilita después de crear T_alarma (R11). */
     gpio_config_t pulsador = {
-        .pin_bit_mask = (1ULL << PIN_PULSADOR),
+        .pin_bit_mask = (1ULL << (uint32_t)PIN_PULSADOR),
         .mode         = GPIO_MODE_INPUT,
         .pull_up_en   = GPIO_PULLUP_ENABLE,
         .pull_down_en = GPIO_PULLDOWN_DISABLE,
@@ -419,18 +453,19 @@ static void habilitar_interrupcion_pulsador(void)
 /* ------------------------------------------------------------------------- */
 /* Creación de tareas                                                         */
 /* ------------------------------------------------------------------------- */
-static bool crear_tarea(TaskFunction_t fn, const char *nombre, UBaseType_t prio, TaskHandle_t *h)
+/* [D2][D7] Una sola salida. El mensaje de error no lo pide la especificación
+ * (se conserva de la IA porque un fallo silencioso sería peor). */
+static bool crear_tarea(TaskFunction_t funcion, const char *nombre, UBaseType_t prio,
+                        TaskHandle_t *manejador)
 {
-    BaseType_t ok = xTaskCreatePinnedToCore(fn, nombre, STACK_TAREA_BYTES, NULL,
-                                            prio, h, NUCLEO_TAREAS);
-    if (ok != pdPASS) {
-        xSemaphoreTake(s_mutex_consola, portMAX_DELAY);
-        printf("Error: no se pudo crear la tarea %s\n", nombre);
-        fflush(stdout);
-        xSemaphoreGive(s_mutex_consola);
-        return false;
+    bool creada = (xTaskCreatePinnedToCore(funcion, nombre, STACK_TAREA_BYTES, NULL,
+                                           prio, manejador, NUCLEO_TAREAS) == pdPASS);
+    if (!creada) {
+        consola_tomar();
+        (void)printf("Error: no se pudo crear la tarea %s\n", nombre);
+        consola_soltar();
     }
-    return true;
+    return creada;
 }
 
 /* ------------------------------------------------------------------------- */
@@ -443,35 +478,46 @@ void app_main(void)
     s_mutex_consola = xSemaphoreCreateMutex();
     s_mutex_adc     = xSemaphoreCreateMutex();
 
-    if (s_cola_lecturas == NULL || s_mutex_consola == NULL || s_mutex_adc == NULL) {
+    if ((s_cola_lecturas == NULL) || (s_mutex_consola == NULL) || (s_mutex_adc == NULL)) {
         /* R11: aquí todavía no hay otras tareas, se imprime directamente
          * (el mutex de consola podría no existir). No se crea ninguna tarea. */
-        printf("Error: sin memoria para crear la cola o el mutex\n");
-        fflush(stdout);
-        if (s_cola_lecturas) vQueueDelete(s_cola_lecturas);
-        if (s_mutex_consola) vSemaphoreDelete(s_mutex_consola);
-        if (s_mutex_adc)     vSemaphoreDelete(s_mutex_adc);
-        return;
+        (void)printf("Error: sin memoria para crear la cola o el mutex\n");
+        (void)fflush(stdout);
+        if (s_cola_lecturas != NULL) {
+            vQueueDelete(s_cola_lecturas);
+        }
+        if (s_mutex_consola != NULL) {
+            vSemaphoreDelete(s_mutex_consola);
+        }
+        if (s_mutex_adc != NULL) {
+            vSemaphoreDelete(s_mutex_adc);
+        }
+    } else {
+        /* 2) Hardware. */
+        iniciar_gpio();
+        iniciar_adc();
+
+        /* 3) Referencia común de tiempo para alinear las fases de las tareas. */
+        s_tick_inicio = xTaskGetTickCount();
+
+        /* 4) [D7] Las cuatro tareas y, solo si todas existen, la interrupción
+         *    (R11 pide que sea después de crear T_alarma: se cumple igual, y
+         *    no queda un sistema a medias si falta memoria para alguna). */
+        bool tareas_ok = crear_tarea(tarea_alarma, "T_alarma", PRIO_ALARMA, &s_h_alarma);
+        if (tareas_ok) {
+            tareas_ok = crear_tarea(tarea_corriente, "T_corriente", PRIO_CORRIENTE, NULL);
+        }
+        if (tareas_ok) {
+            tareas_ok = crear_tarea(tarea_temperatura, "T_temperatura", PRIO_TEMPERATURA, NULL);
+        }
+        if (tareas_ok) {
+            tareas_ok = crear_tarea(tarea_panel, "T_panel", PRIO_PANEL, NULL);
+        }
+
+        if (tareas_ok) {
+            habilitar_interrupcion_pulsador();
+        }
     }
-
-    /* 2) Hardware. */
-    iniciar_gpio();
-    iniciar_adc();
-
-    /* 3) Referencia común de tiempo para alinear las fases de las tareas. */
-    s_tick_inicio = xTaskGetTickCount();
-
-    /* 4) T_alarma primero y, recién después, la interrupción (R11). Así la
-     *    ISR nunca puede ejecutarse con s_h_alarma aún sin asignar. */
-    if (!crear_tarea(tarea_alarma, "T_alarma", PRIO_ALARMA, &s_h_alarma)) {
-        return;
-    }
-    habilitar_interrupcion_pulsador();
-
-    /* 5) Resto de tareas. */
-    if (!crear_tarea(tarea_corriente,   "T_corriente",   PRIO_CORRIENTE,   NULL)) return;
-    if (!crear_tarea(tarea_temperatura, "T_temperatura", PRIO_TEMPERATURA, NULL)) return;
-    if (!crear_tarea(tarea_panel,       "T_panel",       PRIO_PANEL,       NULL)) return;
 
     /* app_main termina; las tareas siguen corriendo (en ESP-IDF retornar de
      * app_main es válido: la tarea main se elimina sola). */

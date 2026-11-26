@@ -1,0 +1,6 @@
+# I4 — `vTaskDelay` en lugar de `vTaskDelayUntil` en T_corriente: capa 5
+
+- 2026-11-26, 14:48. Huella ELF comprobada en el arranque: `09bb0f8e6`. Log: `serial-20261126-144849.log` (30 s, sin estímulos; corriente alta y NTC a 24 °C desde la corrida anterior).
+- Resultado: **la simulación NO lo detecta.** 30 paneles idénticos a los de la base (`Corriente: 19.3 A`, `Temperatura: 24.0 C`, aviso de sobrecorriente), sin reinicios. `capturar_serie.py`: PASA.
+- Por qué (predicho antes de correrlo): T_corriente trabaja unos microsegundos y llama a `vTaskDelay(100)` dentro del mismo tick en que despertó, así que vuelve a despertar exactamente 100 ticks después, igual que con `vTaskDelayUntil`. La deriva solo aparece cuando algo la retrasa más allá de un tick (una tarea de más prioridad o una ISR larga) y se acumula de a 1 ms cada vez; en 30 s, con esta carga, no se ve en la salida. Además el panel no imprime marcas de tiempo, así que una deriva pequeña sería invisible aunque existiera.
+- Conclusión: lo detecta la **revisión manual** (buscar `vTaskDelay(` en tareas que deben ser periódicas). Para verlo en ejecución haría falta instrumentar (imprimir el `tick` que ya viaja en la cola) o usar GDB.
