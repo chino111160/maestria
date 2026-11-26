@@ -1,0 +1,296 @@
+% Diapositivas del proyecto final de RTOS, Tema 6 (máximo 12, exposición de 12 a 15 min).
+% Compilar con pdflatex dos veces. Las figuras se toman del informe.
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\decimalpoint
+\graphicspath{{../informe/img/}}
+
+\usetheme{default}
+\usecolortheme{whale}
+\definecolor{azulU}{RGB}{0,70,127}
+\definecolor{rojoS}{RGB}{180,30,30}
+\definecolor{verdeS}{RGB}{20,120,40}
+\setbeamercolor{structure}{fg=azulU}
+\setbeamercolor{frametitle}{fg=white,bg=azulU}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber/\inserttotalframenumber\hspace{2mm}\vspace{1mm}}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\Large\bfseries}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\si}{\textcolor{verdeS}{\textbf{Sí}}}
+\newcommand{\no}{\textcolor{rojoS}{No}}
+
+\title{Verificación del firmware generado por IA}
+\subtitle{¿Qué capa detecta cada defecto? Un nodo FreeRTOS en ESP32 (Tema 6)}
+\author{Efraín Adolfo Alvarado Plasencia}
+\institute{Diseño Electrónico y Sistemas Embebidos --- Tutor: Ing. Juan Diego Belesaca, MsC.\\Maestría en Ciencias de la Ingeniería Eléctrica, Cohorte IV --- Universidad de Cuenca}
+\date{30 de noviembre de 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{1. El problema y la pregunta}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{itemize}
+\item La IA ya escribe firmware. Pero \textbf{no compila, no ejecuta y no ve el hardware}: escribe el código más probable.
+\item En embebidos sus errores \textbf{compilan y parecen funcionar}:
+  \begin{itemize}
+  \item API de otra versión del SDK
+  \item funciones prohibidas en una interrupción
+  \item recursos compartidos sin mutex
+  \item periodos que se corren, stack escaso
+  \end{itemize}
+\end{itemize}
+\column{0.42\textwidth}
+\begin{block}{Pregunta}
+\large ¿Qué \textbf{capa de verificación} detecta cada defecto del firmware generado por IA?
+\end{block}
+\vspace{2mm}
+\small Respuesta medida en Wokwi, con evidencia en el repositorio.
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{2. El caso: nodo de monitoreo del tablero (Práctica 5)}
+\begin{columns}[T]
+\column{0.50\textwidth}
+\centering
+\begin{tikzpicture}[every node/.style={font=\scriptsize},
+  blk/.style={draw, rounded corners, minimum width=17mm, minimum height=7mm, align=center, fill=azulU!10},
+  >={Stealth}]
+\node[blk] (pot) {Potenciómetro\\corriente};
+\node[blk, below=2mm of pot] (ntc) {NTC\\temperatura};
+\node[blk, below=2mm of ntc] (btn) {Pulsador\\(interrupción)};
+\node[blk, minimum height=27mm, minimum width=18mm, right=5mm of ntc, fill=azulU!25] (esp) {ESP32\\FreeRTOS\\4 tareas\\cola\\mutex};
+\node[blk, right=5mm of esp, yshift=6mm] (led) {LED\\alarma};
+\node[blk, right=5mm of esp, yshift=-6mm] (rel) {Relé\\ventilador};
+\node[blk, below=2mm of rel] (con) {Consola\\(panel)};
+\draw[->] (pot) -- (esp); \draw[->] (ntc) -- (esp); \draw[->] (btn) -- (esp);
+\draw[->] (esp) -- (led); \draw[->] (esp) -- (rel); \draw[->] (esp.south east) -- (con);
+\end{tikzpicture}
+\column{0.48\textwidth}
+\footnotesize
+\begin{tabular}{lcc}
+\toprule
+Tarea & Prio. & Activación \\
+\midrule
+T\_alarma & 4 & aviso de la ISR \\
+T\_corriente & 3 & cada 100 ms \\
+T\_temperatura & 2 & cada 1000 ms \\
+T\_panel & 1 & cada 1000 ms \\
+\bottomrule
+\end{tabular}
+\vspace{2mm}
+\begin{itemize}\small
+\item \textbf{Referencia} (oráculo): el firmware de la Parte 2, ya verificado en clase.
+\item Diseño, hipótesis y criterios \textbf{guardados en git antes} de usar la IA.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{3. Método: una especificación, siete capas, dos rondas}
+\centering
+\begin{tikzpicture}[every node/.style={font=\footnotesize},
+  c/.style={draw, rounded corners, minimum width=17mm, minimum height=10mm, align=center, fill=azulU!12},
+  >={Stealth}]
+\node[c] (1) {1\\Compilación};
+\node[c, right=2mm of 1] (2) {2\\cppcheck};
+\node[c, right=2mm of 2] (3) {3\\clang-tidy};
+\node[c, right=2mm of 3] (4) {4\\MISRA C};
+\node[c, right=2mm of 4, fill=verdeS!15] (5) {5\\Simulación};
+\node[c, right=2mm of 5, fill=verdeS!15] (6) {6\\Medición};
+\node[c, right=2mm of 6, fill=rojoS!12] (7) {7\\Revisión\\manual};
+\node[above=1mm of 2.north east, font=\scriptsize] {automáticas (scripts)};
+\node[above=1mm of 5.north east, font=\scriptsize] {Wokwi};
+\end{tikzpicture}
+\vspace{3mm}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{block}{Especificación (R1--R11)}
+\small Dice el \textbf{comportamiento} y los textos de la consola, no la solución. No nombra la API del ADC ni MISRA. La recibió \textbf{Claude Opus 5.5} en un chat nuevo, sin herramientas; su código se guardó \textbf{sin tocar}.
+\end{block}
+\column{0.48\textwidth}
+\begin{block}{Dos rondas}
+\small \textbf{1.} El código de la IA tal cual.\\
+\textbf{2.} Sobre la versión corregida, \textbf{6 defectos típicos inyectados} uno a la vez.\\
+Se anota la \textbf{primera capa} que ve cada defecto.
+\end{block}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{4. Ronda 1: el código de la IA pasa todo lo automático}
+\begin{columns}[T]
+\column{0.53\textwidth}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccc}
+\toprule
+Capa & Referencia & IA (v1) & Corregida \\
+\midrule
+Advertencias & 0 & 0 & 0 \\
+cppcheck & 0 & 0 & 0 \\
+clang-tidy & 18 & 23 & 0 \\
+MISRA & 60 & 78 & 17$^{*}$ \\
+Simulación & PASA & PASA & PASA \\
+Paneles mezclados & 0/150 & 0/149 & 0/135 \\
+Latencia ($\mu$s) & 19--38 & 19--39 & 6--20 \\
+Temp. en el panel & 24,0 fija & \textbf{real} & real \\
+\bottomrule
+\end{tabular}\\[1mm]
+\scriptsize $^{*}$ Todas son desviaciones justificadas (p. ej. \code{printf}, que la especificación exige).
+\column{0.44\textwidth}
+\begin{itemize}\small
+\item Usó la API \textbf{vigente} del ADC: la hipótesis E1 (API vieja) \textbf{falló}.
+\item clang-tidy y MISRA: solo estilo y \textbf{retornos ignorados} (hipótesis E8: acertada).
+\item Ninguna herramienta encontró un defecto de comportamiento.
+\item Lo interesante lo encontró la \textbf{revisión manual} \(\rightarrow\)
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{5. Hallazgo: un cambio de diseño con un efecto oculto}
+\begin{columns}[T]
+\column{0.45\textwidth}
+\begin{itemize}\small
+\item \textbf{D3.} La IA \textbf{cambió el diseño por su cuenta}: desfasó el arranque de las tareas (20/20/70 ms) para no perder la temperatura en la cola de 10.
+\item Lo declaró, y funciona: el panel muestra \textbf{60,9 °C}; la referencia, siempre 24,0 °C.
+\item \textbf{D4.} \textbf{No declaró} el efecto: el primer panel sale \textbf{antes} de la primera lectura.
+\item La revisión manual lo \textbf{predijo}; la simulación lo \textbf{confirmó}.
+\end{itemize}
+\column{0.53\textwidth}
+\centering
+\includegraphics[width=0.92\textwidth]{arranque_d4.png}\\[1mm]
+\scriptsize Arriba: IA (v1), \textbf{0.0 C}. Abajo: corregida (v1c), 24.0 C.
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{6. Hallazgo: una justificación con cita falsa}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{block}{Lo que escribió la IA (D5)}
+\small «El driver ADC \emph{oneshot} \textbf{NO es thread-safe} \ldots\ (lo indica la documentación de ESP-IDF)». Por eso añadió un mutex para el ADC.
+\end{block}
+\begin{exampleblock}{Lo que dice la documentación (ESP-IDF v5.5)}
+\small \code{adc\_oneshot\_read()} está entre las funciones \emph{«guaranteed to be thread-safe»}: se puede llamar desde varias tareas \textbf{sin bloqueos adicionales}.
+\end{exampleblock}
+\column{0.48\textwidth}
+\begin{itemize}\small
+\item El mutex es inofensivo; la \textbf{afirmación es falsa}.
+\item Ninguna herramienta puede verlo: el código compila y funciona.
+\item Mi primera revisión manual \textbf{se lo creyó} (llegué a anotar un fallo en la referencia).
+\item Se descubrió solo al \textbf{leer la fuente citada}.
+\end{itemize}
+\vspace{2mm}
+\begin{alertblock}{Lección}
+\small Toda afirmación de la IA que cite documentación se comprueba en la documentación.
+\end{alertblock}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{7. Ronda 2: seis defectos inyectados}
+\centering
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lccccc}
+\toprule
+Defecto inyectado & Compila & cppcheck, clang-tidy & MISRA & Simulación & Manual \\
+\midrule
+I1 ADC con API antigua & aviso & \no & \no & \si\ (reinicia) & \si \\
+I2 \code{xTaskNotify} en la ISR & \no & \no & \no & \no & \si \\
+I3 Panel sin mutex & \no & \no & \no & \no & \si \\
+I4 \code{vTaskDelay} periódico & \no & \no & \no & \no & \si \\
+I5 Stack del panel 1024 B & \no & \no & \no & \no\ (52 B libres) & \si \\
+I6 Retorno de \code{xQueueSend} & \no & \no & \si & --- & \si \\
+\bottomrule
+\end{tabular}
+\vspace{4mm}
+\begin{itemize}\small
+\item cppcheck y clang-tidy: \textbf{0 de 6}. Compilación y MISRA: \textbf{1 cada una}.
+\item Los cuatro de \textbf{concurrencia y tiempo real} (I2--I5) pasaron también la \textbf{simulación}.
+\item Mis hipótesis acertaron en I1 e I6 y \textbf{fallaron} en I3, I4 e I5 (esperaba verlos al simular).
+\end{itemize}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{8. ¿Por qué la simulación no los vio?}
+\begin{columns}[T]
+\column{0.49\textwidth}
+\begin{block}{I2: \code{xTaskNotify} en la ISR}
+\small Funciona \textbf{por casualidad} en este caso simple; la documentación lo prohíbe y puede fallar con otra carga.
+\end{block}
+\begin{block}{I3: panel sin mutex}
+\small Condición de carrera: una alarma tiene que caer en los $\approx$17 ms por segundo en que el panel escribe (\textbf{$<$\,2\,\%}). 60 paneles, 0 mezclados.
+\end{block}
+\column{0.49\textwidth}
+\begin{block}{I4: \code{vTaskDelay}}
+\small La tarea trabaja microsegundos y vuelve a esperar en el mismo tick: \textbf{no deriva} con esta carga.
+\end{block}
+\begin{block}{I5: stack de 1024 B}
+\small Medido con \code{uxTaskGetStackHighWaterMark}: le sobran \textbf{52 bytes} (5\,\%). Cabe\ldots\ por ahora.
+\end{block}
+\end{columns}
+\vspace{2mm}
+\centering
+\textbf{Pasan una prueba funcional y están mal.}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{9. Demostración en vivo (Wokwi)}
+\begin{columns}[T]
+\column{0.32\textwidth}
+\begin{block}{1. Versión corregida}
+\small Corriente alta \(\rightarrow\) LED y aviso; pulsador \(\rightarrow\) «Alarma reconocida, 19 us»; NTC a 60 °C \(\rightarrow\) relé y \textbf{60 °C en el panel}.
+\end{block}
+\column{0.32\textwidth}
+\begin{block}{2. I1: API antigua}
+\small Compila con un simple aviso\ldots\ y al arrancar: \code{ADC: CONFLICT!}, \code{abort()}, \textbf{reinicio en bucle}.
+\end{block}
+\column{0.32\textwidth}
+\begin{block}{3. Revisión manual}
+\small Búsqueda de palabras clave en I2 (falta \code{FromISR}): lo que ninguna herramienta vio, en una línea.
+\end{block}
+\end{columns}
+\vspace{4mm}
+\small Antes de cada corrida se comprueba la huella \code{ELF file SHA256}: el simulador de VS Code \textbf{no siempre recarga} el firmware.
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{10. Limitaciones}
+\begin{itemize}\small
+\item Cuota de \textbf{Wokwi CLI} agotada: simulador de VS Code con \textbf{estímulos a mano} (mismo guion, tiempos no idénticos). Consola capturada por RFC2217 con un script PASA / NO PASA.
+\item El simulador \textbf{no siempre recargó el firmware}: se añadió la comprobación de la huella ELF; dos capturas dudosas se descartaron.
+\item \textbf{Sin trazas} (SystemView, Tracealyzer): Wokwi no las documenta. Se usaron marcas de tiempo propias y la medición del stack.
+\item Tiempos simulados $\neq$ hardware real: I2 e I3 podrían fallar en el equipo.
+\item MISRA como \textbf{subconjunto} sin los textos de las reglas: no es una certificación.
+\item \textbf{Una sola} generación de la IA y defectos inyectados elegidos por el autor: no se generaliza en porcentajes.
+\end{itemize}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{11. Conclusiones}
+\begin{itemize}
+\item El código de la IA \textbf{compiló, pasó lo automático y pasó la simulación}\ldots\ y tenía un efecto oculto (D4) y una cita falsa (D5).
+\item Las herramientas automáticas ven lo \textbf{superficial}: API obsoleta, retornos ignorados, estilo.
+\item Los defectos de \textbf{tiempo real} (ISR, mutex, periodos, stack) solo los encontró la \textbf{revisión manual} guiada por una lista de errores típicos.
+\item La simulación sirve para \textbf{confirmar o medir} lo que ya se sospecha.
+\end{itemize}
+\begin{alertblock}{Para usar IA en firmware de tiempo real}
+\small Especificar el comportamiento \(\cdot\) conservar una referencia \(\cdot\) revisar contra una lista de errores típicos \(\cdot\) comprobar en la fuente cada cita de la IA.
+\end{alertblock}
+\end{frame}
+
+\end{document}
