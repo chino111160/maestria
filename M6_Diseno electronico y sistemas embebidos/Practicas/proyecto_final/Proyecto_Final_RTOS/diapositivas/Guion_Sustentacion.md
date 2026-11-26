@@ -12,7 +12,7 @@ Tiempo objetivo: unos **13 min** de exposición. Al lado de cada diapositiva va 
 2. Dejar compilada la versión corregida:
 
    ```powershell
-   .\scripts\demo_variante.ps1 base
+   powershell -ExecutionPolicy Bypass -File .\scripts\demo_variante.ps1 base
    ```
 
    Apuntar la huella que imprime (9 caracteres).
@@ -119,6 +119,13 @@ Tiempo objetivo: unos **13 min** de exposición. Al lado de cada diapositiva va 
 
 ## Demostración en vivo (5 min)
 
+> **Aprendido en el ensayo del 26-nov:**
+> - **Perilla:** se **arrastra** en círculo; un clic solo no la mueve.
+> - **NTC:** con un clic aparece un deslizador de temperatura.
+> - **Comandos:** se escriben en una terminal **powershell** abierta con el **+** del panel Terminal. La *Wokwi Terminal* no acepta comandos.
+> - **Compilación:** I1 tarda unos 30 s. El script compila sin ccache y limpia las variables que deja Git Bash (`MSYSTEM`, la `PATH` duplicada), porque sin eso fallaba en la terminal de VS Code.
+> - **Al arrancar I1:** las marcas de tiempo saltan hacia atrás (de ~33 000 a ~16 000 ms), y eso hace visible el reinicio en bucle.
+
 > Si algo falla (el simulador no arranca o la compilación tarda), usar el **plan B** de cada parte: mostrar el log guardado en `docs/evidencia/`. No intentar arreglar nada en vivo.
 
 ### Parte 1 — Versión corregida funcionando (≈ 2 min)
@@ -136,7 +143,7 @@ El simulador ya está corriendo con la v1c (preparado antes).
 1. Parar el simulador (■) y, en la terminal:
 
    ```powershell
-   .\scripts\demo_variante.ps1 I1
+   powershell -ExecutionPolicy Bypass -File .\scripts\demo_variante.ps1 I1
    ```
 
 2. Mientras compila (alrededor de 30 s), explicar: *"esta variante usa el driver antiguo del ADC, `adc1_get_raw`, mezclado con el nuevo"*.
@@ -152,24 +159,24 @@ El simulador ya está corriendo con la v1c (preparado antes).
 1. En la terminal:
 
    ```powershell
-   Get-Content inyecciones\I2_notify_sin_fromisr.diff
+   Get-Content -Encoding UTF8 inyecciones\I2_notify_sin_fromisr.diff
    ```
 
 2. Señalar la diferencia: `xTaskNotifyFromISR` pasó a ser `xTaskNotify`, dentro de la rutina de interrupción.
 3. Buscarlo como lo haría una lista de errores típicos:
 
    ```powershell
-   Select-String -Path inyecciones\I2_notify_sin_fromisr.c -Pattern 'IRAM_ATTR','xTaskNotify'
+   Select-String -Encoding UTF8 -Path inyecciones\I2_notify_sin_fromisr.c -Pattern 'IRAM_ATTR','xTaskNotify'
    ```
 
-   *"Dentro de una función `IRAM_ATTR` (una ISR) no puede haber una llamada sin `FromISR`. Ninguna de las cinco capas automáticas lo vio, ni la simulación. Una revisión guiada lo ve en una línea."*
+   Señalar la línea 186 (`static void IRAM_ATTR isr_pulsador`) y la 195 (`xTaskNotify` sin `FromISR`, dentro de esa ISR). *"Dentro de una función `IRAM_ATTR` (una ISR) no puede haber una llamada sin `FromISR`. Ninguna de las cinco capas automáticas lo vio, ni la simulación. Una revisión guiada lo ve en una línea."*
 
 ### Al terminar la demo
 
 Dejar el proyecto en la versión corregida. Se puede hacer después de la exposición, sin público:
 
 ```powershell
-.\scripts\demo_variante.ps1 base
+powershell -ExecutionPolicy Bypass -File .\scripts\demo_variante.ps1 base
 ```
 
 ---
