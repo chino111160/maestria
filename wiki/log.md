@@ -1796,3 +1796,10 @@ Despliegue de la Parte II con `Laboratorio_L10_LoRa/chirpstack_guia/desplegar.ps
 - probado con un PUSH_DATA falso por `192.168.8.240:1700`.
 
 El PC estaba en la Wi-Fi de la pasarela común (`HT-M7603-11DB`, IP 192.168.8.240). El puerto 1700 pasó de la pila `l10` a este despliegue. Página: [guía Lab ChirpStack](entidades/guia-lab-lorawan-chirpstack.md).
+
+## [2026-11-25] ingest | Pasarela HT común apuntando al ChirpStack propio
+A las 19:40 el usuario reconfiguró la pasarela común `40d63cfffe8411db` desde su web, `192.168.8.1`:
+- **antes:** US915, Channels 8-15,65, servidor `192.168.8.101`, puertos 1700/1700, modo LoRaWan packet forwarder;
+- **ahora:** Channels 0-7,64 y servidor `192.168.8.240`, la IP del PC en la Wi-Fi `HT-M7603-11DB`.
+
+El puente publicó `state/conn` y `event/stats` en `us915_0/...` y ChirpStack actualizó la pasarela: está *online* en el despliegue de la guía. **Al terminar hay que restaurar la configuración anterior.**
