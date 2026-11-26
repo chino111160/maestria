@@ -1827,3 +1827,15 @@ Resultados:
 
 Temperatura y nivel son simulados por el firmware.
 
+## [2026-11-25] ingest | Informe L10: datos LoRaWAN reales integrados
+`Informe_L10_LoRa_IEEE.tex` pasó a 10 páginas. Cambios:
+- **Montaje:** nueva subsección «Red LoRaWAN con radio real».
+- **Resultados:** nueva subsección «LoRaWAN con radio real», con los cuadros de contenedores (Tabla 11.8), de ascendentes y de tramas recibidas.
+- **Cuadro de procedencia:** filas nuevas para el campo P2P y para LoRaWAN real.
+- **Resumen:** reescrito y con menos de 150 palabras.
+- **Contribuciones, discusión, límites, pendientes y conclusiones:** actualizados.
+
+Corrección importante: el ToA que imprime el nodo es el que calcula RadioLib (`getLastToA()`), no una medida; ya se presenta así.
+
+El PDF compilado no se subió a la web: el plazo cerró el 21-nov.
+

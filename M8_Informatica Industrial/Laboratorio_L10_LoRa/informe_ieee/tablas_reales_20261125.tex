@@ -23,19 +23,19 @@ Contenedor & Imagen, versión & Puerto en el PC \\
 
 \begin{table}[t]
 \centering
-\caption{Ascendentes reales del nodo~2 (radio real; temperatura y nivel simulados por el firmware). ToA medido por el nodo frente al calculado.}
+\caption{Ascendentes reales del nodo~2 (radio real; temperatura y nivel simulados por el firmware). ToA que informa el nodo frente al de la ecuación~(2).}
 \label{tab:tx_reales}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}llrrrr@{}}
 \toprule
-DR & Modulación, MHz & $n$ & ToA med. & ToA calc. & $\Delta t$ (s) \\
+DR & Modulación, MHz & $n$ & ToA nodo & ToA ec. & $\Delta t$ (s) \\
 \midrule
 DR3 & SF7/125, 903,9--904,9 & 2 & 56 & 56,6 & --- \\
 DR4 & SF8/500, 903,0 & 13 & 25 (28)\textsuperscript{a} & 25,7 (28,3) & 71,9 \\
 DR0 & SF10/125, 902,3 & 6 & 370 & 370,7 & 76,5 \\
 \bottomrule
-\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{ToA en ms. $\Delta t$: intervalo medio entre envíos (periodo de 60~s + 0--20~s aleatorios). \textsuperscript{a}FCnt 0 y 1: 23~B por un comando MAC en FOpts.}
+\multicolumn{6}{@{}p{0.95\columnwidth}@{}}{ToA en ms; el del nodo lo calcula RadioLib con la longitud de la trama, no es una medida. $\Delta t$: intervalo medio entre envíos (periodo de 60~s + 0--20~s aleatorios). \textsuperscript{a}FCnt 0 y 1: 23~B por un comando MAC en FOpts.}
 \end{tabular}
 \end{table}
 
