@@ -72,6 +72,19 @@ Lo que se entrega:
 - `adc_oneshot_read()` es *thread-safe* (docs de ESP-IDF v5.5, sección *Thread Safety*), pero no se puede llamar desde una ISR.
 - La cuota gratuita de Wokwi CLI se agotó, así que la consola se capturó por RFC2217 (puerto 4000) con estímulos a mano.
 
+### Guía de estudio personal (2026-11-26)
+
+`Proyecto_Final_RTOS/guia_estudio/Guia_Estudio_Proyecto_Final_RTOS.docx` (con copia en PDF) es una guía de 42 páginas pensada para un principiante:
+
+- teoría desde cero (ESP32, RTOS, colas, mutex, ISR, pila, ADC/NTC);
+- las siete capas de verificación y los errores E1–E10;
+- el paso a paso del proyecto;
+- `main.c` explicado línea a línea;
+- números clave y preparación de la defensa;
+- un anexo con la teoría del otro proyecto final de M6 (PCB con ESP32 en Altium, aún no empezado).
+
+Se regenera con `python figuras.py && python generar_guia.py`. El `.docx` y el `.pdf` no se versionan.
+
 ## Estado del esqueleto (histórico)
 
 Creado el 2026-11-07, sin firmware ni decisiones de diseño a propósito (la rúbrica evalúa las decisiones propias registradas antes de usar la IA). Contiene README con el orden de trabajo, plantillas `docs/01..05` (diseño, especificación para la IA, verificación en capas con catálogo de defectos, bitácora de prompts, investigación), scripts de PowerShell (compilar con Docker, análisis estático, simulación), un escenario de prueba marcador y la plantilla del informe IEEE. **No se compiló ni se simuló nada.** Herramientas: `wokwi-cli` 0.29.1 (en `~/.wokwi/bin`, agregado al PATH del usuario) y la extensión de VS Code *Wokwi for VS Code* 4.1.0 se instalaron el 2026-11-07; faltan la licencia de la extensión y el token de la CLI (los crea el usuario en su cuenta de Wokwi) y siguen sin instalar cppcheck y clang-tidy; ESP-IDF se usaría por Docker. Decisión pendiente: caso de aplicación (nodo del curso, o controlador de semáforo ligado a SynchroCity, que habría que justificar y consultar con el tutor).

@@ -1883,3 +1883,9 @@ Problemas encontrados y resueltos:
 - La perilla del potenciómetro hay que arrastrarla; un clic no la mueve.
 
 Ver [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md) y [pendientes](estudio/pendientes.md).
+
+## [2026-11-26] sintesis | Guía de estudio del proyecto final M6 en Word
+
+A pedido del usuario se escribió una guía de estudio detallada (42 páginas, en Word y en PDF) a partir de los dos enunciados de proyecto final de M6. Explica desde cero la teoría, la verificación por capas, el paso a paso, el código y la defensa del Tema 6. El proyecto de PCB, que aún no se empieza, va como anexo de teoría. Los generadores están en `Proyecto_Final_RTOS/guia_estudio/` (commit baf7ecd). También se corrigió en el guion la explicación de los tiempos del arranque de I1: son el mismo instante contado con relojes distintos, no un reinicio.
+
+Ver [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md).
