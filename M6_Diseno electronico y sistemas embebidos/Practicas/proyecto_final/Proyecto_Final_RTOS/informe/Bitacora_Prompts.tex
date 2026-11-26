@@ -1,0 +1,68 @@
+% Bitácora de prompts en PDF para el ZIP de entrega (Tema 6).
+% Fuente del contenido: docs/04-bitacora-prompts.md. El prompt y la respuesta de la IA
+% se incluyen tal cual desde sus archivos (no se copian a mano). Compilar con pdflatex dos veces.
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish]{babel}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,tabularx}
+\usepackage{fvextra}
+\usepackage[hidelinks]{hyperref}
+\fvset{breaklines=true,breakanywhere=true,fontsize=\footnotesize,frame=single,framesep=2mm}
+\DeclareUnicodeCharacter{03A9}{\ensuremath{\Omega}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\code}[1]{\texttt{#1}}
+
+\title{Bitácora de prompts\\\large Proyecto final de RTOS, Tema 6: verificación del firmware generado por IA}
+\author{Efraín Adolfo Alvarado Plasencia\\\small Diseño Electrónico y Sistemas Embebidos --- Maestría en Ciencias de la Ingeniería Eléctrica, Cohorte IV\\\small Universidad de Cuenca}
+\date{30 de noviembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section{Herramientas de IA usadas}
+
+\noindent\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}X}
+\toprule
+Uso & Herramienta \\
+\midrule
+\textbf{Generar el firmware} (la IA que se verifica) & Claude Opus 5.5, chat nuevo de claude.ai, sin herramientas y sin el contexto del proyecto. Sus prompts son los de la sección~\ref{sec:prompts}. \\
+Planificar, redactar documentos y scripts, correr la verificación & Claude Code (Claude Sonnet 5.5), en sesiones separadas. Declarado en el diseño (\code{docs/01-diseno.md}) y en la sección «Declaración de uso de IA» del informe. \\
+\bottomrule
+\end{tabularx}
+
+\medskip
+La IA que genera no compila ni prueba nada. Lo que entrega se copia \textbf{tal cual} a \code{ia/main\_v<N>\_ia.c} y no se toca. Las correcciones se hacen en \code{main/main.c} y quedan en el catálogo de defectos (\code{docs/03-verificacion.md}).
+
+\section{Registro de prompts}\label{sec:prompts}
+
+Se hizo \textbf{un solo prompt} a la IA generadora. No hubo prompts descartados ni una segunda versión: la decisión fue verificar la v1 por capas y corregirla a mano (v1c), en vez de pedir una v2.
+
+\subsection*{Prompt 1}
+\begin{description}
+\item[Fecha y hora:] 2026-11-26, $\approx$\,13:04.
+\item[Especificación:] v1 (\code{docs/02-especificacion-ia.md}).
+\item[Prompt:] el bloque completo de la especificación, desde \code{=== INICIO ===} hasta \code{=== FIN ===}, sin nada más. Está tal cual en el anexo~\ref{ane:prompt}.
+\item[Respuesta resumida:] un \code{main.c} de 479 líneas (\code{ia/main\_v1\_ia.c}).
+  \begin{itemize}
+  \item Usa el ADC \emph{oneshot} vigente con \code{ADC\_ATTEN\_DB\_12}.
+  \item Añade por su cuenta un mutex para el ADC y \textbf{desfases de arranque} (20/20/70 ms) para que la lectura de temperatura no se descarte.
+  \item La ISR usa \code{xTaskNotifyFromISR} y \code{portYIELD\_FROM\_ISR}.
+  \end{itemize}
+  La lista de supuestos (12 puntos) vino en la misma respuesta; se pegó aparte y está tal cual en el anexo~\ref{ane:supuestos}. La IA \textbf{avisa que no compiló} el código y \textbf{declara} los desfases (supuesto 1), el mutex del ADC (supuesto 3) y los mensajes extra (supuesto 12). Afirma que no quedó ningún requisito sin cumplir.
+\item[Defectos hallados:] D1 a D7 (ronda 1 del catálogo).
+\item[Decisión:] verificar por capas; no se pide una v2.
+\end{description}
+
+\appendix
+\section{Prompt 1, tal cual}\label{ane:prompt}
+\VerbatimInput[firstline=19,lastline=82]{../docs/02-especificacion-ia.md}
+
+\section{Respuesta de la IA fuera del código, tal cual}\label{ane:supuestos}
+\VerbatimInput[firstline=7]{../ia/main_v1_ia_supuestos.md}
+
+El código de la respuesta no se reproduce aquí por su extensión; está sin modificar en el repositorio, en \code{ia/main\_v1\_ia.c}.
+
+\end{document}
