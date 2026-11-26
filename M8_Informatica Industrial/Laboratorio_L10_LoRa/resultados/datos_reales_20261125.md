@@ -6,7 +6,7 @@ Primera sesión con **radio real** en LoRaWAN: nodo 2 (Heltec V3, DevEUI `1051DB
 
 Archivos:
 - `serie/nodo2_20261125_*.log` y `.csv`: lo que imprime el nodo por USB (registrador).
-- `tx_nodo2_20261125.csv`: las 19 transmisiones del día en una tabla, sin duplicados.
+- `tx_nodo2_20261125.csv`: las 21 transmisiones del día en una tabla, sin duplicados.
 - `tramas_chirpstack_20261125.csv`: 23 tramas que recibió el ChirpStack propio, exportadas de Redis con `../chirpstack_guia/tramas_redis.py`.
 - `../informe_ieee/tablas_reales_20261125.tex`: las tablas de abajo en LaTeX, listas para `\input`.
 
@@ -41,14 +41,14 @@ Esta unión la atendió el **servidor del docente** (`192.168.8.101`), no el pro
 |---|---|---|---|---|---|---|
 | DR3 | SF7 / 125 kHz | 903,9 y 904,9 MHz (sub-banda 2) | 2 (64–65) | 56 ms | 56,6 ms (22 B) | — |
 | DR4 | SF8 / 500 kHz | 903,0 MHz (canal 64) | 13 (0–12) | 25 ms (28 ms en FCnt 0–1) | 25,7 ms (22 B) / 28,3 ms (23 B) | 71,9 s de media (64,1–82,1; n = 12) |
-| DR0 | SF10 / 125 kHz | 902,3 MHz (canal 0) | 4 (3–6) | 370 ms | 370,7 ms (22 B) | 78,5 s de media (75,5–81,5; n = 3) |
+| DR0 | SF10 / 125 kHz | 902,3 MHz (canal 0) | 6 (3–8) | 370 ms | 370,7 ms (22 B) | 76,5 s de media (65,5–81,5; n = 5) |
 
 - **El ToA medido coincide con el calculado** (ecuación de Semtech: CR 4/5, preámbulo de 8, CRC, cabecera explícita) con un error menor de 1 ms.
   - FCnt 0 y 1 dan 28 ms porque la trama lleva 1 B más: un comando MAC en FOpts, probablemente la petición de hora (DeviceTimeReq).
   - En el P2P se medían 7–8 ms de más. Aquí la cifra es la que calcula el propio RadioLib.
 - **El intervalo** (periodo de 60 s + 0–20 s aleatorios) da una media de 71,9 s. Lo esperado es 70 s, más el ToA y la espera de las ventanas RX1 y RX2.
-- **ADR:** los dos *joins* en la sub-banda 1 empezaron en DR4 (SF8/500) y en DR0 (SF10/125). Con 6 ascendentes en DR0 el servidor no llegó a subir el DR.
-- **Las 19 tramas de 9 B** se decodifican con el decodificador del L10 y dan la temperatura y el nivel que imprime el nodo (0 discrepancias).
+- **ADR:** los dos *joins* en la sub-banda 1 empezaron en DR4 (SF8/500) y en DR0 (SF10/125). Con 6 ascendentes en DR0 (FCnt 3–8) el servidor no llegó a subir el DR.
+- **Las 21 tramas de 9 B** se decodifican con el decodificador del L10 y dan la temperatura y el nivel que imprime el nodo (0 discrepancias).
 
 ## 4. Tramas recibidas por el ChirpStack propio (20:24–20:28, `tramas_chirpstack_20261125.csv`)
 

@@ -1815,7 +1815,7 @@ El curso usa ya la sub-banda 1 (`.101` + Channels 0-7,64), y esa es la configura
 
 ## [2026-11-25] ingest | Datos reales del laboratorio L10 compilados
 Se juntaron los datos reales del 25-nov en `Laboratorio_L10_LoRa/resultados/datos_reales_20261125.md`. Archivos:
-- `tx_nodo2_20261125.csv`: 19 ascendentes del nodo 2.
+- `tx_nodo2_20261125.csv`: 21 ascendentes del nodo 2.
 - `tramas_chirpstack_20261125.csv`: 23 tramas exportadas de Redis con el nuevo `chirpstack_guia/tramas_redis.py`.
 - `informe_ieee/tablas_reales_20261125.tex`: tres cuadros (contenedores, que es la Tabla 11.8; ascendentes con ToA medido frente al calculado; tramas con RSSI y SNR).
 
