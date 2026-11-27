@@ -46,6 +46,8 @@ Lo que se entrega:
 - **Guion:** `diapositivas/Guion_Sustentacion.md`, con la exposición (~13 min), la demo de 5 min con plan B y preguntas probables.
 - **Script de demo:** `scripts/demo_variante.ps1 <base|I1..I6>` cambia de variante, compila e imprime la huella del ELF.
 
+**Versión sencilla del informe y las diapositivas (2026-11-27).** El usuario pidió bajar el nivel técnico de ambos. Se reescribieron con los mismos datos, el mismo orden y los mismos nombres de archivo, y cada término se explica al usarlo. El informe sigue en formato IEEE, con 4 páginas, y añade una tabla de «términos usados». Las diapositivas siguen siendo 12, así que el guion vale igual. El ZIP se reconstruyó con estos PDF. La versión técnica está en `reciclaje/.../Proyecto_Final_RTOS/version_tecnica/` (registrada en el manifiesto).
+
 ### Qué se hizo
 
 - **Caso:** el nodo de monitoreo del tablero de la Práctica 5, Parte 2 ([[practica-5-nodo-monitoreo-freertos]]), con cuatro tareas, cola, mutex e ISR. Su firmware hace de **referencia**.

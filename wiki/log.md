@@ -1906,3 +1906,7 @@ Ver [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md).
 
 ## [2026-11-27] ingest | Proyecto final M7: nuevas fechas de entrega y sustentación
 El docente movió las fechas: la entrega en ENOVA (informe, ZIP, diapositivas y video opcional) cierra el **domingo 29-nov-2026 a las 23:59** y la sustentación es el **jueves 10-dic-2026 a las 10h30 en su despacho** (antes, ambas el mar 1-dic). Se actualizaron la fecha de la portada de las diapositivas (PDF, .pptx y .html), el guion de la sustentación y la guía de estudio en Word; el informe y el ZIP no citan fechas. Ver [[../modulos/m7-modelado-identificacion]].
+
+## [2026-11-27] sintesis | Informe y diapositivas del proyecto final M6 en lenguaje sencillo
+
+El usuario encontró demasiado técnicos el informe y las diapositivas y pidió simplificarlos. Se reescribieron sin cambiar los datos, la estructura IEEE (4 páginas, declaración de uso de IA, 13 referencias) ni el orden de las 12 diapositivas: cambian el lenguaje, los términos se explican al usarlos y se añade una tabla de términos en el informe. El ZIP de entrega se reconstruyó con los nuevos PDF. La versión técnica quedó en `reciclaje/` con su entrada en el manifiesto. Ver [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md).
