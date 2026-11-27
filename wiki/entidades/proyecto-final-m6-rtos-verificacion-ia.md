@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M6]
 tags: [freertos, esp32, wokwi, verificacion, ia, cppcheck, misra, proyecto-final]
 fecha_creacion: 2026-11-07
-fecha_actualizacion: 2026-11-26
+fecha_actualizacion: 2026-11-27
 fuentes: 4
 estado: activo
 ---
@@ -47,6 +47,8 @@ Lo que se entrega:
 - **Script de demo:** `scripts/demo_variante.ps1 <base|I1..I6>` cambia de variante, compila e imprime la huella del ELF.
 
 **Versión sencilla del informe y las diapositivas (2026-11-27).** El usuario pidió bajar el nivel técnico de ambos. Se reescribieron con los mismos datos, el mismo orden y los mismos nombres de archivo, y cada término se explica al usarlo. El informe sigue en formato IEEE, con 4 páginas, y añade una tabla de «términos usados». Las diapositivas siguen siendo 12, así que el guion vale igual. El ZIP se reconstruyó con estos PDF. La versión técnica está en `reciclaje/.../Proyecto_Final_RTOS/version_tecnica/` (registrada en el manifiesto).
+
+**Guion sencillo y PowerPoint con notas (2026-11-27).** El guion se reescribió en el mismo lenguaje sencillo que las diapositivas, con un glosario corto al inicio. Conserva los tiempos, los comandos de la demo, el plan B y las preguntas probables. `diapositivas/generar_pptx.py` (python-pptx) crea `Diapositivas_Verificacion_IA.pptx`: las mismas 12 diapositivas, cada una con su parte del guion en las notas del orador. La última trae además las respuestas cortas a las preguntas probables. El `.pptx` queda solo local porque `*.pptx` está ignorado; se regenera con el script. Se comprobó abriéndolo y exportándolo con PowerPoint.
 
 ### Qué se hizo
 

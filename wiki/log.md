@@ -1910,3 +1910,7 @@ El docente movió las fechas: la entrega en ENOVA (informe, ZIP, diapositivas y 
 ## [2026-11-27] sintesis | Informe y diapositivas del proyecto final M6 en lenguaje sencillo
 
 El usuario encontró demasiado técnicos el informe y las diapositivas y pidió simplificarlos. Se reescribieron sin cambiar los datos, la estructura IEEE (4 páginas, declaración de uso de IA, 13 referencias) ni el orden de las 12 diapositivas: cambian el lenguaje, los términos se explican al usarlos y se añade una tabla de términos en el informe. El ZIP de entrega se reconstruyó con los nuevos PDF. La versión técnica quedó en `reciclaje/` con su entrada en el manifiesto. Ver [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md).
+
+## [2026-11-27] sintesis | Guion sencillo y PowerPoint con notas del proyecto final M6
+
+El guion de sustentación del Tema 6 se reescribió en el mismo lenguaje sencillo que las diapositivas. Añade un glosario corto y conserva los tiempos, la demo, el plan B y las preguntas probables. Nuevo `diapositivas/generar_pptx.py`, que crea un PowerPoint de 12 diapositivas con el guion en las notas del orador; el `.pptx` no se versiona. Se hizo commit y push del informe, las diapositivas, el guion y el script. Ver [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md).
