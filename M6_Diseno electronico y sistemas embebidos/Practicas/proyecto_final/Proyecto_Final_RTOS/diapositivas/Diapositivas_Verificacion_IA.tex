@@ -1,4 +1,6 @@
 % Diapositivas del proyecto final de RTOS, Tema 6 (máximo 12, exposición de 12 a 15 min).
+% Versión en lenguaje sencillo (27-nov-2026): mismo orden y mismos datos que la versión técnica
+% (guardada en reciclaje/.../version_tecnica/), para que el guion de sustentación siga sirviendo.
 % Compilar con pdflatex dos veces. Las figuras se toman del informe.
 \documentclass[aspectratio=169,12pt]{beamer}
 \usepackage[spanish]{babel}
@@ -26,8 +28,8 @@
 \newcommand{\si}{\textcolor{verdeS}{\textbf{Sí}}}
 \newcommand{\no}{\textcolor{rojoS}{No}}
 
-\title{Verificación del firmware generado por IA}
-\subtitle{¿Qué capa detecta cada defecto? Un nodo FreeRTOS en ESP32 (Tema 6)}
+\title{¿Cómo saber si el firmware escrito por una IA está bien?}
+\subtitle{Verificación por capas en un nodo FreeRTOS con ESP32 (Tema 6)}
 \author{Efraín Adolfo Alvarado Plasencia}
 \institute{Diseño Electrónico y Sistemas Embebidos --- Tutor: Ing. Juan Diego Belesaca, MsC.\\Maestría en Ciencias de la Ingeniería Eléctrica, Cohorte IV --- Universidad de Cuenca}
 \date{30 de noviembre de 2026}
@@ -43,39 +45,34 @@
 \begin{columns}[T]
 \column{0.55\textwidth}
 \begin{itemize}
-\item La IA ya escribe firmware. Pero \textbf{no compila, no ejecuta y no ve el hardware}: escribe el código más probable.
-\item En embebidos sus errores \textbf{compilan y parecen funcionar}:
-  \begin{itemize}
-  \item API de otra versión del SDK
-  \item funciones prohibidas en una interrupción
-  \item recursos compartidos sin mutex
-  \item periodos que se corren, stack escaso
-  \end{itemize}
+\item Hoy una IA puede escribir el programa de un equipo electrónico.
+\item Pero \textbf{no lo prueba}: no lo compila, no lo ejecuta y no conoce el equipo. Escribe lo que le parece más probable.
+\item Sus errores suelen \textbf{pasar desapercibidos}: el programa funciona en una prueba sencilla y aun así está mal.
 \end{itemize}
 \column{0.42\textwidth}
 \begin{block}{Pregunta}
-\large ¿Qué \textbf{capa de verificación} detecta cada defecto del firmware generado por IA?
+\large ¿Qué \textbf{método de revisión} encuentra cada error del programa escrito por la IA?
 \end{block}
 \vspace{2mm}
-\small Respuesta medida en Wokwi, con evidencia en el repositorio.
+\small Respondida con pruebas en el simulador Wokwi; todo el registro está en el repositorio.
 \end{columns}
 \end{frame}
 
 %--------------------------------------------------------------
-\begin{frame}{2. El caso: nodo de monitoreo del tablero (Práctica 5)}
+\begin{frame}{2. El caso: nodo de monitoreo del tablero}
 \begin{columns}[T]
 \column{0.50\textwidth}
 \centering
 \begin{tikzpicture}[every node/.style={font=\scriptsize},
   blk/.style={draw, rounded corners, minimum width=17mm, minimum height=7mm, align=center, fill=azulU!10},
   >={Stealth}]
-\node[blk] (pot) {Potenciómetro\\corriente};
-\node[blk, below=2mm of pot] (ntc) {NTC\\temperatura};
-\node[blk, below=2mm of ntc] (btn) {Pulsador\\(interrupción)};
-\node[blk, minimum height=27mm, minimum width=18mm, right=5mm of ntc, fill=azulU!25] (esp) {ESP32\\FreeRTOS\\4 tareas\\cola\\mutex};
-\node[blk, right=5mm of esp, yshift=6mm] (led) {LED\\alarma};
-\node[blk, right=5mm of esp, yshift=-6mm] (rel) {Relé\\ventilador};
-\node[blk, below=2mm of rel] (con) {Consola\\(panel)};
+\node[blk] (pot) {Potenciómetro\\(corriente)};
+\node[blk, below=2mm of pot] (ntc) {Sensor NTC\\(temperatura)};
+\node[blk, below=2mm of ntc] (btn) {Pulsador\\(reconocer alarma)};
+\node[blk, minimum height=27mm, minimum width=18mm, right=5mm of ntc, fill=azulU!25] (esp) {ESP32\\+\\FreeRTOS\\(4 tareas)};
+\node[blk, right=5mm of esp, yshift=6mm] (led) {LED alarma\\$>$15 A};
+\node[blk, right=5mm of esp, yshift=-6mm] (rel) {Ventilador\\$>$40 °C};
+\node[blk, below=2mm of rel] (con) {Consola\\(panel cada 1 s)};
 \draw[->] (pot) -- (esp); \draw[->] (ntc) -- (esp); \draw[->] (btn) -- (esp);
 \draw[->] (esp) -- (led); \draw[->] (esp) -- (rel); \draw[->] (esp.south east) -- (con);
 \end{tikzpicture}
@@ -83,145 +80,147 @@
 \footnotesize
 \begin{tabular}{lcc}
 \toprule
-Tarea & Prio. & Activación \\
+Tarea & Prioridad & Trabaja \\
 \midrule
-T\_alarma & 4 & aviso de la ISR \\
+T\_alarma & 4 (máx.) & al pulsar \\
 T\_corriente & 3 & cada 100 ms \\
 T\_temperatura & 2 & cada 1000 ms \\
-T\_panel & 1 & cada 1000 ms \\
+T\_panel & 1 (mín.) & cada 1000 ms \\
 \bottomrule
 \end{tabular}
 \vspace{2mm}
 \begin{itemize}\small
-\item \textbf{Referencia} (oráculo): el firmware de la Parte 2, ya verificado en clase.
-\item Diseño, hipótesis y criterios \textbf{guardados en git antes} de usar la IA.
+\item \textbf{FreeRTOS} reparte el procesador: lo urgente primero.
+\item \textbf{Referencia}: el programa de la Práctica 5, ya revisado en clase.
+\item El diseño y las predicciones se \textbf{guardaron antes} de usar la IA.
 \end{itemize}
 \end{columns}
 \end{frame}
 
 %--------------------------------------------------------------
-\begin{frame}{3. Método: una especificación, siete capas, dos rondas}
+\begin{frame}{3. Método: siete formas de revisar, dos rondas}
 \centering
 \begin{tikzpicture}[every node/.style={font=\footnotesize},
   c/.style={draw, rounded corners, minimum width=17mm, minimum height=10mm, align=center, fill=azulU!12},
   >={Stealth}]
-\node[c] (1) {1\\Compilación};
+\node[c] (1) {1\\Compilar};
 \node[c, right=2mm of 1] (2) {2\\cppcheck};
 \node[c, right=2mm of 2] (3) {3\\clang-tidy};
-\node[c, right=2mm of 3] (4) {4\\MISRA C};
-\node[c, right=2mm of 4, fill=verdeS!15] (5) {5\\Simulación};
-\node[c, right=2mm of 5, fill=verdeS!15] (6) {6\\Medición};
+\node[c, right=2mm of 3] (4) {4\\Reglas\\MISRA};
+\node[c, right=2mm of 4, fill=verdeS!15] (5) {5\\Simular};
+\node[c, right=2mm of 5, fill=verdeS!15] (6) {6\\Medir};
 \node[c, right=2mm of 6, fill=rojoS!12] (7) {7\\Revisión\\manual};
-\node[above=1mm of 2.north east, font=\scriptsize] {automáticas (scripts)};
-\node[above=1mm of 5.north east, font=\scriptsize] {Wokwi};
+\node[above=1mm of 2.north east, font=\scriptsize] {leen el código};
+\node[above=1mm of 5.north east, font=\scriptsize] {en Wokwi};
+\node[above=1mm of 7.north, font=\scriptsize] {una persona};
 \end{tikzpicture}
 \vspace{3mm}
 \begin{columns}[T]
 \column{0.48\textwidth}
-\begin{block}{Especificación (R1--R11)}
-\small Dice el \textbf{comportamiento} y los textos de la consola, no la solución. No nombra la API del ADC ni MISRA. La recibió \textbf{Claude Opus 5.5} en un chat nuevo, sin herramientas; su código se guardó \textbf{sin tocar}.
+\begin{block}{Lo que recibió la IA (R1--R11)}
+\small Una descripción de \textbf{qué} debe hacer el equipo, no de \textbf{cómo} programarlo. La recibió \textbf{Claude Opus 5.5} en una conversación nueva; su programa se guardó \textbf{sin tocar}.
 \end{block}
 \column{0.48\textwidth}
 \begin{block}{Dos rondas}
-\small \textbf{1.} El código de la IA tal cual.\\
-\textbf{2.} Sobre la versión corregida, \textbf{6 defectos típicos inyectados} uno a la vez.\\
-Se anota la \textbf{primera capa} que ve cada defecto.
+\small \textbf{1.} Revisar el programa de la IA tal cual.\\
+\textbf{2.} Meterle a propósito \textbf{6 errores típicos}, uno a la vez.\\
+Para cada error se anota \textbf{qué método lo encontró}.
 \end{block}
 \end{columns}
 \end{frame}
 
 %--------------------------------------------------------------
-\begin{frame}{4. Ronda 1: el código de la IA pasa todo lo automático}
+\begin{frame}{4. Ronda 1: el programa de la IA pasa todo}
 \begin{columns}[T]
 \column{0.53\textwidth}
 \footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccc}
 \toprule
-Capa & Referencia & IA (v1) & Corregida \\
+Método & Referencia & IA & Corregida \\
 \midrule
-Advertencias & 0 & 0 & 0 \\
+Avisos al compilar & 0 & 0 & 0 \\
 cppcheck & 0 & 0 & 0 \\
-clang-tidy & 18 & 23 & 0 \\
-MISRA & 60 & 78 & 17$^{*}$ \\
-Simulación & PASA & PASA & PASA \\
+clang-tidy (estilo) & 18 & 23 & 0 \\
+Avisos MISRA & 60 & 78 & 17$^{*}$ \\
+Simulación & pasa & pasa & pasa \\
 Paneles mezclados & 0/150 & 0/149 & 0/135 \\
-Latencia ($\mu$s) & 19--38 & 19--39 & 6--20 \\
+Respuesta ($\mu$s) & 19--38 & 19--39 & 6--20 \\
 Temp. en el panel & 24,0 fija & \textbf{real} & real \\
 \bottomrule
 \end{tabular}\\[1mm]
-\scriptsize $^{*}$ Todas son desviaciones justificadas (p. ej. \code{printf}, que la especificación exige).
+\scriptsize $^{*}$ Todos aceptados con justificación (p. ej. \code{printf}, que se pidió usar).
 \column{0.44\textwidth}
 \begin{itemize}\small
-\item Usó la API \textbf{vigente} del ADC: la hipótesis E1 (API vieja) \textbf{falló}.
-\item clang-tidy y MISRA: solo estilo y \textbf{retornos ignorados} (hipótesis E8: acertada).
-\item Ninguna herramienta encontró un defecto de comportamiento.
+\item Usó las funciones \textbf{actuales} del fabricante: mi predicción de que usaría funciones antiguas \textbf{falló}.
+\item Las herramientas solo vieron \textbf{estilo} y resultados no comprobados.
+\item Responde al pulsador en microsegundos; el límite era 50 ms.
 \item Lo interesante lo encontró la \textbf{revisión manual} \(\rightarrow\)
 \end{itemize}
 \end{columns}
 \end{frame}
 
 %--------------------------------------------------------------
-\begin{frame}{5. Hallazgo: un cambio de diseño con un efecto oculto}
+\begin{frame}{5. Hallazgo: la IA cambió el diseño y no avisó un efecto}
 \begin{columns}[T]
 \column{0.45\textwidth}
 \begin{itemize}\small
-\item \textbf{D3.} La IA \textbf{cambió el diseño por su cuenta}: desfasó el arranque de las tareas (20/20/70 ms) para no perder la temperatura en la cola de 10.
-\item Lo declaró, y funciona: el panel muestra \textbf{60,9 °C}; la referencia, siempre 24,0 °C.
-\item \textbf{D4.} \textbf{No declaró} el efecto: el primer panel sale \textbf{antes} de la primera lectura.
+\item \textbf{D3.} La IA \textbf{cambió el diseño por su cuenta}: retrasó unos milisegundos el arranque de algunas tareas para no perder la lectura de temperatura.
+\item Lo avisó, y es una mejora: el panel muestra \textbf{60,9 °C}; la referencia, siempre 24,0 °C.
+\item \textbf{D4.} \textbf{No avisó} el efecto: el primer panel se imprime \textbf{antes} de la primera lectura.
 \item La revisión manual lo \textbf{predijo}; la simulación lo \textbf{confirmó}.
 \end{itemize}
 \column{0.53\textwidth}
 \centering
 \includegraphics[width=0.92\textwidth]{arranque_d4.png}\\[1mm]
-\scriptsize Arriba: IA (v1), \textbf{0.0 C}. Abajo: corregida (v1c), 24.0 C.
+\scriptsize Arriba: programa de la IA, \textbf{0.0 C}. Abajo: versión corregida, 24.0 C.
 \end{columns}
 \end{frame}
 
 %--------------------------------------------------------------
-\begin{frame}{6. Hallazgo: una justificación con cita falsa}
+\begin{frame}{6. Hallazgo: una explicación falsa de la IA}
 \begin{columns}[T]
 \column{0.48\textwidth}
 \begin{block}{Lo que escribió la IA (D5)}
-\small «El driver ADC \emph{oneshot} \textbf{NO es thread-safe} \ldots\ (lo indica la documentación de ESP-IDF)». Por eso añadió un mutex para el ADC.
+\small «La función que lee los sensores \textbf{no es segura} si la usan varias tareas a la vez (lo dice la documentación del fabricante)». Por eso le puso un \textbf{candado} (mutex).
 \end{block}
-\begin{exampleblock}{Lo que dice la documentación (ESP-IDF v5.5)}
-\small \code{adc\_oneshot\_read()} está entre las funciones \emph{«guaranteed to be thread-safe»}: se puede llamar desde varias tareas \textbf{sin bloqueos adicionales}.
+\begin{exampleblock}{Lo que dice la documentación oficial}
+\small Esa función está \textbf{garantizada como segura} para varias tareas, sin candados adicionales.
 \end{exampleblock}
 \column{0.48\textwidth}
 \begin{itemize}\small
-\item El mutex es inofensivo; la \textbf{afirmación es falsa}.
-\item Ninguna herramienta puede verlo: el código compila y funciona.
-\item Mi primera revisión manual \textbf{se lo creyó} (llegué a anotar un fallo en la referencia).
-\item Se descubrió solo al \textbf{leer la fuente citada}.
+\item El candado no hace daño; la \textbf{afirmación es falsa}.
+\item Ninguna herramienta puede verlo: el programa funciona.
+\item Mi primera revisión \textbf{se lo creyó}.
+\item Se descubrió solo al \textbf{leer la documentación}.
 \end{itemize}
 \vspace{2mm}
 \begin{alertblock}{Lección}
-\small Toda afirmación de la IA que cite documentación se comprueba en la documentación.
+\small Todo lo que la IA diga que «está en la documentación» se comprueba en la documentación.
 \end{alertblock}
 \end{columns}
 \end{frame}
 
 %--------------------------------------------------------------
-\begin{frame}{7. Ronda 2: seis defectos inyectados}
+\begin{frame}{7. Ronda 2: seis errores metidos a propósito}
 \centering
 \footnotesize\setlength{\tabcolsep}{3pt}
 \begin{tabular}{lccccc}
 \toprule
-Defecto inyectado & Compila & cppcheck, clang-tidy & MISRA & Simulación & Manual \\
+Error introducido & Compilar & \shortstack{cppcheck y\\clang-tidy} & MISRA & Simular & Manual \\
 \midrule
-I1 ADC con API antigua & aviso & \no & \no & \si\ (reinicia) & \si \\
-I2 \code{xTaskNotify} en la ISR & \no & \no & \no & \no & \si \\
-I3 Panel sin mutex & \no & \no & \no & \no & \si \\
-I4 \code{vTaskDelay} periódico & \no & \no & \no & \no & \si \\
-I5 Stack del panel 1024 B & \no & \no & \no & \no\ (52 B libres) & \si \\
-I6 Retorno de \code{xQueueSend} & \no & \no & \si & --- & \si \\
+I1 Función antigua (sensores) & aviso & \no & \no & \si\ (reinicia) & \si \\
+I2 Falta \code{FromISR} & \no & \no & \no & \no & \si \\
+I3 Panel sin candado (mutex) & \no & \no & \no & \no & \si \\
+I4 Espera que se atrasa & \no & \no & \no & \no & \si \\
+I5 Poca memoria (panel) & \no & \no & \no & \no\ (52 B libres) & \si \\
+I6 Dato sin comprobar & \no & \no & \si & --- & \si \\
 \bottomrule
 \end{tabular}
 \vspace{4mm}
 \begin{itemize}\small
-\item cppcheck y clang-tidy: \textbf{0 de 6}. Compilación y MISRA: \textbf{1 cada una}.
-\item Los cuatro de \textbf{concurrencia y tiempo real} (I2--I5) pasaron también la \textbf{simulación}.
-\item Mis hipótesis acertaron en I1 e I6 y \textbf{fallaron} en I3, I4 e I5 (esperaba verlos al simular).
+\item cppcheck y clang-tidy: \textbf{0 de 6}. La compilación y MISRA: \textbf{1 cada una}.
+\item Los cuatro errores de \textbf{tiempo real} (I2 a I5) pasaron también la \textbf{simulación}.
+\item Solo la \textbf{revisión manual} los encontró todos.
 \end{itemize}
 \end{frame}
 
@@ -229,23 +228,23 @@ I6 Retorno de \code{xQueueSend} & \no & \no & \si & --- & \si \\
 \begin{frame}{8. ¿Por qué la simulación no los vio?}
 \begin{columns}[T]
 \column{0.49\textwidth}
-\begin{block}{I2: \code{xTaskNotify} en la ISR}
-\small Funciona \textbf{por casualidad} en este caso simple; la documentación lo prohíbe y puede fallar con otra carga.
+\begin{block}{I2: falta \code{FromISR}}
+\small Funciona \textbf{por casualidad} en este caso sencillo; la documentación lo prohíbe y puede fallar con más carga.
 \end{block}
-\begin{block}{I3: panel sin mutex}
-\small Condición de carrera: una alarma tiene que caer en los $\approx$17 ms por segundo en que el panel escribe (\textbf{$<$\,2\,\%}). 60 paneles, 0 mezclados.
+\begin{block}{I3: panel sin candado}
+\small El texto solo se mezcla si la alarma llega justo mientras se imprime el panel: \textbf{menos del 2\,\%} de las veces. 60 paneles, 0 mezclados.
 \end{block}
 \column{0.49\textwidth}
-\begin{block}{I4: \code{vTaskDelay}}
-\small La tarea trabaja microsegundos y vuelve a esperar en el mismo tick: \textbf{no deriva} con esta carga.
+\begin{block}{I4: espera que se atrasa}
+\small La tarea trabaja muy poco antes de volver a esperar: con esta carga \textbf{no se nota} el atraso.
 \end{block}
-\begin{block}{I5: stack de 1024 B}
-\small Medido con \code{uxTaskGetStackHighWaterMark}: le sobran \textbf{52 bytes} (5\,\%). Cabe\ldots\ por ahora.
+\begin{block}{I5: poca memoria}
+\small Se midió: de 1024 bytes le sobran \textbf{52} (5\,\%). Funciona\ldots\ al límite.
 \end{block}
 \end{columns}
 \vspace{2mm}
 \centering
-\textbf{Pasan una prueba funcional y están mal.}
+\textbf{Pasan una prueba sencilla y aun así están mal.}
 \end{frame}
 
 %--------------------------------------------------------------
@@ -253,43 +252,43 @@ I6 Retorno de \code{xQueueSend} & \no & \no & \si & --- & \si \\
 \begin{columns}[T]
 \column{0.32\textwidth}
 \begin{block}{1. Versión corregida}
-\small Corriente alta \(\rightarrow\) LED y aviso; pulsador \(\rightarrow\) «Alarma reconocida, 19 us»; NTC a 60 °C \(\rightarrow\) relé y \textbf{60 °C en el panel}.
+\small Corriente alta \(\rightarrow\) LED y aviso; pulsador \(\rightarrow\) «Alarma reconocida» en microsegundos; temperatura de 60 °C \(\rightarrow\) relé encendido.
 \end{block}
 \column{0.32\textwidth}
-\begin{block}{2. I1: API antigua}
-\small Compila con un simple aviso\ldots\ y al arrancar: \code{ADC: CONFLICT!}, \code{abort()}, \textbf{reinicio en bucle}.
+\begin{block}{2. I1: función antigua}
+\small Compila con un simple aviso\ldots\ y al encender: \code{ADC: CONFLICT!} y el equipo \textbf{se reinicia sin parar}.
 \end{block}
 \column{0.32\textwidth}
 \begin{block}{3. Revisión manual}
-\small Búsqueda de palabras clave en I2 (falta \code{FromISR}): lo que ninguna herramienta vio, en una línea.
+\small Buscar la palabra \code{FromISR} en I2: lo que ninguna herramienta vio, encontrado en una línea.
 \end{block}
 \end{columns}
 \vspace{4mm}
-\small Antes de cada corrida se comprueba la huella \code{ELF file SHA256}: el simulador de VS Code \textbf{no siempre recarga} el firmware.
+\small Antes de cada prueba se comprueba la \textbf{huella del programa} (\code{ELF file SHA256}): el simulador no siempre carga la versión nueva.
 \end{frame}
 
 %--------------------------------------------------------------
 \begin{frame}{10. Limitaciones}
 \begin{itemize}\small
-\item Cuota de \textbf{Wokwi CLI} agotada: simulador de VS Code con \textbf{estímulos a mano} (mismo guion, tiempos no idénticos). Consola capturada por RFC2217 con un script PASA / NO PASA.
-\item El simulador \textbf{no siempre recargó el firmware}: se añadió la comprobación de la huella ELF; dos capturas dudosas se descartaron.
-\item \textbf{Sin trazas} (SystemView, Tracealyzer): Wokwi no las documenta. Se usaron marcas de tiempo propias y la medición del stack.
-\item Tiempos simulados $\neq$ hardware real: I2 e I3 podrían fallar en el equipo.
-\item MISRA como \textbf{subconjunto} sin los textos de las reglas: no es una certificación.
-\item \textbf{Una sola} generación de la IA y defectos inyectados elegidos por el autor: no se generaliza en porcentajes.
+\item Se agotó la cuota gratuita de las pruebas automáticas de Wokwi: las pruebas se hicieron \textbf{a mano}, con la misma secuencia, pero con tiempos no idénticos.
+\item El simulador \textbf{no siempre cargaba el programa nuevo}: se comprobó la huella antes de cada prueba y dos capturas dudosas se descartaron.
+\item Wokwi no ofrece \textbf{trazas detalladas} de ejecución: se usaron mediciones propias de tiempo y de memoria.
+\item Un simulador \textbf{no es el equipo real}: I2 e I3 podrían fallar en el equipo.
+\item MISRA se revisó \textbf{solo en parte}: no es una certificación.
+\item La IA escribió el programa \textbf{una sola vez}: los resultados no se generalizan como porcentajes.
 \end{itemize}
 \end{frame}
 
 %--------------------------------------------------------------
 \begin{frame}{11. Conclusiones}
 \begin{itemize}
-\item El código de la IA \textbf{compiló, pasó lo automático y pasó la simulación}\ldots\ y tenía un efecto oculto (D4) y una cita falsa (D5).
-\item Las herramientas automáticas ven lo \textbf{superficial}: API obsoleta, retornos ignorados, estilo.
-\item Los defectos de \textbf{tiempo real} (ISR, mutex, periodos, stack) solo los encontró la \textbf{revisión manual} guiada por una lista de errores típicos.
+\item El programa de la IA \textbf{compiló, pasó las herramientas y pasó la simulación}\ldots\ y tenía un efecto no avisado (D4) y una explicación falsa (D5).
+\item Las herramientas automáticas ven lo \textbf{superficial}: funciones antiguas, resultados no comprobados, estilo.
+\item Los errores de \textbf{tiempo real} solo los encontró la \textbf{revisión manual} con una lista de errores típicos.
 \item La simulación sirve para \textbf{confirmar o medir} lo que ya se sospecha.
 \end{itemize}
-\begin{alertblock}{Para usar IA en firmware de tiempo real}
-\small Especificar el comportamiento \(\cdot\) conservar una referencia \(\cdot\) revisar contra una lista de errores típicos \(\cdot\) comprobar en la fuente cada cita de la IA.
+\begin{alertblock}{Para usar IA en programas de tiempo real}
+\small Describir bien lo que se quiere \(\cdot\) tener una versión de referencia \(\cdot\) revisar con una lista de errores típicos \(\cdot\) comprobar en la documentación lo que afirme la IA.
 \end{alertblock}
 \end{frame}
 

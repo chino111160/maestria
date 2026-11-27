@@ -1,5 +1,7 @@
 % Informe del proyecto final de RTOS, Tema 6: Verificación del firmware generado por IA.
 % IEEE de conferencia, dos columnas, 4 a 6 páginas, tercera persona impersonal.
+% Versión en lenguaje sencillo (27-nov-2026): mismos datos que la versión técnica
+% (guardada en reciclaje/.../version_tecnica/), con cada término explicado al usarlo.
 % Cada cifra remite a un archivo de docs/evidencia/ (repositorio del proyecto).
 \documentclass[conference]{IEEEtran}
 \usepackage[utf8]{inputenc}
@@ -18,7 +20,7 @@
 
 \begin{document}
 
-\title{Verificación por capas del firmware generado por IA para un nodo FreeRTOS en ESP32}
+\title{¿Cómo saber si el firmware escrito por una IA está bien? Verificación por capas en un nodo FreeRTOS con ESP32}
 
 \author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
 \IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
@@ -30,7 +32,7 @@ efrain.alvarado@ucuenca.edu.ec}}
 \maketitle
 
 \begin{abstract}
-Se estudió qué capa de verificación detecta cada defecto del firmware que genera una inteligencia artificial (IA) para un sistema de tiempo real. Como caso se usó el nodo de monitoreo de un tablero eléctrico del curso (ESP32, FreeRTOS, ESP-IDF v5.5.6): cuatro tareas, una cola, un mutex de consola y un pulsador atendido por interrupción. Un modelo de lenguaje generó el firmware a partir de una especificación escrita antes de usarlo, y el resultado se sometió a siete capas: compilación, cppcheck, clang-tidy, MISRA C, simulación en Wokwi, medición y revisión manual. Se compararon dos rondas: los defectos naturales del código de la IA y seis defectos típicos inyectados uno a la vez. El código de la IA compiló sin advertencias y pasó la simulación, pero tenía un efecto secundario no declarado (el primer panel mostraba \code{0.0~C}) y una justificación que citaba la documentación de ESP-IDF diciendo lo contrario de lo que esta dice. Entre los inyectados, cppcheck y clang-tidy no detectaron ninguno; la compilación detectó uno, como simple advertencia, y MISRA otro. Los cuatro defectos de concurrencia y tiempo real (función sin \code{FromISR}, consola sin mutex, \code{vTaskDelay} y stack escaso) pasaron también la simulación. Solo la revisión manual guiada por una lista de errores típicos detectó todos. Se concluye que las herramientas automáticas son necesarias pero insuficientes, y que la simulación confirma o mide un defecto cuando ya se sabe qué buscar.
+Se le pidió a una inteligencia artificial (IA) que escribiera el programa de un pequeño equipo de monitoreo de un tablero eléctrico, basado en el microcontrolador ESP32 y en el sistema operativo de tiempo real FreeRTOS. Después se revisó ese programa con siete métodos distintos («capas»), desde los más automáticos hasta la lectura del código por una persona, para averiguar \emph{qué método encuentra cada tipo de error}. Se hicieron dos rondas: primero se revisó el programa de la IA tal como lo entregó; después se le introdujeron a propósito seis errores típicos, uno a la vez. El programa de la IA funcionó en la simulación, pero tenía un efecto secundario que la IA no avisó y una explicación falsa sobre la documentación oficial. De los seis errores introducidos, las herramientas automáticas de revisión no encontraron ninguno de los cuatro relacionados con el tiempo real, y la simulación tampoco; solo los encontró la revisión manual guiada por una lista de errores típicos. Se concluye que las herramientas automáticas son útiles pero no suficientes, y que la simulación sirve para confirmar un error cuando ya se sabe qué buscar.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -38,144 +40,166 @@ FreeRTOS, ESP32, verificación de firmware, código generado por IA, análisis e
 \end{IEEEkeywords}
 
 \section{Introducción}
-Los asistentes de IA escriben hoy buena parte del código de los sistemas embebidos, pero un modelo de lenguaje no compila, no ejecuta y no conoce el estado del hardware: produce el código más probable según lo que vio al entrenarse. En este dominio sus errores son peligrosos porque muchos compilan y parecen funcionar: llamadas a una API de otra versión del SDK, funciones prohibidas dentro de una interrupción, recursos compartidos sin protección o periodos que se desplazan~\cite{pavel2025,chen2025,englhardt2024}.
+Cada vez más programas para equipos electrónicos los escribe, total o parcialmente, una IA. Pero una IA de lenguaje no prueba lo que escribe: no lo compila, no lo ejecuta y no conoce el equipo real. Escribe el código que le parece más probable según los ejemplos que vio al entrenarse. En los equipos electrónicos esto es delicado, porque muchos de sus errores no impiden que el programa funcione en una prueba sencilla: usar funciones de una versión antigua, hacer algo prohibido mientras se atiende un botón o dejar que dos partes del programa usen la consola a la vez~\cite{pavel2025,chen2025,englhardt2024}.
 
-El objetivo de este trabajo es responder una pregunta concreta: \emph{¿qué capa de verificación detecta cada defecto del firmware generado por IA?} Para ello se diseñó una demostración en Wokwi con un firmware de referencia ya verificado, se entregó una especificación a una IA y su código se sometió a siete capas de verificación, en dos rondas. La Sección~II resume los fundamentos; la III, el método; la IV, los resultados medidos; la V los discute junto con las limitaciones de la simulación, y la VI concluye.
+Este trabajo responde una pregunta concreta: \emph{¿qué método de revisión detecta cada error del programa escrito por la IA?} Para ello se partió de un programa de referencia ya revisado en clase, se le entregó a la IA una descripción de lo que el programa debía hacer y su resultado se revisó con siete métodos, en dos rondas. La Sección~II explica los conceptos necesarios; la III, cómo se trabajó; la IV, los resultados; la V los interpreta y señala las limitaciones, y la VI concluye.
 
-\section{Marco teórico}
-\subsection{Errores típicos de la IA en sistemas embebidos}
-Se agruparon en tres clases. (1)~\emph{Alucinaciones de API}: funciones o constantes inexistentes o de otra versión; en código automotriz se observaron referencias inválidas y conflictos con la API~\cite{pavel2025}, y las alucinaciones son mucho más frecuentes con APIs poco publicadas, como las de un fabricante~\cite{chen2025}. (2)~\emph{Errores de concurrencia y tiempo real}, que compilan: funciones sin el sufijo \code{FromISR} dentro de una interrupción~\cite{espidf_freertos}, recursos compartidos sin mutex, \code{vTaskDelay} donde se necesitaba un periodo exacto con \code{vTaskDelayUntil}~\cite{barry}, stack insuficiente o tareas que disparan el \emph{watchdog}~\cite{espidf_wdt}. (3)~\emph{Errores clásicos de C}: valores de retorno ignorados, conversiones implícitas, vulnerabilidades; alrededor del 40\,\% de los programas generados por Copilot en un estudio tenía alguna~\cite{pearce2022}. Con esta base se elaboró una lista de diez errores típicos (E1--E10) que guió las hipótesis y la revisión manual.
-
-\subsection{Análisis estático y MISRA C}
-El análisis estático examina el código sin ejecutarlo. cppcheck busca comportamiento indefinido con pocos falsos positivos~\cite{cppcheck}; clang-tidy aplica grupos de reglas (\code{bugprone-}, \code{cert-}, \code{clang-analyzer-}, \code{readability-})~\cite{clangtidy}. Ninguno conoce la semántica de FreeRTOS: para ellos \code{xTaskNotify} es una función más, no saben que se ejecuta en una interrupción. MISRA C:2012 restringe las construcciones de C que llevan a comportamiento indefinido o ambiguo~\cite{misra}; el complemento de cppcheck verifica solo un subconjunto de sus reglas y sin sus textos, que son de pago~\cite{cppcheck}.
-
-\subsection{Simulación y depuración en Wokwi}
-Wokwi simula el ESP32 y sus periféricos. Su CLI automatiza pruebas con textos esperados y escenarios de estímulos~\cite{wokwi_ci}, y la extensión de VS Code ofrece un servidor GDB y un puerto serie por red RFC2217~\cite{wokwi_vscode}. La simulación muestra el comportamiento, pero solo en los casos que se ejercitan.
-
-\section{Metodología}
-\subsection{Caso, referencia y especificación}
-Se usó el nodo de la Práctica~5, Parte~2: corriente (potenciómetro, GPIO34), temperatura (NTC, GPIO35), pulsador con interrupción (GPIO27), LED de alarma (GPIO26) y relé de ventilador (GPIO25). Su firmware de 330 líneas, verificado en clase, se tomó como \emph{referencia} u oráculo de la salida correcta. La Tabla~\ref{tab:tareas} resume sus tareas, todas en el núcleo~0. Las decisiones de diseño, las hipótesis y los criterios de aceptación se registraron y se confirmaron en el repositorio \emph{antes} de usar la IA (\code{docs/01-diseno.md}).
+\section{Conceptos básicos}
+\subsection{El equipo y su sistema operativo}
+El equipo estudiado es un \emph{sistema embebido}: una pequeña computadora dentro de un aparato, dedicada a una tarea. Su cerebro es un \emph{microcontrolador} ESP32 y su programa (el \emph{firmware}) está escrito en lenguaje C con las herramientas oficiales del fabricante (ESP-IDF). Usa \emph{FreeRTOS}, un sistema operativo de tiempo real: permite dividir el programa en varias \emph{tareas} que se turnan el procesador según su \emph{prioridad}, de modo que lo urgente se atiende primero y siempre a tiempo~\cite{barry}. La Tabla~\ref{tab:terminos} resume los términos que se usan en el resto del informe.
 
 \begin{table}[t]
-\caption{Tareas del nodo (iguales en la referencia y en la especificación).}
-\label{tab:tareas}
+\caption{Términos usados en este informe.}
+\label{tab:terminos}
 \centering
-\small
-\begin{tabular}{lccc}
+\footnotesize
+\begin{tabular}{L{2.55cm}L{5.35cm}}
 \toprule
-Tarea & Prioridad & Activación & Stack (B) \\
+Término & Significado sencillo \\
 \midrule
-T\_alarma & 4 & aviso desde la ISR & 3072 \\
-T\_corriente & 3 & cada 100 ms$^{*}$ & 3072 \\
-T\_temperatura & 2 & cada 1000 ms$^{*}$ & 3072 \\
-T\_panel & 1 & cada 1000 ms$^{*}$ & 3072 \\
+Tarea & Parte del programa que funciona como un programa independiente, con su prioridad. \\
+Interrupción (ISR) & Aviso del hardware (aquí, el pulsador) que detiene todo para atenderse de inmediato; la función que lo atiende se llama ISR. \\
+\code{FromISR} & Terminación de las funciones de FreeRTOS que sí se pueden usar dentro de una ISR. \\
+Cola & Fila de mensajes por la que unas tareas pasan datos a otras. \\
+Mutex & «Candado» que permite usar algo compartido (la consola) a una sola tarea a la vez. \\
+\code{vTaskDelayUntil} & Espera hasta un instante exacto; mantiene un ritmo fijo (cada 100~ms) sin atrasarse. \\
+Stack (pila) & Memoria propia de cada tarea; si es muy pequeña, el equipo puede fallar. \\
+Análisis estático & Revisar el código con un programa, sin ejecutarlo. \\
+MISRA C & Reglas de escritura en C para equipos críticos, nacidas en la industria automotriz. \\
+Simulación & Ejecutar el programa en un modelo del equipo (Wokwi) en lugar del equipo real. \\
 \bottomrule
-\multicolumn{4}{l}{\scriptsize $^{*}$ Periodo exacto con \code{vTaskDelayUntil}.}
 \end{tabular}
 \end{table}
 
-La especificación entregada a la IA (11 requisitos, R1--R11) describe comportamiento y salida, no la solución: fija los textos de la consola al carácter y los mecanismos de FreeRTOS (cola de 10 elementos con \emph{timeout} 0, mutex de consola, notificación desde la ISR, antirrebote de 200~ms), pero no indica qué API usar para el ADC ni menciona MISRA, para observar lo que la IA escribe por defecto. El código lo generó Claude Opus~5.5 en un chat nuevo de claude.ai, sin herramientas ni contexto del proyecto, y se guardó sin tocar.
+\subsection{Errores típicos de la IA en estos equipos}
+La literatura agrupa los errores en tres clases. (1)~\emph{Funciones inventadas o antiguas}: la IA usa funciones que no existen o que pertenecen a otra versión; es más frecuente con las herramientas propias de un fabricante, porque hay pocos ejemplos públicos~\cite{pavel2025,chen2025}. (2)~\emph{Errores de tiempo real}, que no impiden que el programa funcione: usar dentro de la interrupción una función sin \code{FromISR}~\cite{espidf_freertos}, no proteger la consola con un mutex, usar \code{vTaskDelay} (que se va atrasando) en lugar de \code{vTaskDelayUntil}~\cite{barry}, dar a una tarea poca memoria o bloquear el procesador hasta que salte el vigilante del sistema (\emph{watchdog})~\cite{espidf_wdt}. (3)~\emph{Errores comunes del lenguaje C}, como ignorar si una operación falló; en un estudio, cerca del 40\,\% de los programas escritos por Copilot tenía algún problema de seguridad~\cite{pearce2022}. Con esto se armó una lista de diez errores típicos (E1--E10) que guió la revisión manual.
 
-\subsection{Capas de verificación}
-Se aplicaron siete capas, anotando para cada defecto la \emph{primera} que lo detectó: (1)~compilación con \code{-Wall -Wextra}; (2)~cppcheck~2.22; (3)~clang-tidy con el clang de Espressif, que sí soporta el procesador Xtensa; (4)~complemento MISRA C:2012 de cppcheck; (5)~simulación en Wokwi con un guion fijo de estímulos (reposo, sobrecorriente, pulsaciones, NTC a 60~°C y a 24~°C, ráfaga de pulsaciones), capturando la consola por RFC2217 con un script que marca PASA o NO PASA; (6)~medición y depuración; (7)~revisión manual contra R1--R11 y E1--E10. Las capas 1 a 4 se automatizaron en scripts.
+\subsection{Las herramientas de revisión}
+\emph{cppcheck}~\cite{cppcheck} y \emph{clang-tidy}~\cite{clangtidy} son programas que leen el código y avisan de errores comunes del lenguaje C. MISRA C:2012~\cite{misra} es un conjunto de reglas de buena escritura; se revisó con un complemento gratuito de cppcheck que solo cubre una parte de ellas. Ninguna de estas herramientas «entiende» FreeRTOS: no sabe que una función se ejecuta dentro de una interrupción ni que dos tareas comparten la consola. \emph{Wokwi} simula el ESP32 con sus sensores y permite ver la consola y medir tiempos~\cite{wokwi_ci,wokwi_vscode}; pero una simulación solo muestra lo que ocurre durante la prueba que se hace.
 
-\subsection{Dos rondas}
-En la \emph{ronda~1} el código de la IA pasó tal cual por todas las capas; con lo hallado se escribió una versión corregida (v1c). En la \emph{ronda~2} se inyectaron sobre v1c, uno a la vez, seis defectos típicos (Tabla~\ref{tab:ronda2}) y se registró qué capas detectaba cada uno. La segunda ronda garantiza una tabla defecto~$\times$~capa aunque la IA cometa pocos errores.
-
-\section{Resultados medidos en Wokwi}
-\subsection{Ronda 1: el código de la IA}
-El código generado tenía 479 líneas y usó la API vigente del ADC (\code{adc\_oneshot}, \code{ADC\_ATTEN\_DB\_12}). La Tabla~\ref{tab:capas} compara las capas 1 a 5 con la referencia. Ninguna herramienta automática encontró un defecto de comportamiento; clang-tidy y MISRA solo señalaron estilo y retornos ignorados (35 casos de la regla 17.7). En la simulación, con el mismo guion, la IA produjo 149 paneles sin mezclas, encendió el LED solo al cruzar 15~A, reconoció 13 pulsaciones con latencias de 19--39~$\mu$s y encendió el relé sobre 40~°C.
+\section{Cómo se trabajó}
+\subsection{El equipo, la referencia y la descripción para la IA}
+Se usó el nodo de monitoreo de un tablero de la Práctica~5 (Parte~2). Mide la corriente con un potenciómetro y la temperatura con un sensor NTC; enciende un LED de alarma si la corriente supera 15~A, un relé de ventilador si la temperatura supera 40~°C, y el operador reconoce la alarma con un pulsador. Cada segundo imprime un \emph{panel} con los valores. Su programa, ya revisado en clase, se tomó como \emph{referencia} de lo que es correcto. La Tabla~\ref{tab:tareas} muestra sus cuatro tareas. El diseño, las predicciones y los criterios de aceptación se guardaron en el repositorio \emph{antes} de usar la IA (\code{docs/01-diseno.md}).
 
 \begin{table}[t]
-\caption{Capas 1--5 sobre la referencia, el código de la IA (v1) y la versión corregida (v1c).}
+\caption{Las cuatro tareas del nodo (iguales en la referencia y en lo pedido a la IA).}
+\label{tab:tareas}
+\centering
+\small
+\begin{tabular}{lcc}
+\toprule
+Tarea & Prioridad & Cuándo trabaja \\
+\midrule
+T\_alarma & 4 (máxima) & al presionar el pulsador \\
+T\_corriente & 3 & cada 100 ms \\
+T\_temperatura & 2 & cada 1000 ms \\
+T\_panel & 1 (mínima) & cada 1000 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A la IA se le entregó una descripción de \emph{qué} debía hacer el programa (11 requisitos, R1--R11), sin decirle \emph{cómo} hacerlo: se fijaron los textos exactos de la consola y los mecanismos de FreeRTOS, pero no qué funciones usar para leer los sensores ni las reglas MISRA, para ver qué escribe la IA por su cuenta. El programa lo escribió Claude Opus~5.5 en una conversación nueva, sin acceso al proyecto, y se guardó sin modificarlo.
+
+\subsection{Los siete métodos de revisión}
+Para cada error se anotó el \emph{primer} método que lo encontró: (1)~compilación, es decir, la traducción del código a un programa ejecutable, con todos los avisos activados; (2)~cppcheck; (3)~clang-tidy; (4)~reglas MISRA; (5)~simulación en Wokwi, siempre con la misma secuencia de pruebas (reposo, corriente alta, pulsaciones, temperatura de 60~°C y de vuelta a 24~°C, pulsaciones rápidas), con un programa que guardaba la consola y decía si la prueba pasaba o no; (6)~medición de tiempos y de memoria; y (7)~revisión manual del código contra los requisitos y la lista de errores típicos. Los métodos 1 a 4 se automatizaron.
+
+\subsection{Dos rondas}
+En la \emph{ronda~1} se revisó el programa de la IA tal como lo entregó y se escribió una versión corregida (v1c). En la \emph{ronda~2} se introdujeron en la v1c, uno a la vez, seis errores típicos, y se anotó qué método encontraba cada uno. Esta segunda ronda asegura tener resultados aunque la IA cometa pocos errores.
+
+\section{Resultados}
+\subsection{Ronda 1: el programa de la IA}
+El programa de la IA tenía 479 líneas y usó las funciones actuales del fabricante para leer los sensores. La Tabla~\ref{tab:capas} lo compara con la referencia. Ninguna herramienta automática encontró un error de funcionamiento: solo detalles de estilo y operaciones cuyo resultado no se comprobaba. En la simulación funcionó como se pedía: 149 paneles sin texto mezclado, LED encendido solo al pasar de 15~A, 13 pulsaciones atendidas en 19 a 39 microsegundos (el límite pedido era 50 milisegundos) y relé encendido sobre 40~°C.
+
+\begin{table}[t]
+\caption{Métodos 1 a 5 sobre la referencia, el programa de la IA (v1) y la versión corregida (v1c).}
 \label{tab:capas}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccc}
 \toprule
-Capa & Referencia & v1 (IA) & v1c \\
+Método & Referencia & v1 (IA) & v1c \\
 \midrule
-1 Advertencias & 0 & 0 & 0 \\
+1 Avisos al compilar & 0 & 0 & 0 \\
 2 cppcheck & 0 & 0 & 0 \\
-3 clang-tidy & 18 & 23 & 0 \\
-4 MISRA (17.7) & 60 (29) & 78 (35) & 17 (0) \\
-5 Simulación & PASA & PASA & PASA \\
+3 clang-tidy (estilo) & 18 & 23 & 0 \\
+4 Avisos MISRA & 60 & 78 & 17$^{*}$ \\
+5 Simulación & pasa & pasa & pasa \\
 \quad paneles / mezclados & 150 / 0 & 149 / 0 & 135 / 0 \\
-\quad latencia ($\mu$s) & 19--38 & 19--39 & 6--20 \\
-\quad temp. del panel & 24,0 fija & real & real \\
+\quad respuesta al pulsador ($\mu$s) & 19--38 & 19--39 & 6--20 \\
+\quad temperatura en el panel & 24,0 fija & real & real \\
 \bottomrule
+\multicolumn{4}{l}{\scriptsize $^{*}$ Todos aceptados con justificación (p. ej. \code{printf}, que se pidió usar).}
 \end{tabular}
 \end{table}
 
-La revisión manual encontró siete hallazgos (D1--D7). Los más relevantes:
+La revisión manual encontró siete observaciones (D1--D7). Las tres más importantes:
 \begin{itemize}
-\item \textbf{D3, cambio de diseño no pedido.} La IA desfasó el arranque de las tareas (20, 20 y 70~ms) para que la lectura de temperatura no se descartara en la cola de 10. Lo declaró en su lista de supuestos y la simulación lo confirmó: el panel mostró la temperatura real (hasta 60,9~°C), mientras la referencia mostraba siempre 24,0~°C por esa limitación de la cola.
-\item \textbf{D4, efecto secundario no declarado.} Por esos desfases, el primer panel sale a los 20~ms y la primera temperatura llega a los 70~ms: la revisión manual predijo \code{Temperatura: 0.0~C} en el primer panel, y la simulación lo confirmó al arranque (Fig.~\ref{fig:d4}). La referencia no tiene este problema.
-\item \textbf{D5, justificación falsa con cita.} La IA añadió un mutex para el ADC «porque el driver \emph{oneshot} no es seguro entre tareas, según la documentación de ESP-IDF». La documentación dice lo contrario: \code{adc\_oneshot\_read()} está entre las funciones garantizadas como seguras entre tareas, sin bloqueos adicionales~\cite{espidf_adc}. El mutex es inofensivo, pero la afirmación es falsa; la primera pasada de la revisión manual la aceptó, y solo se descubrió al contrastarla con la fuente.
+\item \textbf{D3, la IA cambió el diseño por su cuenta.} Retrasó unos milisegundos el arranque de algunas tareas para que la lectura de temperatura no se perdiera en la cola, que solo tiene 10 lugares. Lo avisó, y fue una mejora: el panel mostró la temperatura real (hasta 60,9~°C), mientras la referencia mostraba siempre 24,0~°C.
+\item \textbf{D4, un efecto secundario que no avisó.} Por ese retraso, el primer panel se imprime antes de que exista la primera lectura de temperatura. La revisión manual predijo que diría \code{0.0~C}, y la simulación lo confirmó (Fig.~\ref{fig:d4}).
+\item \textbf{D5, una explicación falsa.} La IA agregó un candado (mutex) al lector de sensores «porque, según la documentación del fabricante, no es seguro usarlo desde varias tareas». La documentación dice lo contrario: esa función está garantizada como segura~\cite{espidf_adc}. El candado no hace daño, pero la afirmación es falsa. La primera revisión manual la creyó, y solo se descubrió al leer la documentación.
 \end{itemize}
-Los demás fueron retornos ignorados (D1), estilo (D2), textos de error no especificados (D6, un defecto de la especificación, no de la IA) y un arranque parcial si falta memoria (D7). En v1c se corrigieron D1, D2, D4 y D7; clang-tidy bajó a 0 y MISRA a 17 hallazgos, todos desviaciones justificadas (uso de \code{printf}, exigido por la especificación; macros que documentan el circuito; contadores globales para el depurador; \code{app\_main}). La simulación de v1c dio PASA y el primer panel mostró 24,0~°C (Fig.~\ref{fig:d4}).
+Las otras observaciones fueron resultados no comprobados (D1), estilo (D2), mensajes de error no pedidos (D6) y un arranque incompleto si faltara memoria (D7). En la v1c se corrigieron D1, D2, D4 y D7; clang-tidy quedó en cero y los 17 avisos MISRA restantes se aceptaron con justificación. La v1c pasó la simulación y su primer panel mostró 24,0~°C (Fig.~\ref{fig:d4}).
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{arranque_d4.png}
-\caption{Consola al arranque. Arriba, el código de la IA (v1): el primer panel muestra 0.0~C (D4). Abajo, la versión corregida (v1c): 24.0~C.}
+\caption{Consola al encender el equipo. Arriba, el programa de la IA (v1): el primer panel dice 0.0~C (D4). Abajo, la versión corregida (v1c): 24.0~C.}
 \label{fig:d4}
 \end{figure}
 
-\subsection{Ronda 2: defectos inyectados}
-La Tabla~\ref{tab:ronda2} resume la ronda. I1 compiló con una sola advertencia (\code{legacy adc driver is deprecated}) y en la simulación el ESP32 se reinició en bucle: 19 veces en 30~s, con \code{ADC: CONFLICT! driver\_ng is not allowed to be used with the legacy driver} y \code{abort()}. I2 reconoció las tres pulsaciones con la misma latencia que la base (20--21~$\mu$s). I3 produjo 60 paneles sin ninguna mezcla con 9 pulsaciones. I4 no mostró diferencia en 30~s. En I5 se midió con \code{uxTaskGetStackHighWaterMark} que a T\_panel le sobraban 52 de 1024~bytes: cabe, por un 5\,\%. I6 solo lo señaló MISRA (regla 17.7).
+\subsection{Ronda 2: errores introducidos a propósito}
+La Tabla~\ref{tab:ronda2} resume esta ronda. I1 (función antigua para leer los sensores) se compiló con un solo aviso, pero en la simulación el ESP32 se reinició sin parar: 19 veces en 30~s, con el mensaje \code{ADC: CONFLICT!}. I2 (función sin \code{FromISR} en la interrupción) atendió las pulsaciones igual de rápido que la versión correcta. I3 (panel sin candado) imprimió 60 paneles sin ninguna mezcla. I4 (\code{vTaskDelay}) no mostró atraso en 30~s. En I5 (poca memoria para T\_panel) se midió que de 1024~bytes le sobraban solo 52, un 5\,\%: funciona, pero al límite. I6 (no comprobar si un dato entró en la cola) solo lo señaló MISRA.
 
 \begin{table}[t]
-\caption{Ronda 2: capas que detectaron cada defecto inyectado.}
+\caption{Ronda 2: qué método encontró cada error introducido.}
 \label{tab:ronda2}
 \centering
 \footnotesize
-\begin{tabular}{L{2.75cm}cccc}
+\begin{tabular}{L{2.85cm}cccc}
 \toprule
-Defecto inyectado & Comp. & Estático$^{a}$ & Simul. & Manual \\
+Error introducido & Compil. & Herram.$^{a}$ & Simul. & Manual \\
 \midrule
-I1 ADC con la API antigua & Advert. & No & Sí & Sí \\
-I2 \code{xTaskNotify} en la ISR & No & No & No & Sí \\
-I3 Panel sin mutex & No & No & No & Sí \\
-I4 \code{vTaskDelay} periódico & No & No & No & Sí \\
-I5 Stack de T\_panel 1024 B & No & No & No$^{b}$ & Sí \\
-I6 Retorno de \code{xQueueSend} & No & MISRA & --- & Sí \\
+I1 Función antigua del ADC & aviso & No & Sí & Sí \\
+I2 Falta \code{FromISR} & No & No & No & Sí \\
+I3 Panel sin candado & No & No & No & Sí \\
+I4 \code{vTaskDelay} & No & No & No & Sí \\
+I5 Poca memoria (stack) & No & No & No$^{b}$ & Sí \\
+I6 Resultado no comprobado & No & MISRA & --- & Sí \\
 \bottomrule
-\multicolumn{5}{l}{\scriptsize $^{a}$ cppcheck, clang-tidy y MISRA. $^{b}$ La medición mostró 52 B libres.}
+\multicolumn{5}{l}{\scriptsize $^{a}$ cppcheck, clang-tidy y MISRA. $^{b}$ La medición mostró solo 52 bytes libres.}
 \end{tabular}
 \end{table}
 
 \section{Discusión}
-\subsection{Qué detectó cada capa}
-Las herramientas automáticas detectaron lo superficial: la compilación, una API obsoleta (y solo como advertencia, que un programador apurado ignora porque el proyecto compila); MISRA, los valores de retorno ignorados; clang-tidy, el estilo. cppcheck no detectó nada en ninguna de las dos rondas. Ninguna capa automática vio los cuatro defectos de concurrencia y tiempo real, que son precisamente los que distinguen a un sistema embebido.
+\subsection{Qué encontró cada método}
+Las herramientas automáticas encontraron lo superficial: la compilación, una función antigua (y solo como aviso, que es fácil de ignorar porque el programa igual se genera); MISRA, un resultado no comprobado; clang-tidy, el estilo. cppcheck no encontró nada en ninguna ronda. Ninguna encontró los cuatro errores de tiempo real, que son justamente los más propios de estos equipos.
 
-La simulación tampoco los vio, y conviene entender por qué, porque las hipótesis previas lo esperaban. I2 funciona por casualidad: en ESP-IDF la versión de tarea de la notificación usa la misma sección crítica que la de ISR, pero la documentación la prohíbe dentro de una interrupción~\cite{espidf_freertos} y podría fallar con otra carga. I3 es una condición de carrera: una alarma solo mezcla un panel si cae en los $\approx 17$~ms por segundo en que T\_panel escribe, menos del 2\,\% del tiempo. I4 no deriva porque T\_corriente trabaja microsegundos y vuelve a esperar dentro del mismo tick. I5 cabe por 52~bytes. Los cuatro pasan una prueba funcional y están mal; solo la revisión manual con palabras clave (\code{FromISR}, \code{printf} sin mutex, \code{vTaskDelay(}, tamaños de stack) los encontró.
+La simulación tampoco los encontró, y conviene entender por qué. I2 funcionó por casualidad: la documentación prohíbe esa función dentro de una interrupción~\cite{espidf_freertos} y podría fallar con más carga. I3 solo mezcla el texto si la alarma llega justo en los 17~ms por segundo en que se imprime el panel: menos del 2\,\% de las veces. I4 no se atrasa porque la tarea trabaja muy poco antes de volver a esperar. I5 cabe por 52~bytes. Los cuatro pasan una prueba sencilla y aun así están mal. Solo la revisión manual los encontró, buscando palabras clave de la lista de errores típicos (\code{FromISR}, \code{printf} sin candado, \code{vTaskDelay}, tamaños de memoria).
 
-Los hallazgos más interesantes de la IA no estaban entre las hipótesis. Cambió el diseño por su cuenta (D3) para resolver un problema que no se le planteó, lo declaró, y no declaró su efecto secundario (D4). Además justificó una decisión con una cita falsa de la documentación (D5). Ninguna herramienta puede ver estos dos tipos de error: el primero exige comparar con una referencia y razonar sobre los tiempos; el segundo, contrastar cada afirmación con la fuente.
+Lo más llamativo del programa de la IA no estaba en las predicciones: cambió el diseño por su cuenta (D3), no avisó su efecto secundario (D4) y justificó una decisión con una cita falsa (D5). Ninguna herramienta puede ver esto: lo primero exige comparar con la referencia y pensar en los tiempos; lo segundo, comprobar cada afirmación en la fuente original.
 
-\subsection{Limitaciones de la simulación}
+\subsection{Limitaciones}
 \begin{itemize}
-\item La cuota de Wokwi CLI estaba agotada, así que se usó el simulador de VS Code con estímulos dados a mano: el guion es el mismo, pero los tiempos no son idénticos entre corridas.
-\item El simulador de VS Code no siempre recargó el firmware al reiniciarse: una copia de diagnóstico no imprimió sus líneas. Desde entonces se comprobó la huella \code{ELF file SHA256} antes de cada captura, y dos capturas dudosas se descartaron.
-\item La marca de tiempo del registro es la del PC al recibir la consola, que llega en bloques de $\approx 1$~s; no sirve para medir intervalos finos. Las latencias se midieron en el propio ESP32 con \code{esp\_timer}.
-\item No se obtuvieron trazas de ejecución (SystemView o Tracealyzer): la documentación de Wokwi no las menciona. En su lugar se usaron marcas de tiempo propias y la medición del stack con \code{uxTaskGetStackHighWaterMark}.
-\item Los tiempos simulados no son los del hardware real, y un defecto que no aparece en simulación (I2, I3) puede aparecer en el equipo.
-\item MISRA se aplicó como subconjunto, sin los textos de las reglas: no es una certificación de cumplimiento.
-\item Hubo una sola generación de la IA, y los defectos inyectados los eligió el autor; los porcentajes no se pueden generalizar.
+\item Se agotó la cuota gratuita de la versión automática de Wokwi, así que las pruebas se hicieron a mano en el simulador de VS Code: la secuencia fue la misma, pero los tiempos no son idénticos entre pruebas.
+\item El simulador no siempre cargaba el programa nuevo al reiniciarse. Desde que se notó, antes de cada prueba se comprobó la huella del programa (\code{ELF file SHA256}); dos capturas dudosas se descartaron.
+\item No se pudieron obtener trazas detalladas de ejecución (SystemView o Tracealyzer), porque Wokwi no las ofrece; se usaron mediciones propias de tiempo y de memoria.
+\item Un simulador no es el equipo real: un error que no aparece al simular (I2, I3) podría aparecer en el equipo.
+\item MISRA se revisó solo en parte, sin el texto oficial de las reglas: no es una certificación.
+\item La IA escribió el programa una sola vez y los errores introducidos los eligió el autor; los resultados no se pueden generalizar como porcentajes.
 \end{itemize}
 
 \section{Conclusiones}
 \begin{itemize}
-\item El firmware generado por IA compiló sin advertencias, pasó el análisis estático en lo funcional y pasó la simulación, y aun así tenía un efecto secundario no declarado (D4) y una justificación falsa (D5). Que el código «funcione» no prueba que esté bien.
-\item cppcheck y clang-tidy no detectaron ningún defecto de comportamiento en ninguna ronda; la compilación y MISRA detectaron uno cada uno. Son necesarios, pero insuficientes.
-\item Ninguna de las capas automáticas ni la simulación detectó los cuatro defectos de concurrencia y tiempo real inyectados; la revisión manual guiada por una lista de errores típicos los detectó todos.
-\item La simulación fue más útil para confirmar o medir un defecto ya sospechado (D4, I1, I5) que para descubrirlo.
-\item Para usar IA en firmware de tiempo real se recomienda: especificar el comportamiento con precisión, conservar una referencia, revisar cada línea contra una lista de errores típicos y contrastar con la documentación toda afirmación de la IA.
+\item El programa de la IA se compiló sin avisos, pasó las herramientas automáticas y la simulación, y aun así tenía un efecto secundario no avisado (D4) y una explicación falsa (D5). Que un programa «funcione» no prueba que esté bien.
+\item cppcheck y clang-tidy no encontraron ningún error de funcionamiento; la compilación y MISRA encontraron uno cada una. Son útiles, pero no suficientes.
+\item Ni las herramientas automáticas ni la simulación encontraron los cuatro errores de tiempo real; la revisión manual guiada por una lista de errores típicos los encontró todos.
+\item La simulación sirvió más para confirmar o medir un error sospechado (D4, I1, I5) que para descubrirlo.
+\item Para usar IA en programas de tiempo real se recomienda: describir con precisión lo que se quiere, tener una versión de referencia, revisar el código contra una lista de errores típicos y comprobar en la documentación todo lo que la IA afirme.
 \end{itemize}
 
 \section*{Declaración de uso de IA}
-El firmware evaluado lo generó Claude Opus~5.5 (Anthropic) en un chat de claude.ai, a partir de la especificación de la Sección~III; sus errores son el objeto de este trabajo y se documentan en las Secciones~IV y~V. Además se usó Claude Code (Claude Sonnet~5.5) como asistente durante todo el proyecto: propuso las decisiones de diseño, que el autor comparó con las suyas y adoptó (registrado en \code{docs/01-diseno.md}); redactó la especificación, los documentos y este informe; escribió los scripts de compilación, análisis, captura e inyección; corrió las capas 1 a 4 e hizo la primera revisión manual. El autor dio los estímulos en el simulador, revisó los resultados y es responsable del contenido. El asistente también cometió errores, que se corrigieron: una primera versión del script de inyección no recompilaba las variantes, y la primera revisión manual aceptó la afirmación falsa de D5. La bitácora de prompts y todo el registro (código, scripts y evidencia de cada cifra) se entregan en el ZIP y en el repositorio del proyecto.
+El programa evaluado lo escribió Claude Opus~5.5 (Anthropic) en una conversación de claude.ai, a partir de la descripción de la Sección~III; sus errores son el objeto de este trabajo. Además se usó Claude Code (Claude Sonnet~5.5) como asistente durante todo el proyecto: propuso decisiones de diseño, que el autor comparó con las suyas y adoptó (registro en \code{docs/01-diseno.md}); redactó la descripción para la IA, los documentos y este informe, y lo reescribió en un lenguaje más sencillo; escribió los programas de apoyo para compilar, revisar, capturar la consola e introducir errores; ejecutó los métodos 1 a 4 e hizo la primera revisión manual. El autor hizo las pruebas en el simulador, revisó los resultados y es responsable del contenido. El asistente también se equivocó, y se corrigió: una primera versión del programa que introducía errores no recompilaba, y la primera revisión manual creyó la afirmación falsa de D5. La bitácora de instrucciones a la IA y todo el registro (código, programas de apoyo y evidencia de cada cifra) se entregan en el ZIP y en el repositorio del proyecto.
 
 \begin{thebibliography}{00}
 \bibitem{barry} R.~Barry, \emph{Mastering the FreeRTOS Real Time Kernel: A Hands-On Tutorial Guide}. Real Time Engineers Ltd., 2016.
