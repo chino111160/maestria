@@ -87,6 +87,27 @@ El enunciado `proyecto final pcd.pdf` (PCB con ESP32 en Altium) que está en la 
 
 Se regenera con `python figuras.py && python generar_guia.py`. El `.docx` y el `.pdf` no se versionan.
 
+**Complemento: «Fundamentos y términos técnicos explicados» (2026-11-26).** El usuario pidió más explicación de los términos técnicos, porque desconocía la mayoría. Se creó `guia_estudio/Fundamentos_Explicados_Proyecto_RTOS.docx` (con PDF), un diccionario comentado de unas 74 páginas con 184 términos numerados. Cada término trae:
+
+- una definición «en una frase»;
+- una explicación más a fondo;
+- una analogía con sistemas de potencia (LOTO para el mutex, maleta de inyección para la inyección de defectos);
+- dónde aparece en el proyecto;
+- la trampa típica.
+
+Partes del documento:
+
+1. La computadora por dentro.
+2. El hardware del nodo.
+3. El lenguaje C, lo justo para leer `main.c`.
+4. Las herramientas.
+5. El RTOS (la parte más larga).
+6. La verificación, con la matriz de detección de la ronda 2.
+7. La IA.
+8. «El viaje de una pulsación», que encadena los términos.
+
+Al final de cada parte hay una autoevaluación (36 preguntas, con respuestas en el anexo A), seguida de los anexos de siglas y del índice alfabético. Se regenera con `python figuras_fundamentos.py && python generar_fundamentos.py`. El contenido está en los módulos `fund_base.py`, `fund_p12.py`, `fund_p34.py`, `fund_p5.py` y `fund_p678.py`, y las referencias cruzadas `[[clave]]` se resuelven a números de término.
+
 ## Estado del esqueleto (histórico)
 
 Creado el 2026-11-07, sin firmware ni decisiones de diseño a propósito (la rúbrica evalúa las decisiones propias registradas antes de usar la IA). Contiene README con el orden de trabajo, plantillas `docs/01..05` (diseño, especificación para la IA, verificación en capas con catálogo de defectos, bitácora de prompts, investigación), scripts de PowerShell (compilar con Docker, análisis estático, simulación), un escenario de prueba marcador y la plantilla del informe IEEE. **No se compiló ni se simuló nada.** Herramientas: `wokwi-cli` 0.29.1 (en `~/.wokwi/bin`, agregado al PATH del usuario) y la extensión de VS Code *Wokwi for VS Code* 4.1.0 se instalaron el 2026-11-07; faltan la licencia de la extensión y el token de la CLI (los crea el usuario en su cuenta de Wokwi) y siguen sin instalar cppcheck y clang-tidy; ESP-IDF se usaría por Docker. Decisión pendiente: caso de aplicación (nodo del curso, o controlador de semáforo ligado a SynchroCity, que habría que justificar y consultar con el tutor).

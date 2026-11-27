@@ -1893,3 +1893,13 @@ Ver [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md).
 ## [2026-11-26] lint | M6: el proyecto de PCB no es del usuario
 
 El usuario aclara que su único proyecto final de M6 es el de RTOS (Tema 6). El enunciado `proyecto final pcd.pdf`, que está en la misma carpeta, no le corresponde. Se quitó de la guía de estudio el anexo sobre ese proyecto y se marcó como «no aplica» su fila en [pendientes](estudio/pendientes.md). Las entradas anteriores de esta bitácora que lo tratan como pendiente quedan corregidas por esta.
+
+## [2026-11-26] sintesis | Diccionario explicado de términos del proyecto final M6
+
+El usuario es nuevo en software y embebidos y desconocía la mayoría de los términos de la guía de estudio, así que pidió un documento más explicativo. Se generó en Word, con su PDF, «Fundamentos y términos técnicos explicados»: unas 74 páginas con 184 términos numerados.
+
+- **Estructura de cada término:** frase, explicación, analogía con sistemas de potencia, dónde aparece en el proyecto y la trampa típica.
+- **Partes:** 8, desde el bit hasta la IA, cerrando con el recorrido de una pulsación por todo el nodo.
+- **Material de estudio:** 36 preguntas de autoevaluación con sus respuestas, una tabla de siglas, un índice alfabético y 10 figuras nuevas.
+
+Ver [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md).
