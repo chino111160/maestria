@@ -302,8 +302,7 @@ tabla(["Parte", "Qué contiene", "Cuándo leerla"], [
     ["6. El código explicado", "Recorrido por `main.c` con fragmentos reales.", "Para la pregunta de la «línea al azar»."],
     ["7. Resultados", "Los números que hay que recordar y lo que significan.", "Para repasar antes de exponer."],
     ["8. La defensa", "Cómo exponer, cómo correr la demo y preguntas probables.", "La víspera."],
-    ["Anexo A", "El otro proyecto final del módulo: el de PCB en Altium (aún no iniciado).", "Cuando toque ese proyecto."],
-    ["Anexos B y C", "Glosario y mapa de archivos y comandos.", "Como consulta."],
+    ["Anexos A y B", "Glosario y mapa de archivos y comandos.", "Como consulta."],
 ], [3.2, 8.5, 4.5], "Mapa de la guía.")
 caja("idea", ["La pregunta de todo el proyecto cabe en una línea: **¿qué capa de verificación detecta cada defecto del firmware que escribe una IA?** "
               "Todo lo demás (el circuito, las tareas, las herramientas, las dos rondas) existe para poder responderla con datos medidos."])
@@ -678,7 +677,7 @@ viñetas([
 # ================================================================ 5. PASO A PASO
 h1("5. Paso a paso: lo que se hizo")
 p("Esta parte cuenta el proyecto **en el orden en que se hizo**, con los problemas que aparecieron y cómo se resolvieron. "
-  "Todo quedó registrado en el repositorio `Proyecto_Final_RTOS/` (mapa de archivos en el Anexo C).")
+  "Todo quedó registrado en el repositorio `Proyecto_Final_RTOS/` (mapa de archivos en el Anexo B).")
 
 h2("Paso 1. Preparar el proyecto y elegir el tema (7 al 26 de noviembre)")
 viñetas([
@@ -1136,103 +1135,8 @@ caja("defensa", ["**Si cae en el comentario del mutex del ADC (líneas 116–119
                  "el cambio a ella ocurre al salir de la interrupción, sin esperar al siguiente tick. Eso garantiza la respuesta "
                  "rápida de R10.»"])
 
-# ================================================================ ANEXO A: PCB
-h1("Anexo A. El otro proyecto final: diseño de una PCB con ESP32")
-caja("ojo", ["Este proyecto **todavía no se ha empezado**: falta saber qué esquemático de referencia te asignó el profesor y la "
-             "fecha. El plazo es de **dos semanas desde la asignación**. Este anexo explica qué pide el enunciado y la teoría "
-             "necesaria, para que llegues preparado."])
-h2("A.1 Qué pide el enunciado")
-p("*«Diseño de un Sistema Electrónico basado en ESP32»* (versión 2, mismo tutor). A partir de un **esquemático de referencia** "
-  "asignado (basado en un **ESP32-C6, ESP32-S3 o ESP32-H2**; los cinco posibles están en `Esquematicos para PCBs.zip`), hay que "
-  "hacer en **Altium Designer** el esquemático final, una **PCB de dos capas** y la documentación para fabricarla. Reproduce el "
-  "flujo de un diseño profesional: análisis del circuito, captura del esquemático, selección de componentes, reglas de diseño, "
-  "ubicación y ruteo, verificación (DRC) y archivos de manufactura.")
-tabla(["Bloque mínimo", "Qué debe incluir"], [
-    ["Alimentación", "Fuente principal, regulación a 3,3 V, conector de batería, cargador y protección."],
-    ["Microcontrolador ESP32", "Conexiones de UART, EN, BOOT y GPIO."],
-    ["Comunicación", "Conector UART o conversor USB-UART (CH340, CP2102, FTDI)."],
-    ["Etiquetas y *net names*", "Correctas, legibles y coherentes."],
-], [4.6, 11.6], "Bloques mínimos del proyecto de PCB.")
-tabla(["Criterio", "Peso", "Qué se evalúa"], [
-    ["Diseño esquemático", "30 %", "Claridad, bloques jerárquicos, componentes, *net names* y conexiones."],
-    ["Diseño PCB", "40 %", "Trazado profesional, reglas de diseño, planos o polígonos, DRC y ubicación."],
-    ["Tamaño de la PCB", "10 %", "Justificación y uso eficiente del espacio; **puntos extra si es la más compacta** sin violar las reglas del fabricante."],
-    ["Informe técnico", "20 %", "Decisiones de diseño, cálculos eléctricos y diagramas."],
-], [4.0, 1.6, 10.6], "Rúbrica del proyecto de PCB.")
-p("**Entregables:** informe técnico (portada, resumen, descripción del sistema, diseño electrónico con justificación de "
-  "componentes y cálculos, diseño de la PCB con imagen 3D y reglas, BoM, conclusiones y referencias); proyecto completo de "
-  "Altium (esquemáticos, PCB y *OutputJobs*); Gerbers y BoM; PDF del esquemático, de la PCB y del reporte DRC; todo en un ZIP "
-  "con tu nombre completo.")
-h2("A.2 Conceptos que hay que dominar")
-h3("Esquemático jerárquico")
-p("En vez de un solo plano enorme, el circuito se divide en **hojas** por bloque (alimentación, MCU, USB-UART) unidas por una "
-  "hoja superior con **símbolos de hoja** y **puertos**. Es lo que ya hiciste en la Práctica 3 (cinco hojas). Los *net names* "
-  "(nombres de red como `3V3`, `GND`, `TXD0`, `EN`) conectan señales entre hojas sin dibujar cables largos.")
-h3("Huella (footprint) y encapsulado")
-p("Cada símbolo del esquemático tiene una **huella**: el dibujo de cobre de sus pads en la PCB. Elegir el encapsulado "
-  "(0402, 0603, SOT-23, QFN…) decide el tamaño de la placa y la facilidad de soldar. Para ganar los puntos de compacidad, los "
-  "pasivos en 0402 o 0603 ayudan, siempre que el fabricante los admita.")
-h3("PCB de dos capas")
-viñetas([
-    "**Capa superior (Top)**: componentes y la mayoría de las pistas.",
-    "**Capa inferior (Bottom)**: casi entera como **plano de GND continuo**, con algunas pistas cortas.",
-    "**Vías**: agujeros metalizados que unen las capas. Las **vías térmicas** bajo el pad de un regulador o del ESP32 llevan el calor al plano.",
-    "**Plano de GND continuo**: da un camino de retorno corto a las corrientes y reduce el ruido (compatibilidad electromagnética). Evita cortarlo con pistas largas en la capa inferior.",
-])
-h3("Reglas de diseño y el fabricante (JLCPCB)")
-p("Las **reglas de diseño** fijan anchos mínimos de pista, separaciones, diámetros de vía y distancias al borde. Deben salir de "
-  "las **capacidades del fabricante**: para dos capas, JLCPCB trabaja con pistas y separaciones del orden de 0,1–0,15 mm "
-  "(4–6 mil) y taladros de vía de unos 0,3 mm. **Confirma los valores en la página de capacidades de JLCPCB** y cítala en el "
-  "informe: la rúbrica pide justificarlas.")
-h3("Ancho de pista según la corriente (IPC-2221)")
-p("Una pista se calienta con la corriente. La norma **IPC-2221** da una fórmula empírica para capas externas:")
-codigo("I = k · ΔT^0,44 · A^0,725\n\nk = 0,048 (capa externa) · ΔT en °C · A = sección de cobre en mil²")
-caja("ejemplo", ["¿Qué ancho necesita una pista de **1 A** con un calentamiento de **10 °C** y cobre de **1 oz** (35 µm = 1,378 mil)?",
-                 "A = (1 / (0,048 · 10^0,44))^(1/0,725) = (1 / 0,1322)^1,379 ≈ **16,3 mil²**.",
-                 "Ancho = 16,3 / 1,378 ≈ **11,8 mil ≈ 0,30 mm**. Para las líneas de alimentación conviene ir más ancho "
-                 "(0,4–0,5 mm); para las señales, el mínimo del fabricante basta."])
-caja("analogia", ["Es el mismo razonamiento con que dimensionas un conductor por **ampacidad**: sección suficiente para que el "
-                  "calentamiento quede dentro de lo admisible. Solo cambia la escala: milésimas de pulgada en vez de mm²."])
-h3("DRC, Gerbers y BoM")
-viñetas([
-    "**DRC** (*Design Rule Check*): Altium revisa la PCB contra tus reglas. El enunciado exige **corregir todas las violaciones** y entregar el reporte en PDF. (En la Práctica 2 quedaste con 0 violaciones eléctricas y 4 cosméticas de serigrafía: aquí hay que llegar a 0.)",
-    "**Gerbers**: un archivo por capa (cobre, máscara, serigrafía, contorno) más el de taladros. Es lo que se envía al fabricante.",
-    "**BoM** (*Bill of Materials*): la lista de componentes con referencia, valor, encapsulado, cantidad y número de parte.",
-    "**OutputJobs** (`.OutJob`): un archivo de Altium que genera todos esos documentos de una vez.",
-])
-h2("A.3 Los bloques del circuito, explicados")
-h3("Alimentación")
-viñetas([
-    "**Regulador a 3,3 V**: normalmente un **LDO** (regulador lineal de baja caída). Debe aguantar los **picos de corriente del radio** del ESP32 (del orden de cientos de mA con Wi-Fi). Revisa en la hoja de datos su corriente máxima y su caída de tensión.",
-    "**Cargador de batería**: un circuito integrado que carga una celda de litio (LiPo) desde los 5 V del USB con corriente y tensión controladas.",
-    "**Protección**: contra inversión de polaridad, sobrecorriente (fusible) y descargas electrostáticas en el conector USB (diodos TVS).",
-    "**Capacitores de desacople**: cerca de cada pin de alimentación del ESP32 y del regulador, **lo más cerca posible** del pin.",
-])
-h3("El microcontrolador: EN y BOOT")
-viñetas([
-    "**EN** (*enable*): el reinicio del chip. Lleva una resistencia de *pull-up* y un capacitor a GND (un circuito RC que retrasa el arranque hasta que la alimentación se estabiliza), y un botón de RESET.",
-    "**BOOT**: un pin de arranque (*strapping pin*) que, en bajo durante el reinicio, pone al chip en **modo de programación**. Cuál es depende del chip: **revisa la hoja de datos del ESP32 asignado** (no es el mismo pin en todas las variantes).",
-    "**Antena**: si el chip o el módulo tiene antena impresa, **no pongas cobre** (ni plano de GND) debajo ni cerca de ella, y déjala en el borde de la placa.",
-])
-h3("Comunicación USB-UART")
-p("Un conversor USB-UART (CH340, CP2102, FTDI) traduce el USB del PC al puerto serie (TX/RX) del ESP32. Los diseños de "
-  "referencia de Espressif agregan un **circuito de autoprogramación** con dos transistores sobre las señales DTR y RTS, que "
-  "manejan EN y BOOT para que el PC pueda grabar el firmware sin presionar botones. Fíjate en él dentro de tu esquemático de "
-  "referencia.")
-h2("A.4 Recomendaciones del enunciado (y un orden de trabajo sugerido)")
-numerada([
-    "Leer la **hoja de datos** del ESP32 asignado y el **diseño de referencia de Espressif** antes de conectar nada.",
-    "Analizar el esquemático asignado bloque por bloque y anotar el rol de cada componente (eso va al informe).",
-    "Capturar el esquemático **jerárquico** con *net names* claros; compilar el proyecto en Altium sin errores.",
-    "Definir las **reglas de diseño** a partir de JLCPCB y de los cálculos de ancho de pista.",
-    "Ubicar primero los componentes críticos (ESP32 y antena, regulador, conector USB) y **mantener cortas las líneas de alimentación**.",
-    "Rutear las señales, verter el **plano de GND continuo** y poner las vías térmicas.",
-    "Correr el **DRC** hasta 0 violaciones; generar Gerbers, BoM y PDFs con un *OutputJob*; vista 3D para el informe.",
-    "Justificar el **tamaño** de la placa: cada esquemático de referencia tiene una PCB publicada que sirve como punto de comparación.",
-])
-
-# ================================================================ ANEXO B: GLOSARIO
-h1("Anexo B. Glosario")
+# ================================================================ ANEXO A: GLOSARIO
+h1("Anexo A. Glosario")
 tabla(["Término", "Significado"], [
     ["ADC", "Convertidor analógico-digital: tensión → número (0–4095 en 12 bits)."],
     ["API", "Conjunto de funciones que ofrece una biblioteca (p. ej. la del ADC de ESP-IDF)."],
@@ -1268,8 +1172,8 @@ tabla(["Término", "Significado"], [
     ["Wokwi", "Simulador de microcontroladores y periféricos."],
 ], [4.4, 11.8], "Glosario.")
 
-# ================================================================ ANEXO C: ARCHIVOS
-h1("Anexo C. Mapa de archivos y comandos")
+# ================================================================ ANEXO B: ARCHIVOS
+h1("Anexo B. Mapa de archivos y comandos")
 tabla(["Ruta (dentro de Proyecto_Final_RTOS/)", "Qué contiene"], [
     ["`main/main.c`", "El firmware actual (versión corregida v1c)."],
     ["`ia/main_v1_ia.c` y `ia/main_v1_ia_supuestos.md`", "El código y los supuestos de la IA, sin tocar."],
