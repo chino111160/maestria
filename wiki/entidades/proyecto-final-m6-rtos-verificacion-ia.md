@@ -74,14 +74,16 @@ Lo que se entrega:
 
 ### Guía de estudio personal (2026-11-26)
 
-`Proyecto_Final_RTOS/guia_estudio/Guia_Estudio_Proyecto_Final_RTOS.docx` (con copia en PDF) es una guía de 42 páginas pensada para un principiante:
+`Proyecto_Final_RTOS/guia_estudio/Guia_Estudio_Proyecto_Final_RTOS.docx` (con copia en PDF) es una guía de unas 38 páginas pensada para un principiante:
 
 - teoría desde cero (ESP32, RTOS, colas, mutex, ISR, pila, ADC/NTC);
 - las siete capas de verificación y los errores E1–E10;
 - el paso a paso del proyecto;
 - `main.c` explicado línea a línea;
 - números clave y preparación de la defensa;
-- un anexo con la teoría del otro proyecto final de M6 (PCB con ESP32 en Altium, aún no empezado).
+- anexos con un glosario y el mapa de archivos y comandos.
+
+El enunciado `proyecto final pcd.pdf` (PCB con ESP32 en Altium) que está en la misma carpeta **no es un proyecto del usuario**: su único proyecto final de M6 es este.
 
 Se regenera con `python figuras.py && python generar_guia.py`. El `.docx` y el `.pdf` no se versionan.
 
