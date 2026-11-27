@@ -1,10 +1,10 @@
 # Guion de la sustentación (15 min + 5 de preguntas)
 
-Proyecto final M7 · Filtro de Kalman en el motor DC del EPC · mar 1-dic-2026, 18h00–21h00.
+Proyecto final M7 · Filtro de Kalman en el motor DC del EPC · jue 10-dic-2026, 10h30, en el despacho del docente (entrega en ENOVA: dom 29-nov-2026, 23:59).
 Las láminas son las de `Diapositivas_Kalman_Motor.pdf` (versión en lenguaje sencillo, igual que el informe). Los tiempos suman 15 min.
 
 ## Antes de empezar
-- La demostración en vivo depende de si el equipo se puede llevar al aula. Si no, se muestran las figuras y la ventana reproducida (`pf_extensiones_ventana.m`), y se dice claro que los datos se tomaron el 18-nov-2026 en el equipo real.
+- La demostración en vivo depende de si el equipo se puede llevar al despacho del docente. Si no, se muestran las figuras y la ventana reproducida (`pf_extensiones_ventana.m`), y se dice claro que los datos se tomaron el 18-nov-2026 en el equipo real.
 - Tener abiertos: el PDF de las láminas, el informe y MATLAB en la carpeta `proyecto_final/pf_kalman`.
 
 ## Lámina por lámina
