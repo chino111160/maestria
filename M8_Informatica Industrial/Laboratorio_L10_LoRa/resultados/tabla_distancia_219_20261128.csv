@@ -1,5 +1,5 @@
-distancia_m,tramas,fcnt,rssi_dbm,snr_db,margen_snr_db
-5,1,12,-44.0,13.3,28.3
-20,1,13,-64.0,14.3,29.3
-80,1,14,-97.0,9.5,24.5
-200,2,15 16,-104.5,4.3,19.3
+distancia_m,ubicacion,tramas,fcnt,rssi_dbm,snr_db,margen_snr_db,exceso_vs_espacio_libre_db
+5,mismo nivel que la pasarela,1,12,-44.0,13.3,28.3,0.0
+20,nivel diferente,1,13,-64.0,14.3,29.3,8.0
+80,nivel diferente,1,14,-97.0,9.5,24.5,28.9
+200,nivel diferente,2,15 16,-104.5,4.3,19.3,28.5

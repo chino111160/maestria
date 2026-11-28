@@ -3,7 +3,8 @@ r"""Prueba de distancia del L10 (28-nov-2026) sobre el ChirpStack del laboratori
 nodo2 (Heltec V3, 1051DBFFFE51B28C) en bateria, ADR OFF, DR0 = SF10/125 kHz, sub-banda 1; nodo1 (9C139EFFFEA07124)
 fijo junto a la pasarela HT-M7603 como referencia (ADR ON). Tramas descargadas de la pestana «LoRaWAN frames» de
 cada dispositivo (boton Download) y resumidas aqui; puntos y horas anotados por el usuario:
-12h16 a 5 m, 12h17 a 20 m, 12h19 a 80 m, 12h20 a 200 m.
+12h16 a 5 m, 12h17 a 20 m, 12h19 a 80 m, 12h20 a 200 m. A 5 m el nodo estaba en el mismo nivel (piso) que la
+pasarela; a 20, 80 y 200 m, en un nivel diferente (sin linea de vista, con losa/estructura de por medio).
 Uso: .venv\Scripts\python.exe resultados\prueba_distancia_219_20261128.py  -> escribe los dos CSV y la tabla.
 """
 import csv, math, os
@@ -41,6 +42,8 @@ NODO1 = """12:25:44,11,902300000,7,-42,13.8,0,true,10011602436b0b0e99
 12:14:36,2,903300000,7,-27,14.3,5,true,10010d02486b0b0bfc
 12:13:14,1,902700000,7,-21,11.5,2,true,100107024c6b0b0baa
 12:12:09,0,903000000,8,-21,15.8,8,true,1000ff024d00000011"""
+NIVEL = {"5": "mismo nivel que la pasarela", "20": "nivel diferente", "80": "nivel diferente",
+         "200": "nivel diferente"}
 # punto de la prueba para cada FCnt de nodo2 (hora del usuario = llegada al punto)
 PUNTO = {10: ("0", "junto a la pasarela (ya en bateria)"), 11: ("0", "salida"),
          12: ("5", "llegada 12h16"), 13: ("20", "llegada 12h17"),
@@ -75,9 +78,12 @@ tabla, xs, ys = [], [], []
 for d in ["5", "20", "80", "200"]:
     rr = [r for r in n2 if r["distancia_m"] == d]
     rssi = sum(r["rssi_dbm"] for r in rr) / len(rr); snr = sum(r["snr_db"] for r in rr) / len(rr)
-    tabla.append({"distancia_m": d, "tramas": len(rr), "fcnt": " ".join(str(r["fcnt"]) for r in rr),
+    tabla.append({"distancia_m": d, "ubicacion": NIVEL[d], "tramas": len(rr), "fcnt": " ".join(str(r["fcnt"]) for r in rr),
                   "rssi_dbm": round(rssi, 1), "snr_db": round(snr, 1), "margen_snr_db": round(snr + 15, 1)})
     xs.append(math.log10(float(d))); ys.append(rssi)
+for t in tabla:  # perdida adicional respecto a espacio libre (n = 2) tomando 5 m (mismo nivel) como referencia
+    t["exceso_vs_espacio_libre_db"] = round(tabla[0]["rssi_dbm"] - 20 * math.log10(float(t["distancia_m"]) / 5)
+                                            - t["rssi_dbm"], 1)
 mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
 pend = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx) ** 2 for x in xs)
 n_exp = -pend / 10
