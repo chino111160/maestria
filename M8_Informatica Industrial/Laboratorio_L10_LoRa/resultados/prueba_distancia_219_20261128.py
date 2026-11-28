@@ -94,3 +94,34 @@ for t in tabla:
 print(f"Exponente de perdidas (log-distancia, ajuste por minimos cuadrados 5-200 m): n = {n_exp:.2f}")
 snr200 = tabla[-1]["snr_db"]
 print(f"Extrapolacion SF10 (limite SNR -15 dB): margen {snr200+15:.1f} dB -> d_max ~ {200*10**((snr200+15)/(10*n_exp)):.0f} m")
+
+# --- figura para el informe: RSSI y SNR de nodo2 frente a la distancia ---
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+
+b0 = my + n_exp * 10 * mx  # RSSI = b0 - 10 n log10(d)
+fig, ax = plt.subplots(2, 1, figsize=(6, 5.2), sharex=True)
+vistas = set()
+for t in tabla:
+    d = float(t["distancia_m"]); mismo = t["ubicacion"].startswith("mismo")
+    rr = [r for r in n2 if r["distancia_m"] == t["distancia_m"]]
+    for k, r in enumerate(rr):
+        etq = "mismo nivel que la pasarela" if mismo else "nivel diferente"
+        etq = None if etq in vistas else (vistas.add(etq) or etq)
+        ax[0].plot(d, r["rssi_dbm"], "o", color="C0", mfc="C0" if mismo else "white", ms=7, label=etq)
+        ax[1].plot(d, r["snr_db"], "o", color="C1", mfc="C1" if mismo else "white", ms=7)
+    ax[0].annotate(f"FCnt {t['fcnt']}", (d, t["rssi_dbm"]), textcoords="offset points", xytext=(6, 6), fontsize=7)
+dd = np.logspace(math.log10(4), math.log10(260), 60)
+ax[0].plot(dd, b0 - 10 * n_exp * np.log10(dd), "k--", lw=1, label=f"ajuste log-distancia n={n_exp:.1f}")
+ax[0].plot(dd, tabla[0]["rssi_dbm"] - 20 * np.log10(dd / 5), "k:", lw=1, label="espacio libre desde 5 m (n=2)")
+ax[1].axhline(-15, color="C1", ls=":", lw=1, label="SNR minimo SF10 (-15 dB)")
+ax[0].set_ylabel("RSSI (dBm)"); ax[1].set_ylabel("SNR (dB)"); ax[1].set_xlabel("distancia a la pasarela (m)")
+ax[1].set_xscale("log"); ax[1].set_xticks([5, 20, 80, 200]); ax[1].set_xticklabels(["5", "20", "80", "200"])
+ax[0].set_title("nodo2 (Heltec V3), LoRaWAN DR0 = SF10/125 kHz, ADR apagado", fontsize=9)
+ax[0].legend(fontsize=7); ax[1].legend(fontsize=7, loc="lower left"); ax[0].grid(alpha=.3); ax[1].grid(alpha=.3)
+ax[1].set_ylim(-18, 18)
+fig.tight_layout()
+fig.savefig(os.path.join(AQUI, "..", "informe_ieee", "img", "fig_distancia_lorawan_20261128.png"), dpi=150)
+print("figura -> informe_ieee/img/fig_distancia_lorawan_20261128.png")
