@@ -1924,3 +1924,10 @@ El guion de sustentación del Tema 6 se reescribió en el mismo lenguaje sencill
 - **Entregables:** informe IEEE, repositorio y video de respaldo; defensa de 12 min.
 
 Las fechas se publican en el aula virtual. La extensión LoRaWAN ya está casi hecha con el L10 del 28-nov. Hay tres puntos que aclarar con el docente: la sub-banda (la clase dice la 2 y la pasarela del laboratorio usa la 1), ChirpStack frente a The Things Stack, y que el programa Modbus del L10 tiene los papeles de maestro y esclavo invertidos respecto al piso mínimo. Nueva página [Proyecto final M8](entidades/proyecto-final-m8-integrador.md); se actualizaron la página de M8, el índice y pendientes (proyecto, prueba y cierre de la sesión real del L10).
+
+## [2026-11-28] sintesis | Informe del L10 cerrado con lo medido hasta el 28-nov
+A pedido del usuario, el informe IEEE del L10 se cerró con lo que había. Se agregaron dos secciones con datos reales del 28-nov en el ChirpStack del laboratorio (.219):
+- **IV-J, prueba de distancia:** nodo2 en DR0, de 5 a 200 m, PDR 9/10, n = 4,0, y entre 8 y 29 dB de pérdida adicional por el cambio de nivel; el nodo1 quedó como referencia fija.
+- **IV-K, prueba de ADR:** el servidor pasó de SF10 a SF7 y bajó la potencia de 22 a 2 dBm en seis tramas, pero al alejar el nodo no la volvió a subir, así que se perdieron tramas.
+
+La sección «Retos pendientes» pasó a «Alcance final del trabajo»: el Reto 2 queda cubierto en parte por la prueba de distancia, y se enumera lo que no se hizo (ADR largo lejos de la pasarela, fragmentación P2P, ítem 5, serie WiFi, foto y croquis). Queda en 12 páginas y el resumen tiene 137 palabras. La copia para subir es `informe_ieee/Efrain_Alvarado_Informe_L10_final.pdf`; no se subió a la web. Se detuvo el registrador MQTT del ChirpStack propio. Ver [Laboratorio L10](entidades/laboratorio-l10-lora.md).
