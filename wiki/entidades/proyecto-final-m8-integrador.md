@@ -101,6 +101,23 @@ Pista del docente: identificar primero el protocolo por su «firma»: `0x0564` e
 - **Formato del informe:** el del L10 (`Laboratorio_L10_LoRa/informe_ieee/`) ya es LaTeX IEEE a doble columna y sirve de plantilla.
 - **Piso mínimo y extensiones 1, 2 y 4:** el [[taller-6-plc-fisicos|Taller 6]] (leído, sin hacer) cubre justamente Controllino + ESP32 PLC 14 con RS-485, la pasarela RTU→TCP y MQTT con TLS. Los conceptos están en [[../conceptos/protocolos-modbus-opcua-practica]], [[../conceptos/mqtt-publicar-suscribir]] y [[../conceptos/seguridad-en-redes-ot]].
 
+## Propuesta de arquitectura (hito 1, borrador del 28-nov-2026)
+
+[`Proyecto_Final_M8/propuesta/Propuesta_Arquitectura_M8.pdf`](<../../M8_Informatica Industrial/Proyecto_Final_M8/propuesta/>): 3 págs. en LaTeX IEEE, pendiente del visto bueno del docente. Decisiones:
+
+- **Alcance:** piso mínimo más las extensiones **3 (LoRaWAN)** y **4 (seguridad)**. La 2 queda como opcional, porque la 4 ya monta el MQTT con TLS.
+- **Proceso simulado:** un recinto con ventilación. El relé 4 (SPST) hace de ventilador, con un control todo-nada con histéresis de 2 °C.
+- **Alarmas:** alta temperatura (SP + 5 °C), falla del sensor y falla de comunicación (3 consultas fallidas o el latido parado). Ante una falla, el relé pasa a un estado seguro.
+- **Mapa Modbus del esclavo** (ESP32 PLC 14, id 1, 19 200 8N1):
+  - registros 0–3, que lee el maestro con FC03: temperatura en décimas de °C, lectura cruda del ADC, estado y latido;
+  - registros 10–11, que escribe el maestro con FC06: estado del relé y alarmas, y la consigna. Así el PLC 14 puede incluirlos en su trama LoRaWAN sin que la telemetría salga del maestro.
+- **Trama LoRaWAN v2** (9 B, puerto 10, cabe en DR0): versión y bits de estado, temperatura, consigna y marca de tiempo. Extiende el codec del L10.
+- **Zonas IEC 62443:**
+  - zona OT (todo el lazo, SL objetivo 2, sin IP expuesta);
+  - zona de supervisión (servidor LoRaWAN, bróker MQTT con TLS 8883 y token, ThingsBoard; SL 1);
+  - **único conducto entre ellas: LoRaWAN**, cifrado y solo de subida, así que nada de la supervisión escribe en el lazo.
+- **Preguntas al docente** (sección VIII): ChirpStack y sub-banda 1, el sensor y su borne, el estado seguro del relé, cómo evidenciar el RS-485 y los integrantes y fechas.
+
 ## Diferencias que hay que aclarar con el docente
 
 - **Sub-banda:** la clase fija TTN_US en la sub-banda 2. La pasarela HT-M7603 del laboratorio estuvo el 28-nov en la **sub-banda 1** (canales 0–7 y 64), y los nodos se pasaron a esa.

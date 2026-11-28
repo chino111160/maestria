@@ -1931,3 +1931,13 @@ A pedido del usuario, el informe IEEE del L10 se cerró con lo que había. Se ag
 - **IV-K, prueba de ADR:** el servidor pasó de SF10 a SF7 y bajó la potencia de 22 a 2 dBm en seis tramas, pero al alejar el nodo no la volvió a subir, así que se perdieron tramas.
 
 La sección «Retos pendientes» pasó a «Alcance final del trabajo»: el Reto 2 queda cubierto en parte por la prueba de distancia, y se enumera lo que no se hizo (ADR largo lejos de la pasarela, fragmentación P2P, ítem 5, serie WiFi, foto y croquis). Queda en 12 páginas y el resumen tiene 137 palabras. La copia para subir es `informe_ieee/Efrain_Alvarado_Informe_L10_final.pdf`; no se subió a la web. Se detuvo el registrador MQTT del ChirpStack propio. Ver [Laboratorio L10](entidades/laboratorio-l10-lora.md).
+
+## [2026-11-28] sintesis | Proyecto final M8: borrador de la propuesta de arquitectura (hito 1)
+Primer entregable del proyecto integrador: `M8_Informatica Industrial/Proyecto_Final_M8/propuesta/Propuesta_Arquitectura_M8.tex`, que compila a un PDF de 3 páginas en LaTeX IEEE. Incluye:
+- el diagrama de la red, en 4 niveles CIM y 2 zonas IEC 62443;
+- el piso mínimo, con el mapa de registros Modbus y el control con histéresis y estados seguros;
+- la extensión 3, con una trama LoRaWAN v2 de 9 B;
+- la extensión 4, con MQTT/TLS 8883, VLAN y Wireshark antes/después;
+- una tabla de protocolos y evidencias, el plan, los riesgos y 5 preguntas para el docente.
+
+Los integrantes y varios detalles quedan marcados «por definir». El proyecto es aparte del L10 (que ya se cerró), pero reutiliza su trabajo en la extensión 3. Ver [Proyecto final M8](entidades/proyecto-final-m8-integrador.md).
