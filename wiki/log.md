@@ -1941,3 +1941,7 @@ Primer entregable del proyecto integrador: `M8_Informatica Industrial/Proyecto_F
 - una tabla de protocolos y evidencias, el plan, los riesgos y 5 preguntas para el docente.
 
 Los integrantes y varios detalles quedan marcados «por definir». El proyecto es aparte del L10 (que ya se cerró), pero reutiliza su trabajo en la extensión 3. Ver [Proyecto final M8](entidades/proyecto-final-m8-integrador.md).
+
+## [2026-11-28] sintesis | Informe L10 en lenguaje sencillo
+
+A pedido del usuario («está muy técnico»), el informe del L10 (`M8_Informatica Industrial/Laboratorio_L10_LoRa/informe_ieee/Informe_L10_LoRa_IEEE.tex`) se reescribió con el mismo criterio que el proyecto de M6 del 27-nov. Se mantienen los datos, los cuadros, las figuras y el orden IEEE. Cambia la redacción: frases cortas, cada término explicado la primera vez que aparece, listas donde antes había párrafos largos y un glosario nuevo (Cuadro «Términos usados en este informe»). Ahora tiene 13 págs. y el resumen 146 palabras. La versión técnica quedó en `reciclaje/M8_Informatica Industrial/Laboratorio_L10_LoRa/version_tecnica/` (en el manifiesto). Sigue **sin subir** a la web hasta que el docente dé la fecha de reemplazo.
