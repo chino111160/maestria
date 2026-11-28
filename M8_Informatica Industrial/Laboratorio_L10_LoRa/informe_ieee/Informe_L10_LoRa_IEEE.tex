@@ -31,7 +31,7 @@ efrain.alvarado@ucuenca.edu.ec}}
 \maketitle
 
 \begin{abstract}
-Se documenta el laboratorio L10 en dos frentes. Primero, un enlace LoRa punto a punto entre dos nodos reales (ESP32-S3, SX1262): en campo, de 100 a 335~m, la pérdida ajusta un exponente de 2,88 y una nave añade de 16 a 28~dB. Segundo, una red LoRaWAN US915 con OTAA, montada sobre un banco virtual: un nodo de clase A lee un controlador por Modbus RTU y envía una trama de 9~B que llega decodificada a un tablero MQTT. El tiempo en el aire calculado coincide con el del banco, y el envío por excepción reduce los mensajes de 30 a 12 en 30~min. Con radio real, un Heltec V3 se unió en 49,6~s; luego un ChirpStack propio atendió la unión de tres nodos, y en DR0 llegaron 9 de 10 tramas hasta 200~m (exponente 4,0). RSSI y SNR del banco son simulados; el Reto~2 sigue pendiente.
+Se documenta el laboratorio L10 en dos frentes. Primero, un enlace LoRa punto a punto entre dos nodos reales (ESP32-S3, SX1262): en campo, de 100 a 335~m, la pérdida ajusta un exponente de 2,88 y una nave añade de 16 a 28~dB. Segundo, una red LoRaWAN US915 con OTAA, montada sobre un banco virtual: un nodo de clase A lee un controlador por Modbus RTU y envía una trama de 9~B que llega decodificada a un tablero MQTT. El envío por excepción reduce los mensajes de 30 a 12 en 30~min. Con radio real, un ChirpStack propio atendió la unión de tres nodos; en DR0 llegaron 9 de 10 tramas hasta 200~m, y el ADR bajó la potencia de 22 a 2~dBm sin volver a subirla al alejar el nodo. RSSI y SNR del banco son simulados; el Reto~2 sigue pendiente.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -371,6 +371,56 @@ $d$ (m) & Ubicación & FCnt & RSSI (dBm) & SNR (dB) & Margen (dB) & Exceso (dB) 
 
 \textbf{Qué no se afirma.} Esa cifra de alcance es una extrapolación, no una medida. Hay cuatro distancias y una trama por punto (dos a 200~m), así que el RSSI y el SNR de cada punto son medidas sueltas y el 90~\% es un PDR global, no uno por punto. Además, el ruido implícito del 8 de noviembre se midió con el receptor SX1262 de un nodo, no con la pasarela. Con SNR positivos y altos tampoco se infiere nada del ruido (véanse las medidas de campo de la Parte~0, más abajo). No se registraron los obstáculos de cada punto más allá del cambio de nivel.
 
+\subsection{Prueba de ADR (28 de noviembre)}\label{sec:res_adr}
+\textbf{Montaje.} Tras la prueba de distancia, el nodo2 volvió junto a la pasarela con la misma sesión (DevAddr 017BAE40), conectado por USB y sin quitarle la batería. A las 12:38:21 se le activó el ADR con una orden por serie, sin reiniciarlo. En la \emph{fase~1} quedó junto a la pasarela unos 9~min. En la \emph{fase~2} se desconectó el USB a las 12:47:22 y se llevó el nodo con batería al punto de 200~m del otro nivel, al que llegó a las 12:49, y de vuelta hacia las 12:53. Las órdenes del servidor (\code{LinkADRReq}) y las respuestas del nodo (\code{LinkADRAns}) se leyeron de las tramas guardadas por ChirpStack. Los envíos del nodo salen de su registro serie, lo que permite contar también las tramas que no llegaron. En US915 el servidor fija la potencia con un índice $i$ que equivale a $30-2i$~dBm~\cite{rp002}. Son valores nominales: el SX1262 del Heltec no pasa de 22~dBm y la potencia radiada no se midió.
+
+\begin{table}[t]
+\centering
+\caption{Prueba de ADR del nodo2: potencia con que salió cada trama y orden que envió el servidor después (todas en DR3 y canales 0 a 7).}
+\label{tab:adr}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llcrrrl}
+\toprule
+Hora & FCnt & SF & $P$ (dBm) & RSSI & SNR & Orden posterior \\
+\midrule
+12:39:26 & 31 & 10 & 22 & $-31$ & 13,8 & SF7, $i=3$ (22) \\
+12:40:46 & 32 & 7 & 22 & $-30$ & 11,8 & $i=6$ (18) \\
+12:42:02 & 33 & 7 & 18 & \multicolumn{2}{c}{perdida} & --- \\
+12:43:15 & 34 & 7 & 18 & $-34$ & 14,5 & $i=7$ (16) \\
+12:44:26 & 35 & 7 & 16 & $-28$ & 12,0 & $i=10$ (10) \\
+12:45:32 & 36 & 7 & 10 & $-40$ & 13,5 & $i=13$ (4) \\
+12:46:45 & 37 & 7 & 4 & $-40$ & 13,3 & $i=14$ (2) \\
+\midrule
+12:48:03 & 38 & 7 & 2 & $-85$ & 9,5 & --- \\
+12:49:19 & 39 & 7 & 2 & $-112$ & $-2{,}3$ & --- \\
+$\approx$12:50:30 & 40 & 7 & 2 & \multicolumn{2}{c}{perdida} & --- \\
+12:51:48 & 41 & 7 & 2 & $-86$ & 13,8 & --- \\
+12:52:54 & 42 & 7 & 2 & $-42$ & 14,5 & --- \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{\columnwidth}{\scriptsize RSSI en dBm y SNR en dB. Arriba, fase~1 (junto a la pasarela); abajo, fase~2 (FCnt~38 de ida, 39 en el punto de 200~m, 40 en ese punto o al iniciar el regreso, 41 de regreso y 42 de vuelta junto a la pasarela).}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig_adr_20261128.png}
+\caption{Prueba de ADR del nodo2: potencia nominal ordenada por el servidor, RSSI y SNR de cada trama. Línea verde, activación del ADR; magenta, se desconecta el USB y el nodo se aleja; discontinuas grises, tramas perdidas.}
+\label{fig:adr}
+\end{figure}
+
+\textbf{Resultados.} El Cuadro~\ref{tab:adr} y la Fig.~\ref{fig:adr} resumen la prueba.
+\begin{itemize}
+\item \emph{Fase 1: el ADR optimiza.} En la primera trama tras activarlo, el servidor subió el nodo de DR0 a DR3 (SF10 a SF7), con lo que el tiempo en el aire bajó de 370 a 61~ms, 6 veces menos. Luego bajó la potencia en cinco pasos, uno por trama, de 22 a 2~dBm (el índice 14, el mínimo de US915). El nodo aceptó cada orden (\code{LinkADRAns} con los tres bits a~1). El RSSI bajó de $-30$ a $-40$~dBm, menos que los 20~dB de la potencia, porque a tan poca distancia varía unos $\pm6$~dB entre tramas por las reflexiones. El SNR siguió entre 12 y 14,5~dB, de modo que el margen sobraba. Llegaron 6 de 7 tramas. La perdida, FCnt~33, salió junto a la pasarela a 18~dBm; lo más probable es un choque con otro grupo en la pasarela compartida \verif. Con ella se perdió la respuesta a la orden anterior, y el servidor siguió con la siguiente.
+\item \emph{Fase 2: el ADR no reacciona al alejarse.} Con 2~dBm y SF7, en el punto de 200~m la FCnt~39 llegó con $-112$~dBm y $-2{,}3$~dB de SNR, a solo 5~dB del mínimo de SF7 ($-7{,}5$~dB), y la FCnt~40 se perdió. Llegaron 4 de 5. El servidor no volvió a subir la potencia en ningún momento. En la prueba de distancia, el mismo punto con SF10 y la potencia original dio $-104{,}5$~dBm y 4,3~dB de SNR.
+\end{itemize}
+
+\textbf{Interpretación.} El algoritmo por defecto de ChirpStack decide con el mayor SNR del historial de las últimas tramas (hasta 20) \verif. Ese historial todavía contenía las tramas de 12 a 14,5~dB de la fase~1, así que el margen calculado seguía siendo alto. El resultado es una asimetría: el servidor baja la potencia enseguida, pero tarda en subirla. Un nodo que se mueve, o cuyo enlace empeora, justo después de un ajuste pierde tramas hasta que el historial se renueva. El propio nodo tampoco lo corrige pronto: LoRaWAN solo le hace bajar el DR por su cuenta tras unas 64 tramas sin respuesta del servidor (\code{ADR\_ACK\_LIMIT})~\cite{ts001}, más de una hora a este ritmo. Por eso el ADR conviene a nodos fijos, como el de un tanque o una bomba, y no a nodos que se desplazan.
+
+\textbf{Qué no se afirma.} La fase~2 duró unos 6~min, con una sola trama en el punto de 200~m, así que no se observó si el servidor acaba subiendo la potencia ni cuánto tarda. La regla del historial de ChirpStack se dedujo de la conducta observada; no se contrastó con su código ni con su documentación. La causa de la pérdida de la FCnt~33 no se comprobó.
+
 \subsection{Reto 1: envío por excepción}
 \textbf{Escenario y regla.} El nodo (\code{esp32plc\_l10\_excepcion.ino}) lee el Controllino y transmite la trama de 9~B solo si es la primera lectura, si cambia una alarma, si la temperatura o el nivel difieren $\ge 2{,}0$ de lo \emph{último enviado}, o si pasaron 30~min sin enviar (latido); entre envíos guarda 40~s, el periodo mínimo al 1~\% de ciclo en DR0 (370,7~ms$/0{,}01=37{,}1$~s). Como no hay planta, durante 30~min (31 de grabación) se impusieron al Controllino, cada 5~s por la API del banco, una temperatura y un nivel \emph{sintéticos} (rampas de $+4$, $-3$, $+10$ y $-5$~\textdegree C; caída del nivel de 35 puntos y regreso). Es un escenario inventado para ejercitar la regla, no datos de proceso.
 
@@ -434,7 +484,7 @@ Los ítems 2, 4, 6, 7 y 8 se resuelven con las ecuaciones de la sección~\ref{se
 \textbf{Contraste de hipótesis (ítem 8).} La guía pide escribir tres hipótesis antes de encender el banco; no se escribieron entonces, de modo que lo siguiente son predicciones calculadas después y contrastadas con los datos, no hipótesis previas. (a)~El tiempo en el aire de 22~B de SF7 a SF10 crece 6,55 veces (370,7/56,6) y no $2^3=8$, porque preámbulo y cabecera fijos no escalan igual; los tiempos que informó el banco coinciden con los calculados (sección~\ref{sec:res}). (b)~La sobrecarga son 13~B y $\eta=40{,}9$~\%: confirmado, las tramas de datos del banco son de 22~B con 9~B útiles. (c)~Con OTAA, tras reiniciar el nodo la unión se repite, la DevAddr cambia y el primer ascendente llega con FCnt~0 y es aceptado: observado en la Parte~II. Con ABP el servidor ignoraría las tramas hasta que el contador supere el último visto; esto no se probó, se afirma por la guía.
 
 \subsection{Retos pendientes}
-\pend{reto 2 de la guía (presencial, con el Heltec V3 y la pasarela real), la prueba de ADR alejando el nodo (la unión en el ChirpStack propio y una prueba de distancia con ADR apagado se hicieron el 28 de noviembre, sección~\ref{sec:res_distancia}),fragmentación del mensaje de unos 2\,000 caracteres del taller P2P, ítem 5 del \S i (latencia de Modbus TCP, MQTT sobre WiFi y LoRaWAN, que necesita datos de L7 y L9), serie WiFi superpuesta en el tablero, fotografía del montaje con la antena y croquis de las tres posiciones.}
+\pend{reto 2 de la guía (presencial, con el Heltec V3 y la pasarela real), una fase de ADR más larga lejos de la pasarela, para ver cuándo el servidor vuelve a subir la potencia (la unión en el ChirpStack propio, la prueba de distancia y la de ADR se hicieron el 28 de noviembre, secciones~\ref{sec:res_distancia} y~\ref{sec:res_adr}), fragmentación del mensaje de unos 2\,000 caracteres del taller P2P, ítem 5 del \S i (latencia de Modbus TCP, MQTT sobre WiFi y LoRaWAN, que necesita datos de L7 y L9), serie WiFi superpuesta en el tablero, fotografía del montaje con la antena y croquis de las tres posiciones.}
 
 \section{Discusión y límites}\label{sec:disc}
 \textbf{Diseño de la trama.} Las décimas de grado en 16~bits cubren de 0 a 6\,553,5 con resolución de 0,1, y el truncamiento de $c\cdot1000/1023$ introduce un error menor que 0,1 (350 cuentas dan 34,2 y no 34,21). La marca de 32~bits en segundos Unix se desborda en 2106. El byte de versión permite evolucionar el formato, y 9~B caben en los 11~B del DR0 mientras no haya comandos MAC pendientes (véase el Reto~1), por lo que no hace falta un DR mayor.
@@ -449,13 +499,13 @@ Los ítems 2, 4, 6, 7 y 8 se resuelven con las ecuaciones de la sección~\ref{se
 \item El presupuesto usa ganancias de antena supuestas (2~dBi) y sensibilidades de la fórmula, no de la hoja de datos; la potencia efectiva del radio no se midió.
 \item En el P2P los nodos llevan firmware propio; el enlace no es LoRaWAN y no prueba OTAA ni ADR.
 \item Los tiempos de recuperación de los fallos son aproximados (ciclo de reintento de 30~s).
-\item La prueba LoRaWAN del 25 de noviembre se hizo a pocos metros y la distancia no se midió; la del 28 llega solo a 200~m, con cuatro puntos, una trama por punto y sin registrar los obstáculos más allá del cambio de nivel. La temperatura y el nivel del nodo son simulados, y su tiempo en el aire es el que calcula RadioLib, no uno medido. Las uniones las atendió el servidor del docente, porque la pasarela era compartida, así que el servidor propio no descifró las tramas del nodo.
+\item La prueba LoRaWAN del 25 de noviembre se hizo a pocos metros y la distancia no se midió; la del 28 llega solo a 200~m, con cuatro puntos, una trama por punto y sin registrar los obstáculos más allá del cambio de nivel. La fase lejana de la prueba de ADR duró unos 6~min, sin llegar a ver si el servidor vuelve a subir la potencia. La temperatura y el nivel del nodo son simulados, y su tiempo en el aire es el que calcula RadioLib, no uno medido. Las uniones las atendió el servidor del docente, porque la pasarela era compartida, así que el servidor propio no descifró las tramas del nodo.
 \item Los cálculos del \S i (eficiencia, capacidad, clase A, autonomía) usan las corrientes y la pila de la guía del banco, no medidas, y el ítem 5 de ese apartado no se hizo.
 \item No se leyó el texto original de TS001 ni de RP002: sus valores (carga útil de DR0, permanencia de 400~ms, derivación de claves, canales) se contrastaron con la documentación de TTN y con RadioLib y LoRaMac-node. La tabla de sensibilidad de la hoja de datos del SX1262 no se consultó; lo marcado como sin verificar queda sin contrastar con ella.
 \end{itemize}
 
 \section{Conclusiones}
-Se completaron la Parte~0 en su verificación a corta distancia y las Partes~I a V del L10 sobre un banco virtual: el nodo se une por OTAA en la sub-banda 2, envía una trama de 9~B con temperatura, nivel y alarmas, el servidor la decodifica y Node-RED la publica en el tablero, con 7 de 7 en la verificación automática. Los tiempos en el aire calculados coinciden con los de la pasarela del banco, y los tres fallos provocados se distinguen por la capa en que aparecen, aunque el nodo los muestre igual. El barrido de SF y posición concuerda con el presupuesto de enlace dentro del banco (PDR 60 y 95~\% en P3 con SF7 y SF9) y el SF12 en modo radio llega al 100~\% con un tiempo en el aire que no cabe en el límite de 400~ms. El envío por excepción (Reto~1) entregó los cambios de alarma con 5 a 42~s de retraso con 12 mensajes en 30~min, y destapó que la respuesta MAC pendiente bloquea los envíos en DR0. Las medidas de campo con radio real (100 a 335~m, SF7, SF9 y SF12) dan un exponente de pérdida de 2,9 con espacio libre fijado, 16 a 28~dB de pérdida adicional por la nave y un ruido implícito de unos $-103{,}5$~dBm, 13,5~dB por encima del que supone la fórmula, de modo que la sensibilidad efectiva queda por encima de la de la hoja de datos. Con radio real en LoRaWAN, un Heltec V3 se unió por OTAA en 49,6~s a través de la pasarela HT-M7603. Un ChirpStack propio en Docker recibió sus tramas y las de otros nodos (SF8/500~kHz a $-44$~dBm y 15~dB de SNR), con la misma secuencia y el mismo formato que el banco. El 28 de noviembre ese servidor atendió la unión de tres nodos reales (dos Heltec V3 y un ESP32 PLC~14 con RN2903). En la prueba de distancia en DR0 llegaron 9 de 10 tramas hasta 200~m, con el receptor en otro nivel: el exponente de pérdida subió a 4,0 y el cambio de nivel añadió de 8 a 29~dB. Faltan los puntos de 400 a 600~m, la prueba de ADR, el Reto~2 y la tabla de sensibilidad del SX1262, así que el alcance solo se extrapola.
+Se completaron la Parte~0 en su verificación a corta distancia y las Partes~I a V del L10 sobre un banco virtual: el nodo se une por OTAA en la sub-banda 2, envía una trama de 9~B con temperatura, nivel y alarmas, el servidor la decodifica y Node-RED la publica en el tablero, con 7 de 7 en la verificación automática. Los tiempos en el aire calculados coinciden con los de la pasarela del banco, y los tres fallos provocados se distinguen por la capa en que aparecen, aunque el nodo los muestre igual. El barrido de SF y posición concuerda con el presupuesto de enlace dentro del banco (PDR 60 y 95~\% en P3 con SF7 y SF9) y el SF12 en modo radio llega al 100~\% con un tiempo en el aire que no cabe en el límite de 400~ms. El envío por excepción (Reto~1) entregó los cambios de alarma con 5 a 42~s de retraso con 12 mensajes en 30~min, y destapó que la respuesta MAC pendiente bloquea los envíos en DR0. Las medidas de campo con radio real (100 a 335~m, SF7, SF9 y SF12) dan un exponente de pérdida de 2,9 con espacio libre fijado, 16 a 28~dB de pérdida adicional por la nave y un ruido implícito de unos $-103{,}5$~dBm, 13,5~dB por encima del que supone la fórmula, de modo que la sensibilidad efectiva queda por encima de la de la hoja de datos. Con radio real en LoRaWAN, un Heltec V3 se unió por OTAA en 49,6~s a través de la pasarela HT-M7603. Un ChirpStack propio en Docker recibió sus tramas y las de otros nodos (SF8/500~kHz a $-44$~dBm y 15~dB de SNR), con la misma secuencia y el mismo formato que el banco. El 28 de noviembre ese servidor atendió la unión de tres nodos reales (dos Heltec V3 y un ESP32 PLC~14 con RN2903). En la prueba de distancia en DR0 llegaron 9 de 10 tramas hasta 200~m, con el receptor en otro nivel: el exponente de pérdida subió a 4,0 y el cambio de nivel añadió de 8 a 29~dB. Con ADR, el servidor llevó el nodo de SF10 a SF7 y su potencia de 22 a 2~dBm en seis tramas, pero al alejarlo a 200~m no la volvió a subir y se perdieron tramas: baja la potencia enseguida y tarda en subirla, por lo que el ADR conviene a nodos fijos. Faltan los puntos de 400 a 600~m, el Reto~2 y la tabla de sensibilidad del SX1262, así que el alcance solo se extrapola.
 
 \begin{thebibliography}{9}
 \bibitem{ts001} LoRa Alliance, ``LoRaWAN L2 1.0.4 Specification (TS001-1.0.4).''

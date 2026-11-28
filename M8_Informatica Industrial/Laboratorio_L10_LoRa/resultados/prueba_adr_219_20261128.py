@@ -3,7 +3,7 @@ r"""Prueba de ADR del L10 (28-nov-2026) sobre el ChirpStack del laboratorio (192
 nodo2 (Heltec V3, 1051DBFFFE51B28C, DevAddr 017BAE40) venia de la prueba de distancia en DR0 con ADR apagado. A las
 12:38:21 se activo el ADR por serie (orden `adr`, sin reiniciar) con el nodo junto a la pasarela (fase 1). A las
 12:47:22 se desconecto el USB (con bateria) y el nodo se llevo hacia el punto de 200 m del otro nivel y de vuelta
-(fase 2, regreso hacia las 12:53). Ascendentes y ordenes LinkADRReq bajadas de la pestana «LoRaWAN frames» (boton
+(fase 2: llegada a 200 m a las 12h49 segun el usuario, regreso hacia las 12:53). Ascendentes y ordenes LinkADRReq bajadas de la pestana «LoRaWAN frames» (boton
 Download); envios del nodo del registro serie resultados/adr_nodo2_20261128_serie.log (la FCnt 33 consta como enviada
 a las 12:42:02 y no llego; la 40 no llego y cae en el tramo en que no habia registro serie).
 Potencia en US915 (RP002): indice i -> 30 - 2 i dBm nominal; el SX1262 del Heltec no pasa de 22 dBm.
@@ -38,8 +38,9 @@ filas, pot = [], 0  # antes de la prueba: ADR apagado y potencia maxima (indice 
 for l in UP.splitlines():
     h, fc, fr, sf, rs, sn, ca, ans, pl = l.split(",")
     fc = int(fc)
-    fase = "0 (ADR apagado)" if fc < 31 else ("1 junto a la pasarela" if fc <= 37 else
-                                             ("2 alejandose / 200 m" if fc <= 41 else "2 de vuelta"))
+    fase = "0 (ADR apagado)" if fc < 31 else ("1 junto a la pasarela" if fc <= 37 else {
+        38: "2 camino a 200 m", 39: "2 en 200 m (llegada 12h49)", 40: "2 en 200 m o inicio del regreso",
+        41: "2 regreso"}.get(fc, "2 de vuelta junto a la pasarela"))
     filas.append({"hora_local": "2026-11-28 " + h, "fcnt": fc, "fase": fase, "sf": int(sf), "dr": 0 if sf == "10" else 3,
                   "indice_potencia": pot, "potencia_dbm": dbm(pot), "recibida": bool(rs),
                   "rssi_dbm": int(rs) if rs else "", "snr_db": float(sn) if sn else "", "freq_hz": fr, "canal": ca,

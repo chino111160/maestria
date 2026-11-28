@@ -7,8 +7,8 @@ hora_local,fcnt,fase,sf,dr,indice_potencia,potencia_dbm,recibida,rssi_dbm,snr_db
 2026-11-28 12:44:26,35,1 junto a la pasarela,7,3,7,16,True,-28,12.0,902700000,2,True,LinkADRReq DR3 indice 10 (10 dBm) NbTrans 1,1000c102756b0b12fc
 2026-11-28 12:45:32,36,1 junto a la pasarela,7,3,10,10,True,-40,13.5,902900000,3,True,LinkADRReq DR3 indice 13 (4 dBm) NbTrans 1,1000bc02676b0b133d
 2026-11-28 12:46:45,37,1 junto a la pasarela,7,3,13,4,True,-40,13.3,903100000,4,True,LinkADRReq DR3 indice 14 (2 dBm) NbTrans 1,1000b4026a6b0b1385
-2026-11-28 12:48:03,38,2 alejandose / 200 m,7,3,14,2,True,-85,9.5,902700000,2,True,,1000ac025e6b0b13d3
-2026-11-28 12:49:19,39,2 alejandose / 200 m,7,3,14,2,True,-112,-2.3,903100000,4,False,,1000b0025c6b0b1420
-2026-11-28 12:50:30,40,2 alejandose / 200 m,7,3,14,2,False,,,,,False,,
-2026-11-28 12:51:48,41,2 alejandose / 200 m,7,3,14,2,True,-86,13.8,902900000,3,False,,1000b502676b0b14b5
-2026-11-28 12:52:54,42,2 de vuelta,7,3,14,2,True,-42,14.5,903700000,7,False,,1000b4026d6b0b14f6
+2026-11-28 12:48:03,38,2 camino a 200 m,7,3,14,2,True,-85,9.5,902700000,2,True,,1000ac025e6b0b13d3
+2026-11-28 12:49:19,39,2 en 200 m (llegada 12h49),7,3,14,2,True,-112,-2.3,903100000,4,False,,1000b0025c6b0b1420
+2026-11-28 12:50:30,40,2 en 200 m o inicio del regreso,7,3,14,2,False,,,,,False,,
+2026-11-28 12:51:48,41,2 regreso,7,3,14,2,True,-86,13.8,902900000,3,False,,1000b502676b0b14b5
+2026-11-28 12:52:54,42,2 de vuelta junto a la pasarela,7,3,14,2,True,-42,14.5,903700000,7,False,,1000b4026d6b0b14f6
