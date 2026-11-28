@@ -1,0 +1,14 @@
+hora_local,fcnt,fase,sf,dr,indice_potencia,potencia_dbm,recibida,rssi_dbm,snr_db,freq_hz,canal,linkadrans,orden_servidor,frm_payload
+2026-11-28 12:38:17,30,0 (ADR apagado),10,0,0,22,True,-30,14.0,902500000,1,False,,1000e002926b0b1189
+2026-11-28 12:39:26,31,1 junto a la pasarela,10,0,0,22,True,-31,13.8,903100000,4,False,LinkADRReq DR3 indice 3 (22 dBm) NbTrans 2,1000dc02886b0b11cf
+2026-11-28 12:40:46,32,1 junto a la pasarela,7,3,3,22,True,-30,11.8,902700000,2,True,LinkADRReq DR3 indice 6 (18 dBm) NbTrans 1,1000d402926b0b121d
+2026-11-28 12:42:02,33,1 junto a la pasarela,7,3,6,18,False,,,902300000,0,True,,
+2026-11-28 12:43:15,34,1 junto a la pasarela,7,3,6,18,True,-34,14.5,903100000,4,False,LinkADRReq DR3 indice 7 (16 dBm) NbTrans 1,1000c602836b0b12b4
+2026-11-28 12:44:26,35,1 junto a la pasarela,7,3,7,16,True,-28,12.0,902700000,2,True,LinkADRReq DR3 indice 10 (10 dBm) NbTrans 1,1000c102756b0b12fc
+2026-11-28 12:45:32,36,1 junto a la pasarela,7,3,10,10,True,-40,13.5,902900000,3,True,LinkADRReq DR3 indice 13 (4 dBm) NbTrans 1,1000bc02676b0b133d
+2026-11-28 12:46:45,37,1 junto a la pasarela,7,3,13,4,True,-40,13.3,903100000,4,True,LinkADRReq DR3 indice 14 (2 dBm) NbTrans 1,1000b4026a6b0b1385
+2026-11-28 12:48:03,38,2 alejandose / 200 m,7,3,14,2,True,-85,9.5,902700000,2,True,,1000ac025e6b0b13d3
+2026-11-28 12:49:19,39,2 alejandose / 200 m,7,3,14,2,True,-112,-2.3,903100000,4,False,,1000b0025c6b0b1420
+2026-11-28 12:50:30,40,2 alejandose / 200 m,7,3,14,2,False,,,,,False,,
+2026-11-28 12:51:48,41,2 alejandose / 200 m,7,3,14,2,True,-86,13.8,902900000,3,False,,1000b502676b0b14b5
+2026-11-28 12:52:54,42,2 de vuelta,7,3,14,2,True,-42,14.5,903700000,7,False,,1000b4026d6b0b14f6
