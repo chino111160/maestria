@@ -1914,3 +1914,13 @@ El usuario encontró demasiado técnicos el informe y las diapositivas y pidió 
 ## [2026-11-27] sintesis | Guion sencillo y PowerPoint con notas del proyecto final M6
 
 El guion de sustentación del Tema 6 se reescribió en el mismo lenguaje sencillo que las diapositivas. Añade un glosario corto y conserva los tiempos, la demo, el plan B y las preguntas probables. Nuevo `diapositivas/generar_pptx.py`, que crea un PowerPoint de 12 diapositivas con el guion en las notas del orador; el `.pptx` no se versiona. Se hizo commit y push del informe, las diapositivas, el guion y el script. Ver [Proyecto final M6](entidades/proyecto-final-m6-rtos-verificacion-ia.md).
+
+## [2026-11-28] ingest | Sesión 16 de M8: cierre del curso, prueba U5–U7 y enunciado del proyecto final
+`M8_Informatica Industrial/Clase12_Cierre_Proyecto_INI.pdf` (59 láminas; título interno «Sesión 16 de 16»). El PDF ya estaba en la carpeta del módulo, idéntico al de Descargas. Trae tres bloques: el repaso de RA1–RA4, la prueba escrita U5–U7 (15 min, sin apuntes, con el desglose de una trama) y el enunciado del **proyecto final integrador (30 %)**.
+
+- **Piso mínimo:** Modbus RTU por RS-485 con el ESP32 PLC 14 como esclavo (temperatura en un holding register) y el Controllino Mega como maestro (lógica y relé), más el HMI Stone por RS-232.
+- **Extensiones:** al menos 2 de 5 (Modbus TCP, MQTT nativo a ThingsBoard, LoRaWAN, seguridad TLS/IEC 62443, HMI de varias páginas).
+- **Rúbrica:** 8 + 5 + 2 + 4 + 3 + 5 + 3 = 30 %.
+- **Entregables:** informe IEEE, repositorio y video de respaldo; defensa de 12 min.
+
+Las fechas se publican en el aula virtual. La extensión LoRaWAN ya está casi hecha con el L10 del 28-nov. Hay tres puntos que aclarar con el docente: la sub-banda (la clase dice la 2 y la pasarela del laboratorio usa la 1), ChirpStack frente a The Things Stack, y que el programa Modbus del L10 tiene los papeles de maestro y esclavo invertidos respecto al piso mínimo. Nueva página [Proyecto final M8](entidades/proyecto-final-m8-integrador.md); se actualizaron la página de M8, el índice y pendientes (proyecto, prueba y cierre de la sesión real del L10).

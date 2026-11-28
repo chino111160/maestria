@@ -19,7 +19,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [M5 — Redes Complejas](modulos/m5-redes-complejas.md) — BFS/DFS, Dijkstra/Floyd-Warshall, flujo máximo, Louvain, K-means, percolación; proyecto SynchroCity (tesis) y red IEEE 24-bus. **Completo.**
 - [M6 — Diseño Electrónico y Sistemas Embebidos](modulos/m6-diseno-electronico-sistemas-embebidos.md) — Altium, PCB, esquemáticos jerárquicos, sistemas embebidos ESP32. **Completo** (sílabo, Capítulo 1, serie de 8 ejemplos, práctica 1).
 - [M7 — Modelado e Identificación](modulos/m7-modelado-identificacion.md) — sistemas LTI, modelado paramétrico, espacio de estados, filtro de Kalman, observadores, validación de modelos. **Completo: las 7 clases + todos los proyectos aplicados del vault ingeridos.**
-- [M8 — Informática Industrial](modulos/m8-informatica-industrial.md) — redes industriales, Industria 4.0, pirámide CIM/Purdue, control vs. datos, laboratorio OT en Docker. **Completo** (Clase 1, Clase 2, registro de instalación OT-Lab, Talleres 1 y 5 Docker).
+- [M8 — Informática Industrial](modulos/m8-informatica-industrial.md) — redes industriales, Industria 4.0, pirámide CIM/Purdue, control vs. datos, laboratorio OT en Docker. **Completo** (Clase 1, Clase 2, registro de instalación OT-Lab, Talleres 1 y 5 Docker); la Sesión 16 (cierre) trae el enunciado del proyecto final integrador (2026-11-28).
 
 ## Tesis — SynchroCity (sombra digital de tráfico, Cuenca)
 
@@ -119,6 +119,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Ejercicio: integridad de potencia con Power Analyzer](entidades/ejercicio-integridad-potencia-power-analyzer.md) — caída de voltaje, densidad de corriente y temperatura sobre la placa de la Práctica 3 (M6, 2026-10-26)
 - [Ejercicio: codiseño Altium–Fusion](entidades/ejercicio-codiseno-altium-fusion.md) — Push/Pull de la placa de la Práctica 2, tres cambios mecánicos, DRC y carcasa sin interferencias (M6, 2026-10-27)
 - [Práctica 5: nodo de monitoreo FreeRTOS (Partes 1 a 3)](entidades/practica-5-nodo-monitoreo-freertos.md) — tres partes hechas y verificadas en Wokwi: tareas, cola/mutex/ISR y medición y ajuste de recursos; falta el ZIP y el informe (M6, 2026-11-16)
+- [Proyecto final M8: producto integrador sobre el banco de control](entidades/proyecto-final-m8-integrador.md) — Sesión 16: piso mínimo Modbus RTU (ESP32 PLC 14 esclavo, Controllino Mega maestro, relé y HMI Stone) y al menos 2 de 5 extensiones. Rúbrica de 30 %, prueba U5–U7 y fechas en el aula virtual; la extensión LoRaWAN ya está casi hecha con el L10 (M8, 2026-11-28)
 - [Proyecto final M6: FreeRTOS en ESP32, Tema 6](entidades/proyecto-final-m6-rtos-verificacion-ia.md) — Tema 6, verificación del firmware generado por IA: 7 capas y 2 rondas. Las herramientas no ven los defectos de tiempo real; solo la revisión manual. Informe, diapositivas y ZIP listos para el 30-nov (M6, 2026-11-26)
 - [Pablo Andrés Barbecho Bautista](entidades/pablo-barbecho.md) — profesor M8, hoja de ruta de 16 sesiones
 - [Banco de control + laboratorio OT en Docker](entidades/banco-de-control-ot-lab.md) — hardware y software del curso M8

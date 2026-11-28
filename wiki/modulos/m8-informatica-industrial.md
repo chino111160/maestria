@@ -3,8 +3,8 @@ tipo: modulo
 modulo: [M8]
 tags: [redes-industriales, industria-4.0, docker, scada]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-11-18
-fuentes: 6
+fecha_actualizacion: 2026-11-28
+fuentes: 7
 estado: activo
 ---
 
@@ -28,6 +28,12 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 - [x] `Taller3_PLC_fisicos_INI.pdf` (2026-11-18, 35 láminas; título interno **Taller 6**, en la web «Taller 3b») — **integración de los PLC físicos** (Controllino + ESP32 PLC 14) con ot-lab: red física `192.168.10.0/24`, bridge+NAT vs macvlan, firmware (OpenPLC, Tools40, ArduinoModbus), `mbpoll`, RS485 y pasarela RTU→TCP, MQTT con TLS, ejercicios E8–E14. **Solo leído; no hecho** (exige hardware real). Ver [[taller-6-plc-fisicos]].
 - [x] `Laboratorio_L10_LoRa/TallerLoRa_P2P_INI.pdf` (2026-11-18, 32 láminas) — **Taller LoRa P2P**: un mensaje entre dos Heltec V3 (tiempo en el aire, SF, RSSI/SNR, canales por grupo, buffer del radio), Entregables 1–2 y el reto de fragmentar una página de ≈2000 caracteres. Solo leído; entregables sin hacer. Ver [[taller-lora-p2p]], [[laboratorio-l10-lora]].
 - [x] `ii-l10-guia-v2.pdf` (2026-11-18, 29 págs.) — **guía oficial de la práctica L10** (IIoT de largo alcance con LoRaWAN, RN2903 + ESP32 PLC 14): cinco partes, reto de envío por excepción, rúbrica de 100 + 10 y 10 entregables, informe conjunto con L9. Hecha en el banco virtual con datos simulados; faltan el ítem 5 del §i y piezas de L9. Ver [[guia-l10-lorawan-oficial]], [[laboratorio-l10-lora]].
+- [x] `Clase12_Cierre_Proyecto_INI.pdf` (2026-11-28, 59 láminas; título interno **Sesión 16 de 16**, cierre del curso). Tiene tres bloques:
+  - repaso de RA1–RA4 y de las unidades U1–U7;
+  - **prueba escrita U5–U7** (15 min, sin apuntes, con el desglose de una trama);
+  - **enunciado del proyecto final integrador (30 %)**: piso mínimo Modbus RTU sobre RS-485 entre el ESP32 PLC 14 (esclavo, con la temperatura) y el Controllino Mega (maestro, con la lógica y el relé), más el HMI Stone. Exige al menos dos de cinco extensiones: Modbus TCP, MQTT nativo a ThingsBoard, LoRaWAN, seguridad TLS/IEC 62443 y HMI de varias páginas.
+
+  La rúbrica, los entregables (informe IEEE, repositorio y video de respaldo) y la defensa de 12 min están en la página del proyecto. Las fechas se publican en el aula virtual. Ver [[proyecto-final-m8-integrador]].
 
 ## Fuentes de referencia (no ingeridas en detalle)
 
@@ -40,7 +46,7 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 
 ## Entidades relacionadas
 
-[[pablo-barbecho]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]], [[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]], [[taller-6-plc-fisicos]], [[taller-lora-p2p]], [[guia-l10-lorawan-oficial]]
+[[pablo-barbecho]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]], [[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]], [[taller-6-plc-fisicos]], [[taller-lora-p2p]], [[guia-l10-lorawan-oficial]], [[proyecto-final-m8-integrador]]
 
 ## Conexión con tesis / enfoque IA+automatización
 
