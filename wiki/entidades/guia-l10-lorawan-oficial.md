@@ -31,7 +31,9 @@ Informe IEEE en `L10_Apellido1_Apellido2.pdf` por el aula virtual (fecha: `[FECH
 | §i ítem 5 (latencia Modbus TCP / MQTT WiFi / LoRaWAN) | **Pendiente:** necesita datos de L7 y L9 |
 | §j (4 preguntas de discusión) | Respondidas en el informe (sección de discusión) |
 | Entregable 6 (foto con antena, croquis de las 3 posiciones) | Falta |
-| Entregable 9 (repositorio Git con README y `.gitignore`) | Falta README específico y repositorio propio (el vault versiona el laboratorio, sin claves) |
+| Entregable 9 (repositorio Git con README y `.gitignore`) | **Hecho el 2026-12-02:** `Laboratorio_L10_LoRa/README.md` (autores, hardware, mapa de registros, trama campo a campo, plan de frecuencias, cómo reproducir) y `.gitignore` de `credenciales.h`; sin claves (revisado: solo marcadores en ceros). Falta el segundo integrante y que el repositorio esté publicado (sin `push` aún) |
+| Anexos del informe (§k, X) y referencias (≥4, 2 de 2020+) | **Hecho el 2026-12-02:** anexos A (programas y repositorio) y B (decodificador); TS001 (2020), RP002 (2021, año por confirmar) y Clase 13 (2026) |
+| Capturas de la consola del servidor de red (entregable 3) | **Falta** en el informe (unión, FCnt 0, fallo provocado) |
 | Entregable 10 | El informe es **solo de L10**; la guía pide el conjunto L9–L10 en pareja |
 
 **Salvedad:** las tres hipótesis de §d no se escribieron antes de encender el banco; el informe las presenta como predicciones calculadas después y lo dice. Las corrientes y la pila del cálculo de autonomía vienen de la guía del banco, no están medidas. En el ítem 6 el orden de magnitud del *watchdog* de un enclavamiento (decenas a cientos de ms) es un valor típico, no de la guía.

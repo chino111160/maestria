@@ -9,6 +9,8 @@
 \usepackage{cite}
 \usepackage{url}
 \usepackage{xcolor}
+\usepackage{listings}
+\lstset{basicstyle=\ttfamily\tiny,breaklines=true,columns=fullflexible,keepspaces=true,frame=single,numbers=left,numberstyle=\tiny,xleftmargin=1.5em,aboveskip=4pt,belowskip=4pt}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,calc}
 \graphicspath{{img/}}
@@ -31,7 +33,7 @@ efrain.alvarado@ucuenca.edu.ec}}
 \maketitle
 
 \begin{abstract}
-Este informe documenta el laboratorio L10 en dos partes. En la primera, dos nodos de radio reales (ESP32-S3 con radio SX1262) se comunicaron directamente por LoRa. En campo, de 100 a 335~m, la señal se debilitó con un exponente de 2,88, y una nave de por medio restó de 16 a 28~dB. En la segunda se armó una red LoRaWAN (banda US915, unión OTAA) sobre un banco virtual: un nodo lee un controlador por Modbus RTU y envía una trama de 9~B que llega a un tablero MQTT. Enviar solo cuando el dato cambia bajó los mensajes de 30 a 12 en 30~min. Con radio real, un ChirpStack propio unió tres nodos; en DR0 llegaron 9 de 10 tramas hasta 200~m, y el ADR bajó la potencia de 22 a 2~dBm sin volver a subirla al alejar el nodo. RSSI y SNR del banco son simulados.
+Este informe documenta el laboratorio L10 en dos partes. En la primera, dos nodos de radio reales (ESP32-S3 con radio SX1262) se comunicaron directamente por LoRa. En campo, de 100 a 335~m, una nave de por medio restó de 16 a 28~dB. En la segunda se armó una red LoRaWAN (banda US915, unión OTAA) sobre un banco virtual: un nodo lee un controlador por Modbus RTU y envía una trama de 9~B que llega a un tablero MQTT. En SF12 una trama de 8~B midió 1\,027~ms en el aire (991 calculados). Enviar solo cuando el dato cambia bajó los mensajes de 30 a 12 en 30~min. Con radio real, un ChirpStack propio unió tres nodos; en DR0 llegaron 9 de 10 tramas hasta 200~m, y el ADR bajó la potencia de 22 a 2~dBm sin volver a subirla al alejar el nodo. RSSI y SNR del banco son simulados.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -646,8 +648,8 @@ El informe se cierra con lo medido hasta el 28 de noviembre. El Reto~2 de la gu�
 No se midieron los puntos de 400 a 600~m ni se consultó la tabla de sensibilidad del SX1262, así que el alcance solo se estima.
 
 \begin{thebibliography}{9}
-\bibitem{ts001} LoRa Alliance, ``LoRaWAN L2 1.0.4 Specification (TS001-1.0.4).''
-\bibitem{rp002} LoRa Alliance, ``LoRaWAN Regional Parameters RP002-1.0.3'' (plan de canales US915).
+\bibitem{ts001} LoRa Alliance, ``LoRaWAN L2 1.0.4 Specification (TS001-1.0.4),'' 2020.
+\bibitem{rp002} LoRa Alliance, ``LoRaWAN Regional Parameters RP002-1.0.3'' (plan de canales US915), 2021.
 \bibitem{sx1262} Semtech, ``SX1261/2 Data Sheet'' (tiempo en el aire y sensibilidad).
 \bibitem{radiolib} J. Gromeš, ``RadioLib: Universal wireless communication library for Arduino.'' [Online]. Available: \url{https://github.com/jgromes/RadioLib}
 \bibitem{chirpstack} ChirpStack, ``ChirpStack v4 documentation.'' [Online]. Available: \url{https://www.chirpstack.io/docs/}
@@ -656,5 +658,33 @@ No se midieron los puntos de 400 a 600~m ni se consultó la tabla de sensibilida
 \bibitem{loramac} Semtech, ``LoRaMac-node: reference implementation of a LoRaWAN end-device.'' [Online]. Available: \url{https://github.com/Lora-net/LoRaMac-node}
 \bibitem{clase} ``Clase 13: LoRa y LoRaWAN industrial,'' M8 Informática Industrial, Universidad de Cuenca, 2026.
 \end{thebibliography}
+
+\appendices
+\section{Código y repositorio}\label{app:codigo}
+Todo el código está en el repositorio \url{https://github.com/chino111160/maestria}, en la carpeta \path{M8_Informatica Industrial/Laboratorio_L10_LoRa/}, con su \code{README.md} (mapa de registros, trama campo a campo y plan de frecuencias). El repositorio no contiene la AppKey ni claves de sesión: la AppKey va en \code{credenciales.h}, que \code{.gitignore} excluye, y el archivo de ejemplo trae ceros. El Cuadro~\ref{tab:codigo} lista los programas; los dos del nodo (unión OTAA de la Parte~I y pasarela Modbus con la trama de 9~B de la Parte~III) se entregan completos y comentados en esos archivos.
+
+\begin{table}[t]
+\centering
+\caption{Programas y archivos (ruta dentro de la carpeta del laboratorio).}
+\label{tab:codigo}
+\scriptsize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.60\columnwidth}>{\raggedright\arraybackslash}p{0.32\columnwidth}@{}}
+\toprule
+Archivo & Para qué sirve \\
+\midrule
+\path{programas_reales/Nodo_PLC14/Nodo_PLC14.ino} & Nodo OTAA con traza de cada comando (Parte~I) \\
+\path{programas_reales/esp32plc14_modbus_lorawan/esp32plc14_modbus_lorawan.ino} & Maestro Modbus y trama de 9~B (Parte~III) \\
+\path{programas_reales/controllino_esclavo_l10/controllino_esclavo_l10.ino} & Esclavo Modbus del Controllino \\
+\path{programas_reales/codec_rn2903_plc14.js} & Decodificador (Anexo~\ref{app:decodificador}) \\
+\path{programas_banco/nodered_flujo_l10.json} & Flujo de Node-RED exportado \\
+\path{programas_banco/esp32plc_l10_excepcion.ino} & Envío por excepción (Reto~1) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Decodificador de ChirpStack}\label{app:decodificador}
+Reconoce la trama de 9~B de este informe y la de 4~B del programa base (contador y tensión del módulo).
+
+\lstinputlisting[language=Java]{../programas_reales/codec_rn2903_plc14.js}
 
 \end{document}
