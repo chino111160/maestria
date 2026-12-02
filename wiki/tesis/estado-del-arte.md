@@ -9,7 +9,7 @@ estado: activo
 
 # Estado del arte — SynchroCity (sombra digital de tráfico)
 
-Fuente cruda: [`../../tesis/`](<../../tesis/>). Revisión sistemática PRISMA 2020 (OE1 del protocolo, ver [[protocolo]]) sobre IEEE Xplore, Scopus, ACM DL y Web of Science — descriptores: *digital shadow, digital twin, traffic signal control, computer vision, data fusion, ITS, adaptive signal control, Bayesian fusion, reinforcement learning, SUMO*.
+Fuente cruda: [`sombra digital/`](<../../sombra digital/>) y [`Gemelo Digital/`](<../../Gemelo Digital/>) (papers de referencia). Revisión sistemática PRISMA 2020 (OE1 del protocolo, ver [[protocolo]]) sobre IEEE Xplore, Scopus, ACM DL y Web of Science — descriptores: *digital shadow, digital twin, traffic signal control, computer vision, data fusion, ITS, adaptive signal control, Bayesian fusion, reinforcement learning, SUMO*.
 
 ## Los tres ejes temáticos de la revisión (según el protocolo)
 

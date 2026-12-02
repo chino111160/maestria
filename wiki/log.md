@@ -1959,3 +1959,6 @@ A pedido del usuario (basarse solo en los dos PDF, teoría extensa y ejemplos re
 
 ## [2026-12-02] lint | Reorganización de carpetas: `tesis/` → `sombra digital/` y `Gemelo Digital/`
 El usuario reorganizó el vault: el material de la tesis pasó a `sombra digital/` (protocolo, búsquedas, correcciones, póster, `synchrocity-lab`, Digital_Shadows) y los papers de referencia, el borrador de junio 2026 y el curso de Escuela Global quedaron en `Gemelo Digital/`; la carpeta `tesis/` ya no existe. Se actualizaron las rutas a fuentes crudas en `CLAUDE.md` y en las páginas del wiki (las entradas anteriores de este log conservan las rutas históricas). Convención nueva en `CLAUDE.md`: «sombra digital» solo para la tesis; «gemelo digital» como término general para cualquier otra aplicación.
+
+## [2026-12-02] lint | Revisión de enlaces a fuentes crudas tras la reorganización
+Se comprobaron los enlaces del wiki que apuntan a `reciclaje/`, `sombra digital/` y `Gemelo Digital/`: los de `reciclaje/tesis/...` siguen válidos (esa carpeta no se movió). Se corrigieron 3 rotos: `../../tesis/` en `estado-del-arte.md` y `protocolo.md`, y la ruta de `SynchroCity_Digital_Shadow_v4.pptx` en `material-difusion.md` (ahora en `sombra digital/flujo-maximo/`).
