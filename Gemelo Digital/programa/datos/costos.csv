@@ -1,0 +1,6 @@
+estacion,costo_maquina_h,operarios_por_maq,costo_operario_h
+Lavado,8,0.5,5
+Llenado,14,1,5
+Tapado,9,0.5,5
+Etiquetado,16,1,5
+Empaque,5,1,5

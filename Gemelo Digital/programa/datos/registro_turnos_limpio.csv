@@ -1,0 +1,15 @@
+fecha,turno,estacion,producto,cantidad,tiempo_turno_min,parada_min
+2026-11-01,T1,Llenado,B_1L,191,471.3,19.0
+2026-11-01,T2,Tapado,C_sin_etiqueta,240,486.0,6.0
+2026-11-02,T2,Etiquetado,C_sin_etiqueta,164,480.5,22.0
+2026-11-03,T1,Etiquetado,B_1L,243,480.5,23.0
+2026-11-03,T2,Empaque,C_sin_etiqueta,248,483.8,0.0
+2026-11-04,T1,Empaque,B_1L,238,484.8,20.0
+2026-11-05,T1,Lavado,B_1L,167,490.2,24.0
+2026-11-05,T2,Llenado,C_sin_etiqueta,236,476.9,18.0
+2026-11-06,T1,Llenado,B_1L,244,477.3,32.0
+2026-11-06,T2,Tapado,C_sin_etiqueta,164,480.5,12.0
+2026-11-07,T1,Etiquetado,B_1L,158,481.1,39.0
+2026-11-07,T2,Etiquetado,C_sin_etiqueta,228,475.8,19.0
+2026-11-08,T1,Etiquetado,B_1L,207,470.9,19.0
+2026-11-08,T2,Empaque,C_sin_etiqueta,242,485.0,3.0

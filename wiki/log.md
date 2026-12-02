@@ -1953,3 +1953,6 @@ El día de la sustentación se revisaron con el usuario las 12 diapositivas del 
 ## [2026-12-02] ingest | Programa «Ingeniería de Gemelos Digitales» y plan de estudio
 
 Se ingirieron el folleto (`Gemelo Digital/curso.pdf`) y el temario (`curso0.pdf`) de un curso externo de Escuela Global que empieza el 5-dic. A pedido del usuario se armó un programa de estudio de 16 semanas con ejemplos prácticos en `Gemelo Digital/programa/` (README + 6 scripts SimPy/Pandas/SciPy + dashboard Streamlit, todos ejecutados con éxito en un `.venv` local). Se anotó la diferencia entre «gemelo digital» industrial y la sombra digital de la tesis, y el mapeo estación↔intersección. Ver [Programa Gemelos Digitales](entidades/programa-gemelos-digitales-escuela-global.md).
+
+## [2026-12-02] ingest | Programa Gemelos Digitales desarrollado módulo por módulo
+A pedido del usuario (basarse solo en los dos PDF, teoría extensa y ejemplos realmente ejecutados) se rehízo `Gemelo Digital/programa/`: seis documentos de módulo generados por `build.py` con salida real de 57 scripts, `gd.py`, datos sintéticos, figuras y dashboard Streamlit. Se reemplazó la carpeta `ejemplos/` anterior. Ver [Programa Gemelos Digitales](entidades/programa-gemelos-digitales-escuela-global.md).

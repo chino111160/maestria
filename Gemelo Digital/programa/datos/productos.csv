@@ -1,0 +1,4 @@
+producto,ruta,factor_tiempo,prob,margen_usd,demanda_dia
+A_500ml,Lavado>Llenado>Tapado>Etiquetado>Empaque,1.0,0.5,6.0,110
+B_1L,Lavado>Llenado>Tapado>Etiquetado>Empaque,1.25,0.3,9.5,70
+C_sin_etiqueta,Lavado>Llenado>Tapado>Empaque,1.1,0.2,4.5,50

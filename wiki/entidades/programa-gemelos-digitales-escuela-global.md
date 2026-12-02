@@ -23,12 +23,12 @@ Fuentes: `Gemelo Digital/curso.pdf` (folleto de 15 págs.) y `curso0.pdf` (captu
 6. Demanda, costos y optimización con SciPy + dashboard.
 
 ## Programa de estudio propio
-Se preparó un plan de 16 semanas con ejemplos **ejecutables y probados** en `Gemelo Digital/programa/` (README + `ejemplos/m1…m6`, `app_streamlit.py`, CSV de la línea de embotellado). Resultados clave verificados: cuello Etiquetado 22.4 u/h; M/M/1 simulado ≈4.7 min vs teoría 5.13; OEE ≈0.75; con demanda alta la producción no sube pero el ciclo se duplica; LP: margen $1127/día.
+Construido **solo a partir de los dos PDF** (sin contexto de tesis), módulo por módulo, en `Gemelo Digital/programa/`: seis documentos (`Modulo_1…6_*.md`) con teoría por tema, código y **salida real** pegada por `build.py` desde 57 scripts ejecutados (`modulo1/…modulo6/`), más `gd.py` (biblioteca del gemelo de la línea), `datos/` (CSV sintéticos con semilla fija), `figs/` y el dashboard `modulo6/app_streamlit.py`. Calendario de 16 semanas en el `README.md`. Caso guía: línea de embotellado de 5 estaciones y 3 productos.
 
-## Conexión con la maestría y la tesis
-- Es **manufactura**, no tráfico: el valor para [[../tesis/protocolo|SynchroCity]] está en el método (DES con SimPy, escenarios con réplicas, dashboard), mapeable a intersección = estación, semáforo = recurso, cola vehicular = cola entre estaciones.
-- Su «gemelo digital» es en realidad un modelo de simulación alimentado con datos, más cercano a **sombra digital** (sin control bidireccional) — cuidar el término en los textos de tesis.
-- Tocan M2 (colas M/M/1, Poisson), M7 (estimar parámetros), M5 (grafos/flujo) y M8 (dashboards, datos industriales). Ver también [[dt-multitanque-gemelo-digital]] y [[digital-shadows-repositorio]].
+Resultados clave verificados: cuello de botella Etiquetado (≈22.4 u/h efectivas); M/G/1 en Llenado Wq teoría 4.70 vs simulado 4.65±0.25 min; OEE de Etiquetado 0.777→0.934 tras mejora; LP óptimo A=99.5/B=70/C=50 con margen 1487 USD; «Llenado −15 %» es la alternativa más rentable (payback ≈0.8 años) y una 2.ª etiquetadora pierde dinero con la mezcla real. Regenerar: `python build.py [n…]` desde `programa/` con `PYTHONPATH=.`.
+
+## Nota sobre el método
+Su «gemelo digital» es un modelo de simulación alimentado con datos, más cercano a **sombra digital** (sin control bidireccional) — cuidar el término si se cita en la tesis. El programa no se ata a SynchroCity; ver [[dt-multitanque-gemelo-digital]] y [[digital-shadows-repositorio]] si se quiere el puente.
 
 ## Nota de entorno
-En este equipo, Control de aplicaciones de Windows bloquea Pandas 3.x y SciPy ≥1.15; el entorno `.venv` usa `pandas==2.2.3` y `scipy==1.13.1`.
+En este equipo, Control de aplicaciones de Windows bloquea Pandas 3.x y SciPy ≥1.15; el entorno `.venv` (ignorado en git) usa `pandas==2.2.3` y `scipy==1.13.1`.
