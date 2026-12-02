@@ -1974,3 +1974,7 @@ Se levantó el ChirpStack propio (Docker Desktop, 5 contenedores) y el usuario i
 ## [2026-12-02] sintesis | Informe L10: croquis de posiciones e ítem 5 parcial
 
 Se añadió al informe la Fig. 6 (croquis esquemático en TikZ de la prueba de distancia: 5 m en el mismo nivel; 20, 80 y 200 m en otro nivel; sin escala ni orientación, rotulado así) y el ítem 5 de §i como cuadro parcial: la fila de LoRaWAN se midió restando `ts_nodo` a la hora de llegada de 11 envíos del 28-nov (0,06–1,00 s, mediana 0,56 s, resolución de 1 s, por eso solo se afirma «menos de 1 s»); Modbus TCP y MQTT sobre WiFi quedan «sin medir» porque L7/L9 no aportan datos (L9 sigue «No habilitada todavía» en la web); se cita la referencia de 18,75 ms del bus RS-485. Se actualizó «Alcance final». Siguen faltando la foto del montaje con la antena (la debe dar el usuario) y la serie WiFi en el tablero de L9. PDF de entrega recompilado (14 págs.). Sin subir a la web.
+
+## [2026-12-02] sintesis | Informe L10: foto del montaje con la antena
+
+El usuario aportó la foto del banco 3 (WhatsApp 18.52.12). Se incluyó como Fig. 3 del informe, en la sección de la red con radio real, y se quitó de «Alcance final» (queda solo la serie WiFi del tablero de L9). El informe pasa a 15 págs.; PDF de entrega recompilado. Sin subir a la web.
