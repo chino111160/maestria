@@ -1978,3 +1978,6 @@ Se añadió al informe la Fig. 6 (croquis esquemático en TikZ de la prueba de d
 ## [2026-12-02] sintesis | Informe L10: foto del montaje con la antena
 
 El usuario aportó la foto del banco 3 (WhatsApp 18.52.12). Se incluyó como Fig. 3 del informe, en la sección de la red con radio real, y se quitó de «Alcance final» (queda solo la serie WiFi del tablero de L9). El informe pasa a 15 págs.; PDF de entrega recompilado. Sin subir a la web.
+
+## [2026-12-02] sintesis | L10: trabajo individual
+El usuario confirmó que hizo el L10 solo, sin segundo integrante. Se quitó el «por definir» del README del repositorio y se anotó en `guia-l10-lorawan-oficial.md`.

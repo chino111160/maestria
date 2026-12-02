@@ -10,7 +10,7 @@ punto de la Parte 0, una red LoRaWAN con radio real y las pruebas de distancia y
 ## Autores
 
 - Efraín Adolfo Alvarado Plasencia, Maestría en Ciencias de la Ingeniería Eléctrica (Cohorte IV), Universidad de Cuenca.
-- Segundo integrante: *por definir* (la guía pide trabajo en parejas; el historial de git refleja solo a un autor).
+Trabajo individual: la práctica se hizo sin segundo integrante (la guía prevé parejas).
 
 ## Hardware
 
