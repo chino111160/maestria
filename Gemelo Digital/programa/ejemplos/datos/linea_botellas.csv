@@ -1,0 +1,6 @@
+estacion,tiempo_proceso_min,desv_min,setup_min,mtbf_min,mttr_min,recursos,calidad
+Lavado,1.2,0.15,0,600,20,1,0.99
+Llenado,1.8,0.30,5,300,15,1,0.97
+Tapado,1.5,0.20,0,480,10,1,0.98
+Etiquetado,2.4,0.40,8,360,25,1,0.96
+Empaque,1.4,0.20,0,720,12,2,0.995
