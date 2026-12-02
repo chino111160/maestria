@@ -410,6 +410,38 @@ El tiempo en el aire que muestra el nodo lo calcula RadioLib, y coincide con la 
 \subsection{Prueba de distancia LoRaWAN (28 de noviembre)}\label{sec:res_distancia}
 \textbf{Unión en el servidor propio.} El 28 de noviembre, en un turno en que la pasarela apuntaba al portátil, el ChirpStack propio sí unió a tres nodos reales: dos Heltec V3 con el programa del docente (nodo1 y nodo2) y un ESP32 PLC~14 con módulo RN2903 (LoRaWAN~1.0.2) con su programa base. Entregó sus envíos descifrados y decodificados: 18 mensajes de subida entre las 11:32 y las 11:38. Con el nodo2 hubo un tropiezo: LoRaWAN~1.0.4 exige que el número de unión (JoinNonce) siempre crezca, y el nodo recordaba uno mayor de una unión anterior con otro servidor (error $-1111$ de RadioLib). Se resolvió subiendo ese número en el servidor.
 
+\textbf{Lo que muestra la consola.} La Fig.~\ref{fig:consola} es una captura de la consola del ChirpStack propio, tomada el 2 de diciembre. A la izquierda está la lista de eventos del nodo2: cada envío con su DR, su dato en hexadecimal y su FCnt. A la derecha, el detalle del envío con FCnt~17: la carga cruda (\code{10 01 19 02 29 6B 0B 03 35}, que el servidor muestra en base64 como \code{EAEZAilrCwM1}) y el objeto que decodifica (temperatura 28,1; nivel 55,3; sin alarmas), con la DevAddr \code{0189da92}, un RSSI de $-44$~dBm y un SNR de 10,5~dB. La consola guarda solo las últimas tramas de cada dispositivo (unas 13), así que el JoinRequest, el JoinAccept y el FCnt~0 de las 11:17 ya no se ven en pantalla. Se muestran en el Cuadro~\ref{tab:union_nodo2}, que sale de las tramas exportadas de ChirpStack ese mismo día; no es una captura de pantalla. Entre las 11:12 y las 11:17 el nodo2 hizo siete intentos de unión, y el servidor contestó con un JoinAccept a cada uno. Solo después del séptimo llegó un envío de datos, así que los seis primeros no los aceptó el nodo; lo más probable es el error $-1111$ de arriba, pero no se comprobó con el registro serie de esa hora.
+
+\begin{figure*}[t]
+\centering
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}\includegraphics[width=\linewidth]{consola_chirpstack_eventos_nodo2.png}\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}\includegraphics[width=\linewidth]{consola_chirpstack_evento_nodo2.png}\end{minipage}
+\caption{Consola del ChirpStack propio, nodo2 (2 de diciembre de 2026). Izquierda: lista de eventos de subida, con el dato en hexadecimal y el FCnt. Derecha: detalle del evento de las 11:37:09 (FCnt~17), con la carga en base64 y el objeto decodificado.}
+\label{fig:consola}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{Unión del nodo2 en el ChirpStack propio, 28 de noviembre (tramas exportadas del servidor; hora local).}
+\label{tab:union_nodo2}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rllrl@{}}
+\toprule
+Hora & Trama & SF/BW & RSSI/SNR & Nota \\
+\midrule
+11:12:50 & JoinRequest, subida & SF10/125 & $-23$ / 13,0 & 1.er intento \\
+11:12:50 & JoinAccept, bajada & SF10/500 & --- & 33~B \\
+11:13 a 11:16 & 5 pares más & SF10 & --- & el nodo repite \\
+11:17:27 & JoinRequest, subida & SF10/125 & $-25$ / 14,5 & 7.º intento \\
+11:17:27 & JoinAccept, bajada & SF10/500 & --- & aceptado \\
+11:17:36 & Datos FCnt~0, subida & SF10/125 & $-31$ / 13,8 & DevAddr \code{0189da92} \\
+11:17:36 & Datos, bajada & SF10/500 & --- & comandos MAC \\
+11:18:45 & Datos FCnt~1, subida & SF7/125 & $-25$ / 11,5 & ya en DR3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \textbf{Montaje.} La prueba de distancia se hizo después, con la pasarela de vuelta en el ChirpStack del laboratorio, en una aplicación propia con el nodo2 y el nodo1:
 \begin{itemize}
 \item el \emph{nodo2} iba con batería, ADR apagado y DR0 (SF10/125~kHz) en la sub-banda~1, enviando la trama de 9~B cada 60~s más 0 a 20~s al azar;

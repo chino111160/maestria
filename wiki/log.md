@@ -1966,3 +1966,7 @@ Se comprobaron los enlaces del wiki que apuntan a `reciclaje/`, `sombra digital/
 ## [2026-12-02] sintesis | Revisión del informe L10 contra la guía y la rúbrica
 
 El docente habilitó reemplazar el informe del L10 hasta el dom 6-dic-2026 20:05. Se contrastó el informe con los entregables y la rúbrica de `ii-l10-guia-v2.pdf`. Se añadieron `Laboratorio_L10_LoRa/README.md`, los anexos A y B del informe, los años de las referencias y el tiempo en el aire medido en el resumen. Sin claves en lo versionado. Siguen pendientes: capturas de la consola del servidor, foto y croquis, serie WiFi (L9) e ítem 5, segundo integrante. Ver [guía L10](entidades/guia-l10-lorawan-oficial.md).
+
+## [2026-12-02] sintesis | Capturas de la consola de ChirpStack para el informe L10
+
+Se levantó el ChirpStack propio (Docker Desktop, 5 contenedores) y el usuario inició sesión en su Chrome. Se tomaron capturas reales de la consola (eventos y detalle del nodo2, FCnt 17) y se añadieron al informe (Fig. 5, carga cruda frente al objeto decodificado). La consola solo conserva las últimas ~13 tramas por dispositivo, por lo que la unión del 28-nov (siete intentos del nodo2 entre las 11:12 y las 11:17, FCnt 0 a las 11:17:36) se incluyó como cuadro a partir de las tramas exportadas, no como captura. El informe queda en 14 págs. Ver [guía L10](entidades/guia-l10-lorawan-oficial.md).
