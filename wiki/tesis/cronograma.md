@@ -9,7 +9,7 @@ estado: activo
 
 # Cronograma de tesis — SynchroCity
 
-Fuente cruda: [`../../tesis/cronograma presentacion.pdf`](<../../tesis/cronograma presentacion.pdf>) (1 página, resumen visual) y Tabla 2/3 de [`reciclaje/tesis/sombra digital/actualizado_v3.pdf`](<../../reciclaje/tesis/sombra digital/actualizado_v3.pdf>) (fuente detallada, ya volcada en [[protocolo]]).
+Fuente cruda: [`../../Gemelo Digital/cronograma presentacion.pdf`](<../../Gemelo Digital/cronograma presentacion.pdf>) (1 página, resumen visual) y Tabla 2/3 de [`reciclaje/tesis/sombra digital/actualizado_v3.pdf`](<../../reciclaje/tesis/sombra digital/actualizado_v3.pdf>) (fuente detallada, ya volcada en [[protocolo]]).
 
 ## Hitos por etapa (3 etapas, nov 2026 – dic 2027)
 
@@ -21,7 +21,7 @@ El periodo es de **14 meses**, de noviembre de 2026 a diciembre de 2027, reparti
 | **E2** | Mar – Jul 2027 | OE2 (cierre), OE3, OE4 (inicio), OE6 (inicio) | Act 2.2 (cont.), 2.3 entrenamiento y comparación de detectores, 2.4 seguimiento en el borde; Act 3.1 a 3.3 ETL, fusión bayesiana y validación LOO; Act 4.1 a 4.3 red SUMO, MDP de RL e interfaz (inicio); Act 6.1 redacción. Es la etapa más cargada: diez actividades en cinco meses |
 | **E3** | Ago – Dic 2027 | OE4 (cierre), OE5, OE6 | Act 4.1 a 4.3 (cierre); Act 5.1 evaluación comparativa y ablación; Act 5.2 estadística (Wilcoxon, IC 95 %) y emisiones HBEFA 4.2; Act 6.1 y 6.2 artículo, sometimiento a VEHITS/ITSC 2027 (planificado para el tercer trimestre de 2027) y defensa |
 
-**Ruta crítica:** OE2 → OE3 → OE4 → OE5. Un retraso en E2 se traslada a E3, que ya concentra la evaluación, la redacción y la defensa; conviene reservar colchón allí. Copia vigente del protocolo con este cronograma: `tesis/sombra digital/Final/MCIE_corregido/protocolo_kitchenham/` (`.tex` versionado, PDF local).
+**Ruta crítica:** OE2 → OE3 → OE4 → OE5. Un retraso en E2 se traslada a E3, que ya concentra la evaluación, la redacción y la defensa; conviene reservar colchón allí. Copia vigente del protocolo con este cronograma: `sombra digital/Final/MCIE_corregido/protocolo_kitchenham/` (`.tex` versionado, PDF local).
 
 ## Riesgos y mitigaciones (Tabla 3 del protocolo)
 

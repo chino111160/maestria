@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SynchroCity: maqueta de pantallas</title>
+<style>
+:root{
+  --bg:#eef3f6;--page:#f7fafb;--card:#ffffff;--ink:#14202e;--mut:#5a6b7b;--line:#d5dfe6;
+  --navy:#12304a;--teal:#1f7a8c;--amber:#d98a1f;--red:#c0392b;--green:#2e8b57;--steel:#5b7a96;--soft:#e6eef2;
+  --A:#2e8b57;--B:#7bb34a;--C:#d6b82a;--D:#e0922b;--E:#d65c2a;--F:#b32d2d;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0a1620;--page:#0e1d2a;--card:#132a3d;--ink:#e6eef4;--mut:#9db3c4;--line:#27465f;
+  --navy:#0a1c2c;--teal:#4cc0d6;--amber:#f2a541;--red:#ef7a6c;--green:#5fcf92;--steel:#8fb0cc;--soft:#183349;
+  --A:#4cb87a;--B:#8ec45a;--C:#e0c23a;--D:#eba03a;--E:#e8703a;--F:#d94a4a}}
+:root[data-theme="dark"]{
+  --bg:#0a1620;--page:#0e1d2a;--card:#132a3d;--ink:#e6eef4;--mut:#9db3c4;--line:#27465f;
+  --navy:#0a1c2c;--teal:#4cc0d6;--amber:#f2a541;--red:#ef7a6c;--green:#5fcf92;--steel:#8fb0cc;--soft:#183349;
+  --A:#4cb87a;--B:#8ec45a;--C:#e0c23a;--D:#eba03a;--E:#e8703a;--F:#d94a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Calibri,"Segoe UI",system-ui,sans-serif}
+h1,h2,h3{font-family:Cambria,Georgia,serif;margin:0;line-height:1.2}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header.top{background:var(--navy);color:#fff;padding:22px 0 16px}
+header.top h1{font-size:clamp(22px,3.6vw,32px)}
+header.top p{margin:6px 0 0;color:#c8d8e4}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0 10px}
+.tabs button{font:inherit;white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:7px 12px;cursor:pointer}
+.tabs button.on{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
+.tabs .th{margin-left:auto;background:var(--soft)}
+.app{background:var(--page);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 8px 28px #0002;position:relative}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 12px;background:var(--navy);color:#fff}
+.bar b{font-family:Cambria,Georgia,serif;font-size:17px}
+.seg{display:inline-flex;border:1px solid #ffffff55;border-radius:7px;overflow:hidden}
+.seg span{padding:3px 10px;font-size:13px;color:#dbe7ef}
+.seg span.on{background:var(--amber);color:#14202e;font-weight:700}
+.pill{font-size:12px;border-radius:999px;padding:2px 10px;border:1px solid #ffffff55;color:#dbe7ef}
+.pill.warn{background:var(--amber);border-color:var(--amber);color:#14202e;font-weight:700}
+.sp{flex:1}
+.banner{background:repeating-linear-gradient(45deg,#d98a1f22,#d98a1f22 10px,transparent 10px,transparent 20px);color:var(--amber);text-align:center;font-size:12.5px;padding:3px;border-bottom:1px solid var(--line);letter-spacing:.04em}
+.screen{display:none}.screen.on{display:block}
+.body{display:grid;grid-template-columns:200px 1fr 230px;gap:0;min-height:430px}
+.body.two{grid-template-columns:1fr 280px}
+.body.one{grid-template-columns:1fr}
+.col{padding:12px;border-right:1px solid var(--line);background:var(--page)}
+.col:last-child{border-right:0;border-left:1px solid var(--line)}
+.col.mid{background:var(--card);border:0;padding:10px}
+.col h4{margin:0 0 8px;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mut)}
+.row{display:flex;align-items:center;gap:8px;margin:5px 0;font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.ok{background:var(--green)}.deg{background:var(--amber)}.down{background:var(--red)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:10px}
+.box h5{margin:0 0 6px;font-size:13.5px}
+.big{font-family:Cambria,Georgia,serif;font-size:28px;line-height:1.1}
+.mut{color:var(--mut);font-size:13px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:1px 8px;color:#fff}
+.b-ok{background:var(--green)}.b-deg{background:var(--amber);color:#14202e}.b-down{background:var(--red)}
+.bar-h{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.bar-h i{display:block;height:100%;background:var(--teal)}
+svg{display:block;max-width:100%;height:auto}
+.legend{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.legend span{font-size:12px;font-weight:700;color:#fff;border-radius:4px;padding:1px 8px}
+select,input[type=number]{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:6px;padding:3px 6px}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:4px 12px;cursor:pointer}
+.btn.pri{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left}
+.tbl th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sch{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card)}
+.sch h5{margin:0 0 2px;font-size:15px}
+.sch.s1{border-top:5px solid var(--steel)}.sch.s2{border-top:5px solid var(--teal)}.sch.s3{border-top:5px solid var(--amber)}
+.m{display:flex;justify-content:space-between;font-size:14px;padding:3px 0;border-bottom:1px dashed var(--line)}
+.wm{position:absolute;inset:0;pointer-events:none;display:flex;align-items:center;justify-content:center;font-size:clamp(40px,10vw,110px);font-weight:800;color:var(--amber);opacity:.07;transform:rotate(-14deg);font-family:Cambria,Georgia,serif}
+.cap{margin:12px 0 4px;display:grid;grid-template-columns:1fr auto;gap:10px;align-items:start}
+.cap p{margin:0}
+.chips{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.chips code{font-size:12px;background:var(--soft);border-radius:5px;padding:1px 7px;color:var(--teal)}
+.notes{margin:16px 0 30px;font-size:14px;color:var(--mut)}
+@media (max-width:860px){
+  .body,.body.two{grid-template-columns:1fr}
+  .col{border:0;border-bottom:1px solid var(--line)}.col:last-child{border:0}
+  .three{grid-template-columns:1fr}.cap{grid-template-columns:1fr}.chips{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <h1>SynchroCity · maqueta de pantallas</h1>
+  <p>Interfaz web de la sombra digital. Borrador del 2026-11-19, basado en la lista de requisitos. Datos inventados.</p>
+</div></header>
+
+<div class="wrap">
+  <div class="tabs" id="tabs">
+    <button data-s="mapa" class="on">1 · Mapa de la red</button>
+    <button data-s="nodo">2 · Detalle de nodo</button>
+    <button data-s="fuentes">3 · Fuentes y falla</button>
+    <button data-s="sim">4 · Simulación</button>
+    <button data-s="comp">5 · Comparación</button>
+    <button class="th" id="th" type="button">Claro / oscuro</button>
+  </div>
+
+  <div class="app">
+    <div class="bar">
+      <b>SynchroCity</b>
+      <span class="seg" id="modo"><span class="on">Tiempo real</span><span>Reproducción</span><span>Simulación</span></span>
+      <span class="sp"></span>
+      <span class="pill">07:35 · UTC−5</span>
+      <span class="pill">Ventana 5 min</span>
+      <span class="pill warn">DATOS SIMULADOS · MAQUETA</span>
+    </div>
+    <div class="banner">Los números de esta maqueta son inventados para mostrar el diseño; no son resultados del proyecto</div>
+
+    <!-- 1. MAPA -->
+    <div class="screen on" id="s-mapa">
+      <div class="body">
+        <div class="col">
+          <h4>Capas</h4>
+          <label class="row"><input type="checkbox" checked disabled> Nodos y aristas</label>
+          <label class="row"><input type="checkbox" id="lyV" checked> Vehículos (simulación)</label>
+          <label class="row"><input type="checkbox" id="lyL" checked> Nivel de servicio</label>
+          <h4 style="margin-top:14px">Nivel de servicio</h4>
+          <div class="legend">
+            <span style="background:var(--A)">A</span><span style="background:var(--B)">B</span><span style="background:var(--C)">C</span>
+            <span style="background:var(--D)">D</span><span style="background:var(--E)">E</span><span style="background:var(--F)">F</span>
+          </div>
+          <p class="mut" style="margin-top:6px">Por retraso medio (s/veh). Umbrales de referencia HCM, por confirmar.</p>
+          <h4 style="margin-top:14px">Leyenda</h4>
+          <div class="row"><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="var(--steel)"/></svg> Nodo observado (cámara)</div>
+          <div class="row"><svg width="22" height="22"><circle cx="11" cy="11" r="8" fill="none" stroke="var(--steel)" stroke-width="2.5" stroke-dasharray="4 3"/></svg> Nodo estimado</div>
+        </div>
+        <div class="col mid">
+          <svg id="map" viewBox="0 0 640 400" role="img" aria-label="Mapa esquemático de la red de 5 nodos"></svg>
+          <p class="mut" style="margin:4px 0 0">Haz clic en un nodo para ver su detalle. El mapa real usará OpenStreetMap; aquí es un esquema.</p>
+        </div>
+        <div class="col">
+          <h4>Fuentes</h4>
+          <div class="row"><span class="dot ok"></span> Cámara N1</div>
+          <div class="row"><span class="dot ok"></span> Cámara N3</div>
+          <div class="row"><span class="dot ok"></span> Histórico EMOV-EP</div>
+          <div class="row"><span class="dot ok"></span> Red OSM cargada</div>
+          <h4 style="margin-top:14px">Calidad de la red</h4>
+          <div class="box"><div class="big">5 / 5</div><div class="mut">nodos con estimación</div></div>
+          <div class="box"><div class="mut">Retraso medio de la red</div><div class="big" id="mapRet">—</div><div class="mut">s/veh (ejemplo)</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. NODO -->
+    <div class="screen" id="s-nodo">
+      <div class="body two">
+        <div class="col mid">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+            <label>Nodo <select id="selN"></select></label>
+            <span id="nTipo" class="badge b-ok"></span><span id="nCal" class="badge b-ok"></span>
+          </div>
+          <h3 id="nNom" style="margin-bottom:2px"></h3>
+          <div class="mut" id="nSub"></div>
+          <div class="three" style="margin-top:12px">
+            <div class="box"><div class="mut">Estimación fusionada</div><div class="big" id="nQ"></div><div class="mut">veh / 5 min ± error</div></div>
+            <div class="box"><div class="mut">Retraso medio</div><div class="big" id="nR"></div><div class="mut" id="nL"></div></div>
+            <div class="box"><div class="mut">Última actualización</div><div class="big" style="font-size:22px">07:35:00</div><div class="mut">hace 4 s</div></div>
+          </div>
+          <div class="box"><h5>Serie temporal (ventanas de 5 min, últimas 2 h)</h5><svg id="serie" viewBox="0 0 560 170"></svg></div>
+        </div>
+        <div class="col">
+          <h4>Peso de cada fuente</h4>
+          <div id="nPesos"></div>
+          <h4 style="margin-top:14px">Flujo por clase</h4>
+          <div id="nClases"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. FUENTES -->
+    <div class="screen" id="s-fuentes">
+      <div class="body two">
+        <div class="col mid">
+          <div class="box" style="border-color:var(--amber)"><b>Modo prueba.</b> Apagar una fuente aquí solo afecta a esta simulación o grabación; <b>no toca la entrada real</b>.</div>
+          <h3 style="margin:6px 0 8px">Nodo N1 · Américas + Ordóñez Lasso</h3>
+          <table class="tbl">
+            <thead><tr><th>Fuente</th><th>Estado</th><th>Medida</th><th>Error σ</th><th>Peso</th><th>Activa</th></tr></thead>
+            <tbody id="fTb"></tbody>
+          </table>
+          <div class="three" style="margin-top:12px">
+            <div class="box"><div class="mut">Estimación fusionada</div><div class="big" id="fQ"></div><div class="mut">veh / 5 min</div></div>
+            <div class="box"><div class="mut">Error de la fusión</div><div class="big" id="fS"></div><div class="mut" id="fMsg"></div></div>
+            <div class="box"><div class="mut">Calidad</div><div style="margin-top:6px"><span id="fCal" class="badge b-ok"></span></div></div>
+          </div>
+          <div class="box"><h5>Configuraciones de la ablación</h5>
+            <button class="btn" data-cfg="A">A · cámara + histórico</button>
+            <button class="btn" data-cfg="B">B · solo histórico</button>
+            <button class="btn" data-cfg="C">C · sin fuentes</button>
+          </div>
+        </div>
+        <div class="col">
+          <h4>Eventos</h4>
+          <div id="fLog" class="mut" style="font-size:13.5px"></div>
+          <h4 style="margin-top:14px">Cómo se calcula</h4>
+          <p class="mut">Cada fuente pesa 1/σ². Si una falla, su peso pasa a cero y las demás se reajustan: la estimación sigue, con más error.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. SIMULACIÓN -->
+    <div class="screen" id="s-sim">
+      <div class="body">
+        <div class="col">
+          <h4>Control</h4>
+          <div class="row"><label><input type="radio" name="esq" value="Tiempo fijo" checked> Tiempo fijo</label></div>
+          <div class="row"><label><input type="radio" name="esq" value="Webster dinámico"> Webster dinámico</label></div>
+          <div class="row"><label><input type="radio" name="esq" value="RL (PPO/DQN)"> RL (PPO/DQN)</label></div>
+          <h4 style="margin-top:12px">Escenario</h4>
+          <div class="row"><select><option>Hora pico mañana</option><option>Valle</option><option>Tarde</option></select></div>
+          <div class="row">Semilla <input type="number" value="1" style="width:64px"></div>
+          <div class="row">Velocidad <select id="spd"><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option></select></div>
+          <div class="row" style="margin-top:10px"><button class="btn pri" id="play">▶ Iniciar</button><button class="btn" id="rst">↺</button></div>
+        </div>
+        <div class="col mid">
+          <svg id="cruce" viewBox="0 0 420 300" role="img" aria-label="Intersección con fases semafóricas"></svg>
+          <div class="box"><h5>Fase actual · <span id="ph">—</span></h5>
+            <div class="bar-h"><i id="phb" style="width:0%"></i></div>
+            <div class="mut" style="margin-top:4px">Límites de seguridad: verde mínimo 5 s · verde máximo 90 s · despeje 3 s</div></div>
+        </div>
+        <div class="col">
+          <h4>Telemetría</h4>
+          <div class="box"><div class="mut">Esquema</div><b id="esqN">Tiempo fijo</b></div>
+          <div class="box"><div class="mut">Tiempo simulado</div><div class="big" id="tsim">00:00</div></div>
+          <div class="box"><div class="mut">Última acción del agente</div><div id="act">—</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. COMPARACIÓN -->
+    <div class="screen" id="s-comp">
+      <div class="body one">
+        <div class="col mid" style="position:relative">
+          <div class="wm">EJEMPLO</div>
+          <div class="box" style="border-color:var(--amber)"><b>Ejemplo ilustrativo.</b> Estas cifras están inventadas. Los resultados reales saldrán de ≥ 30 réplicas por escenario.</div>
+          <div class="three" style="position:relative">
+            <div class="sch s1"><h5>Tiempo fijo</h5><div class="mut">Línea base</div>
+              <div class="m"><span>Retraso medio</span><b>40,0 s/veh</b></div>
+              <div class="m"><span>Cola media</span><b>38 m</b></div>
+              <div class="m"><span>Tiempo de viaje</span><b>210 s</b></div>
+              <div class="m"><span>CO₂</span><b>—</b></div>
+              <div class="m"><span>IC 95 %</span><b>± 1,1</b></div></div>
+            <div class="sch s2"><h5>Webster dinámico</h5><div class="mut">Control clásico</div>
+              <div class="m"><span>Retraso medio</span><b>34,0 s/veh</b></div>
+              <div class="m"><span>Cola media</span><b>31 m</b></div>
+              <div class="m"><span>Tiempo de viaje</span><b>198 s</b></div>
+              <div class="m"><span>CO₂</span><b>—</b></div>
+              <div class="m"><span>Reducción vs. fijo</span><b>15 %</b></div></div>
+            <div class="sch s3"><h5>Aprendizaje por refuerzo</h5><div class="mut">PPO/DQN</div>
+              <div class="m"><span>Retraso medio</span><b>30,0 s/veh</b></div>
+              <div class="m"><span>Cola media</span><b>26 m</b></div>
+              <div class="m"><span>Tiempo de viaje</span><b>188 s</b></div>
+              <div class="m"><span>CO₂</span><b>—</b></div>
+              <div class="m"><span>Reducción vs. fijo</span><b>25 %</b></div></div>
+          </div>
+          <div class="box" style="margin-top:12px;position:relative"><h5>Reducción del retraso frente al tiempo fijo</h5>
+            <svg id="redu" viewBox="0 0 560 120"></svg>
+            <div class="mut">La línea marca la <b>meta de 20 %</b>, una hipótesis de trabajo. Si no se alcanza, se reporta igual.</div></div>
+          <div class="box" style="position:relative"><h5>Prueba estadística</h5>
+            <div class="m"><span>Prueba</span><b>Wilcoxon pareada, una cola, α = 0,05</b></div>
+            <div class="m"><span>Hipótesis</span><b>mediana de la reducción relativa &gt; 20 %</b></div>
+            <div class="m"><span>Réplicas</span><b>30 (semillas distintas de las de entrenamiento)</b></div>
+            <div class="m"><span>Valor p</span><b>— (se calcula con los datos reales)</b></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cap">
+    <div><h3 id="capT" style="font-size:18px"></h3><p id="capP" class="mut"></p></div>
+    <div class="chips" id="capC"></div>
+  </div>
+  <p class="notes">Sobre esta maqueta: es una propuesta para discutir con el director, no el diseño final. El mapa es un esquema; la versión real usará OpenStreetMap. Las pantallas de histórico y reproducción (RF-29 y RF-30) y el modo presentación (RF-31 y RF-32) siguen la misma estructura y no se dibujaron aparte.</p>
+</div>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var NS='http://www.w3.org/2000/svg';
+function el(t,a,p){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function f1(x){return x.toFixed(1).replace('.',',')}
+function los(r){return r<=10?'A':r<=20?'B':r<=35?'C':r<=55?'D':r<=80?'E':'F'}
+
+var N={
+ N1:{nom:'Av. de las Américas + Ordóñez Lasso',obs:true,x:170,y:180,r:28,src:[['Cámara (visión)',2,42],['Histórico EMOV-EP',6,50]],cl:[['Automóvil',25],['Camioneta',6],['Bus',2],['Motocicleta',8],['Triciclo',1]]},
+ N2:{nom:'Nodo estimado 2 (por definir)',obs:false,x:320,y:60,r:17,src:[['Regresión espacio-temporal',5,36],['Histórico EMOV-EP',8,41]]},
+ N3:{nom:'Huayna Cápac + Gran Colombia',obs:true,x:380,y:210,r:47,src:[['Cámara (visión)',2.5,58],['Histórico EMOV-EP',7,64]],cl:[['Automóvil',33],['Camioneta',8],['Bus',3],['Motocicleta',12],['Triciclo',2]]},
+ N4:{nom:'Nodo estimado 4 (por definir)',obs:false,x:560,y:120,r:9,src:[['Regresión espacio-temporal',4.5,22],['Histórico EMOV-EP',7,25]]},
+ N5:{nom:'Nodo estimado 5 (por definir)',obs:false,x:250,y:330,r:62,src:[['Regresión espacio-temporal',6,30],['Histórico EMOV-EP',9,35]]}
+};
+var E=[['N2','N1'],['N2','N3'],['N2','N4'],['N1','N3'],['N1','N5'],['N3','N4'],['N3','N5']];
+function fuse(src,act){var sw=0,sq=0,n=0;src.forEach(function(s,i){if(act[i]){var w=1/(s[1]*s[1]);sw+=w;sq+=w*s[2];n++}});
+ return n?{q:sq/sw,s:Math.sqrt(1/sw),n:n,w:src.map(function(s,i){return act[i]?(1/(s[1]*s[1]))/sw:0})}:{q:null,s:null,n:0,w:src.map(function(){return 0})}}
+function cal(n,tot){return n===tot?['ok','Calidad buena']:n>0?['deg','Degradada']:['down','Sin datos']}
+function bcls(c){return 'badge b-'+c}
+
+/* MAPA */
+var map=$('#map'),gE=el('g',{},map),gV=el('g',{id:'gV'},map),gN=el('g',{},map);
+E.forEach(function(e){var a=N[e[0]],b=N[e[1]];
+ el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'var(--line)','stroke-width':16,'stroke-linecap':'round'},gE);
+ el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'var(--mut)','stroke-width':1.5,'stroke-dasharray':'6 6',opacity:.6},gE);
+ var p=el('path',{id:'p'+e[0]+e[1],d:'M'+a.x+','+a.y+' L'+b.x+','+b.y,fill:'none'},gE);
+ for(var k=0;k<3;k++){var c=el('circle',{r:3.2,fill:'var(--teal)'},gV);var m=el('animateMotion',{dur:(5+k*1.7)+'s',repeatCount:'indefinite',begin:(-k*1.9)+'s'},c);var mp=el('mpath',{},m);mp.setAttributeNS('http://www.w3.org/1999/xlink','href','#p'+e[0]+e[1]);mp.setAttribute('href','#p'+e[0]+e[1])}});
+var tot=0,cnt=0;
+Object.keys(N).forEach(function(id){var n=N[id],L=los(n.r),g=el('g',{style:'cursor:pointer',tabindex:0,role:'button','aria-label':'Nodo '+id},gN);
+ tot+=n.r;cnt++;
+ var ring=el('circle',{cx:n.x,cy:n.y,r:25,fill:'var(--card)',stroke:'var(--steel)','stroke-width':n.obs?0:3,'stroke-dasharray':n.obs?'':'5 4'},g);
+ if(n.obs)ring.setAttribute('fill','var(--steel)');
+ var lv=el('circle',{cx:n.x,cy:n.y,r:17,fill:'var(--'+L+')',class:'lv'},g);
+ el('text',{x:n.x,y:n.y+5,'text-anchor':'middle','font-size':15,'font-weight':800,fill:'#fff'},g).textContent=L;
+ var t=el('text',{x:n.x,y:n.y-33,'text-anchor':'middle','font-size':13,'font-weight':700,fill:'var(--ink)'},g);t.textContent=id+' · '+n.r+' s';
+ if(n.obs){el('text',{x:n.x+30,y:n.y+5,'font-size':14},g).textContent='📷'}
+ g.addEventListener('click',function(){$('#selN').value=id;fill();go('nodo')});
+ g.addEventListener('keydown',function(e){if(e.key==='Enter'){$('#selN').value=id;fill();go('nodo')}})});
+$('#mapRet').textContent=f1(tot/cnt);
+$('#lyV').onchange=function(){$('#gV').style.display=this.checked?'':'none'};
+$('#lyL').onchange=function(){var on=this.checked;document.querySelectorAll('.lv').forEach(function(c){c.style.opacity=on?1:.15})};
+
+/* NODO */
+var sel=$('#selN');Object.keys(N).forEach(function(id){var o=document.createElement('option');o.value=id;o.textContent=id;sel.appendChild(o)});
+function fill(){var id=sel.value,n=N[id],fz=fuse(n.src,n.src.map(function(){return true}));
+ $('#nNom').textContent=id+' · '+n.nom;
+ $('#nSub').textContent=n.obs?'Nodo observado directamente con cámara propia.':'Nodo estimado: sin cámara; se calcula con regresión sobre los históricos.';
+ var t=$('#nTipo');t.textContent=n.obs?'Observado':'Estimado';t.className='badge '+(n.obs?'b-ok':'b-deg');
+ var c=cal(fz.n,n.src.length);$('#nCal').textContent=c[1];$('#nCal').className=bcls(c[0]);
+ $('#nQ').textContent=f1(fz.q)+' ± '+f1(fz.s);
+ $('#nR').textContent=n.r+' s';$('#nL').textContent='Nivel de servicio '+los(n.r);
+ var h='';n.src.forEach(function(s,i){var p=Math.round(fz.w[i]*100);h+='<div class="row" style="justify-content:space-between"><span>'+s[0]+'</span><b>'+p+' %</b></div><div class="bar-h"><i style="width:'+p+'%"></i></div><div class="mut" style="margin-bottom:6px">medida '+s[2]+' · error '+f1(s[1])+'</div>'});
+ $('#nPesos').innerHTML=h;
+ var ch='';if(n.cl){var mx=Math.max.apply(null,n.cl.map(function(x){return x[1]}));n.cl.forEach(function(x){ch+='<div class="row" style="justify-content:space-between"><span>'+x[0]+'</span><b>'+x[1]+'</b></div><div class="bar-h"><i style="width:'+(x[1]/mx*100)+'%;background:var(--amber)"></i></div>'})}
+ else ch='<p class="mut">No disponible: un nodo estimado no tiene conteo por clase.</p>';
+ $('#nClases').innerHTML=ch;
+ var s=$('#serie');s.innerHTML='';var W=560,H=170,P=28,k=24,vals=[],q=fz.q;
+ for(var i=0;i<k;i++){vals.push(q*(0.82+0.22*Math.sin(i/3.2+(id.charCodeAt(1)))*0.5+0.14*Math.sin(i/1.3)+i/(k*9)))}
+ var mn=q*0.55,mx2=q*1.35;function X(i){return P+i*(W-2*P)/(k-1)}function Y(v){return H-18-(v-mn)/(mx2-mn)*(H-36)}
+ el('line',{x1:P,y1:H-18,x2:W-P,y2:H-18,stroke:'var(--line)'},s);
+ var up=vals.map(function(v,i){return X(i)+','+Y(v+fz.s)}),dn=vals.map(function(v,i){return X(i)+','+Y(v-fz.s)}).reverse();
+ el('polygon',{points:up.concat(dn).join(' '),fill:'var(--teal)',opacity:.22},s);
+ el('polyline',{points:vals.map(function(v,i){return X(i)+','+Y(v)}).join(' '),fill:'none',stroke:'var(--teal)','stroke-width':2.2},s);
+ el('text',{x:P,y:H-4,'font-size':11,fill:'var(--mut)'},s).textContent='−2 h';
+ el('text',{x:W-P,y:H-4,'font-size':11,fill:'var(--mut)','text-anchor':'end'},s).textContent='ahora';
+ el('text',{x:W-P,y:14,'font-size':11,fill:'var(--mut)','text-anchor':'end'},s).textContent='Línea: estimación · banda: ± error';}
+sel.onchange=fill;fill();
+
+/* FUENTES */
+var FN=N.N1,act=[true,true],log=[];
+function nowS(){var d=new Date();return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+':'+('0'+d.getSeconds()).slice(-2)}
+function addLog(t){log.unshift('<div style="margin-bottom:6px"><b>'+nowS()+'</b> '+t+'</div>');log=log.slice(0,6);$('#fLog').innerHTML=log.join('')}
+function render(){var fz=fuse(FN.src,act),h='';
+ FN.src.forEach(function(s,i){h+='<tr><td>'+s[0]+'</td><td><span class="dot '+(act[i]?'ok':'down')+'"></span> '+(act[i]?'activa':'caída')+'</td><td>'+(act[i]?s[2]:'—')+'</td><td>'+(act[i]?f1(s[1]):'—')+'</td><td><b>'+Math.round(fz.w[i]*100)+' %</b></td><td><input type="checkbox" data-i="'+i+'" '+(act[i]?'checked':'')+'></td></tr>'});
+ $('#fTb').innerHTML=h;
+ $('#fQ').textContent=fz.q===null?'—':f1(fz.q);
+ $('#fS').textContent=fz.s===null?'—':'± '+f1(fz.s);
+ var base=fuse(FN.src,[true,true]).s;
+ $('#fMsg').textContent=fz.s===null?'sin estimación':fz.s>base*1.2?'×'+(fz.s/base).toFixed(1).replace('.',',')+' respecto a la normal':'normal';
+ var c=cal(fz.n,FN.src.length);$('#fCal').textContent=c[1];$('#fCal').className=bcls(c[0]);
+ document.querySelectorAll('#fTb input').forEach(function(x){x.onchange=function(){var i=+x.dataset.i;act[i]=x.checked;addLog(FN.src[i][0]+(x.checked?' restablecida':' caída (simulada)')+' · modo '+(cal(fuse(FN.src,act).n,2)[1].toLowerCase()));render()}})}
+document.querySelectorAll('[data-cfg]').forEach(function(b){b.onclick=function(){var c=b.dataset.cfg;act=c==='A'?[true,true]:c==='B'?[false,true]:[false,false];addLog('Configuración '+c+' aplicada');render()}});
+addLog('Sistema en modo normal');render();
+
+/* SIMULACION */
+var cr=$('#cruce');
+function drawCr(ph){cr.innerHTML='';
+ el('rect',{x:0,y:110,width:420,height:80,fill:'var(--soft)'},cr);el('rect',{x:170,y:0,width:80,height:300,fill:'var(--soft)'},cr);
+ el('line',{x1:0,y1:150,x2:420,y2:150,stroke:'var(--mut)','stroke-dasharray':'8 8'},cr);el('line',{x1:210,y1:0,x2:210,y2:300,stroke:'var(--mut)','stroke-dasharray':'8 8'},cr);
+ var C={ns:ph==='NS'?'var(--A)':ph==='AR'?'var(--F)':'var(--F)',ew:ph==='EW'?'var(--A)':'var(--F)'};
+ [[200,95,C.ns],[220,205,C.ns],[155,160,C.ew],[265,140,C.ew]].forEach(function(p){el('circle',{cx:p[0],cy:p[1],r:9,fill:p[2],stroke:'#0006'},cr)});
+ el('text',{x:210,y:20,'text-anchor':'middle','font-size':13,fill:'var(--mut)'},cr).textContent='Norte';
+ el('text',{x:210,y:292,'text-anchor':'middle','font-size':13,fill:'var(--mut)'},cr).textContent='Sur';
+ el('text',{x:10,y:105,'font-size':13,fill:'var(--mut)'},cr).textContent='Oeste';el('text',{x:384,y:105,'font-size':13,fill:'var(--mut)'},cr).textContent='Este'}
+var seq=[['NS',20,'Norte-sur verde'],['AR',3,'Despeje (todo rojo)'],['EW',20,'Este-oeste verde'],['AR',3,'Despeje (todo rojo)']],si=0,sc=0,ts=0,run=false,tm=null;
+function tick(){var k=+$('#spd').value;for(var j=0;j<k;j++){ts++;sc++;if(sc>=seq[si][1]){sc=0;si=(si+1)%seq.length;
+  var e=document.querySelector('input[name=esq]:checked').value;
+  if(seq[si][0]!=='AR')$('#act').textContent=e==='RL (PPO/DQN)'?'Extender '+seq[si][2].split(' ')[0].toLowerCase()+' +5 s':e==='Webster dinámico'?'Reparto recalculado (cada 15 min)':'Plan fijo, sin cambios'}}
+ drawCr(seq[si][0]);$('#ph').textContent=seq[si][2];$('#phb').style.width=(100*sc/seq[si][1])+'%';
+ $('#tsim').textContent=('0'+Math.floor(ts/60)).slice(-2)+':'+('0'+ts%60).slice(-2)}
+$('#play').onclick=function(){run=!run;this.textContent=run?'⏸ Pausar':'▶ Iniciar';if(run){tm=setInterval(tick,1000)}else clearInterval(tm)};
+$('#rst').onclick=function(){clearInterval(tm);run=false;$('#play').textContent='▶ Iniciar';si=0;sc=0;ts=0;drawCr('NS');$('#ph').textContent=seq[0][2];$('#phb').style.width='0%';$('#tsim').textContent='00:00';$('#act').textContent='—'};
+document.querySelectorAll('input[name=esq]').forEach(function(r){r.onchange=function(){$('#esqN').textContent=r.value}});
+drawCr('NS');$('#ph').textContent=seq[0][2];
+
+/* COMPARACION */
+(function(){var s=$('#redu'),W=560,H=120,P=230,mx=40;function X(v){return P+v/mx*(W-P-30)}
+ [['Webster dinámico',15,'var(--teal)'],['Aprendizaje por refuerzo',25,'var(--amber)']].forEach(function(d,i){var y=18+i*40;
+  el('text',{x:P-8,y:y+14,'text-anchor':'end','font-size':13,fill:'var(--ink)'},s).textContent=d[0];
+  el('rect',{x:P,y:y,width:X(d[1])-P,height:20,rx:4,fill:d[2]},s);
+  el('text',{x:X(d[1])+6,y:y+15,'font-size':13,'font-weight':700,fill:'var(--ink)'},s).textContent=d[1]+' %'});
+ el('line',{x1:X(20),y1:6,x2:X(20),y2:100,stroke:'var(--red)','stroke-width':2,'stroke-dasharray':'5 4'},s);
+ el('text',{x:X(20),y:116,'text-anchor':'middle','font-size':12,fill:'var(--red)'},s).textContent='Meta (hipótesis): 20 %'})();
+
+/* NAV */
+var CAP={
+ mapa:['1 · Mapa de la red','Vista general de los 5 nodos con su nivel de servicio (letra y color), la diferencia entre nodos observados y estimados, y el estado de las fuentes. Un clic en un nodo abre su detalle.',['RF-01','RF-02','RF-03','RF-04','RF-06','RF-12']],
+ nodo:['2 · Detalle de nodo','Muestra la estimación fusionada con su error, el peso que recibe cada fuente, el flujo por clase de vehículo (solo nodos con cámara) y la serie de las últimas 2 horas con su banda de incertidumbre.',['RF-07','RF-08','RF-09','RF-10','RF-11']],
+ fuentes:['3 · Fuentes y falla','Permite apagar una fuente (en modo prueba) y ver, con la fórmula de pesos 1/σ², cómo cambia la estimación y la calidad. Es la ablación hecha interactiva. Prueba con la cámara: el error sube de 1,9 a 6 y el sistema avisa.',['RF-12','RF-13','RF-14','RF-24','RF-25','RF-26']],
+ sim:['4 · Simulación','Controles para elegir el esquema (fijo, Webster o RL), el escenario y la velocidad; muestra la fase del semáforo con su temporizador, los límites de seguridad y la última acción del agente. Pulsa «Iniciar».',['RF-15','RF-16','RF-17','RF-18','RF-19']],
+ comp:['5 · Comparación de controles','Los tres esquemas lado a lado con sus métricas, la reducción frente al tiempo fijo contra la meta de 20 % (marcada como hipótesis) y los datos de la prueba de Wilcoxon. Las cifras son un ejemplo.',['RF-20','RF-21','RF-22','RF-23']]};
+function go(s){document.querySelectorAll('.screen').forEach(function(x){x.classList.toggle('on',x.id==='s-'+s)});
+ document.querySelectorAll('#tabs button[data-s]').forEach(function(b){b.classList.toggle('on',b.dataset.s===s)});
+ $('#capT').textContent=CAP[s][0];$('#capP').textContent=CAP[s][1];$('#capC').innerHTML=CAP[s][2].map(function(c){return '<code>'+c+'</code>'}).join('');
+ var m={mapa:0,nodo:0,fuentes:0,sim:2,comp:0};document.querySelectorAll('#modo span').forEach(function(x,i){x.classList.toggle('on',i===(s==='sim'?2:0))});
+ try{history.replaceState(null,'','#'+s)}catch(e){}}
+document.querySelectorAll('#tabs button[data-s]').forEach(function(b){b.onclick=function(){go(b.dataset.s)}});
+var h=(location.hash||'').slice(1);go(CAP[h]?h:'mapa');
+var r=document.documentElement;try{var sv=localStorage.getItem('sc-maq');if(sv)r.setAttribute('data-theme',sv)}catch(e){}
+$('#th').onclick=function(){var d=r.getAttribute('data-theme')?r.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme:dark)').matches;var n=d?'light':'dark';r.setAttribute('data-theme',n);try{localStorage.setItem('sc-maq',n)}catch(e){}};
+})();
+</script>
+</body>
+</html>

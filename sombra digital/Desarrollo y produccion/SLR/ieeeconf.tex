@@ -1,0 +1,239 @@
+% IEEE Conference Template v1.1 (2026/11/02)
+% Requires ieeeconf.cls v1.1.
+%
+% Systematic literature review (PRISMA 2020) for the SynchroCity thesis project (OE1).
+% Source of every number: Anexo 1 of the thesis protocol and Hoja_extraccion_revision_OE1.xlsx
+% (search of 27 October 2026). Template defaults kept: 9pt, cameraready.
+
+\documentclass[9pt]{ieeeconf}
+
+% Add packages here (several common packages are already included in the .sty file).
+% --------------------
+\usepackage{bm} % for bold math symbols (incl. Greek letters) with \bm{}
+\usepackage{siunitx}
+\robustify\bfseries
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[capitalize,nameinlink]{cleveref}
+\crefname{equation}{}{}
+\Crefname{equation}{Equation}{Equations}
+
+% Add definitions here.
+% --------------------
+\newcommand{\RR}{\mathbb{R}}
+
+% Title
+\title{Digital Shadows and Adaptive Traffic Signal Control with Computer Vision and Heterogeneous Data Fusion: A Systematic Literature Review}
+
+% Authors:
+% Use \addauthor{Name}{affiliation ids}; affiliation ids must match those used in \addaffiliation.
+% Use \authorbreak to start a new line
+\addauthor{Efra\'{\i}n Alvarado}{1}
+% The thesis supervisor is a natural co-author; add or remove after agreeing authorship:
+% \addauthor{Pablo Andr\'es Barbecho Bautista}{1}
+
+% Affiliations:
+\addaffiliation{1}{Master's Program in Electrical Engineering Sciences (Electronics and Control), Universidad de Cuenca, Cuenca, Ecuador}
+
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Urban signal control still relies on fixed-time plans in many cities, while recent work combines computer vision, heterogeneous data and digital twins to adapt signals to demand. We report a systematic literature review (PRISMA 2020) that asks which digital-shadow architectures and adaptive signal-control techniques, instrumented with computer vision or heterogeneous data fusion, have been shown to reduce vehicle delay by at least 15\,\% in urban intersection networks. Scopus, IEEE Xplore and ACM Digital Library were searched on 27 October 2026 (2018--2026): 1\,489 records were identified, 1\,120 screened after deduplication, 108 full texts assessed and 53 studies included. About 40 of them are validated only in simulation and one in the field; reinforcement learning appears in 16 studies, computer vision in 15 and digital twins in seven, but none combines Bayesian fusion of heterogeneous sources with a digital shadow, that is, a one-way synchronization from the physical system to the virtual one. Twenty-nine studies report delay or waiting-time improvements of 15.5--77\,\% (median 30\,\%), mostly against fixed-time control, yet metrics, scenarios and baselines are not comparable. Only two studies concern Latin American cities. Mean methodological quality was 4.94 out of 8. The findings are limited by single-reviewer screening, full-text reading of 108 of 733 reports, and the absence of Web of Science.
+\end{abstract}
+
+
+\section{Introduction}
+\label{sec:intro}
+
+Fixed-time signal plans, designed from average flows in the tradition of Webster~\cite{webster1958traffic}, cannot follow the variability of urban demand. Adaptive systems such as SCAT~\cite{sims1980scat} and OPAC~\cite{gartner2001opac} were an early answer, and computational-intelligence methods~\cite{araghi2015review} and, more recently, reinforcement learning (RL)~\cite{noaeen2022rl} extended the idea. Two developments make the problem newly tractable at low cost. First, computer vision, in particular detectors of the YOLO family~\cite{ultralytics2023yolov8} and trackers such as ByteTrack~\cite{zhang2022bytetrack}, can complement or replace inductive loops as a source of traffic data. Second, \emph{digital twins} allow a control strategy to be evaluated in a virtual copy of the system before it is deployed.
+
+The digital-twin literature distinguishes a digital model, a digital shadow and a digital twin by the direction of the data flow: in a \emph{digital shadow} the state of the physical object updates the virtual one automatically, but not the other way around~\cite{kritzinger2018digital}. This distinction matters for traffic control, because a shadow is a safe test bench: it mirrors the intersection, and candidate controllers can be assessed against it without acting on the street. It is therefore worth asking what evidence exists for shadows that are fed by cameras and by other heterogeneous sources, such as commercial traffic APIs and municipal records, and used to evaluate signal controllers.
+
+This paper is the literature review of a thesis project on a digital shadow of urban traffic for adaptive signal control in Cuenca, Ecuador. Its purpose is to characterize the state of the art and to locate the gaps that the project should address. The contributions are: (i)~a PRISMA 2020 selection of 53 studies from 2018--2026 with an explicit protocol, search strings and exclusion codes; (ii)~a characterization of their techniques, validation level and reported gains; (iii)~a quality appraisal on eight items; and (iv)~a statement of the gaps, together with the limitations of the review itself.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Research question and protocol}
+
+The review follows PRISMA 2020 reporting~\cite{page2021prisma} and a protocol planned in the manner of Kitchenham and Charters~\cite{kitchenham2007guidelines}. The question is:
+
+\emph{Which digital-shadow architectures for urban traffic and which adaptive signal-control techniques have been shown to reduce vehicle delay by at least 15\,\% in urban intersection networks instrumented with computer vision or heterogeneous data fusion?}
+
+The 15\,\% threshold is a hypothesis of the project, not a selection filter: excluding studies below it would bias the review toward favourable results, so the reduction is recorded per study and used in the synthesis.
+
+\subsection{Sources and search}
+
+The protocol foresaw IEEE Xplore, Scopus, ACM Digital Library and Web of Science. The searches were run on 27 October 2026 on the first three, restricted to 2018--2026; Web of Science could not be searched because access to its Core Collection was not available, which is declared as a limitation. Four concept blocks were combined into four queries: (A)~digital shadow, digital twin or virtual replica; (B)~traffic signal control and synonyms (adaptive signal control, signal timing, traffic light, signalized intersection); (C)~sensing and fusion (computer vision, object detection, YOLO, data fusion, heterogeneous data, floating-car and probe data, Google Maps and traffic APIs, crowdsourcing); and (D)~reinforcement learning. Query Q1 is A AND B (shadows and twins applied to signal control); Q2 is B AND C (control fed by vision or fusion); Q3 is B AND D restricted to reviews, as methodological reference; Q4 is B restricted to Ecuador by affiliation, with a variant Q4b by regional keyword (Latin America, South America, Ecuador, Cuenca). The strings were written per database (\texttt{TITLE-ABS-KEY} in Scopus, command search over all metadata in IEEE Xplore, field search in ACM DL), tested beforehand in OpenAlex~\cite{priem2022openalex}, and kept in a search log with their versions. Because the export of ACM DL records requires a paid account, their metadata were retrieved by DOI from OpenAlex.
+
+\subsection{Eligibility, screening and extraction}
+
+A study was included if it was a peer-reviewed journal or conference article in English or Spanish from 2018 onward (IC1); dealt with urban network signal control (IC2); used computer vision, multi-source data fusion or a digital shadow/twin (IC3); reported quantitative results (IC4); and described its validation (IC5). Exclusion codes were: EC1, no peer review or invalid document type; EC2, not urban signalized intersections; EC3, no quantitative results; EC4, duplicate or earlier version; EC5, full text unavailable. Screening was carried out by a single reviewer, without an independent second reviewer, so inter-reviewer agreement could not be computed.
+
+For each included study we extracted country, sensing, vision method, fusion technique, control algorithm, baseline, simulator, validation type, main metric, reported improvement in delay or waiting time, and availability of code or data. Quality was scored from 0 to 8 with one point per item (0, 0.5 or 1): Q1 clear objectives; Q2 reproducible method; Q3 network or data described; Q4 explicit baseline; Q5 validation (field~1, mixed~0.75, simulation only~0.5, absent~0); Q6 quantitative metrics with variability; Q7 limitations stated; Q8 code or data available. Quality was used to weigh the synthesis, not to exclude studies. Extraction and scoring were done with assisted reading and still require verification.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Study selection}
+
+\Cref{tab:search} gives the records per database and query and \cref{fig:prisma} the PRISMA flow. Of 1\,489 records, 369 duplicates were removed and 1\,120 were screened by title and abstract; 387 were excluded and 733 reports were sought for full-text retrieval. The texts of 108 reports were obtained and assessed, and 55 of them were excluded (26 under EC2 and 29 under EC3); 53 studies were included. The remaining 625 reports were not assessed because their full text was not obtained. They are not a random sample: open-access papers are over-represented among those that were read.
+
+\begin{table}[t]
+\centering
+\caption{Records identified per database and query (27 October 2026, years 2018--2026).}
+\label{tab:search}
+\begin{tabular}{lrrrr}
+\toprule
+ & \textbf{Scopus} & \textbf{IEEE} & \textbf{ACM DL} & \textbf{WoS} \\
+\midrule
+Q1 digital shadow/twin + signals  & 155 & 201 & 1  & 0 \\
+Q2 signals + sensing/fusion       & 555 & 275 & 13 & 0 \\
+Q3 signals + RL, reviews          & 93  & 24  & 20 & 0 \\
+Q4 Ecuador (affiliation)          & 74  & 22  & 2  & 0 \\
+Q4b regional keyword              & --  & 54  & 0  & 0 \\
+\midrule
+\textbf{Total}                    & \textbf{877} & \textbf{576} & \textbf{36} & 0 \\
+\bottomrule
+\end{tabular}
+\vspace{1mm}
+
+\footnotesize Total identified: 1\,489. --: not run. WoS: no access to the Core Collection.
+\end{table}
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, minimum width=6.4cm, text width=6.0cm, minimum height=0.95cm, align=center, font=\scriptsize, fill=blue!5},
+  exc/.style={draw, rounded corners=2pt, minimum width=7.2cm, text width=6.8cm, minimum height=0.95cm, align=center, font=\scriptsize, fill=red!8},
+  arr/.style={-{Stealth[length=2mm]}, thick},
+  lbl/.style={font=\scriptsize\bfseries, fill=blue!15, rounded corners=2pt, inner sep=3pt, text width=1.9cm, align=center}
+]
+  \node[lbl] at (-5.0, 0)    {Identification};
+  \node[lbl] at (-5.0,-1.8)  {Screening};
+  \node[lbl] at (-5.0,-3.6)  {Eligibility};
+  \node[lbl] at (-5.0,-5.4)  {Included};
+
+  \node[box] (b1) at (0, 0)    {Records identified from databases: $n{=}1\,489$\\Scopus 877 $\cdot$ IEEE Xplore 576 $\cdot$ ACM DL 36 $\cdot$ WoS 0 (no access)};
+  \node[exc] (e1) at (8.0, 0)  {Duplicates removed: $n{=}369$};
+  \node[box] (b2) at (0,-1.8)  {Records screened (title and abstract): $n{=}1\,120$};
+  \node[exc] (e2) at (8.0,-1.8) {Records excluded: $n{=}387$\\not urban signal control: 317\\no peer review or invalid type: 70};
+  \node[box] (b3) at (0,-3.6)  {Reports sought for retrieval: $n{=}733$\\(480 include, 253 doubt)};
+  \node[exc] (e3) at (8.0,-3.6) {Reports not assessed (full text not obtained): $n{=}625$};
+  \node[box] (b4) at (0,-5.4)  {Reports assessed (full text): $n{=}108$};
+  \node[exc] (e4) at (8.0,-5.4) {Excluded after full text: $n{=}55$\\EC2 not urban signalized intersections: 26\\EC3 no quantitative results: 29};
+  \node[box,fill=green!10] (b5) at (0,-7.0) {Studies included in the review: $n{=}53$};
+
+  \draw[arr] (b1.east) -- (e1.west);
+  \draw[arr] (b1.south) -- (b2.north);
+  \draw[arr] (b2.east) -- (e2.west);
+  \draw[arr] (b2.south) -- (b3.north);
+  \draw[arr] (b3.east) -- (e3.west);
+  \draw[arr] (b3.south) -- (b4.north);
+  \draw[arr] (b4.east) -- (e4.west);
+  \draw[arr] (b4.south) -- (b5.north);
+\end{tikzpicture}
+\caption{PRISMA 2020 flow diagram of the selection (search of 27 October 2026; Scopus, IEEE Xplore and ACM DL, 2018--2026). Title and abstract screening was done by one reviewer. The 108 reports read are not a random sample of the 733 sought.}
+\label{fig:prisma}
+\end{figure*}
+
+\subsection{Characteristics of the included studies}
+
+The 53 studies span 2018--2026 and the production is recent: 35 of them (66\,\%) date from 2023 onward (\cref{fig:years}). Validation is overwhelmingly in simulation. About 40 studies are validated only in simulation, five do not report a validation, one presents field validation~\cite{oe1_R0604} and three more use mixed validation~\cite{oe1_R0164,oe1_R0627,oe1_R0673}. Among the 44 studies for which a simulator was recorded, SUMO~\cite{lopez2018sumo} is the most frequent (21 studies, excluding one unconfirmed entry), followed by VISSIM (7) and CityFlow (4). Geographically, only two studies concern Latin American cities, Quito~\cite{oe1_R0800} and Popay\'an~\cite{oe1_R0164}; a third Ecuadorian study uses a simulated city model~\cite{oe1_R0789}. Only five studies are recorded as publishing code or data.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.84cm,y=0.2cm]
+  \foreach \yr/\n [count=\i from 0] in {2018/1,2019/5,2020/2,2021/7,2022/3,2023/12,2024/7,2025/10,2026/6} {
+    \fill[blue!55] (\i,0) rectangle ++(0.62,\n);
+    \node[font=\scriptsize,above] at (\i+0.31,\n) {\n};
+    \node[font=\scriptsize,below] at (\i+0.31,0) {\yr};
+  }
+  \draw (-0.15,0) -- (9.0,0);
+\end{tikzpicture}
+\caption{Included studies per publication year (2026 until 27 October).}
+\label{fig:years}
+\end{figure}
+
+\subsection{Techniques}
+
+Reinforcement learning appears in 16 studies, computer vision in 15 and the digital twin in seven. The RL studies range from phase-competition and pressure-based designs trained on simulators~\cite{oe1_R0857,oe1_R0865} to decentralized multi-agent control~\cite{oe1_R0252,oe1_R0468}. Vision pipelines are typically a YOLO detector on embedded hardware coupled to a timing rule or to RL~\cite{oe1_R0164,oe1_R0560,oe1_R0348}; ByteTrack appears in one study~\cite{oe1_R0433}. Fusion of several sources is rare and informal, for instance crowdsourced congestion data from Google used alone or together with cameras~\cite{oe1_R0681,oe1_R0331}, or floating-car data in real-time regulation~\cite{oe1_R0653,oe1_R0673}. No included study identifies a Bayesian fusion of heterogeneous sources or a digital shadow with one-way synchronization from the physical system to the virtual one.
+
+In the seven digital-twin studies (\cref{tab:dt}) the twin acts, according to our extraction, mainly as a simulation environment in which an RL or prediction-based controller is trained or evaluated; all seven are validated in simulation. The one-way data flow from the real intersection to the virtual one, which defines a digital shadow, is not what these studies evaluate.
+
+\begin{table}[t]
+\centering
+\caption{Studies that use digital twins. Impr.: best-case reduction in delay or waiting time reported by the authors (\%). $Q$: quality score (0--8).}
+\label{tab:dt}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.9cm}p{0.6cm}>{\raggedright\arraybackslash}p{3.25cm}>{\raggedright\arraybackslash}p{1.6cm}p{0.65cm}p{0.35cm}@{}}
+\toprule
+\textbf{Study} & \textbf{Year} & \textbf{Method} & \textbf{Baseline} & \textbf{Impr.} & \textbf{$Q$} \\
+\midrule
+\cite{oe1_R0121} & 2023 & DGMARL (multi-agent RL) with digital twin & Coordinated-actuated plan & 44.3 & 4.5 \\
+\cite{oe1_R0141} & 2023 & Twin with attention TCN to predict traffic and set phases & Fixed time, Webster & 27.1 & 5 \\
+\cite{oe1_R0057} & 2024 & Twin with adaptive control (two variants) & Density-based adaptive & 52 & 5 \\
+\cite{oe1_R0113} & 2024 & DGMARL with digital twin & Actuated control & 55.4 & 5 \\
+\cite{oe1_R0042} & 2025 & YOLOv11 with plate recognition, adaptive timing, twin module & DQN with fuzzy logic, fixed time & 18.5 & 5.5 \\
+\cite{oe1_R0003} & 2026 & GCN and RL in an edge--cloud twin & Existing practice (fixed time) & 17 & 5.5 \\
+\cite{oe1_R0064} & 2026 & AI agent with simulated IoT sensors (twin in SUMO) & Fixed time, actuated & 15.5 & 4.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reported improvements}
+
+Twenty-nine studies report a percentage improvement in delay or waiting time in their best case, from 15.5 to 77\,\% (median 30.2\,\%): four are below 20\,\%, 13 are between 20 and 40\,\%, nine between 40 and 60\,\% and three at or above 60\,\%. Nineteen of the 29 compare against a fixed-time baseline. All of them exceed the 15\,\% threshold of the research question, but this is a property of the reporting rather than of the evidence: the figures are best cases, each study uses its own metric, scenario and baseline, and the largest gains are not the best supported. The 77\,\% gain~\cite{oe1_R0156} comes from a study without reported validation (quality 3), and the 70\,\% gain~\cite{oe1_R0673} from a connected-vehicle scenario against a no-connectivity baseline. The two Cuenca studies we used as seeds, both from the research group behind this project and outside the 53, are also simulation-only: an RL controller reports up to 50\,\% less waiting at peak hour, as a preliminary result~\cite{perezperalta2025ai} and a fuzzy gap-out controller 60 to 75\,\% against a fixed-time plan~\cite{perezvargas2025gapfuzzy}. Neither uses computer vision or data fusion.
+
+\subsection{Methodological quality}
+
+The mean score was 4.94 out of 8 (median 5.0, range 2.5--7.0); seven studies scored 6.5 or more. \Cref{tab:quality} shows that objectives and baselines are generally clear, while validation, variability of the metrics, stated limitations and, above all, availability of code or data are weak.
+
+\begin{table}[t]
+\centering
+\caption{Mean score of the quality items over the 53 included studies (each item from 0 to 1).}
+\label{tab:quality}
+\begin{tabular}{llr}
+\toprule
+\textbf{Item} & \textbf{Criterion} & \textbf{Mean} \\
+\midrule
+Q1 & Clear objectives and question       & 0.99 \\
+Q2 & Reproducible method                 & 0.72 \\
+Q3 & Network or data described           & 0.74 \\
+Q4 & Explicit baseline                   & 0.76 \\
+Q5 & Validation (field, mixed, simulation) & 0.49 \\
+Q6 & Metrics with variability            & 0.52 \\
+Q7 & Limitations stated                  & 0.50 \\
+Q8 & Code or data available              & 0.23 \\
+\midrule
+   & \textbf{Total (0--8)}               & \textbf{4.94} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{Answer to the research question.} Many studies report reductions above 15\,\% (29 of 53, median 30\,\%), so the threshold is attainable, but the evidence is thin: the gains are best cases, mostly against fixed-time control, and almost always obtained in simulation. We therefore cannot say that any specific architecture has been \emph{shown} to deliver it in an instrumented urban network. Quality supports this caution: the weakest items are exactly those that would make a result transferable (validation, variability, code and data).
+
+\textbf{Gaps.} Four gaps follow from the results. (i)~\emph{Fusion and shadows:} no study combines Bayesian fusion of heterogeneous sources with a digital shadow used as a controller test bench. The nearest studies use twins as simulation environments (\cref{tab:dt}) or combine two sources informally. (ii)~\emph{Validation:} one field validation and three mixed ones among 53 studies leave the sim-to-real gap largely unexamined. (iii)~\emph{Context:} only two real Latin American cities appear, and the two Cuenca simulations of the research group use neither vision nor fusion~\cite{perezperalta2025ai,perezvargas2025gapfuzzy}; mixed traffic and a limited sensor network, typical of Andean cities, are barely represented. (iv)~\emph{Comparability and reproducibility:} metrics, scenarios and baselines differ, and code and data are rarely shared.
+
+\textbf{Complementary literature.} To test these gaps we ran, on 28 October 2026, a targeted search in OpenAlex (14 topic strings, 12 results per string, from 2018). It is outside the PRISMA flow, the selection criteria were not fully applied to it, and none of its papers is counted among the 53. It found an urban-mobility digital shadow that integrates heterogeneous real-time and historical data and connects to SUMO~\cite{comp_umds}, which delimits the novelty of any new shadow: it does not lie in each component (detection, tracking, fusion) but in their combination around a controller test bench. It also found a deep-RL signal-control study in Peru~\cite{comp_peru} and works on the pieces of the fusion problem, such as a Bayesian network fusing V2X and Bluetooth data~\cite{comp_bayesv2x} and Kalman filtering of turning rates from floating-car data~\cite{comp_kalmanfcd}, as well as two fusion reviews~\cite{comp_tsefusion,comp_fusionrev}. These support the feasibility of the components but treat estimation without control, or control without vision or fusion.
+
+\textbf{Threats to validity.} (a)~Screening was carried out by a single reviewer and no second reviewer has verified a sample, so reviewer agreement is unknown. (b)~Only 108 of the 733 reports sought were read; the 625 not assessed are not a random sample, so conclusions are limited to the studies evaluated. (c)~Web of Science was not searched, and ACM DL records come from OpenAlex metadata. (d)~Data extraction and quality scoring used assisted reading and are pending verification; individual scores, and the technique counts derived from them, may change. (e)~Reported improvements are authors' best cases and are not comparable; they should be read as an upper range, not a pooled effect.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+A PRISMA 2020 review of 53 studies from 2018--2026 shows that adaptive signal control driven by reinforcement learning, computer vision and digital twins reports substantial gains, but that the evidence is mostly simulated, uses fixed-time baselines, and is hardly reproducible. No study combines Bayesian fusion of heterogeneous sources with a digital shadow, and Latin American cities are almost absent. These gaps motivate a camera-based, multi-source digital shadow of an intermediate Andean city as a test bench for adaptive control, evaluated with sensitivity analyses and shared code and data. Before submission, the extraction and quality scores should be verified by a second reviewer, the 625 unread reports should be revisited as full texts become available, and Web of Science should be searched.
+
+% -------------------------------------------------------------------------
+\bibliographystyle{IEEEtran}
+\bibliography{refs}
+
+\end{document}

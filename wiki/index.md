@@ -29,7 +29,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Cronograma](tesis/cronograma.md) — 3 etapas (nov 2026 – dic 2027), ruta crítica, riesgos y mitigaciones. **Completo.**
 - [Correcciones al protocolo](tesis/correcciones-protocolo.md) — rondas 1-3: 9 comentarios (3-jul), 18 de fondo + 40 de forma (22-jul), y v4 (18-sep) con verificación de la bibliografía, y ronda 4 (19-sep): correcciones aplicadas sobre MCIE (4). **Completo** (2026-09-18)
 - [Material de difusión](tesis/material-difusion.md) — póster y presentación PPTX (guion en notas del orador); cifras del dashboard son ilustraciones. **Completo** (2026-09-18)
-- [Presentación de sustentación del protocolo (2026-11-06)](tesis/bitacora.md) — PPTX de 23 diapositivas con notas del orador para ~30 min, basada en el protocolo corregido (6 OE, OpenStreetMap, Anexo 1 ejecutado); copia del `.tex` con la oración de Kitchenham y PRISMA 2020. Archivos locales en `tesis/sombra digital/Final/MCIE_corregido/` (gitignoreados). **Completo** (2026-11-06)
+- [Presentación de sustentación del protocolo (2026-11-06)](tesis/bitacora.md) — PPTX de 23 diapositivas con notas del orador para ~30 min, basada en el protocolo corregido (6 OE, OpenStreetMap, Anexo 1 ejecutado); copia del `.tex` con la oración de Kitchenham y PRISMA 2020. Archivos locales en `sombra digital/Final/MCIE_corregido/` (gitignoreados). **Completo** (2026-11-06)
 - [Bitácora de avance](tesis/bitacora.md) — evolución Gemelo Digital → Sombra Digital, reconstruida de metadatos de archivo. **Completo** (reconstruida, no narrada por el usuario aún).
 
 ## Conceptos

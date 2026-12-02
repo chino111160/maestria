@@ -12,8 +12,8 @@ estado: activo
 
 Repositorio de código y datos del artículo «Vision- and V2I-based Digital Shadows of a Signalized Intersection» (Barbecho, Delgado y Dominguez, U. Cuenca), del grupo del director de la tesis ([Pablo Barbecho](pablo-barbecho.md)). Es un antecedente directo, del propio grupo, de la sombra digital de [SynchroCity](../tesis/protocolo.md): una sombra de una intersección semaforizada de Cuenca (la «Rusia») sobre SUMO. La relación exacta con cada objetivo específico no se ha analizado todavía.
 
-- **Ubicación:** `tesis/sombra digital/Desarrollo y produccion/Digital_Shadows/` (130 MB). Tiene su propio git; el repo principal lo ignora. La copia del usuario es `chino111160/Digital_Shadows`.
-- **Fuentes de esta página:** la sesión del 2026-11-23/24 (entorno, dos demos, correcciones) y el artículo en PDF (`tesis/sombra digital/Desarrollo y produccion/Vision and V2I-based Digital Shadows of a.pdf`, 8 págs.), leído el 24-nov solo para cotejar los límites de abajo. La descripción del método viene del código y de la ejecución; la relación con cada objetivo de la tesis sigue sin analizarse.
+- **Ubicación:** `sombra digital/Desarrollo y produccion/Digital_Shadows/` (130 MB). Tiene su propio git; el repo principal lo ignora. La copia del usuario es `chino111160/Digital_Shadows`.
+- **Fuentes de esta página:** la sesión del 2026-11-23/24 (entorno, dos demos, correcciones) y el artículo en PDF (`sombra digital/Desarrollo y produccion/Vision and V2I-based Digital Shadows of a.pdf`, 8 págs.), leído el 24-nov solo para cotejar los límites de abajo. La descripción del método viene del código y de la ejecución; la relación con cada objetivo de la tesis sigue sin analizarse.
 
 ## Las dos sombras
 

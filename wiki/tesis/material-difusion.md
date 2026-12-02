@@ -9,7 +9,7 @@ estado: activo
 
 # Material de difusión de SynchroCity (póster y presentación)
 
-Fuentes crudas: [`poster/poster_sombra_digital.pdf`/`.tex`](<../../reciclaje/tesis/poster/poster_sombra_digital.tex>) (póster A-serie vertical, beamer `I6pd2`, compilado con **XeLaTeX**), [`sombra digital/SynchroCity_Digital_Shadow.pptx`](<../../reciclaje/tesis/sombra digital/SynchroCity_Digital_Shadow.pptx>) (14 diapositivas) y [`poster/SynchroCity_Urban_Digital_Shadow.pptx`](<../../tesis/poster/SynchroCity_Urban_Digital_Shadow.pptx>) (10-jun; no examinada en esta ingesta). Ambos productos derivan de la línea **v3** (no de la v4 vigente) del protocolo ([[protocolo]]) y **no reflejan** las correcciones de [[correcciones-protocolo]].
+Fuentes crudas: [`poster/poster_sombra_digital.pdf`/`.tex`](<../../reciclaje/tesis/poster/poster_sombra_digital.tex>) (póster A-serie vertical, beamer `I6pd2`, compilado con **XeLaTeX**), [`sombra digital/SynchroCity_Digital_Shadow.pptx`](<../../reciclaje/tesis/sombra digital/SynchroCity_Digital_Shadow.pptx>) (14 diapositivas) y [`poster/SynchroCity_Urban_Digital_Shadow.pptx`](<../../sombra digital/poster/SynchroCity_Urban_Digital_Shadow.pptx>) (10-jun; no examinada en esta ingesta). Ambos productos derivan de la línea **v3** (no de la v4 vigente) del protocolo ([[protocolo]]) y **no reflejan** las correcciones de [[correcciones-protocolo]].
 
 ## Póster ("Sesión de Posters · MCIE Cohorte IV 2026")
 
@@ -30,7 +30,7 @@ Cada diapositiva es **una imagen completa** (NotebookLM) sin texto editable; el 
 
 Divergencias con la versión corregida: "5 o más intersecciones" (vs. 2 instrumentadas + 5 nodos), "PRISMA simplificado" (vs. PRISMA 2020), IF de *Smart Cities* 7,6 (vs. 6,8), Google Maps/Waze (vs. OSM), `cv2.findHomography` nombrado (vs. lenguaje descriptivo).
 
-> **Nota (2026-09-18)**: el `SynchroCity_Digital_Shadow.pptx` original (con la mención antigua) y las versiones anteriores del `.tex` citadas aquí se retiraron a `reciclaje/` el 18-sep y se restauraron el 19-sep a `tesis/sombra digital/` (siguen siendo versiones anteriores); el PPTX vigente es `SynchroCity_Digital_Shadow_EyC.pptx`.
+> **Nota (2026-09-18)**: el `SynchroCity_Digital_Shadow.pptx` original (con la mención antigua) y las versiones anteriores del `.tex` citadas aquí se retiraron a `reciclaje/` el 18-sep y se restauraron el 19-sep a `sombra digital/` (siguen siendo versiones anteriores); el PPTX vigente es `SynchroCity_Digital_Shadow_EyC.pptx`.
 
 ## Corrección de mención (2026-09-18)
 
@@ -42,8 +42,8 @@ Ver también: [[estado-del-arte]] (`ITS_v1.pdf`, la presentación previa del gru
 
 Se crearon **versiones nuevas** y se dejaron intactos los originales (`poster_sombra_digital.tex/.pdf`, `SynchroCity_Digital_Shadow_EyC.pptx`, `SynchroCity_Digital_Shadow.pptx`):
 
-- **Póster:** [`poster/poster_sombra_digital_v4.tex`](<../../tesis/poster/poster_sombra_digital_v4.tex>) (+ `.pdf`, A0, XeLaTeX). Objetivo general con «Desarrollar»; grafo de 5 nodos (2 con cámara + 3 estimados); OpenStreetMap en lugar de Google Maps/Waze; HBEFA 4.2; IF 6,8 (del informe de revisión, sin verificar). Tres figuras raster desactualizadas (ruta metodológica, fusión de datos, tablero) se rehicieron en TikZ; se conservaron la foto de antecedentes, la taxonomía MD→SD→GD y el ciclo de co-simulación. «Equipo de Investigación» pasó a la columna izquierda por espacio.
-- **Presentación:** [`sombra digital/SynchroCity_Digital_Shadow_v4.pptx`](<../../tesis/sombra digital/SynchroCity_Digital_Shadow_v4.pptx>) (14 diapositivas). Las originales eran una sola imagen por diapositiva (exportadas de NotebookLM) con texto solo en las notas del orador, así que no se podían editar. Se conservaron como imagen las diapositivas 1–4 y 8 (siguen siendo válidas) y se reconstruyeron con formas y texto editables la 5, 6, 7 y 9–14, con notas actualizadas.
+- **Póster:** [`poster/poster_sombra_digital_v4.tex`](<../../sombra digital/poster/poster_sombra_digital_v4.tex>) (+ `.pdf`, A0, XeLaTeX). Objetivo general con «Desarrollar»; grafo de 5 nodos (2 con cámara + 3 estimados); OpenStreetMap en lugar de Google Maps/Waze; HBEFA 4.2; IF 6,8 (del informe de revisión, sin verificar). Tres figuras raster desactualizadas (ruta metodológica, fusión de datos, tablero) se rehicieron en TikZ; se conservaron la foto de antecedentes, la taxonomía MD→SD→GD y el ciclo de co-simulación. «Equipo de Investigación» pasó a la columna izquierda por espacio.
+- **Presentación:** [`sombra digital/SynchroCity_Digital_Shadow_v4.pptx`](<../../sombra digital/SynchroCity_Digital_Shadow_v4.pptx>) (14 diapositivas). Las originales eran una sola imagen por diapositiva (exportadas de NotebookLM) con texto solo en las notas del orador, así que no se podían editar. Se conservaron como imagen las diapositivas 1–4 y 8 (siguen siendo válidas) y se reconstruyeron con formas y texto editables la 5, 6, 7 y 9–14, con notas actualizadas.
 
 **Hallazgo de integridad:** el «Dashboard de validación» del póster original (y la figura `pptx_image9.png`) mostraba cifras presentadas como resultados —retraso −55 %, combustible −8,4 % (15 000 L/año), CO₂ −12,1 %, NO$_x$ −5,5 kg/día, MAPE 12,3 %, «90 % accuracy»— sin que exista ningún experimento; eran ilustrativas generadas por la herramienta de diapositivas. Es exactamente lo que criticó la observación 9 de Astudillo («metas presentadas como resultados»). En la versión v4 se sustituyó por **criterios de aceptación** (≥ 20 % retraso, ≥ 10 % CO₂, MAPE ≤ 15 %, CPE ≤ 5 %) rotulados como umbrales, no como resultados. **El póster y el PPTX originales siguen conteniendo esas cifras**; no usarlos para presentar.
 

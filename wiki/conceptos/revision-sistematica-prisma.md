@@ -62,7 +62,7 @@ Puntos a cuidar en el Anexo 1 (detalle en la guía de repaso v6, Bloque 5):
 - **Segundo revisor.** No hubo: el cribado lo hizo una sola persona, y está declarado como limitación (Kitchenham también lo recomienda; PRISMA 2020 pide reportar el número de revisores, no exige doble revisión).
 - **Bola de nieve** (Wohlin 2014): no se aplicó; la búsqueda en OpenAlex del 28-oct queda fuera del flujo.
 
-La oración propuesta para la sección 4.1 y las entradas `.bib` están aplicadas en una **copia** del `.tex` del protocolo: `tesis/sombra digital/Final/MCIE_corregido/protocolo_kitchenham/` (el original de `corregido_4_vigente/` no se modificó). Los números de ítem de PRISMA y el detalle del diagrama están citados de memoria y deben comprobarse en Page et al. (2021).
+La oración propuesta para la sección 4.1 y las entradas `.bib` están aplicadas en una **copia** del `.tex` del protocolo: `sombra digital/Final/MCIE_corregido/protocolo_kitchenham/` (el original de `corregido_4_vigente/` no se modificó). Los números de ítem de PRISMA y el detalle del diagrama están citados de memoria y deben comprobarse en Page et al. (2021).
 
 ## Evaluación asociada: Trabajo Final (40 pts)
 
@@ -71,7 +71,7 @@ Aplicar los pasos de una revisión sistemática al **tema/línea de investigaci�
 ## Fuentes
 
 - [`M1_Sistemas de Investigacion/C5_Protocolo de Investigación Revisión Sistemática.pdf`](<../../M1_Sistemas de Investigacion/C5_Protocolo de Investigación Revisión Sistemática.pdf>)
-- Anexo 1 de [`tesis/sombra digital/Final/corregido_4_vigente/MCIE_Efrain_Alvarado_Final_4_corregido.pdf`](<../../tesis/sombra digital/Final/corregido_4_vigente/MCIE_Efrain_Alvarado_Final_4_corregido.pdf>) (aplicación PRISMA 2020 del proyecto)
+- Anexo 1 de [`sombra digital/Final/corregido_4_vigente/MCIE_Efrain_Alvarado_Final_4_corregido.pdf`](<../../sombra digital/Final/corregido_4_vigente/MCIE_Efrain_Alvarado_Final_4_corregido.pdf>) (aplicación PRISMA 2020 del proyecto)
 
 ## Ver también
 

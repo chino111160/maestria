@@ -10,7 +10,7 @@ estado: activo
 
 # Artículo del SLR (OE1) en formato IEEE, y su PR al director
 
-Redacción como artículo de la revisión sistemática del OE1 ([protocolo, Anexo 1](../tesis/protocolo.md)). Está en el repositorio del director `Pbarbecho/SLR---Efrain`, incrustado como submódulo en `tesis/sombra digital/Desarrollo y produccion/SLR/`, que antes era una plantilla IEEE sin editar («Author Guidelines for IEEE Conference Proceedings Manuscripts»).
+Redacción como artículo de la revisión sistemática del OE1 ([protocolo, Anexo 1](../tesis/protocolo.md)). Está en el repositorio del director `Pbarbecho/SLR---Efrain`, incrustado como submódulo en `sombra digital/Desarrollo y produccion/SLR/`, que antes era una plantilla IEEE sin editar («Author Guidelines for IEEE Conference Proceedings Manuscripts»).
 
 Las cifras vienen del Anexo 1 del protocolo (`MCIE_Efrain_Alvarado_Final_4_corregido_kitchenham.pdf`, págs. 30-45), de `Protocolo_revision_sistematica_OE1.docx` (criterios IC1-IC5, EC1-EC5, calidad Q1-Q8) y de `Hoja_extraccion_revision_OE1.xlsx` (hojas de registro de búsquedas, resumen PRISMA y extracción). Complementa a la [síntesis provisional](../sintesis/oe1-sintesis-provisional-52-estudios.md) y al [concepto de revisión sistemática](../conceptos/revision-sistematica-prisma.md).
 

@@ -10,7 +10,7 @@ estado: activo
 
 # M8 aplicada a SynchroCity: una capa OPC UA para la sombra digital
 
-Síntesis del documento `M8_Informatica Industrial/OPC UA/sombradigital/Aplicacion_a_la_tesis_SynchroCity.md` y su prototipo. Parte del protocolo de tesis (PDF `tesis/sombra digital/Final/MCIE___Efrain_Alvarado_Final_obs-director_v3/`, 1-oct-2026), ver [[tesis/protocolo]].
+Síntesis del documento `M8_Informatica Industrial/OPC UA/sombradigital/Aplicacion_a_la_tesis_SynchroCity.md` y su prototipo. Parte del protocolo de tesis (PDF `sombra digital/Final/MCIE___Efrain_Alvarado_Final_obs-director_v3/`, 1-oct-2026), ver [[tesis/protocolo]].
 
 ## Idea
 

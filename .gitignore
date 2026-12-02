@@ -57,17 +57,17 @@ reciclaje/
 .obsidian/themes/
 
 # Datos personales del estudiante (cedula, telefono): solo locales; ver datos_personales.ejemplo.tex
-tesis/sombra digital/protocolo-v4/datos_personales.tex
+sombra digital/protocolo-v4/datos_personales.tex
 
-tesis/sombra digital/Final/datos_personales.tex
+sombra digital/Final/datos_personales.tex
 
 # Artefactos de compilacion de LaTeX en la tesis y en entregas (regenerables; los ya versionados siguen versionados)
-tesis/**/*.aux
-tesis/**/*.bbl
-tesis/**/*.blg
-tesis/**/*.log
-tesis/**/*.out
-tesis/**/*.synctex.gz
+sombra digital/**/*.aux
+sombra digital/**/*.bbl
+sombra digital/**/*.blg
+sombra digital/**/*.log
+sombra digital/**/*.out
+sombra digital/**/*.synctex.gz
 **/informe_ieee/*.log
 
 # Firma del estudiante (dato personal): solo local
@@ -94,12 +94,12 @@ M6_Diseno electronico y sistemas embebidos/ejemplos/out.txt
 .obsidian/workspace.json
 
 # Busquedas (OE1): se versionan scripts, consultas, exportaciones originales y decisiones; lo derivado se regenera con unir_y_deduplicar.py y preparar_cribado.py
-tesis/sombra digital/Busquedas/union_con_ACM/
-tesis/sombra digital/Busquedas/union_con_IEEE/
-tesis/sombra digital/Busquedas/Registros_unidos.csv
-tesis/sombra digital/Busquedas/Rayyan_import.csv
-tesis/sombra digital/Busquedas/Rayyan_import_priorizado.csv
-tesis/sombra digital/Busquedas/Cribado_priorizado.csv
+sombra digital/Busquedas/union_con_ACM/
+sombra digital/Busquedas/union_con_IEEE/
+sombra digital/Busquedas/Registros_unidos.csv
+sombra digital/Busquedas/Rayyan_import.csv
+sombra digital/Busquedas/Rayyan_import_priorizado.csv
+sombra digital/Busquedas/Cribado_priorizado.csv
 
 # Instaladores y binarios de terceros (ISO, ejecutables, DLL, comprimidos) — GitHub rechaza >100 MB; se quedan solo locales
 *.iso
@@ -111,7 +111,9 @@ tesis/sombra digital/Busquedas/Cribado_priorizado.csv
 # TIA Portal: índices de búsqueda y salida compilada de HMI (se regeneran al abrir/compilar el proyecto)
 laboratorio/**/IM/SearchIndex/
 laboratorio/**/IM/HMI/C/
-tesis/sombra digital/Final/corregido_4_vigente/datos_personales.tex
-tesis/sombra digital/Final/MCIE_corregido/protocolo_kitchenham/datos_personales.tex
+sombra digital/Final/corregido_4_vigente/datos_personales.tex
+sombra digital/Final/MCIE_corregido/protocolo_kitchenham/datos_personales.tex
 
-tesis/sombra digital/Desarrollo y produccion/Digital_Shadows/
+sombra digital/Desarrollo y produccion/Digital_Shadows/
+sombra digital/Desarrollo y produccion/SLR/=6.5
+Gemelo Digital/.venv/
