@@ -447,7 +447,33 @@ Hora & Trama & SF/BW & RSSI/SNR & Nota \\
 \item el \emph{nodo2} iba con batería, ADR apagado y DR0 (SF10/125~kHz) en la sub-banda~1, enviando la trama de 9~B cada 60~s más 0 a 20~s al azar;
 \item el \emph{nodo1} quedó fijo junto a la pasarela, por USB y con ADR encendido, como referencia: si él sigue llegando y el nodo2 no, el problema está en el enlace del nodo2 y no en la pasarela.
 \end{itemize}
-Los puntos y las horas de llegada se anotaron a mano: 5~m a las 12:16, 20~m a las 12:17, 80~m a las 12:19 y 200~m a las 12:20. El punto de 5~m estaba en el mismo nivel que la pasarela; los otros tres, en un nivel diferente y sin línea de vista. Las tramas, con el RSSI y el SNR que mide la pasarela, se descargaron de la pestaña \emph{LoRaWAN frames} de cada dispositivo. Cada trama se asignó a su punto por la hora; la de 80~m salió 19~s antes de la llegada anotada, en el último tramo del camino.
+Los puntos y las horas de llegada se anotaron a mano: 5~m a las 12:16, 20~m a las 12:17, 80~m a las 12:19 y 200~m a las 12:20. El punto de 5~m estaba en el mismo nivel que la pasarela; los otros tres, en un nivel diferente y sin línea de vista. Las tramas, con el RSSI y el SNR que mide la pasarela, se descargaron de la pestaña \emph{LoRaWAN frames} de cada dispositivo. Cada trama se asignó a su punto por la hora; la de 80~m salió 19~s antes de la llegada anotada, en el último tramo del camino. La Fig.~\ref{fig:croquis} es un croquis esquemático de los cuatro puntos.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize,>=Stealth]
+\fill[gray!40] (2.95,-0.82) rectangle (7.6,-0.74);
+\node[font=\tiny,gray!60!black,anchor=south west] at (3.0,-0.74) {losa y estructura};
+\node[draw,rounded corners=1pt,fill=blue!10,inner sep=2pt] (g) at (0.7,0) {Pasarela};
+\node[draw,circle,inner sep=1.6pt,fill=black] (p1) at (2.4,0) {};
+\node[draw,circle,inner sep=1.6pt] (p2) at (3.6,-1.5) {};
+\node[draw,circle,inner sep=1.6pt] (p3) at (5.2,-1.5) {};
+\node[draw,circle,inner sep=1.6pt] (p4) at (6.8,-1.5) {};
+\draw[dashed,gray] (g.east) -- (p1);
+\draw[dashed,gray] (g.south east) -- (p2);
+\draw[dashed,gray] (g.south east) -- (p3);
+\draw[dashed,gray] (g.south east) -- (p4);
+\node[below=2pt] at (p1) {5~m};
+\node[below=2pt] at (p2) {20~m};
+\node[below=2pt] at (p3) {80~m};
+\node[below=2pt] at (p4) {200~m};
+\node[anchor=west] at (3.0,0.05) {mismo nivel};
+\node[anchor=west] at (0,-1.5) {otro nivel,};
+\node[anchor=west] at (0,-1.85) {sin línea de vista};
+\end{tikzpicture}
+\caption{Croquis esquemático de la prueba de distancia (no está a escala ni indica la orientación): la pasarela, un punto en su mismo nivel y tres en otro nivel, con la distancia anotada en cada uno.}
+\label{fig:croquis}
+\end{figure}
 
 \textbf{DR0 y respuestas pendientes.} Al fijar DR0 justo después de la unión, RadioLib rechazó el envío con el error $-1124$ (\code{RADIOLIB\_ERR\_MAC\_ANSWERS\_PENDING}). El nodo tenía que contestar comandos MAC del servidor; esas respuestas van en FOpts y, sumadas a los 9~B de datos, no caben en los 11~B de DR0. Un envío en DR1 vació la cola y desde entonces DR0 funcionó. Es el mismo problema que se describe en el Reto~1, más abajo.
 
@@ -614,11 +640,32 @@ Esto cuadra con lo observado. En P4 con SF7 el RSSI medio ($-112{,}9$~dBm) qued�
 \textbf{Lo que no se puede afirmar.} No se estima el alcance: solo hay tres distancias, entre 100 y 300~m, y una caída brusca entre las dos últimas. Tampoco se comparan en serio con el banco virtual, cuyas pérdidas por posición (45,7, 107,7 y 147,2~dB) son las de su propio modelo y no distancias. Solo se puede decir que las pérdidas reales sin obstáculo (84 a 112~dB) y con la nave (120 a 129~dB) son menores que los 147~dB que el banco asigna a P3, donde la señal queda bajo el ruido.
 
 \subsection{Cálculos del \S i de la guía}
-Los ítems 2, 4, 6, 7 y 8 se resuelven con las ecuaciones de la sección~\ref{sec:fund} y los tiempos del Cuadro~\ref{tab:toa}; son cálculos, no medidas. El ítem~5 (latencia de tres medios) necesita datos de las prácticas L7 y L9 que no se tienen, y no se resolvió.
+Los ítems 2, 4, 6, 7 y 8 se resuelven con las ecuaciones de la sección~\ref{sec:fund} y los tiempos del Cuadro~\ref{tab:toa}; son cálculos, no medidas. El ítem~5 (latencia de tres medios) se resolvió solo en parte: la fila de LoRaWAN se midió, y las de Modbus TCP (L7) y MQTT sobre WiFi (L9) necesitan datos de esas prácticas, que no se tienen.
 
 \textbf{Trama binaria frente a JSON (ítem 2).} La trama binaria lleva 9~B útiles y 13~B de encabezado (MHDR 1, FHDR 7, FPort 1 y MIC 4): su eficiencia es $\eta=9/22=40{,}9$~\%. El mismo contenido en JSON (texto), \code{\{"temperatura":34.2,\allowbreak"nivel":53.7,\allowbreak"alarma\_temp":true,\allowbreak"alarma\_nivel":false,\allowbreak"ts":1786806000\}}, ocupa 89~B y da $\eta=89/102=87{,}3$~\%. La eficiencia sube, pero el dato es 9,9 veces más grande. En SF7 el tiempo en el aire pasa de 56,6 a 174,3~ms (3,1 veces más) y los mensajes por hora que permite el 1~\% bajan de 636 a 206 (430 menos). En DR0 ni siquiera cabe: 102~B superan los 11~B de DR0 y los 53~B de DR1; solo cabe desde DR2 (125~B).
 
 \textbf{Cuántos nodos caben en una pasarela (ítem 4).} Con $N=\rho_{\max}\,n_{ch}\,T/(T_{aire}\,m)$, donde $\rho_{\max}=10$~\% es la ocupación máxima del canal, $n_{ch}=8$ canales, $T=3\,600$~s, un envío cada 10~min ($m=6$ por hora) y 22~B: en SF10 (el DR0 que asignó el servidor) caben $N=0{,}10\cdot8\cdot3\,600/(0{,}3707\cdot6)\approx1\,295$ nodos; en SF9, 2\,332; y en SF7, 8\,484. Cuanto más lejos están los nodos, más alto es su SF y menos caben, casi en proporción al tiempo en el aire (6,6 veces menos de SF7 a SF10). En US915 la subida no baja de DR0, así que el piso es de unos 1\,300 nodos. El cálculo supone tráfico parejo en los ocho canales y no cuenta bajadas ni reintentos.
+
+\textbf{Latencia extremo a extremo (ítem 5).} La guía pide restar la hora del nodo (\code{ts\_nodo}) a la de llegada. Con LoRaWAN se hizo así con los 11 envíos de nodo1 y nodo2 del 28 de noviembre que traían \code{ts\_nodo} (Cuadro~\ref{tab:latencia}). Salió entre 0,06 y 1,00~s, con mediana de 0,56~s. Ese número no es exacto: \code{ts\_nodo} está en segundos enteros, así que la resta tiene un error de hasta 1~s, y solo se puede afirmar que la latencia es de menos de 1~s. Llega hasta el evento que ChirpStack entrega al servidor de aplicación, no hasta un tablero, porque no se tiene el tablero de L9. Las filas de Modbus TCP y de MQTT sobre WiFi quedan sin medir.
+
+\begin{table}[t]
+\centering
+\caption{Latencia extremo a extremo por medio (ítem 5). Referencia: transacción en el bus RS-485 de L6, 18,75~ms.}
+\label{tab:latencia}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\columnwidth}>{\raggedright\arraybackslash}p{0.22\columnwidth}>{\raggedright\arraybackslash}p{0.23\columnwidth}>{\raggedright\arraybackslash}p{0.27\columnwidth}@{}}
+\toprule
+Medio & Transmisión & Extremo a extremo medido & Refresco típico \\
+\midrule
+Modbus TCP (L7) & sin medir & sin medir & sin medir \\
+MQTT sobre WiFi (L9) & sin medir & sin medir & sin medir \\
+LoRaWAN & 56,6~ms en SF7 y 370,7~ms en SF10 (22~B) & $<1$~s (0,06 a 1,00~s, $n=11$) & 60 a 80~s en la prueba; 600~s en uso real \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+LoRaWAN soporta aquí la supervisión de variables lentas, como un nivel o un consumo, y no un lazo de control. El bus RS-485 de L6, con 18,75~ms por transacción, es lo que soporta el lazo.
 
 \textbf{Clase A y órdenes en tiempo real (ítem 6).} Con un envío cada $T=10$~min y RX1 a 1~s, una orden del servidor puede tardar:
 \begin{itemize}
@@ -642,8 +689,8 @@ El informe se cierra con lo medido hasta el 28 de noviembre. El Reto~2 de la gu�
 \begin{itemize}
 \item una fase de ADR más larga lejos de la pasarela, para ver cuándo vuelve a subir la potencia;
 \item la división en partes del mensaje de unos 2\,000 caracteres del taller P2P;
-\item el ítem 5 del \S i (latencia de Modbus TCP, MQTT sobre WiFi y LoRaWAN), que necesita datos de L7 y L9;
-\item la serie WiFi en el tablero, la foto del montaje con la antena y el croquis de las posiciones.
+\item las filas de Modbus TCP y de MQTT sobre WiFi del ítem 5 del \S i, que necesitan datos de L7 y L9;
+\item la serie WiFi en el tablero y la foto del montaje con la antena.
 \end{itemize}
 
 \section{Discusión y límites}\label{sec:disc}
@@ -666,7 +713,7 @@ El informe se cierra con lo medido hasta el 28 de noviembre. El Reto~2 de la gu�
 \item En el P2P los nodos usan un programa propio; ese enlace no es LoRaWAN y no prueba OTAA ni ADR.
 \item Los tiempos de recuperación de los fallos son aproximados (ciclo de reintento de 30~s).
 \item La prueba LoRaWAN del 25 de noviembre se hizo a pocos metros, sin medir la distancia, y sus uniones las atendió el servidor del docente (la pasarela era compartida), así que el servidor propio no descifró esas tramas. La del 28 llega solo a 200~m, con cuatro puntos, una trama por punto y sin anotar los obstáculos aparte del cambio de nivel. La fase lejana del ADR duró unos 6~min, sin llegar a ver si el servidor vuelve a subir la potencia. La temperatura y el nivel del nodo son inventados por su programa, y su tiempo en el aire es calculado por RadioLib, no medido.
-\item Los cálculos del \S i (eficiencia, capacidad, clase~A y batería) usan las corrientes y la pila de la guía del banco, no medidas, y el ítem~5 no se hizo.
+\item Los cálculos del \S i (eficiencia, capacidad, clase~A y batería) usan las corrientes y la pila de la guía del banco, no medidas, y del ítem~5 solo se midió la fila de LoRaWAN.
 \item No se leyó el texto original de TS001 ni de RP002: sus valores (datos máximos en DR0, límite de 400~ms, derivación de claves, canales) se compararon con la documentación de TTN, RadioLib y LoRaMac-node. Tampoco se consultó la tabla de sensibilidad del SX1262; lo marcado ``sin verificar'' queda pendiente de esa comparación.
 \end{itemize}
 

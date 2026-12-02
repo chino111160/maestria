@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [lora, lorawan, rn2903, esp32-plc, guia, rubrica, l10, taller]
 fecha_creacion: 2026-11-18
-fecha_actualizacion: 2026-11-18
+fecha_actualizacion: 2026-12-02
 fuentes: 1
 estado: activo
 ---
@@ -28,9 +28,9 @@ Informe IEEE en `L10_Apellido1_Apellido2.pdf` por el aula virtual (fecha: `[FECH
 | Reto (excepción, Tabla L10.9, autonomía) | Hecho en el banco con escenario sintético |
 | §i ítems 1, 3, 7 | Ya en el informe |
 | §i ítems 2, 4, 6, 7 (umbral y SF frente a excepción), 8 | **Añadidos el 2026-11-18** al informe: η 40,9 % frente a 87,3 % del JSON (89 B); ≈1 295 nodos por pasarela en SF10 (8 484 en SF7); clase A mejor ≈1,1 s, peor ≈600 s, media ≈300 s; la emisión domina desde ≈18 mensajes/día; bajar SF10→SF7 da ×4,7 de autonomía frente a ×2,5 de la excepción en el escenario denso |
-| §i ítem 5 (latencia Modbus TCP / MQTT WiFi / LoRaWAN) | **Pendiente:** necesita datos de L7 y L9 |
+| §i ítem 5 (latencia Modbus TCP / MQTT WiFi / LoRaWAN) | **Parcial (2-dic):** fila de LoRaWAN medida con `time` − `ts_nodo` de 11 envíos del 28-nov (0,06–1,00 s, mediana 0,56 s; resolución 1 s, así que solo se afirma «<1 s») y referencia RS-485 de 18,75 ms (Cuadro del informe). Las filas de Modbus TCP (L7) y MQTT sobre WiFi (L9) quedan «sin medir»: L9 aún no está habilitada en la web |
 | §j (4 preguntas de discusión) | Respondidas en el informe (sección de discusión) |
-| Entregable 6 (foto con antena, croquis de las 3 posiciones) | Falta |
+| Entregable 6 (foto con antena, croquis de las posiciones) | **Croquis hecho (2-dic):** Fig. 6 del informe, esquemático (5 m mismo nivel; 20, 80 y 200 m otro nivel; sin escala ni orientación, rotulado así). **Falta la foto del montaje con la antena**: no existe en el vault, la debe aportar el usuario |
 | Entregable 9 (repositorio Git con README y `.gitignore`) | **Hecho el 2026-12-02:** `Laboratorio_L10_LoRa/README.md` (autores, hardware, mapa de registros, trama campo a campo, plan de frecuencias, cómo reproducir) y `.gitignore` de `credenciales.h`; sin claves (revisado: solo marcadores en ceros). Falta el segundo integrante y que el repositorio esté publicado (sin `push` aún) |
 | Anexos del informe (§k, X) y referencias (≥4, 2 de 2020+) | **Hecho el 2026-12-02:** anexos A (programas y repositorio) y B (decodificador); TS001 (2020), RP002 (2021, año por confirmar) y Clase 13 (2026) |
 | Capturas de la consola del servidor de red (entregables 2 y 3) | **Parcial (2-dic):** Fig. 5 del informe = captura real de la consola del ChirpStack propio (lista de eventos y detalle del nodo2, FCnt 17: carga en hexadecimal/base64 + objeto decodificado + DevAddr). La consola solo guarda ~13 tramas por dispositivo, así que **el JoinRequest/JoinAccept y el FCnt 0 del 28-nov ya no se ven**; van como cuadro (7 uniones del nodo2 y FCnt 0 a las 11:17:36) hecho con las tramas exportadas, rotulado «no es captura». Falta la captura de un fallo provocado, solo posible con la pasarela apuntando a un servidor |
