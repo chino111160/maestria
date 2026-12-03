@@ -78,6 +78,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Controlabilidad y observabilidad](conceptos/controlabilidad-y-observabilidad.md) — matrices M/N, ejemplos MATLAB (M7)
 - [Filtro de Kalman](conceptos/filtro-de-kalman.md) — predicción-actualización, equivalencia con RLS, EKF (M7)
 - [Fusión bayesiana de datos](conceptos/fusion-bayesiana-de-datos.md) — inversa de varianza como posterior gaussiana y como paso de Kalman, supuestos (sesgo, independencia, unidades, σ variables), degradación controlada, varianza para STGCN, validación de la incertidumbre; núcleo del OE3 (M2, M5, M7, M8, tesis, 2026-12-03)
+- [SUMO y TraCI](conceptos/sumo-traci.md) — lado virtual de la sombra: sincronizar con `moveToXY` frente a controlar semáforos, Fases 4–5 del protocolo (OSM, GEH ≤ 5, MDP, Webster x < 0,85, HBEFA 4.2, 30 réplicas), riesgo de versión y regla de no editar el `.net.xml` (M5, M8, tesis, 2026-12-03)
 - [Observadores de estado](conceptos/observadores-de-estado.md) — observador de orden completo, Ackermann, péndulo invertido (M7)
 - [Validación de modelos](conceptos/validacion-de-modelos.md) — FIT%, validación cruzada, análisis de residuos (M7)
 - [Control por realimentación de estados](conceptos/control-por-realimentacion-de-estados.md) — asignación de polos (Ackermann), Nbar, resistencia virtual, saturación, trayectoria planificada (M7, M6)

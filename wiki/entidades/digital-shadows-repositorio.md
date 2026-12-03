@@ -71,6 +71,8 @@ Verificado: en modo sin ventanas, TERM antes de terminar → 143 y sesión compl
 
 ## Actualizar SUMO: por qué no se subió de versión
 
+(Qué significa para la tesis, y las reglas para la red de Cuenca: [[../conceptos/sumo-traci]].)
+
 El 2026-11-24 se intentó pasar a la última versión (PyPI `eclipse-sumo` 1.28.0). La sombra de mensajes funciona con ella (mismas métricas que con 1.12, salvo 517 rutas diferidas frente a 525), pero la de visión no.
 
 - **Síntoma:** `--readout` muere en `simulationStep` con `Connection closed by SUMO`; el proceso de SUMO sale con 245 a través del envoltorio de pip (= −11 mod 256); ejecutando el binario real el código es 139, **SIGSEGV confirmado**.

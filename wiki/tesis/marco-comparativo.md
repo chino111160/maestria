@@ -85,7 +85,7 @@ Dos conclusiones: (1) la novedad de la tesis está en la **combinación y la val
 ## 5. Decisiones propuestas y lo que falta confirmar
 
 1. Detector YOLOv8x con ByteTrack y comparación con YOLO-NAS y RF-DETR; **presentarlo como validación en el contexto de Cuenca, no como primicia**.
-2. Mantener SUMO con TraCI y calibrar con los conteos de la sombra digital (OE4); citar UM-DS.
+2. Mantener SUMO con TraCI y calibrar con los conteos de la sombra digital (OE4); citar UM-DS. Ver [[../conceptos/sumo-traci]].
 3. Conservar los tres esquemas del OE5 y valorar Max-Pressure como cuarto benchmark.
 4. Redactar la fusión bayesiana apoyándose en los trabajos de estimación de estado y aclarar qué añade el control con tres fuentes.
 5. Leer UM-DS, el trabajo de Perú y el de RT-DETR con ByteTrack, y verificar los doce antecedentes contra sus PDF.
