@@ -39,3 +39,5 @@ Al abrir `DTSistemaMultitanque.console.exe` (el lanzador; la app real es `DTSist
 - Ninguno es un controlador: el ON/OFF de la práctica 3 sigue siendo el programa propio.
 
 Relacionadas: [[entidades/practicas-opcua-prosys-uaexpert]], [[sintesis/m8-aplicada-a-synchrocity-opcua]] (el modo "Shadow" ilustra el concepto de sombra: solo lectura físico→virtual).
+
+El **modelo físico por dentro** del mismo equipo, con código abierto en Python, C, Arduino, Linux de tiempo real y PLECS RT Box, está en [[tankatwin-simulator-tiempo-real]] (Taller RT 2026). Ojo: sus parámetros de MATLAB y de código no coinciden.

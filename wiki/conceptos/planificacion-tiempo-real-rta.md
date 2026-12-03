@@ -34,4 +34,6 @@ Liu y Layland, *J. ACM* 20(1), 1973; Joseph y Pandya, *The Computer Journal*, 19
 
 ## Ver también
 
+[[tankatwin-simulator-tiempo-real]]: la medición práctica (jitter, *overrun*, `SCHED_FIFO`, afinidad de CPU, espera absoluta) del mismo lazo en Python, C, Arduino, Linux RT y PLECS RT Box.
+
 [[sistemas-embebidos-soc-esp]]

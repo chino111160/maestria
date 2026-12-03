@@ -88,7 +88,7 @@ Estos 7 archivos están gitignoreados (como todo `.docx` del vault, ver `.gitign
 
 ## Entidades relacionadas
 
-[[luis-ismael-minchala]], [[proyecto-identificacion-valvula-control]], [[practica-choi2-lti-dsp]], [[practica-rlc-espacio-de-estados]], [[practica-observer-rlc-simscape]]
+[[luis-ismael-minchala]], [[proyecto-identificacion-valvula-control]], [[practica-choi2-lti-dsp]], [[practica-rlc-espacio-de-estados]], [[practica-observer-rlc-simscape]], [[tankatwin-simulator-tiempo-real]] (modelo no lineal de dos tanques con Torricelli y RK4, del Taller RT 2026)
 
 ## Conexión con tesis / enfoque IA+automatización
 
