@@ -2139,3 +2139,13 @@ Se versionó `sombra digital/Datos/_scripts/`; los datos siguen fuera de git (`.
 - un `LEEME.md` con el orden de ejecución.
 
 Se probó la cadena en WSL, sin repetir las descargas. El análisis anterior de candidatas leía mal la lista de nodos cuando había más de uno, y por eso se perdía dos intersecciones: ahora salen 32 con coordenadas y 18 con semáforo, no 30 y 16. Las dos que faltaban, 108 (Pasaje del Paraíso y Del Arupo, con 2 923 veh/h, la hora pico más alta) y 75 (Remigio Crespo y Lorenzo Piedra), se añadieron a `tesis/zona-de-estudio.md`.
+
+## [2026-12-03] sintesis | El grafo de fusión no se limita a 5 nodos
+El usuario decidió integrar todas las intersecciones que tengan datos útiles, en lugar de un grafo fijo de 5 nodos. En `tesis/zona-de-estudio.md` se añadió la sección «Cuántos nodos»:
+- **Por qué conviene:** más vecinos por nodo para la fusión y el *leave-one-out*; STGCN y DCRNN dejan de ser extensión futura; y permite evaluar la coordinación entre intersecciones.
+- **El límite:** los conteos de 2023 son de un solo día y en fechas distintas, así que un nodo necesita una fuente continua o vecinos que la tengan.
+- **Cómo armarlo.**
+
+Se actualizaron la bitácora y los puntos para la reunión (pedir los datos continuos de la EMOV-EP). Pendiente: cambiar «grafo híbrido de 5 nodos» en el protocolo, previa conversación con el director.
+
+Se confirmó además que el extracto de OSM es del mismo día: `osm_base` 2026-12-03T22:01:05Z, descargado a las 17:02 hora de Ecuador.

@@ -12,6 +12,8 @@ estado: activo
 
 **Decisión del 3-dic-2026:** Américas y Ordóñez Lasso, y Huayna Cápac y Gran Colombia, no son obligatorias. Son el ejemplo del [[protocolo]] y del oficio N.º 2311, que las propone para «definirlas en conjunto» ([[solicitud-datos-alcaldia]]). Las intersecciones de referencia se eligen **donde haya los datos que la tesis necesita**, y pueden ser **más de dos**.
 
+**Decisión del 3-dic-2026, segunda parte:** el grafo de fusión **no se limita a 5 nodos**. Se integran **todas las intersecciones que tengan datos útiles**, porque eso da un mejor resultado (ver «Cuántos nodos»). Hay que cambiar el texto del protocolo, que dice «grafo híbrido de 5 nodos» ([[correcciones-protocolo]], obs. 2 y 14), y acordarlo con el director.
+
 ## Qué necesita cada capa
 
 El protocolo corregido organiza las intersecciones en tres capas ([[correcciones-protocolo]], obs. 14):
@@ -19,7 +21,7 @@ El protocolo corregido organiza las intersecciones en tres capas ([[correcciones
 | Capa | Qué necesita | Fuente posible |
 |---|---|---|
 | (a) **Con cámara**, para el dataset Cuenca-ITS y la visión (OE2) | Video de varios días y franjas, y que la DGM o la EMOV-EP lo autoricen | Cámaras propias o municipales (se decide en la reunión) |
-| (b) **Grafo de fusión de 5 nodos** (OE3) | Conteos históricos por movimiento en **nodos vecinos**, idealmente del mismo día | [[conteos-movilidad-2023]] más aforos que entregue la EMOV-EP |
+| (b) **Grafo de fusión** (OE3): todos los nodos que tengan datos | Conteos históricos por movimiento en **nodos vecinos**, idealmente del mismo día | [[conteos-movilidad-2023]] más aforos que entregue la EMOV-EP |
 | (c) **Red SUMO** para evaluar el control semafórico (OE4) | Semáforo con su plan real, la geometría y conteos para calibrar con GEH | [[red-osm-cuenca]] más el plan semafórico de la EMOV-EP |
 
 **Criterios:**
@@ -35,7 +37,7 @@ El criterio 4 solo se sabrá después de la reunión con la Alcaldía.
 
 Se cruzaron los conteos de 2023 con la red de OSM. 32 tienen coordenadas en la red, y 18 de ellas están en cruces con semáforo. Las cifras salen de `candidatas_zona_estudio.py` ([[conteos-movilidad-2023]]). Se agruparon por distancia.
 
-### 1. Corredor Av. Miguel Vélez (Centro Histórico): el mejor candidato para el grafo de 5 nodos
+### 1. Corredor Av. Miguel Vélez (Centro Histórico): el núcleo más denso del grafo
 
 | Conteo | Intersección | Semáforo (OSM) | Fecha | Vehículos en 14 h | Hora pico |
 |---|---|---|---|---|---|
@@ -46,7 +48,7 @@ Se cruzaron los conteos de 2023 con la red de OSM. 32 tienen coordenadas en la r
 | 87 | Miguel Vélez y Pío Bravo | no | 24-may-2023 | 5 472 | 18:00 |
 | (76) | Rafael M. Arízaga y Miguel Vélez | no | fecha dudosa | — | — |
 
-- **Cinco intersecciones seguidas en unos 450 m, todas con 4 accesos.** Coincide con el grafo de 5 nodos del protocolo.
+- **Cinco intersecciones seguidas en unos 450 m, todas con 4 accesos.** Es el núcleo más denso de nodos vecinos con conteo.
 - **El 80, el 81 y el 82 se contaron el mismo día, y el 86 y el 87 otro mismo día.** Eso permite comprobar la conservación de flujo entre nodos vecinos: lo que sale de uno debe llegar al siguiente. Sirve para validar la fusión con *leave-one-out* y para calibrar una subred pequeña en SUMO.
 - **En contra:** el volumen es moderado (unos 900 veh/h en la hora pico) y en la cuadrícula del centro las cuadras son cortas. El 80 y el 87 salen sin semáforo en OSM; hay que confirmarlo en campo.
 
@@ -73,12 +75,29 @@ Se cruzaron los conteos de 2023 con la red de OSM. 32 tienen coordenadas en la r
 - 89 (24 de Mayo y Cuzco): 15 212 vehículos.
 - 096 (27 de Febrero y Francisco Moscoso): 16 956 vehículos.
 
-Sirven como capa (c) o para validar, pero no forman subred.
+Sirven como capa (c), como nodos del grafo o para validar. No forman una subred densa.
+
+## Cuántos nodos: todos los que se puedan integrar
+
+**Lo que hay hoy en datos abiertos:** 32 intersecciones con conteo ubicadas en la red, 18 de ellas con semáforo, repartidas en 3 grupos densos y varios nodos sueltos. Aparte, 12 conteos aún sin ubicar y 403 cruces semaforizados en la red de OSM. **Lo que puede sumar la reunión:** los aforos y las cámaras de la EMOV-EP.
+
+**Por qué conviene integrar más nodos:**
+- **Más vecinos por nodo.** La fusión estima los nodos sin cámara a partir de los vecinos y de su histórico ([[fusion-bayesiana-de-datos]]), y con más vecinos con dato la estimación mejora y el *leave-one-out* tiene más casos.
+- **STGCN y DCRNN dejan de ser extensión futura.** Se marcaron así porque 5 nodos eran pocos (obs. 1 y 2). Con decenas de nodos son núcleo viable.
+- **Las intersecciones vecinas se pueden evaluar juntas.** El control semafórico adaptativo se mide también en la coordinación entre intersecciones, no solo en una aislada (OE4).
+
+**Límite que hay que tener presente:** cada conteo de 2023 es **un solo día y en fechas distintas**. Sirven como *a priori* por franja horaria y para calibrar, pero no son series simultáneas. Un nodo solo «vive» en el grafo si tiene una fuente continua (cámara o un detector de la EMOV-EP) o se estima a partir de sus vecinos que sí la tienen. **Por eso conviene pedirle a la EMOV-EP los datos continuos que tenga: detectores de lazo, conteos de los controladores centralizados o video**, porque eso es lo que realmente amplía el grafo.
+
+**Cómo armarlo:**
+1. Usar como nodos todos los que tengan conteo, más los que sume la EMOV-EP.
+2. Usar como aristas los tramos de la red OSM que los conectan. Las distancias y conexiones salen de `candidatas_zona_estudio.py` y de la red SUMO.
+3. Marcar en cada nodo qué fuente tiene (cámara, detector, solo histórico o nada) y medir el error de fusión según el tipo de nodo.
 
 ## Propuesta para llevar a la reunión
 
 Llevar la **lista de candidatas** en vez de dos intersecciones fijas, y preguntar **dónde hay cámaras municipales, un controlador accesible o permiso para instalar cámara**. La cruz de las dos listas decide. Una combinación razonable:
-- (b) y (c): el corredor Miguel Vélez como subred calibrable de 5 nodos;
+- (b): **todas** las intersecciones con datos; el corredor Miguel Vélez y los ejes de Edwin Sacoto y España–Benalcázar son los núcleos más densos;
+- (c): una subred calibrable en SUMO que cubra esos núcleos;
 - (a): una o dos intersecciones con cámara dentro de ese corredor o en uno de los ejes con mucho volumen (100 y 106, 71, 108 o 75);
 - (c): Américas y Ordóñez Lasso, y Huayna Cápac y Gran Colombia, si la EMOV-EP las prefiere y entrega sus aforos.
 
