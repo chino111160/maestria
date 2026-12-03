@@ -3,8 +3,8 @@ tipo: entidad
 modulo: [M8]
 tags: [mes, opcua, docker, celery, fastapi, multitanque, piramide-cim]
 fecha_creacion: 2026-10-29
-fecha_actualizacion: 2026-10-29
-fuentes: 1
+fecha_actualizacion: 2026-12-03
+fuentes: 2
 estado: activo
 ---
 
@@ -55,6 +55,36 @@ El MES usa `Basic256Sha256 + SignAndEncrypt` con tres archivos: certificado y cl
   - Conexión sin seguridad (política None) → rechazada: el servidor solo ofrece el endpoint cifrado.
 - No se capturó tráfico para ver el cifrado; se deduce de que el servidor solo ofrece SignAndEncrypt.
 - Detalle de herramientas: `TrustStore` de asyncua 1.1.8 espera una **carpeta** de certificados confiables, no un archivo (un archivo deja la lista vacía y rechaza a todos).
+
+## Servidor de referencia: `mes.uasim` (añadido 2026-12-03)
+En `Automatizacion/laboratorio/MES/` hay dos archivos del 29-oct-2026:
+- **`mes.zip`** es una copia de este mismo proyecto. Comparado archivo por archivo, solo cambia `.vscode/settings.json`.
+- **`mes.uasim`** es un proyecto exportado del **Prosys OPC UA Simulation Server 2026.2.0-38** (un ZIP con XML).
+
+Datos del servidor:
+- Puerto `53530`, en `OPCUA/SimulationServer`.
+- El identificador de PubSub menciona el equipo **`LABCONTROL-GGG`**, al parecer un PC del laboratorio.
+
+El objeto `MultiTanque` trae los 8 nodos del contrato **exactamente en los NodeId que espera el MES**:
+
+| NodeId | Nodo | Tipo | Valor inicial |
+|---|---|---|---|
+| `ns=3;i=1010` | `Remote` | Boolean | true |
+| `ns=3;i=1011` | `CtrlBomba` | Double | 0 |
+| `ns=3;i=1012` | `CtrlPValve` | Double | 0 |
+| `ns=3;i=1013` | `CtrlSValve` | Double | 1 |
+| `ns=3;i=1014` | `CtrlBValve` | Double | 1 |
+| `ns=3;i=1015` / `1016` | `NivelTanque1` / `NivelTanque2` | Double | 0 |
+| `ns=3;i=1017` | `State` | String | vacío |
+
+En el archivo los nodos están en `ns=1`, porque es un *NodeSet* local, pero el proyecto asigna ese espacio (`http://www.prosysopc.com/OPCUA/SimulationNodes/`) al **índice 3**.
+
+**Con este proyecto el MES funciona sin ajustes.** El 29-oct el Prosys del usuario tenía `SetPoint_Alarma` en `i=1017` y hubo que crear `State` en `i=1020` y redirigir el MES con `MULTITANK_NODE_IDS`. Este `.uasim` es el servidor que corresponde al contrato. Hay un detalle: `State` arranca vacío, y el MES espera `IDLE` para tomar la celda. Hay que escribirlo una vez al empezar.
+
+Otros datos:
+- **Seguridad:** acepta conexión **anónima** y el modo **`None`**, además de Sign y SignAndEncrypt. No confía en todos los certificados de cliente. Sirve para el laboratorio, pero no para una planta ([[seguridad-en-redes-ot]]).
+- **Simulación:** solo las señales de ejemplo del Prosys (Counter, Random, Sinusoid y otras), a 1 s. Los niveles **no se simulan**: los anima un cliente externo, como `modelo_multitanque.py` en la prueba. No guarda el histórico.
+- **PubSub por MQTT/JSON:** configurado con los datasets de ejemplo, pero **desactivado** (`Enabled=false`).
 
 ## Observaciones
 - El trabajo de `examples/multitank-job.json` pone `CtrlPValve` en 0 y vacía con la válvula de bola; según el manual de la práctica 3 (bomba, bola y proporcional en 1,0; nivel con la solenoide) probablemente no sube ni baja el nivel. No se probó.
