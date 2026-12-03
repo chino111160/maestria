@@ -72,7 +72,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Autocorrelación y espectro de procesos estacionarios](conceptos/autocorrelacion-y-espectro-de-procesos-estacionarios.md) — estacionariedad, ACF, periodograma (M7, M2)
 - [Sintonía de controladores PID](conceptos/sintonia-pid.md) — IMC, Ziegler-Nichols, Cohen-Coon, anti-windup (M7)
 - [Ecuaciones de Yule-Walker](conceptos/ecuaciones-yule-walker.md) — estimación AR vía autocorrelación (M7)
-- [Mínimos cuadrados recursivos (RLS)](conceptos/minimos-cuadrados-recursivos.md) — actualización en línea, factor de olvido, RELS/RAML (M7)
+- [Mínimos cuadrados recursivos (RLS)](conceptos/minimos-cuadrados-recursivos.md) — actualización en línea, factor de olvido, RELS/RAML; plantillas de Simulink del motor y del TCLab con sus errores (M7, 2026-12-03)
 - [Señales de excitación para identificación (PRBS)](conceptos/senales-de-excitacion-para-identificacion.md) — excitación persistente, LFSR (M7)
 - [Espacio de estados](conceptos/espacio-de-estados.md) — ecuaciones de estado, formas canónicas, no unicidad (M7)
 - [Controlabilidad y observabilidad](conceptos/controlabilidad-y-observabilidad.md) — matrices M/N, ejemplos MATLAB (M7)
