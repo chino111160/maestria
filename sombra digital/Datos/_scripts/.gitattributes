@@ -1,0 +1,2 @@
+# Los .sh se ejecutan en WSL: siempre con LF
+*.sh text eol=lf
