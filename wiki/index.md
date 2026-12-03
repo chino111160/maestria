@@ -152,6 +152,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Digital_Shadows: repositorio del grupo y demo en WSL](entidades/digital-shadows-repositorio.md) — sombras de visión y de mensajes V2I de la intersección Rusia en SUMO; entorno WSL2 con SUMO 1.12, los 740 FAIL explicados (`FUERA_DE_RED`) y lanzador con código 0 (M8, tesis, 2026-11-24)
 - [Artículo del SLR (OE1) y PR al director](entidades/slr-articulo-oe1.md) — revisión PRISMA 2020 de 53 estudios en inglés y español (IEEE), alineada con el Anexo 1; PR#1 en `Pbarbecho/SLR---Efrain` y decisiones abiertas (M1, tesis, 2026-11-24)
 - [Programa Ingeniería de Gemelos Digitales (Escuela Global)](entidades/programa-gemelos-digitales-escuela-global.md) — curso externo (inicio 5-dic): 6 documentos por módulo con teoría y ejemplos SimPy ejecutados (salida real), plan de 16 semanas (2026-12-02)
+- [Programa PLC y SCADA: Siemens & Rockwell (GEM EDUCA)](entidades/programa-plc-scada-siemens-rockwell.md) — curso externo (inicio 7-dic): 6 documentos por módulo con teoría, ejemplos Python ejecutados (`plc.py`: PID, Ladder emulado, alarmas ISA-18.2, Modbus TCP real) y 13 sesiones con proyecto integrador (M7, M8, 2026-12-03)
 
 ## Síntesis
 

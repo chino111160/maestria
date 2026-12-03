@@ -46,7 +46,7 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 
 ## Entidades relacionadas
 
-[[pablo-barbecho]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]], [[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]], [[taller-6-plc-fisicos]], [[taller-lora-p2p]], [[guia-l10-lorawan-oficial]], [[proyecto-final-m8-integrador]]
+[[pablo-barbecho]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]], [[taller-1-docker]], [[taller-5-practicas-guiadas-otlab]], [[taller-6-plc-fisicos]], [[taller-lora-p2p]], [[guia-l10-lorawan-oficial]], [[proyecto-final-m8-integrador]], [[programa-plc-scada-siemens-rockwell]] (curso externo de PLC/SCADA con programa de estudio propio)
 
 ## Conexión con tesis / enfoque IA+automatización
 
