@@ -153,6 +153,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Artículo del SLR (OE1) y PR al director](entidades/slr-articulo-oe1.md) — revisión PRISMA 2020 de 53 estudios en inglés y español (IEEE), alineada con el Anexo 1; PR#1 en `Pbarbecho/SLR---Efrain` y decisiones abiertas (M1, tesis, 2026-11-24)
 - [Programa Ingeniería de Gemelos Digitales (Escuela Global)](entidades/programa-gemelos-digitales-escuela-global.md) — curso externo (inicio 5-dic): 6 documentos por módulo con teoría y ejemplos SimPy ejecutados (salida real), plan de 16 semanas (2026-12-02)
 - [Programa PLC y SCADA: Siemens & Rockwell (GEM EDUCA)](entidades/programa-plc-scada-siemens-rockwell.md) — curso externo (inicio 7-dic): 6 documentos por módulo con teoría, ejemplos Python ejecutados (`plc.py`: PID, Ladder emulado, alarmas ISA-18.2, Modbus TCP real) y 13 sesiones con proyecto integrador (M7, M8, 2026-12-03)
+- [Plan del Máster Universitario en Ciberseguridad](entidades/programa-master-ciberseguridad.md) — máster español (universidad no indicada), 6 bloques: auditoría, gobierno y riesgo, SCADA/IoT/Smart Cities, criptografía y RGPD; conexión con seguridad OT de M8 y con la tesis (M4, M5, M8, 2026-12-03)
 
 ## Síntesis
 

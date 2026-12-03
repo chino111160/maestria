@@ -3,7 +3,7 @@ tipo: concepto
 modulo: [M8]
 tags: [redes-industriales, seguridad, honeypot, nmap, ot]
 fecha_creacion: 2026-09-24
-fecha_actualizacion: 2026-09-30
+fecha_actualizacion: 2026-12-03
 fuentes: 2
 estado: activo
 ---
@@ -68,3 +68,5 @@ Un escaneo de `nmap --script modbus-discover,s7-info` contra los puertos reales 
 ## Ver también
 
 [[protocolos-modbus-opcua-practica]], [[redes-industriales-fundamentos]], [[../conceptos/teoria-de-percolacion]], [[../entidades/taller-1-docker]], [[../entidades/taller-5-practicas-guiadas-otlab]]
+
+**Marco formal.** Lo de esta página aparece como asignaturas completas en el [[../entidades/programa-master-ciberseguridad|plan del Máster en Ciberseguridad]]: entornos SCADA e infraestructuras críticas, respuesta a incidentes y forense, análisis de riesgo (MAGERIT, NIST SP 800-30) y monitorización con correlación de logs.
