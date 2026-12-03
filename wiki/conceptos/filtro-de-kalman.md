@@ -3,7 +3,7 @@ tipo: concepto
 modulo: [M7]
 tags: [filtro-de-kalman, estimacion-de-estado, ekf]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -83,4 +83,4 @@ Si `f(·)` y/o `h(·)` son no lineales, el **Extended Kalman Filter** aplica la 
 
 ## Ver también
 
-[[minimos-cuadrados-recursivos]], [[espacio-de-estados]], [[controlabilidad-y-observabilidad]]
+[[minimos-cuadrados-recursivos]], [[espacio-de-estados]], [[controlabilidad-y-observabilidad]], [[fusion-bayesiana-de-datos]] (la Ecuación 1 de la tesis es un paso de actualización de Kalman)

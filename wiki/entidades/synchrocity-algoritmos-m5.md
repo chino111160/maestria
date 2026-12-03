@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M5]
 tags: [synchrocity, tesis, sombra-digital, trafico, trabajo-entregado]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -23,7 +23,7 @@ Serie de informes individuales (Efraín Adolfo Alvarado Plascencia, director **P
 2. **Pipeline II** — segmentación espacio-temporal de registros históricos EMOV-EP/DGM.
 3. **Pipeline III** — inferencia de flujo vehicular por visión computacional (**YOLOv8 + ByteTrack**) sobre cámaras IP en tiempo real, con dataset propio **Cuenca-ITS** (VisDrone-style).
 
-**Núcleo**: Modelo de **Fusión Bayesiana** que integra las salidas ponderadas de los tres pipelines → alimenta un agente de aprendizaje por refuerzo (**DQN/PPO**) que evalúa Control Semafórico Adaptativo (CSA) en un entorno virtual seguro (simulación **SUMO/TraCI**).
+**Núcleo** (teoría en [[../conceptos/fusion-bayesiana-de-datos]]): Modelo de **Fusión Bayesiana** que integra las salidas ponderadas de los tres pipelines → alimenta un agente de aprendizaje por refuerzo (**DQN/PPO**) que evalúa Control Semafórico Adaptativo (CSA) en un entorno virtual seguro (simulación **SUMO/TraCI**).
 
 **Propiedad de "degradación controlada"**: ante la falla de cualquier fuente de datos, el modelo de fusión bayesiana redistribuye automáticamente el peso estadístico entre las fuentes disponibles — formalizado explícitamente como una instancia de [[../conceptos/teoria-de-percolacion|percolación]] (ver informe de Percolación abajo).
 

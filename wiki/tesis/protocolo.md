@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, protocolo, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-11-06
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -32,7 +32,7 @@ Cuenca sufre congestión vehicular creciente (centro histórico, zonas turístic
 
 ## Propuesta: SynchroCity
 
-Sombra Digital de tráfico urbano sustentada en **fusión bayesiana de datos heterogéneos**, con la propiedad distintiva de **degradación controlada**: si una fuente falla, el modelo redistribuye automáticamente el peso estadístico hacia las fuentes restantes (peso `wₖ ∝ 1/σₖ²`; renormalización automática si `σₖ→0`) en vez de colapsar — formalizado como percolación de red (ver informe [[../entidades/synchrocity-algoritmos-m5|SynchroCity de M5]]).
+Sombra Digital de tráfico urbano sustentada en **fusión bayesiana de datos heterogéneos**, con la propiedad distintiva de **degradación controlada**: si una fuente falla, el modelo redistribuye automáticamente el peso estadístico hacia las fuentes restantes (peso `wₖ ∝ 1/σₖ²`; si una fuente falla su peso se fija en cero, lo que equivale a `σₖ→∞`, y los demás se renormalizan; corregido el 2026-12-03, antes decía «si σₖ→0»; ver [[../conceptos/fusion-bayesiana-de-datos]]) en vez de colapsar — formalizado como percolación de red (ver informe [[../entidades/synchrocity-algoritmos-m5|SynchroCity de M5]]).
 
 ### Tres módulos / pipelines
 
@@ -63,7 +63,7 @@ El grupo de investigación (Quito, Barbecho, Alvarado — reporte institucional 
 
 1. **Revisión del estado del arte** (OE1) — PRISMA 2020 adaptado, descriptores: digital shadow/twin, traffic signal control, computer vision, data fusion, ITS, adaptive signal control, Bayesian fusion, reinforcement learning, SUMO.
 2. **Visión por computadora** (OE2) — 35 intersecciones candidatas (ej. Av. de las Américas + Ordóñez Lasso, Huayna Cápac + Gran Colombia), anotación semi-automática (RoboFlow, VGGAnnotator, SAM), clases: automóvil/camioneta/bus/motocicleta/triciclo. Compara YOLOv8x, YOLO-NAS, RF-DETR + ByteTrack (+ReID OSNet); métricas mAP50, MOTA, IDF1, CPE. Homografía plana con limitación declarada (pendientes del centro histórico → error de proyección, umbral 0.8 m).
-3. **Fusión de datos heterogéneos** (OE3) — ETL a intervalos 1min/5min; fusión bayesiana ponderada por inversa de varianza (Ecuación 1: `q̂ᵢ(t) = Σ wₖ·qₖ,ᵢ(t) / Σwₖ`, `wₖ=1/σₖ²`); extensión espacio-temporal vía STGCN/DCRNN sobre grafo vial `G=(V,E)`; validación leave-one-out; jerarquía de validación explícita (aforo manual = ground-truth primario, visión = silver standard).
+3. **Fusión de datos heterogéneos** (OE3; teoría, supuestos y pendientes en [[../conceptos/fusion-bayesiana-de-datos]]) — ETL a intervalos 1min/5min; fusión bayesiana ponderada por inversa de varianza (Ecuación 1: `q̂ᵢ(t) = Σ wₖ·qₖ,ᵢ(t) / Σwₖ`, `wₖ=1/σₖ²`); extensión espacio-temporal vía STGCN/DCRNN sobre grafo vial `G=(V,E)`; validación leave-one-out; jerarquía de validación explícita (aforo manual = ground-truth primario, visión = silver standard).
 4. **Evaluación de algoritmos CSA** (OE4) — línea base tiempo fijo (tlLogic SUMO); Webster dinámico (válido en régimen subsaturado `x<1`) vs. RL multi-agente (MDP: estados=conteos fusionados+fase activa, acciones=extensión/cambio de fase con verde mínimo 5s, recompensa=−retraso medio, agentes independientes con coordinación por mensajes vecinos); emisiones vía HBEFA 3.1 (limitación declarada: factores de flota europea, Cuenca tiene flota mixta con motos/triciclos); calibración por recocido simulado (GEH≤5 en 85% de aforos).
 5. **Difusión** (OE5) — artículo Q1/Q2, ponencia (VEHITS 2027 / IEEE ITSC 2027), repositorio GitHub reproducible, socialización con EMOV-EP y GAD Cuenca.
 

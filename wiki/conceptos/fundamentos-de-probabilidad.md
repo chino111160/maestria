@@ -65,4 +65,4 @@ Por qué se necesitan variables aleatorias (ejemplo: lanzar una moneda 500 veces
 
 ## Ver también
 
-[[estadistica-descriptiva-y-momentos]], [[proyecto-clasificador-spam-naive-bayes]], [[luis-ismael-minchala]], [[metodo-de-maxima-verosimilitud]] (M1), [[tarea-1-procesos-estocasticos]] (ejercicios resueltos y verificados: Bayes, binomial, TLC frente a grandes desviaciones, proceso de Bernoulli)
+[[estadistica-descriptiva-y-momentos]], [[proyecto-clasificador-spam-naive-bayes]], [[luis-ismael-minchala]], [[metodo-de-maxima-verosimilitud]] (M1), [[fusion-bayesiana-de-datos]] (Bayes con gaussianas: la base del OE3 de la tesis), [[tarea-1-procesos-estocasticos]] (ejercicios resueltos y verificados: Bayes, binomial, TLC frente a grandes desviaciones, proceso de Bernoulli)
