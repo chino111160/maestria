@@ -8,7 +8,7 @@ fuentes: 3
 estado: activo
 ---
 
-# Trabajos prácticos de TIA Portal y WinCC (Ismael Minchala, 2025)
+# Prácticas de TIA Portal y WinCC sobre S7-1200 (TP1, TP3, TP6; 2025)
 
 Es una serie de trabajos prácticos («TP») sobre automatización Siemens que [[luis-ismael-minchala]], el profesor de M7, entregó **como alumno** de un curso de TIA Portal y WinCC organizado por unidades: el TP6 dice «Trabajo práctico de la Unidad 6 · Alumno: Luis Ismael Minchala Avila». No consta qué curso es. **No son trabajos del usuario ni de la maestría**, y no consta cómo llegaron al vault.
 
