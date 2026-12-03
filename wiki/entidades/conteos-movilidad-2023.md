@@ -19,7 +19,7 @@ Dataset abierto del GAD de Cuenca con **aforos vehiculares de un día por inters
 - **Copia local (descargada el 3-dic-2026, fuera de git):**
   - `sombra digital/Datos/conteos_movilidad_2023/`: los 45 `.ods` y los metadatos CKAN;
   - `sombra digital/Datos/conteos_movilidad_2023_procesado/`: las tablas derivadas;
-  - `sombra digital/Datos/_scripts/conteos_2023_a_tabla.py`: el conversor.
+  - `sombra digital/Datos/_scripts/`: los scripts para descargar, convertir y ubicar los conteos. **Esta carpeta sí se versiona**; su `LEEME.md` explica el orden de ejecución.
 
 ## Qué contiene
 

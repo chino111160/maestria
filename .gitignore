@@ -122,4 +122,5 @@ Gemelo Digital/.venv/
 sombra digital/Oficios/
 
 # Datos crudos descargados (conteos 2023, OSM): solo locales
-sombra digital/Datos/
+sombra digital/Datos/*
+!sombra digital/Datos/_scripts/

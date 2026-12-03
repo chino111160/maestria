@@ -33,7 +33,7 @@ El criterio 4 solo se sabrá después de la reunión con la Alcaldía.
 
 ## Candidatas según los datos abiertos (3-dic-2026)
 
-Se cruzaron los conteos de 2023 con la red de OSM. 30 tienen coordenadas en la red, y 16 de ellas están en cruces con semáforo. Se agruparon por distancia.
+Se cruzaron los conteos de 2023 con la red de OSM. 32 tienen coordenadas en la red, y 18 de ellas están en cruces con semáforo. Las cifras salen de `candidatas_zona_estudio.py` ([[conteos-movilidad-2023]]). Se agruparon por distancia.
 
 ### 1. Corredor Av. Miguel Vélez (Centro Histórico): el mejor candidato para el grafo de 5 nodos
 
@@ -66,6 +66,8 @@ Se cruzaron los conteos de 2023 con la red de OSM. 30 tienen coordenadas en la r
 
 ### Intersecciones aisladas con mucho volumen
 
+- **108 (Pasaje del Paraíso y Del Arupo):** 31 068 vehículos y **2 923 veh/h en la hora pico, la más alta del dataset**. Tiene semáforo; la vecina con conteo más cercana, 27 de Febrero y Francisco Moscoso (096), está a 924 m.
+- **75 (Remigio Crespo y Lorenzo Piedra):** 27 162 vehículos y 2 336 veh/h. Tiene semáforo y queda a 681 m del corredor Miguel Vélez.
 - 103 (12 de Octubre y Conquistadores): 24 791 vehículos; Cristóbal Colón y Miguel Hernández (110) está a 497 m.
 - 098 (González Suárez y Guapondelig): 23 032 vehículos.
 - 89 (24 de Mayo y Cuzco): 15 212 vehículos.
@@ -77,7 +79,7 @@ Sirven como capa (c) o para validar, pero no forman subred.
 
 Llevar la **lista de candidatas** en vez de dos intersecciones fijas, y preguntar **dónde hay cámaras municipales, un controlador accesible o permiso para instalar cámara**. La cruz de las dos listas decide. Una combinación razonable:
 - (b) y (c): el corredor Miguel Vélez como subred calibrable de 5 nodos;
-- (a): una o dos intersecciones con cámara dentro de ese corredor o en uno de los ejes con mucho volumen (100 y 106, o 71);
+- (a): una o dos intersecciones con cámara dentro de ese corredor o en uno de los ejes con mucho volumen (100 y 106, 71, 108 o 75);
 - (c): Américas y Ordóñez Lasso, y Huayna Cápac y Gran Colombia, si la EMOV-EP las prefiere y entrega sus aforos.
 
 **Antes de fijarlas:** conseguir el croquis de accesos de los conteos y verificar en campo los semáforos que OSM no tiene.

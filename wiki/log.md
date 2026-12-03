@@ -2129,3 +2129,13 @@ Se cruzaron los conteos de 2023 con la red de OSM: 30 tienen coordenadas y 16 es
 - España con Benalcázar (70, 71 y 72).
 
 Se creó `tesis/zona-de-estudio.md`. Se actualizaron `solicitud-datos-alcaldia.md` (puntos para la reunión), `conteos-movilidad-2023.md`, `red-osm-cuenca.md`, `bitacora.md` y el índice.
+
+## [2026-12-03] lint | Scripts de datos abiertos versionados
+Se versionó `sombra digital/Datos/_scripts/`; los datos siguen fuera de git (`.gitignore`: `sombra digital/Datos/*` con la excepción `!…/_scripts/`). Además del lector de `.ods` y del conversor, se pasaron a scripts los pasos que estaban en archivos temporales:
+- `descargar_conteos_2023.py` y `descargar_osm.sh`, para las descargas;
+- `red_osm_a_sumo.sh`, para la red SUMO;
+- `ubicar_conteos_en_osm.py`, para ubicar los conteos en la red;
+- `candidatas_zona_estudio.py`, para listar las vecinas de cada conteo;
+- un `LEEME.md` con el orden de ejecución.
+
+Se probó la cadena en WSL, sin repetir las descargas. El análisis anterior de candidatas leía mal la lista de nodos cuando había más de uno, y por eso se perdía dos intersecciones: ahora salen 32 con coordenadas y 18 con semáforo, no 30 y 16. Las dos que faltaban, 108 (Pasaje del Paraíso y Del Arupo, con 2 923 veh/h, la hora pico más alta) y 75 (Remigio Crespo y Lorenzo Piedra), se añadieron a `tesis/zona-de-estudio.md`.
