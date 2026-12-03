@@ -1,0 +1,1 @@
+[out:xml][timeout:300][maxsize:536870912][bbox:-2.960,-79.080,-2.800,-78.890];(way["highway"];relation["type"="restriction"];);(._;>;);out meta;

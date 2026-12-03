@@ -2164,3 +2164,14 @@ De los 12 conteos sin ubicar, se ubicaron 10 usando el extracto de OSM, consulta
 Las ubicaciones quedan en `_scripts/ubicacion_manual_conteos.csv` (versionado), y `ubicar_conteos_en_osm.py` ahora las usa y añade lat, lon, método, confianza y distancia. Resultado: 41 conteos en la red, 19 de ellos semaforizados.
 
 Se actualizaron `entidades/conteos-movilidad-2023.md` (tabla de ubicación manual y corrección de la frase sobre el 83, que no estaba ubicado), `tesis/zona-de-estudio.md` (principio de crecimiento incremental de nodos y grupos nuevos), `entidades/red-osm-cuenca.md` (pendiente de ampliar el área) y `tesis/bitacora.md`.
+
+## [2026-12-03] ingest | Área de OSM ampliada (Challuabamba, Ricaurte y vía a El Guabo)
+A pedido del usuario se amplió el extracto de Overpass:
+- **Área:** latitud de −2,945/−2,855 a −2,960/−2,800 y longitud de −79,065/−78,940 a −79,080/−78,890.
+- **Descarga:** 37,8 MB, `osm_base` 22:37Z. Hicieron falta 4 intentos por respuestas 502.
+- **Contenido:** 165 139 nodos y 615 semáforos, solo 3 más que en el área inicial.
+- **Red regenerada con netconvert 1.28.0:** 26 s, 40 429 aristas, 406 cruces semaforizados y 375 programas, 374 de ellos con el ciclo de 90 s por defecto.
+- **Pilotos del oficio:** igual que antes; Américas y Ordóñez Lasso sigue sin semáforo.
+- **Conteos:** el 88 (Challuabamba) ya está en la red, con lo que son 42 conteos en la red y 19 semaforizados. El 105 sigue sin ubicar.
+
+La consulta ahora está versionada en `_scripts/consulta_overpass.txt`, y `descargar_osm.sh` reintenta si Overpass responde 502. El extracto inicial se conserva localmente como `cuenca_urbana_vias_area_inicial.osm`. Se actualizaron `entidades/red-osm-cuenca.md`, `entidades/conteos-movilidad-2023.md` y `tesis/zona-de-estudio.md`.

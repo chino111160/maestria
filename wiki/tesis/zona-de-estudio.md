@@ -37,7 +37,7 @@ El criterio 4 solo se sabrá después de la reunión con la Alcaldía.
 
 ## Candidatas según los datos abiertos (3-dic-2026)
 
-Se cruzaron los conteos de 2023 con la red de OSM. Tras la ubicación manual de 10 conteos más, **41 tienen coordenadas en la red** y **19 de ellos están en cruces con semáforo**. Otro, el 88, está en Challuabamba, fuera del área, y 2 siguen sin ubicar. Las cifras salen de `candidatas_zona_estudio.py` ([[conteos-movilidad-2023]]). Se agruparon por distancia.
+Se cruzaron los conteos de 2023 con la red de OSM. Tras la ubicación manual de 10 conteos más, **42 tienen coordenadas en la red** y **19 de ellos están en cruces con semáforo**. Desde la ampliación del área de OSM esto incluye el 88, en Challuabamba. Solo 2 siguen sin ubicar. Las cifras salen de `candidatas_zona_estudio.py` ([[conteos-movilidad-2023]]). Se agruparon por distancia.
 
 ### 1. Corredor Av. Miguel Vélez (Centro Histórico): el núcleo más denso del grafo
 
@@ -91,7 +91,7 @@ Sirven como capa (c), como nodos del grafo o para validar. No forman una subred 
 
 ## Cuántos nodos: todos los que se puedan integrar
 
-**Lo que hay hoy en datos abiertos:** 41 intersecciones con conteo ubicadas en la red, 19 de ellas con semáforo, repartidas en 3 grupos densos, otros 7 pares o grupos pequeños y varios nodos sueltos. Además hay 1 conteo fuera del área (Challuabamba), 2 sin ubicar y 403 cruces semaforizados en la red de OSM. **Lo que puede sumar la reunión:** los aforos y las cámaras de la EMOV-EP.
+**Lo que hay hoy en datos abiertos:** 42 intersecciones con conteo ubicadas en la red, 19 de ellas con semáforo, repartidas en 3 grupos densos, otros 7 pares o grupos pequeños y varios nodos sueltos. Además hay 2 conteos sin ubicar y 406 cruces semaforizados en la red de OSM ampliada. **Lo que puede sumar la reunión:** los aforos y las cámaras de la EMOV-EP.
 
 **Por qué conviene integrar más nodos:**
 - **Más vecinos por nodo.** La fusión estima los nodos sin cámara a partir de los vecinos y de su histórico ([[fusion-bayesiana-de-datos]]), y con más vecinos con dato la estimación mejora y el *leave-one-out* tiene más casos.

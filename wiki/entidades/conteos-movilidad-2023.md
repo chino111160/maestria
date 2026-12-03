@@ -42,7 +42,7 @@ El nombre del aforador aparece en cada hoja; es un dato personal y no se copia a
 
 ## Ubicación en la red de OpenStreetMap
 
-Se cruzaron los dos nombres de calle de cada conteo con la red SUMO generada desde OSM ([[red-osm-cuenca]]). Resultado en `ubicacion_en_osm.csv`. **El 3-dic se ubicaron a mano 10 de los 12 que no salían por nombre** (ver abajo); hoy son **42 de 44 ubicados**, 19 de ellos en cruces semaforizados.
+Se cruzaron los dos nombres de calle de cada conteo con la red SUMO generada desde OSM ([[red-osm-cuenca]]). Resultado en `ubicacion_en_osm.csv`. **El 3-dic se ubicaron a mano 10 de los 12 que no salían por nombre** (ver abajo); hoy son **42 de 44 ubicados, todos dentro de la red** desde que se amplió el área de OSM, y 19 de ellos en cruces semaforizados.
 
 - **18 por nombre en cruces semaforizados de OSM:**
   - Presidente Córdova y Tarqui;
@@ -81,7 +81,7 @@ Se usaron el extracto local, Overpass y Nominatim. Las coordenadas, la referenci
 | 77 | Vía al Despacho y Vía El Valle–Baguanchi | probable | 11 622 |
 | 67 | Y de la Vía al Despacho con la Vía a Monay, a 1,3 km del caserío Guncay | aproximada | 5 889 |
 | 66 | Circunvalación Sur, llamada localmente «la Autopista», en el acceso a Santa María del Vergel; el archivo dice «Santa Marianita» | aproximada | 3 170 |
-| 88 | Calle Del Bombero y Vía Cultura Challuabamba, junto al enlace de la Autopista Cuenca–Azogues. **Está fuera del área OSM descargada** | aproximada | 10 521 |
+| 88 | Calle Del Bombero y Vía Cultura Challuabamba, junto al enlace de la Autopista Cuenca–Azogues. Desde la ampliación del área (3-dic) ya está dentro de la red | aproximada | 10 521 |
 | 83 | **Sin ubicar.** «Los Laderos» no está en OSM ni en Nominatim | — | 32 086 |
 | 105 | **Sin ubicar.** «Miguel Uzhca» no está en OSM ni en Nominatim; la vía a El Guabo queda al norte, fuera del área | — | 8 390 |
 
