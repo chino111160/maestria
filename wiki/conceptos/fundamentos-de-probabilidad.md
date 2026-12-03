@@ -3,7 +3,7 @@ tipo: concepto
 modulo: [M2]
 tags: [probabilidad, teorema-de-bayes, variables-aleatorias]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -65,4 +65,4 @@ Por qué se necesitan variables aleatorias (ejemplo: lanzar una moneda 500 veces
 
 ## Ver también
 
-[[estadistica-descriptiva-y-momentos]], [[proyecto-clasificador-spam-naive-bayes]], [[luis-ismael-minchala]], [[metodo-de-maxima-verosimilitud]] (M1)
+[[estadistica-descriptiva-y-momentos]], [[proyecto-clasificador-spam-naive-bayes]], [[luis-ismael-minchala]], [[metodo-de-maxima-verosimilitud]] (M1), [[tarea-1-procesos-estocasticos]] (ejercicios resueltos y verificados: Bayes, binomial, TLC frente a grandes desviaciones, proceso de Bernoulli)

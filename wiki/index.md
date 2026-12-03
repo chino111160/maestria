@@ -107,6 +107,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Proyecto: comparación de 5 metaheurísticas](entidades/proyecto-algoritmos-metaheuristicos.md) — DE/BBO/PBIL/ACO/PSO sobre TSP y optimización continua (M3)
 - [Proyecto: identificación de vocales](entidades/proyecto-identificacion-vocal.md) — MFCC+LDA, 90.9% accuracy (M2)
 - [Proyecto: clasificador de spam Naive Bayes](entidades/proyecto-clasificador-spam-naive-bayes.md) — 98.89% accuracy (M2)
+- [Tarea 1 de Procesos Estocásticos](entidades/tarea-1-procesos-estocasticos.md) — 5 problemas básicos y 2 extra, verificados: error en el problema 4 del informe (0.00126 → 0.0259); P(Sₙ = 4n) exacta, por TLC y por Cramér; dualidad T/N(m) en Bernoulli (M2, 2026-12-03)
 - [Santiago González Martínez](entidades/santiago-gonzalez.md) — profesor M1, sílabo de 5 clases
 - [Evaluaciones Eval1/Eval2](entidades/evaluaciones-si-eval1-eval2.md) — entregas del usuario sobre IoT/Smart Cities (M1)
 - [Proyecto final: IoT para Ciudades Inteligentes en Cuenca](entidades/proyecto-final-iot-ciudades-inteligentes.md) — revisión sistemática de 28 papers + plan de despliegue (M1, conexión fuerte con tesis)
