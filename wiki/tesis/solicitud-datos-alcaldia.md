@@ -15,7 +15,7 @@ Oficio N.º 2311, del **23 de noviembre de 2026**, dirigido a la Alcaldesa (subr
 Pide los insumos de datos de los que dependen el **OE2** (video y dataset Cuenca-ITS) y el **OE3** (históricos para la [[fusion-bayesiana-de-datos]]). Es la acción concreta sobre el primer riesgo de la Tabla 3 del protocolo, «No conseguir acceso a cámaras municipales» ([[cronograma]]).
 
 Fuentes:
-- la foto del oficio entregado: 4 imágenes de WhatsApp del 3-dic-2026, en `Downloads/WhatsApp Unknown 2026-12-03 at 16.47.16.zip`, con firmas, todavía sin archivar en el vault;
+- la foto del oficio entregado, archivada en [`sombra digital/Oficios/oficio_2311_alcaldia_2026-11-23/`](<../../sombra digital/Oficios/oficio_2311_alcaldia_2026-11-23/>). Son 4 imágenes de WhatsApp del 3-dic-2026: `p1_oficio`, `p2_compromisos_firmas`, `anexo1_resumen` y `anexo2_informacion_solicitada`. Como llevan firmas, la carpeta `sombra digital/Oficios/` está en `.gitignore` y solo existe en local;
 - el borrador `sombra digital/Carta_solicitud_Alcaldia.docx` (19-nov), del que el oficio es la versión final con retoques de redacción. Del borrador sale el Anexo 2, que en la foto casi no se lee pero tiene las mismas 8 filas;
 - el borrador `sombra digital/Carta_solicitud_EMOV-EP.docx` (27-oct), dirigido solo a la EMOV-EP en el marco de un convenio Universidad–EMOV-EP. Le faltan el destinatario, la fecha y el número del convenio, y no consta que se haya enviado.
 
