@@ -21,19 +21,19 @@
 
 \begin{document}
 
-\title{Laboratorio L10: enlace LoRa punto a punto y red LoRaWAN de extremo a extremo con ChirpStack y Node-RED}
+\title{Práctica L10: IIoT de largo alcance con LoRaWAN.\\Del enlace LoRa punto a punto a una red LoRaWAN con ChirpStack y Node-RED}
 
 \author{\IEEEauthorblockN{Efraín Adolfo Alvarado Plasencia}
 \IEEEauthorblockA{Maestría en Ciencias de la Ingeniería Eléctrica, mención Electrónica y Control (Cohorte IV)\\
 Universidad de Cuenca, Cuenca, Ecuador\\
 Asignatura: M8 Informática Industrial\\
-Noviembre de 2026\\
+Diciembre de 2026\\
 efrain.alvarado@ucuenca.edu.ec}}
 
 \maketitle
 
 \begin{abstract}
-Este informe documenta el laboratorio L10 en dos partes. En la primera, dos nodos de radio reales (ESP32-S3 con radio SX1262) se comunicaron directamente por LoRa. En campo, de 100 a 335~m, una nave de por medio restó de 16 a 28~dB. En la segunda se armó una red LoRaWAN (banda US915, unión OTAA) sobre un banco virtual: un nodo lee un controlador por Modbus RTU y envía una trama de 9~B que llega a un tablero MQTT. En SF12 una trama de 8~B midió 1\,027~ms en el aire (991 calculados). Enviar solo cuando el dato cambia bajó los mensajes de 30 a 12 en 30~min. Con radio real, un ChirpStack propio unió tres nodos; en DR0 llegaron 9 de 10 tramas hasta 200~m, y el ADR bajó la potencia de 22 a 2~dBm sin volver a subirla al alejar el nodo. RSSI y SNR del banco son simulados.
+La práctica L10 lleva datos de una planta por radio de largo alcance (LoRaWAN) hasta un tablero. Primero, dos radios reales se comunicaron directamente: entre 100 y 335~m, una nave de por medio debilitó la señal de 16 a 28~dB. Después se armó una red LoRaWAN en un banco simulado: un equipo lee un controlador industrial (Modbus RTU) y envía un mensaje de 9~bytes al tablero. Con el ajuste más lento (SF12), un mensaje de 8~bytes tardó 1\,027~ms en el aire (991~ms calculados). Enviar solo cuando el dato cambia bajó los mensajes de 30 a 12 en media hora. Con equipos reales, un servidor ChirpStack propio conectó tres nodos; llegaron 9 de 10 mensajes hasta 200~m, y el ajuste automático (ADR) bajó la potencia de 22 a 2~dBm sin volver a subirla al alejar el nodo. La señal del banco es simulada.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -41,7 +41,9 @@ LoRa, LoRaWAN, OTAA, US915, ChirpStack, Modbus, MQTT, tiempo en el aire, presupu
 \end{IEEEkeywords}
 
 \section{Introducción}
-LoRa es una forma de transmitir por radio que llega lejos (cientos de metros o kilómetros) gastando muy poca batería. LoRaWAN pone encima las reglas de la red: cómo entra un equipo, cómo se cifran los datos y quién los recibe~\cite{ts001}. En una planta sirve para llevar datos de campo (aquí, un registro de un PLC) hasta un tablero de supervisión sin tender cables. El precio es que se envían pocos datos y despacio: cada mensaje ocupa el canal durante un tiempo (el \emph{tiempo en el aire}), y ese tiempo limita cuántos equipos caben en la red.
+LoRa es una forma de transmitir por radio que llega lejos (cientos de metros o kilómetros) gastando muy poca batería. LoRaWAN pone encima las reglas de la red: cómo entra un equipo, cómo se cifran los datos y quién los recibe~\cite{ts001}. En una planta sirve para llevar datos de campo (aquí, un valor guardado en un PLC) hasta un tablero de supervisión sin tender cables. El precio es que se envían pocos datos y despacio: cada mensaje ocupa el canal durante un tiempo (el \emph{tiempo en el aire}), y ese tiempo limita cuántos equipos caben en la red.
+
+Una comparación ayuda. LoRaWAN se parece más al correo postal que a una llamada telefónica: cada equipo deja una carta corta de vez en cuando, la carta tarda en llegar y nadie le puede contestar hasta que envíe la siguiente. Por eso sirve para \emph{vigilar} valores que cambian despacio (el nivel de un tanque), pero no para \emph{mandar} una máquina en tiempo real.
 
 El laboratorio L10 tiene dos partes. La \textbf{Parte~0} mide el enlace de radio entre dos nodos que hablan directo, sin red (modo P2P, punto a punto): qué tan fuerte llega la señal (RSSI), cuánto sobresale del ruido (SNR) y qué porcentaje de mensajes llega (PDR), según la distancia y el SF. Las \textbf{Partes~I a V} arman una red LoRaWAN completa: la unión del nodo a la red (OTAA), el plan de canales, una trama binaria pequeña, pruebas de SF y de distancia, y la publicación en un tablero MQTT. Lo que aporta este trabajo es:
 \begin{itemize}
@@ -54,6 +56,8 @@ El laboratorio L10 tiene dos partes. La \textbf{Parte~0} mide el enlace de radio
 Cada término técnico se explica la primera vez que aparece, y el Cuadro~\ref{tab:glosario} los reúne. La sección~\ref{sec:fund} resume la teoría necesaria, la \ref{sec:montaje} describe el montaje, la \ref{sec:res} presenta los resultados y la \ref{sec:disc} discute sus límites.
 
 \section{Fundamentos}\label{sec:fund}
+\textbf{En pocas palabras.} Esta sección responde tres preguntas: cuánto dura un mensaje en el aire, hasta dónde llega la señal y cómo está armada una red LoRaWAN. Las fórmulas se incluyen para poder repetir los cálculos, pero cada una se explica también con palabras; para seguir el informe basta con las explicaciones.
+
 \subsection{Cuánto dura una trama en el aire}
 LoRa estira cada bit en una señal más larga, y eso le permite oírse aunque llegue muy débil. El \emph{factor de dispersión} (SF, de 7 a 12) dice cuánto se estira: cada paso de SF duplica la duración de cada símbolo. Un SF alto llega más lejos, pero es más lento. Con un ancho de banda $BW$, cada símbolo dura $T_s$ y la velocidad es $R_b$:
 \begin{equation}
@@ -67,20 +71,22 @@ n_{pay}&=8+\max\!\Big(\Big\lceil\tfrac{8PL-4SF+28+16\,CRC-20\,IH}{4\,(SF-2\,DE)}
 No hace falta seguir la fórmula en detalle. Lo importante es que el tiempo crece con el número de bytes y casi se duplica con cada paso de SF. Sus símbolos son: $n_p=8$ símbolos de preámbulo (el aviso al inicio de cada trama); $CRC=1$ si la trama lleva comprobación de errores (las de subida la llevan); $IH=0$ porque se envía la cabecera; y $DE=1$ solo en SF11 y SF12 con 125~kHz.
 
 \subsection{Señal, pérdida y margen}
+Las potencias de radio se miden en \emph{dBm} y las diferencias en \emph{dB}, una escala que suma en lugar de multiplicar: $+3$~dB es el doble de potencia, $+10$~dB es diez veces más y $-10$~dB, diez veces menos. Así, $-40$~dBm es una señal fuerte y $-120$~dBm, una muy débil.
+
 Todo receptor tiene un límite: por debajo de cierta potencia, llamada \emph{sensibilidad}, ya no entiende la señal. Ese límite depende del ruido y del SF: $S=-174+10\log_{10}BW+NF+SNR_{min}$ (en dBm). Con $BW=125$~kHz y un ruido propio del receptor ($NF$) de 6~dB, el ruido queda en $-117{,}0$~dBm. LoRa puede recibir aunque la señal esté por debajo del ruido, hasta el SNR mínimo de cada SF: $-7{,}5$~dB en SF7 y $-20$~dB en SF12. Por eso la sensibilidad es $-124{,}5$~dBm en SF7 y $-137{,}0$~dBm en SF12. Estos SNR mínimos coinciden con los que publica Semtech~\cite{semfaq} y con los de los estudios de LoRaWAN. Las sensibilidades concuerdan con los $-137$~dBm que se citan para el SX1262 en SF12, pero no se pudo consultar la tabla de su hoja de datos~\cite{sx1262} \verif.
 
 La señal se debilita con la distancia. Sin obstáculos (\emph{espacio libre}) la pérdida es $FSPL=20\log_{10}d+20\log_{10}f-147{,}55$, con $d$ en metros y $f$ en hercios; a 915~MHz y 1~m vale 31,7~dB. En campo se usa un modelo más general, el \emph{log-distancia}: $PL(d)=PL(d_0)+10\,n\log_{10}(d/d_0)$. El exponente $n$ dice qué tan rápido cae la señal: vale 2 en espacio libre y sube cuando hay obstáculos. Por último, la pérdida que se deduce de una medida y el margen son
 \begin{equation}
 PL=P_{tx}+G_{tx}+G_{rx}-RSSI,\qquad M=RSSI-S(SF),
 \end{equation}
-con $P_{tx}$ la potencia del transmisor y $G$ la ganancia de cada antena. El \emph{margen} $M$ es lo que le sobra a la señal antes de dejar de entenderse: si es positivo, el enlace funciona; si se acerca a cero, empiezan a perderse tramas.
+con $P_{tx}$ la potencia del transmisor y $G$ la ganancia de cada antena. El \emph{margen} $M$ es lo que le sobra a la señal antes de dejar de entenderse: si es positivo, el enlace funciona; si se acerca a cero, empiezan a perderse tramas. Es como la reserva de combustible de un viaje: mientras quede, se llega.
 
 \subsection{LoRaWAN: piezas, canales y trama}
 Una red LoRaWAN tiene cuatro piezas. El \emph{nodo} mide y envía. La \emph{pasarela} (\emph{gateway}) escucha y reenvía todo lo que oye, sin abrirlo. El \emph{servidor de red} recibe las tramas, quita las copias repetidas, comprueba que sean auténticas y, si el ADR está activo, le dice al nodo qué SF y qué potencia usar. El \emph{servidor de aplicación} recibe los datos ya descifrados~\cite{ts001}. Los nodos de \emph{clase~A}, como los de este trabajo, solo escuchan durante dos ventanas cortas justo después de enviar (RX1 y RX2)~\cite{clase}: si el servidor quiere decirles algo, tiene que esperar a que hablen.
 
 En la banda US915 (norma RP002~\cite{rp002}) los canales se agrupan en \emph{sub-bandas}. La sub-banda~2 usa los canales de subida de 125~kHz del 8 al 15 (903,9 a 905,3~MHz) y el de 500~kHz número 65; la sub-banda~1, los canales 0 a 7 y el 64. Las respuestas del servidor (\emph{bajadas}) van en canales de 500~kHz. La red no habla de SF sino de \emph{DR} (tasa de datos): DR0 es SF10/125~kHz, DR1 es SF9, DR2 es SF8, DR3 es SF7 y DR4 es SF8/500~kHz. DR0 es el más lento y el que más lejos llega, pero solo admite 11~B de datos (19~B de MACPayload), según la documentación de TTN~\cite{ttnus} y la biblioteca RadioLib~\cite{radiolib}.
 
-Una trama de datos va armada por capas:
+Una trama de datos va armada por capas, como una carta dentro de un sobre, que a su vez va dentro de otro sobre con la dirección y el sello. Cada capa añade lo que necesita una pieza de la red:
 \begin{align*}
 \mathrm{PHYPayload}&=\mathrm{MHDR}\,|\,\mathrm{MACPayload}\,|\,\mathrm{MIC},\\
 \mathrm{MACPayload}&=\mathrm{FHDR}\,|\,\mathrm{FPort}\,|\,\mathrm{FRMPayload},\\
@@ -88,7 +94,7 @@ Una trama de datos va armada por capas:
 \end{align*}
 MHDR dice el tipo de trama; DevAddr es la dirección del nodo; FCtrl lleva banderas; FCnt es el contador de tramas; FOpts lleva \emph{comandos MAC} (mensajes de control entre el servidor y el nodo); FPort es el puerto; FRMPayload son los datos cifrados; y MIC es una firma de 4~B. Sin FOpts, el encabezado suma $1+4+1+2+1+4=13$~B, así que 9~B de datos dan una trama de 22~B (Fig.~\ref{fig:trama}).
 
-Para entrar a la red por \emph{OTAA}, el nodo envía un JoinRequest de 23~B (tipo 1~B, JoinEUI 8~B, DevEUI 8~B, DevNonce 2~B y MIC 4~B) y el servidor contesta con un JoinAccept de 33~B que incluye la lista de canales (16~B). Nodo y servidor comparten una clave secreta, la \emph{AppKey}. El nodo firma el JoinRequest con ella (MIC calculado con CMAC-AES128), y los dos derivan de ella las claves de la sesión: NwkSKey para la red y AppSKey para los datos. Para eso cifran con la AppKey los números que se intercambian en la unión (JoinNonce, NetID y DevNonce)~\cite{ts001}; el esquema coincide con el de las implementaciones de referencia~\cite{loramac,radiolib}. Por eso, si el nodo tiene una AppKey distinta de la registrada, el servidor rechaza la firma y no revela cuál era la correcta.
+Para entrar a la red por \emph{OTAA}, el nodo pide permiso. Dicho en simple: manda una solicitud firmada con su clave secreta; el servidor comprueba la firma y, si es correcta, le da una dirección y dos claves nuevas para esa sesión. En detalle, el nodo envía un JoinRequest de 23~B (tipo 1~B, JoinEUI 8~B, DevEUI 8~B, DevNonce 2~B y MIC 4~B) y el servidor contesta con un JoinAccept de 33~B que incluye la lista de canales (16~B). Nodo y servidor comparten una clave secreta, la \emph{AppKey}. El nodo firma el JoinRequest con ella (MIC calculado con CMAC-AES128), y los dos derivan de ella las claves de la sesión: NwkSKey para la red y AppSKey para los datos. Para eso cifran con la AppKey los números que se intercambian en la unión (JoinNonce, NetID y DevNonce)~\cite{ts001}; el esquema coincide con el de las implementaciones de referencia~\cite{loramac,radiolib}. Por eso, si el nodo tiene una AppKey distinta de la registrada, el servidor rechaza la firma y no revela cuál era la correcta.
 
 \begin{table}[t]
 \centering
@@ -117,11 +123,24 @@ MIC & Firma que prueba que la trama no fue alterada. \\
 Comando MAC & Mensaje de control entre servidor y nodo; viaja junto a los datos. \\
 Sub-banda & Grupo de 8+1 canales de US915 que usa una red. \\
 Clase A & Nodo que solo escucha justo después de enviar. \\
+Subida y bajada & Mensaje del nodo hacia la red, y de la red hacia el nodo. \\
+Trama & Un mensaje completo, tal como viaja por el aire. \\
+B (byte) & 8 bits. Los bytes se escriben en \emph{hexadecimal}: dos cifras de 0 a F por byte (0x18 = 24). \\
+dBm y dB & Potencia en escala logarítmica; $+10$~dB es diez veces más. \\
+US915 & Plan de frecuencias de LoRaWAN para América (902 a 928~MHz). \\
+AppKey & Clave secreta que comparten el nodo y el servidor. \\
+Decodificador & Programa del servidor que traduce los bytes a valores con nombre. \\
+Modbus RTU y RS-485 & Protocolo de preguntas y respuestas entre controladores, y el cable por el que viaja. \\
+MQTT y bróker & Mensajería por temas; el bróker recibe y reparte los mensajes. \\
+Node-RED & Herramienta para armar flujos de datos y tableros sin programar mucho. \\
+Docker & Programa que corre otros programas aislados (contenedores) en el portátil. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Montaje experimental}\label{sec:montaje}
+\textbf{En pocas palabras.} Se trabajó en tres escenarios: dos radios reales hablando directo (P2P), una red LoRaWAN completa en un banco simulado dentro del portátil, y la misma red con equipos reales en el laboratorio. El banco permite repetir pruebas sin depender del aire; las pruebas reales muestran lo que el banco no puede, como el alcance.
+
 \subsection{Enlace P2P con nodos reales}
 Se usaron dos nodos con ESP32-S3 (8~MB de memoria), radio SX1262 y pantalla OLED, conectados al portátil por un adaptador USB-serie CP2102. Por sus textos, y porque la radio arrancó con los pines de la placa Heltec WiFi LoRa 32 V3, son de esa familia (el modelo exacto no se confirmó). Antes de tocarlos se copió su memoria, leída dos veces con el mismo resultado.
 
@@ -160,9 +179,9 @@ El aire se calcula trama a trama: una pérdida según la posición (P1, a unos 5
 \subsection{Configuración del servidor y programas}
 En ChirpStack se registró la pasarela por su identificador y se creó un \emph{perfil de dispositivo}: región US915 con la configuración \code{us915\_1} (sub-banda~2), LoRaWAN~1.0.4, parámetros regionales RP002-1.0.3, OTAA, clase~A, ADR apagado y un decodificador en JavaScript. El nodo se registró con su DevEUI de fábrica (su número de serie), un JoinEUI y una AppKey nueva. Un detalle: en LoRaWAN~1.0.x, ChirpStack guarda la AppKey en el campo \code{nwk\_key} y deja \code{app\_key} en ceros; no es un error. \textbf{La AppKey no aparece en este documento ni en el repositorio}: en los programas hay un marcador en su lugar.
 
-El \textbf{Controllino} hace de \emph{esclavo} Modbus RTU: responde cuando le preguntan (dirección~1, 19200~baudios, 8N1). Tiene diez registros: [0]~=~entrada A0, [8]~=~entrada A1 y [9]~=~estado. En el estado, $b_0$ es la alarma de temperatura (fuera de 5 a 30~°C) y $b_1$ la de nivel (fuera de 20 a 90~\%). Las entradas dan de 0 a 1023 cuentas y se pasan a décimas con $d=\lfloor c\cdot1000/1023\rfloor$.
+El \textbf{Controllino} hace de \emph{esclavo} Modbus RTU: responde cuando le preguntan (dirección~1, 19200~baudios, 8N1). Guarda sus valores en \emph{registros}, casillas numeradas que el otro equipo puede leer. Tiene diez: [0]~=~entrada A0, [8]~=~entrada A1 y [9]~=~estado. En el estado, $b_0$ es la alarma de temperatura (fuera de 5 a 30~°C) y $b_1$ la de nivel (fuera de 20 a 90~\%). Las entradas dan de 0 a 1023 cuentas y se pasan a décimas con $d=\lfloor c\cdot1000/1023\rfloor$.
 
-El \textbf{ESP32 PLC} hace de \emph{maestro} Modbus (lee los registros 0 a 9 con la función~3) y de nodo LoRaWAN. Usa la sub-banda~2, intenta unirse cada 30~s hasta lograrlo, fija DR0 y envía un mensaje al arrancar y luego cada 10~min. La trama de 9~B (Fig.~\ref{fig:trama}) va con el byte más significativo primero (\emph{big-endian}). El byte~0 lleva la versión (4~bits, valor~1), la alarma de temperatura ($b_3$), la de nivel ($b_2$) y dos bits libres. Siguen \textsc{temp} y \textsc{niv}, de 2~B cada uno, en décimas, y la hora Unix UTC (segundos desde 1970) de 4~B, tomada del reloj DS3231.
+El \textbf{ESP32 PLC} hace dos trabajos: como \emph{maestro} Modbus pregunta al Controllino por sus registros 0 a 9 (función~3, «leer»), y como nodo LoRaWAN envía por radio lo que leyó. Usa la sub-banda~2, intenta unirse cada 30~s hasta lograrlo, fija DR0 y envía un mensaje al arrancar y luego cada 10~min. La trama de 9~B (Fig.~\ref{fig:trama}) va con el byte más significativo primero (\emph{big-endian}). El byte~0 lleva la versión (4~bits, valor~1), la alarma de temperatura ($b_3$), la de nivel ($b_2$) y dos bits libres. Siguen \textsc{temp} y \textsc{niv}, de 2~B cada uno, en décimas, y la hora Unix UTC (segundos desde 1970) de 4~B, tomada del reloj DS3231.
 
 \begin{figure}[t]
 \centering
@@ -207,6 +226,8 @@ Para la Parte~IV el nodo se une en DR0, fija el DR con \code{setDR} (el ADR est�
 SF12 no está permitido en la subida de US915, así que se probó con el modo de radio directo del módulo (\code{mac pause}, \code{radio tx}), con 8~B: el texto ``SF12'' y un contador de 4 cifras. Emitió el nodo del tablero~1 y recibió el ESP32 del tablero~2 con antena (\code{radio rx 0} con \code{radio set wdt 0}).
 
 \section{Resultados}\label{sec:res}
+\textbf{En pocas palabras.} Los mensajes duran en el aire lo que dice el cálculo. La red se une, cifra, entrega y decodifica bien, tanto en el banco como con equipos reales. Un fallo de configuración se encuentra mirando la pasarela y el servidor, no el nodo. Con equipos reales, la señal llegó hasta 200~m aunque hubiera una losa de por medio. El ajuste automático de la red ahorra energía, pero reacciona tarde cuando el nodo se aleja. Cada subsección termina diciendo lo que \emph{no} se puede afirmar con estos datos.
+
 \subsection{De dónde sale cada dato}
 Una parte de los resultados viene del banco simulado y otra de radios reales. El Cuadro~\ref{tab:origen} indica el origen de cada uno.
 \begin{table}[t]
@@ -392,7 +413,7 @@ SF & Pos. & Recib. & PDR (\%) & RSSI (dBm) & SNR (dB) \\
 \end{tabular}
 \end{table}
 
-\textbf{¿Cuadra con el cálculo del enlace?} El banco fija estos datos: pérdidas de 45,7~dB (P1), 107,7~dB (P2) y 147,2~dB (P3); potencia del nodo de 18,5~dBm; antenas de 2~dBi; ruido de $-117{,}0$~dBm a 125~kHz ($NF=6$~dB); una sombra al azar de $\sigma=3$~dB; y SNR mínimos de $-7{,}5$~dB (SF7) y $-12{,}5$~dB (SF9). Con ellos la señal esperada es $18{,}5+4-PL$, es decir $-23{,}2$, $-85{,}2$ y $-124{,}7$~dBm. En P1 y P2 coincide con lo medido. En P3 la señal queda bajo el ruido, y el RSSI (que suma señal y ruido) se queda en el nivel del ruido; por eso ya no distingue nada. El margen frente a la sensibilidad ($-124{,}5$~dBm en SF7 y $-129{,}5$~dBm en SF9) es de $-0{,}2$ y $+4{,}8$~dB. Con una sombra de 3~dB eso predice un PDR de cerca del 47~\% y del 95~\%; se midieron 60~\% y 95~\%. Con solo 20 envíos, la incertidumbre (al 95~\%) es de unos $\pm 22$ puntos, así que ambos cuadran.
+\textbf{¿Cuadra con el cálculo del enlace?} Sí: lo que predice el cálculo coincide con lo que mide el banco, dentro de lo que permiten 20 envíos. El detalle es este. El banco fija estos datos: pérdidas de 45,7~dB (P1), 107,7~dB (P2) y 147,2~dB (P3); potencia del nodo de 18,5~dBm; antenas de 2~dBi; ruido de $-117{,}0$~dBm a 125~kHz ($NF=6$~dB); una sombra al azar de $\sigma=3$~dB; y SNR mínimos de $-7{,}5$~dB (SF7) y $-12{,}5$~dB (SF9). Con ellos la señal esperada es $18{,}5+4-PL$, es decir $-23{,}2$, $-85{,}2$ y $-124{,}7$~dBm. En P1 y P2 coincide con lo medido. En P3 la señal queda bajo el ruido, y el RSSI (que suma señal y ruido) se queda en el nivel del ruido; por eso ya no distingue nada. El margen frente a la sensibilidad ($-124{,}5$~dBm en SF7 y $-129{,}5$~dBm en SF9) es de $-0{,}2$ y $+4{,}8$~dB. Con una sombra de 3~dB eso predice un PDR de cerca del 47~\% y del 95~\%; se midieron 60~\% y 95~\%. Con solo 20 envíos, la incertidumbre (al 95~\%) es de unos $\pm 22$ puntos, así que ambos cuadran.
 
 El SNR medio de SF7 en P3 ($-5{,}0$~dB) sale más alto de lo real, porque las tramas con SNR menor de $-7{,}5$~dB no llegan y no entran en la media; el de SF9 ($-7{,}2$~dB) casi no tiene ese sesgo. Todo esto valida el método (margen y ruido) \emph{dentro del banco}. No es una medida de propagación real, porque las pérdidas son las del modelo del propio banco.
 
@@ -512,7 +533,7 @@ $d$ (m) & Ubicación & FCnt & RSSI (dBm) & SNR (dB) & Margen (dB) & Exceso (dB) 
 \textbf{Resultados.} El Cuadro~\ref{tab:distancia_lorawan} y la Fig.~\ref{fig:distancia_lorawan} resumen la prueba.
 \begin{itemize}
 \item \emph{Tramas recibidas.} De los diez envíos de la prueba (FCnt 10 a 19) llegaron nueve: PDR del 90~\%. Solo se perdió la FCnt~18, en el regreso; a 200~m llegaron las dos tramas. En el mismo rato llegaron todas las del nodo1 (12 de 12), incluida una enviada en el mismo minuto que la perdida. O sea, la pasarela funcionó todo el tiempo y la pérdida fue del enlace del nodo2.
-\item \emph{Qué tan rápido cae la señal.} El ajuste log-distancia de los cuatro puntos da $n=4{,}0$, frente al 2,88 del campo abierto del 8 de noviembre.
+\item \emph{Qué tan rápido cae la señal.} El ajuste log-distancia de los cuatro puntos da $n=4{,}0$, frente al 2,88 del campo abierto del 8 de noviembre. Para tener una idea: $n=2$ es aire libre sin nada en medio, y $n=4$ es lo habitual dentro de edificios.
 \item \emph{El cambio de nivel.} Al pasar a otro nivel, la señal pierde de 8 a 29~dB más que en espacio libre: la losa y la estructura quedan de por medio. El salto grande está entre 20 y 80~m ($-33$~dB); entre 80 y 200~m la caída es pequeña ($-7{,}5$~dB) y el exceso casi no cambia.
 \item \emph{Lo que sobraba.} A 200~m quedaban 19~dB de margen de SNR y 14~dB de RSSI sobre la sensibilidad real de SF10 que da el ruido medido el 8 de noviembre ($-103{,}5-15=-118{,}5$~dBm). Con $n=4$, eso apunta a un alcance de unos 450 a 600~m en este entorno.
 \end{itemize}
@@ -520,6 +541,8 @@ $d$ (m) & Ubicación & FCnt & RSSI (dBm) & SNR (dB) & Margen (dB) & Exceso (dB) 
 \textbf{Lo que no se puede afirmar.} Ese alcance es una extrapolación, no una medida. Hay solo cuatro distancias y una trama por punto (dos a 200~m): el RSSI y el SNR de cada punto son medidas sueltas, y el 90~\% es un PDR del total, no de cada punto. Además, el ruido del 8 de noviembre se midió con el receptor SX1262 de un nodo, no con la pasarela. Con SNR positivos y altos tampoco se puede deducir nada del ruido (ver las medidas de campo de la Parte~0, más abajo). No se anotaron los obstáculos de cada punto, aparte del cambio de nivel.
 
 \subsection{Prueba de ADR (28 de noviembre)}\label{sec:res_adr}
+\textbf{Qué es el ADR.} Con el ADR encendido, el servidor mira qué tan bien llegan las tramas de un nodo y le ordena usar un SF más rápido o menos potencia si le sobra señal. La idea es ahorrar batería y ocupar menos el canal. La prueba busca ver si también hace lo contrario cuando la señal empeora.
+
 \textbf{Montaje.} Tras la prueba de distancia, el nodo2 volvió junto a la pasarela con la misma sesión (DevAddr 017BAE40), conectado por USB y con la batería puesta. A las 12:38:21 se le encendió el ADR con una orden por serie, sin reiniciarlo. La prueba tuvo dos fases:
 \begin{itemize}
 \item \emph{Fase~1:} el nodo quedó junto a la pasarela unos 9~min.
@@ -640,14 +663,14 @@ Quedaron 15 medidas válidas. Se descartaron dos intentos sin recepción (P1 en 
 \item \emph{PDR.} Fue del 100~\% sin obstáculos (98~\% en algunos puntos por el conteo por tiempo). Con la nave: 30 y 91~\% en SF7 (P4 y P5), 64 y 74~\% en SF9 y 100~\% en SF12.
 \end{itemize}
 
-\textbf{El SNR y el ruido real.} Cerca del transmisor el SNR no dice mucho: con el mismo RSSI ($\approx -71$~dBm) el receptor dio 12,4~dB en SF7 y 4,7~dB en SF12. Solo sirve cuando es menor que cero. Con los 206 paquetes de SNR negativo, la resta $RSSI-SNR$ da el ruido de fondo: $-103{,}5$~dBm (desviación de 1,8~dB; $-103{,}6$, $-104{,}1$ y $-103{,}0$ en SF7, SF9 y SF12). Es unos 13,5~dB más alto que los $-117$~dBm de la fórmula con $NF=6$~dB. Con ese ruido, la sensibilidad real sería $-103{,}5+SNR_{min}$: $-111{,}0$, $-116{,}0$ y $-123{,}5$~dBm en SF7, SF9 y SF12, en vez de los $-124$, $-130$ y $-137$ de la fórmula.
+\textbf{El SNR y el ruido real.} La idea de este punto: el ruido de fondo del lugar resultó bastante más alto que el que supone la fórmula, y por eso el receptor necesita más señal de la que dice la teoría. Cerca del transmisor el SNR no dice mucho: con el mismo RSSI ($\approx -71$~dBm) el receptor dio 12,4~dB en SF7 y 4,7~dB en SF12. Solo sirve cuando es menor que cero. Con los 206 paquetes de SNR negativo, la resta $RSSI-SNR$ da el ruido de fondo: $-103{,}5$~dBm (desviación de 1,8~dB; $-103{,}6$, $-104{,}1$ y $-103{,}0$ en SF7, SF9 y SF12). Es unos 13,5~dB más alto que los $-117$~dBm de la fórmula con $NF=6$~dB. Con ese ruido, la sensibilidad real sería $-103{,}5+SNR_{min}$: $-111{,}0$, $-116{,}0$ y $-123{,}5$~dBm en SF7, SF9 y SF12, en vez de los $-124$, $-130$ y $-137$ de la fórmula.
 
 Esto cuadra con lo observado. En P4 con SF7 el RSSI medio ($-112{,}9$~dBm) quedó 1,9~dB por debajo de $-111{,}0$ y el PDR fue del 30~\%, aunque el margen de la fórmula (11~dB) prometía un enlace holgado. En SF12 el RSSI ($-106$~dBm) estaba 17,5~dB por encima del límite real y el PDR fue del 100~\%. El ruido no se midió directamente (RSSI sin señal), así que el valor es una deducción, y no explica todos los puntos (SF9 tiene más margen en P4 que en P5, pero menos PDR).
 
 \textbf{Lo que no se puede afirmar.} No se estima el alcance: solo hay tres distancias, entre 100 y 300~m, y una caída brusca entre las dos últimas. Tampoco se comparan en serio con el banco virtual, cuyas pérdidas por posición (45,7, 107,7 y 147,2~dB) son las de su propio modelo y no distancias. Solo se puede decir que las pérdidas reales sin obstáculo (84 a 112~dB) y con la nave (120 a 129~dB) son menores que los 147~dB que el banco asigna a P3, donde la señal queda bajo el ruido.
 
 \subsection{Cálculos del \S i de la guía}
-Los ítems 2, 4, 6, 7 y 8 se resuelven con las ecuaciones de la sección~\ref{sec:fund} y los tiempos del Cuadro~\ref{tab:toa}; son cálculos, no medidas. El ítem~5 (latencia de tres medios) se resolvió solo en parte: la fila de LoRaWAN se midió, y las de Modbus TCP (L7) y MQTT sobre WiFi (L9) necesitan datos de esas prácticas, que no se tienen.
+Esta subsección responde las preguntas de cálculo de la guía: cuánto se ahorra con un mensaje binario, cuántos equipos caben en una pasarela, cuánto tarda un dato, cuánto tarda una orden en llegar al nodo y cuánto dura la pila. Los ítems 2, 4, 6, 7 y 8 se resuelven con las ecuaciones de la sección~\ref{sec:fund} y los tiempos del Cuadro~\ref{tab:toa}; son cálculos, no medidas. El ítem~5 (latencia de tres medios) se resolvió solo en parte: la fila de LoRaWAN se midió, y las de Modbus TCP (L7) y MQTT sobre WiFi (L9) necesitan datos de esas prácticas, que no se tienen.
 
 \textbf{Trama binaria frente a JSON (ítem 2).} La trama binaria lleva 9~B útiles y 13~B de encabezado (MHDR 1, FHDR 7, FPort 1 y MIC 4): su eficiencia es $\eta=9/22=40{,}9$~\%. El mismo contenido en JSON (texto), \code{\{"temperatura":34.2,\allowbreak"nivel":53.7,\allowbreak"alarma\_temp":true,\allowbreak"alarma\_nivel":false,\allowbreak"ts":1786806000\}}, ocupa 89~B y da $\eta=89/102=87{,}3$~\%. La eficiencia sube, pero el dato es 9,9 veces más grande. En SF7 el tiempo en el aire pasa de 56,6 a 174,3~ms (3,1 veces más) y los mensajes por hora que permite el 1~\% bajan de 636 a 206 (430 menos). En DR0 ni siquiera cabe: 102~B superan los 11~B de DR0 y los 53~B de DR1; solo cabe desde DR2 (125~B).
 
@@ -701,6 +724,8 @@ El informe se cierra con lo medido hasta el 28 de noviembre. El Reto~2 de la gu�
 \end{itemize}
 
 \section{Discusión y límites}\label{sec:disc}
+\textbf{En pocas palabras.} LoRaWAN cumple bien su papel de llevar datos lentos y lejanos con poca energía, pero no sirve para controlar una máquina. El banco simulado prueba que la red está bien armada; el alcance real solo lo dicen las pruebas con equipos reales, que aquí llegan hasta 200~m (LoRaWAN) y 335~m (P2P).
+
 \textbf{Diseño de la trama.} Con décimas de grado en 16~bits se cubre de 0 a 6\,553,5 con pasos de 0,1. Truncar $c\cdot1000/1023$ introduce un error menor que 0,1 (350 cuentas dan 34,2 y no 34,21). La hora de 32~bits en segundos Unix se desborda recién en 2106. El campo de versión permite cambiar el formato más adelante. Y 9~B caben en los 11~B de DR0 mientras no haya comandos MAC pendientes (ver el Reto~1), así que no hace falta un DR mayor.
 
 \textbf{Qué prueba el banco y qué no.} Prueba que la cadena Modbus~$\rightarrow$~LoRaWAN~$\rightarrow$~MQTT funciona bien en formato, contadores, seguridad y servidores. No prueba el alcance ni la sensibilidad reales: RSSI, SNR y canales son simulados y no sirven para un cálculo de enlace real. Con radio real se midieron el P2P a 1~m y el campo del 8 de noviembre (ambos con programa propio, no LoRaWAN) y las pruebas LoRaWAN del 25 y 28 de noviembre (secciones~\ref{sec:res_real} a \ref{sec:res_adr}). Estas confirman con equipos reales la unión OTAA, el plan de canales y el formato de las tramas, y dan un primer vistazo al alcance y al ADR hasta 200~m.
@@ -732,6 +757,15 @@ El informe se cierra con lo medido hasta el 28 de noviembre. El Reto~2 de la gu�
 \textbf{LoRaWAN con radio real.} Un Heltec V3 se unió por OTAA en 49,6~s a través de la pasarela HT-M7603, y un ChirpStack propio en Docker recibió sus tramas y las de otros nodos (SF8/500~kHz, $-44$~dBm y 15~dB de SNR), con la misma secuencia y formato que el banco. El 28 de noviembre ese servidor unió a tres nodos reales (dos Heltec V3 y un ESP32 PLC~14 con RN2903). En la prueba de distancia en DR0 llegaron 9 de 10 tramas hasta 200~m con el receptor en otro nivel: el exponente subió a 4,0 y el cambio de nivel restó de 8 a 29~dB. Con ADR, el servidor pasó el nodo de SF10 a SF7 y su potencia de 22 a 2~dBm en seis tramas, pero al alejarlo a 200~m no la volvió a subir y se perdieron tramas. En pocas palabras: el ADR baja la potencia enseguida y tarda en subirla, así que conviene a nodos fijos.
 
 No se midieron los puntos de 400 a 600~m ni se consultó la tabla de sensibilidad del SX1262, así que el alcance solo se estima.
+
+\textbf{Lo esencial.}
+\begin{itemize}
+\item La cadena completa funciona: un dato leído de un controlador industrial llega por radio, cifrado, hasta un tablero, en menos de 1~s desde que se envía.
+\item Cada mensaje es pequeño y lento a propósito: 9~bytes bastan para temperatura, nivel, alarmas y hora.
+\item Para encontrar un fallo hay que mirar la pasarela y el servidor, porque el nodo muestra el mismo mensaje para todos.
+\item El alcance real depende mucho de lo que haya en medio: una losa o una nave restan de 8 a 29~dB.
+\item LoRaWAN sirve para vigilar, no para mandar: las protecciones deben quedarse en el propio controlador.
+\end{itemize}
 
 \begin{thebibliography}{9}
 \bibitem{ts001} LoRa Alliance, ``LoRaWAN L2 1.0.4 Specification (TS001-1.0.4),'' 2020.
