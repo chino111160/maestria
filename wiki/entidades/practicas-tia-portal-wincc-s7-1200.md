@@ -20,6 +20,7 @@ Están en `Automatizacion/laboratorio/Projects/`:
 | `TP6.docx` / `TP6.pdf` | 17-ago-2025 | ingerido (abajo) |
 | `TP1/` (proyecto TIA Portal V15.1, `TP1.ap15_1`) | 16-jul a 17-ago-2025 | ingerido (abajo), sin abrir en TIA |
 | `lecs/VIII/` (2 PDF, material del curso, no una entrega) | 17-ago-2025 (creados en may/jun-2024) | ingerido (abajo) |
+| `Project1/` y `explorer_v1/` (TIA V15.1) | 25-jun y 7-jul-2025 | revisados: **vacíos**. `Project1` solo tiene una PC station sin configurar; `explorer_v1`, una 1214C (FW V4.2, 192.168.0.1) con el OB1 y la tabla de variables por defecto. Parecen los primeros pasos del curso; no hay nada que ingerir |
 
 ## TP3: Sistemas HMI/SCADA con WinCC y TIA Portal
 Es un informe corto: un resumen, 5 capturas y una conclusión de un párrafo. El proceso emulado es la **marcha y el paro de un motor**.
