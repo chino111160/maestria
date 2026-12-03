@@ -2198,3 +2198,13 @@ Encima de la red vial de OSM muestra:
 - los rótulos de los grupos y una ampliación del corredor Miguel Vélez.
 
 Se revisó la imagen y se corrigieron los choques de etiquetas. Queda marcado en la guía interna de `tesis/agenda-reunion-dgm-emov.md`.
+
+## [2026-12-03] lint | Material de datos y gestión municipal reubicado en `sombra digital/Desarrollo y produccion/`
+A pedido del usuario se movieron a `sombra digital/Desarrollo y produccion/`, junto a `Digital_Shadows/` y `SLR/`, tres carpetas:
+- `Datos/`: conteos, OSM, tablas derivadas y `_scripts/`;
+- `Reunion_DGM_EMOV/`: el mapa de candidatas;
+- `Oficios/`: las fotos del oficio N.º 2311.
+
+Se actualizaron las reglas de `.gitignore` (`…/Oficios/`, `…/Datos/*` y la excepción `!…/Datos/_scripts/`), las rutas de `CLAUDE.md`, de `entidades/conteos-movilidad-2023.md`, `entidades/red-osm-cuenca.md`, `tesis/agenda-reunion-dgm-emov.md` y `tesis/solicitud-datos-alcaldia.md`, y las de `LEEME.md` y `mapa_candidatas.py`.
+
+Los scripts usan rutas relativas y se comprobó que corren desde la nueva ubicación. Las entradas anteriores de este log conservan las rutas viejas, porque es append-only.

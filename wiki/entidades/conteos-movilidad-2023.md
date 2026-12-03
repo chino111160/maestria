@@ -17,9 +17,9 @@ Dataset abierto del GAD de Cuenca con **aforos vehiculares de un día por inters
 - **Licencia:** Creative Commons No Comercial; el uso académico está permitido.
 - **Fechas de la ficha:** creada el 11-sep-2024 y modificada el 28-mar-2025.
 - **Copia local (descargada el 3-dic-2026, fuera de git):**
-  - `sombra digital/Datos/conteos_movilidad_2023/`: los 45 `.ods` y los metadatos CKAN;
-  - `sombra digital/Datos/conteos_movilidad_2023_procesado/`: las tablas derivadas;
-  - `sombra digital/Datos/_scripts/`: los scripts para descargar, convertir y ubicar los conteos. **Esta carpeta sí se versiona**; su `LEEME.md` explica el orden de ejecución.
+  - `sombra digital/Desarrollo y produccion/Datos/conteos_movilidad_2023/`: los 45 `.ods` y los metadatos CKAN;
+  - `sombra digital/Desarrollo y produccion/Datos/conteos_movilidad_2023_procesado/`: las tablas derivadas;
+  - `sombra digital/Desarrollo y produccion/Datos/_scripts/`: los scripts para descargar, convertir y ubicar los conteos. **Esta carpeta sí se versiona**; su `LEEME.md` explica el orden de ejecución.
 
 ## Qué contiene
 
@@ -68,7 +68,7 @@ Se cruzaron los dos nombres de calle de cada conteo con la red SUMO generada des
 
 ### Ubicación manual (3-dic-2026)
 
-Se usaron el extracto local, Overpass y Nominatim. Las coordenadas, la referencia OSM, la confianza y el criterio de cada una están en `sombra digital/Datos/_scripts/ubicacion_manual_conteos.csv` (versionado). `ubicar_conteos_en_osm.py` las asigna al cruce SUMO más cercano.
+Se usaron el extracto local, Overpass y Nominatim. Las coordenadas, la referencia OSM, la confianza y el criterio de cada una están en `sombra digital/Desarrollo y produccion/Datos/_scripts/ubicacion_manual_conteos.csv` (versionado). `ubicar_conteos_en_osm.py` las asigna al cruce SUMO más cercano.
 
 | Conteo | Dónde quedó | Confianza | Vehículos en 14 h |
 |---|---|---|---|

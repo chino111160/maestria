@@ -2,7 +2,7 @@
 
 Entrada: ../osm/cuenca_urbana_vias.osm, ../conteos_movilidad_2023_procesado/ubicacion_en_osm.csv
          y resumen_por_conteo.csv
-Salida:  la carpeta dada como argumento (por defecto sombra digital/Reunion_DGM_EMOV/): mapa_intersecciones_candidatas.png (300 ppp)
+Salida:  la carpeta dada como argumento (por defecto sombra digital/Desarrollo y produccion/Reunion_DGM_EMOV/): mapa_intersecciones_candidatas.png (300 ppp)
          y .pdf
 Codificación: color = semáforo según OSM; relleno = ubicación confirmada (hueco = por confirmar);
 área = vehículos de 6 a 20 h; estrella = intersección propuesta en el oficio N.º 2311.

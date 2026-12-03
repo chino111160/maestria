@@ -119,8 +119,8 @@ sombra digital/Desarrollo y produccion/SLR/=6.5
 Gemelo Digital/.venv/
 
 # Oficios escaneados o fotografiados: llevan firmas (solo locales)
-sombra digital/Oficios/
+sombra digital/Desarrollo y produccion/Oficios/
 
 # Datos crudos descargados (conteos 2023, OSM): solo locales
-sombra digital/Datos/*
-!sombra digital/Datos/_scripts/
+sombra digital/Desarrollo y produccion/Datos/*
+!sombra digital/Desarrollo y produccion/Datos/_scripts/

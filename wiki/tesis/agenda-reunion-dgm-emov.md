@@ -108,7 +108,7 @@ Son los 44 conteos vehiculares publicados en Cuenca en Datos, ubicados en la red
   - qué es una sombra digital y por qué es unidireccional (no actúa sobre los semáforos reales);
   - qué gana la EMOV-EP: evaluar planes en simulación sin tocar la calle, con un informe por intersección.
 - [ ] **El Anexo A impreso**, con una columna en blanco para que anoten qué calle es cada acceso A–G.
-- [x] **El mapa de las intersecciones candidatas** (3-dic): [`sombra digital/Reunion_DGM_EMOV/mapa_intersecciones_candidatas.png`](<../../sombra digital/Reunion_DGM_EMOV/mapa_intersecciones_candidatas.png>) a 300 ppp, con una versión `.pdf` local para imprimir. Lo genera `_scripts/mapa_candidatas.py` y muestra:
+- [x] **El mapa de las intersecciones candidatas** (3-dic): [`sombra digital/Desarrollo y produccion/Reunion_DGM_EMOV/mapa_intersecciones_candidatas.png`](<../../sombra digital/Desarrollo y produccion/Reunion_DGM_EMOV/mapa_intersecciones_candidatas.png>) a 300 ppp, con una versión `.pdf` local para imprimir. Lo genera `_scripts/mapa_candidatas.py` y muestra:
   - los 42 conteos ubicados: el color indica si hay semáforo según OSM, el hueco que la ubicación está por confirmar y el área el volumen;
   - las dos intersecciones del oficio como estrellas;
   - los grupos rotulados, con una ampliación del corredor Miguel Vélez.

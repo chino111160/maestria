@@ -12,10 +12,10 @@ estado: activo
 
 Extracto de OSM de Cuenca, descargado el **3-dic-2026** con la API Overpass. **Ese mismo día se amplió el área** (`osm_base` 2026-12-03T22:37Z) para que entren todos los conteos ([[conteos-movilidad-2023]]). Sirve para la Act 4.1: reconstruir la red con `netconvert --osm-files` ([[sumo-traci]] §3). OSM sustituyó a Google Maps por la licencia, que es ODbL ([[correcciones-protocolo]], obs. 17).
 
-- **Copia local, fuera de git:** `sombra digital/Datos/osm/cuenca_urbana_vias.osm` (37,8 MB). El extracto inicial (22,7 MB) se conserva como `cuenca_urbana_vias_area_inicial.osm`.
-- **Consulta versionada:** `sombra digital/Datos/_scripts/consulta_overpass.txt`. `descargar_osm.sh` reintenta si Overpass responde 502; el 3-dic hicieron falta 4 intentos.
+- **Copia local, fuera de git:** `sombra digital/Desarrollo y produccion/Datos/osm/cuenca_urbana_vias.osm` (37,8 MB). El extracto inicial (22,7 MB) se conserva como `cuenca_urbana_vias_area_inicial.osm`.
+- **Consulta versionada:** `sombra digital/Desarrollo y produccion/Datos/_scripts/consulta_overpass.txt`. `descargar_osm.sh` reintenta si Overpass responde 502; el 3-dic hicieron falta 4 intentos.
 - **Área actual:** latitud −2,960 a −2,800 y longitud −79,080 a −78,890. Añade Challuabamba, Ricaurte y la vía a El Guabo. El área inicial era −2,945 a −2,855 de latitud y −79,065 a −78,940 de longitud. Trae todas las vías `highway`, sus nodos y las relaciones de restricción de giro.
-- **Red SUMO de prueba** (no versionada): `sombra digital/Datos/osm/cuenca_urbana.net.xml`, generada con `red_osm_a_sumo.sh` y SUMO 1.28.0.
+- **Red SUMO de prueba** (no versionada): `sombra digital/Desarrollo y produccion/Datos/osm/cuenca_urbana.net.xml`, generada con `red_osm_a_sumo.sh` y SUMO 1.28.0.
 
 ## Qué trae OSM
 
