@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M5]
 tags: [teoria-de-grafos, redes-complejas, deteccion-de-anomalias, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-22
+fecha_actualizacion: 2026-12-03
 fuentes: 9
 estado: completo
 ---
@@ -20,12 +20,12 @@ Curso del **Dr. Fabián Astudillo-Salinas**. Teoría de grafos aplicada mediante
 - [x] `ProyectoFinal/` (+ `baseProyectoFinal/`) — capstone individual: robustez de la red de datos de la Universidad de Cuenca (177 nodos/209 aristas), 11 problemas en 5 fases → [[../entidades/proyecto-red-ucuenca]]
 - [x] `IEEE 24-bus/` — planeamiento de expansión de transmisión eléctrica + análisis de red compleja (BFS, centralidad de Brandes) → [[../entidades/proyecto-ieee-24-bus]]
 - [x] `julia/Proyecto_Unidad2/` (11 scripts) + `julia/ejemplos_1/informe_red_social.md` — detección de anomalías/botnets y análisis del grafo social Facebook (SNAP) → [[../entidades/proyecto-julia-deteccion-anomalias-redes]]
+- [x] `proyecto-Unidad1.pdf` (enunciado de la práctica de la Unidad 1; copia idéntica en `Deteccion de Anomalias/documentos/`) y `Detecccion de botnets.pdf` (informe con IoT-23, Mirai, 1 M de flujos) (2026-12-03) — PDF escaneados, leídos como imágenes; el enunciado se verificó con NetworkX y tiene dos errores en sus salidas esperadas → [[../entidades/practica-deteccion-anomalias-botnets-m5]]
 - [x] `Djikstra sombras digitales/`, `Floyd Warshall sombra digital/`, `Ford-Fulkerson vs. Edmonds-Karp/`, `K means sombra digital/`, `louvain sombras digitales/`, `louvain sombra digital/`, `teoria de la percolacion/` — los 6 informes SynchroCity → [[../entidades/synchrocity-algoritmos-m5]]
 
 ## Fuentes de referencia (no ingeridas en detalle)
 
 - `Deteccion de Anomalias/` — **repositorio git propio vendorizado, evitado deliberadamente** por instrucción de CLAUDE.md (no recursar/globbear). Tema similar ya cubierto de forma autocontenida por [[../entidades/proyecto-julia-deteccion-anomalias-redes]].
-- `Detecccion de botnets.pdf`, `proyecto-Unidad1.pdf` — lecturas de referencia del profesor, no examinadas en detalle.
 - `iot_23_datasets_small/` — dataset de tráfico malicioso IoT (subconjunto), catalogado pero no procesado (probablemente insumo para `Deteccion de Anomalias/`).
 - `julia/ComplexNetworks/` — clon del repositorio del profesor (`github.com/fabianastudillo/ComplexNetworks`), material fuente del curso, no recorrido en detalle (ya cubierto por las páginas de teoría).
 - `video/Presentacion.mp4` — grabación de la exposición oral del proyecto final (ver [[../entidades/proyecto-red-ucuenca]]).

@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M5]
 tags: [julia, deteccion-de-anomalias, botnets, sir, centralidad, louvain, trabajo-entregado]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -25,6 +25,10 @@ Serie progresiva de 11 scripts Julia (`julia/Proyecto_Unidad2/proyecto_redes5.jl
 9. **Sistema de alertas** para detección de botnets, integrando las señales anteriores.
 
 Si no encuentra un dataset real en la ruta configurada (`m5rc/Deteccion de Anomalias/dataset`), genera automáticamente un grafo de ejemplo de una red corporativa (firewall/routers/servidores/hosts/IoT) para que el pipeline sea siempre ejecutable — deliberadamente resiliente a la ausencia de datos.
+
+## Enunciado
+
+Estos scripts resuelven la práctica de `proyecto-Unidad1.pdf` (mismas partes, red de 20 nodos y preguntas P1–P15). El enunciado, su verificación y el informe que la aplica a tráfico real de IoT-23 están en [[practica-deteccion-anomalias-botnets-m5]].
 
 ## Complementa
 
