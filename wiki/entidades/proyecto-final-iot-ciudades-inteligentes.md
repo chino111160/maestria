@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M1]
 tags: [proyecto, iot, smart-cities, revision-sistematica, cuenca]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -69,4 +69,4 @@ Este trabajo es, en la práctica, un **estudio de estado del arte ya hecho** par
 
 ## Ver también
 
-[[revision-sistematica-prisma]], [[santiago-gonzalez]]
+[[revision-sistematica-prisma]], [[santiago-gonzalez]], [[zanella-2014-iot-smart-cities]] (antecedente fundacional de 2014, fuera del rango del TF)

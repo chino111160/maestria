@@ -2,7 +2,7 @@
 tipo: modulo
 tags: [indice]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-12-03
 estado: activo
 ---
 
@@ -159,6 +159,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Programa PLC y SCADA: Siemens & Rockwell (GEM EDUCA)](entidades/programa-plc-scada-siemens-rockwell.md) — curso externo (inicio 7-dic): 6 documentos por módulo con teoría, ejemplos Python ejecutados (`plc.py`: PID, Ladder emulado, alarmas ISA-18.2, Modbus TCP real) y 13 sesiones con proyecto integrador (M7, M8, 2026-12-03)
 - [Prácticas de TIA Portal y WinCC sobre S7-1200 (TP1, TP3, TP6; 2025)](entidades/practicas-tia-portal-wincc-s7-1200.md) — TP3: 1214C + TP900 + WinCC RT Advanced, marcha/paro de un motor; observaciones (paro solo en el HMI, NC, ISA-101). TP6: 10 alarmas de bit, estados E/ES/acuse, bits big-endian, SR de Siemens. TP1: el proyecto TIA de base, con recetas `DB_Drinks` y usuarios. Unidad VIII (material del curso, probablemente eLearning Total): VBScript en WinCC y SQL Server por ODBC. Son entregas de Minchala como alumno (M8, 2026-12-03)
 - [Mano robótica de 5 dedos (kit 5DOF)](entidades/mano-robotica-5dof.md) — kit de metal con un micro servo de 9 g por dedo y tendón de brida; manual solo de montaje; ideas: control con ESP32 e imitación de gestos con visión (M6, M7, 2026-12-03)
+- [Zanella et al. (2014): Internet of Things for Smart Cities](entidades/zanella-2014-iot-smart-cities.md) — *survey* fundacional del IoT urbano: 9 servicios con red, tráfico y retardo tolerable (tráfico: 5 min, el más difícil), arquitectura EXI/CoAP/6LoWPAN con proxy HTTP–CoAP, piloto Padova Smart City y congestión inferida por fusión de sensores (M1, M8, tesis, 2026-12-03)
 - [Plan del Máster Universitario en Ciberseguridad](entidades/programa-master-ciberseguridad.md) — máster español (universidad no indicada), 6 bloques: auditoría, gobierno y riesgo, SCADA/IoT/Smart Cities, criptografía y RGPD; conexión con seguridad OT de M8 y con la tesis (M4, M5, M8, 2026-12-03)
 
 ## Síntesis

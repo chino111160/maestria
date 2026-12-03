@@ -3,7 +3,7 @@ tipo: concepto
 modulo: [M8]
 tags: [redes-industriales, mqtt, iiot, protocolos, node-red]
 fecha_creacion: 2026-10-01
-fecha_actualizacion: 2026-10-02
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -56,4 +56,4 @@ El patrón pub/sub es el que usa cualquier arquitectura IIoT real de borde (edge
 
 ## Ver también
 
-[[protocolos-modbus-opcua-practica]], [[../entidades/taller-5-practicas-guiadas-otlab]], [[../entidades/banco-de-control-ot-lab]], [[redes-industriales-fundamentos]]
+[[protocolos-modbus-opcua-practica]], [[../entidades/taller-5-practicas-guiadas-otlab]], [[../entidades/banco-de-control-ot-lab]], [[redes-industriales-fundamentos]], [[../entidades/zanella-2014-iot-smart-cities]] (el mismo dilema consultar/suscribirse en IoT urbano: *observe* de CoAP)

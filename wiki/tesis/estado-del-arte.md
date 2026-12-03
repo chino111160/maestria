@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, estado-del-arte, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-18
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -84,6 +84,7 @@ Trabajos relevantes que las cadenas del OE1 no recuperaron; no se cuentan entre 
 - **Homografía 2D con CCTV** (arXiv 2024): referencia para el error de homografía (OE2).
 - **Estimación del estado del tráfico con fusión**: red bayesiana V2X y Bluetooth (2019), Kalman con vehículos flotantes (2019) y dos revisiones (2021 y 2022); apoyo para el OE3.
 - **Conteo con redes vehiculares** (Contreras y Gamess, Venezuela, 2020): contexto regional.
+- **Zanella et al. (2014)**, *Internet of Things for Smart Cities* (IEEE IoT Journal): antecedente fundacional del IoT urbano. Fija en 5 min el retardo tolerable para monitorear el tráfico y lo califica como el servicio más difícil; en el piloto de Padova infiere una congestión cruzando sensores indirectos (benceno, luz, humedad). Sirve para motivar la fusión de datos (OE3) y la exigencia de latencia del control adaptativo. Ver [[../entidades/zanella-2014-iot-smart-cities]].
 
 ## Conexión con módulos
 
