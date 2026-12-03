@@ -3,14 +3,20 @@ tipo: entidad
 modulo: [M8]
 tags: [opc-ua, prosys, uaexpert, multitanque, suscripcion, practica]
 fecha_creacion: 2026-10-29
-fecha_actualizacion: 2026-10-29
-fuentes: 1
+fecha_actualizacion: 2026-12-03
+fuentes: 2
 estado: activo
 ---
 
 # Prácticas OPC UA con Prosys y UaExpert (manual de prácticas, parte I)
 
 Fuente: `M8_Informatica Industrial/OPC UA/guia.pdf` («Manual de prácticas · Informática Industrial», 26 págs., PDF de imágenes sin texto; tiene tres prácticas: 1 *Entry Level*, 2 *Scripting con Python* y 3 *Control de un sistema multitanque con Python*). Es distinto de los talleres del `ot-lab` ([[taller-3-opcua-ot-lab]]): aquí el servidor es **Prosys OPC UA Simulation Server** (Windows, puerto 53530) y el cliente **UaExpert**, sin Docker. Conecta con [[taller-3-opcua-ot-lab]] (mismos conceptos: nodos, NodeId, suscripción, atributos) y con [[../conceptos/protocolos-modbus-opcua-practica]].
+
+**Copia con texto (ingerida 2026-12-03):** `Automatizacion/laboratorio/OPC UA/Practicas OPC UA.pdf` es el mismo manual, pero compilado desde LaTeX, así que tiene texto y se puede buscar. Su portada da lo que la copia impresa no mostraba:
+- autor: **Ing. Galo Guzmán-Guillén, Mgs.** ([[galo-guzman]]);
+- origen: manual de la materia **Informática Industrial (INGE-00107) de la carrera de Telecomunicaciones** de la U. de Cuenca, nivel 7, 96 h, período marzo–agosto 2026, reutilizado en M8.
+
+Contenido técnico, código y tablas iguales a la copia anterior. Al citarlo, ojo con dos descuidos del manual: el objetivo OE3 de la práctica 1 está incompleto («OE3. 3.») y la figura 3.2 conserva el rótulo de plantilla «Enter Caption». Los cuatro scripts de `Automatizacion/laboratorio/OPC UA/ejercicios/` son idénticos a los de `practica3/ejercicios/` (ver la práctica 3 más abajo: no funcionaban tal cual).
 
 ## Práctica 1 — montar un servidor y navegar variables (hecha 28/29-oct-2026)
 

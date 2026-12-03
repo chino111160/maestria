@@ -137,6 +137,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 - [Guía «Lab LoRaWAN ChirpStack» (cap. 11)](entidades/guia-lab-lorawan-chirpstack.md) — ChirpStack v4 propio en 5 contenedores con pasarela HT-M7603 por grupo, sub-banda 1 (`us915_0`); Parte II desplegada en el PC el 25-nov, falta pasarela y nodos (M8, 2026-11-25)
 - [Laboratorio L10 — LoRa / LoRaWAN](entidades/laboratorio-l10-lora.md) — práctica de las págs. 46–47 (site survey P2P y LoRaWAN de punta a punta), nodos ESP32-S3 del usuario con firmware LoRaWAN y copia de seguridad de su flash; banco virtual del docente con ChirpStack, Partes I, III y V resueltas (7/7, datos simulados) (M8, 2026-11-11)
 - [Luis Ismael Minchala Ávila](entidades/luis-ismael-minchala.md) — profesor M7, control y energías renovables
+- [Galo F. Guzmán Guillén](entidades/galo-guzman.md) — autor del manual de prácticas OPC UA (Informática Industrial, Telecomunicaciones) y coautor de `ITS_v1.pdf` del grupo DEET (M8, tesis, 2026-12-03)
 - [Proyecto: identificación de válvula de control](entidades/proyecto-identificacion-valvula-control.md) — ejercicio FOPDT resuelto en MATLAB y Julia, con sintonía PID (M7)
 - [Práctica choi2 (DSP de 02_LTI)](entidades/practica-choi2-lti-dsp.md) — convolución, media móvil, periodograma, audio (M7)
 - [Práctica RLC — del circuito al control por realimentación de estados](entidades/practica-rlc-espacio-de-estados.md) — 7 lecciones: modelo de estado, `e^(At)`, discretización, Laplace, falla ΔR con residuo, control `u` y llegar a (8, 0.1) (M7, 2026-10-20)
