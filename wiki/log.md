@@ -2149,3 +2149,18 @@ El usuario decidió integrar todas las intersecciones que tengan datos útiles, 
 Se actualizaron la bitácora y los puntos para la reunión (pedir los datos continuos de la EMOV-EP). Pendiente: cambiar «grafo híbrido de 5 nodos» en el protocolo, previa conversación con el director.
 
 Se confirmó además que el extracto de OSM es del mismo día: `osm_base` 2026-12-03T22:01:05Z, descargado a las 17:02 hora de Ecuador.
+
+## [2026-12-03] ingest | Ubicación manual de los conteos de 2023 que no salían por nombre
+De los 12 conteos sin ubicar, se ubicaron 10 usando el extracto de OSM, consultas pequeñas a Overpass (que tuvo un 502 por saturación y se reintentó) y Nominatim:
+- **3 exactas:** 109, 112 y 68. Fallaban por nombre alternativo o grafía distinta («Machucha» y «Ascasubi»).
+- **4 probables:**
+  - 69, Puente Fabián Alarcón: Panamericana Norte y Av. de las Américas, con 51 428 vehículos y 5 138 veh/h en la hora pico, el nudo más cargado;
+  - 74, Redondel del Seguro Social;
+  - 62, redondel de la Vía al Valle;
+  - 77, Vía al Despacho y El Valle–Baguanchi.
+- **3 aproximadas:** 67, 66 y 88; el 88 está en Challuabamba, fuera del área.
+- **Sin ubicar:** el 83 (Los Laderos) y el 105 (Miguel Uzhca), que no están en OSM ni en Nominatim.
+
+Las ubicaciones quedan en `_scripts/ubicacion_manual_conteos.csv` (versionado), y `ubicar_conteos_en_osm.py` ahora las usa y añade lat, lon, método, confianza y distancia. Resultado: 41 conteos en la red, 19 de ellos semaforizados.
+
+Se actualizaron `entidades/conteos-movilidad-2023.md` (tabla de ubicación manual y corrección de la frase sobre el 83, que no estaba ubicado), `tesis/zona-de-estudio.md` (principio de crecimiento incremental de nodos y grupos nuevos), `entidades/red-osm-cuenca.md` (pendiente de ampliar el área) y `tesis/bitacora.md`.

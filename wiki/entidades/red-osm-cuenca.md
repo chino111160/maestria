@@ -44,6 +44,7 @@ Opciones: `--keep-edges.by-vclass passenger --remove-edges.isolated --geometry.r
 - [ ] Decidir si se modela toda el área urbana o solo una subred alrededor de la zona de estudio. El candidato es el corredor Miguel Vélez ([[zona-de-estudio]]).
 - [ ] Definir el semáforo de Américas y Ordóñez Lasso, y revisar en OSM o en campo los 14 cruces con conteo que salen sin semáforo ([[conteos-movilidad-2023]]).
 - [ ] Comparar esta red con la del grupo del director (114 km² y 361 semáforos) cuando se consiga.
+- [ ] **Ampliar el área de descarga** al este (Challuabamba, conteo 88) y al norte (vía a El Guabo, conteo 105 cuando se ubique), para que todos los nodos con conteo entren en la red. Si se modela solo una subred, esto no hace falta.
 - [ ] Añadir la elevación (SRTM o un DEM local) si se quiere que HBEFA4 use la pendiente ([[sumo-traci]] §4).
 
 ## Ver también

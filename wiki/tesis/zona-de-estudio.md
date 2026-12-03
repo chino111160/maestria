@@ -12,6 +12,8 @@ estado: activo
 
 **Decisión del 3-dic-2026:** Américas y Ordóñez Lasso, y Huayna Cápac y Gran Colombia, no son obligatorias. Son el ejemplo del [[protocolo]] y del oficio N.º 2311, que las propone para «definirlas en conjunto» ([[solicitud-datos-alcaldia]]). Las intersecciones de referencia se eligen **donde haya los datos que la tesis necesita**, y pueden ser **más de dos**.
 
+**Principio de trabajo (3-dic-2026):** la tesis **no se ciñe al protocolo** en el número de nodos. **El conjunto de nodos crece de forma incremental**, cada vez que aparezca una intersección con información relevante, sea de datos abiertos, de la EMOV-EP, de cámaras o de campo.
+
 **Decisión del 3-dic-2026, segunda parte:** el grafo de fusión **no se limita a 5 nodos**. Se integran **todas las intersecciones que tengan datos útiles**, porque eso da un mejor resultado (ver «Cuántos nodos»). Hay que cambiar el texto del protocolo, que dice «grafo híbrido de 5 nodos» ([[correcciones-protocolo]], obs. 2 y 14), y acordarlo con el director.
 
 ## Qué necesita cada capa
@@ -35,7 +37,7 @@ El criterio 4 solo se sabrá después de la reunión con la Alcaldía.
 
 ## Candidatas según los datos abiertos (3-dic-2026)
 
-Se cruzaron los conteos de 2023 con la red de OSM. 32 tienen coordenadas en la red, y 18 de ellas están en cruces con semáforo. Las cifras salen de `candidatas_zona_estudio.py` ([[conteos-movilidad-2023]]). Se agruparon por distancia.
+Se cruzaron los conteos de 2023 con la red de OSM. Tras la ubicación manual de 10 conteos más, **41 tienen coordenadas en la red** y **19 de ellos están en cruces con semáforo**. Otro, el 88, está en Challuabamba, fuera del área, y 2 siguen sin ubicar. Las cifras salen de `candidatas_zona_estudio.py` ([[conteos-movilidad-2023]]). Se agruparon por distancia.
 
 ### 1. Corredor Av. Miguel Vélez (Centro Histórico): el núcleo más denso del grafo
 
@@ -66,6 +68,16 @@ Se cruzaron los conteos de 2023 con la red de OSM. 32 tienen coordenadas en la r
 - 70 (España y Chapetones): con semáforo, a 286 m, pero con fecha dudosa.
 - Calle Vieja y Elia Liut (84) está a 611 m, y González Suárez y Guapondelig (098), a 703 m.
 
+### Grupos que aparecieron con la ubicación manual
+
+- **Puente Fabián Alarcón (69):** cruce semaforizado de la Panamericana Norte con la Av. de las Américas. Tiene 7 accesos, **51 428 vehículos y 5 138 veh/h en la hora pico, el nudo más cargado del dataset**. Es un candidato fuerte para la capa (c) y para cámara: si el control adaptativo mejora aquí, se nota.
+- **Paquisha:** el 111 y el 112 están a 60 m.
+- **Cristóbal Colón:** el 109 y el 110 están a 60 m, y la 103 (12 de Octubre y Conquistadores) a 471 m.
+- **Manuela Cañizares:** el 102 y el 68 están a 122 m.
+- **24 de Mayo con el Redondel del Seguro Social:** el 89 y el 74 están a 434 m.
+- **Vía al Valle con la Circunvalación Sur:** el 62 (redondel, 26 581 vehículos) y el 66 están a 518 m, y la 108 (Pasaje del Paraíso y Del Arupo) a 728 m.
+- **El Despacho:** el 67 y el 77 están a 722 m. Es periurbano.
+
 ### Intersecciones aisladas con mucho volumen
 
 - **108 (Pasaje del Paraíso y Del Arupo):** 31 068 vehículos y **2 923 veh/h en la hora pico, la más alta del dataset**. Tiene semáforo; la vecina con conteo más cercana, 27 de Febrero y Francisco Moscoso (096), está a 924 m.
@@ -79,7 +91,7 @@ Sirven como capa (c), como nodos del grafo o para validar. No forman una subred 
 
 ## Cuántos nodos: todos los que se puedan integrar
 
-**Lo que hay hoy en datos abiertos:** 32 intersecciones con conteo ubicadas en la red, 18 de ellas con semáforo, repartidas en 3 grupos densos y varios nodos sueltos. Aparte, 12 conteos aún sin ubicar y 403 cruces semaforizados en la red de OSM. **Lo que puede sumar la reunión:** los aforos y las cámaras de la EMOV-EP.
+**Lo que hay hoy en datos abiertos:** 41 intersecciones con conteo ubicadas en la red, 19 de ellas con semáforo, repartidas en 3 grupos densos, otros 7 pares o grupos pequeños y varios nodos sueltos. Además hay 1 conteo fuera del área (Challuabamba), 2 sin ubicar y 403 cruces semaforizados en la red de OSM. **Lo que puede sumar la reunión:** los aforos y las cámaras de la EMOV-EP.
 
 **Por qué conviene integrar más nodos:**
 - **Más vecinos por nodo.** La fusión estima los nodos sin cámara a partir de los vecinos y de su histórico ([[fusion-bayesiana-de-datos]]), y con más vecinos con dato la estimación mejora y el *leave-one-out* tiene más casos.

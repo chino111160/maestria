@@ -1,0 +1,13 @@
+n_conteo,lat,lon,osm_ref,confianza,criterio
+109,-2.912744,-79.023507,node/10960912264,exacta,"Cruce de Cristóbal Colón con Lope de Vega (en OSM, alt_name de la vía; el nombre principal es Juan Ramón Jiménez)"
+112,-2.880058,-78.959785,node/4083074273,exacta,"Cruce de Paquisha con Coronel Remigio Machuca (el archivo escribe «Machucha»)"
+68,-2.915602,-79.041592,node/1877854897,exacta,"Cruce de Manuela Cañizares con Francisco Ascázubi (OSM lo escribe con z)"
+74,-2.899921,-78.971069,way/1502175066,probable,"«Redondel del Seguro Social» en OSM: Circunvalación Sur y José Carrasco Arteaga, a 200 m del Hospital del IESS"
+62,-2.915101,-78.985007,way/552715042,probable,"Único redondel conectado a la Vía al Valle en el extracto, en su arranque desde la Circunvalación Sur"
+69,-2.882385,-78.973657,node/964818402,probable,"Cruce semaforizado de la Panamericana Norte con la Av. de las Américas, a 23 m de la parada «Puente Fabián Alarcón»; los 7 accesos encajan con este nudo"
+77,-2.936819,-78.959792,node/6859744152,probable,"Cruce de la Vía al Despacho con la Vía El Valle–Baguanchi"
+67,-2.930698,-78.962058,node/3308226217,aproximada,"Bifurcación en Y de la Vía al Despacho con la Vía a Monay, a 1,3 km del caserío Guncay; confirmar con la EMOV-EP"
+66,-2.916514,-78.989440,node/4777664057,aproximada,"Circunvalación Sur (localmente «la Autopista») en el acceso residencial más cercano al caserío Santa María del Vergel; el archivo dice «Santa Marianita»; confirmar"
+88,-2.853982,-78.910179,,aproximada,"Calle Del Bombero con la Vía Cultura Challuabamba, junto al enlace de la Autopista Cuenca–Azogues; fuera del área OSM descargada"
+83,,,,sin ubicar,"«Los Laderos» no existe en OSM ni en Nominatim; la Av. de las Américas es larga: pedir coordenadas a la EMOV-EP"
+105,,,,sin ubicar,"«Miguel Uzhca» no existe en OSM ni en Nominatim; la vía a El Guabo está al norte, fuera del área descargada: pedir coordenadas a la EMOV-EP"

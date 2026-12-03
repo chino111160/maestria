@@ -20,6 +20,8 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 - **Decisión:** las dos intersecciones piloto del oficio dejan de ser fijas. Las de referencia se eligen donde estén los datos, y pueden ser más de dos ([[zona-de-estudio]]).
 - El candidato más fuerte es el corredor de la Av. Miguel Vélez: 5 intersecciones seguidas con conteo, de las cuales 3 se contaron el mismo día. Es el núcleo más denso.
 - **Decisión, segunda parte:** el grafo de fusión no se limita a 5 nodos. Se integran **todas las intersecciones con datos útiles**: hoy son 32 con conteo, 18 de ellas con semáforo, más lo que entregue la EMOV-EP. Con más nodos, STGCN y DCRNN dejan de ser extensión futura. Hay que cambiar en el protocolo el «grafo híbrido de 5 nodos» y acordarlo con el director.
+- **Principio de trabajo:** no ceñirse al protocolo en el número de nodos. El conjunto crece de forma incremental cada vez que aparece una intersección con información relevante.
+- Se ubicaron a mano 10 de los 12 conteos que faltaban; ahora hay 41 en la red, 19 de ellos con semáforo. Apareció el nudo más cargado del dataset, el Puente Fabián Alarcón (Panamericana Norte y Av. de las Américas), con 5 138 veh/h en la hora pico.
 - La elección final depende de dónde haya video y planes semafóricos, que se verá en la reunión con la Alcaldía de la semana del 7-dic.
 
 ## [2026-11-24] SLR del OE1 redactado y enviado al director; demo de Digital_Shadows corriendo en WSL

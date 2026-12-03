@@ -42,9 +42,9 @@ El nombre del aforador aparece en cada hoja; es un dato personal y no se copia a
 
 ## Ubicación en la red de OpenStreetMap
 
-Se cruzaron los dos nombres de calle de cada conteo con la red SUMO generada desde OSM ([[red-osm-cuenca]]). Resultado en `ubicacion_en_osm.csv`:
+Se cruzaron los dos nombres de calle de cada conteo con la red SUMO generada desde OSM ([[red-osm-cuenca]]). Resultado en `ubicacion_en_osm.csv`. **El 3-dic se ubicaron a mano 10 de los 12 que no salían por nombre** (ver abajo); hoy son **42 de 44 ubicados**, 19 de ellos en cruces semaforizados.
 
-- **18 en cruces semaforizados de OSM:**
+- **18 por nombre en cruces semaforizados de OSM:**
   - Presidente Córdova y Tarqui;
   - 1 de Mayo y Gaspar de Carvajal;
   - 27 de Febrero y Francisco Moscoso;
@@ -63,10 +63,31 @@ Se cruzaron los dos nombres de calle de cada conteo con la red SUMO generada des
   - 24 de Mayo y Cuzco.
 
   Son los candidatos naturales para calibrar y validar SUMO (GEH ≤ 5).
-- **14 ubicados, pero sin semáforo en OSM.** Pueden ser cruces sin semáforo o semáforos que faltan en OSM.
-- **12 sin ubicar:** óvalos, nombres distintos en OSM o puntos fuera del área descargada (Challuabamba, El Valle, vía al Guabo, Monay). Necesitan coordenadas manuales.
+- **14 ubicados por nombre, pero sin semáforo en OSM.** Pueden ser cruces sin semáforo o semáforos que faltan en OSM.
+- **12 no salían por nombre** porque eran redondeles, nombres escritos distinto en OSM o puntos fuera del área descargada.
 
-**Ninguna de las dos intersecciones piloto del oficio está en el dataset.** Lo más cercano es el 83 (Av. Américas y Los Laderos, unos 32 000 vehículos en 14 h) y el 78 (Luis Cordero y Gran Colombia, a una cuadra de la línea Huayna Cápac–Gran Colombia). Ver [[solicitud-datos-alcaldia]]. Como los pilotos ya no son fijos, la selección se hace por datos en [[zona-de-estudio]]: el corredor Miguel Vélez tiene 5 intersecciones seguidas con conteo, y la 80, la 81 y la 82 se contaron el mismo día.
+### Ubicación manual (3-dic-2026)
+
+Se usaron el extracto local, Overpass y Nominatim. Las coordenadas, la referencia OSM, la confianza y el criterio de cada una están en `sombra digital/Datos/_scripts/ubicacion_manual_conteos.csv` (versionado). `ubicar_conteos_en_osm.py` las asigna al cruce SUMO más cercano.
+
+| Conteo | Dónde quedó | Confianza | Vehículos en 14 h |
+|---|---|---|---|
+| 109 | Cristóbal Colón y Lope de Vega. En OSM, Lope de Vega es nombre alternativo de Juan Ramón Jiménez | exacta | 877 |
+| 112 | Paquisha y Coronel Remigio **Machuca** (el archivo escribe «Machucha»), a 60 m del 111 | exacta | 1 309 |
+| 68 | Manuela Cañizares y Francisco **Ascázubi** (así en OSM), a 122 m del 102 | exacta | 4 567 |
+| **69** | **Puente Fabián Alarcón:** cruce semaforizado de la Panamericana Norte con la Av. de las Américas, a 23 m de la parada de bus de ese nombre; tiene 7 accesos | probable | **51 428**, con **5 138 veh/h en la hora pico, el nudo más cargado del dataset** |
+| 74 | «Redondel del Seguro Social» de OSM: Circunvalación Sur y José Carrasco Arteaga, a 434 m del 89 | probable | 16 163 |
+| 62 | Redondel de arranque de la Vía al Valle desde la Circunvalación Sur | probable | 26 581 |
+| 77 | Vía al Despacho y Vía El Valle–Baguanchi | probable | 11 622 |
+| 67 | Y de la Vía al Despacho con la Vía a Monay, a 1,3 km del caserío Guncay | aproximada | 5 889 |
+| 66 | Circunvalación Sur, llamada localmente «la Autopista», en el acceso a Santa María del Vergel; el archivo dice «Santa Marianita» | aproximada | 3 170 |
+| 88 | Calle Del Bombero y Vía Cultura Challuabamba, junto al enlace de la Autopista Cuenca–Azogues. **Está fuera del área OSM descargada** | aproximada | 10 521 |
+| 83 | **Sin ubicar.** «Los Laderos» no está en OSM ni en Nominatim | — | 32 086 |
+| 105 | **Sin ubicar.** «Miguel Uzhca» no está en OSM ni en Nominatim; la vía a El Guabo queda al norte, fuera del área | — | 8 390 |
+
+Los conteos con confianza «probable» o «aproximada», el 83 y el 105 se confirman con el croquis de la EMOV-EP ([[solicitud-datos-alcaldia]]).
+
+**Ninguna de las dos intersecciones piloto del oficio está en el dataset.** El 83 (Av. Américas y Los Laderos, unos 32 000 vehículos en 14 h) está sobre la misma avenida que Américas y Ordóñez Lasso, pero no se pudo ubicar. Lo más cercano a Huayna Cápac y Gran Colombia es el 78 (Luis Cordero y Gran Colombia, a una cuadra de la línea Huayna Cápac–Gran Colombia). Ver [[solicitud-datos-alcaldia]]. Como los pilotos ya no son fijos, la selección se hace por datos en [[zona-de-estudio]]: el corredor Miguel Vélez tiene 5 intersecciones seguidas con conteo, y la 80, la 81 y la 82 se contaron el mismo día.
 
 ## Para qué sirve en la tesis
 
@@ -81,7 +102,7 @@ Se cruzaron los dos nombres de calle de cada conteo con la red SUMO generada des
 
 - [ ] Pedir a la EMOV-EP, en la reunión, el **croquis de accesos** (qué calle es A, B, C y D) y confirmar la convención 1 = recto, 2 = izquierda y 3 = derecha.
 - [ ] Confirmar las fechas de los 7 conteos con aviso, sobre todo el 76.
-- [ ] Ubicar a mano los 12 conteos sin ubicar.
+- [x] Ubicar a mano los 12 conteos sin ubicar: 10 ubicados el 3-dic. Faltan el 83 y el 105, que hay que pedir a la EMOV-EP, y confirmar los de confianza «probable» o «aproximada».
 - [ ] Corregir «49 archivos» por 45 (44 vehiculares) en el protocolo.
 
 ## Ver también
