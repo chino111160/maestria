@@ -59,6 +59,7 @@ Está en `Automatizacion/INDUSTRIAL CON PLC Y SCADA/programa/` y sigue el mismo 
 - Cubre casi todo el temario práctico de [[m8-informatica-industrial]]: pirámide, Modbus, OPC UA, MQTT, SCADA. Su proyecto integrador se parece al [[proyecto-final-m8-integrador]] (ver [[guia-pf-m8-del-campo-al-erp]]).
 - La parte de PID e identificación al escalón es la versión de planta de [[m7-modelado-identificacion]].
 - Ejemplo resuelto para la sesión 7 (WinCC sobre S7-1200): el TP3 de [[trabajos-practicos-tia-minchala]], con un PLC 1214C, un panel TP900 y WinCC RT Advanced haciendo marcha/paro de un motor.
+- Ejemplo real para las sesiones 6 y 10: el TP6 de la misma serie (10 alarmas de bit en WinCC). El módulo 4 lo usa para explicar los bits big-endian de una WORD y advierte que las cajas `SR`/`RS` de Siemens tienen la prioridad al revés que las IEC; el módulo 6 lo usa para los estados E, ES y acuse.
 - Para la tesis, el SCADA con historian y calidad del dato es el análogo industrial de la sombra digital (solo lectura física → virtual).
 
 ## Estado

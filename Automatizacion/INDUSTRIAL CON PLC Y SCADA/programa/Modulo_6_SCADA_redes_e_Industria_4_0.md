@@ -137,6 +137,13 @@ Estados de una alarma (ISA-18.2) ante un ciclo completo
 - **Con banda y retardo.** La banda de 1 % baja a 86 activaciones y el retardo de 10 s a 10; combinados, 8. El retardo es lo más eficaz contra el **ruido**; la banda, contra la **oscilación lenta** alrededor del límite.
 - **Estados.** Bajar a 89 °C (dentro de la banda de 2 °C) **no** normaliza la alarma, y si retorna sin acuse queda «RTN_NO_REC» hasta que alguien la reconoce.
 
+**Caso real en WinCC.** En un trabajo práctico de gestión de alarmas (S7-1200 con un panel TP900 Comfort) se ven los mismos estados con los nombres de Siemens:
+1. Diez fallas activas: diez avisos en estado **E** (entrante).
+2. Se pulsa «Restablecer alarmas», que quita la condición en el PLC. Los avisos de la categoría *Warnings* desaparecen; los de *Errors*, que exigen acuse, quedan en estado **ES** (entrante-saliente). Es el «RTN_NO_REC» de la salida anterior.
+3. El operador **acusa** y la lista de activas queda vacía. El histórico conserva toda la secuencia y además los avisos de sistema del panel (conexión con el PLC, cambio a modo online).
+
+La lección: **restablecer** (en el PLC) y **acusar** (en el HMI) son dos acciones distintas, y una alarma importante no debe desaparecer sin que alguien la haya visto. El botón de restablecer usa el evento *ActivarBitMientrasTeclaPulsada*: con *ActivarBit* el reset quedaría enclavado y bloquearía las alarmas nuevas.
+
 ### 1.3 Ejemplo ejecutado: compresión del histórico
 
 <details><summary><b>Código</b> (<code>modulo6/u10b_historico.py</code>)</summary>

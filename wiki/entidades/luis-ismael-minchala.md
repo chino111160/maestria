@@ -15,7 +15,7 @@ Profesor de **[M7 — Modelado e Identificación](../modulos/m7-modelado-identif
 - PhD, postdoc, 2 MSc, +80 publicaciones. En la U. Cuenca desde 2015. ~20 años combinando industria y academia.
 - Área: control engineering & renewable energies.
 - Perfiles: [orgfree.com](http://ismaelminchala.orgfree.com), [ResearchGate](https://www.researchgate.net/profile/Ismael_Minchala).
-- También trabaja con automatización Siemens: sus trabajos prácticos de TIA Portal y WinCC de 2025 (TP3, TP6, TP1) están en el vault. Ver [[trabajos-practicos-tia-minchala]].
+- También trabaja con automatización Siemens: los trabajos prácticos de TIA Portal y WinCC que entregó en 2025 **como alumno** de un curso por unidades (TP3, TP6, TP1) están en el vault. Ver [[trabajos-practicos-tia-minchala]].
 
 ## Publicaciones citadas en clase (usadas como ejemplos aplicados)
 

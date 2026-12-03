@@ -149,6 +149,7 @@ print(f"   resultado en REAL = {tot:,.1f} L (debía ser 100,000.0). Con LREAL el
 - **REAL leído como DINT.** El patrón de bits es el mismo y el valor es basura. Hay que convertir siempre con instrucciones explícitas.
 - **INT desbordado.** Un contador de producción en INT se vuelve negativo a las 32 768 piezas; se usa DINT.
 - **REAL para totalizar.** Sumar 0.1 un millón de veces en REAL (7 cifras) da casi 1 % de error. Los totalizadores se hacen en LREAL o en enteros (litros como DINT).
+- **Caso real: bits de alarma en una WORD.** En un trabajo práctico de gestión de alarmas (S7-1200 con un panel TP900), diez fallas se enclavan en `DBX4.0`…`DBX5.1` y el HMI las lee como una sola WORD (`DBW4`). Como S7 es **big-endian**, el byte de dirección más baja (`DBB4`) es el **byte alto** de la palabra: `DBX4.0`…`DBX4.7` son los bits 8–15 y `DBX5.0`–`DBX5.1` los bits 0–1. Por eso los avisos 1–8 se disparan con los bits 8–15 y los avisos 9–10 con los bits 0–1. Quien numere los bits «en orden» desde el byte 4 conectará mal todas las alarmas.
 
 **Programación Ladder en TIA Portal: equivalencias.**
 
@@ -161,6 +162,8 @@ print(f"   resultado en REAL = {tot:,.1f} L (debía ser 100,000.0). Con LREAL el
 | CTU, CTD, CTUD | cajas IEC con DB de instancia |
 | comparadores | `CMP ==`, `CMP >`, `IN_RANGE`, `OUT_RANGE` |
 | mover y calcular | `MOVE`, `CALCULATE` (fórmula en una caja) |
+
+> **Atención: SR y RS en Siemens van al revés que en IEC.** En TIA Portal la caja **`SR`** (entradas `S` y `R1`) da **prioridad al reset**, y la caja **`RS`** (entradas `R` y `S1`) da **prioridad al set**: domina la entrada marcada con «1». En la norma IEC 61131-3, y en `plc.py`, los nombres son los contrarios: `SR` = prioridad al set y `RS` = prioridad al reset. Antes de copiar un enclavamiento entre plataformas, mire qué entrada lleva el «1». Para enclavar alarmas conviene el `SR` de Siemens: si la falla sigue presente, el reset la borra un ciclo y el `S` la vuelve a enclavar en el siguiente.
 
 **Secuencias.** Con una variable `"Etapa"` (INT) y comparadores, tal como en el módulo 3. En S7-1500 existe además S7-GRAPH (SFC nativo). En la S7-1200 la secuencia se programa en Ladder o en SCL con `CASE`.
 
