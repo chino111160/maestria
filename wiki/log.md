@@ -2208,3 +2208,22 @@ A pedido del usuario se movieron a `sombra digital/Desarrollo y produccion/`, ju
 Se actualizaron las reglas de `.gitignore` (`…/Oficios/`, `…/Datos/*` y la excepción `!…/Datos/_scripts/`), las rutas de `CLAUDE.md`, de `entidades/conteos-movilidad-2023.md`, `entidades/red-osm-cuenca.md`, `tesis/agenda-reunion-dgm-emov.md` y `tesis/solicitud-datos-alcaldia.md`, y las de `LEEME.md` y `mapa_candidatas.py`.
 
 Los scripts usan rutas relativas y se comprobó que corren desde la nueva ubicación. Las entradas anteriores de este log conservan las rutas viejas, porque es append-only.
+
+## [2026-12-03] lint | Depuración de `sombra digital/`: 18 elementos a `reciclaje/`
+Se inventarió `sombra digital/`: 946 archivos, revisados por MD5 dentro de la carpeta y contra el resto del vault para los mayores de 100 KB, y se compararon los zips con sus carpetas. El usuario aprobó los 4 grupos propuestos, y se movieron 18 elementos (28,3 MB) a `reciclaje/` con la misma ruta y su fila en `_manifiesto.tsv`:
+- **Duplicados exactos:**
+  - el respaldo de la guía v3;
+  - `obs-director_v3.zip` y `protocolo_kitchenham.zip`, idénticos a sus carpetas;
+  - `Final/imagenes/` y `Final/datos_personales.tex`;
+  - `correcciones/_duplicados-verificados/`.
+- **Protocolos anteriores en `Final/`:** el original, `obs-director`, `obs-director_v2` y `MCIE_Final_4_corregido.zip` del 19-sep.
+- **Guías de repaso** v1 a v4.
+- **Sueltos:** `Manual de laboratorio SUMO.pdf` vacío, el OSM del área inicial y `correcciones/_obsoletos/`.
+
+`correcciones/_duplicados-verificados/` y `_obsoletos/` ya se habían retirado y restaurado el 19-sep; esta vez el usuario decidió retirarlos.
+
+Se dejaron, a propósito:
+- `Busquedas/`, porque el SLR sigue en revisión y sus subcarpetas `union_con_*` repiten CSV de la raíz, pero como insumos propios;
+- `Referencias_PDF/`: 7 de sus PDF están también en `Gemelo Digital/`, pero es la lista numerada R01–R34.
+
+Se anotaron los cambios en `sombra digital/Final/LEEME.md`, `sombra digital/correcciones/LEEME.md`, `reciclaje/LEEME.md` y `entidades/red-osm-cuenca.md`. El único archivo versionado que salió es `Final/imagenes/logo.png`, idéntico al de `corregido_4_vigente/imagenes/`.

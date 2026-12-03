@@ -1,5 +1,7 @@
 # MCIE (4) con las correcciones de la ronda 2 — guía
 
+> **Nota (2026-12-03):** el entregable vigente, con su `referencias.bib`, `imagenes/` y `datos_personales.tex`, está en **`corregido_4_vigente/`**; las rutas «de esta carpeta» de abajo se refieren a ella. En la depuración de `sombra digital/` se retiraron a `reciclaje/sombra digital/Final/` (con `python reciclaje/restaurar.py "<texto>"` se recuperan) los zips de versiones anteriores (`MCIE___Efrain_Alvarado_Final.zip`, `_obs-director.zip`, `_obs-director_v2.zip`, `MCIE_Final_4_corregido.zip` del 19-sep), los zips idénticos a su carpeta (`_obs-director_v3.zip`, `MCIE_corregido/protocolo_kitchenham.zip`) y las copias sueltas `imagenes/` y `datos_personales.tex` de esta raíz.
+
 > **Nota (2026-10-27):** `protocolo-v4/` (de donde se tomó `cuerpo.tex`) y las versiones anteriores del protocolo ya no están en `tesis/sombra digital/`: se retiraron a `reciclaje/tesis/sombra digital/`. Lo necesario para regenerar este `.tex` está en `_reconstruccion/`.
 
 > **Nota (2026-10-27):** el Anexo 1 se actualizó a mano con los resultados reales de la revisión del OE1: diagrama PRISMA con cifras (Fig. 5), tabla de registros por base (Tabla 5), estado de la ejecución, tabla de los 52 estudios incluidos (Tabla 7, apartado 5) y observaciones; sus 52 entradas están al final de `referencias.bib` (claves `oe1_R<ID>`). El PDF pasó a 42 págs. **No volver a ejecutar `_reconstruccion/aplicar_correcciones.py`**: regenera el `.tex` desde la base y borraría ese anexo. Fuente de los datos: `../Hoja_extraccion_revision_OE1.xlsx`.

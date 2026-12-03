@@ -20,8 +20,8 @@ correcciones/
 │   ├── informe_correcciones.pdf/.tex          revisor Ph.D. Fabián Astudillo-Salinas (18, de fondo)
 │   ├── correcciones_ggg.pdf                   revisor "GGG" (40, sobre todo de forma)
 │   └── logo_ucuenca.pdf                       copia para poder recompilar el .tex
-└── _duplicados-verificados/              ← copias idénticas (MD5) que estaban sueltas en ../ ; puedes borrarlas
-    _obsoletos/                           ← borrador Word del 2026-09-17, reemplazado por el del 2026-09-18 (../)
+└── _duplicados-verificados/              ← copias idénticas (MD5) que estaban sueltas en ../ — **retirada a reciclaje/ el 2026-12-03**
+    _obsoletos/                           ← borrador Word del 2026-09-17, reemplazado por el del 2026-09-18 (../) — **retirada a reciclaje/ el 2026-12-03**
 ```
 
 Lo que **no** se movió, porque es material vivo del protocolo y otros archivos apuntan a él (en `../`): `sombra_digital_corregido.tex/.pdf`, `sombra_digital_corregido_v2.pdf`, `sombra_digital.tex`, `sd_tmp.tex`, `referencias.bib`, `logo_ucuenca.pdf`, `imagenes/`, `MCIE_Efrain_v7_logo/` (+ `.zip`), `actualizado_corregido.pdf`, `actualizado_v2.pdf`, `actualizado_v3.pdf`, `actualizado_v3_mencion-EyC.pdf`.
