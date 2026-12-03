@@ -103,7 +103,8 @@ Prueba: un vehículo por clase de emisión sobre la red de Rusia regenerada, con
   No existen `Euro-0` ni `PreEuro` a secas.
 - **La altitud y el azufre no están en SUMO.** La documentación no los menciona. La corrección por 2 560 m s. n. m. y por 500 ppm de azufre que pide el protocolo hay que hacerla **fuera de SUMO**, como factores aplicados a la salida de emisiones, y justificarla con una referencia.
 - **Las cifras dependen de la versión.** Para el mismo vehículo y la misma clase (`HBEFA3/PC_G_EU4`), el CO₂ es 369 g en 1.12 a 1.26 y **231 g desde la 1.27.0**. El cambio no viene del modelo de emisiones sino de la dinámica: el viaje dura 12 s en lugar de 16 s. Entre 1.17 y 1.18 también cambia (`HBEFA4/PC_petrol_Euro-4`: 339 → 361 g). Las réplicas y la línea base deben correr todas con una sola versión fijada.
-- **Consecuencia:** la versión mínima es la **1.14**, y la recomendable es la **1.23 o posterior** (HBEFA4 por defecto, con pendiente). Falta comprobar que la sombra de visión da los mismos resultados con la red regenerada en la versión elegida.
+- **Consecuencia:** la versión mínima es la **1.14**, y la recomendable es la **1.23 o posterior** (HBEFA4 por defecto, con pendiente).
+- **La sombra de visión con la red regenerada en 1.28.0 corre completa** (probado el 2026-12-03): la sonda pasa con 70 vehículos dibujados y no hay caída. Pero no da los mismos resultados que con 1.12.0: cambia el `exit_frames` de 19 de los 70 vehículos. Casi toda la diferencia viene de la versión; la red regenerada por sí sola cambia solo 5 vehículos ([[digital-shadows-repositorio]]). Para la tesis eso basta, siempre que todo se corra con la misma versión.
 
 ## 5. SUMO en la literatura y en el grupo
 
@@ -140,8 +141,7 @@ Prueba: un vehículo por clase de emisión sobre la red de Rusia regenerada, con
 - [ ] Fijar la versión de SUMO y corregir «1.20» en el protocolo (§4).
 - [ ] Pedir al grupo la red de Cuenca de 114 km² y comprobar que `netconvert -s` la regenera sin avisos.
 - [x] HBEFA 4.2: disponible desde la 1.14; no está en la 1.12.0 de la demo (§4, verificado el 2026-12-03). Pendiente de eso: elegir la referencia para la corrección por altitud y azufre, que SUMO no hace.
-- [ ] Correr la sombra de visión con la red de Rusia regenerada en la versión elegida y compararla con la de 1.12.0.
-- [ ] Decidir entre TraCI (interfaz gráfica, depuración) y LibSUMO (entrenamiento del agente). Lo habitual es usar las dos con el mismo código.
+- [x] Correr la sombra de visión con la red de Rusia regenerada en 1.28.0 y compararla con 1.12.0: corre completa, con diferencias que vienen de la versión ([[digital-shadows-repositorio]], 2026-12-03).- [ ] Decidir entre TraCI (interfaz gráfica, depuración) y LibSUMO (entrenamiento del agente). Lo habitual es usar las dos con el mismo código.
 - [x] Umbral de Webster: el PDF vigente dice **x < 0,85**; la página [[protocolo]] decía x < 1 (resumen de una versión anterior) y ya lleva la nota.
 
 ## Ver también

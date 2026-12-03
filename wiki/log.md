@@ -2076,3 +2076,18 @@ Resultado:
 - El CO₂ de un mismo vehículo cambia entre versiones (1.17 → 1.18 y 1.26 → 1.27) por la dinámica del vehículo, así que todas las réplicas deben correr con una sola versión fijada.
 
 Queda descartado quedarse en la 1.12.0 para la tesis. Detalle en [SUMO y TraCI](conceptos/sumo-traci.md) §4.
+
+## [2026-12-03] query | Sombra de visión con la red regenerada y SUMO 1.28.0
+Se corrió el `readout` de la sombra de visión de Digital_Shadows en tres copias del clon de WSL:
+- A: 1.12.0 con la red original;
+- B: 1.12.0 con la red regenerada con `netconvert -s`;
+- C: 1.28.0 con la red regenerada.
+
+En B y C el `lane_map.yaml` se volvió a derivar con el script del repo; pasan sus 5 controles y el ancla.
+
+Resultados:
+- **C corre completa, sin caída**, y su sonda pasa igual que en A (70 dibujados).
+- Frente a A, B cambia 5 vehículos de la salida este, un efecto local de la red. C cambia 19: las salidas al sur tienen unos 140 fotogramas menos, igual que con 1.17, y las salidas al oeste entre 150 y 170 más. Ese es el efecto de la versión.
+- Conclusión: con la red regenerada la 1.28 es utilizable, pero no reproduce las cifras del artículo, que dependen de 1.12.0 y la red original.
+
+Detalle en [Digital_Shadows](entidades/digital-shadows-repositorio.md) y en [SUMO y TraCI](conceptos/sumo-traci.md).

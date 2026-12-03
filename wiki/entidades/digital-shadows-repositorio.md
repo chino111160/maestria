@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [tesis, synchrocity, sombra-digital, sumo, traci, wsl, validacion, grupo-de-investigacion]
 fecha_creacion: 2026-11-24
-fecha_actualizacion: 2026-11-26
+fecha_actualizacion: 2026-12-03
 fuentes: 2
 estado: activo
 ---
@@ -86,7 +86,22 @@ El 2026-11-24 se intentó pasar a la última versión (PyPI `eclipse-sumo` 1.28.
   - En la red original, la conexión `E1_1 → -E3_1` (por `:J5_20_0`) está al final de la lista y fuera de secuencia, lo que indica que se añadió a mano o por script después de guardar con netedit. El giro a la izquierda `E1_2 → -E6` va por `:J5_11_0` → `:J5_17_0`.
   - Al volver a guardar, se mantienen las mismas 5 conexiones desde `E1`, pero se renumeran los carriles internos (p. ej., `:J5_9_2`, `:J5_12_0`) y cambian algunas formas (`shape`).
   - netconvert 1.12.0 avisa de conexiones múltiples hacia `-E3_1`, `-E5_0` y `-E3_0`.
-  - **No probado:** si la sombra de visión da los mismos resultados con la red regenerada; si da los mismos, esa sería la vía para dejar 1.12.0. Cambiar la red publicada del repo del director requiere su visto bueno.
+  - **Sombra de visión con la red regenerada (probado el 2026-12-03).** Se corrió el `readout` en tres copias del clon. En las copias con la red regenerada, el `lane_map.yaml` se volvió a derivar con `scripts/derive_sumo_lane_map.py --write`: pasan los 5 controles y el ancla, y solo cambian los IDs de los carriles internos. El propio `lane_map.yaml` original anota la conexión añadida: «additive net-edit :J5_20 (oeste-c2→este-c2, v117)».
+
+    | Corrida | Termina | Sonda | Vehículos iguales a A (6 columnas) | Lecturas | Lecturas a más de 0,5 m de A |
+    |---|---|---|---|---|---|
+    | A: 1.12.0, red original (base) | sí, 39 s | PASS, 70 dibujados, 3 remove+add / 63 changeTarget | — | 31 440 | — |
+    | B: 1.12.0, red regenerada | sí, 40 s | igual que A | 65/70 | 31 440 | 1 003 (3,2 %) |
+    | C: 1.28.0, red regenerada | **sí, 43 s (antes caía)** | igual que A | 50/70 | 30 121 | 1 630 |
+
+    - **Efecto de la red (A frente a B), pequeño y localizado.** Afecta a 5 vehículos que salen al este (`v1`, `v31`, `v34`, `v65`, `v87`): `exit_frames` baja entre 0 y 7 fotogramas, `entry_frames` cambia en 3 y algunos tramos caen en otro carril interno. Es la zona de la conexión añadida y de los avisos de netconvert sobre `-E3`.
+    - **Efecto de la versión (B frente a C), grande.** Cambia `exit_frames` en 19 vehículos:
+      - las 8 salidas al sur tienen unos 140 fotogramas menos, lo mismo que ya daba 1.17.0;
+      - las salidas al oeste tienen entre 150 y 170 más.
+
+      Además hay 1 319 lecturas menos y 10 vehículos con avisos `Vehicle '…' is not known` (2 en la base). No se investigó la causa; es coherente con el cambio de dinámica entre versiones de [[sumo-traci]] §4.
+    - **Conclusión:** regenerar la red resuelve la caída, y la 1.28 es utilizable. Pero las cifras del artículo del grupo solo se reproducen con 1.12.0 y la red original. Para la tesis lo que importa es fijar una versión y no mezclarlas. Cambiar la red publicada del repo del director requiere su visto bueno.
+    - Copias de la prueba en WSL: `~/ds/vt_A`, `vt_B` y `vt_C`, con logs en `~/ds/vt_*.log`.
 
 ## Límites verificados
 
