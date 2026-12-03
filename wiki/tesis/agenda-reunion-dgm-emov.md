@@ -12,6 +12,8 @@ estado: activo
 
 Reunión pedida en el oficio N.º 2311 ([[solicitud-datos-alcaldia]]) y prevista para la **semana del 7 al 11 de diciembre de 2026**; falta confirmar el día y la hora. La **parte A** se comparte con la DGM y la EMOV-EP; la **parte B** es la guía interna, para no olvidar nada.
 
+**Estado (3-dic-2026): borrador, sin enviar.** El usuario y el director irán juntos a la reunión con los funcionarios del municipio. No se envía ni se convierte a Word o PDF por ahora; se revisa entre los dos antes de la reunión.
+
 ---
 
 ## Parte A: agenda para compartir
