@@ -61,7 +61,7 @@ Hay que respetarlos al diseñar el OE2:
 ## Estado y seguimiento
 
 - **2026-11-23:** oficio entregado en la Alcaldía.
-- **2026-12-03:** no hay respuesta registrada en el wiki.
+- **2026-12-03:** el usuario informa que la **reunión técnica está prevista para la semana siguiente**, del 7 al 11 de diciembre; falta confirmar el día y la hora.
 
 Siguientes pasos:
 - Preguntar en la Alcaldía por el número de trámite, o pedirle al director que dé seguimiento por la vía institucional.
