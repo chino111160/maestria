@@ -1,16 +1,16 @@
 ---
 tipo: entidad
 modulo: [M8]
-tags: [tia-portal, wincc, hmi, scada, s7-1200, siemens, alarmas, isa-18-2, recetas, usuarios, trabajo-practico]
+tags: [tia-portal, wincc, hmi, scada, s7-1200, siemens, alarmas, isa-18-2, recetas, usuarios, vbscript, sql-server, odbc, trabajo-practico]
 fecha_creacion: 2026-12-03
 fecha_actualizacion: 2026-12-03
-fuentes: 3
+fuentes: 5
 estado: activo
 ---
 
 # Prácticas de TIA Portal y WinCC sobre S7-1200 (TP1, TP3, TP6; 2025)
 
-Es una serie de trabajos prácticos («TP») sobre automatización Siemens que [[luis-ismael-minchala]], el profesor de M7, entregó **como alumno** de un curso de TIA Portal y WinCC organizado por unidades: el TP6 dice «Trabajo práctico de la Unidad 6 · Alumno: Luis Ismael Minchala Avila». No consta qué curso es. **No son trabajos del usuario ni de la maestría**, y no consta cómo llegaron al vault.
+Es una serie de trabajos prácticos («TP») sobre automatización Siemens que [[luis-ismael-minchala]], el profesor de M7, entregó **como alumno** de un curso de TIA Portal y WinCC organizado por unidades: el TP6 dice «Trabajo práctico de la Unidad 6 · Alumno: Luis Ismael Minchala Avila». Lo más probable es que el curso sea el de **eLearning Total** (en línea, por unidades). Es una inferencia: su material de la Unidad VIII está en la misma carpeta y se guardó el 17-ago-2025, el mismo día que el TP6 y la última edición del TP1 (ver abajo). **No son trabajos del usuario ni de la maestría**, y no consta cómo llegaron al vault.
 
 Están en `Automatizacion/laboratorio/Projects/`:
 
@@ -19,6 +19,7 @@ Están en `Automatizacion/laboratorio/Projects/`:
 | `TP3.docx` | 16-jul-2025 | ingerido (abajo) |
 | `TP6.docx` / `TP6.pdf` | 17-ago-2025 | ingerido (abajo) |
 | `TP1/` (proyecto TIA Portal V15.1, `TP1.ap15_1`) | 16-jul a 17-ago-2025 | ingerido (abajo), sin abrir en TIA |
+| `lecs/VIII/` (2 PDF, material del curso, no una entrega) | 17-ago-2025 (creados en may/jun-2024) | ingerido (abajo) |
 
 ## TP3: Sistemas HMI/SCADA con WinCC y TIA Portal
 Es un informe corto: un resumen, 5 capturas y una conclusión de un párrafo. El proceso emulado es la **marcha y el paro de un motor**.
@@ -77,6 +78,30 @@ No es un informe: es la **carpeta del proyecto de TIA Portal V15.1** (`TP1.ap15_
 1. **Una receta es un DB con una estructura fija.** Cada registro es un juego de valores para esos campos. Si se agrega un campo, como pasó aquí, cambian el DB y la receta del HMI, y hay que recompilar y descargar los dos. Los registros guardados con la estructura vieja quedan desalineados: eso es lo que resuelven la exportación y la importación.
 2. **Las recetas son producción por lotes** (ISA-88 en pequeño): la misma línea hace «Apple juice» u otro producto cambiando solo los parámetros. Va con las sesiones 10 y 11 del programa de PLC y SCADA.
 3. **Usuarios y autorizaciones** en el SCADA: quién puede cambiar una receta o mandar el motor en manual. Es la parte operativa de la seguridad (ver [[seguridad-en-redes-ot]]).
+
+## Unidad VIII: scripting y bases de datos (material del curso)
+Son dos PDF con la marca «ELEARNING TOTAL», «Unidad VIII · Scripting y BBDD». Según los metadatos los hizo Julieta Ona, en mayo y junio de 2024. No son entregas de Minchala, sino el material que recibió.
+
+**1. «Introducción y uso de scripts para controlar y modificar animaciones y gráficos»** (13 diapositivas):
+- **Qué es el *runtime scripting*** en WinCC: automatizar tareas, responder a eventos, transformar datos, cambiar la interfaz y comunicarse con bases de datos o ERP.
+- **Vocabulario de Siemens:** las *funciones de sistema* vienen con WinCC; las *funciones definidas por el usuario* son los VBScript del editor «Scripts».
+- **Dos ejemplos en VBScript**, disparados por el evento «Hacer clic» de un botón en una pantalla de la PC station (WinCC RT Advanced):
+  - `HmiRuntime.Screens("Prueba_script").BackColor = vbYellow` cambia el fondo de la pantalla;
+  - `Set objCircle = HmiRuntime.Screens("Prueba_script").ScreenItems("Círculo_1")` y luego `objCircle.Width = 88` agrandan un círculo.
+- **Lista de scripts del proyecto de la unidad**, visible en una captura: `buscar_motor`, `conectar_bd`, `insertar_motor`, `modificar_motor`, `guardar_excel` y `color_circulo`. Delata el ejercicio: un **CRUD de motores contra una base de datos** y una exportación a Excel. Ese código no aparece en los PDF.
+- Errata: la diapositiva 2 dice «Unidad VII».
+
+**2. «Uso de scripts para interactuar con una base de datos externa»** (8 págs.):
+- Teoría general de bases de datos y SQL, con SQL Server como ejemplo.
+- La integración con WinCC en cuatro pasos: conexión, variables, almacenamiento y tareas de registro con frecuencia o condición.
+- Una **fuente de datos ODBC** (`Database_1`) creada en el panel de control de Windows.
+- **Está incompleto:** el índice promete la configuración en WinCC Advanced y la lectura y escritura desde la aplicación, pero el PDF termina en la lista de operaciones SQL.
+- **Ojo:** el ejemplo apunta a la instancia `\WINCCPLUS`, que es la de **WinCC Professional**. WinCC Advanced no tiene un archivador SQL nativo: se escribe por ODBC/ADO desde VBScript. El texto mezcla las dos versiones, como la documentación de Siemens de la que parece salir.
+
+**Lo que enseña:**
+1. **Del SCADA a la base de datos** es el escalón SCADA → MES/ERP de la [[piramide-cim-y-modelo-purdue]]. Es lo que el proyecto final de M8 hace con OPC UA y API ([[proyecto-final-m8-integrador]]).
+2. Un histórico de proceso en SQL es **la materia prima para la IA** (M4): por esa puerta los datos del PLC llegan a un análisis o a un modelo.
+3. **Riesgo:** las credenciales de la base de datos dentro de un VBScript del HMI, y un HMI que escribe directo en la base, son un problema clásico de seguridad OT ([[seguridad-en-redes-ot]]).
 
 ## Uso en el vault
 El TP3 es un **ejemplo resuelto de la sesión 7** del [[programa-plc-scada-siemens-rockwell]] (módulo 4: PID_Compact y WinCC sobre S7-1200), el TP6 lo es de la **sesión 10** (alarmas, módulo 6) y el TP1 aporta las recetas y los usuarios de las sesiones 10 y 11. Para reproducir el TP3:
