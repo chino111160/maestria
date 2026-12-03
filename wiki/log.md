@@ -2188,3 +2188,13 @@ Se enlazó desde `solicitud-datos-alcaldia.md`, `estudio/pendientes.md` y el ín
 
 ## [2026-12-03] sintesis | Selección de nodos aplazada hasta tener los datos de la DGM y la EMOV-EP
 El usuario decidió no elegir los nodos del análisis hasta recibir los datos históricos y los videos de la DGM y la EMOV-EP. Con eso estará el cuadro completo. Las candidatas de `tesis/zona-de-estudio.md` quedan como propuesta de partida para la reunión. Se anotó en `zona-de-estudio.md` y `bitacora.md`.
+
+## [2026-12-03] sintesis | Mapa de las intersecciones candidatas para la reunión
+Se creó `_scripts/mapa_candidatas.py` (matplotlib). El mapa sale en `sombra digital/Reunion_DGM_EMOV/mapa_intersecciones_candidatas.png`, a 300 ppp y versionado; también hay un `.pdf` local para imprimir, fuera de git por la regla `*.pdf`.
+
+Encima de la red vial de OSM muestra:
+- los 42 conteos ubicados: azul si tienen semáforo según OSM y naranja si no (paleta validada con `validate_palette.js`); hueco si la ubicación está por confirmar; el área es proporcional al volumen;
+- las dos intersecciones del oficio, como estrellas;
+- los rótulos de los grupos y una ampliación del corredor Miguel Vélez.
+
+Se revisó la imagen y se corrigieron los choques de etiquetas. Queda marcado en la guía interna de `tesis/agenda-reunion-dgm-emov.md`.

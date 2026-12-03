@@ -10,5 +10,6 @@ Orden:
 4. `bash red_osm_a_sumo.sh [netconvert]`: crea la red SUMO de prueba. Por defecto usa SUMO 1.28.0 en WSL.
 5. `python ubicar_conteos_en_osm.py`: ubica cada conteo en la red, primero por los nombres de calle y luego con `ubicacion_manual_conteos.csv`. Ese archivo es versionado y guarda las ubicaciones hechas a mano, con su referencia OSM, la confianza y el criterio. **Para sumar un nodo nuevo, añadir aquí su fila.**
 6. `python candidatas_zona_estudio.py`: lista cada conteo con sus vecinas más cercanas. Necesita `sumolib`.
+7. `python mapa_candidatas.py`: genera el mapa de las intersecciones candidatas, en PNG y PDF, en `sombra digital/Reunion_DGM_EMOV/`. Necesita `matplotlib`.
 
 Los pasos 1, 2 y 5 solo usan la biblioteca estándar de Python.
