@@ -10,6 +10,8 @@ estado: activo
 
 # Proyecto final M8: producto académico integrador sobre el banco de control
 
+> **Actualización 2026-12-02:** este enunciado (Sesión 16) quedó superado por la guía oficial del proyecto en el sitio del curso, ingerida en [[guia-pf-m8-del-campo-al-erp]] (Modbus TCP, OPC UA, LoRaWAN en sub-banda 2 con ChirpStack, Node-RED y Odoo; sin HMI ni RS-485). Lo de esta página se conserva como contexto: la rúbrica de 30 %, la defensa y la prueba U5–U7 siguen siendo de la sesión; la «Propuesta de arquitectura» de abajo **ya no corresponde** a lo que pide la guía.
+
 Fuente: [`Clase12_Cierre_Proyecto_INI.pdf`](<../../M8_Informatica Industrial/Clase12_Cierre_Proyecto_INI.pdf>). Es la **sesión 16 de 16** (cierre del curso, 59 láminas) de [[pablo-barbecho]]. El nombre del archivo dice «Clase12», pero el título interno es «Sesión 16», el mismo desfase que en otros PDF del curso. La sesión tiene tres bloques: repaso del curso (RA1–RA4), la **prueba escrita U5–U7** y el **enunciado del proyecto final**, que vale **30 % de la nota** del módulo.
 
 ## El encargo

@@ -1981,3 +1981,6 @@ El usuario aportó la foto del banco 3 (WhatsApp 18.52.12). Se incluyó como Fig
 
 ## [2026-12-02] sintesis | L10: trabajo individual
 El usuario confirmó que hizo el L10 solo, sin segundo integrante. Se quitó el «por definir» del README del repositorio y se anotó en `guia-l10-lorawan-oficial.md`.
+
+## [2026-12-02] ingest | Guía oficial del proyecto final de M8 («Del campo al ERP») y comparación con la propuesta
+Se leyó completa `ii-pf-presencial-v1.pdf` (24 págs.; texto extraído del original de Descargas, porque la copia de `Proyecto_Final_M8/` es una impresión a PDF solo-imagen). La guía pide Modbus TCP en el Controllino con protección local, pasarela OPC UA validada con UaExpert, nodo LoRaWAN (sub-banda 2, ChirpStack), tablero único en Node-RED y solicitudes de mantenimiento en Odoo sin duplicados, más pirámide CIM; 7 fases (27 h), 3 hitos y rúbrica de 100. Se creó `entidades/guia-pf-m8-del-campo-al-erp.md` con la comparación contra la propuesta del 28-nov: la propuesta (lazo RTU, HMI Stone, ThingsBoard, TLS e IEC 62443) ya no corresponde; se salvan la trama de 9 B y el decodificador del L10 y se resuelven las dudas de ChirpStack y sub-banda. Se añadió aviso en `proyecto-final-m8-integrador.md` y se actualizaron `index.md` y `estudio/pendientes.md`. La propuesta `.tex` no se modificó.

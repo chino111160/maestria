@@ -1,0 +1,72 @@
+---
+tipo: entidad
+modulo: [M8]
+tags: [proyecto-final, guia, rubrica, modbus-tcp, opc-ua, lorawan, node-red, odoo, piramide-cim, chirpstack]
+fecha_creacion: 2026-12-02
+fecha_actualizacion: 2026-12-02
+fuentes: 1
+estado: activo
+---
+
+# Guía oficial del proyecto final de M8: «Del campo al ERP» (variante presencial)
+
+Fuente cruda: `M8_Informatica Industrial/Proyecto_Final_M8/ii-pf-presencial-v1.pdf` (24 págs.; en esa carpeta es una «impresión a PDF» solo-imagen del 2-dic; el original con texto está en Descargas, `ii-pf-presencial-v1.pdf` del 28-nov). «Versión 1.0, noviembre 2026». Docente [[pablo-barbecho]]. Modalidad **presencial, en parejas**, sobre el banco físico; 7 fases (F0–F6) que suman **27 h de grupo**. Ponderación: la del sílabo (la sesión 16 decía 30 %, ver [[proyecto-final-m8-integrador]]). **Esta guía sustituye al enunciado de la Sesión 16 como definición de qué hay que construir**: el piso ya no es el lazo Modbus RTU con HMI.
+
+## Qué hay que construir
+
+Una planta de agua con dos estaciones y dos caminos de datos que convergen en Node-RED y terminan en Odoo:
+
+| Camino | Elementos | Protocolos |
+|---|---|---|
+| **Bomba EB-01** (cableado, con mando) | P1 (presión, A0) y relés R0/R1 del **Controllino Mega**, que es **servidor Modbus TCP** 192.168.10.11:502 (unidad 1) con lógica y protección local → pasarela **opcua-py** (objeto `Bombeo`, ns=2) → UaExpert y Node-RED | Modbus TCP 502, OPC UA 4840 |
+| **Tanque TR-01** (radio, solo monitoreo) | P2 (nivel, I0.7) en el **ESP32 PLC 14 + RN2903**, clase A, OTAA, **sub-banda 2** (us915_1) → pasarela HT-M7603 (192.168.10.70 → PC 192.168.10.1, UDP 1700) → **ChirpStack propio** (:8089) → broker `tab-broker` 192.168.1.50:1883 → Node-RED | LoRaWAN, UDP 1700, MQTT |
+| **Gestión** | Node-RED, pestaña «Gestión» (Nivel 3): reglas R1 (Bombeo.Alarma >10 s → solicitud prioridad '3' sobre B-101) y R2 (alarma_temp o alarma_nivel → prioridad '2' sobre TR-01) → **Odoo 17**, app Mantenimiento, por JSON-RPC (`execute_kw`, `search_count` antes de `create` para **no duplicar**) | HTTP + JSON-RPC 8069 |
+
+Regla de diseño: **LoRaWAN no cierra lazos de protección**; la protección de la bomba vive en el PLC y funciona con el cable Ethernet desconectado (>818 cuentas = 8,0 bar para y enclava; se libera con I18 y <716 cuentas = 7,0 bar). Mapa Modbus: reg. 0 presión, 1 bomba en marcha (R0), 4 orden, 5 baliza de alarma. Pulsadores: I16 marcha, I17 paro, I18 rearme. Trampa señalada: el esqueleto del Taller 3b atiende al cliente dentro de un bucle, así que la lógica hay que sacarla al `loop()`. El servidor Modbus atiende **un cliente a la vez**: la pasarela OPC UA es el único cliente permanente.
+
+Node-RED (ot-lab, :1880) con **un solo tablero** y dos pestañas, «Supervisión» (Nivel 2) y «Gestión» (Nivel 3); cada grupo muestra la **antigüedad del dato** (en el tanque, con `ts_nodo`, no con la hora de recepción) y un indicador «sin datos». Para la bomba se vigila el código de estado y la marca de origen de `Bombeo.Presion`, que distinguen «no cambió» de «el PLC ya no responde».
+
+## Fases, evidencias y entregables
+
+- **F0** (3 h) entorno: red 192.168.10.0/24 en el adaptador USB-Ethernet; ot-lab (solo node-red, opcua-py, opcua-explorer), banco virtual 3D (solo red interna, broker y pila ChirpStack `l10`), Odoo del Ing. Galo; repositorio y borrador de pirámide.
+- **F1** (4 h) Controllino Modbus TCP + protección; captura Wireshark (la única que se pide).
+- **F2** (3 h) objeto `Bombeo` en opcua-py y validación con UaExpert (cuatro capturas; escritura rechazada; fallo provocado).
+- **F3** (5 h) LoRaWAN: antena, P2 a I0.7, DS3231, ChirpStack (app `banco-l10`, perfil `us915-fsb2-banco`), pasarela, unión, ascendente decodificado, `mosquitto_sub`. Plan B autorizado: nodo Heltec V3.
+- **F4** (3 h) Node-RED, tablero único. **F5** (4 h) Odoo y antirrepetición. **F6** (5 h) prueba extremo a extremo, fallo provocado, pirámide CIM definitiva y Tabla PF.8.
+- **Entregables (12):** informe IEEE `PF_Apellido1_Apellido2.pdf`; **verificación del docente en vivo** (hoja PF.9 firmada, sin ella «no se considera entregado»); pirámide CIM de una página; programas sin claves; modelo OPC UA exportado y 4 capturas; evidencias de ChirpStack; flujos de Node-RED exportados y captura del tablero; evidencias de Odoo; tablas de §h; captura Modbus TCP; **fotos del banco** (montaje con antena, Ethernet, pasarela); repositorio con README de réplica.
+- **Informe (§k):** secciones I–X; resumen ≤150 palabras; ≥4 referencias, 2 de 2020+; **cita obligatoria de IEC 62264-1**; ≥3 conclusiones respaldadas por observaciones; anexos con la hoja firmada. Entrega por Moodle **24 h antes de la sesión de cierre**; plagio o generación automática sin verificación experimental = 0.
+- **Hitos:** 1 (F0–F2, 10 h), 2 (F3–F4, 8 h), 3 (F5–F6, 9 h, validación final). Fechas: `[FECHA]` en el PDF; la web da **sáb 19-dic-2026 23:00** (ver [[../estudio/pendientes]]).
+- **Validación final, por orden:** dato de la bomba (el docente mueve P1), solicitud sin duplicados (alarma forzada dos veces), dato del tanque, `Bombeo.Presion` en Good, pirámide de memoria (pregunta oral), fallo provocado (PLC sin Ethernet: aviso en el tablero y bomba protegida). Las contingencias descuentan en el criterio afectado.
+
+## Rúbrica (100)
+
+PLC de bombeo 6 · objeto Bombeo/OPC UA 6 · LoRaWAN 8 · Node-RED 6 · Odoo 8 · pirámide CIM y trazabilidad 6 (las seis de ejecución = 40) · validación del docente en clase 10 · análisis de resultados 20 · discusión con referencias y justificación normativa 15 · conclusiones 5 · repositorio de **ambos integrantes** y sin claves 10. Análisis (§i): ¿qué camino es más rápido y por qué?, ¿qué pasa al desconectar el PLC?, ¿por qué no se duplican las solicitudes?, ¿qué nivel CIM toma cada decisión? Discusión (§j): una orden baja y un dato sube (Odoo→PLC y por qué no por LoRaWAN), OPC UA como punto único de agregación, dónde termina el Nivel 2 y empieza el 3 (criterio con IEC 62264-1).
+
+## Comparación con la propuesta de arquitectura del 28-nov
+
+La propuesta ([`propuesta/Propuesta_Arquitectura_M8.pdf`](<../../M8_Informatica Industrial/Proyecto_Final_M8/propuesta/>)) se hizo con el enunciado de la Sesión 16 y **ya no encaja con esta guía**.
+
+| Aspecto | Propuesta del 28-nov | Guía PF presencial |
+|---|---|---|
+| Piso | Lazo Modbus RTU/RS-485: PLC 14 esclavo, Mega maestro, relé con foco, HMI Stone RS-232 | Mega como **servidor Modbus TCP** (Ethernet) con bombeo y protección; **sin RS-485 ni HMI** |
+| Proceso | Recinto con ventilación (temperatura, histéresis 2 °C) | Bomba (presión P1, umbral 818/716) y tanque (nivel P2) |
+| Rol del PLC 14 | Esclavo Modbus **y** nodo LoRaWAN | **Solo nodo LoRaWAN**: lee I0.7 y calcula las alarmas; no hay Modbus en él |
+| Trama LoRaWAN | v2 propia: relé, temperatura, **consigna**, hora | La **de L10 tal cual** (VER+alarmas, TEMP, NIV, TS) y su decodificador |
+| Servidor LoRaWAN y sub-banda | Duda abierta: ChirpStack y sub-banda 1 | **Resuelta:** ChirpStack propio y **sub-banda 2** (us915_1) |
+| Telemetría y tablero | Bróker MQTT con TLS 8883 + **ThingsBoard** | Broker `tab-broker` 1883 sin TLS (aislado) + **Node-RED** (tablero único) |
+| Seguridad | Extensión 4: IEC 62443, zonas/conductos, TLS, Wireshark antes/después | **Ya no es entregable**; solo avisos de seguridad (§f) y la cita de IEC 62264-1 |
+| Capas nuevas | — | **OPC UA** (opcua-py + UaExpert), **Odoo** (solicitudes sin duplicados), **pirámide CIM** |
+| Evaluación | Defensa 12 min con diapositivas | Verificación **en vivo** por fases (hoja firmada) y 3 hitos; sin diapositivas |
+| Integrantes | «Por definir» | Parejas (la rúbrica habla de «ambos integrantes») |
+
+**Qué se salva de lo hecho:** el L10 aporta casi toda la fase F3 (nodo OTAA con RN2903, trama de 9 B, decodificador `codec_rn2903_plc14.js`, tablero y flujo Node-RED de la Parte V, README, `.gitignore` de credenciales, patrón de informe IEEE). El programa `esp32plc14_modbus_lorawan.ino` hace del PLC 14 el *maestro* que consulta al Controllino por RS-485; aquí basta **quitar la consulta Modbus y leer I0.7** (más el DS3231 para `ts_nodo`), así que ya no hace falta invertir roles como decía la propuesta. **Qué se descarta:** el mapa de registros 0–3/10–11, el control todo-nada de temperatura, el HMI Stone, la trama v2 y la parte de TLS/zonas (el material de IEC 62443 queda como apoyo de la discusión).
+
+## Riesgos y detalles a vigilar
+
+- **Pasarela:** el Paso 18 manda apuntar la HT-M7603 al PC (192.168.10.1, UDP 1700). En el L10 la pasarela compartida fue el mayor problema (otros grupos la redirigen); la guía la lista como material del banco (1 por banco) y da como plan B el Heltec V3. Confirmar si cada banco tiene la suya.
+- **Sub-banda 2:** el ChirpStack propio del L10 está en `us915_0` (sub-banda 1) en el puerto 8080; la guía espera la pila `l10` del banco virtual 3D (:8089, app `banco-l10`, perfil `us915-fsb2-banco`). Hay que comprobar que esa pila sigue instalada y registrar el DevEUI del RN2903 con nombre `nombre-apellido`.
+- **Piezas por verificar en el vault:** UaExpert con cuenta, Odoo de la sesión del Ing. Galo (puerto 8069, base `banco`, Odoo 17), ot-lab con las paletas OPC UA y de tablero, DS3231 y potenciómetros del banco.
+- **Dos puntos que la guía marca como no ensayados en clase:** la conexión Node-RED del ot-lab con el broker del banco virtual y con Odoo (`host.docker.internal`), y el origen «pasarela Modbus» de opcua-py hacia un PLC físico.
+- **Pareja:** el trabajo del L10 lo hizo el usuario solo; la guía da por hecho dos integrantes (demo ejecutable por cualquiera de los dos, repositorio de ambos). Conviene preguntar al docente.
+
+Ver también [[proyecto-final-m8-integrador]], [[guia-l10-lorawan-oficial]], [[laboratorio-l10-lora]], [[taller-6-plc-fisicos]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]].
