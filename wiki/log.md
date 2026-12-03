@@ -2091,3 +2091,14 @@ Resultados:
 - Conclusión: con la red regenerada la 1.28 es utilizable, pero no reproduce las cifras del artículo, que dependen de 1.12.0 y la red original.
 
 Detalle en [Digital_Shadows](entidades/digital-shadows-repositorio.md) y en [SUMO y TraCI](conceptos/sumo-traci.md).
+
+## [2026-12-03] ingest | Oficio N.º 2311 a la Alcaldía: solicitud de video y datos históricos
+Fuente: la foto del oficio entregado (4 imágenes de WhatsApp, con firmas y el sello de recepción del 23-nov-2026 a las 12h49) y el borrador `sombra digital/Carta_solicitud_Alcaldia.docx`, del que se tomó el Anexo 2, ilegible en la foto.
+
+Se creó `tesis/solicitud-datos-alcaldia.md` con:
+- las 6 peticiones;
+- las 8 filas del Anexo 2, enlazadas con su uso en el OE2, el OE3 y SUMO;
+- los compromisos de LOPDP y confidencialidad que condicionan el OE2 y el OE6;
+- el estado del trámite.
+
+También se actualizaron la bitácora (entrada del 23-nov), pendientes (nueva fila), la fila del riesgo de cámaras en el cronograma y el índice. Existe además un borrador anterior dirigido solo a la EMOV-EP (`Carta_solicitud_EMOV-EP.docx`, con el convenio sin completar), y no consta que se haya enviado.

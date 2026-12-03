@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, bitacora, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-11-24
+fecha_actualizacion: 2026-12-03
 estado: activo
 ---
 
@@ -23,6 +23,21 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 **SUMO y límites (misma jornada).** Se intentó actualizar SUMO a la última (1.28.0): la sombra de visión hace caer el proceso desde la 1.18.0 (la 1.17.0 corre, pero altera `exit_frames` de 8 vehículos), así que se queda 1.12.0; la bisección y una reproducción determinista quedaron en `docs/sumo_crash_1_18/` del repo. `--strict-net` verificado en ejecución (21 238 / 22 / 740 otra vez); el margen de congelamiento en las aristas sin salida es ≤ 1,035 m, con 1,5 m de tolerancia. Cotejado con el artículo (8 págs.): no menciona tramos fuera de red, y las métricas de visión de su Tabla II no se pudieron reproducir con el evaluador del repo (67–68 de 73 emparejados en el tramo, frente a ≈ 71 que implica el artículo). Detalle en [Digital_Shadows](../entidades/digital-shadows-repositorio.md#actualizar-sumo-por-que-no-se-subio-de-version).
 
 Para la tesis: el hueco que marca el SLR (fusión bayesiana + sombra unidireccional) es el que SynchroCity pretende cubrir, y la demo del grupo da una referencia concreta de cómo se implementa la sincronización causal físico → virtual en SUMO.
+
+## [2026-11-23] Oficio a la Alcaldía para pedir video y datos históricos
+
+Se entregó en la Alcaldía de Cuenca el oficio N.º 2311, firmado por el estudiante y el director, con copia a la DGM y a la EMOV-EP. El sello de recepción es del 23-nov a las 12h49.
+
+Pide:
+- una reunión técnica;
+- dos intersecciones piloto: Américas y Ordóñez Lasso, y Huayna Cápac y Gran Colombia;
+- acceso a video, con cámaras IP propias o con las municipales;
+- el plan semafórico vigente;
+- aforos históricos de 2023 a 2026 cada 15 min o menos;
+- incidentes;
+- un contacto técnico.
+
+A cambio se compromete a uso académico, anonimización según la LOPDP, confidencialidad y devolución de resultados. Es la primera acción sobre el riesgo de acceso a cámaras de la Tabla 3. El detalle está en [solicitud-datos-alcaldia](solicitud-datos-alcaldia.md). Se registró en el wiki el 3-dic, a partir de la foto del oficio.
 
 ## [2026-11-06] Cronograma en tres etapas (nov 2026 – dic 2027) y ajuste de los documentos de `MCIE_corregido/`
 

@@ -27,7 +27,7 @@ El periodo es de **14 meses**, de noviembre de 2026 a diciembre de 2027, reparti
 
 | Riesgo | Prob. | Impacto | Mitigación |
 |---|---|---|---|
-| No conseguir acceso a cámaras municipales | Media | Alto | Desplegar cámaras IP propias en intersecciones piloto |
+| No conseguir acceso a cámaras municipales | Media | Alto | Desplegar cámaras IP propias en intersecciones piloto. **En curso:** el oficio N.º 2311 (23-nov-2026) pide las dos vías, cámaras propias o municipales, más los históricos ([[solicitud-datos-alcaldia]]) |
 | Restricciones de ToS de Google Maps | Media–Alta | Medio | Migrar a OpenStreetMap + TomTom Flow API |
 | Convenio Waze for Cities no aprobado | Media | Medio | Usar solo Google Maps + fuentes históricas como respaldo |
 | Datos históricos incompletos/inconsistentes | Media | Medio–Alto | Cruzar múltiples fuentes; limpieza manual |
