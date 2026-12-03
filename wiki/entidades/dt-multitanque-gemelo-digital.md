@@ -41,3 +41,5 @@ Al abrir `DTSistemaMultitanque.console.exe` (el lanzador; la app real es `DTSist
 Relacionadas: [[entidades/practicas-opcua-prosys-uaexpert]], [[sintesis/m8-aplicada-a-synchrocity-opcua]] (el modo "Shadow" ilustra el concepto de sombra: solo lectura físico→virtual).
 
 El **modelo físico por dentro** del mismo equipo, con código abierto en Python, C, Arduino, Linux de tiempo real y PLECS RT Box, está en [[tankatwin-simulator-tiempo-real]] (Taller RT 2026). Ojo: sus parámetros de MATLAB y de código no coinciden.
+
+Un **PLC S7-1500 como cliente OPC UA** de este mismo servidor (los mismos nodos `MultiTanque`, `NivelTanque1/2`, `Ctrl*`), con un HMI TP900 de tendencias, PID y alarmas, está en [[proyectos-tia-multitanque-opcua]] (proyectos TIA de Minchala, 2025).

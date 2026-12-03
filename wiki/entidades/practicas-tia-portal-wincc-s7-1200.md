@@ -111,4 +111,4 @@ El TP3 es un **ejemplo resuelto de la sesión 7** del [[programa-plc-scada-sieme
 4. Probar con PLCSIM y la simulación del panel.
 5. **Agregar el paro físico de la observación 1.**
 
-Conecta también con [[taller-6-plc-fisicos]] (M8), donde se programaron PLC reales.
+Conecta también con [[taller-6-plc-fisicos]] (M8), donde se programaron PLC reales. Los proyectos posteriores del mismo autor sobre el multitanque, con un S7-1500 como cliente OPC UA, están en [[proyectos-tia-multitanque-opcua]].
