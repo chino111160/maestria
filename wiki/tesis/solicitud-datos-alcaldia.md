@@ -71,6 +71,8 @@ Siguientes pasos:
 
 ### Puntos para la reunión técnica
 
+**La agenda completa está en [[agenda-reunion-dgm-emov]]** (3-dic). Los puntos de abajo quedaron integrados en ella.
+
 Salen de lo que se vio en los datos abiertos el 3-dic:
 1. **Llevar la lista de candidatas de [[zona-de-estudio]]** y no solo los dos pilotos del oficio, que no están en los conteos de 2023. Preguntar dónde hay cámaras municipales, controladores accesibles o permiso para instalar cámara, si hay aforos de varios días (σ_hist) y **qué datos continuos tienen**: detectores, conteos de los controladores centralizados o video. Eso determina cuántos nodos puede tener el grafo de fusión, que ya no se limita a 5. El candidato más sólido es el corredor Miguel Vélez: 5 intersecciones seguidas con conteo, 3 de ellas contadas el mismo día.
 2. **El croquis de accesos** de los conteos publicados (qué calle es A, B, C y D) y la confirmación de que 1 = recto, 2 = izquierda y 3 = derecha. Sin eso no se pueden asignar a SUMO.

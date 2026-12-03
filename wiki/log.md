@@ -2175,3 +2175,13 @@ A pedido del usuario se amplió el extracto de Overpass:
 - **Conteos:** el 88 (Challuabamba) ya está en la red, con lo que son 42 conteos en la red y 19 semaforizados. El 105 sigue sin ubicar.
 
 La consulta ahora está versionada en `_scripts/consulta_overpass.txt`, y `descargar_osm.sh` reintenta si Overpass responde 502. El extracto inicial se conserva localmente como `cuenca_urbana_vias_area_inicial.osm`. Se actualizaron `entidades/red-osm-cuenca.md`, `entidades/conteos-movilidad-2023.md` y `tesis/zona-de-estudio.md`.
+
+## [2026-12-03] sintesis | Agenda de la reunión técnica con la DGM y la EMOV-EP
+Se creó `tesis/agenda-reunion-dgm-emov.md`:
+- **Parte A, para compartir:**
+  - datos de la reunión, objetivo y 6 puntos en 75 min, con el resultado esperado de cada uno;
+  - los compromisos del oficio;
+  - el Anexo A, con los 44 conteos de 2023 ordenados por volumen, con fecha, accesos, volumen, hora pico, semáforo según OSM y estado de ubicación, y los avisos de fecha marcados.
+- **Parte B, interna:** qué llevar, las preguntas de cada punto y las tareas posteriores (acta, croquis a `ubicacion_manual_conteos.csv` y correo de agradecimiento).
+
+Se enlazó desde `solicitud-datos-alcaldia.md`, `estudio/pendientes.md` y el índice.
