@@ -1,10 +1,10 @@
 ---
 tipo: entidad
 modulo: [M8]
-tags: [tia-portal, wincc, hmi, scada, s7-1200, siemens, alarmas, isa-18-2, trabajo-practico]
+tags: [tia-portal, wincc, hmi, scada, s7-1200, siemens, alarmas, isa-18-2, recetas, usuarios, trabajo-practico]
 fecha_creacion: 2026-12-03
 fecha_actualizacion: 2026-12-03
-fuentes: 2
+fuentes: 3
 estado: activo
 ---
 
@@ -18,7 +18,7 @@ Están en `Automatizacion/laboratorio/Projects/`:
 |---|---|---|
 | `TP3.docx` | 16-jul-2025 | ingerido (abajo) |
 | `TP6.docx` / `TP6.pdf` | 17-ago-2025 | ingerido (abajo) |
-| `TP1/` (proyecto TIA Portal V15.1, `TP1.ap15_1`) | 6-ago-2025 | sin revisar |
+| `TP1/` (proyecto TIA Portal V15.1, `TP1.ap15_1`) | 16-jul a 17-ago-2025 | ingerido (abajo), sin abrir en TIA |
 
 ## TP3: Sistemas HMI/SCADA con WinCC y TIA Portal
 Es un informe corto: un resumen, 5 capturas y una conclusión de un párrafo. El proceso emulado es la **marcha y el paro de un motor**.
@@ -62,8 +62,24 @@ Informe de 6 págs. con 15 capturas: configuración de red, del PLC y del HMI, p
 3. **Botón de restablecer bien configurado.** Usa el evento «Pulsar» con **ActivarBitMientrasTeclaPulsada**, que pone `Reset` en 1 solo mientras se pulsa. Con «ActivarBit», el reset quedaría enclavado y bloquearía las alarmas nuevas.
 4. **`SR` de Siemens = prioridad al reset.** En la caja `SR` de TIA (entradas `S` y `R1`) domina el reset; en `RS` (`R` y `S1`) domina el set. La regla es que gana la entrada marcada con «1». Es **al revés** de los bloques IEC 61131-3 del mismo nombre. Aquí el `SR` es el correcto: con la falla todavía presente, el reset la borra un ciclo, pero el `S` la vuelve a enclavar en el siguiente.
 
+## TP1: el proyecto TIA de base (motor, recetas y usuarios)
+No es un informe: es la **carpeta del proyecto de TIA Portal V15.1** (`TP1.ap15_1`, unos 19 MB binarios). No se abrió en TIA Portal. Lo que sigue sale del texto legible de la base del proyecto (`System/PEData.plf`), de la compilación de los dos HMI (`IM/HMI/C/0` y `C/1`, con sus `DownloadTask.xml`) y de `XRef/XRef.db`.
+
+- **Es el proyecto del TP3.** Tiene los mismos equipos: CPU 1214C DC/DC/DC (`6ES7 214-1AG40-0XB0`, en 192.168.0.1), un TP900 Comfort (`HMI_1`) y una PC station con WinCC RT Advanced. También las mismas variables (`START` %M0.0, `STOP` %M0.1, `MOTOR` %Q0.0, `MOTOR_STATUS`) y las mismas pantallas («MOTOR CONTROL», USERS, CONFIG, MANUAL CONTROL). El panel se compiló el 16-jul-2025, la fecha del informe del TP3. Las pantallas dicen «Designed by Luis Ismael Minchala».
+- **Recetas** (solo en la PC station). El PLC tiene un DB `DB_Drinks` para la receta «Drink»: `Water` es REAL y `Sugar`, `Flavor` y `Color` son INT. Después se añadieron `Extract`, `Arom` y `Preservative`: quedan dos versiones de la interfaz del DB, de 4 y de 7 campos. En WinCC hay un visor de recetas con registros (uno se llama «Apple juice») y las funciones de importar y exportar a `C:\Recipes`. La descarga incluye la licencia «WinCC Recipes for RT Advanced». La PC station se compiló el 6/7-ago-2025.
+- **Usuarios.** Administración de usuarios en runtime (grupo Administrator y vista de usuarios) y botones con autorización. Es lo que había detrás de la pantalla USERS del TP3. No se revisaron usuarios ni contraseñas.
+- **Otros.** Un botón «Close SCADA» y un `DB_WWW`, el DB que usa el servidor web del S7-1200 para páginas web propias. Solo consta su nombre.
+- **Fechas.** El proyecto se guardó por última vez el 17-ago-2025, el mismo día del TP6. Parece que en él se fue acumulando el trabajo de varias unidades. El TP6 es un proyecto aparte (`TP6_Alarmas`) que no está en el vault.
+
+**Lo que no se puede saber sin TIA Portal:** la lógica completa del OB1, cómo se transfieren las recetas entre el HMI y el PLC, y qué pedía la unidad, porque no hay informe.
+
+**Lo que enseña:**
+1. **Una receta es un DB con una estructura fija.** Cada registro es un juego de valores para esos campos. Si se agrega un campo, como pasó aquí, cambian el DB y la receta del HMI, y hay que recompilar y descargar los dos. Los registros guardados con la estructura vieja quedan desalineados: eso es lo que resuelven la exportación y la importación.
+2. **Las recetas son producción por lotes** (ISA-88 en pequeño): la misma línea hace «Apple juice» u otro producto cambiando solo los parámetros. Va con las sesiones 10 y 11 del programa de PLC y SCADA.
+3. **Usuarios y autorizaciones** en el SCADA: quién puede cambiar una receta o mandar el motor en manual. Es la parte operativa de la seguridad (ver [[seguridad-en-redes-ot]]).
+
 ## Uso en el vault
-El TP3 es un **ejemplo resuelto de la sesión 7** del [[programa-plc-scada-siemens-rockwell]] (módulo 4: PID_Compact y WinCC sobre S7-1200), y el TP6 lo es de la **sesión 10** (alarmas, módulo 6). Para reproducir el TP3:
+El TP3 es un **ejemplo resuelto de la sesión 7** del [[programa-plc-scada-siemens-rockwell]] (módulo 4: PID_Compact y WinCC sobre S7-1200), el TP6 lo es de la **sesión 10** (alarmas, módulo 6) y el TP1 aporta las recetas y los usuarios de las sesiones 10 y 11. Para reproducir el TP3:
 1. Crear un proyecto TIA Portal con la 1214C, el TP900 y la PC station.
 2. Programar el renglón.
 3. Configurar los botones del HMI para que escriban `START` y `STOP` mientras se mantienen pulsados.
