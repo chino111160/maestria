@@ -14,6 +14,13 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-12-03] Datos abiertos y zona de estudio abierta
+
+- Se descargaron los [[conteos-movilidad-2023]] y la [[red-osm-cuenca]].
+- **Decisión:** las dos intersecciones piloto del oficio dejan de ser fijas. Las de referencia se eligen donde estén los datos, y pueden ser más de dos ([[zona-de-estudio]]).
+- El candidato más fuerte es el corredor de la Av. Miguel Vélez: 5 intersecciones seguidas con conteo, de las cuales 3 se contaron el mismo día. Encaja con el grafo de 5 nodos del protocolo.
+- La elección final depende de dónde haya video y planes semafóricos, que se verá en la reunión con la Alcaldía de la semana del 7-dic.
+
 ## [2026-11-24] SLR del OE1 redactado y enviado al director; demo de Digital_Shadows corriendo en WSL
 
 **SLR.** La plantilla IEEE vacía del repositorio del director (`sombra digital/Desarrollo y produccion/SLR/`) quedó convertida en un artículo de 5 páginas, en inglés y en español, con las cifras del Anexo 1 (53 estudios incluidos de 1 489 registros) y las 44 referencias verificadas del protocolo. Se contrastó con el Anexo 1 sin hallar contradicciones. El 24-nov se abrió el PR [Pbarbecho/SLR---Efrain#1](https://github.com/Pbarbecho/SLR---Efrain/pull/1) desde un fork propio. Detalle y decisiones abiertas (coautoría, destino, segundo revisor) en [Artículo del SLR](../entidades/slr-articulo-oe1.md).

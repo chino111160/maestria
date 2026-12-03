@@ -2119,3 +2119,13 @@ Se escribió un lector propio de `.ods`, porque pandas falla con las celdas que 
 Con netconvert 1.28.0 sale una red de prueba de 30 360 aristas y 403 cruces semaforizados, cuyos programas son los de 90 s por defecto. Huayna Cápac y Gran Colombia sale semaforizada; Américas y Ordóñez Lasso no. Cruzando los nombres de calle, 18 conteos caen en cruces semaforizados de OSM.
 
 Se crearon las páginas `entidades/conteos-movilidad-2023.md` y `entidades/red-osm-cuenca.md`. Se añadió la lista de puntos para la reunión técnica en `tesis/solicitud-datos-alcaldia.md`, un pendiente en `conceptos/sumo-traci.md`, las entradas del índice y la convención de `sombra digital/Datos/` en CLAUDE.md.
+
+## [2026-12-03] sintesis | Zona de estudio: las intersecciones de referencia se eligen por datos
+El usuario decidió que Américas y Ordóñez Lasso, y Huayna Cápac y Gran Colombia, no son obligatorias: las intersecciones de referencia se eligen donde haya lo necesario, y pueden ser más de dos.
+
+Se cruzaron los conteos de 2023 con la red de OSM: 30 tienen coordenadas y 16 están en cruces con semáforo. Se agruparon por distancia y salieron tres grupos:
+- el corredor Miguel Vélez (80, 81, 82, 86 y 87), con 3 conteos del mismo día;
+- 12 de Abril y Remigio Crespo con Edwin Sacoto (100 y 106);
+- España con Benalcázar (70, 71 y 72).
+
+Se creó `tesis/zona-de-estudio.md`. Se actualizaron `solicitud-datos-alcaldia.md` (puntos para la reunión), `conteos-movilidad-2023.md`, `red-osm-cuenca.md`, `bitacora.md` y el índice.

@@ -66,7 +66,7 @@ Se cruzaron los dos nombres de calle de cada conteo con la red SUMO generada des
 - **14 ubicados, pero sin semáforo en OSM.** Pueden ser cruces sin semáforo o semáforos que faltan en OSM.
 - **12 sin ubicar:** óvalos, nombres distintos en OSM o puntos fuera del área descargada (Challuabamba, El Valle, vía al Guabo, Monay). Necesitan coordenadas manuales.
 
-**Ninguna de las dos intersecciones piloto del oficio está en el dataset.** Lo más cercano es el 83 (Av. Américas y Los Laderos, unos 32 000 vehículos en 14 h) y el 78 (Luis Cordero y Gran Colombia, a una cuadra de la línea Huayna Cápac–Gran Colombia). Ver [[solicitud-datos-alcaldia]].
+**Ninguna de las dos intersecciones piloto del oficio está en el dataset.** Lo más cercano es el 83 (Av. Américas y Los Laderos, unos 32 000 vehículos en 14 h) y el 78 (Luis Cordero y Gran Colombia, a una cuadra de la línea Huayna Cápac–Gran Colombia). Ver [[solicitud-datos-alcaldia]]. Como los pilotos ya no son fijos, la selección se hace por datos en [[zona-de-estudio]]: el corredor Miguel Vélez tiene 5 intersecciones seguidas con conteo, y la 80, la 81 y la 82 se contaron el mismo día.
 
 ## Para qué sirve en la tesis
 

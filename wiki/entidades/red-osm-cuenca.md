@@ -30,7 +30,7 @@ Opciones: `--keep-edges.by-vclass passenger --remove-edges.isolated --geometry.r
 - Resultado: **30 360 aristas**, **403 cruces semaforizados** y **373 programas semafóricos**. Como referencia, el GAD declaraba 340 semáforos (240 aislados y 100 centralizados) y la red del grupo tiene 361 ([[correcciones-protocolo]]).
 - **Los programas semafóricos son inventados por netconvert.** 372 de los 373 tienen un ciclo de **90 s**, que es el valor por defecto de SUMO (`--tls.cycle.time`). Coincide con el ciclo de referencia de 90 s de Cuenca solo por casualidad. La línea base de tiempo fijo debe cargarse con los planes reales de la EMOV-EP ([[solicitud-datos-alcaldia]], punto 4).
 
-### Intersecciones piloto en esta red
+### Intersecciones piloto del oficio en esta red
 
 | Intersección | En la red de OSM |
 |---|---|
@@ -41,7 +41,7 @@ Opciones: `--keep-edges.by-vclass passenger --remove-edges.isolated --geometry.r
 
 ## Pendientes
 
-- [ ] Decidir si se modela toda el área urbana o solo un subconjunto: el corredor de los pilotos y los 5 nodos del grafo de fusión.
+- [ ] Decidir si se modela toda el área urbana o solo una subred alrededor de la zona de estudio. El candidato es el corredor Miguel Vélez ([[zona-de-estudio]]).
 - [ ] Definir el semáforo de Américas y Ordóñez Lasso, y revisar en OSM o en campo los 14 cruces con conteo que salen sin semáforo ([[conteos-movilidad-2023]]).
 - [ ] Comparar esta red con la del grupo del director (114 km² y 361 semáforos) cuando se consiga.
 - [ ] Añadir la elevación (SRTM o un DEM local) si se quiere que HBEFA4 use la pendiente ([[sumo-traci]] §4).

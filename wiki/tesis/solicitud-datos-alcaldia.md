@@ -22,7 +22,7 @@ Fuentes:
 ## Qué se pide (primera etapa: nov 2026 – jun 2027)
 
 1. **Reunión técnica** para presentar el proyecto y acordar el alcance.
-2. **Dos intersecciones piloto**, definidas en conjunto. La propuesta es **Av. de las Américas y Ordóñez Lasso** y **Huayna Cápac y Gran Colombia**, las mismas que el [[protocolo]] da como ejemplo entre sus 35 candidatas.
+2. **Dos intersecciones piloto**, definidas en conjunto. La propuesta es **Av. de las Américas y Ordóñez Lasso** y **Huayna Cápac y Gran Colombia**, las mismas que el [[protocolo]] da como ejemplo entre sus 35 candidatas. **Desde el 3-dic no son fijas:** se elegirán donde haya datos, y pueden ser más de dos ([[zona-de-estudio]]).
 3. **Video** de esas intersecciones, por una de dos vías:
    - (a) permiso para instalar y operar **cámaras IP propias**;
    - (b) acceso a **grabaciones o a la transmisión** de las cámaras municipales, en franjas acordadas.
@@ -72,10 +72,10 @@ Siguientes pasos:
 ### Puntos para la reunión técnica
 
 Salen de lo que se vio en los datos abiertos el 3-dic:
-1. **Ninguna de las dos intersecciones piloto está en los «Conteos de Movilidad 2023».** Pedir aforos de esas dos y de sus vecinas, idealmente de varios días para estimar la variabilidad (σ_hist), o acordar contarlas con las cámaras del proyecto.
+1. **Llevar la lista de candidatas de [[zona-de-estudio]]** y no solo los dos pilotos del oficio, que no están en los conteos de 2023. Preguntar dónde hay cámaras municipales, controladores accesibles o permiso para instalar cámara, y si hay aforos de varios días (σ_hist). El candidato más sólido es el corredor Miguel Vélez: 5 intersecciones seguidas con conteo, 3 de ellas contadas el mismo día.
 2. **El croquis de accesos** de los conteos publicados (qué calle es A, B, C y D) y la confirmación de que 1 = recto, 2 = izquierda y 3 = derecha. Sin eso no se pueden asignar a SUMO.
 3. **Las fechas dudosas** de 7 conteos, sobre todo el 76 (hoja con 2020 y horario desde las 04:45).
-4. **El plan semafórico real** de los dos pilotos. En OSM, Américas y Ordóñez Lasso sale **sin semáforo**, y los 373 programas de la red generada son los de 90 s que SUMO pone por defecto.
+4. **El plan semafórico real** de las intersecciones que se elijan. En OSM, Américas y Ordóñez Lasso sale **sin semáforo**, y los 373 programas de la red generada son los de 90 s que SUMO pone por defecto.
 5. Si la EMOV-EP o la DGM tienen la red o el inventario de semáforos georreferenciado: 340 según el GAD, frente a 612 nodos semáforo en OSM.
 
 ## Ver también
