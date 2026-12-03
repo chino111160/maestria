@@ -25,6 +25,8 @@ Los 12 temas del folleto se agrupan en **6 módulos**, según los bloques del pr
 | 5 Rockwell | U8 Logix y Studio 5000 · U9 PIDE y FactoryTalk | [Modulo_5_Rockwell_Logix_FactoryTalk.md](Modulo_5_Rockwell_Logix_FactoryTalk.md) | 2 |
 | 6 SCADA, redes e Industria 4.0 | U10 SCADA · U11 Redes · U12 Integración 4.0 + proyecto integrador | [Modulo_6_SCADA_redes_e_Industria_4_0.md](Modulo_6_SCADA_redes_e_Industria_4_0.md) | 5 |
 
+**Versión Word:** [Programa_PLC_SCADA.docx](Programa_PLC_SCADA.docx) reúne una presentación con el calendario y los 6 módulos, con índice, ecuaciones, código, salidas y figuras (66 págs.). Se regenera con `exportar_docx.py` (pandoc vía `pypandoc`, el mismo método del Word de Gemelos Digitales). Al abrirlo, Word pregunta si actualiza el índice: responder «Sí».
+
 **Planta guía:** un tanque de agua con bomba y variador, válvula de salida, calentador, transmisores de nivel, temperatura y caudal, e interruptores de nivel. La misma planta recorre los 6 módulos: primero se instrumenta, luego se controla, se programa en Siemens y en Rockwell, y al final se supervisa y se conecta.
 
 **Qué es real y qué es simulado:**
@@ -74,6 +76,8 @@ programa/
   Modulo_1…6_*.md           documentos generados (teoría + código + salida real)
   _plantillas/modulo1…6.md  fuentes de los documentos (marcadores {{run:…}} y {{fig:…}})
   build.py                  ejecuta los ejemplos y genera los documentos
+  exportar_docx.py          une los 6 módulos en Programa_PLC_SCADA.docx
+  Programa_PLC_SCADA.docx   versión Word completa
   plc.py                    biblioteca: señales, instrucciones IEC y Logix, procesos, PID,
                             alarmas ISA-18.2, compresión de históricos, Modbus TCP
   modulo1/ … modulo6/       scripts de los ejemplos (uno o más por unidad)
@@ -90,4 +94,5 @@ $env:PYTHONPATH = "."
 & $py modulo6\u11_modbus.py        # un ejemplo
 & $py build.py 2                   # regenera solo el documento del módulo 2
 & $py build.py                     # regenera los 6 documentos
+& $py exportar_docx.py             # regenera el Word (después de build.py)
 ```

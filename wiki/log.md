@@ -1990,3 +1990,6 @@ A pedido del usuario: título cambiado al nombre oficial de la práctica («Prá
 
 ## [2026-12-03] sintesis | Programa de estudio del curso PLC y SCADA (Siemens & Rockwell)
 Se leyó el folleto `Automatizacion/INDUSTRIAL CON PLC Y SCADA/INDUSTRIAL CON PLC Y SCADA.pdf` (GEM EDUCA, 18 págs., 12 unidades, inicio 7-dic) y, a pedido del usuario, se construyó un programa de estudio a partir de su contenido técnico en `Automatizacion/INDUSTRIAL CON PLC Y SCADA/programa/`. Tiene el mismo formato que el de Gemelos Digitales: 6 documentos por módulo con salida real de 16 scripts (`build.py`), la biblioteca `plc.py`, 5 figuras, calendario de 13 sesiones y proyecto integrador R1–R8 con un tanque guía. Los listados de SCL y Ladder no se probaron en PLC ni simulador. Se creó `entidades/programa-plc-scada-siemens-rockwell.md`, se enlazó desde M8 y se documentó en `CLAUDE.md` la carpeta `Automatizacion/` (adonde se movió `laboratorio/`).
+
+## [2026-12-03] sintesis | Versión Word del programa PLC y SCADA
+A pedido del usuario, «como el de Gemelo Digital»: `exportar_docx.py` une los 6 módulos con una presentación y el calendario en `Programa_PLC_SCADA.docx` (pandoc 3.9 vía pypandoc, índice de 2 niveles, ecuaciones OMML, figuras sin pie). Revisado exportándolo a PDF con Word: 66 págs. README y página de entidad actualizados.

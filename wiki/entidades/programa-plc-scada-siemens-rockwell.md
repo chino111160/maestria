@@ -41,6 +41,7 @@ Está en `Automatizacion/INDUSTRIAL CON PLC Y SCADA/programa/` y sigue el mismo 
   - alarmas ISA-18.2, compresión de históricos por banda muerta y puerta giratoria;
   - servidor y cliente Modbus TCP reales sobre sockets.
 - **Calendario tentativo de 13 sesiones** (7-dic → 18-ene) en el `README.md`. La sesión 13 es un **proyecto integrador R1–R8** con el tanque guía.
+- **Versión Word** `Programa_PLC_SCADA.docx` (66 págs.: presentación con calendario + 6 módulos, índice, ecuaciones, código, salidas y figuras), generada con `exportar_docx.py` (pandoc vía pypandoc, igual que el Word de Gemelos Digitales).
 - Los listados de SCL y Ladder (Siemens y Rockwell) son esquemas **sin probar** en CPU, PLCSIM ni Logix Echo.
 
 **Resultados de los ejemplos que vale la pena recordar:**
