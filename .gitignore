@@ -120,3 +120,6 @@ Gemelo Digital/.venv/
 
 # Oficios escaneados o fotografiados: llevan firmas (solo locales)
 sombra digital/Oficios/
+
+# Datos crudos descargados (conteos 2023, OSM): solo locales
+sombra digital/Datos/

@@ -2102,3 +2102,20 @@ Se creó `tesis/solicitud-datos-alcaldia.md` con:
 - el estado del trámite.
 
 También se actualizaron la bitácora (entrada del 23-nov), pendientes (nueva fila), la fila del riesgo de cámaras en el cronograma y el índice. Existe además un borrador anterior dirigido solo a la EMOV-EP (`Carta_solicitud_EMOV-EP.docx`, con el convenio sin completar), y no consta que se haya enviado.
+
+## [2026-12-03] ingest | Conteos de Movilidad 2023 y red de OpenStreetMap de Cuenca
+Con el visto bueno del usuario se descargaron dos fuentes a `sombra digital/Datos/`, fuera de git:
+- los 45 `.ods` de «Conteos de Movilidad 2023» desde Cuenca en Datos (9,4 MB, CC No Comercial);
+- un extracto Overpass de las vías del área urbana (22,7 MB).
+
+Se escribió un lector propio de `.ods`, porque pandas falla con las celdas que tienen errores de fórmula, y el conversor `_scripts/conteos_2023_a_tabla.py`. De los conteos salen:
+- 44 conteos vehiculares y 87 347 filas en formato largo;
+- 526 257 vehículos en total;
+- la convención de códigos 1 = recto, 2 = izquierda y 3 = derecha, rotulada en 6 archivos;
+- 7 fechas dudosas;
+- ningún croquis de accesos;
+- ninguna de las dos intersecciones piloto.
+
+Con netconvert 1.28.0 sale una red de prueba de 30 360 aristas y 403 cruces semaforizados, cuyos programas son los de 90 s por defecto. Huayna Cápac y Gran Colombia sale semaforizada; Américas y Ordóñez Lasso no. Cruzando los nombres de calle, 18 conteos caen en cruces semaforizados de OSM.
+
+Se crearon las páginas `entidades/conteos-movilidad-2023.md` y `entidades/red-osm-cuenca.md`. Se añadió la lista de puntos para la reunión técnica en `tesis/solicitud-datos-alcaldia.md`, un pendiente en `conceptos/sumo-traci.md`, las entradas del índice y la convención de `sombra digital/Datos/` en CLAUDE.md.

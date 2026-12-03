@@ -140,6 +140,7 @@ Prueba: un vehículo por clase de emisión sobre la red de Rusia regenerada, con
 
 - [ ] Fijar la versión de SUMO y corregir «1.20» en el protocolo (§4).
 - [ ] Pedir al grupo la red de Cuenca de 114 km² y comprobar que `netconvert -s` la regenera sin avisos.
+- [x] Red de prueba desde OSM con netconvert 1.28.0: 30 360 aristas, 403 cruces semaforizados y programas de 90 s por defecto. Américas y Ordóñez Lasso sale sin semáforo ([[red-osm-cuenca]], 2026-12-03). Datos de calibración en [[conteos-movilidad-2023]].
 - [x] HBEFA 4.2: disponible desde la 1.14; no está en la 1.12.0 de la demo (§4, verificado el 2026-12-03). Pendiente de eso: elegir la referencia para la corrección por altitud y azufre, que SUMO no hace.
 - [x] Correr la sombra de visión con la red de Rusia regenerada en 1.28.0 y compararla con 1.12.0: corre completa, con diferencias que vienen de la versión ([[digital-shadows-repositorio]], 2026-12-03).- [ ] Decidir entre TraCI (interfaz gráfica, depuración) y LibSUMO (entrenamiento del agente). Lo habitual es usar las dos con el mismo código.
 - [x] Umbral de Webster: el PDF vigente dice **x < 0,85**; la página [[protocolo]] decía x < 1 (resumen de una versión anterior) y ya lleva la nota.

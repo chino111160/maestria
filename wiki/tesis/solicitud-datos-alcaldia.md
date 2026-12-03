@@ -67,7 +67,16 @@ Siguientes pasos:
 - Preguntar en la Alcaldía por el número de trámite, o pedirle al director que dé seguimiento por la vía institucional.
 - Si responden, preparar la **reunión técnica**: la presentación del proyecto (puede servir la de sustentación del protocolo, ver [[bitacora]]) y la lista de entregables del Anexo 2.
 - Averiguar si existe el **convenio Universidad–EMOV-EP** que cita el borrador de la carta a la EMOV-EP, y si conviene enviar esa carta también.
-- Mientras tanto, se puede avanzar con fuentes abiertas: los «Conteos de Movilidad 2023» publicados y la red de OpenStreetMap. Además, conviene pedirle al grupo del director su red SUMO de Cuenca ([[sumo-traci]] §5).
+- Mientras tanto, se puede avanzar con fuentes abiertas. **Hecho el 3-dic:** se descargaron y procesaron los [[conteos-movilidad-2023]] y la [[red-osm-cuenca]]. Además, conviene pedirle al grupo del director su red SUMO de Cuenca ([[sumo-traci]] §5).
+
+### Puntos para la reunión técnica
+
+Salen de lo que se vio en los datos abiertos el 3-dic:
+1. **Ninguna de las dos intersecciones piloto está en los «Conteos de Movilidad 2023».** Pedir aforos de esas dos y de sus vecinas, idealmente de varios días para estimar la variabilidad (σ_hist), o acordar contarlas con las cámaras del proyecto.
+2. **El croquis de accesos** de los conteos publicados (qué calle es A, B, C y D) y la confirmación de que 1 = recto, 2 = izquierda y 3 = derecha. Sin eso no se pueden asignar a SUMO.
+3. **Las fechas dudosas** de 7 conteos, sobre todo el 76 (hoja con 2020 y horario desde las 04:45).
+4. **El plan semafórico real** de los dos pilotos. En OSM, Américas y Ordóñez Lasso sale **sin semáforo**, y los 373 programas de la red generada son los de 90 s que SUMO pone por defecto.
+5. Si la EMOV-EP o la DGM tienen la red o el inventario de semáforos georreferenciado: 340 según el GAD, frente a 612 nodos semáforo en OSM.
 
 ## Ver también
 
