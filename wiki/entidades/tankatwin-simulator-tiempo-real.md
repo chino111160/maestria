@@ -69,6 +69,8 @@ La progresión es la lección: **el mismo cálculo** pasa de un intérprete a C,
 - **M7 (modelado).** Es el modelo no lineal de tanques que se linealiza alrededor de un punto de operación. La versión RK4 en Python sirve para generar datos de [[identificacion-de-sistemas]] y comparar con los del equipo real.
 - **Tesis (SynchroCity).** La estructura es la de una sombra digital: modelo, reloj, registro con marca de tiempo y análisis de latencia. El jitter y el atraso medidos aquí son la métrica de **sincronización** que la tesis debería reportar: cuánto se atrasa la sombra respecto del mundo físico, y con qué dispersión. Ver [[protocolo]].
 
+Otro lazo de período fijo con hardware real: [[pendulo-qube-servo-swingup]] (QUARC a 2 ms).
+
 ## Pendiente
 - Ejecutar `linux_rt` (en WSL o en una Raspberry Pi con kernel PREEMPT_RT) con el mismo período y comparar su jitter con el del CSV de Linux normal.
 - Confirmar los parámetros físicos reales del multitanque.

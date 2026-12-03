@@ -76,4 +76,6 @@ Con el controlador cerrado sobre `x̂` los polos del sistema completo son la uni
 
 ## Ver también
 
+[[pendulo-qube-servo-swingup]]: el péndulo rotatorio real, donde las velocidades se estiman con un derivador filtrado 50s/(s+50) que un observador podría reemplazar.
+
 [[controlabilidad-y-observabilidad]], [[filtro-de-kalman]], [[espacio-de-estados]], [[practica-observer-rlc-simscape]], [[control-por-realimentacion-de-estados]] (el mismo diseño por Ackermann, aplicado al controlador), [[deteccion-de-fallas-basada-en-modelo]] (el residuo de un observador es el indicador de falla)

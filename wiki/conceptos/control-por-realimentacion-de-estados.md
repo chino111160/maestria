@@ -62,4 +62,6 @@ Es la base de los controladores de las prácticas de M7 (motor DC, intercambiado
 
 ## Ver también
 
+[[pendulo-qube-servo-swingup]]: ejemplo con hardware (péndulo rotatorio Quanser con QUARC a 2 ms), con balanceo u = −K(x_ref − x) y cambio desde el levantamiento por energía.
+
 [[espacio-de-estados]], [[controlabilidad-y-observabilidad]], [[observadores-de-estado]], [[sistemas-lti-discretos]], [[deteccion-de-fallas-basada-en-modelo]]

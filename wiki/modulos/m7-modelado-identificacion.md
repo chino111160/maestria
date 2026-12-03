@@ -88,7 +88,7 @@ Estos 7 archivos están gitignoreados (como todo `.docx` del vault, ver `.gitign
 
 ## Entidades relacionadas
 
-[[luis-ismael-minchala]], [[proyecto-identificacion-valvula-control]], [[practica-choi2-lti-dsp]], [[practica-rlc-espacio-de-estados]], [[practica-observer-rlc-simscape]], [[tankatwin-simulator-tiempo-real]] (modelo no lineal de dos tanques con Torricelli y RK4, del Taller RT 2026)
+[[luis-ismael-minchala]], [[proyecto-identificacion-valvula-control]], [[practica-choi2-lti-dsp]], [[practica-rlc-espacio-de-estados]], [[practica-observer-rlc-simscape]], [[pendulo-qube-servo-swingup]] (péndulo rotatorio Quanser: levantamiento por energía y balanceo por realimentación de estados, plantilla de Simulink/QUARC), [[tankatwin-simulator-tiempo-real]] (modelo no lineal de dos tanques con Torricelli y RK4, del Taller RT 2026)
 
 ## Conexión con tesis / enfoque IA+automatización
 
