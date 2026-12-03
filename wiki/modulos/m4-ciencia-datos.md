@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M4]
 tags: [ciencia-de-datos, machine-learning, estadistica, crisp-dm, altair-ai-studio]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-12-03
 fuentes: 17
 estado: completo
 ---
@@ -46,4 +46,6 @@ Curso del profesor [[../entidades/mauricio-espinoza|Mauricio Espinoza Mejía]], 
 
 Módulo núcleo del enfoque del usuario: preprocesamiento y modelos de clasificación/regresión/clustering son insumo directo para predicción de demanda de tráfico, detección de anomalías y cualquier pipeline de ML aplicado a automatización industrial. El caso de examen (impacto económico de sequía en generación hidroeléctrica) es un ejemplo directo de ML aplicado a sistemas eléctricos — cercano al dominio profesional del usuario (Ingeniero Eléctrico).
 
-**Conexión con M7**: [[evaluacion-y-despliegue-modelos]] (optimización de hiperparámetros por grid search, bagging/boosting) y [[../conceptos/validacion-de-modelos]] de M7 (FIT%, validación cruzada, análisis de residuos) resuelven el mismo problema de fondo — evitar sobreajuste y validar sobre datos no vistos — con vocabulario distinto (evaluación estadística de modelos vs. identificación de sistemas dinámicos). La regresión lineal/logística de este módulo es, formalmente, el mismo [[../conceptos/metodo-minimos-cuadrados]] que sostiene ARX en M7, aplicado a datos sin estructura temporal explícita.
+**Conexión con [[m7-modelado-identificacion|M7]]**: [[evaluacion-y-despliegue-modelos]] (optimización de hiperparámetros por grid search, bagging/boosting) y [[../conceptos/validacion-de-modelos]] de M7 (FIT%, validación cruzada, análisis de residuos) resuelven el mismo problema de fondo — evitar sobreajuste y validar sobre datos no vistos — con vocabulario distinto (evaluación estadística de modelos vs. identificación de sistemas dinámicos). La regresión lineal/logística de este módulo es, formalmente, el mismo [[../conceptos/metodo-minimos-cuadrados]] que sostiene ARX en M7, aplicado a datos sin estructura temporal explícita.
+
+**Conexión con [[m5-redes-complejas|M5]]**: el K-means de este módulo es el mismo que M5 aplica a comunidades en grafos ([[../conceptos/k-means-para-comunidades-redes]]), y la detección de anomalías con puntuaciones de [[../entidades/practica-deteccion-anomalias-botnets-m5]] es un problema de clasificación con las métricas (ROC-AUC, PR-AUC, matriz de confusión) de [[../conceptos/evaluacion-y-despliegue-modelos]].

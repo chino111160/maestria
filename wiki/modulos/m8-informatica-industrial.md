@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M8]
 tags: [redes-industriales, industria-4.0, docker, scada]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-11-28
+fecha_actualizacion: 2026-12-03
 fuentes: 7
 estado: activo
 ---
@@ -52,6 +52,6 @@ Redes industriales e Industria 4.0, pirámide CIM y modelo Purdue, redes de cont
 
 La pirámide CIM formaliza dónde encaja un sistema de control de tráfico inteligente (nivel de control vs. nivel de datos/supervisión) — marco útil para justificar la arquitectura de SynchroCity, la sombra digital de la tesis. La arquitectura IIoT de 4 eslabones (cosas→edge→premisas→nube) es prácticamente un plano reutilizable para cualquier proyecto de sensado urbano/tráfico: sensores de tráfico como "cosas", un gateway/edge que filtra localmente, y la nube con modelos de IA — el mismo patrón que ya usa DataLights en sus casos de Cuenca (fugas de agua + IA).
 
-**Conexión con M5**: [[../conceptos/redes-de-control-vs-redes-de-datos]] distingue OT/IT a nivel de arquitectura física; [[../conceptos/teoria-de-percolacion]] de M5 da el marco matemático para responder, sobre esa misma red OT, qué tan degradada puede estar (qué fracción de nodos/enlaces caídos) antes de perder funcionalidad — directamente relevante para argumentar la resiliencia de cualquier despliegue industrial o de SynchroCity ante fallos de sensores/comunicación.
+**Conexión con [[m5-redes-complejas|M5]]**: [[../conceptos/redes-de-control-vs-redes-de-datos]] distingue OT/IT a nivel de arquitectura física; [[../conceptos/teoria-de-percolacion]] de M5 da el marco matemático para responder, sobre esa misma red OT, qué tan degradada puede estar (qué fracción de nodos/enlaces caídos) antes de perder funcionalidad — directamente relevante para argumentar la resiliencia de cualquier despliegue industrial o de SynchroCity ante fallos de sensores/comunicación.
 
 **Conexión con M7** (hardware compartido, no solo temática): el EPC del [[../entidades/banco-de-control-ot-lab|banco de control]] (motor DC + encoder de 36 pulsos/rev) es el mismo "Entrenador de Planta de Control (EPC, DataLights)" que usan las Prácticas 2-5 del Manual de Laboratorios APE de [[../modulos/m7-modelado-identificacion|M7]] — confirmado por la resolución de encoder (36 ppr) coincidente en ambas fuentes, ingeridas por separado. M8 pone esa planta en contexto de arquitectura (nivel de campo/control de la [[../conceptos/piramide-cim-y-modelo-purdue|pirámide CIM]], supervisada por SCADA vía Modbus/OPC UA); M7 la identifica y modela (AR/ARMA, espacio de estados, Kalman).

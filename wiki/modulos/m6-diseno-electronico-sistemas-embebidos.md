@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M6]
 tags: [electronica, pcb, altium, sistemas-embebidos]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-11-26
+fecha_actualizacion: 2026-12-03
 fuentes: 9
 estado: activo
 ---
@@ -48,4 +48,6 @@ Al revisar los archivos untracked `ejemplos/06-esquema-jerarquico/README6.md` y 
 
 Diseño electrónico es la capa física de cualquier sistema de automatización (sensores, actuadores, controladores embebidos) que eventualmente corre los modelos/algoritmos vistos en M4/M7. La tesis ESPOL detectada (`espol tesis.pdf`) es el ejemplo más directo en todo el vault de esa integración: control (PID, retroalimentación de estados, lógica difusa) sobre hardware embebido real.
 
-**Conexión con M7**: el ejemplo de circuito RLC en espacio de estados de `04_StateSpace.pdf` (ver [[../conceptos/espacio-de-estados]]) es, literalmente, el tipo de circuito analógico que se diseña en M6; y el [[../entidades/proyecto-identificacion-valvula-control|proyecto de identificación de la válvula]] de M7 identifica y controla un actuador físico real — el mismo tipo de sistema (planta física + PID) que M6 lleva hasta el nivel de PCB/hardware. La tesis ESPOL (`espol tesis.pdf`, ver arriba) es la evidencia más directa de que ambos módulos convergen en el mismo tipo de proyecto: control embebido de plantas físicas.
+**Conexión con [[m7-modelado-identificacion|M7]]**: el ejemplo de circuito RLC en espacio de estados de `04_StateSpace.pdf` (ver [[../conceptos/espacio-de-estados]]) es, literalmente, el tipo de circuito analógico que se diseña en M6; y el [[../entidades/proyecto-identificacion-valvula-control|proyecto de identificación de la válvula]] de M7 identifica y controla un actuador físico real — el mismo tipo de sistema (planta física + PID) que M6 lleva hasta el nivel de PCB/hardware. La tesis ESPOL (`espol tesis.pdf`, ver arriba) es la evidencia más directa de que ambos módulos convergen en el mismo tipo de proyecto: control embebido de plantas físicas.
+
+**Conexión con [[m8-informatica-industrial|M8]]**: los nodos embebidos de M6 (ESP32 con FreeRTOS, [[../entidades/practica-5-nodo-monitoreo-freertos]]) son los dispositivos de campo que M8 conecta por Modbus, OPC UA, MQTT y LoRa; el análisis de jitter de [[../entidades/tankatwin-simulator-tiempo-real]] une la planificación de tiempo real de M6 con el gemelo del multitanque de M8.

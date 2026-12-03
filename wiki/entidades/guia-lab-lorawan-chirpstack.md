@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [lorawan, chirpstack, docker, gateway, ht-m7603, mqtt, guia, l10]
 fecha_creacion: 2026-11-25
-fecha_actualizacion: 2026-11-25
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -69,4 +69,4 @@ Fuente: `M8_Informatica Industrial/Laboratorio_L10_LoRa/Guia_Lab_LoRaWAN_ChirpSt
 - Preguntar al docente si exige su sketch.
 - Al terminar la práctica, regenerar la AppKey de `nodo2`: quedó expuesta en una captura de la conversación.
 
-Relacionado: [[guia-l10-lorawan-oficial]], [[laboratorio-l10-lora]], [[chirpstack]].
+Relacionado: [[guia-l10-lorawan-oficial]], [[laboratorio-l10-lora]].

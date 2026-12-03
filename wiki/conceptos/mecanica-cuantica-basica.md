@@ -158,7 +158,7 @@ Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]], Lección 1
 
 Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]] (cuatro páginas completas, sin código de Qiskit).
 
-**Ahora respaldado:** las cuatro matrices I, X, Y, Z son **unitarias y hermíticas** (y anticonmutan entre sí); las observables son matrices hermíticas y una observable de Pauli da resultados ±1 (rango 2^(n−1) por autoespacio), con medición no destructiva mediante un qubit de control; para un error de Pauli sobre un estado del código, los autovalores de los estabilizadores son ±1 deterministas por conmutación o anticonmutación; los ocho generadores del código de Shor (seis ZZ, dos X) son los que usa mi script 08; n = 9 y r = 8 dan k = 1 (el curso no escribe d = 3 para Shor, que comprobé por fuerza bruta: [[9,1,3]]). Los **Clifford** (H, S, CNOT) **no son universales** y T no es Clifford; se enuncia Gottesman–Knill.
+**Ahora respaldado:** las cuatro matrices I, X, Y, Z son **unitarias y hermíticas** (y anticonmutan entre sí); las observables son matrices hermíticas y una observable de Pauli da resultados ±1 (rango 2^(n−1) por autoespacio), con medición no destructiva mediante un qubit de control; para un error de Pauli sobre un estado del código, los autovalores de los estabilizadores son ±1 deterministas por conmutación o anticonmutación; los ocho generadores del código de Shor (seis ZZ, dos X) son los que usa mi script 08; n = 9 y r = 8 dan k = 1 (el curso no escribe d = 3 para Shor, que comprobé por fuerza bruta: `[[9,1,3]]`). Los **Clifford** (H, S, CNOT) **no son universales** y T no es Clifford; se enuncia Gottesman–Knill.
 
 **Matiz:** los elementos del grupo con fase ±i no son hermíticos; el curso no usa la palabra «degenerado» (mi lenguaje para errores con igual síndrome y efecto equivalente, que el curso formula como «el producto es proporcional a un elemento del estabilizador»).
 
@@ -168,7 +168,7 @@ Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]] (cuatro pá
 
 Fuente: [[entidades/curso-ibm-foundations-quantum-error-correction]] (cuatro páginas completas, sin código de Qiskit). Esta lección **no cubre** ninguno de los puntos aún sin respaldo de esta página (Bloch, T1/T2, NISQ, mitigación, universalidad, traza parcial); sirve a la sección 7 solo de contexto.
 
-**Respaldado:** Shor y Steane son códigos CSS (generadores solo-X y solo-Z), corregidos por separado en X y Z; el toroidal [[2L², 2, L]] con generadores de peso 4; el código de 5 qubits y el resto aparecen como ejemplos, pero el curso **no dice** que el de 5 qubits no sea CSS (lo comprobé por fuerza bruta: no lo es).
+**Respaldado:** Shor y Steane son códigos CSS (generadores solo-X y solo-Z), corregidos por separado en X y Z; el toroidal `[[2L², 2, L]]` con generadores de peso 4; el código de 5 qubits y el resto aparecen como ejemplos, pero el curso **no dice** que el de 5 qubits no sea CSS (lo comprobé por fuerza bruta: no lo es).
 
 **Matiz:** la fórmula «corrige errores de peso hasta (d−1)/2» la enuncia la Lección 2 (no la 3). Que un error Y se trate como X y Z no se escribe explícitamente (Y = iXZ), pero es coherente con la discretización de la Lección 1.
 
