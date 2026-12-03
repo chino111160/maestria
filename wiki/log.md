@@ -2227,3 +2227,18 @@ Se dejaron, a propósito:
 - `Referencias_PDF/`: 7 de sus PDF están también en `Gemelo Digital/`, pero es la lista numerada R01–R34.
 
 Se anotaron los cambios en `sombra digital/Final/LEEME.md`, `sombra digital/correcciones/LEEME.md`, `reciclaje/LEEME.md` y `entidades/red-osm-cuenca.md`. El único archivo versionado que salió es `Final/imagenes/logo.png`, idéntico al de `corregido_4_vigente/imagenes/`.
+
+## [2026-12-03] lint | Depuración de Gemelo Digital
+
+A pedido del usuario, con las 3 opciones aprobadas, se depuró `Gemelo Digital/`. Se retiraron 8 elementos (47,3 MB) a `reciclaje/Gemelo Digital/`, registrados en `_manifiesto.tsv` con el estado «en reciclaje (2026-12-03)». Todos se verificaron por MD5 antes de moverlos:
+- `MCIE_Final_4_corregido.zip`: idéntico al que ya se había retirado de `sombra digital/Final/`.
+- Siete papers duplicados de `sombra digital/Referencias_PDF/`: R01, R13 (`ITS_v1.pdf`), R24, R25, R26, R33 y R34 (`smartcities-09-00012.pdf`).
+
+El prototipo de mayo se ordenó en `Gemelo Digital/prototipo_dashboard_2026-05/`:
+- el HTML guardado del dashboard (`git mv`);
+- sus 6 recursos (Bootstrap, Chart.js, socket.io, fuentes), en la subcarpeta `…_files/` que el HTML enlaza, con lo que vuelve a abrir con estilos. Esa subcarpeta queda en `.gitignore`;
+- `reporte_gemelo_digital_cuenca.pdf`.
+
+Se conservó a propósito `programa/.venv/` (873 MB), que usa `programa/`.
+
+Se actualizaron `tesis/estado-del-arte.md` (dónde están hoy los PDF), `CLAUDE.md` (contenido de `Gemelo Digital/` y origen de los PDF del estado del arte) y `reciclaje/LEEME.md`.
