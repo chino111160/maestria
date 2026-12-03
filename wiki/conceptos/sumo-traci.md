@@ -4,7 +4,7 @@ modulo: [M5, M8]
 tags: [sumo, traci, libsumo, simulacion-de-trafico, sombra-digital, control-semaforico, aprendizaje-por-refuerzo, calibracion, tesis]
 fecha_creacion: 2026-12-03
 fecha_actualizacion: 2026-12-03
-fuentes: 3
+fuentes: 4
 estado: activo
 ---
 
@@ -29,7 +29,7 @@ Fuentes de esta página:
 | `.rou.xml` | Demanda: vehículos, rutas y flujos | Demanda calibrada con los conteos de la sombra |
 | DUAROUTER, JTRROUTER, DFROUTER | Generan rutas desde matrices origen-destino, desde probabilidades de giro o desde conteos de detectores | Comparados por el grupo del director en los accesos a Quito ([[estado-del-arte]], paper 1) |
 | TraCI / LibSUMO | Control en línea desde Python | Inyectar el estado de la sombra y ejecutar el agente de control |
-| HBEFA | Modelo de emisiones integrado | CO₂ y NOx por escenario (HBEFA 4.2, ver §3) |
+| HBEFA | Modelo de emisiones integrado | CO₂ y NOx por escenario (HBEFA 4.2 desde SUMO 1.14, ver §3 y §4) |
 
 ## 2. Dos maneras de usar TraCI: sincronizar y controlar
 
@@ -89,6 +89,22 @@ Las restricciones de seguridad las debe imponer el entorno (el *wrapper* de TraC
   3. Antes de subir de versión, repetir la demo y comparar los resultados (con 1.17.0 cambian las salidas de 8 vehículos).
   4. **Decidir y corregir en el protocolo** entre 1.20 y una versión reciente. Con la red regenerada ya no hace falta quedarse en 1.12.
 
+### HBEFA 4.2 según la versión (verificado el 2026-12-03)
+
+Prueba: un vehículo por clase de emisión sobre la red de Rusia regenerada, con los paquetes de PyPI en WSL, más la [página HBEFA4 de la documentación de SUMO](https://sumo.dlr.de/docs/Models/Emissions/HBEFA4-based.html) y su *ChangeLog*.
+
+- **La 1.12.0 no tiene HBEFA 4.** Rechaza toda clase `HBEFA4/...` («emissionClass ... doesn't exist»), igual que la 1.13.0; solo trae HBEFA 3.1. Por eso **la versión de la demo no sirve para la métrica de emisiones del protocolo**, aunque la red regenerada ya no cae.
+- **Desde la 1.14 (probada la 1.14.1) existe HBEFA4**, y la documentación lo da como «HBEFA in version 4.2». Funciona en todas las versiones probadas hasta la 1.28.0, incluida la 1.20 del protocolo. Desde la **1.23.0** es el modelo por defecto y usa la **pendiente de la vía** (*ChangeLog*, #16307), cosa que importa en Cuenca si la red tiene elevación.
+- **Clases útiles para la flota de Cuenca** (probadas en 1.20 y 1.28):
+  - turismos anteriores a Euro 1: `HBEFA4/PC_petrol_ltECE`, `HBEFA4/PC_petrol_ECE-15_04` y `HBEFA4/PC_petrol_PreEuro_3WCat_1987-90`;
+  - motos: `HBEFA4/MC_4S_le250cc_preEuro`;
+  - buses urbanos: `HBEFA4/UBus_Std_gt15-18t_Euro-III`.
+
+  No existen `Euro-0` ni `PreEuro` a secas.
+- **La altitud y el azufre no están en SUMO.** La documentación no los menciona. La corrección por 2 560 m s. n. m. y por 500 ppm de azufre que pide el protocolo hay que hacerla **fuera de SUMO**, como factores aplicados a la salida de emisiones, y justificarla con una referencia.
+- **Las cifras dependen de la versión.** Para el mismo vehículo y la misma clase (`HBEFA3/PC_G_EU4`), el CO₂ es 369 g en 1.12 a 1.26 y **231 g desde la 1.27.0**. El cambio no viene del modelo de emisiones sino de la dinámica: el viaje dura 12 s en lugar de 16 s. Entre 1.17 y 1.18 también cambia (`HBEFA4/PC_petrol_Euro-4`: 339 → 361 g). Las réplicas y la línea base deben correr todas con una sola versión fijada.
+- **Consecuencia:** la versión mínima es la **1.14**, y la recomendable es la **1.23 o posterior** (HBEFA4 por defecto, con pendiente). Falta comprobar que la sombra de visión da los mismos resultados con la red regenerada en la versión elegida.
+
 ## 5. SUMO en la literatura y en el grupo
 
 - **Revisión sistemática (OE1):**
@@ -123,7 +139,8 @@ Las restricciones de seguridad las debe imponer el entorno (el *wrapper* de TraC
 
 - [ ] Fijar la versión de SUMO y corregir «1.20» en el protocolo (§4).
 - [ ] Pedir al grupo la red de Cuenca de 114 km² y comprobar que `netconvert -s` la regenera sin avisos.
-- [ ] Confirmar que HBEFA 4.2 está disponible en la versión elegida (pendiente desde [[correcciones-protocolo]]).
+- [x] HBEFA 4.2: disponible desde la 1.14; no está en la 1.12.0 de la demo (§4, verificado el 2026-12-03). Pendiente de eso: elegir la referencia para la corrección por altitud y azufre, que SUMO no hace.
+- [ ] Correr la sombra de visión con la red de Rusia regenerada en la versión elegida y compararla con la de 1.12.0.
 - [ ] Decidir entre TraCI (interfaz gráfica, depuración) y LibSUMO (entrenamiento del agente). Lo habitual es usar las dos con el mismo código.
 - [x] Umbral de Webster: el PDF vigente dice **x < 0,85**; la página [[protocolo]] decía x < 1 (resumen de una versión anterior) y ya lleva la nota.
 

@@ -2065,3 +2065,14 @@ Se creó `conceptos/fusion-bayesiana-de-datos.md`, que el lint había señalado 
 
 ## [2026-12-03] sintesis | Página de concepto: SUMO y TraCI
 Se creó `conceptos/sumo-traci.md`, segundo concepto más citado sin página propia. Reúne la demo Digital_Shadows (sincronización causal con `moveToXY`, `FUERA_DE_RED`), las secciones 4.4 y 4.5 del protocolo vigente (releídas; se comprobó en la imagen de la pág. 14 que el GEH lleva raíz cuadrada), el riesgo de versión (issue #19197, la red es la causa) y el uso de SUMO en la revisión sistemática y en el grupo del director. Distingue los dos usos de TraCI: sincronizar (sombra) y controlar (evaluación). Hallazgo: `tesis/protocolo.md` resumía una versión anterior de la Fase 4 (Webster x < 1, HBEFA 3.1, agentes independientes); se añadió una nota con lo del PDF vigente (x < 0,85, HBEFA 4.2 corregido, agente centralizado o CTDE, evaluación como OE5). Sigue abierto el conflicto entre «SUMO 1.20» del protocolo y la 1.12.0 fijada. Enlaces añadidos desde protocolo, cronograma, estado del arte, marco comparativo, `digital-shadows-repositorio`, `taller-1-docker` e `index.md`.
+
+## [2026-12-03] query | HBEFA 4.2 según la versión de SUMO
+Se probó un vehículo por clase de emisión en las versiones de SUMO de PyPI (WSL, red de Rusia regenerada) y se leyó la página HBEFA4 de la documentación de SUMO y su *ChangeLog*.
+
+Resultado:
+- **La 1.12.0 de la demo no tiene HBEFA 4**; existe desde la 1.14 (la documentación dice «HBEFA in version 4.2»). Desde la 1.23 es el modelo por defecto y usa la pendiente de la vía.
+- Las clases anteriores a Euro 1 existen (`PC_petrol_ltECE`, `ECE-15_*`, `MC_*_preEuro`).
+- SUMO no corrige por altitud ni por azufre: esa corrección del protocolo va fuera de SUMO.
+- El CO₂ de un mismo vehículo cambia entre versiones (1.17 → 1.18 y 1.26 → 1.27) por la dinámica del vehículo, así que todas las réplicas deben correr con una sola versión fijada.
+
+Queda descartado quedarse en la 1.12.0 para la tesis. Detalle en [SUMO y TraCI](conceptos/sumo-traci.md) §4.
