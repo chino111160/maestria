@@ -12,6 +12,8 @@ estado: activo
 
 **Decisión del 3-dic-2026:** Américas y Ordóñez Lasso, y Huayna Cápac y Gran Colombia, no son obligatorias. Son el ejemplo del [[protocolo]] y del oficio N.º 2311, que las propone para «definirlas en conjunto» ([[solicitud-datos-alcaldia]]). Las intersecciones de referencia se eligen **donde haya los datos que la tesis necesita**, y pueden ser **más de dos**.
 
+**Estado (3-dic-2026): decisión aplazada.** No se eligen los nodos del análisis hasta tener los datos históricos y los videos que entreguen la DGM y la EMOV-EP. Con eso estará el cuadro completo. Las candidatas de abajo son la propuesta de partida para la reunión, no una selección.
+
 **Principio de trabajo (3-dic-2026):** la tesis **no se ciñe al protocolo** en el número de nodos. **El conjunto de nodos crece de forma incremental**, cada vez que aparezca una intersección con información relevante, sea de datos abiertos, de la EMOV-EP, de cámaras o de campo.
 
 **Decisión del 3-dic-2026, segunda parte:** el grafo de fusión **no se limita a 5 nodos**. Se integran **todas las intersecciones que tengan datos útiles**, porque eso da un mejor resultado (ver «Cuántos nodos»). Hay que cambiar el texto del protocolo, que dice «grafo híbrido de 5 nodos» ([[correcciones-protocolo]], obs. 2 y 14), y acordarlo con el director.

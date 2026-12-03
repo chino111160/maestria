@@ -2185,3 +2185,6 @@ Se creó `tesis/agenda-reunion-dgm-emov.md`:
 - **Parte B, interna:** qué llevar, las preguntas de cada punto y las tareas posteriores (acta, croquis a `ubicacion_manual_conteos.csv` y correo de agradecimiento).
 
 Se enlazó desde `solicitud-datos-alcaldia.md`, `estudio/pendientes.md` y el índice.
+
+## [2026-12-03] sintesis | Selección de nodos aplazada hasta tener los datos de la DGM y la EMOV-EP
+El usuario decidió no elegir los nodos del análisis hasta recibir los datos históricos y los videos de la DGM y la EMOV-EP. Con eso estará el cuadro completo. Las candidatas de `tesis/zona-de-estudio.md` quedan como propuesta de partida para la reunión. Se anotó en `zona-de-estudio.md` y `bitacora.md`.
