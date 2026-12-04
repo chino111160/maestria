@@ -2276,3 +2276,13 @@ Lo que sí se corrigió fueron las **rutas viejas de los scripts**, que están e
 - 55 menciones `cuantica/NN_….py` en 8 páginas del wiki: `proyecto-cuantica`, las 4 de cursos IBM, `fuentes-nisq-ruido-y-matrices-de-densidad`, `mecanica-cuantica-basica` y `qubo-semaforico-qaoa`.
 
 El log conserva las rutas tal como se escribieron. Tras el cambio no queda ningún enlace roto a un `.py`.
+
+## [2026-12-03] lint | Depuración de M1_Sistemas de Investigacion
+
+A pedido del usuario se revisó `M1_Sistemas de Investigacion/` (190 MB). No había copias en el resto del vault. Con las 4 opciones aprobadas se retiraron 15 elementos (6,9 MB) a `reciclaje/`; los duplicados se verificaron por MD5:
+- las copias sueltas de Zanella (2014) y Amara (2022) de la raíz, idénticas a las de `proyecto final/papers/`;
+- los borradores intermedios del TF: la revisión sistemática 2.1 a 2.3, el «2.4 borrador», el borrador PRISMA de la raíz y `lista 28 papers_1.xlsx`, que estaba versionado y sale de git;
+- las tres notas de clase redundantes con las páginas de concepto;
+- 4 PDF de `14 papers/` repetidos en `papers/`. Se advirtió que esa carpeta queda incompleta (10 PDF).
+
+Se mantienen el TF final, la iteración 2.4, el borrador PRISMA de `proyecto final/` y las listas vigentes. Se actualizaron `modulos/m1-sistemas-investigacion.md` (rutas, más una nota de depuración) y `entidades/zanella-2014-iot-smart-cities.md`, que ahora cita la copia de `papers/`.

@@ -25,15 +25,20 @@ Metodología de investigación científica aplicada a ingeniería: fundamentos, 
 - [x] `Alvarado_Efrain_SI_Eval1.pdf` + `Eval2.pdf` (2026-09-16) — evaluaciones ya resueltas. Ver [[evaluaciones-si-eval1-eval2]].
 - [x] `Alvarado_Efrain_SI_T3.pdf` + `Metodo_Maxima_Verosimilitud.pptx` (2026-09-16) — investigación propia sobre MLE. Ver [[metodo-de-maxima-verosimilitud]].
 - [x] `proyecto final/Alavarado_Efrain_SI_TF.pdf` (2026-09-16) — Trabajo Final: revisión sistemática de 28 papers IEEE sobre DSP+comunicaciones para IoT en Smart Cities, con plan de despliegue en Cuenca por fases. Ver [[proyecto-final-iot-ciudades-inteligentes]].
-- [x] `7 Zanella, A. et al. (2014).pdf` (2026-12-03) — el *survey* «Internet of Things for Smart Cities» (IEEE IoT Journal, 2014): tabla de 9 servicios urbanos con sus requisitos, arquitectura EXI/CoAP/6LoWPAN con proxy HTTP–CoAP y el piloto Padova Smart City. Hay dos copias idénticas en `proyecto final/papers/` y `proyecto final/14 papers/`. Ver [[zanella-2014-iot-smart-cities]].
+- [x] `proyecto final/papers/7 Internet_of_Things_for_Smart_Cities.pdf` (antes también `7 Zanella, A. et al. (2014).pdf` en la raíz; 2026-12-03) — el *survey* «Internet of Things for Smart Cities» (IEEE IoT Journal, 2014): tabla de 9 servicios urbanos con sus requisitos, arquitectura EXI/CoAP/6LoWPAN con proxy HTTP–CoAP y el piloto Padova Smart City. Las copias de la raíz y de `14 papers/` se retiraron a `reciclaje/` el 2026-12-03. Ver [[zanella-2014-iot-smart-cities]].
 
 ## Fuentes de referencia (no ingeridas en detalle)
 
-- `19_1 Amara2022_Chapter_SemanticWebTechnologiesForInte.pdf` (11p) — paper de referencia sobre semántica para IoT, relacionado con el tema elegido pero no citado directamente en el TF final (que usa una bibliografía propia de 28 papers 2020-2026).
-- `El documento presenta...docx`, `Este documento aborda...docx`, `La redacción y comunicación...docx` — notas/resúmenes propios del estudiante sobre el contenido de clase, redundantes con las páginas de concepto ya escritas.
+- `proyecto final/papers/19_1 Amara2022_Chapter_SemanticWebTechnologiesForInte.pdf` (11p; la copia de la raíz se retiró el 2026-12-03) — paper de referencia sobre semántica para IoT, relacionado con el tema elegido pero no citado directamente en el TF final (que usa una bibliografía propia de 28 papers 2020-2026).
 - `Hipótesis inductiva y deductiva.docx` — entrega de "Trabajo en Clase 2" (5 pts): ejemplo de razonamiento inductivo (confiabilidad de una marca de teléfonos a partir de 3 casos) y deductivo (ocupación de estacionamientos con sensores).
 - `resumen abstract.docx`, `abstracs trabajo final.docx` — borradores de "Trabajo en Clase 1" (análisis de abstract), sobre el mismo artículo semilla que luego se expandió al TF final.
-- `proyecto final/2.1-2.4 Revision sistematica...docx`, `3.1 Revisión Sistemática_Ciencia de Datos.docx`, listas de papers en Excel (14/28/52 papers) — iteraciones intermedias del TF, consolidadas en el documento final ya ingerido.
+- `proyecto final/2.4 Revision sistematica...docx`, `3.1 Revisión Sistemática_Ciencia de Datos.docx`, listas de papers en Excel (14/28/52 papers) — iteraciones intermedias del TF, consolidadas en el documento final ya ingerido.
+
+> **Depuración (2026-12-03):** se retiraron a `reciclaje/` 15 elementos (6,9 MB):
+> - las copias sueltas de Zanella y Amara de la raíz;
+> - las iteraciones 2.1 a 2.3, el «2.4 borrador», el borrador PRISMA de la raíz (30-ene) y `lista 28 papers_1.xlsx`;
+> - las tres notas de clase con nombre de frase (`El documento presenta…`, `Este documento aborda…`, `La redacción y comunicación…`);
+> - 4 PDF de `14 papers/` idénticos a otros de `papers/`: el 3 (= papers/7, Zanella), el 6 (= papers/14, Raza), el 8 (= papers/13, Centenaro) y el 10 (= papers/17, Zhang). Esa carpeta queda con 10 PDF; los que faltan están en `papers/`.
 
 ## Conceptos generados
 

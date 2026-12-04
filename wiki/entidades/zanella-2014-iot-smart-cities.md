@@ -12,7 +12,7 @@ estado: activo
 
 A. Zanella, N. Bui, A. Castellani, L. Vangelista y M. Zorzi, *IEEE Internet of Things Journal*, vol. 1, n.º 1, pp. 22–32, feb-2014 (DOI 10.1109/JIOT.2014.2306328). Universidad de Padua y Patavina Technologies. Es uno de los *surveys* más citados sobre IoT urbano. Revisa los servicios de una ciudad inteligente, propone una arquitectura de referencia basada en estándares abiertos del IETF y la ilustra con un despliegue real: **Padova Smart City**.
 
-**Fuente:** `M1_Sistemas de Investigacion/7 Zanella, A. et al. (2014).pdf` (11 págs.). Hay **dos copias idénticas** (mismo MD5) en `proyecto final/papers/7 Internet_of_Things_for_Smart_Cities.pdf` y `proyecto final/14 papers/3 IoTSmartCities.pdf`. No se cita en el trabajo final de M1 ([[proyecto-final-iot-ciudades-inteligentes]]), que se limita a 2020–2026.
+**Fuente:** `M1_Sistemas de Investigacion/proyecto final/papers/7 Internet_of_Things_for_Smart_Cities.pdf` (11 págs.). Las dos copias idénticas que había (`7 Zanella, A. et al. (2014).pdf` en la raíz de M1 y `proyecto final/14 papers/3 IoTSmartCities.pdf`) se retiraron a `reciclaje/` el 2026-12-03. No se cita en el trabajo final de M1 ([[proyecto-final-iot-ciudades-inteligentes]]), que se limita a 2020–2026.
 
 ## 1. Servicios urbanos (Tabla I)
 
