@@ -2401,3 +2401,6 @@ Se agregó `Gemelo Digital/programa/Anexo_Computacion_cuantica.md` (fuera del te
 
 ## [2026-12-04] ingest | Proyecto final M7: diapositivas cortas para la sustentación
 A pedido del usuario, la presentación de 17 láminas se resumió a 13 en lenguaje sencillo (`proyecto_final/diapositivas/Diapositivas_Kalman_Motor_Sustentacion.tex`/`.pdf`): problema, equipo, modelo, carga como estado, predecir y corregir (R, Q, K∞), tiempo real, prueba de 60 s, velocidad, consistencia (NIS), extensiones, conclusiones y preguntas. Guion de 15 min en `Guion_Sustentacion_13.md`. La versión larga, la entregada en ENOVA, queda como respaldo. Ver [[../modulos/m7-modelado-identificacion]].
+
+## [2026-12-04] ingest | Proyecto final M7: diapositivas cortas en PowerPoint con notas
+Versión en PowerPoint de las 13 láminas de la sustentación (`proyecto_final/diapositivas/Diapositivas_Kalman_Motor_Sustentacion.pptx`), con notas del orador en lenguaje sencillo por lámina (tiempo + qué decir; la última trae preguntas probables con respuesta corta). Verificada abriéndola en PowerPoint (13 láminas, notas presentes). El `.pptx` no se versiona.
