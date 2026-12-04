@@ -19,6 +19,7 @@ Cada módulo es un documento con **teoría por tema** (en el orden del temario) 
 | IV — Modelamiento avanzado y análisis operativo | [Modulo_4_Analisis_operativo.md](Modulo_4_Analisis_operativo.md) | 9 | 10 |
 | V — Validación y simulación de escenarios | [Modulo_5_Validacion_y_escenarios.md](Modulo_5_Validacion_y_escenarios.md) | 11 | 11 |
 | VI — Integración de demanda, costos y optimización | [Modulo_6_Demanda_costos_optimizacion.md](Modulo_6_Demanda_costos_optimizacion.md) | 11 + dashboard | 12 |
+| Anexo — Computación cuántica aplicada a la optimización (fuera del temario) | [Anexo_Computacion_cuantica.md](Anexo_Computacion_cuantica.md) | 5 | 1 |
 
 **Caso guía:** una línea de embotellado de 5 estaciones (Lavado, Llenado, Tapado, Etiquetado, Empaque) con 3 productos (job shop). Todos los datos (`datos/`) son **sintéticos** con semilla fija (`datos/generar_datos.py`); el folleto no incluye datos de planta. Los costos, márgenes e inversiones son supuestos ilustrativos.
 
@@ -41,6 +42,7 @@ Cada semana: 2 clases en vivo (sáb/dom, 2 h) + estudio propio: leer el tema, **
 programa/
   README.md                  este índice
   Modulo_1…6_*.md            documentos generados (teoría + código + salida real)
+  Anexo_Computacion_cuantica.md  anexo fuera del temario (QUBO y QAOA; usa cuantica/ del vault)
   _plantillas/modulo1…6.md   fuentes de los documentos (teoría con marcadores {{run:…}})
   build.py                   ejecuta los ejemplos y genera los documentos
   gd.py                      biblioteca del gemelo digital (módulos III–VI)

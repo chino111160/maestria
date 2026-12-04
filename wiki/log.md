@@ -2395,3 +2395,6 @@ Se regeneró `Gemelo Digital/gemelos-digitales/gemelos-digitales_contenido.docx`
 
 El generador (`doc_gemelos.js`) vive fuera del vault, en el scratchpad de la sesión.
 Ese mismo día el generador se guardó en el repositorio, en `Gemelo Digital/gemelos-digitales/docs/generar_contenido_docx.js`, con el uso en su cabecera. Se comprobó que regenera el Word desde esa ubicación. Queda sin commitear en ese repositorio.
+
+## [2026-12-04] sintesis | Anexo de computación cuántica en el programa de gemelos digitales
+Se agregó `Gemelo Digital/programa/Anexo_Computacion_cuantica.md` (fuera del temario de Escuela Global) con la formulación QUBO para N intersecciones, un ejemplo ejecutado de 8 qubits y los resultados de los pasos 55 a 57. Se añadió al índice del `README.md` del programa y se regeneró `Programa_Gemelos_Digitales.docx` (150 págs., anexo al final). Página actualizada: [[entidades/programa-gemelos-digitales-escuela-global]].
