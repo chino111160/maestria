@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M5]
 tags: [teoria-de-grafos, redes-complejas, deteccion-de-anomalias, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-12-03
+fecha_actualizacion: 2026-12-04
 fuentes: 9
 estado: completo
 ---
@@ -20,13 +20,13 @@ Curso del **Dr. Fabián Astudillo-Salinas**. Teoría de grafos aplicada mediante
 - [x] `ProyectoFinal/` (+ `baseProyectoFinal/`) — capstone individual: robustez de la red de datos de la Universidad de Cuenca (177 nodos/209 aristas), 11 problemas en 5 fases → [[../entidades/proyecto-red-ucuenca]]
 - [x] `IEEE 24-bus/` — planeamiento de expansión de transmisión eléctrica + análisis de red compleja (BFS, centralidad de Brandes) → [[../entidades/proyecto-ieee-24-bus]]
 - [x] `julia/Proyecto_Unidad2/` (11 scripts) + `julia/ejemplos_1/informe_red_social.md` — detección de anomalías/botnets y análisis del grafo social Facebook (SNAP) → [[../entidades/proyecto-julia-deteccion-anomalias-redes]]
-- [x] `proyecto-Unidad1.pdf` (enunciado de la práctica de la Unidad 1; copia idéntica en `Deteccion de Anomalias/documentos/`) y `Detecccion de botnets.pdf` (informe con IoT-23, Mirai, 1 M de flujos) (2026-12-03) — PDF escaneados, leídos como imágenes; el enunciado se verificó con NetworkX y tiene dos errores en sus salidas esperadas → [[../entidades/practica-deteccion-anomalias-botnets-m5]]
+- [x] `Deteccion de Anomalias/documentos/proyecto-Unidad1.pdf` (enunciado de la práctica de la Unidad 1; la copia idéntica que había en la raíz de M5 está en `reciclaje/` desde el 2026-12-04) y `Detecccion de botnets.pdf` (informe con IoT-23, Mirai, 1 M de flujos) (2026-12-03) — PDF escaneados, leídos como imágenes; el enunciado se verificó con NetworkX y tiene dos errores en sus salidas esperadas → [[../entidades/practica-deteccion-anomalias-botnets-m5]]
 - [x] `Djikstra sombras digitales/`, `Floyd Warshall sombra digital/`, `Ford-Fulkerson vs. Edmonds-Karp/`, `K means sombra digital/`, `louvain sombras digitales/`, `louvain sombra digital/`, `teoria de la percolacion/` — los 6 informes SynchroCity → [[../entidades/synchrocity-algoritmos-m5]]
 
 ## Fuentes de referencia (no ingeridas en detalle)
 
-- `Deteccion de Anomalias/` — **repositorio git propio vendorizado, evitado deliberadamente** por instrucción de CLAUDE.md (no recursar/globbear). Tema similar ya cubierto de forma autocontenida por [[../entidades/proyecto-julia-deteccion-anomalias-redes]].
-- `iot_23_datasets_small/` — dataset de tráfico malicioso IoT (subconjunto), catalogado pero no procesado (probablemente insumo para `Deteccion de Anomalias/`).
+- `Deteccion de Anomalias/` — su `.venv` y los 4 zip de M5 que repetían su carpeta (`Deteccion de Anomalias.zip`, `IEEE 24-bus.zip`, `ProyectoFinal.zip`, `Ford-Fulkerson vs. Edmonds-Karp.zip`) están en `reciclaje/` desde el 2026-12-04. Es un **repositorio git propio vendorizado, evitado deliberadamente** por instrucción de CLAUDE.md (no recursar/globbear). Tema similar ya cubierto de forma autocontenida por [[../entidades/proyecto-julia-deteccion-anomalias-redes]].
+- `iot_23_datasets_small/` — dataset IoT-23 de tráfico malicioso IoT (Stratosphere Lab). Desde el 2026-12-04 solo quedan las capturas que usan el código y los informes: **34-1** (`Deteccion de Anomalias/redes_complejas/Construccion_Completo2_RF.ipynb` y el informe de botnets) y **1-1** (opción B del enunciado). Las otras 21 (~47 GB, entre ellas 39-1, 43-1, 17-1 y 33-1) están en `reciclaje/` y son públicas, así que se pueden volver a bajar.
 - `julia/ComplexNetworks/` — clon del repositorio del profesor (`github.com/fabianastudillo/ComplexNetworks`), material fuente del curso, no recorrido en detalle (ya cubierto por las páginas de teoría).
 - `video/Presentacion.mp4` — grabación de la exposición oral del proyecto final (ver [[../entidades/proyecto-red-ucuenca]]).
 

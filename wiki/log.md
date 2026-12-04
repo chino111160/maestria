@@ -2338,3 +2338,13 @@ Los commits del submódulo **no se han subido** al fork. Hay que subirlos antes 
 ## [2026-12-04] lint | Depuración de M4_Ciencia de Datos
 
 Sin duplicados grandes ni copias en el resto del vault. A pedido del usuario pasaron a `reciclaje/` dos duplicados exactos (MD5): `household_power_consumption(1)/`, que solo tenía una copia de `tarifas_mensuales.csv`, y `proceso 7a.rmp`, idéntico a `proceso 6a.rmp`. Se conservan los tres archivos de Household Power, porque son versiones distintas del dataset (columnas y número de filas diferentes). Actualizadas [[modulos/m4-ciencia-datos]] y [[entidades/practicas-rapidminer-consumo-electrico]].
+
+## [2026-12-04] lint | Depuración de M5_Redes Complejas
+
+A pedido del usuario pasaron a `reciclaje/` 27 elementos (47,4 GB):
+- los 4 zip que repetían su carpeta;
+- el `.venv` de `Deteccion de Anomalias/`;
+- la copia suelta de `proyecto-Unidad1.pdf`;
+- 21 capturas de IoT-23 que no usa ningún código ni informe. Quedan la 34-1 y la 1-1.
+
+Se detectó que el repo anidado `Deteccion de Anomalias/` tiene 6 archivos versionados que faltan en disco desde antes de junio; se pueden recuperar con `git restore`. Actualizadas [[modulos/m5-redes-complejas]] y [[entidades/practica-deteccion-anomalias-botnets-m5]].

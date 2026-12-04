@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M5]
 tags: [redes-complejas, centralidad, deteccion-de-anomalias, botnets, sir, resiliencia, louvain, iot-23, mirai, zeek, ciberseguridad, networkx]
 fecha_creacion: 2026-12-03
-fecha_actualizacion: 2026-12-03
+fecha_actualizacion: 2026-12-04
 fuentes: 2
 estado: activo
 ---
@@ -16,7 +16,7 @@ Son dos documentos de la U. Cuenca. El primero es el **enunciado de la práctica
 
 | Archivo | Fecha | Páginas | Contenido |
 |---|---|---|---|
-| `proyecto-Unidad1.pdf` | 29-abr-2026 | 20 | Enunciado: «Detección de anomalías en redes. Métricas de centralidad en grafos». Hay una copia idéntica (mismo MD5) en `Deteccion de Anomalias/documentos/` |
+| `Deteccion de Anomalias/documentos/proyecto-Unidad1.pdf` | 29-abr-2026 | 20 | Enunciado: «Detección de anomalías en redes. Métricas de centralidad en grafos». La copia idéntica (mismo MD5) que había en la raíz de M5 está en `reciclaje/` desde el 2026-12-04 |
 | `Detecccion de botnets.pdf` (así, con tres «c») | 11-may-2026 | 16 | Reporte técnico: «Detección de botnets. Centralidad y comunidades en grafos», hecho con Python, NetworkX, Louvain y los registros `conn.log.labeled` de Zeek |
 
 Ninguno de los dos indica autor. Los scripts en Julia de [[proyecto-julia-deteccion-anomalias-redes]] **resuelven este enunciado**: tienen las mismas partes, la misma red corporativa de ejemplo y llegan hasta la pregunta P15.
