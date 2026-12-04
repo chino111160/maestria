@@ -41,7 +41,10 @@ Proyecto de código de la etapa en que la tesis se planteaba como **gemelo digit
 
 ## Computación cuántica: sección 8 del Word y pasos 54 a 57 de `cuantica/`
 
-La sección 8 del Word plantea, a partir de [[proyecto-cuantica]], la coordinación de una red de N intersecciones con Kᵢ planes como QUBO, Ising y QAOA. Es solo documentación: no se trasladó código al repositorio, que controla una sola intersección. El desarrollo y los experimentos están en [[../sintesis/qubo-semaforico-qaoa]]: constructor general, frustración y escalado, optimizadores de QAOA y topología real de Cuenca. La conclusión es que los métodos clásicos sobre el mismo QUBO bastan y no hay evidencia de ventaja cuántica.
+La sección 8 del Word plantea, a partir de [[proyecto-cuantica]], la coordinación de una red de N intersecciones con Kᵢ planes como QUBO, Ising y QAOA. Es solo documentación: no se trasladó código al repositorio, que controla una sola intersección. **Esa sección se actualizó el mismo 4-dic con los pasos 54 a 57:**
+- 8.5 recoge ahora los cinco experimentos;
+- 8.6 corrige la afirmación de que «QAOA no mejora al subir p» (era un problema de escala del costo);
+- se propone el QUBO resuelto con métodos clásicos como posible nivel supervisor. El desarrollo y los experimentos están en [[../sintesis/qubo-semaforico-qaoa]]: constructor general, frustración y escalado, optimizadores de QAOA y topología real de Cuenca. La conclusión es que los métodos clásicos sobre el mismo QUBO bastan y no hay evidencia de ventaja cuántica.
 
 ## Qué se reutiliza para SynchroCity
 

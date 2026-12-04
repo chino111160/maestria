@@ -2385,3 +2385,12 @@ Se hicieron los puntos 3, 4 y 5 del pendiente de [QUBO semafórico](sintesis/qub
 - **Paso 57:** QUBO sobre la red SUMO de OSM (375 semáforos y 777 corredores), con costos provisionales de Webster según la jerarquía vial. La red sale frustrada sola. El ILP da el óptimo en 0,4 s, con un 5,2 % menos costo que sin coordinar, y un 12,4 % menos en la subred de 16 semáforos de Miguel Vélez, donde QAOA con p = 3 acierta el 1,8 % de los disparos y el recocido el 26 % de las corridas.
 - **Página nueva:** [repositorio-gemelos-digitales](entidades/repositorio-gemelos-digitales.md). Se corrigió la ruta del Word, que ahora está en `Gemelo Digital/gemelos-digitales/`.
 - **Biblioteca `qubo_red.py`:** acepta aristas de tipo `matriz`.
+
+## [2026-12-04] sintesis | Sección 8 del Word de gemelos-digitales actualizada con los pasos 54 a 57
+Se regeneró `Gemelo Digital/gemelos-digitales/gemelos-digitales_contenido.docx`, ahora de 14 páginas y con la tabla de contenido actualizada en Word.
+- **8.3 y 8.4:** la formulación aparece como implementada y verificada; Cuenca (375 semáforos) es inalcanzable para QAOA pero se resuelve con programación entera en 0,4 s; la frustración surge sola con la geometría real.
+- **8.5:** recoge los cinco experimentos (pasos 7, 54, 55, 56 y 57).
+- **8.6:** corrige la afirmación de que «QAOA no mejora al subir p» y propone el QUBO resuelto con métodos clásicos como nivel supervisor.
+- **Secciones 9 y 10:** también se ajustaron. Se comprobó el resultado visualmente convirtiéndolo a PDF con Word.
+
+El generador (`doc_gemelos.js`) vive fuera del vault, en el scratchpad de la sesión.
