@@ -2296,3 +2296,19 @@ A pedido del usuario se revisó `M2_Procesos Estocasticos/` (1,8 GB). No había 
 - **11 copias idénticas por MD5**: `tarea1_09022026.pdf`; `p1/Archive/emails.csv`, que estaba versionado y sale de git; los PDF del reporte y del algoritmo de `auxiliares/`; y 6 archivos de `_prueba/auxiliares/`.
 
 Se actualizaron `modulos/m2-procesos-estocasticos.md`, que ahora describe los tres laboratorios de `Jupiter_proyectos/` y trae una nota de la depuración, y `entidades/tarea-1-procesos-estocasticos.md`.
+
+## [2026-12-04] lint | Depuración de M3_Matematicas Avanzadas
+
+A pedido del usuario se revisó `M3_Matematicas Avanzadas/` (1,4 GB). **No había duplicados exactos**, ni dentro ni fuera de la carpeta. Lo que parecía copia no lo es:
+- las tres versiones de `capítulo 61.docx` tienen texto distinto;
+- `Copia de ejercicios g2 solver.xlsx` tiene 6 hojas más que el original;
+- los dos PDF de álgebra lineal son libros distintos (614 y 571 págs.).
+
+Con las 3 opciones aprobadas se retiraron 5 elementos (38 MB) a `reciclaje/`, con el estado «en reciclaje (2026-12-04)»:
+- `trabajos.zip` y `Trabajo Final.zip`: coinciden con sus carpetas salvo 4 `.docx`, que en disco son más nuevos;
+- `work/node_modules/` y `prototipo/.venv/`;
+- un candado `.~lock…#` de LibreOffice.
+
+Se corrigió en `modulos/m3-matematicas-avanzadas.md` la descripción de `work/`: no son paquetes de Julia, sino la carpeta de trabajo de los informes de grupo con sus `node_modules` de npm. También se aclaró que las «copias» son versiones distintas.
+
+Nota: el mayor ocupante es `Introduccion a la investigacion de operaciones.pdf` (1,3 GB), un «Imprimir a PDF» de 1010 págs. del Hillier. No es duplicado, pero comprimido ocuparía mucho menos.

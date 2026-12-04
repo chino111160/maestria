@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M3]
 tags: [optimizacion, programacion-lineal, metaheuristicas]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-22
+fecha_actualizacion: 2026-12-04
 fuentes: 8
 estado: activo
 ---
@@ -29,7 +29,13 @@ Curso completo de optimización matemática (profesor Santiago Torres, PhD): fun
 - `Evolutionary_Optimization_Algorithms.pdf` (Dan Simon) e `Introduccion a la investigacion de operaciones.pdf` — bibliografía del curso, ya citada en las páginas de concepto.
 - `lenear algebra.pdf`, `linear-algebra-author-gilbert-strang.pdf` — referencia complementaria de álgebra lineal.
 - `trabajos/Trabajo 1/` (problemas 12.2-12.6 de Hillier & Lieberman, KKT, PEB) y `trabajos/Trabajo 2/` (más ejercicios, programación cuadrática) — tareas individuales resueltas por el usuario, ejercicios de aplicación directa de la teoría ya cubierta en las páginas de concepto; no se desglosaron problema por problema.
-- `algoritmos trabajo final/work/` — **carpeta vendorizada** (paquetes de Julia), no explorada por instrucción de CLAUDE.md.
+- `algoritmos trabajo final/work/` — carpeta de trabajo de los 4 informes de grupo (DE, PBIL, ACO, PSO): `algos.py` y `gen_julia.py` generan el código Julia, `gen_docs.js` arma los Word, y están las figuras y los JSON de resultados. Sus `node_modules/` (dependencias de npm, no paquetes de Julia) se retiraron a `reciclaje/` el 2026-12-04; se reinstalan con `npm install`.
+- `capítulo 61.docx` (raíz), `capítulo 61 - copia.docx` y `trabajos/Trabajo 1/capítulo 61.docx` son **tres versiones con texto distinto**, no copias. Lo mismo `Copia de ejercicios g2 solver.xlsx`, que tiene 6 hojas más que `ejercicios g2 solver.xlsx`.
+
+> **Depuración (2026-12-04):** no había duplicados exactos. Se retiraron a `reciclaje/` 5 elementos (38 MB):
+> - `trabajos.zip` y `Trabajo Final.zip`, instantáneas del 19 al 23 de julio cuyas 4 diferencias son `.docx` más nuevos en disco;
+> - `work/node_modules/` y `trabajos/Trabajo 2/prototipo/.venv/`;
+> - un candado `.~lock…#` de LibreOffice.
 - `CUESTIonario~1.docx`, `RESUMEn~1.docx`, `capítulo 61.docx`/`capítulo 61 - copia.docx` — notas/resúmenes propios, redundantes con el contenido ya sintetizado.
 
 ## Conceptos generados
