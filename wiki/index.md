@@ -175,7 +175,7 @@ Catálogo de todo lo que existe en `wiki/`. Ver convenciones en [CLAUDE.md](../C
 ## Síntesis
 
 - [OE1: síntesis provisional de los 52 estudios](sintesis/oe1-sintesis-provisional-52-estudios.md) — qué se encontró en la revisión PRISMA (algoritmos, validación, región) y brechas para la tesis (M4, M5, M7, M8, tesis, 2026-10-27)
-- [QUBO de coordinación semafórica con QAOA](sintesis/qubo-semaforico-qaoa.md) — formulación general para N intersecciones y Kᵢ planes (sección 8 del Word de gemelos-digitales) y juguete de 8 intersecciones: QAOA supera al azar pero pierde con recocido simulado y la instancia es min-corte; sin ventaja cuántica (M3, M5, proyecto `cuantica/`, 2026-11-11)
+- [QUBO de coordinación semafórica con QAOA](sintesis/qubo-semaforico-qaoa.md) — formulación general para N intersecciones y Kᵢ planes (sección 8 del Word de gemelos-digitales) constructor general y experimento de escalado N=6–20 (pasos 54–55: los métodos clásicos bastan, QAOA cae más rápido con N) y juguete de 8 intersecciones: QAOA supera al azar pero pierde con recocido simulado y la instancia es min-corte; sin ventaja cuántica (M3, M5, proyecto `cuantica/`, 2026-11-11)
 - [M8 aplicada a SynchroCity: capa OPC UA para la sombra digital](sintesis/m8-aplicada-a-synchrocity-opcua.md) — OPC UA, calidad/StatusCode, suscripción, datalogging e histéresis aplicados a la fusión y al CSA; prototipo con datos simulados (M8, tesis, 2026-10-29)
 - [MHS (Model Hardware Standard) y MCP frente a IoT/IIoT](sintesis/mhs-mcp-e-iot-iiot.md) — estándar de Anthropic para que agentes operen equipo físico, comparado con OPC UA/MQTT y la pirámide CIM; verificado con el anuncio oficial (M8, M6, 2026-11-02)
 

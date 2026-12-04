@@ -4,7 +4,7 @@ modulo: [M3, M5]
 tags: [cuantica, qaoa, qubo, synchrocity, control-semaforico, optimizacion]
 fecha_creacion: 2026-11-11
 fecha_actualizacion: 2026-12-04
-fuentes: 2
+fuentes: 4
 estado: activo
 ---
 
@@ -52,6 +52,47 @@ El documento también clasifica los 53 scripts de [[entidades/proyecto-cuantica]
 
 Además separa la **criptografía poscuántica** (ML-DSA-65, que ya usa `gemelos-digitales` para firmar los conteos de auditoría, sin qubits) de la **computación cuántica**.
 
+## Constructor general y experimento de frustración y escalado (pasos 54 y 55, 2026-12-04)
+
+**Paso 54, `cuantica/elementos/54_qubo_red_general.py`.** Verifica la biblioteca `cuantica/elementos/qubo_red.py`, que construye el QUBO de una red cualquiera: N intersecciones, Kᵢ planes y aristas de corredor y de conflicto, con codificación binaria si todas tienen 2 planes y one-hot en general. La misma función de costo se resuelve con fuerza bruta, corte mínimo, ILP (`scipy.milp`), búsqueda local, recocido y QAOA. Todas las comprobaciones pasan:
+- Reproduce el juguete del paso 7: mínimo 42, promedio 64,75, peor 86 y dos óptimos.
+- El QUBO coincide con el modelo y el Ising con el QUBO, con error 0.
+- El QAOA en vector de estado propio coincide con el de PennyLane hasta 7·10⁻¹⁷.
+- En 40 mallas de 3×4, el corte mínimo es exacto en las 20 sin frustración y se niega en las 20 frustradas.
+- Con Kᵢ = 2, 3 y 4 mezclados (14 qubits), el mínimo es siempre una asignación válida (A = 22) y coincide con el ILP. Solo el 0,88 % del espacio de QAOA son asignaciones válidas: es el costo de la codificación one-hot.
+- **El ILP resuelve exactamente una malla frustrada de 20×20 (400 intersecciones) en 0,9 s.**
+
+**Paso 55, `cuantica/elementos/55_qubo_frustracion_escalado.py`.** Dos familias, 4 instancias por tamaño, N = 6…20 (QAOA hasta 16 qubits, p = 1–3, simulador ideal), 16 minutos de cómputo:
+- **Sin frustración:** malla de corredores y conflictos. El corte mínimo fue exacto en las 32 instancias.
+- **Frustrada:** la misma malla con corredores diagonales que forman triángulos frustrados. El corte mínimo no aplica.
+
+| Familia | N | P(óptimo) azar | QAOA p=3 | Recocido (10N pasos) | Disparos QAOA al 99 % | Pasos de recocido al 99 % |
+|---|---|---|---|---|---|---|
+| sin frustración | 6 | 0,023 | 0,488 | 0,843 | 7 | 149 |
+| sin frustración | 16 | 1,9·10⁻⁵ | 0,034 | 0,292 | 133 | 2129 |
+| sin frustración | 20 | 1,9·10⁻⁶ | — | 0,235 | — | 3438 |
+| frustrada | 6 | 0,031 | 0,442 | 0,835 | 8 | 153 |
+| frustrada | 16 | 1,9·10⁻⁵ | 0,096 | 0,546 | 46 | 932 |
+| frustrada | 20 | 1,2·10⁻⁶ | — | 0,360 | — | 2064 |
+
+Por cada intersección extra, P(óptimo) se multiplica por los factores siguientes (ajuste log-lineal):
+
+| Método | Sin frustración | Frustrada |
+|---|---|---|
+| Azar | 0,50 | 0,50 |
+| QAOA p = 3 | 0,75 | 0,87 |
+| Recocido | 0,90 | 0,95 |
+
+**Lectura:**
+- QAOA aprende de verdad: llega a ser hasta unas 5000 veces mejor que el azar con N = 16 y mejora al subir p. Su energía residual baja de unos 0,5 con p = 1 a unos 0,2 con p = 3, al contrario que en el paso 7, porque ahora el optimizador es mejor (L-BFGS-B con varios arranques y la última capa repetida como semilla).
+- **Aun así pierde contra el recocido en casi todas las instancias, y su probabilidad de acierto cae más rápido con N** (0,75–0,87 por intersección frente a 0,90–0,95). Al extrapolar, la brecha crece.
+- En número de muestras, QAOA necesita menos disparos que pasos de recocido (unas 10 a 20 veces menos con N = 16). La comparación lo favorece por tres razones:
+  - el simulador es ideal, sin ruido;
+  - no se cuenta el costo de optimizar los ángulos, que fueron miles de evaluaciones de un vector de 2ⁿ amplitudes;
+  - cada paso de recocido es una diferencia local de microsegundos.
+- **La frustración no volvió difíciles estas redes:** el recocido incluso acertó más en las frustradas y el ILP las resuelve exactas a escala de ciudad.
+- **Conclusión:** para el tamaño y la estructura de una red semafórica, basta con los métodos clásicos sobre el mismo QUBO (corte mínimo cuando no hay frustración, ILP o recocido en general). QAOA queda como ejercicio de formulación, sin evidencia de que aporte.
+
 ## Resultados
 
 | Método | Resultado |
@@ -76,6 +117,12 @@ Además separa la **criptografía poscuántica** (ML-DSA-65, que ya usa `gemelos
 
 ## Pendiente
 
-- Instancia con frustración y medir si QAOA o el recocido escalan distinto (en simulador, hasta ~20 qubits).
-- Revisar el optimizador de QAOA (inicialización, paso, más iteraciones) para ver si p>1 mejora.
-- Datos reales: la topología de 5 intersecciones de la tesis y demandas medidas, si se quiere ir más allá del juguete.
+Orden acordado el 2026-12-04. Es el siguiente paso **después** de cerrar la sombra digital; lo marcado «ya» no depende de la tesis.
+
+1. **Hecho (2026-12-04, paso 54).** Constructor de QUBO general en `cuantica/`: grafo cualquiera (N, Kᵢ, aristas de corredor y de conflicto) → Q. Se resuelve con fuerza bruta, búsqueda local, recocido, corte mínimo, ILP y QAOA, todos con la misma función de costo.
+2. **Hecho (2026-12-04, paso 55).** Instancias con frustración y escalado de 8 a 20 qubits: QAOA frente a recocido, para saber si la vía cuántica aporta o basta con los métodos clásicos sobre el mismo QUBO.
+3. **(ya) Optimizador de QAOA:** probar inicialización por interpolación de p a p+1, más iteraciones y otro optimizador, para ver si p > 1 mejora.
+4. **(ya) Topología real de Cuenca con costos provisionales:** corredores y conflictos desde [[entidades/red-osm-cuenca]] y desde el grafo de 5 intersecciones de la tesis, con las demandas por defecto de SUMO.
+5. **(ya) Página del repositorio `gemelos-digitales`** en el wiki.
+6. **(tras la tesis) Costos dᵢₖ reales** a partir de los flujos fusionados de OE3.
+7. **(tras la tesis) Nivel supervisor en SUMO**, comparado contra Webster, Gap-Fuzzy y DQN con datos de Cuenca. Solo entonces podría afirmarse algún beneficio.
