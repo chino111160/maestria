@@ -51,4 +51,4 @@ Opciones: `--keep-edges.by-vclass passenger --remove-edges.isolated --geometry.r
 
 ## Ver también
 
-[[conteos-movilidad-2023]], [[sumo-traci]], [[solicitud-datos-alcaldia]], [[synchrocity-algoritmos-m5]]
+[[conteos-movilidad-2023]], [[sumo-traci]], [[solicitud-datos-alcaldia]], [[synchrocity-algoritmos-m5]], [[../sintesis/qubo-semaforico-qaoa]] (paso 57: QUBO de coordinación sobre los 375 semáforos de esta red)

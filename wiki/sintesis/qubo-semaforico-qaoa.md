@@ -4,7 +4,7 @@ modulo: [M3, M5]
 tags: [cuantica, qaoa, qubo, synchrocity, control-semaforico, optimizacion]
 fecha_creacion: 2026-11-11
 fecha_actualizacion: 2026-12-04
-fuentes: 4
+fuentes: 6
 estado: activo
 ---
 
@@ -24,7 +24,7 @@ Todo es cuadrático en binarias, es decir un **QUBO**: `C(x) = c₀ + Σ hᵢx�
 
 ## Formulación general: red de N intersecciones y Kᵢ planes
 
-Generalización del juguete, redactada el 2026-12-04 como sección 8 del documento `Gemelo Digital/gemelos-digitales_contenido.docx` (descripción del repositorio `gemelos-digitales`). **Es solo una formulación propuesta:** no está implementada en ese repositorio y el código de `cuantica/` no se trasladó.
+Generalización del juguete, redactada el 2026-12-04 como sección 8 del documento `Gemelo Digital/gemelos-digitales/gemelos-digitales_contenido.docx` (descripción del repositorio, ver [[entidades/repositorio-gemelos-digitales]]). **Es solo una formulación propuesta:** no está implementada en ese repositorio y el código de `cuantica/` no se trasladó.
 
 - **Red:** grafo `G = (V, E)` con `N = |V|` intersecciones. Las aristas son de tipo **corredor** (mantener la onda verde) o **conflicto** (enlace compartido que se satura).
 - **Variables:** `xᵢₖ = 1` si la intersección `i` usa el plan `k ∈ {1…Kᵢ}`. Son `n = Σ Kᵢ` binarias, es decir, `n` qubits.
@@ -93,6 +93,53 @@ Por cada intersección extra, P(óptimo) se multiplica por los factores siguient
 - **La frustración no volvió difíciles estas redes:** el recocido incluso acertó más en las frustradas y el ILP las resuelve exactas a escala de ciudad.
 - **Conclusión:** para el tamaño y la estructura de una red semafórica, basta con los métodos clásicos sobre el mismo QUBO (corte mínimo cuando no hay frustración, ILP o recocido en general). QAOA queda como ejercicio de formulación, sin evidencia de que aporte.
 
+## Optimizadores de QAOA (paso 56, 2026-12-04)
+
+`cuantica/elementos/56_qaoa_optimizadores.py` compara cuatro esquemas, hasta p = 6, en el juguete del paso 7 y en 4 mallas de 12 intersecciones (dos de cada familia del paso 55):
+- el Adam del paso 7;
+- L-BFGS-B con 6 arranques aleatorios para cada p;
+- **INTERP** (Zhou et al., 2020): los ángulos óptimos de p se interpolan a p + 1 y se refinan desde ese único arranque;
+- COBYLA con 6 arranques.
+
+**Diagnóstico del paso 7:**
+- Con el mismo Adam, pero sobre el **costo normalizado** (media 0, desviación 1), ⟨C⟩ baja de 53,75 a 49,52 y a 46,58. En el paso 7 se quedaba en 53,75 / 53,62 / 53,47; con p = 1 el valor coincide exactamente.
+- **La causa era la escala:** con el costo sin normalizar (desviación de unos 8), los arranques de γ en [0; 0,5] ya caían en una zona muy oscilante del paisaje, y un Adam con paso de 0,03 no salía de ella. No era una limitación de QAOA.
+
+Promedio sobre las 5 instancias (r = 0 es el óptimo y r = 1 el azar):
+
+| Método | p = 3: r / P(óptimo) | p = 6: r / P(óptimo) | Evaluaciones a p = 6 |
+|---|---|---|---|
+| Adam del paso 7 (normalizado) | 0,229 / 0,211 | — | (8755 a p = 3) |
+| Aleatorio con L-BFGS-B | 0,272 / 0,152 | 0,120 / 0,470 | 8671 |
+| **INTERP** | **0,229 / 0,211** | **0,073 / 0,591** | **491** |
+| COBYLA | 0,245 / 0,195 | 0,149 / 0,376 | 11 775 |
+
+- **INTERP es el mejor:** mejora de forma monótona hasta p = 6 con unas 20 veces menos evaluaciones.
+- Los arranques aleatorios y COBYLA se estancan o retroceden a p alto, porque el paisaje se llena de mínimos locales.
+- Aun con p = 6, la probabilidad de acertar en estas instancias de 8 a 12 intersecciones (0,4–0,7) queda en el rango del recocido con apenas 10N pasos (paso 55).
+- Un circuito más profundo acumula más ruido en hardware real.
+- **No cambia la conclusión.** Para cualquier QAOA futuro hay que usar INTERP con el costo normalizado.
+
+## Topología real de Cuenca con costos provisionales (paso 57, 2026-12-04)
+
+`cuantica/elementos/57_qubo_cuenca_osm.py` lee la red SUMO de OSM de la tesis ([[entidades/red-osm-cuenca]]: 375 programas semafóricos) y arma el QUBO con `qubo_red.py`.
+- **La topología es real; los costos son provisionales:**
+  - flujo = carriles × flujo típico por carril según la jerarquía de OSM;
+  - ciclo de 90 s (el que pone netconvert);
+  - retraso de Webster;
+  - 10 s de parada extra si se rompe una onda verde.
+- **Planes:** 2 por semáforo: priorizar el eje del acceso de mayor flujo o el otro, con un reparto del verde de 60/40.
+- **Corredores:** semáforos unidos por una calle de 500 m o menos (777 pares). Cada extremo tiene su propio eje, así que la arista es una matriz 2×2 propia (tipo `matriz` en la biblioteca).
+
+| Red | Frustración | Sin coordinar | Óptimo (ILP) | Mejora | Recocido (10N pasos) | QAOA p = 3 |
+|---|---|---|---|---|---|---|
+| Cuenca completa: 375 semáforos, 777 corredores | **sí** | 3008,7 veh·h/h | 2851,8 en **0,4 s** | 5,2 % (105 semáforos cambian de plan) | nunca llega al óptimo en 100 corridas (mejor 2872,8) | — |
+| Centro Histórico: 16 semáforos alrededor de Miguel Vélez (conteos 81, 82 y 86) | **sí** | 67,0 | 58,7 (igual que la fuerza bruta) | 12,4 % | P = 0,26 | P = 0,018 por disparo, r = 0,246 |
+
+- **La frustración aparece sola con la geometría real:** alrededor de ciertos ciclos de calles los ejes no encajan. Por eso el corte mínimo no sirve y hay que usar ILP o recocido.
+- **El ILP resuelve la ciudad entera de forma exacta en menos de medio segundo.** El recocido con un presupuesto mínimo queda a menos del 1 % del óptimo.
+- Se supone que coordinar rinde: entre 5 % y 12 % menos costo que dejar que cada semáforo elija por su cuenta. **Es una cifra ilustrativa:** los costos son provisionales y no se validó en SUMO.
+
 ## Resultados
 
 | Método | Resultado |
@@ -121,8 +168,8 @@ Orden acordado el 2026-12-04. Es el siguiente paso **después** de cerrar la som
 
 1. **Hecho (2026-12-04, paso 54).** Constructor de QUBO general en `cuantica/`: grafo cualquiera (N, Kᵢ, aristas de corredor y de conflicto) → Q. Se resuelve con fuerza bruta, búsqueda local, recocido, corte mínimo, ILP y QAOA, todos con la misma función de costo.
 2. **Hecho (2026-12-04, paso 55).** Instancias con frustración y escalado de 8 a 20 qubits: QAOA frente a recocido, para saber si la vía cuántica aporta o basta con los métodos clásicos sobre el mismo QUBO.
-3. **(ya) Optimizador de QAOA:** probar inicialización por interpolación de p a p+1, más iteraciones y otro optimizador, para ver si p > 1 mejora.
-4. **(ya) Topología real de Cuenca con costos provisionales:** corredores y conflictos desde [[entidades/red-osm-cuenca]] y desde el grafo de 5 intersecciones de la tesis, con las demandas por defecto de SUMO.
-5. **(ya) Página del repositorio `gemelos-digitales`** en el wiki.
+3. **Hecho (2026-12-04, paso 56).** Optimizador de QAOA: probar inicialización por interpolación de p a p+1, más iteraciones y otro optimizador, para ver si p > 1 mejora.
+4. **Hecho (2026-12-04, paso 57).** Topología real de Cuenca con costos provisionales: corredores y conflictos desde [[entidades/red-osm-cuenca]] y desde el grafo de 5 intersecciones de la tesis, con las demandas por defecto de SUMO.
+5. **Hecho (2026-12-04).** Página [[entidades/repositorio-gemelos-digitales]] en el wiki.
 6. **(tras la tesis) Costos dᵢₖ reales** a partir de los flujos fusionados de OE3.
 7. **(tras la tesis) Nivel supervisor en SUMO**, comparado contra Webster, Gap-Fuzzy y DQN con datos de Cuenca. Solo entonces podría afirmarse algún beneficio.

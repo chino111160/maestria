@@ -2378,3 +2378,10 @@ Se añadió a `Gemelo Digital/gemelos-digitales_contenido.docx` la sección 8 «
 
 ## [2026-12-04] sintesis | QUBO semafórico general: constructor (paso 54) y experimento de frustración y escalado (paso 55)
 Se hicieron los puntos 1 y 2 del orden anotado en «Pendiente». La biblioteca `cuantica/elementos/qubo_red.py` construye el QUBO de una red cualquiera y lo resuelve con fuerza bruta, corte mínimo, ILP, búsqueda local, recocido y QAOA. El paso 54 la verifica: reproduce el paso 7, el QAOA propio coincide con PennyLane, el corte mínimo es exacto sin frustración, la penalización one-hot funciona y el ILP resuelve 400 intersecciones en 0,9 s. El paso 55 compara redes con y sin frustración de N = 6 a 20: QAOA supera al azar hasta unas 5000 veces, pero pierde contra el recocido y cae más rápido con N; la frustración no volvió difíciles las redes. Conclusión: para redes semafóricas bastan los métodos clásicos sobre el mismo QUBO. Ver [QUBO semafórico](sintesis/qubo-semaforico-qaoa.md).
+
+## [2026-12-04] sintesis | QUBO semafórico: optimizadores de QAOA (paso 56), topología real de Cuenca (paso 57) y página del repositorio gemelos-digitales
+Se hicieron los puntos 3, 4 y 5 del pendiente de [QUBO semafórico](sintesis/qubo-semaforico-qaoa.md).
+- **Paso 56:** el estancamiento de QAOA en el paso 7 se debía a no normalizar el costo. INTERP es el mejor optimizador: P(óptimo) 0,59 a p = 6 con unas 20 veces menos evaluaciones.
+- **Paso 57:** QUBO sobre la red SUMO de OSM (375 semáforos y 777 corredores), con costos provisionales de Webster según la jerarquía vial. La red sale frustrada sola. El ILP da el óptimo en 0,4 s, con un 5,2 % menos costo que sin coordinar, y un 12,4 % menos en la subred de 16 semáforos de Miguel Vélez, donde QAOA con p = 3 acierta el 1,8 % de los disparos y el recocido el 26 % de las corridas.
+- **Página nueva:** [repositorio-gemelos-digitales](entidades/repositorio-gemelos-digitales.md). Se corrigió la ruta del Word, que ahora está en `Gemelo Digital/gemelos-digitales/`.
+- **Biblioteca `qubo_red.py`:** acepta aristas de tipo `matriz`.

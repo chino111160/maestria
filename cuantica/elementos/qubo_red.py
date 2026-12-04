@@ -31,15 +31,19 @@ from scipy.optimize import Bounds, LinearConstraint, milp, minimize
 # --------------------------------------------------------------------------- red
 class Red:
     def __init__(self, d, aristas, s=None):
-        """d[i] = retrasos locales de i por plan; aristas = [(i, j, tipo, w)]."""
+        """d[i] = retrasos locales de i por plan; aristas = [(i, j, tipo, w)].
+
+        tipo 'matriz': w es directamente la matriz K_i x K_j de costos de interaccion
+        (la usa el paso 57, donde cada extremo tiene su propio eje de la calle que los une)."""
         self.d = [np.asarray(x, float) for x in d]
         self.N = len(self.d)
         self.K = [len(x) for x in self.d]
         self.s = [np.asarray(x, float) for x in s] if s is not None else \
             [np.linspace(0.0, 1.0, k) for k in self.K]
-        self.aristas = [(int(i), int(j), t, float(w)) for i, j, t, w in aristas]
-        assert all(t in ("corredor", "conflicto") for _, _, t, _ in self.aristas)
-        assert all((x >= 0).all() for x in self.d) and all(w >= 0 for *_, w in self.aristas)
+        self.aristas = [(int(i), int(j), t, np.asarray(w, float) if t == "matriz" else float(w))
+                        for i, j, t, w in aristas]
+        assert all(t in ("corredor", "conflicto", "matriz") for _, _, t, _ in self.aristas)
+        assert all((x >= 0).all() for x in self.d) and all(np.all(np.asarray(w) >= 0) for *_, w in self.aristas)
         self.M = [self._matriz(a) for a in self.aristas]
         self.vecinos = [[] for _ in range(self.N)]       # (indice de arista, otro extremo, soy_i)
         for e, (i, j, _, _) in enumerate(self.aristas):
@@ -48,6 +52,9 @@ class Red:
 
     def _matriz(self, a):
         i, j, t, w = a
+        if t == "matriz":
+            assert w.shape == (self.K[i], self.K[j])
+            return w
         if t == "corredor":
             Ki, Kj = self.K[i], self.K[j]
             return w * (np.arange(Ki)[:, None] != np.arange(Kj)[None, :]).astype(float)
@@ -287,7 +294,7 @@ def recocido(red, rng, pasos, T0=None):
     p = [int(rng.integers(k)) for k in red.K]
     c = red.costo(p)
     if T0 is None:
-        T0 = np.mean([w for *_, w in red.aristas]) + np.mean([np.ptp(x) for x in red.d])
+        T0 = (np.mean([M.max() for M in red.M]) if red.M else 0.0) + np.mean([np.ptp(x) for x in red.d])
     mejor, mejor_p = c, list(p)
     for t in range(pasos):
         T = T0 * (1 - t / pasos) + 1e-3

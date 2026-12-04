@@ -1,0 +1,58 @@
+---
+tipo: entidad
+modulo: [M4, M5, M7, M8]
+tags: [gemelo-digital, tesis-antecedente, vision, yolo, fusion, kalman, control-semaforico, webster, fuzzy, dqn, sumo, dashboard, iota, criptografia-poscuantica, qubo]
+fecha_creacion: 2026-12-04
+fecha_actualizacion: 2026-12-04
+fuentes: 2
+estado: archivado
+---
+
+# Repositorio `gemelos-digitales` (etapa «Gemelo Digital» de la tesis)
+
+Proyecto de código de la etapa en que la tesis se planteaba como **gemelo digital**, de mayo a octubre de 2026: «Gemelos digitales para una movilidad urbana sostenible en Cuenca, Ecuador». Hoy la tesis es [[../tesis/protocolo|SynchroCity]], una sombra digital unidireccional (ver [[../tesis/bitacora]]). Por la convención de términos de `CLAUDE.md`, este proyecto queda en `Gemelo Digital/` como antecedente y como aplicación general. Por eso el estado es «archivado»: no es la línea activa de la tesis.
+
+- **Ubicación:** `Gemelo Digital/gemelos-digitales/` (antes en `Documents\gemelos-digitales\`). Tiene su propio repositorio, `chino111160/gemelos-digitales`, y el repo principal lo ignora (`.gitignore`), igual que los demás proyectos con repositorio propio. Su `.venv` ocupa 1,1 GB.
+- **Fuentes:** el código y los README del proyecto, y el inventario `Gemelo Digital/gemelos-digitales/gemelos-digitales_contenido.docx` del 4-dic-2026. Ese Word incluye una sección 8 de computación cuántica (ver más abajo).
+- **Datos casi todos sintéticos:** los conteos, Google Traffic y los históricos de la EMOV-EP son simulados. Los resultados salen de un simulador interno en Python, no de SUMO. Sirven para probar el flujo de trabajo, **no son resultados de la tesis**.
+
+## Estructura (una carpeta por objetivo del protocolo de entonces)
+
+| Fase | Qué hay |
+|---|---|
+| 1. Estado del arte | Solo el README: plan PRISMA simplificado. El OE1 vigente vive en el submódulo SLR ([[slr-articulo-oe1]]). |
+| 2. Visión | YOLOv8 y ByteTrack, conteo por línea virtual y exportador a series de tiempo. Solo hay un conteo de prueba generado. |
+| 3. Fusión | ETL de tres fuentes (dos de ellas simuladas) y [[../conceptos/filtro-de-kalman\|filtro de Kalman]] 1D por intersección. La tesis actual usa [[../conceptos/fusion-bayesiana-de-datos\|fusión bayesiana]]. |
+| 4. Control | Webster dinámico (recalcula cada 60 s), Gap-Fuzzy de Mamdani (25 reglas, *gap-out* de 2 s) y DQN (6→256→256→4, tres recompensas). La línea base es un ciclo fijo de 90 s. |
+| 5. SUMO | Una intersección genérica escrita a mano, no la red de Cuenca (esa está en [[red-osm-cuenca]]). 9 escenarios × 5 semillas, co-simulación con [[../conceptos/sumo-traci\|TraCI]] y un respaldo interno, y estadística (IC95, Shapiro-Wilk, ANOVA o Kruskal-Wallis, Tukey). |
+| 6. Integración | Núcleo del gemelo, API Flask con Socket.IO en `127.0.0.1:5000`, dashboard (el mismo diseño de `Gemelo Digital/prototipo_dashboard_2026-05/`), cuadro de mando integral con 4 perspectivas, reporte PDF y auditoría. |
+| Pruebas | 11 pruebas unitarias; todas pasan (4-dic-2026). |
+
+**Auditoría con IOTA:**
+- Es un registro local al que solo se pueden agregar entradas, con HMAC y hash encadenado por lote de conteos, sin flujos ni identificadores.
+- Prepara un «sobre de anclaje» para IOTA Testnet, pero **nunca lo envía**, así que hoy la inmutabilidad es solo local.
+- La criptografía poscuántica (`pq_benchmark.py`, firmas ML-DSA-65 de FIPS 204) **no es computación cuántica**: resiste ataques cuánticos y no acelera nada.
+
+## Resultados guardados (simulador interno, 10 réplicas)
+
+- **Escenarios bajo y medio:** Gap-Fuzzy reduce el retraso un 71 % frente al tiempo fijo, Webster entre 41 % y 50 % y DQN entre 24 % y 65 %.
+- **Escenarios alto y muy alto:** la intersección está sobresaturada y ningún controlador mejora (diferencias de −1 % a +3 %).
+- El README pide 30 réplicas y el experimento guardado usa 10.
+
+## Computación cuántica: sección 8 del Word y pasos 54 a 57 de `cuantica/`
+
+La sección 8 del Word plantea, a partir de [[proyecto-cuantica]], la coordinación de una red de N intersecciones con Kᵢ planes como QUBO, Ising y QAOA. Es solo documentación: no se trasladó código al repositorio, que controla una sola intersección. El desarrollo y los experimentos están en [[../sintesis/qubo-semaforico-qaoa]]: constructor general, frustración y escalado, optimizadores de QAOA y topología real de Cuenca. La conclusión es que los métodos clásicos sobre el mismo QUBO bastan y no hay evidencia de ventaja cuántica.
+
+## Qué se reutiliza para SynchroCity
+
+Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).
+
+## Pendientes del repositorio
+
+- Hay trabajo sin commitear: el último commit es del 25-may-2026. Lo de octubre está solo en el disco: la auditoría, la prueba poscuántica, el cuadro de mando, las pruebas y `requirements-quantum.txt`.
+- Hay que sacar de git `fase6_integracion/api/server.log`, que está versionado y cambia en cada ejecución.
+- Las listas de estado de los README de cada fase siguen sin marcar.
+
+## Ver también
+
+[[programa-gemelos-digitales-escuela-global]] (el curso externo, otra aplicación de «gemelo digital»), [[digital-shadows-repositorio]] (la sombra digital del director), [[../tesis/estado-del-arte]]
