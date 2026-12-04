@@ -2334,3 +2334,7 @@ Commits en el submódulo:
 En el repo principal salen del índice `sombra digital/Busquedas/` (52 archivos), `Hoja_extraccion_revision_OE1.xlsx` y `Mensaje_segundo_revisor.md`, que ahora viven en el submódulo. Se quitaron sus reglas de `.gitignore`. Se actualizaron `entidades/slr-articulo-oe1.md` (nuevo rol y archivos), `tesis/bitacora.md`, `tesis/marco-comparativo.md` (ruta), `index.md` y `CLAUDE.md`.
 
 Los commits del submódulo **no se han subido** al fork. Hay que subirlos antes que el repo principal, porque el puntero apunta a `145b0f9`.
+
+## [2026-12-04] lint | Depuración de M4_Ciencia de Datos
+
+Sin duplicados grandes ni copias en el resto del vault. A pedido del usuario pasaron a `reciclaje/` dos duplicados exactos (MD5): `household_power_consumption(1)/`, que solo tenía una copia de `tarifas_mensuales.csv`, y `proceso 7a.rmp`, idéntico a `proceso 6a.rmp`. Se conservan los tres archivos de Household Power, porque son versiones distintas del dataset (columnas y número de filas diferentes). Actualizadas [[modulos/m4-ciencia-datos]] y [[entidades/practicas-rapidminer-consumo-electrico]].

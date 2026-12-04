@@ -3,14 +3,14 @@ tipo: entidad
 modulo: [M4]
 tags: [rapidminer, altair-ai-studio, practicas, consumo-electrico, trabajo-entregado]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-09-16
+fecha_actualizacion: 2026-12-04
 fuentes: 1
 estado: activo
 ---
 
 # Prácticas RapidMiner/Altair AI Studio — consumo eléctrico doméstico
 
-18 prácticas guiadas (`Enunciado Practica-1.pdf` a `-18.pdf`, más `Enunciado Prueba-1/2.pdf` y `Enunciado Examen-Práctica.pdf`) del módulo [[../modulos/m4-ciencia-datos|M4]], todas construidas alrededor del mismo caso de estudio (consumo eléctrico doméstico, datasets `Household_Power_Cleaned.csv/txt`, `household_power_consumption(1)/(2)`) siguiendo el ciclo CRISP-DM completo: comprensión de datos → preprocesamiento → modelado → evaluación.
+18 prácticas guiadas (`Enunciado Practica-1.pdf` a `-18.pdf`, más `Enunciado Prueba-1/2.pdf` y `Enunciado Examen-Práctica.pdf`) del módulo [[../modulos/m4-ciencia-datos|M4]], todas construidas alrededor del mismo caso de estudio (consumo eléctrico doméstico, datasets `Household_Power_Cleaned.csv/txt`, `household_power_consumption(2)`) siguiendo el ciclo CRISP-DM completo: comprensión de datos → preprocesamiento → modelado → evaluación.
 
 ## Procesos RapidMiner entregados (evidencia real de trabajo)
 
@@ -19,7 +19,7 @@ Los `.rmp` (procesos de Altair AI Studio) encontrados en el vault confirman ejec
 | Archivo | Operadores clave | Corresponde a |
 |---|---|---|
 | `Practica-8a.rmp` | `select_attributes`, `set_role`, `nominal_to_date`, `normalize`, `parse_numbers`, `replace` | Limpieza/tipado de datos — ver [[../conceptos/preprocesamiento-de-datos-crisp-dm]] |
-| `proceso 6a.rmp`, `proceso 7a.rmp` | `filter_examples`, `map`, `remove_duplicates`, `replace_missing_values`, `parse_numbers`, `write_csv` | Limpieza de valores faltantes/duplicados (Practica 6 y 7, ver respuestas abajo) |
+| `proceso 6a.rmp` (y `proceso 7a.rmp`, idéntico, en `reciclaje/`) | `filter_examples`, `map`, `remove_duplicates`, `replace_missing_values`, `parse_numbers`, `write_csv` | Limpieza de valores faltantes/duplicados (Practica 6 y 7, ver respuestas abajo) |
 | `proceso 7b.rmp` | `aggregate`, `concurrency:join`, `nominal_to_date` | Agregación de consumo/costo por año-mes (Practica 7a) |
 | `Prueba 1/Prueba-1a..1d.rmp` (4 archivos) | `filter_examples`, `append`, `aggregate`, `discretize_by_bins`, `replace_missing_values` | Prueba 1 — filtrado, agregación y discretización progresivas |
 
@@ -45,7 +45,7 @@ Este examen integra en un solo caso todo el pipeline CRISP-DM del curso: limpiez
 
 ## Fuentes
 
-- `M4_Ciencia de Datos/Practica-8a.rmp`, `proceso 6a.rmp`, `proceso 7a.rmp`, `proceso 7b.rmp`, `Prueba 1/Prueba-1a-d.rmp`
+- `M4_Ciencia de Datos/Practica-8a.rmp`, `proceso 6a.rmp`, `proceso 7b.rmp` (`proceso 7a.rmp`, copia de `6a`, está en `reciclaje/`), `Prueba 1/Prueba-1a-d.rmp`
 - `M4_Ciencia de Datos/Practica 6 Respuestas.docx`, `Practica 7 respuestas.docx`, `Taller 2c.docx`, `taller n4.docx`, `taller 21 de abril.docx`, `Examen-Practica CCDD.docx`
 
 ## Ver también

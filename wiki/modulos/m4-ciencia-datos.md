@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M4]
 tags: [ciencia-de-datos, machine-learning, estadistica, crisp-dm, altair-ai-studio]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-12-03
+fecha_actualizacion: 2026-12-04
 fuentes: 17
 estado: completo
 ---
@@ -21,13 +21,13 @@ Curso del profesor [[../entidades/mauricio-espinoza|Mauricio Espinoza Mejía]], 
 - [x] `4a-e. Preprocesamiento Datos - parte1-5.pdf` — preparación de datos (fase 3): selección, limpieza, construcción, integración, formato (discretización/normalización/estandarización) → [[../conceptos/preprocesamiento-de-datos-crisp-dm]]
 - [x] `5a. Modelos Clasificación - parte1 (Arboles Decision).pdf`, `5d. ...parte4 (Vecinos cercanos Knn).pdf`, `5f. Regresion Lineal.pdf`, `5g. Regresion Logistica.pdf`, `5h. Agrupamiento.pdf` — modelado (fase 4): árboles de decisión (Gini/entropía/ratio de ganancia), KNN, regresión lineal/logística, K-means → [[../conceptos/modelos-de-clasificacion-y-regresion]]
 - [x] `6a. Evaluación y Despligue.pdf`, `6b. Evaluación y Despligue de Datos.pdf` — evaluación (fase 5): optimización de parámetros, métodos de conjunto (bagging, boosting/AdaBoost, voto) → [[../conceptos/evaluacion-y-despliegue-modelos]]
-- [x] Procesos `.rmp` entregados (`Practica-8a`, `proceso 6a/7a/7b`, `Prueba 1/*`) y respuestas docx (`Practica 6/7 respuestas`, `Taller 2c`, `taller n4`, `taller 21 de abril`, `Examen-Practica CCDD`) → [[../entidades/practicas-rapidminer-consumo-electrico]]
+- [x] Procesos `.rmp` entregados (`Practica-8a`, `proceso 6a/7b`, `Prueba 1/*`; `proceso 7a` era idéntico a `6a` y está en `reciclaje/` desde el 2026-12-04) y respuestas docx (`Practica 6/7 respuestas`, `Taller 2c`, `taller n4`, `taller 21 de abril`, `Examen-Practica CCDD`) → [[../entidades/practicas-rapidminer-consumo-electrico]]
 
 ## Fuentes de referencia (no ingeridas en detalle)
 
 - Libros de texto de referencia: *Data Science* (Kelleher, Tierney), *Data Mining: Concepts and Techniques* 3rd Ed. (Han, Kamber, Pei), *Data Science: Concepts and Practice* 2nd Ed., *Exploring Data with RapidMiner* (Chisholm) — bibliografía de apoyo, no examinados página por página.
 - `Enunciado Practica-1.pdf` a `-18.pdf`, `Enunciado Prueba-1/2.pdf`, `Enunciado Examen-Práctica.pdf` — 18+ enunciados de práctica; catalogados como serie única (todos sobre el mismo caso de estudio de consumo eléctrico), no transcritos individualmente — ver resumen de lo efectivamente resuelto en [[../entidades/practicas-rapidminer-consumo-electrico]].
-- Datasets: `Household_Power_Cleaned.csv/txt`, `household_power_consumption(1)/(2)`, `DatosCreditos.xlsx`+diccionario, `census.csv`, `Prueba-1-Datos.csv`, `tarifas_mensuales.csv`.
+- Datasets: `Household_Power_Cleaned.csv/txt`, `household_power_consumption(2)/` (la copia de `tarifas_mensuales.csv` que había en `household_power_consumption(1)/` está en `reciclaje/` desde el 2026-12-04), `DatosCreditos.xlsx`+diccionario, `census.csv`, `Prueba-1-Datos.csv`, `tarifas_mensuales.csv`.
 - El repositorio externo **"Ciencia Datos 2026"** (`AltairRapidMiner/AI Studio/Repositories/Ciencia Datos 2026`, fuera del vault) contiene el conjunto completo de procesos `.rmp` que son los entregables de estos enunciados — mencionado aquí como referencia cruzada, no ingerido (vive fuera de `maestria/`).
 
 ## Conceptos generados
