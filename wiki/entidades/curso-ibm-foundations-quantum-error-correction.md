@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M3]
 tags: [cuantica, curso, ibm-quantum-learning, correccion-de-errores, ruido, fuente-web]
 fecha_creacion: 2026-11-11
-fecha_actualizacion: 2026-11-22
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -48,9 +48,9 @@ Modelo de ruido estocástico independiente (línea base; los dispositivos reales
 
 ## Verificación por simulación
 
-El script `cuantica/08_correccion_errores.py` reproduce las cifras de la Lección 1: error de 3 bits 3p²−2p³ y equilibrio 1/2, equilibrio del código de Shor ≈ 0,0323 y la fórmula 1−(1−p)⁹−9p(1−p)⁸, y que dos errores Y cualesquiera hacen fallar el código (0 de 36 pares corregidos). Detalle en [[entidades/proyecto-cuantica]].
+El script `cuantica/elementos/08_correccion_errores.py` reproduce las cifras de la Lección 1: error de 3 bits 3p²−2p³ y equilibrio 1/2, equilibrio del código de Shor ≈ 0,0323 y la fórmula 1−(1−p)⁹−9p(1−p)⁸, y que dos errores Y cualesquiera hacen fallar el código (0 de 36 pares corregidos). Detalle en [[entidades/proyecto-cuantica]].
 
-El script `cuantica/09_css_toricos.py` comprueba la Lección 3 por fuerza bruta: Shor y Steane son CSS, el código de 5 qubits **no**, y el toroidal da `[[8,2,2]]` y `[[18,2,3]]` con 2L² − 2 generadores independientes; el decodificador y el umbral del 10 % no se verificaron. El script `cuantica/10_tolerancia_fallos.py` comprueba la Lección 4: la propagación en CNOT, las puertas transversales de Steane (H, S† como S lógica, CNOT entre bloques; T^⊗7 no es T lógica), la T por teleportación con T|+> (fidelidad 1 en ambos resultados) y la concatenación en el modelo de capacidad de código (puertas perfectas; no es el teorema del umbral). La parte 5 del script 08 comprueba la Lección 2: con los generadores del curso, Shor da `[[9,1,3]]` y el código de 5 qubits `[[5,1,3]]`.
+El script `cuantica/elementos/09_css_toricos.py` comprueba la Lección 3 por fuerza bruta: Shor y Steane son CSS, el código de 5 qubits **no**, y el toroidal da `[[8,2,2]]` y `[[18,2,3]]` con 2L² − 2 generadores independientes; el decodificador y el umbral del 10 % no se verificaron. El script `cuantica/elementos/10_tolerancia_fallos.py` comprueba la Lección 4: la propagación en CNOT, las puertas transversales de Steane (H, S† como S lógica, CNOT entre bloques; T^⊗7 no es T lógica), la T por teleportación con T|+> (fidelidad 1 en ambos resultados) y la concatenación en el modelo de capacidad de código (puertas perfectas; no es el teorema del umbral). La parte 5 del script 08 comprueba la Lección 2: con los generadores del curso, Shor da `[[9,1,3]]` y el código de 5 qubits `[[5,1,3]]`.
 
 **Relectura directa de la lección 2 (2026-11-22).** `cuantica/elementos/45_formalismo_estabilizador.py` respalda todo lo calculable: conmutación por paridad, observables ±1 de rango 2^(n−1), medida con un control, dimensión 2^(n−r) y proyector como promedio del estabilizador (repetición, 5 qubits, Steane, `[[4,2,2]]`), condición −I, 21 síndromes distintos del Steane, distancia 3, Clifford que conjuga Paulis en Paulis, 4^n/2^r Paulis por síndrome y codificador del Steane con 3 H y 9 CNOT. Matiz: la regla de peso mínimo falla en 147 de 189 errores de peso 2 (d = 3). Sin errores de la página.
 

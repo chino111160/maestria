@@ -2266,3 +2266,13 @@ A pedido del usuario se revisó `Varios/` (unos 1,1 GB). Con las 4 opciones apro
 ## [2026-12-03] lint | Revisión de Musica_Clasica
 
 A pedido del usuario se revisó `Musica_Clasica/` (161 MB: 18 PDF y 37 guías en Word). **No hay nada que retirar.** No quedan duplicados por MD5, porque los únicos ya se habían retirado al depurar `Varios/`. Las guías tampoco se repiten: hay una «de lectura» y una «detallada» por sinfonía, más la «página por página» de Beethoven 5, como las lista `estudio/partituras-sinfonias-guias.md`. Solo se actualizó la línea de duplicados de `Musica_Clasica/LEEME_guias_de_lectura.md`.
+
+## [2026-12-03] lint | Revisión de cuantica
+
+A pedido del usuario se revisó `cuantica/`: 53 scripts en `elementos/`, 8 carpetas `curso-ibm-*` con sus README y lecciones, y `.venv/` (688 MB, ignorado y en uso). **No hay nada que retirar.** No hay duplicados ni cachés fuera de `.venv`. Los scripts 45 a 53 repiten el tema de los 08 a 18, pero no los sustituyen: son la relectura directa de cada lección, mientras que los anteriores comprobaron las paráfrasis de los subagentes, y el wiki registra ambos como pasos distintos.
+
+Lo que sí se corrigió fueron las **rutas viejas de los scripts**, que están en `elementos/`:
+- 15 enlaces rotos `../NN_….py` en los README de `curso-ibm-algoritmos`, `-qec`, `-qml` y `-vad`;
+- 55 menciones `cuantica/NN_….py` en 8 páginas del wiki: `proyecto-cuantica`, las 4 de cursos IBM, `fuentes-nisq-ruido-y-matrices-de-densidad`, `mecanica-cuantica-basica` y `qubo-semaforico-qaoa`.
+
+El log conserva las rutas tal como se escribieron. Tras el cambio no queda ningún enlace roto a un `.py`.

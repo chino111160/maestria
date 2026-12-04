@@ -3,14 +3,14 @@ tipo: sintesis
 modulo: [M3, M5]
 tags: [cuantica, qaoa, qubo, synchrocity, control-semaforico, optimizacion]
 fecha_creacion: 2026-11-11
-fecha_actualizacion: 2026-11-11
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
 
 # QUBO de coordinación semafórica con QAOA (juguete exploratorio)
 
-Puente entre el proyecto personal [[entidades/proyecto-cuantica]] y la tesis [[entidades/synchrocity-algoritmos-m5|SynchroCity]]. Fuente: `cuantica/07_qubo_semaforico.py` (ejecutado el 2026-11-11, PennyLane). **Es un juguete sintético**: 8 intersecciones en malla 2×4 con demandas aleatorias fijas. No usa la topología ni los datos reales de Cuenca, ni el Control Semafórico Adaptativo de la tesis (que evalúa agentes DQN/PPO en SUMO). Sirve para recorrer la tubería completa y medir qué aporta.
+Puente entre el proyecto personal [[entidades/proyecto-cuantica]] y la tesis [[entidades/synchrocity-algoritmos-m5|SynchroCity]]. Fuente: `cuantica/elementos/07_qubo_semaforico.py` (ejecutado el 2026-11-11, PennyLane). **Es un juguete sintético**: 8 intersecciones en malla 2×4 con demandas aleatorias fijas. No usa la topología ni los datos reales de Cuenca, ni el Control Semafórico Adaptativo de la tesis (que evalúa agentes DQN/PPO en SUMO). Sirve para recorrer la tubería completa y medir qué aporta.
 
 ## Formulación
 

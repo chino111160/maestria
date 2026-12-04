@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M3]
 tags: [cuantica, curso, ibm-quantum-learning, algoritmos-cuanticos, fuente-web]
 fecha_creacion: 2026-11-11
-fecha_actualizacion: 2026-11-22
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -51,9 +51,9 @@ Leída completa por un subagente, sin iniciar sesión ni abrir el examen. Solo t
 
 ## Verificación por simulación
 
-`cuantica/20_grover.py` comprueba de la Lección 4: la estructura de G y su rotación de 2θ, la tabla de p(N,1) y las cotas, el caso s = 4 con ambos valores de t, el éxito medio con t uniforme (mínimo 0,4522) y un circuito de 3 qubits (P = 0,945312 como la tabla). **No reproduce** que duplicar T falle y no verifica la cota inferior. 
+`cuantica/elementos/20_grover.py` comprueba de la Lección 4: la estructura de G y su rotación de 2θ, la tabla de p(N,1) y las cotas, el caso s = 4 con ambos valores de t, el éxito medio con t uniforme (mínimo 0,4522) y un circuito de 3 qubits (P = 0,945312 como la tabla). **No reproduce** que duplicar T falle y no verifica la cota inferior. 
 
-`cuantica/19_fase_y_shor.py` comprueba de la Lección 3: la QFT y su circuito de m² puertas o menos, la distribución de QPE y sus dos cotas (mínimo observado 0,4059 ≥ 4/π²; máximo 0,0741 ≤ 1/4), M_a para N = 21 con sus autovectores, el ejemplo r = 6 con m = 5 y m = 4, las fracciones continuas con el mcm de los denominadores, y la fracción de a que no fallan (≥ 0,56 en N impares compuestos no potencia de primo hasta 400; N = 9 da 2/7). La QPE se calcula con álgebra exacta, no con controlled-M_a compilada. `cuantica/18_fundamentos_algoritmicos.py` comprueba de la Lección 2: la Toffoli (filas 4 y 8; 15 puertas con H, T, T†, CNOT), AND/OR/FANOUT reversibles, el XOR booleano (7 puertas, profundidad 4), el circuito Q sobre un sumador completo (con basura y trabajo devueltos a 0), la exponenciación modular por cuadrados repetidos, la factorización del número de 46 dígitos y la división de prueba; las fórmulas de coste de la suma son aritmética sobre los conteos del curso y la medida diferida es una comprobación débil. `cuantica/17_algoritmos_consulta.py` comprueba de la Lección 1: las cuatro funciones de Deutsch, Deutsch–Jozsa (n = 1 a 6) y la fórmula de su estado final, el error probabilista 2^{−k+1}, Bernstein–Vazirani, la tabla de Simon del curso (cumple la promesa; p(y) = 1/4 sobre y·s = 0) y el post-procesado en GF(2) (P(nulo = {0, s}) ≥ 1 − 2^{−r}). Las muestras de Simon del post-procesado salen de la distribución ideal, no de un circuito. No se verificó la cota clásica de Simon.
+`cuantica/elementos/19_fase_y_shor.py` comprueba de la Lección 3: la QFT y su circuito de m² puertas o menos, la distribución de QPE y sus dos cotas (mínimo observado 0,4059 ≥ 4/π²; máximo 0,0741 ≤ 1/4), M_a para N = 21 con sus autovectores, el ejemplo r = 6 con m = 5 y m = 4, las fracciones continuas con el mcm de los denominadores, y la fracción de a que no fallan (≥ 0,56 en N impares compuestos no potencia de primo hasta 400; N = 9 da 2/7). La QPE se calcula con álgebra exacta, no con controlled-M_a compilada. `cuantica/elementos/18_fundamentos_algoritmicos.py` comprueba de la Lección 2: la Toffoli (filas 4 y 8; 15 puertas con H, T, T†, CNOT), AND/OR/FANOUT reversibles, el XOR booleano (7 puertas, profundidad 4), el circuito Q sobre un sumador completo (con basura y trabajo devueltos a 0), la exponenciación modular por cuadrados repetidos, la factorización del número de 46 dígitos y la división de prueba; las fórmulas de coste de la suma son aritmética sobre los conteos del curso y la medida diferida es una comprobación débil. `cuantica/elementos/17_algoritmos_consulta.py` comprueba de la Lección 1: las cuatro funciones de Deutsch, Deutsch–Jozsa (n = 1 a 6) y la fórmula de su estado final, el error probabilista 2^{−k+1}, Bernstein–Vazirani, la tabla de Simon del curso (cumple la promesa; p(y) = 1/4 sobre y·s = 0) y el post-procesado en GF(2) (P(nulo = {0, s}) ≥ 1 − 2^{−r}). Las muestras de Simon del post-procesado salen de la distribución ideal, no de un circuito. No se verificó la cota clásica de Simon.
 
 ## Relectura directa de la Lección 1 (2026-11-22)
 

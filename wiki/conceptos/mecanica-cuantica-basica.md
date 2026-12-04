@@ -3,7 +3,7 @@ tipo: concepto
 modulo: [M3]
 tags: [cuantica, computacion-cuantica, algebra-lineal, qubit, fundamentos]
 fecha_creacion: 2026-11-11
-fecha_actualizacion: 2026-11-11
+fecha_actualizacion: 2026-12-03
 fuentes: 10
 estado: activo
 ---
@@ -102,7 +102,7 @@ Fuente: [[entidades/curso-ibm-basics-of-quantum-information]], Lección 1 «Sing
 
 **Matiz que corrige mi redacción:** el curso presenta la medición clásica como actualización de conocimiento y no usa la expresión «0 y 1 a la vez». Mi texto ya evitaba esa fórmula; lo mantengo.
 
-**Sin respaldo todavía (viene de mi conocimiento general; ver abajo lo que añadió la Lección 2 para la sección 5):** esfera de Bloch y su parametrización, hermiticidad de las Pauli (cierta matemáticamente, el curso no la menciona), irreversibilidad de la medición, no-clonación, la sección 6 entera (ruido y decoherencia), decoherencia/T1/T2, NISQ, matriz de densidad, y la tabla de ventajas de la sección 7. Pendientes de las lecciones 2 a 4 u otra fuente. El orden de bits de Qiskit lo observé en mis propios scripts (`cuantica/02_bell_entrelazamiento.py`); la Lección 2 lo confirma (ver abajo).
+**Sin respaldo todavía (viene de mi conocimiento general; ver abajo lo que añadió la Lección 2 para la sección 5):** esfera de Bloch y su parametrización, hermiticidad de las Pauli (cierta matemáticamente, el curso no la menciona), irreversibilidad de la medición, no-clonación, la sección 6 entera (ruido y decoherencia), decoherencia/T1/T2, NISQ, matriz de densidad, y la tabla de ventajas de la sección 7. Pendientes de las lecciones 2 a 4 u otra fuente. El orden de bits de Qiskit lo observé en mis propios scripts (`cuantica/elementos/02_bell_entrelazamiento.py`); la Lección 2 lo confirma (ver abajo).
 
 ### Lección 2 «Multiple systems» (leída 2026-11-11)
 

@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M4, M3]
 tags: [cuantica, curso, ibm-quantum-learning, machine-learning, kernels, fuente-web]
 fecha_creacion: 2026-11-11
-fecha_actualizacion: 2026-11-11
+fecha_actualizacion: 2026-12-03
 fuentes: 1
 estado: activo
 ---
@@ -52,13 +52,13 @@ Clasificador binario de imágenes de 8 píxeles (línea horizontal o vertical so
 
 ## Verificación por simulación
 
-`cuantica/24_qvc_qnn.py` (lección 5): reproduce el ejemplo de 8 qubits con un simulador propio. Ansatz 1: exactitud de prueba media 0,623 en 5 semillas (curso: 60 %); ansatz 2: 0,973 (curso: 100 %); profundidades de 8 y de 36 qubits y 72 parámetros iguales a los del curso. El reparto de datos y las semillas **no** son los del curso (falta `scikit-learn`). Una regla clásica de una línea clasifica las 200 imágenes al 100 %. No verifica las profundidades transpiladas ni nada de hardware ni los barren plateaus.
+`cuantica/elementos/24_qvc_qnn.py` (lección 5): reproduce el ejemplo de 8 qubits con un simulador propio. Ansatz 1: exactitud de prueba media 0,623 en 5 semillas (curso: 60 %); ansatz 2: 0,973 (curso: 100 %); profundidades de 8 y de 36 qubits y 72 parámetros iguales a los del curso. El reparto de datos y las semillas **no** son los del curso (falta `scikit-learn`). Una regla clásica de una línea clasifica las 200 imágenes al 100 %. No verifica las profundidades transpiladas ni nada de hardware ni los barren plateaus.
 
-`cuantica/23_kernels_cuanticos.py` (lección 4, datos sintéticos): P₀ = kernel, el 35 % de la pregunta del curso (0,90¹⁰ = 0,3487), (1 − p)^N en Monte Carlo, la matriz por mitades y las formas 90 × 90 y 30 × 90. `scikit-learn` no está en `.venv`: se usó ridge con kernel precalculado, no SVC. Observación propia, no del curso: el kernel medio entre puntos al azar cae como ≈ 2⁻ⁿ. No se verifica nada de hardware real.
+`cuantica/elementos/23_kernels_cuanticos.py` (lección 4, datos sintéticos): P₀ = kernel, el 35 % de la pregunta del curso (0,90¹⁰ = 0,3487), (1 − p)^N en Monte Carlo, la matriz por mitades y las formas 90 × 90 y 30 × 90. `scikit-learn` no está en `.venv`: se usó ridge con kernel precalculado, no SVC. Observación propia, no del curso: el kernel medio entre puntos al azar cae como ≈ 2⁻ⁿ. No se verifica nada de hardware real.
 
-`cuantica/22_codificacion_datos.py` (lección 3): basis, amplitude (la lista de amplitudes del curso coincide; la preparación exacta cuesta 1, 4, 11, 26 y 57 CX con 2 a 6 qubits), angle, phase, dense, el recuento de parámetros de efficient_su2, y que `z_feature_map` da un estado producto, `zz_feature_map` equivale a H, P(2x) y R_ZZ y entrelaza, R_ZZ es máximamente entrelazante en π/2, **`pauli_feature_map` es H y un producto de exponenciales exp(−i (α/2) φ_S P) (no exp(i Σ …): la fórmula de la página es esquemática)** y los CX de ZZ y Pauli-XX crecen como n(n−1) frente a n−1 de efficient_su2 y 0 de ZFM. No se verificó la dureza clásica, el conjunto nativo ni las profundidades en hardware.
+`cuantica/elementos/22_codificacion_datos.py` (lección 3): basis, amplitude (la lista de amplitudes del curso coincide; la preparación exacta cuesta 1, 4, 11, 26 y 57 CX con 2 a 6 qubits), angle, phase, dense, el recuento de parámetros de efficient_su2, y que `z_feature_map` da un estado producto, `zz_feature_map` equivale a H, P(2x) y R_ZZ y entrelaza, R_ZZ es máximamente entrelazante en π/2, **`pauli_feature_map` es H y un producto de exponenciales exp(−i (α/2) φ_S P) (no exp(i Σ …): la fórmula de la página es esquemática)** y los CX de ZZ y Pauli-XX crecen como n(n−1) frente a n−1 de efficient_su2 y 0 de ZFM. No se verificó la dureza clásica, el conjunto nativo ni las profundidades en hardware.
 
-`cuantica/21_qml_fundamentos.py` (lecciones 1 y 2, datos sintéticos): mapeo a 3D, SVM primal = dual (con un perceptrón dual), kernel de `unitary_overlap` = |⟨φ|ψ⟩|², K simétrica semidefinida positiva con diagonal 1, error de muestreo de 10 000 shots (0,0038, así que 0,8199 frente a 0,821 es ruido), colapso de capas lineales, f_QNN = cos(x + w) con un qubit, y re-subida de datos (error cuadrático medio 0,18 con 3 bloques frente a 0,81 con 1). No reproduce el ejemplo de 7 qubits (requiere el CSV del curso) y no verifica ninguna ventaja cuántica.
+`cuantica/elementos/21_qml_fundamentos.py` (lecciones 1 y 2, datos sintéticos): mapeo a 3D, SVM primal = dual (con un perceptrón dual), kernel de `unitary_overlap` = |⟨φ|ψ⟩|², K simétrica semidefinida positiva con diagonal 1, error de muestreo de 10 000 shots (0,0038, así que 0,8199 frente a 0,821 es ruido), colapso de capas lineales, f_QNN = cos(x + w) con un qubit, y re-subida de datos (error cuadrático medio 0,18 con 3 bloques frente a 0,81 con 1). No reproduce el ejemplo de 7 qubits (requiere el CSV del curso) y no verifica ninguna ventaja cuántica.
 
 ## Qué NO cubre lo leído
 

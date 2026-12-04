@@ -11,4 +11,4 @@ Portada: <https://quantum.cloud.ibm.com/learning/courses/quantum-machine-learnin
 | 5. QVCs and QNNs | `qvc-qnn` | [leccion-5-qvc-qnn.md](leccion-5-qvc-qnn.md) | leída 2026-11-11 (completa, vía navegador integrado) |
 | Examen | `exam` | — | pendiente; 20 preguntas, mínimo 70 %, dos envíos |
 
-Las lecturas las hacen subagentes (paráfrasis; vídeos e imágenes AVIF no vistos). Verificación: [`../21_qml_fundamentos.py`](../21_qml_fundamentos.py) (lecciones 1 y 2) y [`../22_codificacion_datos.py`](../22_codificacion_datos.py) (lección 3) y [`../23_kernels_cuanticos.py`](../23_kernels_cuanticos.py) (lección 4) y [`../24_qvc_qnn.py`](../24_qvc_qnn.py) (lección 5).
+Las lecturas las hacen subagentes (paráfrasis; vídeos e imágenes AVIF no vistos). Verificación: [`../21_qml_fundamentos.py`](../elementos/21_qml_fundamentos.py) (lecciones 1 y 2) y [`../22_codificacion_datos.py`](../elementos/22_codificacion_datos.py) (lección 3) y [`../23_kernels_cuanticos.py`](../elementos/23_kernels_cuanticos.py) (lección 4) y [`../24_qvc_qnn.py`](../elementos/24_qvc_qnn.py) (lección 5).
