@@ -32,7 +32,7 @@ Pasaron a `reciclaje/`:
 - los PDF de la raíz que repetían los de `Practicas/practica_3/` y `practica_4/`;
 - `Practicas/ejemplos_respaldo_2026-09-20/`.
 
-Las demás carpetas `build/` de la práctica 5 y del proyecto final son *junctions* a `C:\…`, fuera del vault. Siguen en su sitio porque Wokwi las necesita. Ese directorio ocupa unos 1,2 GB y tiene además compilaciones viejas (`p1`–`p3`, `p5v55`, `c2`), que se pueden borrar a mano.
+Las demás carpetas `build/` de la práctica 5 y del proyecto final son *junctions* a `C:\b\…`, fuera del vault. Siguen en su sitio porque Wokwi las necesita. Ese directorio ocupa unos 1,2 GB y tiene además compilaciones viejas (`p1`–`p3`, `p5v55`, `c2`), que se pueden borrar a mano.
 
 ## Fuentes de referencia (no ingeridas en detalle — bajo valor relativo o material externo genérico)
 

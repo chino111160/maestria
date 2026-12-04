@@ -2357,4 +2357,4 @@ A pedido del usuario pasaron a `reciclaje/` 20 elementos (170 MB):
 - los PDF de la raíz que repetían los de `practica_3/` y `practica_4/`;
 - `Practicas/ejemplos_respaldo_2026-09-20/`.
 
-Las otras carpetas `build/` son *junctions* a `C:\…`, fuera del vault (1,2 GB con compilaciones viejas). Se dejaron porque Wokwi las necesita. Actualizadas [[modulos/m6-diseno-electronico-sistemas-embebidos]] y [[entidades/practica-4-simulacion-spice-altium]].
+Las otras carpetas `build/` son *junctions* a `C:\b\…`, fuera del vault (1,2 GB con compilaciones viejas). Se dejaron porque Wokwi las necesita. Actualizadas [[modulos/m6-diseno-electronico-sistemas-embebidos]] y [[entidades/practica-4-simulacion-spice-altium]].
