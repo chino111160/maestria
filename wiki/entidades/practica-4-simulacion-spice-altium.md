@@ -3,14 +3,14 @@ tipo: entidad
 modulo: [M6]
 tags: [altium, spice, simulacion, filtros, opamp, monte-carlo, practica-real]
 fecha_creacion: 2026-10-19
-fecha_actualizacion: 2026-10-26
+fecha_actualizacion: 2026-12-04
 fuentes: 4
 estado: activo
 ---
 
 # Práctica 4 — Simulación SPICE en Altium (rectificador, filtros RC y sumador con opamps)
 
-Cuarta práctica real de M6 (tutor: [[juan-diego-belesaca]]), tras la [[practica-3-fuente-amplificador-microcontrolador]]. Enunciado: `M6_Diseno electronico y sistemas embebidos/guia paractica 4.pdf` (solo imagen). Pide dos esquemáticos con simulación (`Sheet1` y `Sumador`), los análisis OP, transitorio, FFT, AC, barrido de parámetros y Monte Carlo guardados como `.sdf` dentro del proyecto, un informe en formato paper con capturas y tabla teórico contra simulado, y un ZIP con el nombre del alumno.
+Cuarta práctica real de M6 (tutor: [[juan-diego-belesaca]]), tras la [[practica-3-fuente-amplificador-microcontrolador]]. Enunciado: `M6_Diseno electronico y sistemas embebidos/Practicas/practica_4/guia paractica 4.pdf` (solo imagen; la copia idéntica de la raíz de M6 está en `reciclaje/` desde el 2026-12-04). Pide dos esquemáticos con simulación (`Sheet1` y `Sumador`), los análisis OP, transitorio, FFT, AC, barrido de parámetros y Monte Carlo guardados como `.sdf` dentro del proyecto, un informe en formato paper con capturas y tabla teórico contra simulado, y un ZIP con el nombre del alumno.
 
 > **Estado vigente (26-oct-2026):** la entrega es `Practicas/practica_4/Practica_4_genericos/` (proyecto con componentes genéricos) y `entrega_v3/` (informe simplificado de 4 págs. + ZIP). Las versiones 1 y 2 (`P4_Simulacion/`, `Practica_4/`, `entrega/`, `entrega_v2/`) se movieron a `reciclaje/` con su misma ruta; las secciones de abajo describen cómo se llegó hasta aquí.
 

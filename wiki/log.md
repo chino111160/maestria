@@ -2348,3 +2348,13 @@ A pedido del usuario pasaron a `reciclaje/` 27 elementos (47,4 GB):
 - 21 capturas de IoT-23 que no usa ningún código ni informe. Quedan la 34-1 y la 1-1.
 
 Se detectó que el repo anidado `Deteccion de Anomalias/` tiene 6 archivos versionados que faltan en disco desde antes de junio; se pueden recuperar con `git restore`. Actualizadas [[modulos/m5-redes-complejas]] y [[entidades/practica-deteccion-anomalias-botnets-m5]].
+
+## [2026-12-04] lint | Depuración de M6_Diseno electronico y sistemas embebidos
+
+A pedido del usuario pasaron a `reciclaje/` 20 elementos (170 MB):
+- el `build/` del Tema 1;
+- 13 carpetas `History/` de Altium;
+- los PDF de la raíz que repetían los de `practica_3/` y `practica_4/`;
+- `Practicas/ejemplos_respaldo_2026-09-20/`.
+
+Las otras carpetas `build/` son *junctions* a `C:\…`, fuera del vault (1,2 GB con compilaciones viejas). Se dejaron porque Wokwi las necesita. Actualizadas [[modulos/m6-diseno-electronico-sistemas-embebidos]] y [[entidades/practica-4-simulacion-spice-altium]].

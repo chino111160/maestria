@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M6]
 tags: [electronica, pcb, altium, sistemas-embebidos]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-12-03
+fecha_actualizacion: 2026-12-04
 fuentes: 9
 estado: activo
 ---
@@ -23,6 +23,16 @@ Diseño de PCB y esquemáticos con Altium Designer, ejemplos jerárquicos, prác
 - [x] `practica_2/` (2026-09-29) — tarea real de clase: shield para Arduino Uno con regulador buck TPS562201 a 5V y banco de 2 LED de alta potencia a 12V, en construcción en Altium. Ver [[practica-2-shield-arduino-tps562201]].
 - [x] `practica_3/` (2026-10-05) — tarea real de clase sin enunciado: rehacer en Altium un proyecto jerárquico de 5 hojas de referencia (hoja superior, fuente 5 V/12 V, amplificador de audio con LM386, circuito con dsPIC30F4011 + DAC0808 y tornillos de montaje); compila sin errores. Ver [[practica-3-fuente-amplificador-microcontrolador]].
 - [x] `DISEÑOELECTRÓNICOYSISTEMASEMBEBIDOS.pdf` (2026-09-16) — resultó ser un horario de profesores de 1 página (`formato_horario_profesores Juan Belesaca-signed.pdf`), sin contenido de curso; no genera página propia.
+
+## Depuración (2026-12-04)
+
+Pasaron a `reciclaje/`:
+- la carpeta `build/` del Tema 1, compilada en Docker;
+- el historial local de Altium (`History/`) de `ejemplos/` y de las prácticas;
+- los PDF de la raíz que repetían los de `Practicas/practica_3/` y `practica_4/`;
+- `Practicas/ejemplos_respaldo_2026-09-20/`.
+
+Las demás carpetas `build/` de la práctica 5 y del proyecto final son *junctions* a `C:\…`, fuera del vault. Siguen en su sitio porque Wokwi las necesita. Ese directorio ocupa unos 1,2 GB y tiene además compilaciones viejas (`p1`–`p3`, `p5v55`, `c2`), que se pueden borrar a mano.
 
 ## Fuentes de referencia (no ingeridas en detalle — bajo valor relativo o material externo genérico)
 
