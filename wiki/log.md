@@ -2318,3 +2318,19 @@ Nota: el mayor ocupante es `Introduccion a la investigacion de operaciones.pdf` 
 A pedido del usuario, se retiró a `reciclaje/` el archivo `sombra digital/Desarrollo y produccion/SLR/=6.5`. Tenía 20 bytes, solo con el texto «==== Q y validacion»: una salida redirigida por error. No pertenecía al submódulo, que queda sin cambios pendientes. Se quitó de `.gitignore` la regla que lo ignoraba.
 
 En la misma consulta se aclaró que esa carpeta **es** un clon del repo del director (`origin` = `Pbarbecho/SLR---Efrain`; `fork` = `chino111160/SLR---Efrain`). El trabajo del SLR está en la rama `slr-oe1-prisma` (commits `56328b9` y `35b90bd`), propuesta en la PR #1; `main` sigue con el «Initial Overleaf Import». Ver [[entidades/slr-articulo-oe1]].
+
+## [2026-12-04] sintesis | El repo SLR pasa a ser el hogar del OE1 final
+
+Por decisión del usuario, el OE1 final, es decir, la revisión sistemática definitiva, se desarrolla en el submódulo `sombra digital/Desarrollo y produccion/SLR/`, en la rama nueva `oe1-final` del fork. La PR #1 queda intacta.
+
+Commits en el submódulo:
+- **`d4821a2`:**
+  - `slr_oe1.tex`, documento maestro con el **Anexo 1 íntegro**: 6 secciones, 5 tablas, PRISMA y 75 citas. Compila con `pdflatex`, `bibtex` y dos `pdflatex` más, y da 21 págs. sin errores ni referencias indefinidas;
+  - `CAMBIOS.md`;
+  - `refs.bib`, que pasa de 44 a 100 entradas: todo `referencias.bib` del protocolo, más `kitchenham2007guidelines`;
+  - `datos/`, con los insumos trasladados desde `sombra digital/`: `Busquedas/`, la hoja de extracción, el protocolo de la revisión, las guías de cribado y de pasos, y el material del segundo revisor, más un `LEEME`.
+- **`145b0f9`:** los CSV derivados de `Busquedas/` no se versionan, igual que antes en el repo principal.
+
+En el repo principal salen del índice `sombra digital/Busquedas/` (52 archivos), `Hoja_extraccion_revision_OE1.xlsx` y `Mensaje_segundo_revisor.md`, que ahora viven en el submódulo. Se quitaron sus reglas de `.gitignore`. Se actualizaron `entidades/slr-articulo-oe1.md` (nuevo rol y archivos), `tesis/bitacora.md`, `tesis/marco-comparativo.md` (ruta), `index.md` y `CLAUDE.md`.
+
+Los commits del submódulo **no se han subido** al fork. Hay que subirlos antes que el repo principal, porque el puntero apunta a `145b0f9`.

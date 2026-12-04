@@ -14,6 +14,15 @@ Registro narrado del avance real de la tesis (distinto de [log.md](../log.md), q
 
 ---
 
+## [2026-12-04] El repositorio SLR pasa a ser el hogar del OE1 final
+
+Decisión del usuario: la revisión sistemática **final** del OE1 se desarrolla en el repositorio SLR, el submódulo `sombra digital/Desarrollo y produccion/SLR/`. Ese repo debe tener **todos los elementos del Anexo 1** del protocolo como punto de partida, y crecer de forma incremental con lo que se encuentre durante la tesis. Se acordó lo siguiente:
+- un **documento maestro** aparte, `slr_oe1.tex`, con el Anexo 1 íntegro, que se va ampliando; el artículo corto IEEE se alimenta de él cuando toque publicar;
+- los **insumos** de la revisión se trasladan a `datos/`;
+- se trabaja en una **rama nueva**, `oe1-final`, para no mezclar con la PR #1 que el director tiene abierta.
+
+Antes, el repo solo tenía el artículo de 5 páginas. Le faltaban la línea de investigación, la tabla de palabras clave, la de estudios semilla, la de los 53 incluidos y la de literatura complementaria, además de 31 de las 75 referencias que cita el Anexo. Detalle en [[../entidades/slr-articulo-oe1]].
+
 ## [2026-12-03] Datos abiertos y zona de estudio abierta
 
 - Se descargaron los [[conteos-movilidad-2023]] y la [[red-osm-cuenca]].

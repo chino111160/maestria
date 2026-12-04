@@ -95,13 +95,7 @@ M6_Diseno electronico y sistemas embebidos/Practicas/practica_4/P4_Simulacion/
 M6_Diseno electronico y sistemas embebidos/ejemplos/out.txt
 .obsidian/workspace.json
 
-# Busquedas (OE1): se versionan scripts, consultas, exportaciones originales y decisiones; lo derivado se regenera con unir_y_deduplicar.py y preparar_cribado.py
-sombra digital/Busquedas/union_con_ACM/
-sombra digital/Busquedas/union_con_IEEE/
-sombra digital/Busquedas/Registros_unidos.csv
-sombra digital/Busquedas/Rayyan_import.csv
-sombra digital/Busquedas/Rayyan_import_priorizado.csv
-sombra digital/Busquedas/Cribado_priorizado.csv
+# Busquedas (OE1): desde 2026-12-04 vive en el submódulo SLR (datos/Busquedas/), con su propio .gitignore
 
 # Instaladores y binarios de terceros (ISO, ejecutables, DLL, comprimidos) — GitHub rechaza >100 MB; se quedan solo locales
 *.iso

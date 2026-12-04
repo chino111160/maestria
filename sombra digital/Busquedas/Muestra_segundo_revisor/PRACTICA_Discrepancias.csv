@@ -1,8 +1,0 @@
-﻿ID,fila_en_Cribado,estrato,revisor_1,revisor_2,motivo_revisor_1,motivo_revisor_2,titulo,decision_final
-R0622,755,Baja,Excluir,Duda,EC2,,"Exploring the Synergy of Blockchain, IoT, and Edge Computing in Smart Traffic Management across Urban Landscapes",
-R0576,565,Media,Excluir,Duda,EC2,,AI-Powered Vehicle Count Prediction for Smart City Traffic Management,
-R0587,423,Media,Duda,Excluir,Detección del estado del semáforo para sistemas de temporización; revisar si controla,EC2,Vision-Based Traffic Signal Light Detection for Intelligent Signal Timing Systems,
-R0013,407,Media,Excluir,Duda,EC2: Revisión de LLM para ITS en general; no es control semafórico,,TrafficMind: A System-Oriented Review of Large Language Models for Intelligent Transportation Systems,
-R0642,619,Media,Duda,Excluir,Percepción o estimación de tráfico; el resumen no muestra control semafórico,EC2,Improving coverage rate for urban link travel time prediction using probe data in the low penetration rate environment,
-R1071,1075,Baja,Excluir,Duda,EC2: Sin términos de semáforo ni control de intersecciones en el título ni el resumen,,SIS-IDAI System in the Performance of Vehicle Counting in Different Road Scenarios in the City of Huancayo,
-R0932,936,Baja,Excluir,Duda,EC2: Sin términos de semáforo ni control de intersecciones en el título ni el resumen,,A Lightweight Digital-Twin-Based Framework for Edge-Assisted Vehicle Tracking and Collision Prediction,

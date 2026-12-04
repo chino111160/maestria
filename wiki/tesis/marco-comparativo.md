@@ -70,7 +70,7 @@ Además, la extracción tenía vacío el porcentaje de mejora de varios de ellos
 
 ## 4. Búsqueda dirigida del 28-oct-2026 (fuera de PRISMA)
 
-Se consultó OpenAlex con 14 cadenas por tema (`Busquedas/busqueda_dirigida.py`, resultados en `Busquedas/Busqueda_dirigida_resultados.csv`, 12 resultados por cadena, desde 2018). No es una revisión sistemática: busca confirmar o refutar los vacíos del apartado 1. Resultados:
+Se consultó OpenAlex con 14 cadenas por tema (`Busquedas/busqueda_dirigida.py`, resultados en `Busquedas/Busqueda_dirigida_resultados.csv`, hoy en `sombra digital/Desarrollo y produccion/SLR/datos/Busquedas/`, 12 resultados por cadena, desde 2018). No es una revisión sistemática: busca confirmar o refutar los vacíos del apartado 1. Resultados:
 
 | Vacío que se quería confirmar | Resultado |
 |---|---|

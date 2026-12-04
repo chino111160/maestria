@@ -3,16 +3,23 @@ tipo: entidad
 modulo: [M1]
 tags: [tesis, oe1, prisma, kitchenham, slr, latex, pr]
 fecha_creacion: 2026-11-24
-fecha_actualizacion: 2026-11-24
+fecha_actualizacion: 2026-12-04
 fuentes: 4
 estado: activo
 ---
 
-# Artículo del SLR (OE1) en formato IEEE, y su PR al director
+# Repositorio del OE1: revisión sistemática final, artículo IEEE y PR al director
+
+> **Decisión del 2026-12-04:** este repositorio es **donde se desarrolla el OE1 final** de la tesis, es decir, la revisión sistemática definitiva. Parte del **Anexo 1 completo** del protocolo y se amplía de forma **incremental** con todo lo que aparezca durante la tesis.
+> - **Rama de trabajo:** `oe1-final` del fork `chino111160/SLR---Efrain`, creada desde `slr-oe1-prisma`. La PR #1 (el artículo) no se toca.
+> - **Documento maestro:** `slr_oe1.tex`. Reproduce íntegro el Anexo 1: 6 secciones, palabras clave, PRISMA, registros por base, estudios semilla, los 53 incluidos, calidad, observaciones y literatura complementaria, con 75 citas. Ocupa 21 páginas.
+> - **Registro de ampliaciones:** `CAMBIOS.md`.
+> - **Insumos en `datos/`:** el protocolo de la revisión, la hoja de extracción, la guía de cribado, el material del segundo revisor y `Busquedas/` con sus scripts. Se trasladaron desde `sombra digital/` el mismo día; los CSV derivados no se versionan y se regeneran con los scripts.
+> - **Commits del submódulo:** `d4821a2` (maestro y `datos/`) y `145b0f9` (`.gitignore` de los derivados).
 
 Redacción como artículo de la revisión sistemática del OE1 ([protocolo, Anexo 1](../tesis/protocolo.md)). Está en el repositorio del director `Pbarbecho/SLR---Efrain`, incrustado como submódulo en `sombra digital/Desarrollo y produccion/SLR/`, que antes era una plantilla IEEE sin editar («Author Guidelines for IEEE Conference Proceedings Manuscripts»).
 
-Las cifras vienen del Anexo 1 del protocolo (`MCIE_Efrain_Alvarado_Final_4_corregido_kitchenham.pdf`, págs. 30-45), de `Protocolo_revision_sistematica_OE1.docx` (criterios IC1-IC5, EC1-EC5, calidad Q1-Q8) y de `Hoja_extraccion_revision_OE1.xlsx` (hojas de registro de búsquedas, resumen PRISMA y extracción). Complementa a la [síntesis provisional](../sintesis/oe1-sintesis-provisional-52-estudios.md) y al [concepto de revisión sistemática](../conceptos/revision-sistematica-prisma.md).
+Las cifras vienen del Anexo 1 del protocolo (`MCIE_Efrain_Alvarado_Final_4_corregido_kitchenham.pdf`, págs. 30-45), de `datos/Protocolo_revision_sistematica_OE1.docx` (criterios IC1-IC5, EC1-EC5, calidad Q1-Q8) y de `datos/Hoja_extraccion_revision_OE1.xlsx` (hojas de registro de búsquedas, resumen PRISMA y extracción). Complementa a la [síntesis provisional](../sintesis/oe1-sintesis-provisional-52-estudios.md) y al [concepto de revisión sistemática](../conceptos/revision-sistematica-prisma.md).
 
 ## Archivos (submódulo SLR)
 
@@ -20,7 +27,10 @@ Las cifras vienen del Anexo 1 del protocolo (`MCIE_Efrain_Alvarado_Final_4_corre
 |---|---|
 | `ieeeconf.tex` / `.pdf` | artículo en **inglés**, 5 págs., clase `ieeeconf` a 9 pt, figura PRISMA en TikZ, gráfico por año, Tablas 1-3, 44 citas |
 | `ieeeconf_es.tex` / `.pdf` | **versión en español**, mismo contenido y mismas claves (`babel` con `es-tabla` y `es-noshorthands`, decimales con coma) |
-| `refs.bib` | las 44 entradas de `referencias.bib` del protocolo Kitchenham, copiadas sin modificar; solo se usan referencias ya verificadas |
+| `slr_oe1.tex` / `.pdf` | **documento maestro del OE1** (desde 2026-12-04): el Anexo 1 íntegro, con portada, índice y bibliografía; 21 págs. |
+| `CAMBIOS.md` | registro de cada ampliación respecto al Anexo 1 |
+| `datos/` | insumos de la revisión (ver `datos/LEEME.md`) |
+| `refs.bib` | desde 2026-12-04, **100 entradas**: todo `referencias.bib` del protocolo, más `kitchenham2007guidelines`. Las 44 que usa el artículo no cambiaron |
 
 Compilación: `pdflatex` → `bibtex` → `pdflatex` ×2 (MiKTeX; `latexmk` falla por falta de perl).
 
