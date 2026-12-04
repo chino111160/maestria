@@ -2242,3 +2242,14 @@ El prototipo de mayo se ordenó en `Gemelo Digital/prototipo_dashboard_2026-05/`
 Se conservó a propósito `programa/.venv/` (873 MB), que usa `programa/`.
 
 Se actualizaron `tesis/estado-del-arte.md` (dónde están hoy los PDF), `CLAUDE.md` (contenido de `Gemelo Digital/` y origen de los PDF del estado del arte) y `reciclaje/LEEME.md`.
+
+## [2026-12-03] lint | Depuración de Automatizacion
+
+A pedido del usuario se revisó `Automatizacion/` (17 GB, 391 archivos). Por MD5, **no había duplicados exactos**, ni dentro de la carpeta ni con el resto del vault. Con las 4 opciones aprobadas se retiraron 16 elementos (6,94 GB) a `reciclaje/Automatizacion/`, con el estado «en reciclaje (2026-12-03)»:
+- 9 `~PEData.N` y un `write.lock` vacío: temporales de TIA Portal. Los `~PEData` estaban versionados y salen de git;
+- `Projects/TP1.backup/` y `Projects/twoTank.backup/`: 8 zip de respaldo automático, solo con `RtData`;
+- instaladores de lo que ya está instalado en el PC: LabVIEW 2025 (ISO), NI-DAQmx 25.8 (ISO), UaExpert 2.0.2 y Radmin VPN. Siguen ocupando disco en `reciclaje/` hasta que el usuario los borre.
+
+Se borró la carpeta vacía `laboratorio/Matlab 2026a/`; `laboratorio/labview/` quedó vacía. Se conservaron los instaladores de lo que no está instalado aquí (TIA V20, PLCSIM, Anaconda, Arduino, Prosys, QUARC, TI, MinGW), los zip que no repiten su carpeta y la plantilla `.slx.r2024b` del péndulo.
+
+Se actualizaron `entidades/proyectos-tia-multitanque-opcua.md`, `CLAUDE.md` (tamaño de los instaladores) y `reciclaje/LEEME.md`.

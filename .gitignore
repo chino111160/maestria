@@ -111,6 +111,8 @@ sombra digital/Busquedas/Cribado_priorizado.csv
 # TIA Portal: índices de búsqueda y salida compilada de HMI (se regeneran al abrir/compilar el proyecto)
 Automatizacion/laboratorio/**/IM/SearchIndex/
 Automatizacion/laboratorio/**/IM/HMI/C/
+Automatizacion/laboratorio/**/System/~PEData.*
+Automatizacion/laboratorio/**/*.backup/
 sombra digital/Final/corregido_4_vigente/datos_personales.tex
 sombra digital/Final/MCIE_corregido/protocolo_kitchenham/datos_personales.tex
 

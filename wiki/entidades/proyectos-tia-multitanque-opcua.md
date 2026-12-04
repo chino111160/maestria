@@ -25,7 +25,7 @@ Los tres proyectos propios son de [[luis-ismael-minchala]]: en los archivos apar
 | `109762770_OPC_UA_PLC-Client_15_PROJ_V1_2/` (zip + `OpcUaClientServer15/`) | descargado el 4-sep-2025 (proyecto de 2019–2020) | **Ejemplo oficial de Siemens**: cliente y servidor OPC UA en dos S7-1500 |
 | `OPC_Multitank/` (`.ap15_1`) | 4–5-sep-2025 | Cliente OPC UA mínimo |
 | `twoTank/` (`.ap15_1`) | 16-jul → 5-sep-2025 | El mismo cliente con un HMI completo |
-| `twoTank.backup/` | 21-ago-2025 | 4 copias automáticas de TIA del mismo día; no se revisaron |
+| `twoTank.backup/` | 21-ago-2025 | 4 copias automáticas de TIA del mismo día, solo con `RtData`; **retiradas a `reciclaje/` el 2026-12-03** |
 | `OPC UA SMT/` (`.ap20`) | 8–9-sep-2025 | Cliente OPC UA **programado paso a paso**, en TIA V20 |
 | `twoTanks/` (`.ap15_1`) | 16-jul-2025 | Proyecto **casi vacío** (sin equipos ni programa); sirvió como referencia «en blanco» para filtrar el texto de los otros |
 
