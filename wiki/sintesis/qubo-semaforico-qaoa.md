@@ -3,8 +3,8 @@ tipo: sintesis
 modulo: [M3, M5]
 tags: [cuantica, qaoa, qubo, synchrocity, control-semaforico, optimizacion]
 fecha_creacion: 2026-11-11
-fecha_actualizacion: 2026-12-03
-fuentes: 1
+fecha_actualizacion: 2026-12-04
+fuentes: 2
 estado: activo
 ---
 
@@ -21,6 +21,36 @@ Variable `xᵢ ∈ {0,1}` = plan de la intersección `i` (0 = prioridad N-S, 1 =
 - Arista «conflicto» (cruces): `w xᵢ xⱼ`, penaliza que ambas den prioridad E-O y saturen el enlace.
 
 Todo es cuadrático en binarias, es decir un **QUBO**: `C(x) = c₀ + Σ hᵢxᵢ + Σ Qᵢⱼ xᵢxⱼ`. Con `x = (1−z)/2` pasa a un **Hamiltoniano de Ising** en `Z`, y QAOA lo minimiza alternando `exp(−iγ C)` y un mezclador `RX(2β)`. Se verificó que QUBO e Ising coinciden (media sobre los 256 estados: 64,75 en ambos).
+
+## Formulación general: red de N intersecciones y Kᵢ planes
+
+Generalización del juguete, redactada el 2026-12-04 como sección 8 del documento `Gemelo Digital/gemelos-digitales_contenido.docx` (descripción del repositorio `gemelos-digitales`). **Es solo una formulación propuesta:** no está implementada en ese repositorio y el código de `cuantica/` no se trasladó.
+
+- **Red:** grafo `G = (V, E)` con `N = |V|` intersecciones. Las aristas son de tipo **corredor** (mantener la onda verde) o **conflicto** (enlace compartido que se satura).
+- **Variables:** `xᵢₖ = 1` si la intersección `i` usa el plan `k ∈ {1…Kᵢ}`. Son `n = Σ Kᵢ` binarias, es decir, `n` qubits.
+- **Costo:**
+  `C(x) = Σᵢ Σₖ dᵢₖ xᵢₖ + Σ₍ᵢ,ⱼ₎∈E Σₖ Σₗ Mₖₗ⁽ⁱʲ⁾ xᵢₖ xⱼₗ + A Σᵢ (1 − Σₖ xᵢₖ)²`
+  - `dᵢₖ`: retraso local del plan `k`, calculado con los flujos fusionados (por ejemplo, con Webster). Si la fusión da σ, puede usarse un costo robusto `μ + c·σ`.
+  - `Mₖₗ⁽ⁱʲ⁾`: penaliza los planes descoordinados en un corredor y las combinaciones que saturan un conflicto.
+  - `A`: penalización *one-hot* (un solo plan por intersección); tiene que superar lo que se ahorraría violándola.
+- **Caso binario** (`Kᵢ = 2`): una variable por intersección; se recupera exactamente el juguete de arriba.
+- **Ising:** con `x = (1 − z)/2` se obtiene `Jᵢⱼ = Qᵢⱼ/4` y `hᶻᵢ = −hᵢ/2 − Σⱼ Qᵢⱼ/4`. QAOA alterna `e^(−iγH_C)` y `e^(−iβΣXᵢ)` y ajusta `2p` ángulos con un optimizador clásico.
+- **Encaje en el gemelo:** un nivel supervisor con horizonte deslizante. Cada `T` minutos fija el plan de cada intersección; dentro del plan, Webster, Gap-Fuzzy o DQN siguen calculando los verdes en tiempo real.
+- **Tamaño:**
+  - el número de qubits es `n = Σ Kᵢ` (por ejemplo, `4N` con cuatro planes *one-hot*);
+  - un vector de estado en PC llega a unos 30 qubits;
+  - Cuenca tiene 340 semáforos según el GAD (612 nodos semáforo en OSM, ver [[entidades/red-osm-cuenca]]), es decir, cientos o miles de qubits: no se puede simular y en el hardware actual domina el ruido.
+- **Dificultad:**
+  - si se pueden invertir variables para que todos los `Qᵢⱼ ≤ 0` (sin ciclos impares de conflicto), el problema se resuelve con corte mínimo en tiempo polinomial;
+  - con frustración contiene a Max-Cut y es NP-difícil, y entonces se comparan recocido, tabú, ILP y QAOA con la **misma** función de costo.
+
+El documento también clasifica los 53 scripts de [[entidades/proyecto-cuantica]] por utilidad para el control semafórico:
+- **Aplicable hoy:** solo la vía variacional (QAOA).
+- **No aplicable por ahora:** Grover, porque solo gana raíz cuadrada y necesita hardware tolerante a fallos.
+- **Explican los límites:** ruido, mitigación y corrección de errores.
+- **Sin ventaja demostrada:** el aprendizaje automático cuántico.
+
+Además separa la **criptografía poscuántica** (ML-DSA-65, que ya usa `gemelos-digitales` para firmar los conteos de auditoría, sin qubits) de la **computación cuántica**.
 
 ## Resultados
 
