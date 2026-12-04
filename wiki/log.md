@@ -2394,3 +2394,4 @@ Se regeneró `Gemelo Digital/gemelos-digitales/gemelos-digitales_contenido.docx`
 - **Secciones 9 y 10:** también se ajustaron. Se comprobó el resultado visualmente convirtiéndolo a PDF con Word.
 
 El generador (`doc_gemelos.js`) vive fuera del vault, en el scratchpad de la sesión.
+Ese mismo día el generador se guardó en el repositorio, en `Gemelo Digital/gemelos-digitales/docs/generar_contenido_docx.js`, con el uso en su cabecera. Se comprobó que regenera el Word desde esa ubicación. Queda sin commitear en ese repositorio.

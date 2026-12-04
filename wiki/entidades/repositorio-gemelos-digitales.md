@@ -13,7 +13,7 @@ estado: archivado
 Proyecto de código de la etapa en que la tesis se planteaba como **gemelo digital**, de mayo a octubre de 2026: «Gemelos digitales para una movilidad urbana sostenible en Cuenca, Ecuador». Hoy la tesis es [[../tesis/protocolo|SynchroCity]], una sombra digital unidireccional (ver [[../tesis/bitacora]]). Por la convención de términos de `CLAUDE.md`, este proyecto queda en `Gemelo Digital/` como antecedente y como aplicación general. Por eso el estado es «archivado»: no es la línea activa de la tesis.
 
 - **Ubicación:** `Gemelo Digital/gemelos-digitales/` (antes en `Documents\gemelos-digitales\`). Tiene su propio repositorio, `chino111160/gemelos-digitales`, y el repo principal lo ignora (`.gitignore`), igual que los demás proyectos con repositorio propio. Su `.venv` ocupa 1,1 GB.
-- **Fuentes:** el código y los README del proyecto, y el inventario `Gemelo Digital/gemelos-digitales/gemelos-digitales_contenido.docx` del 4-dic-2026. Ese Word incluye una sección 8 de computación cuántica (ver más abajo).
+- **Fuentes:** el código y los README del proyecto, y el inventario `Gemelo Digital/gemelos-digitales/gemelos-digitales_contenido.docx` del 4-dic-2026. El Word se regenera con `docs/generar_contenido_docx.js` (Node y el paquete `docx`; el uso está en la cabecera del script). Ese Word incluye una sección 8 de computación cuántica (ver más abajo).
 - **Datos casi todos sintéticos:** los conteos, Google Traffic y los históricos de la EMOV-EP son simulados. Los resultados salen de un simulador interno en Python, no de SUMO. Sirven para probar el flujo de trabajo, **no son resultados de la tesis**.
 
 ## Estructura (una carpeta por objetivo del protocolo de entonces)
