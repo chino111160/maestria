@@ -2262,3 +2262,7 @@ A pedido del usuario se revisó `Varios/` (unos 1,1 GB). Con las 4 opciones apro
 - `efrain adolfo alvarado plasencia cv pdf.docx`, con el mismo texto que «… cv.docx».
 
 `Varios/msig/` seguía versionado aquí (15 archivos, una instantánea vieja) pese a la regla de `.gitignore`: el commit a389b44 decía sacarlo, pero solo lo modificó. Ahora sale del índice con `git rm --cached`, igual que `Varios/Pagina web/index.html`, que tiene su propio repo (`Pagina-web`) y queda en `.gitignore`. Los archivos siguen en disco. Se actualizaron `CLAUDE.md` y `reciclaje/LEEME.md`.
+
+## [2026-12-03] lint | Revisión de Musica_Clasica
+
+A pedido del usuario se revisó `Musica_Clasica/` (161 MB: 18 PDF y 37 guías en Word). **No hay nada que retirar.** No quedan duplicados por MD5, porque los únicos ya se habían retirado al depurar `Varios/`. Las guías tampoco se repiten: hay una «de lectura» y una «detallada» por sinfonía, más la «página por página» de Beethoven 5, como las lista `estudio/partituras-sinfonias-guias.md`. Solo se actualizó la línea de duplicados de `Musica_Clasica/LEEME_guias_de_lectura.md`.

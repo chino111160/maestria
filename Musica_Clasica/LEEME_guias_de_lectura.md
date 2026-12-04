@@ -31,7 +31,7 @@ Las 18 partituras descargadas de IMSLP (dominio público) están en `Musica_Clas
 - Los rangos de páginas salen de miniaturas del PDF; los tempos y comentarios de escucha son los habituales de cada obra, sin verificar página por página. En el 4.º movimiento de Beethoven 9 los límites de sección son los más inciertos.
 - Schubert 8 tiene solo dos movimientos (obra inconclusa); en su PDF las páginas 1–4 y 36 son portada, catálogo y publicidad. Mozart 38 tiene tres movimientos (sin minueto).
 - Método de lectura repetido en todas las guías: primera pasada con violines I y bajos, segunda añadiendo los vientos.
-- Duplicados: en `Musica_Clasica/PDF/` sobra un PDF de Beethoven 4 (`IMSLP504078-PMLP1585-…`), y los originales de las primeras nueve siguen en `Varios/partituras_sinfonias/`.
+- Duplicados: ya no hay. El PDF sobrante de Beethoven 4 (`IMSLP504078-PMLP1585-…`) y las nueve copias de `Varios/partituras_sinfonias/` se retiraron a `reciclaje/` el 2026-12-03; esta carpeta es la única copia.
 - Cómo se descargaron: IMSLP exige aceptar un aviso; se obtuvo la URL del PDF en el navegador y se bajó con `curl`, con permiso explícito del usuario.
 
 ## Versión en Word
