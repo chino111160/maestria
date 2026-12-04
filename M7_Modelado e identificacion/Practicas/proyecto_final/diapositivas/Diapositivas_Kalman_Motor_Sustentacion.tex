@@ -1,0 +1,256 @@
+\documentclass[aspectratio=169,12pt]{beamer}
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\decimalpoint
+\graphicspath{{../informe_final/figs/}}
+
+\usetheme{default}
+\usecolortheme{whale}
+\definecolor{azulU}{RGB}{0,70,127}
+\setbeamercolor{structure}{fg=azulU}
+\setbeamercolor{frametitle}{fg=white,bg=azulU}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber/\inserttotalframenumber\hspace{2mm}\vspace{1mm}}
+\setbeamertemplate{itemize items}[circle]
+\setbeamerfont{frametitle}{size=\Large\bfseries}
+
+\title{Estimar la velocidad y la carga de un motor con un filtro de Kalman}
+\subtitle{Proyecto final de Modelado e Identificación de Sistemas (EPC + myDAQ)}
+\author{Efraín Adolfo Alvarado Plasencia}
+\institute{Maestría en Ciencias de la Ingeniería Eléctrica, Cohorte IV\\Universidad de Cuenca}
+\date{10 de diciembre de 2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{1. El problema}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\begin{itemize}
+\item Si algo frena a un motor (por ejemplo, una banda atascada), el motor hace \textbf{más fuerza}.
+\item Esa fuerza, la \textbf{carga}, \textbf{no se mide}: no hay sensor para eso.
+\item Solo hay un \textbf{encoder}: 36 pulsos por vuelta.
+\end{itemize}
+\column{0.42\textwidth}
+\begin{block}{La pregunta}
+Con solo los pulsos, ¿se puede saber \textbf{qué tan rápido gira} y \textbf{cuánto lo frenan}?
+\end{block}
+\begin{block}{La herramienta}
+Un \textbf{filtro de Kalman}: junta un modelo del motor con lo que mide el encoder.
+\end{block}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{2. El equipo}
+\centering
+\begin{tikzpicture}[every node/.style={font=\small},
+  blk/.style={draw, rounded corners, minimum width=30mm, minimum height=14mm, align=center, fill=azulU!10}]
+\node[blk] (m) at (0,0) {MATLAB\\filtro de Kalman};
+\node[blk] (d) at (5.6,0) {NI myDAQ};
+\node[blk] (e) at (11.2,0) {EPC\\motor + encoder};
+\draw[-{Latex}, thick] (m) -- node[above, font=\scriptsize]{USB} (d);
+\draw[-{Latex}, thick] ([yshift=3mm]d.east) -- node[above, font=\scriptsize]{voltaje} ([yshift=3mm]e.west);
+\draw[-{Latex}, thick] ([yshift=-3mm]e.west) -- node[below, font=\scriptsize]{pulsos} ([yshift=-3mm]d.east);
+\end{tikzpicture}
+
+\vspace{5mm}
+\begin{itemize}
+\item La myDAQ prende y apaga el motor muy rápido: en cada periodo de \textbf{50 ms} está prendido una fracción $u$ del tiempo (de 0 a 1).
+\item Al final de cada periodo se cuentan los pulsos del encoder.
+\item Todo por las salidas \textbf{digitales} (la guía sugería la analógica) y con las tierras unidas.
+\end{itemize}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{3. Primero: conocer al motor}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\includegraphics[width=\textwidth]{fig_modelo_validacion.png}
+\column{0.42\textwidth}
+\begin{itemize}
+\item El motor \textbf{no es lineal}: el modelo se hizo solo entre 25~\% y 50~\%.
+\item Se prendió y apagó \textbf{al azar} para ver cómo reacciona.
+\end{itemize}
+\begin{block}{El modelo en una frase}
+La velocidad de ahora depende de la \textbf{velocidad anterior} y del \textbf{voltaje}.
+\end{block}
+\small Con datos nuevos acierta \textbf{83.8~\%}. Tarda unos 0.185 s en reaccionar.
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{4. El truco: la carga como un estado más}
+\begin{itemize}
+\item Un freno es como si alguien le \textbf{robara voltaje} al motor. A ese robo se le llama $d$.
+\item El filtro sigue \textbf{tres cosas a la vez}:
+\end{itemize}
+\vspace{1mm}
+\begin{block}{}
+\centering el \textbf{ángulo} \quad $\rightarrow$ \quad la \textbf{velocidad} \quad $\rightarrow$ \quad la \textbf{carga} $d$
+\end{block}
+\begin{itemize}
+\item Se mide el \textbf{ángulo} (el total de pulsos), porque su ruido es más sencillo.
+\end{itemize}
+\begin{alertblock}{¿Se puede deducir la carga mirando solo el ángulo?}
+\textbf{Sí}: se comprobó que el sistema es \textbf{observable} (rango 3 de 3).
+\end{alertblock}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{5. Cómo piensa el filtro: predecir y corregir}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{enumerate}
+\item \textbf{Predice} con el modelo dónde debería estar el motor.
+\item \textbf{Mide} con el encoder.
+\item \textbf{Corrige} según la ``sorpresa'' (medido $-$ predicho).
+\end{enumerate}
+\vspace{2mm}
+\begin{block}{¿Cuánto corrige?}
+$K_\infty=[\,0.909,\;9.095,\;0.0815\,]$: confía mucho en la medición.
+\end{block}
+\column{0.48\textwidth}
+Depende de \textbf{dos confianzas}:
+\begin{itemize}
+\item \textbf{$R$, ruido del sensor}: medido con el motor a velocidad constante, $R=0.00606$ rad$^2$.
+\item \textbf{$Q$, error del modelo}: cuánto se equivoca y cuánto puede cambiar la carga.
+\end{itemize}
+\small
+$Q$ grande: copia la medición. $Q$ pequeña: suaviza, pero llega tarde.
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{6. Funcionando en tiempo real}
+\begin{columns}[T]
+\column{0.52\textwidth}
+Cada 50 ms el programa:
+\begin{enumerate}
+\item aplica el voltaje,
+\item cuenta los pulsos,
+\item predice y corrige,
+\item guarda velocidad y carga.
+\end{enumerate}
+\column{0.44\textwidth}
+\begin{block}{Tiempos medidos}
+Periodo: $\mathbf{0.0500\pm0.0004}$ s\\[1mm]
+Cálculo del filtro: \textbf{0.02 ms}
+\end{block}
+Muy estable y muy rápido: sobra tiempo en cada periodo.
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{7. La prueba de 60 s: el filtro ve el freno}
+\begin{columns}[c]
+\column{0.58\textwidth}
+\includegraphics[width=\textwidth]{fig_carga.png}
+\column{0.39\textwidth}
+Dos frenos aplicados a mano:
+\begin{itemize}
+\item Sin freno: $d\approx0$.
+\item Freno \textbf{suave}: $d=-0.165$ (velocidad al 83~\%).
+\item Freno \textbf{fuerte}: $d=-0.233$ (velocidad al 69~\%).
+\end{itemize}
+\vspace{1mm}
+\alert{Ve los dos frenos y distingue cuál es más fuerte.}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{8. ¿Y la velocidad?}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth]{fig_estimadores.png}
+\column{0.47\textwidth}
+\begin{tabular}{@{}lcc@{}}
+\hline
+Error (rad/s) & Total & Con freno\\
+\hline
+Contar pulsos & 1.93 & 1.87\\
+Ackermann & 2.00 & 2.87\\
+Kalman & 2.17 & 2.25\\
+\hline
+\end{tabular}
+\vspace{2mm}
+\begin{itemize}
+\item \alert{La velocidad no mejora}: en 50 ms llegan unos 75 pulsos y contarlos ya es bueno.
+\item Con freno, el Kalman gana a Ackermann, que no sabe que hay carga.
+\item Su aporte real es la \textbf{carga}.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{9. ¿El filtro está bien ajustado?}
+\begin{columns}[c]
+\column{0.55\textwidth}
+\includegraphics[width=\textwidth]{fig_consistencia.png}
+\column{0.42\textwidth}
+Se revisa la ``sorpresa'' con el \textbf{NIS}: si el filtro confía lo justo, da cerca de \textbf{1}.
+\begin{itemize}
+\item Dio \textbf{0.64}: el filtro es algo \textbf{desconfiado}.
+\item La sorpresa aún tiene un poco de patrón, por el redondeo de los pulsos.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{10. Puntos adicionales, probados en el equipo}
+\begin{columns}[c]
+\column{0.5\textwidth}
+\includegraphics[width=\textwidth]{e1_escenario.png}
+\column{0.47\textwidth}
+\small
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item \textbf{E1, detectar fallas:} encoder congelado en 0.05 s y freno en 0.10--0.15 s, sin falsas alarmas en 29 s.
+\item \textbf{E2, control que aguanta fallas:} si falla el encoder, el error baja de 62.8 a \textbf{14.3 rad/s}; si el motor pierde fuerza, se recupera en \textbf{1.2 s} en vez de 8.0 s.
+\item \textbf{E4, filtro adaptativo:} ajusta solo su confianza (NIS 1.03).
+\item \textbf{E7, ventana en vivo:} gráficas y alarmas en tiempo real.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}{11. Conclusiones}
+\begin{columns}[T]
+\column{0.55\textwidth}
+\textbf{Lo que se logró}
+\begin{itemize}
+\item Un modelo sencillo del motor que acierta 83.8~\%.
+\item Un filtro de Kalman en tiempo real que \textbf{ve la carga} y distingue un freno suave de uno fuerte.
+\item Detección de fallas y control tolerante funcionando en el equipo.
+\end{itemize}
+\column{0.42\textwidth}
+\textbf{Limitaciones}
+\begin{itemize}
+\item La velocidad no mejora al contar pulsos.
+\item El NIS queda bajo (0.64).
+\item El modelo vale solo entre 25~\% y 50~\%.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+%--------------------------------------------------------------
+\begin{frame}[plain]
+\centering
+\vspace{12mm}
+{\Huge\bfseries\color{azulU} ¿Preguntas?}
+
+\vspace{10mm}
+\begin{minipage}{0.8\textwidth}
+\centering\large
+Con solo los pulsos del encoder, el filtro de Kalman estima en tiempo real \textbf{la carga del motor} y distingue un freno suave de uno fuerte.
+\end{minipage}
+\end{frame}
+
+\end{document}

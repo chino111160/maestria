@@ -2398,3 +2398,6 @@ Ese mismo día el generador se guardó en el repositorio, en `Gemelo Digital/gem
 
 ## [2026-12-04] sintesis | Anexo de computación cuántica en el programa de gemelos digitales
 Se agregó `Gemelo Digital/programa/Anexo_Computacion_cuantica.md` (fuera del temario de Escuela Global) con la formulación QUBO para N intersecciones, un ejemplo ejecutado de 8 qubits y los resultados de los pasos 55 a 57. Se añadió al índice del `README.md` del programa y se regeneró `Programa_Gemelos_Digitales.docx` (150 págs., anexo al final). Página actualizada: [[entidades/programa-gemelos-digitales-escuela-global]].
+
+## [2026-12-04] ingest | Proyecto final M7: diapositivas cortas para la sustentación
+A pedido del usuario, la presentación de 17 láminas se resumió a 13 en lenguaje sencillo (`proyecto_final/diapositivas/Diapositivas_Kalman_Motor_Sustentacion.tex`/`.pdf`): problema, equipo, modelo, carga como estado, predecir y corregir (R, Q, K∞), tiempo real, prueba de 60 s, velocidad, consistencia (NIS), extensiones, conclusiones y preguntas. Guion de 15 min en `Guion_Sustentacion_13.md`. La versión larga, la entregada en ENOVA, queda como respaldo. Ver [[../modulos/m7-modelado-identificacion]].
