@@ -2358,3 +2358,13 @@ A pedido del usuario pasaron a `reciclaje/` 20 elementos (170 MB):
 - `Practicas/ejemplos_respaldo_2026-09-20/`.
 
 Las otras carpetas `build/` son *junctions* a `C:\b\…`, fuera del vault (1,2 GB con compilaciones viejas). Se dejaron porque Wokwi las necesita. Actualizadas [[modulos/m6-diseno-electronico-sistemas-embebidos]] y [[entidades/practica-4-simulacion-spice-altium]].
+
+## [2026-12-04] lint | Depuración de M7_Modelado e identificacion
+
+A pedido del usuario pasaron a `reciclaje/` 7 elementos (25,3 MB):
+- el Ljung repetido (`!Ljung_…`);
+- tres zip cuyas carpetas ya tienen todo (los `matlab.zip` de los Assignments 1 y 2, y `valve_id_matlab.zip`);
+- dos copias sueltas del informe de la Práctica 1;
+- un candado viejo de Word.
+
+`proyecto_final/` no se tocó, porque la sustentación es el 10-dic. Actualizada [[modulos/m7-modelado-identificacion]].

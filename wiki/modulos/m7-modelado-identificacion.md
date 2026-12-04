@@ -3,7 +3,7 @@ tipo: modulo
 modulo: [M7]
 tags: [modelado, identificacion-de-sistemas, control, filtro-de-kalman]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-12-03
+fecha_actualizacion: 2026-12-04
 fuentes: 11
 estado: activo
 ---
@@ -74,6 +74,16 @@ A partir de las 7 fuentes ya ingeridas arriba, se generaron 7 documentos Word (.
 - [`07_ModelValidation_ES.docx`](<../../M7_Modelado e identificacion/07_ModelValidation_ES.docx>) — corresponde a `07_ModelValidation.pdf`.
 
 Estos 7 archivos están gitignoreados (como todo `.docx` del vault, ver `.gitignore`) — este wiki es el único registro versionado de que existen y de su alcance.
+
+## Depuración (2026-12-04)
+
+Pasaron a `reciclaje/`:
+- `!Ljung_…ed2.pdf`: el mismo escaneo que `Ljung_…ed2.pdf`, que es el que se queda;
+- los `matlab.zip` de Assignment no. 1 y no. 2, y `Valve/valve_id_matlab.zip`, porque sus carpetas ya contienen todo;
+- dos copias sueltas del informe de la Práctica 1 (`Informe_Practica1.pdf` e `Informe_Practica1_Temperatura.pdf`). La versión entregada sigue en `Practica1_entrega/`;
+- un candado viejo de Word.
+
+`proyecto_final/` no se tocó, porque la sustentación es el 10-dic.
 
 ## Fuentes detectadas (aún sin ingerir — bajo valor o no accesibles)
 
