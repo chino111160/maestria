@@ -2253,3 +2253,12 @@ A pedido del usuario se revisó `Automatizacion/` (17 GB, 391 archivos). Por MD5
 Se borró la carpeta vacía `laboratorio/Matlab 2026a/`; `laboratorio/labview/` quedó vacía. Se conservaron los instaladores de lo que no está instalado aquí (TIA V20, PLCSIM, Anaconda, Arduino, Prosys, QUARC, TI, MinGW), los zip que no repiten su carpeta y la plantilla `.slx.r2024b` del péndulo.
 
 Se actualizaron `entidades/proyectos-tia-multitanque-opcua.md`, `CLAUDE.md` (tamaño de los instaladores) y `reciclaje/LEEME.md`.
+
+## [2026-12-03] lint | Depuración de Varios
+
+A pedido del usuario se revisó `Varios/` (unos 1,1 GB). Con las 4 opciones aprobadas se retiraron 12 elementos (116,6 MB) a `reciclaje/`, con el estado «en reciclaje (2026-12-03)». Los duplicados se verificaron por MD5 antes de moverlos:
+- las 9 partituras de `Varios/partituras_sinfonias/`, idénticas a las de `Musica_Clasica/PDF/` (la carpeta vacía se borró), y el PDF repetido de Beethoven 4 en `Musica_Clasica/PDF/`. Se actualizó `estudio/partituras-sinfonias-guias.md`;
+- `Varios/tesis_ip/__pycache__/`;
+- `efrain adolfo alvarado plasencia cv pdf.docx`, con el mismo texto que «… cv.docx».
+
+`Varios/msig/` seguía versionado aquí (15 archivos, una instantánea vieja) pese a la regla de `.gitignore`: el commit a389b44 decía sacarlo, pero solo lo modificó. Ahora sale del índice con `git rm --cached`, igual que `Varios/Pagina web/index.html`, que tiene su propio repo (`Pagina-web`) y queda en `.gitignore`. Los archivos siguen en disco. Se actualizaron `CLAUDE.md` y `reciclaje/LEEME.md`.
