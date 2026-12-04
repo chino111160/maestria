@@ -2368,3 +2368,7 @@ A pedido del usuario pasaron a `reciclaje/` 7 elementos (25,3 MB):
 - un candado viejo de Word.
 
 `proyecto_final/` no se tocó, porque la sustentación es el 10-dic. Actualizada [[modulos/m7-modelado-identificacion]].
+
+## [2026-12-04] ingest | Interfaz web de SynchroCity: requisitos y maqueta
+
+El usuario preguntó dónde estaba la maqueta `SynchroCity_maqueta_interfaz.html`; tenía abierta una copia idéntica (MD5) en Descargas. A pedido suyo, la maqueta y `SynchroCity_requisitos_interfaz.md` pasaron con `git mv` de `sombra digital/Final/MCIE_corregido/` a `sombra digital/Desarrollo y produccion/Interfaz_web/`. Página nueva: [[tesis/interfaz-web]], con las 5 pantallas y sus requisitos, los RF/RD/RN, los principios, el plan E2–E3, las preguntas abiertas y la relación con el dashboard de mayo, el prototipo OPC UA, `synchrocity-lab` y Digital_Shadows. Se señaló que el borrador supone 5 nodos, superado por la decisión del 3-dic. Actualizados [[index]] y [[tesis/bitacora]].

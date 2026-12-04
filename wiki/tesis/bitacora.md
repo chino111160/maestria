@@ -2,7 +2,7 @@
 tipo: tesis
 tags: [tesis, bitacora, synchrocity]
 fecha_creacion: 2026-09-16
-fecha_actualizacion: 2026-12-03
+fecha_actualizacion: 2026-12-04
 estado: activo
 ---
 
@@ -214,3 +214,7 @@ Primer borrador completo de tesis (`tesis-gemelos-digitales-cuenca-master/main.t
 - `poster/SynchroCity_Urban_Digital_Shadow.pptx` (10-jun, versión previa del PPTX) y `sombra digital/readme.docx` (4 MB): no examinados.
 - Dos PDF citados por el grupo que **no están en el vault**: Barbecho et al. 2021 (*Computer Communications*) y Bazán-Guillén et al. 2025 (*IEEE OJ-COMS*).
 - Lectura completa de `carga vehiculos electricos.pdf` (protocolo de J. Quito, 43 pp.) — solo se identificó su portada.
+
+## 2026-12-04 — La interfaz web, registrada
+
+El usuario no encontraba la maqueta de la interfaz del 19-nov. Estaba en `sombra digital/Final/MCIE_corregido/`, junto a los archivos del protocolo, y se movió con su lista de requisitos a `sombra digital/Desarrollo y produccion/Interfaz_web/`. Queda documentada en [[interfaz-web]]. Pendiente: adaptar la maqueta y los requisitos de 5 nodos a la red ampliada ([[zona-de-estudio]]).
