@@ -2286,3 +2286,13 @@ A pedido del usuario se revisó `M1_Sistemas de Investigacion/` (190 MB). No hab
 - 4 PDF de `14 papers/` repetidos en `papers/`. Se advirtió que esa carpeta queda incompleta (10 PDF).
 
 Se mantienen el TF final, la iteración 2.4, el borrador PRISMA de `proyecto final/` y las listas vigentes. Se actualizaron `modulos/m1-sistemas-investigacion.md` (rutas, más una nota de depuración) y `entidades/zanella-2014-iot-smart-cities.md`, que ahora cita la copia de `papers/`.
+
+## [2026-12-04] lint | Depuración de M2_Procesos Estocasticos
+
+A pedido del usuario se revisó `M2_Procesos Estocasticos/` (1,8 GB). No había copias en el resto del vault. Con las 4 opciones aprobadas se retiraron 17 elementos (669 MB) a `reciclaje/`, con el estado «en reciclaje (2026-12-04)»:
+- **el `01_Intro.pdf` viejo de `Jupiter_proyectos/`** (1615 págs., 2-feb), porque el vigente y citado es `e-mails/01_Intro.pdf` (1774 págs., 4-feb);
+- **los dos `Efrain_alvarado.zip` y `02_MH.zip`**: se comparó su contenido con la carpeta extraída, archivo por archivo, y solo se diferencian en `.ipynb_checkpoints`, `.DS_Store` y cachés. `01_BP.zip` y `03_IntroPandas.zip` se quedan porque traen los cuadernos originales sin resolver;
+- **los 3 `.venv` de Coursera** (Linux, Python 3.9);
+- **11 copias idénticas por MD5**: `tarea1_09022026.pdf`; `p1/Archive/emails.csv`, que estaba versionado y sale de git; los PDF del reporte y del algoritmo de `auxiliares/`; y 6 archivos de `_prueba/auxiliares/`.
+
+Se actualizaron `modulos/m2-procesos-estocasticos.md`, que ahora describe los tres laboratorios de `Jupiter_proyectos/` y trae una nota de la depuración, y `entidades/tarea-1-procesos-estocasticos.md`.

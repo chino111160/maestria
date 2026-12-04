@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M2]
 tags: [probabilidad, bayes, binomial, teorema-del-limite-central, grandes-desviaciones, proceso-de-bernoulli, tarea, trabajo-entregado]
 fecha_creacion: 2026-12-03
-fecha_actualizacion: 2026-12-03
+fecha_actualizacion: 2026-12-04
 fuentes: 4
 estado: archivado
 ---
@@ -16,7 +16,7 @@ Es la primera tarea de M2, de [[luis-ismael-minchala]], fechada el 5-feb-2026. T
 
 | Archivo | Fecha | Qué es |
 |---|---|---|
-| `tarea1.pdf` | 5-feb-2026 | Enunciado (LaTeX, 2 págs.). `tarea1_09022026.pdf` es una copia idéntica (mismo MD5) |
+| `tarea1.pdf` | 5-feb-2026 | Enunciado (LaTeX, 2 págs.). `tarea1_09022026.pdf` era una copia idéntica (mismo MD5), retirada a `reciclaje/` el 2026-12-04 |
 | `Procesos estocásticos_Tarea 1.pdf` / `.docx` | 9-feb-2026 | **Informe entregado** (Word, 7 págs.) |
 | `Tarea1_Procesos_Estocasticos.ipynb` | 8-feb-2026 | Cuaderno con el nombre del estudiante; **nunca se ejecutó** (no tiene salidas) |
 | `deepseek_python_20260206_dccb8b.py` | 6-feb-2026 | Script generado con DeepSeek, con los resultados numéricos |
