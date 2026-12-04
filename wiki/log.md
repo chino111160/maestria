@@ -2312,3 +2312,9 @@ Con las 3 opciones aprobadas se retiraron 5 elementos (38 MB) a `reciclaje/`, co
 Se corrigió en `modulos/m3-matematicas-avanzadas.md` la descripción de `work/`: no son paquetes de Julia, sino la carpeta de trabajo de los informes de grupo con sus `node_modules` de npm. También se aclaró que las «copias» son versiones distintas.
 
 Nota: el mayor ocupante es `Introduccion a la investigacion de operaciones.pdf` (1,3 GB), un «Imprimir a PDF» de 1010 págs. del Hillier. No es duplicado, pero comprimido ocuparía mucho menos.
+
+## [2026-12-04] lint | Archivo suelto del submódulo SLR
+
+A pedido del usuario, se retiró a `reciclaje/` el archivo `sombra digital/Desarrollo y produccion/SLR/=6.5`. Tenía 20 bytes, solo con el texto «==== Q y validacion»: una salida redirigida por error. No pertenecía al submódulo, que queda sin cambios pendientes. Se quitó de `.gitignore` la regla que lo ignoraba.
+
+En la misma consulta se aclaró que esa carpeta **es** un clon del repo del director (`origin` = `Pbarbecho/SLR---Efrain`; `fork` = `chino111160/SLR---Efrain`). El trabajo del SLR está en la rama `slr-oe1-prisma` (commits `56328b9` y `35b90bd`), propuesta en la PR #1; `main` sigue con el «Initial Overleaf Import». Ver [[entidades/slr-articulo-oe1]].
