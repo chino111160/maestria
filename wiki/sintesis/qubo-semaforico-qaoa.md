@@ -3,7 +3,7 @@ tipo: sintesis
 modulo: [M3, M5]
 tags: [cuantica, qaoa, qubo, synchrocity, control-semaforico, optimizacion]
 fecha_creacion: 2026-11-11
-fecha_actualizacion: 2026-12-04
+fecha_actualizacion: 2026-12-05
 fuentes: 6
 estado: activo
 ---
@@ -136,6 +136,7 @@ Promedio sobre las 5 instancias (r = 0 es el óptimo y r = 1 el azar):
 | Cuenca completa: 375 semáforos, 777 corredores | **sí** | 3008,7 veh·h/h | 2851,8 en **0,4 s** | 5,2 % (105 semáforos cambian de plan) | nunca llega al óptimo en 100 corridas (mejor 2872,8) | — |
 | Centro Histórico: 16 semáforos alrededor de Miguel Vélez (conteos 81, 82 y 86) | **sí** | 67,0 | 58,7 (igual que la fuerza bruta) | 12,4 % | P = 0,26 | P = 0,018 por disparo, r = 0,246 |
 
+- **Corrección (2026-12-05): la fila de la ciudad completa no era determinista.** El script recorre `set` de Python, cuyo orden cambia con `PYTHONHASHSEED`, y los empates de flujo entre salidas se resolvían distinto en cada corrida. Con tres semillas dio óptimos de 2834 a 2857 y mejoras del 5,0 al 5,4 %: la de la tabla es una de esas corridas. Con orden fijo (`fase7_gemelo/topologia.py` de [[entidades/repositorio-gemelos-digitales]]) da **3007,9 → 2858,2 (−5,0 %), 105 cambios**. La subred de 16 no cambia (67,0 → 58,7) y la conclusión tampoco. El script 57 en sí sigue sin corregir.
 - **La frustración aparece sola con la geometría real:** alrededor de ciertos ciclos de calles los ejes no encajan. Por eso el corte mínimo no sirve y hay que usar ILP o recocido.
 - **El ILP resuelve la ciudad entera de forma exacta en menos de medio segundo.** El recocido con un presupuesto mínimo queda a menos del 1 % del óptimo.
 - Se supone que coordinar rinde: entre 5 % y 12 % menos costo que dejar que cada semáforo elija por su cuenta. **Es una cifra ilustrativa:** los costos son provisionales y no se validó en SUMO.

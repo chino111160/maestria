@@ -4,7 +4,7 @@ modulo: [M5, M6, M8]
 tags: [gemelo-digital, synchrocity, iot, lorawan, mqtt, opcua, qubo, qaoa, coordinacion-semaforica, trabajo-futuro]
 fecha_creacion: 2026-12-05
 fecha_actualizacion: 2026-12-05
-fuentes: 2
+fuentes: 3
 estado: activo
 ---
 
@@ -85,6 +85,23 @@ El supervisor decide despacio y el lazo rápido queda en el controlador. Es la m
 7. El QUBO robusto con σ.
 
 **Lo que espera a la tesis:** los costos reales (OE3), la calibración GEH (OE4), los controladores (OE5) y el convenio con la EMOV-EP.
+
+## Avance: tareas 1 y 2 hechas (5-dic-2026)
+
+En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
+- **Contrato de datos v0.1** (`contrato/contrato.py` y 6 esquemas JSON). Tópicos `cuenca/sd/<nodo>/flujo` (q y σ por eje, calidad Good/Uncertain/Bad), `fuentes`, `iot/…/aire`, `ctrl/…/estado`, `gd/coordinacion/plan` (solo `tipo: "recomendacion"`) y `gd/estado` (latido con última voluntad). Usa un validador propio porque el Control de aplicaciones bloquea `rpds-py`, la dependencia de `jsonschema`.
+- **Supervisor MQTT** (`supervisor.py`). Arma el QUBO importando `qubo_red.py` (no lo copia), lo resuelve por programación entera y publica. Reglas:
+  - un nodo con calidad Bad o sin datos más allá del TTL queda fijado en su plan anterior;
+  - histéresis del 2 %;
+  - descarta lo que no cumple el contrato.
+- **Topología** (`topologia.py`) reescrita desde el paso 57 y hecha determinista; ver la corrección en [[qubo-semaforico-qaoa]].
+- **Pruebas:** 25 de 25 OK, la parte con MQTT en tres corridas seguidas.
+  - Con flujos de referencia reproduce el paso 57: 67,0 → 58,7.
+  - Un desvío fuerte cambia 15 planes con un 5,5 % de ahorro.
+  - La degradación funciona.
+  - La ciudad completa se resuelve en unos 1,2 s por ciclo.
+  - La última voluntad `caido` llega en unos 0,2 s.
+- **Broker propio:** contenedor `gd_mqtt` en el puerto 1885, para no tocar el `mi_mqtt` del L10 (1883).
 
 ## Calendario y límites
 

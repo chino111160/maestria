@@ -2413,3 +2413,15 @@ Acordado con el usuario: `Gemelo Digital/` para gemelos digitales en general (cu
 
 ## [2026-12-05] sintesis | Adelanto del gemelo digital complementario de SynchroCity (IoT y cuántica)
 A partir del protocolo vigente con Kitchenham (45 págs.) y de lo ya hecho (M8, L10, `sombra_mcp`, pasos 54 a 57 de `cuantica/`), se redactó `Gemelo Digital/gemelos-digitales-tesis/docs/Adelanto_GD_complemento_SynchroCity.md`. El gemelo cierra el lazo que la Fig. 4 del protocolo deja como «futuro GD» sin cambiar el alcance de la tesis. Página nueva: [[sintesis/gemelo-digital-complemento-synchrocity]].
+
+## [2026-12-05] sintesis | Gemelo complementario: contrato de datos y supervisor QUBO (tareas 1 y 2)
+En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`:
+- contrato v0.1 (tópicos y 6 esquemas, validador propio);
+- `topologia.py` (subred de Miguel Vélez y ciudad, en orden fijo);
+- `costos.py` (importa `qubo_red.py`);
+- `supervisor.py` (MQTT; degradación por Bad o TTL, histéresis del 2 %);
+- `sombra_simulada.py` y `prueba_punta_a_punta.py`.
+
+Resultados: 25 de 25 pruebas OK; reproduce el paso 57 en la subred (67,0 → 58,7). Broker propio `gd_mqtt` en el puerto 1885.
+
+Hallazgo: la cifra del paso 57 para la ciudad completa dependía de `PYTHONHASHSEED`. Con orden fijo da 3007,9 → 2858,2 (−5,0 %); el script 57 sigue sin corregir. Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[sintesis/qubo-semaforico-qaoa]], [[entidades/repositorio-gemelos-digitales]].

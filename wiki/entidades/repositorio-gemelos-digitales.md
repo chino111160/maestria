@@ -46,6 +46,10 @@ La sección 8 del Word plantea, a partir de [[proyecto-cuantica]], la coordinaci
 - 8.6 corrige la afirmación de que «QAOA no mejora al subir p» (era un problema de escala del costo);
 - se propone el QUBO resuelto con métodos clásicos como posible nivel supervisor. El desarrollo y los experimentos están en [[../sintesis/qubo-semaforico-qaoa]]: constructor general, frustración y escalado, optimizadores de QAOA y topología real de Cuenca. La conclusión es que los métodos clásicos sobre el mismo QUBO bastan y no hay evidencia de ventaja cuántica.
 
+## Fase 7: gemelo complementario (desde el 5-dic-2026)
+
+`fase7_gemelo/` contiene el contrato de datos sombra → gemelo, el supervisor de coordinación QUBO por MQTT, una sombra simulada y las pruebas. El plan está en `docs/Adelanto_GD_complemento_SynchroCity.md`. Ver [[../sintesis/gemelo-digital-complemento-synchrocity]]. Es código nuevo de este repositorio: importa `cuantica/elementos/qubo_red.py` desde el vault y no lo copia.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).
