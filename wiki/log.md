@@ -2410,3 +2410,6 @@ Acordado con el usuario: `Gemelo Digital/` para gemelos digitales en general (cu
 
 ## [2026-12-05] lint | Inventario del repositorio de la tesis movido
 `gemelos-digitales_contenido.docx` pasó de `Gemelo Digital/` a `Gemelo Digital/gemelos-digitales-tesis/`, según la convención de carpetas del mismo día. Rutas actualizadas en `CLAUDE.md`, [[entidades/repositorio-gemelos-digitales]], [[entidades/proyecto-cuantica]] y [[sintesis/qubo-semaforico-qaoa]].
+
+## [2026-12-05] sintesis | Adelanto del gemelo digital complementario de SynchroCity (IoT y cuántica)
+A partir del protocolo vigente con Kitchenham (45 págs.) y de lo ya hecho (M8, L10, `sombra_mcp`, pasos 54 a 57 de `cuantica/`), se redactó `Gemelo Digital/gemelos-digitales-tesis/docs/Adelanto_GD_complemento_SynchroCity.md`. El gemelo cierra el lazo que la Fig. 4 del protocolo deja como «futuro GD» sin cambiar el alcance de la tesis. Página nueva: [[sintesis/gemelo-digital-complemento-synchrocity]].
