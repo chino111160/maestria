@@ -2432,3 +2432,10 @@ El remoto `chino111160/gemelos-digitales` ya no existía, así que no se pudo re
 Revisión del historial (15 commits): sin cédula, teléfono ni firmas. Contiene el nombre del autor en `reporte_gemelo_digital.pdf`, una `SECRET_KEY` de Flask de demostración y la imagen de ejemplo de Ultralytics. Los PDF de protocolos están sin versionar. Push pendiente de aprobación.
 
 Aparte: el usuario decidió dejar público `chino111160/synchrocity`, que expone su cédula y su teléfono en `sombra_digital.tex`, `sd_tmp.tex` y dos PDF; se le advirtió.
+
+## [2026-12-05] sintesis | Gemelo complementario: QUBO desde SUMO y banco HIL (tareas 3 y 4)
+En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/` (commit 9a66f74, sin push):
+- **Tarea 3** (`sumo_costos/`): el QUBO se identifica desde SUMO en la subred de Miguel Vélez. El diagnóstico de ruido obligó a bajar de 1200 a 600 veh/h (confiabilidad de −0,16 a 0,83). R² de validación cruzada 0,78; los costos de Webster provisionales dan ρ = −0,03 con SUMO. Con 10 demandas no vistas, el óptimo identificado mejora un 3,2 % (p = 0,027), sin diferencia con el mejor plan aislado (p = 0,63).
+- **Tarea 4** (`banco_hil/`): controlador emulado con Modbus TCP, guardia de borde con las protecciones de §3.3, bitácora HMAC, SUMO de planta por TraCI y sketch del Controllino sin probar en placa. 33 de 33 pruebas OK. Hallazgo: la guardia exige un sondeo de 1 s de controlador como máximo, para no perderse el todo rojo.
+
+Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[sintesis/qubo-semaforico-qaoa]], [[entidades/repositorio-gemelos-digitales]], [[entidades/taller-6-plc-fisicos]].

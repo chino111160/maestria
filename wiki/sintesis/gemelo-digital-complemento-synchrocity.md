@@ -1,10 +1,10 @@
 ---
 tipo: sintesis
-modulo: [M5, M6, M8]
-tags: [gemelo-digital, synchrocity, iot, lorawan, mqtt, opcua, qubo, qaoa, coordinacion-semaforica, trabajo-futuro]
+modulo: [M5, M6, M7, M8]
+tags: [gemelo-digital, synchrocity, iot, lorawan, mqtt, opcua, qubo, qaoa, coordinacion-semaforica, trabajo-futuro, sumo, identificacion, modbus, hil, plc]
 fecha_creacion: 2026-12-05
 fecha_actualizacion: 2026-12-05
-fuentes: 3
+fuentes: 4
 estado: activo
 ---
 
@@ -102,6 +102,32 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
   - La ciudad completa se resuelve en unos 1,2 s por ciclo.
   - La última voluntad `caido` llega en unos 0,2 s.
 - **Broker propio:** contenedor `gd_mqtt` en el puerto 1885, para no tocar el `mi_mqtt` del L10 (1883).
+
+## Avance: tareas 3 y 4 hechas (5-dic-2026)
+
+**Tarea 3: QUBO con costos de SUMO** (`fase7_gemelo/sumo_costos/`). Los 53 coeficientes del QUBO se **identifican** desde SUMO, como en M7 ([[../conceptos/identificacion-de-sistemas]]): 240 combinaciones de planes al azar por 10 demandas, ajustadas por mínimos cuadrados, sobre la subred de Miguel Vélez sin calibrar.
+- **Primero, medir el ruido.** Con 1200 veh/h la red se atasca de forma caótica y la confiabilidad entre demandas es −0,16, o sea que no hay nada que identificar. Con **600 veh/h** sube a 0,83.
+- **El modelo identifica.** R² de validación cruzada 0,78, cerca del techo de 0,81. Los términos de pares aportan poco (el R² solo lineal es 0,755).
+- **Los costos de Webster provisionales no sirven en esta red.** Su correlación con SUMO es ρ = −0,03 y su óptimo empeora un 6,9 %.
+- **Validación con 10 demandas no vistas:** el óptimo del QUBO identificado mejora un 3,2 % frente a «todo en plan 0» (Wilcoxon p = 0,027). Pero **no le gana al mejor plan aislado de cada semáforo** (+3,8 %, sin diferencia entre ambos, p = 0,63). En esta red y con esta demanda, coordinar no agrega nada que se pueda medir.
+- La «mejor combinación del muestreo» no se sostiene con demandas nuevas (−0,1 %): es sobreajuste por elegir el mínimo de promedios ruidosos.
+- **Para la tesis:** el procedimiento ya está listo para repetirse con la red calibrada de OE4. Además es capaz de decir cuándo coordinar no rinde.
+
+**Tarea 4: banco de hardware en el lazo E1** (`fase7_gemelo/banco_hil/`):
+- **Controlador emulado** con esclavo Modbus TCP: 8 registros holding, como el Controllino del [[../entidades/taller-6-plc-fisicos|Taller 6]].
+- **Guardia de borde:** es la única que escribe al controlador.
+- **SUMO de planta** por TraCI.
+- **Sketch del Controllino** con relés D0 a D5, **sin probar en placa**.
+- **Protecciones de §3.3, en la guardia y también en el controlador** (defensa en profundidad):
+  - verde de 5 a 90 s con ciclo de 90 s;
+  - todo rojo de 3 s, vigilado por un monitor de fases que enclava el tiempo fijo;
+  - tope de 4 cambios por hora y 900 s de permanencia;
+  - tiempo fijo con datos viejos o Bad, o con el supervisor caído;
+  - watchdog de 30 s en el controlador;
+  - aprobación del operador por un tópico nuevo, `cuenca/op/<nodo>/aprobacion`;
+  - bitácora encadenada con HMAC.
+- **Pruebas: 33 de 33 OK**, en dos corridas. Incluyen el lazo completo con SUMO: 1200 s simulados en 60 s, con la secuencia fijo → plan 0 → fijo tras un flujo Bad y 3 s de todo rojo antes de cada verde.
+- **Hallazgo.** Con el reloj acelerado, un sondeo lento no ve el todo rojo y produce una alarma falsa. Ahora la guardia exige un sondeo de 1 s de controlador como máximo. Es la misma lección de muestreo de [[../entidades/taller-6-plc-fisicos|E8/E10]].
 
 ## Calendario y límites
 

@@ -50,6 +50,12 @@ La sección 8 del Word plantea, a partir de [[proyecto-cuantica]], la coordinaci
 
 `fase7_gemelo/` contiene el contrato de datos sombra → gemelo, el supervisor de coordinación QUBO por MQTT, una sombra simulada y las pruebas. El plan está en `docs/Adelanto_GD_complemento_SynchroCity.md`. Ver [[../sintesis/gemelo-digital-complemento-synchrocity]]. Es código nuevo de este repositorio: importa `cuantica/elementos/qubo_red.py` desde el vault y no lo copia.
 
+Tareas 3 y 4 (5-dic-2026):
+- `sumo_costos/`: QUBO identificado desde SUMO en la subred de Miguel Vélez; las demandas se regeneran con `preparar_red.sh` y no se versionan.
+- `banco_hil/`: controlador emulado con Modbus TCP, guardia de borde, bitácora HMAC, SUMO de planta por TraCI y sketch del Controllino; 33 pruebas OK.
+
+El contrato suma el tópico de aprobación del operador. Commit 9a66f74, sin push.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).

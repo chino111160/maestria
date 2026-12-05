@@ -139,7 +139,7 @@ Promedio sobre las 5 instancias (r = 0 es el óptimo y r = 1 el azar):
 - **Corrección (2026-12-05): la fila de la ciudad completa no era determinista.** El script recorre `set` de Python, cuyo orden cambia con `PYTHONHASHSEED`, y los empates de flujo entre salidas se resolvían distinto en cada corrida. Con tres semillas dio óptimos de 2834 a 2857 y mejoras del 5,0 al 5,4 %: la de la tabla es una de esas corridas. Con orden fijo (`fase7_gemelo/topologia.py` de [[entidades/repositorio-gemelos-digitales]]) da **3007,9 → 2858,2 (−5,0 %), 105 cambios**. La subred de 16 no cambia (67,0 → 58,7) y la conclusión tampoco. El script 57 en sí sigue sin corregir.
 - **La frustración aparece sola con la geometría real:** alrededor de ciertos ciclos de calles los ejes no encajan. Por eso el corte mínimo no sirve y hay que usar ILP o recocido.
 - **El ILP resuelve la ciudad entera de forma exacta en menos de medio segundo.** El recocido con un presupuesto mínimo queda a menos del 1 % del óptimo.
-- Se supone que coordinar rinde: entre 5 % y 12 % menos costo que dejar que cada semáforo elija por su cuenta. **Es una cifra ilustrativa:** los costos son provisionales y no se validó en SUMO.
+- Se supone que coordinar rinde: entre 5 % y 12 % menos costo que dejar que cada semáforo elija por su cuenta. **Es una cifra ilustrativa:** los costos son provisionales y no se validó en SUMO. **Actualización (2026-12-05, tarea 3 del gemelo):** con el QUBO identificado desde SUMO en la misma subred, sin calibrar y con 600 veh/h, los costos de Webster provisionales no correlacionan con SUMO (ρ = −0,03). El QUBO identificado mejora un 3,2 %, pero no le gana al mejor plan aislado. Ver [[sintesis/gemelo-digital-complemento-synchrocity]].
 
 ## Resultados
 
@@ -173,4 +173,5 @@ Orden acordado el 2026-12-04. Es el siguiente paso **después** de cerrar la som
 4. **Hecho (2026-12-04, paso 57).** Topología real de Cuenca con costos provisionales: corredores y conflictos desde [[entidades/red-osm-cuenca]] y desde el grafo de 5 intersecciones de la tesis, con las demandas por defecto de SUMO.
 5. **Hecho (2026-12-04).** Página [[entidades/repositorio-gemelos-digitales]] en el wiki.
 6. **(tras la tesis) Costos dᵢₖ reales** a partir de los flujos fusionados de OE3.
+7. **Hecho (2026-12-05, tarea 3 del gemelo).** QUBO identificado desde SUMO en la subred de Miguel Vélez. El método queda listo para repetirse con la red calibrada de OE4 (`fase7_gemelo/sumo_costos/` de [[entidades/repositorio-gemelos-digitales]]).
 7. **(tras la tesis) Nivel supervisor en SUMO**, comparado contra Webster, Gap-Fuzzy y DQN con datos de Cuenca. Solo entonces podría afirmarse algún beneficio.

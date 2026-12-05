@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [plc, controllino, esp32, modbus-tcp, modbus-rtu, rs485, mqtt, tls, wireshark, docker, macvlan, seguridad-ot, taller]
 fecha_creacion: 2026-11-18
-fecha_actualizacion: 2026-11-18
+fecha_actualizacion: 2026-12-05
 fuentes: 1
 estado: pendiente
 ---
@@ -99,4 +99,5 @@ Material solo para el docente (láminas 33–35, no proyectadas): Ethernet indus
 - **E8/E10 (latencia y jitter medidos):** son los números que hacen falta para decidir la frecuencia de muestreo de una sombra digital: en [[synchrocity-algoritmos-m5]] y la tesis el dato físico→virtual llega por canales con retardo y jitter distintos; esto enseña a medirlo en vez de suponerlo.
 - **MQTT del ESP32 (pub/sub):** es el patrón natural para publicar detecciones y conteos de nodos de borde hacia el modelo virtual.
 - **E12–E14 (segmentación, detección, TLS):** ver [[seguridad-en-redes-ot]]; un detector de escrituras Modbus anómalas es un caso simple de IA/detección de anomalías en OT.
+- **Banco E1 del gemelo (2026-12-05):** el Controllino de este taller es el «controlador» del banco de hardware en el lazo del gemelo complementario (`fase7_gemelo/banco_hil/` de [[repositorio-gemelos-digitales]]): mismo esclavo TCP con 8 registros holding, un sketch de semáforo con relés D0 a D5 (sin probar en placa) y SUMO de planta. Ver [[../sintesis/gemelo-digital-complemento-synchrocity]].
 - **Pasarela RTU→TCP:** mismo patrón que el nodo LoRa del [[laboratorio-l10-lora]] (dispositivo de campo + pasarela + SCADA), con otra capa física. Ver también [[protocolos-modbus-opcua-practica]] y [[banco-de-control-ot-lab]].
