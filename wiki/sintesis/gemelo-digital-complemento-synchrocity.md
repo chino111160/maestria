@@ -4,7 +4,7 @@ modulo: [M5, M6, M7, M8]
 tags: [gemelo-digital, synchrocity, iot, lorawan, mqtt, opcua, qubo, qaoa, coordinacion-semaforica, trabajo-futuro, sumo, identificacion, modbus, hil, plc]
 fecha_creacion: 2026-12-05
 fecha_actualizacion: 2026-12-05
-fuentes: 4
+fuentes: 5
 estado: activo
 ---
 
@@ -89,7 +89,7 @@ El supervisor decide despacio y el lazo rápido queda en el controlador. Es la m
 ## Avance: tareas 1 y 2 hechas (5-dic-2026)
 
 En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
-- **Contrato de datos v0.1** (`contrato/contrato.py` y 6 esquemas JSON). Tópicos `cuenca/sd/<nodo>/flujo` (q y σ por eje, calidad Good/Uncertain/Bad), `fuentes`, `iot/…/aire`, `ctrl/…/estado`, `gd/coordinacion/plan` (solo `tipo: "recomendacion"`) y `gd/estado` (latido con última voluntad). Usa un validador propio porque el Control de aplicaciones bloquea `rpds-py`, la dependencia de `jsonschema`.
+- **Contrato de datos v0.1** (`contrato/contrato.py` y 6 esquemas JSON). Tópicos `cuenca/sd/<nodo>/flujo` (q y σ por eje, calidad Good/Uncertain/Bad), `fuentes`, `iot/…/aire`, `ctrl/…/estado`, `gd/coordinacion/plan` (solo `tipo: "recomendacion"`) y `gd/estado` (latido con última voluntad). Usa un validador propio. **Corrección (5-dic):** se había dicho que el Control de aplicaciones bloqueaba `rpds-py`, la dependencia de `jsonschema`. La causa real era una rueda de `rpds-py` para Python 3.12 instalada en el venv de 3.14, y reinstalarla lo arregló.
 - **Supervisor MQTT** (`supervisor.py`). Arma el QUBO importando `qubo_red.py` (no lo copia), lo resuelve por programación entera y publica. Reglas:
   - un nodo con calidad Bad o sin datos más allá del TTL queda fijado en su plan anterior;
   - histéresis del 2 %;
@@ -128,6 +128,24 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
   - bitácora encadenada con HMAC.
 - **Pruebas: 33 de 33 OK**, en dos corridas. Incluyen el lazo completo con SUMO: 1200 s simulados en 60 s, con la secuencia fijo → plan 0 → fijo tras un flujo Bad y 3 s de todo rojo antes de cada verde.
 - **Hallazgo.** Con el reloj acelerado, un sondeo lento no ve el todo rojo y produce una alarma falsa. Ahora la guardia exige un sondeo de 1 s de controlador como máximo. Es la misma lección de muestreo de [[../entidades/taller-6-plc-fisicos|E8/E10]].
+
+## Avance: tareas 5 y 6 hechas (5-dic-2026)
+
+**Tarea 5: nodo LoRaWAN de conteo agregado** (`fase7_gemelo/lora/`). Es la cadena del [[../entidades/laboratorio-l10-lora|L10]], con otra trama:
+- **Tramas:** una de 9 B para el conteo por eje (FPort 10) y otra de 7 B para el aire (FPort 11). Las dos caben en los 11 B de DR0 de US915.
+- **Tiempo en el aire:** 370,7 ms en SF10, bajo la permanencia de 400 ms. Coincide con la pasarela del banco del L10.
+- **Codec JS de ChirpStack:** las pruebas lo comparan con Node contra el de Python.
+- **Puente ChirpStack v4:** publica en un tópico nuevo, `cuenca/iot/<nodo>/conteo`. Detecta tramas perdidas por el salto de FCnt y una nueva unión OTAA, y avisa si los codecs no coinciden.
+- **Nodo simulado** con el formato de ChirpStack v4.
+- **Firmware RadioLib** a partir del nodo del Reto 2. Cuenta pulsos por eje con interrupciones y detecta un sensor pegado. **Compila (12,8 % de flash); sin probar en placa.**
+- **Presupuesto de aire:** con ventana de 300 s son 107 s por día en DR0. Cabe en un ChirpStack propio, pero no en el uso justo de 30 s por día de una red pública. Lo confirma [[../entidades/zanella-2014-iot-smart-cities]]: conteos sí, video nunca.
+- **Ilustración de σ:** con supuestos de Poisson y MAPE del 15 %, un conteo de 5 min podría bajar la σ de un nodo estimado en torno al 40 %. La cifra real la dirá la fusión de OE3.
+
+**Tarea 6: herramienta MCP de recomendación** (`fase7_gemelo/mcp_gemelo/`). Es de solo lectura, como el `sombra_mcp` de [[mhs-mcp-e-iot-iiot]]. Lee los mensajes retenidos del broker del gemelo y nunca publica; una prueba revisa el código para confirmarlo. Tiene 6 herramientas: `estado_gemelo`, `plan_recomendado`, `explicar_plan`, `nodos_fijados`, `estado_controlador` y `observacion_iot`.
+- **La explicación la calcula el supervisor** con el mismo modelo con que decide. Para cada nodo prueba cuánto subiría el costo si **solo** él cambiara, y lo separa en lo local (Webster) y en las ondas verdes. Así sabe si el plan es «local» o de «coordinación».
+- Con los flujos de referencia, **11 de 16** semáforos de Miguel Vélez y **147 de 375** de la ciudad llevan su plan por coordinación. Es el desglose que el paso 57 solo daba en agregado.
+- **Pruebas: 22 de 22**, en dos corridas. Incluyen un cliente MCP real por stdio con supervisor, sombra, nodo LoRa simulado y puente vivos. Las pruebas de las tareas 1 a 4 siguen pasando.
+- No está registrado en Claude Code; el comando para hacerlo está en el README.
 
 ## Calendario y límites
 

@@ -3,7 +3,7 @@ tipo: sintesis
 modulo: [M8, M6]
 tags: [mhs, mcp, anthropic, iot, iiot, opcua, mqtt, agentes, ia-industrial]
 fecha_creacion: 2026-11-02
-fecha_actualizacion: 2026-11-02
+fecha_actualizacion: 2026-12-05
 fuentes: 1
 estado: activo
 ---
@@ -72,6 +72,8 @@ Agente (LLM) ──MCP──> Servidor MCP/MHS ──> Gateway/edge ──> Sens
 ## Prototipo hecho: servidor MCP de solo lectura sobre la sombra (2026-11-02)
 
 Carpeta `MHS MCP+IOT IIOT/sombra_mcp/`: un servidor MCP que lee por OPC UA el prototipo `sombra_servidor.py` (datos simulados) y expone `listar_intersecciones`, `estado_interseccion` e `intersecciones_degradadas`. Probado de punta a punta por stdio: con la cámara caída el agente recibe el flujo fusionado como `UncertainSubNormal`, la visión como `BadNoData` y la incertidumbre subida a ≈6,7 veh/min. Lecciones: (1) `mcp` 2.x renombró `FastMCP` a `MCPServer`; (2) asyncua lanza excepción al leer un dato Uncertain/Bad salvo `raise_on_bad_status=False`, y ese es justo el caso que el agente debe ver. Sin probar: registro en Claude Code, servidor real, seguridad.
+
+**Segundo servidor (2026-12-05): el del gemelo.** `fase7_gemelo/mcp_gemelo/` responde «¿qué plan sugiere el gemelo y por qué?». Es de solo lectura sobre los mensajes MQTT retenidos, con 6 herramientas y una explicación por nodo que calcula el propio supervisor. Mantiene la misma regla: el agente consulta y explica, y aplicar un plan es cosa de la guardia de borde y del operador. Ver [[gemelo-digital-complemento-synchrocity]].
 
 ## Preguntas abiertas
 

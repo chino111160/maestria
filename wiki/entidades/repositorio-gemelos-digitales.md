@@ -56,6 +56,13 @@ Tareas 3 y 4 (5-dic-2026):
 
 El contrato suma el tópico de aprobación del operador. Commit 9a66f74, sin push.
 
+Tareas 5 y 6 (5-dic-2026):
+- `lora/`: tramas, codec de ChirpStack, puente, nodo simulado y firmware de conteo.
+- `mcp_gemelo/`: servidor MCP de solo lectura.
+- `prueba_tareas_5_6.py`: 22 pruebas OK.
+
+El supervisor publica además la explicación de cada plan, y el contrato suma los tópicos `conteo` y `explicacion`. Commit e92a977.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).

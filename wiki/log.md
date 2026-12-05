@@ -2439,3 +2439,17 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/` (commit 9a66f74, sin p
 - **Tarea 4** (`banco_hil/`): controlador emulado con Modbus TCP, guardia de borde con las protecciones de §3.3, bitácora HMAC, SUMO de planta por TraCI y sketch del Controllino sin probar en placa. 33 de 33 pruebas OK. Hallazgo: la guardia exige un sondeo de 1 s de controlador como máximo, para no perderse el todo rojo.
 
 Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[sintesis/qubo-semaforico-qaoa]], [[entidades/repositorio-gemelos-digitales]], [[entidades/taller-6-plc-fisicos]].
+
+## [2026-12-05] sintesis | Gemelo complementario: nodo LoRaWAN y MCP de recomendación (tareas 5 y 6)
+En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/` (commit e92a977, sin push):
+- **Tarea 5** (`lora/`):
+  - tramas de 9 B (conteo) y 7 B (aire) en DR0 de US915, con 370,7 ms en SF10;
+  - codec de ChirpStack, igual al de Python;
+  - puente ChirpStack v4 hacia `cuenca/iot/<nodo>/conteo`, con pérdidas por FCnt;
+  - nodo simulado;
+  - firmware RadioLib de conteo, que compila sin haberse probado en placa.
+- **Tarea 6** (`mcp_gemelo/`): MCP de solo lectura con 6 herramientas. El supervisor publica la explicación de cada plan: con los flujos de referencia, 11 de 16 planes en Miguel Vélez y 147 de 375 en la ciudad se deben a la coordinación.
+- **Pruebas:** 22 de 22, más las de las tareas 1 a 4.
+- **Corrección:** `jsonschema` no cargaba por una rueda de `rpds-py` para Python 3.12 en el venv de 3.14, no por el Control de aplicaciones.
+
+Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[entidades/repositorio-gemelos-digitales]], [[entidades/laboratorio-l10-lora]], [[sintesis/mhs-mcp-e-iot-iiot]].

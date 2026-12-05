@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [lora, lorawan, esp32, laboratorio, l10, hardware]
 fecha_creacion: 2026-11-04
-fecha_actualizacion: 2026-11-25
+fecha_actualizacion: 2026-12-05
 fuentes: 5
 estado: activo
 ---
@@ -149,3 +149,5 @@ Guía oficial de esta práctica y su lista de entregables: [[guia-l10-lorawan-of
 Completar las medidas de la Parte 0 (puntos de 400–600 m y ruido sin señal; las de 100–335 m están hechas), el mapa de cobertura con más puntos y el presupuesto de enlace; confirmar el modelo de las placas y quién las configuró; confirmar con la libreta el obstáculo de P4/P5 en SF9. Relacionadas: [[entidades/banco-de-control-ot-lab]] (tablero con ESP32 PLC 14 y RN2903), [[entidades/pablo-barbecho]] (sesión 14 / L10).
 
 **Banco virtual (2026-11-11):** (Partes II y IV y Reto 1 hechos) queda el Reto 2 en campo (firmware y guía listos, ver arriba), la serie WiFi superpuesta y el indicador de `ts_nodo` en el tablero de L9, y leer la tabla de sensibilidad de la hoja de datos del SX1262 (SF7 ≈ −124, SF12 ≈ −137 dBm; ver arriba).
+
+**Reutilizado en el gemelo (2026-12-05).** El nodo RadioLib del Reto 2 es la base del nodo de conteo agregado de la tarea 5 del gemelo complementario (`fase7_gemelo/lora/` de [[repositorio-gemelos-digitales]]): misma unión OTAA, US915 sub-banda 2 y DR0, con una trama de 9 B de conteo por eje en FPort 10. Los tiempos en el aire calculados (370,7, 205,8 y 56,6 ms) coinciden con los de la pasarela del banco. Ver [[../sintesis/gemelo-digital-complemento-synchrocity]].
