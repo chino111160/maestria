@@ -2404,3 +2404,6 @@ A pedido del usuario, la presentación de 17 láminas se resumió a 13 en lengua
 
 ## [2026-12-04] ingest | Proyecto final M7: diapositivas cortas en PowerPoint con notas
 Versión en PowerPoint de las 13 láminas de la sustentación (`proyecto_final/diapositivas/Diapositivas_Kalman_Motor_Sustentacion.pptx`), con notas del orador en lenguaje sencillo por lámina (tiempo + qué decir; la última trae preguntas probables con respuesta corta). Verificada abriéndola en PowerPoint (13 láminas, notas presentes). El `.pptx` no se versiona.
+
+## [2026-12-05] lint | Convención de carpetas de gemelo digital
+Acordado con el usuario: `Gemelo Digital/` para gemelos digitales en general (curso de Escuela Global y `programa/`) y `Gemelo Digital/gemelos-digitales-tesis/` para el gemelo digital de la etapa anterior de la tesis (repositorio `chino111160/gemelos-digitales`, con protocolos de referencia, cronograma, dashboard de mayo y borrador de junio). `curso.pdf`, `curso0.pdf` y `programa/` se devolvieron a `Gemelo Digital/`. Rutas actualizadas en `CLAUDE.md`, [[entidades/repositorio-gemelos-digitales]], [[tesis/cronograma]], [[tesis/bitacora]], [[tesis/interfaz-web]], [[entidades/proyecto-cuantica]] y [[sintesis/qubo-semaforico-qaoa]]; `.gitignore` ignora la carpeta nueva.

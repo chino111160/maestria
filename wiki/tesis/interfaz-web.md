@@ -73,7 +73,7 @@ Cinco principios guían el diseño:
 
 ## Relación con otros prototipos
 
-- **El dashboard de mayo de 2026**, `Gemelo Digital/prototipo_dashboard_2026-05/`, es de la etapa «gemelo digital» y muestra una sola intersección con cifras ilustrativas. Esta maqueta lo reemplaza como propuesta de interfaz.
+- **El dashboard de mayo de 2026**, `Gemelo Digital/gemelos-digitales-tesis/prototipo_dashboard_2026-05/`, es de la etapa «gemelo digital» y muestra una sola intersección con cifras ilustrativas. Esta maqueta lo reemplaza como propuesta de interfaz.
 - **El prototipo OPC UA de M8**, [[../sintesis/m8-aplicada-a-synchrocity-opcua]], ya implementa la fusión, la calidad del dato y el modo degradado con datos simulados. Es el *backend* natural de los paneles 2 y 3.
 - **El laboratorio `sombra digital/synchrocity-lab/`**, con bróker, pasarela y app en Docker, ya usa los campos `sigma`, `periodo_s` y `fuente_id` que propone RD-03.
 - **La demo del director**, [[../entidades/digital-shadows-repositorio]], hace la simulación SUMO de la intersección Rusia que alimentaría las pantallas 4 y 5.

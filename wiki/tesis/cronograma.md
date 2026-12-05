@@ -9,7 +9,7 @@ estado: activo
 
 # Cronograma de tesis — SynchroCity
 
-Fuente cruda: [`../../Gemelo Digital/cronograma presentacion.pdf`](<../../Gemelo Digital/cronograma presentacion.pdf>) (1 página, resumen visual) y Tabla 2/3 de [`reciclaje/tesis/sombra digital/actualizado_v3.pdf`](<../../reciclaje/tesis/sombra digital/actualizado_v3.pdf>) (fuente detallada, ya volcada en [[protocolo]]).
+Fuente cruda: [`../../Gemelo Digital/gemelos-digitales-tesis/cronograma presentacion.pdf`](<../../Gemelo Digital/gemelos-digitales-tesis/cronograma presentacion.pdf>) (1 página, resumen visual) y Tabla 2/3 de [`reciclaje/tesis/sombra digital/actualizado_v3.pdf`](<../../reciclaje/tesis/sombra digital/actualizado_v3.pdf>) (fuente detallada, ya volcada en [[protocolo]]).
 
 ## Hitos por etapa (3 etapas, nov 2026 – dic 2027)
 

@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M4, M5, M7, M8]
 tags: [gemelo-digital, tesis-antecedente, vision, yolo, fusion, kalman, control-semaforico, webster, fuzzy, dqn, sumo, dashboard, iota, criptografia-poscuantica, qubo]
 fecha_creacion: 2026-12-04
-fecha_actualizacion: 2026-12-04
+fecha_actualizacion: 2026-12-05
 fuentes: 2
 estado: archivado
 ---
@@ -12,8 +12,8 @@ estado: archivado
 
 Proyecto de código de la etapa en que la tesis se planteaba como **gemelo digital**, de mayo a octubre de 2026: «Gemelos digitales para una movilidad urbana sostenible en Cuenca, Ecuador». Hoy la tesis es [[../tesis/protocolo|SynchroCity]], una sombra digital unidireccional (ver [[../tesis/bitacora]]). Por la convención de términos de `CLAUDE.md`, este proyecto queda en `Gemelo Digital/` como antecedente y como aplicación general. Por eso el estado es «archivado»: no es la línea activa de la tesis.
 
-- **Ubicación:** `Gemelo Digital/gemelos-digitales/` (antes en `Documents\gemelos-digitales\`). Tiene su propio repositorio, `chino111160/gemelos-digitales`, y el repo principal lo ignora (`.gitignore`), igual que los demás proyectos con repositorio propio. Su `.venv` ocupa 1,1 GB.
-- **Fuentes:** el código y los README del proyecto, y el inventario `Gemelo Digital/gemelos-digitales/gemelos-digitales_contenido.docx` del 4-dic-2026. El Word se regenera con `docs/generar_contenido_docx.js` (Node y el paquete `docx`; el uso está en la cabecera del script). Ese Word incluye una sección 8 de computación cuántica (ver más abajo).
+- **Ubicación:** `Gemelo Digital/gemelos-digitales-tesis/` (antes `Gemelo Digital/gemelos-digitales/` y, antes aún, `Documents\gemelos-digitales\`). Por la convención de carpetas del 5-dic-2026, aquí va todo lo del gemelo digital de la tesis: además del código, los protocolos de referencia, `cronograma presentacion.pdf`, el prototipo de dashboard de mayo y el borrador de junio. El curso de Escuela Global y su programa quedan fuera, en `Gemelo Digital/`. Tiene su propio repositorio, `chino111160/gemelos-digitales`, y el repo principal lo ignora (`.gitignore`), igual que los demás proyectos con repositorio propio. Su `.venv` ocupa 1,1 GB.
+- **Fuentes:** el código y los README del proyecto, y el inventario `Gemelo Digital/gemelos-digitales_contenido.docx` del 4-dic-2026. El Word se regenera con `docs/generar_contenido_docx.js` (Node y el paquete `docx`; el uso está en la cabecera del script). Ese Word incluye una sección 8 de computación cuántica (ver más abajo).
 - **Datos casi todos sintéticos:** los conteos, Google Traffic y los históricos de la EMOV-EP son simulados. Los resultados salen de un simulador interno en Python, no de SUMO. Sirven para probar el flujo de trabajo, **no son resultados de la tesis**.
 
 ## Estructura (una carpeta por objetivo del protocolo de entonces)
@@ -25,7 +25,7 @@ Proyecto de código de la etapa en que la tesis se planteaba como **gemelo digit
 | 3. Fusión | ETL de tres fuentes (dos de ellas simuladas) y [[../conceptos/filtro-de-kalman\|filtro de Kalman]] 1D por intersección. La tesis actual usa [[../conceptos/fusion-bayesiana-de-datos\|fusión bayesiana]]. |
 | 4. Control | Webster dinámico (recalcula cada 60 s), Gap-Fuzzy de Mamdani (25 reglas, *gap-out* de 2 s) y DQN (6→256→256→4, tres recompensas). La línea base es un ciclo fijo de 90 s. |
 | 5. SUMO | Una intersección genérica escrita a mano, no la red de Cuenca (esa está en [[red-osm-cuenca]]). 9 escenarios × 5 semillas, co-simulación con [[../conceptos/sumo-traci\|TraCI]] y un respaldo interno, y estadística (IC95, Shapiro-Wilk, ANOVA o Kruskal-Wallis, Tukey). |
-| 6. Integración | Núcleo del gemelo, API Flask con Socket.IO en `127.0.0.1:5000`, dashboard (el mismo diseño de `Gemelo Digital/prototipo_dashboard_2026-05/`), cuadro de mando integral con 4 perspectivas, reporte PDF y auditoría. |
+| 6. Integración | Núcleo del gemelo, API Flask con Socket.IO en `127.0.0.1:5000`, dashboard (el mismo diseño de `Gemelo Digital/gemelos-digitales-tesis/prototipo_dashboard_2026-05/`), cuadro de mando integral con 4 perspectivas, reporte PDF y auditoría. |
 | Pruebas | 11 pruebas unitarias; todas pasan (4-dic-2026). |
 
 **Auditoría con IOTA:**

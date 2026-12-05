@@ -182,7 +182,7 @@ Se corrigió el encabezado en los 6 archivos y se recompiló `MCIE_Efrain_v7_log
 
 **Segunda pasada (misma fecha)**: una revisión inicial de los `.docx` había pasado por alto la mención antigua (la búsqueda fallaba por el acento). Se corrigieron además: `SynchroCity_DenunciaTesis.docx`, `FORD-FULKERSON Y EDMONDS-KARP actualizado.docx`, `ford_fulkerson_edmonds_karp_synchrocity.docx`, `tesis corregida.pptx`, y los informes de M5 `K means sombra digital/k means sombra digital.docx` y `louvain sombras digitales/louvain sombras digitales.docx`; el PDF del póster se recompiló con XeLaTeX; y del PPTX `SynchroCity_Digital_Shadow.pptx` (mención incrustada en la imagen de la portada y en las notas) se generó una copia nueva `SynchroCity_Digital_Shadow_EyC.pptx`. No se tocaron entregas de otros módulos ni el borrador de junio (`tesis-gemelos-digitales-cuenca-master`), que conservan la mención con la que se escribieron.
 
-**No se tocó** `Gemelo Digital/tesis-gemelos-digitales-cuenca-master/main.tex` por ser el borrador de junio 2026 ya superado y conservado deliberadamente como antecedente histórico del framing de "Gemelo Digital".
+**No se tocó** `Gemelo Digital/gemelos-digitales-tesis/tesis-gemelos-digitales-cuenca-master/main.tex` por ser el borrador de junio 2026 ya superado y conservado deliberadamente como antecedente histórico del framing de "Gemelo Digital".
 
 ## [2026-09-17] Borrador de tesis completo en Word para sustentación
 
