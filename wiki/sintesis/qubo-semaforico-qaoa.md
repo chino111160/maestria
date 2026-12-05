@@ -24,7 +24,7 @@ Todo es cuadrático en binarias, es decir un **QUBO**: `C(x) = c₀ + Σ hᵢx�
 
 ## Formulación general: red de N intersecciones y Kᵢ planes
 
-Generalización del juguete, redactada el 2026-12-04 como sección 8 del documento `Gemelo Digital/gemelos-digitales_contenido.docx` (descripción del repositorio, ver [[entidades/repositorio-gemelos-digitales]]). No está implementada en ese repositorio y el código de `cuantica/` no se trasladó; se implementó en `cuantica/` (pasos 54 a 57, abajo). La sección 8 del Word se actualizó el mismo día con esos resultados.
+Generalización del juguete, redactada el 2026-12-04 como sección 8 del documento `Gemelo Digital/gemelos-digitales-tesis/gemelos-digitales_contenido.docx` (descripción del repositorio, ver [[entidades/repositorio-gemelos-digitales]]). No está implementada en ese repositorio y el código de `cuantica/` no se trasladó; se implementó en `cuantica/` (pasos 54 a 57, abajo). La sección 8 del Word se actualizó el mismo día con esos resultados.
 
 - **Red:** grafo `G = (V, E)` con `N = |V|` intersecciones. Las aristas son de tipo **corredor** (mantener la onda verde) o **conflicto** (enlace compartido que se satura).
 - **Variables:** `xᵢₖ = 1` si la intersección `i` usa el plan `k ∈ {1…Kᵢ}`. Son `n = Σ Kᵢ` binarias, es decir, `n` qubits.

@@ -2407,3 +2407,6 @@ Versión en PowerPoint de las 13 láminas de la sustentación (`proyecto_final/d
 
 ## [2026-12-05] lint | Convención de carpetas de gemelo digital
 Acordado con el usuario: `Gemelo Digital/` para gemelos digitales en general (curso de Escuela Global y `programa/`) y `Gemelo Digital/gemelos-digitales-tesis/` para el gemelo digital de la etapa anterior de la tesis (repositorio `chino111160/gemelos-digitales`, con protocolos de referencia, cronograma, dashboard de mayo y borrador de junio). `curso.pdf`, `curso0.pdf` y `programa/` se devolvieron a `Gemelo Digital/`. Rutas actualizadas en `CLAUDE.md`, [[entidades/repositorio-gemelos-digitales]], [[tesis/cronograma]], [[tesis/bitacora]], [[tesis/interfaz-web]], [[entidades/proyecto-cuantica]] y [[sintesis/qubo-semaforico-qaoa]]; `.gitignore` ignora la carpeta nueva.
+
+## [2026-12-05] lint | Inventario del repositorio de la tesis movido
+`gemelos-digitales_contenido.docx` pasó de `Gemelo Digital/` a `Gemelo Digital/gemelos-digitales-tesis/`, según la convención de carpetas del mismo día. Rutas actualizadas en `CLAUDE.md`, [[entidades/repositorio-gemelos-digitales]], [[entidades/proyecto-cuantica]] y [[sintesis/qubo-semaforico-qaoa]].
