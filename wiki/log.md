@@ -2425,3 +2425,10 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`:
 Resultados: 25 de 25 pruebas OK; reproduce el paso 57 en la subred (67,0 → 58,7). Broker propio `gd_mqtt` en el puerto 1885.
 
 Hallazgo: la cifra del paso 57 para la ciudad completa dependía de `PYTHONHASHSEED`. Con orden fijo da 3007,9 → 2858,2 (−5,0 %); el script 57 sigue sin corregir. Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[sintesis/qubo-semaforico-qaoa]], [[entidades/repositorio-gemelos-digitales]].
+
+## [2026-12-05] lint | Repositorio gemelos-digitales-tesis creado en GitHub
+El remoto `chino111160/gemelos-digitales` ya no existía, así que no se pudo renombrar. Se creó `chino111160/gemelos-digitales-tesis` (privado, vacío) y se apuntó a él el remoto de `Gemelo Digital/gemelos-digitales-tesis/`.
+
+Revisión del historial (15 commits): sin cédula, teléfono ni firmas. Contiene el nombre del autor en `reporte_gemelo_digital.pdf`, una `SECRET_KEY` de Flask de demostración y la imagen de ejemplo de Ultralytics. Los PDF de protocolos están sin versionar. Push pendiente de aprobación.
+
+Aparte: el usuario decidió dejar público `chino111160/synchrocity`, que expone su cédula y su teléfono en `sombra_digital.tex`, `sd_tmp.tex` y dos PDF; se le advirtió.
