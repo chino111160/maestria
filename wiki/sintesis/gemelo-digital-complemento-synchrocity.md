@@ -255,10 +255,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** elegir mejor el plan fijo por semáforo no es donde está la mejora; si la hay, está en los desfases, los ciclos o las fases (y en el modelo de demanda), lo que apunta al OE4.
 - **Límites:** búsqueda local detenida a los 3 barridos (era una cota inferior del techo), red sin calibrar, 10 semillas.
 
+## Avance: tarea 20 hecha (6-dic-2026)
+
+**Techo de los desfases** (`fase7_gemelo/sumo_costos/lazo_techo_desfases.py`). El adelanto no tenía tarea 20: se añadió para ver si el margen que la tarea 19 no halló en los planes está en los desfases. Con los planes de la regla fijos, se buscan los desfases directamente en SUMO (descenso por coordenadas, pasos de ±15 s) desde los medidos de la tarea 16, con las semillas 1 a 10, y se valida en las 11 a 20; 7 pruebas OK.
+
+- **Sí hay margen en los desfases:** los buscados bajan −3,8 % frente a los medidos (p 0,002) y −10 % frente a desfases en 0, unas cinco veces el margen de elegir el plan (tarea 19, −0,7 %).
+- **Lectura:** los desfases medidos aprovechan casi dos tercios de lo que se puede ganar; el modelo de ondas deja el resto. Para el OE4, el cuello de botella es el modelo de coordinación con desfases, no la elección de planes.
+- **Límites:** 16 parámetros ajustados a 10 semillas (validación en otras 10), un plan por semáforo, red sin calibrar, búsqueda local de 3 barridos.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 19;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 20;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

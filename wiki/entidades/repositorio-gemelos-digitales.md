@@ -89,6 +89,8 @@ Tarea 18 (6-dic-2026): `sumo_costos/lazo_calibrar_ondas.py` y `prueba_tarea18.py
 
 Tarea 19 (6-dic-2026): `sumo_costos/lazo_techo.py` y `prueba_tarea19.py` (7 pruebas OK) buscan el plan fijo directamente en SUMO: mejora solo −0,7 % sobre la regla del eje dominante (p 0,065), así que casi no hay margen en elegir mejor el plan.
 
+Tarea 20 (6-dic-2026): `sumo_costos/lazo_techo_desfases.py` y `prueba_tarea20.py` (7 pruebas OK) buscan los desfases directamente en SUMO: bajan −3,8 % frente a los medidos de la tarea 16 (p 0,002), unas cinco veces el margen de elegir el plan.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).

@@ -2505,3 +2505,7 @@ El adelanto no tenía tarea 18; se añadió una para repetir la rejilla de λ y 
 ## [2026-12-06] ingest | Tarea 19 del adelanto: techo de un plan fijo
 
 El adelanto no tenía tarea 19; se añadió una para medir el margen sobre la regla del eje dominante. `lazo_techo.py` busca el plan por descenso por coordenadas con SUMO como oráculo, en la red con ondas verdes: solo −0,7 % en semillas no vistas (p 0,065). Casi no hay margen en elegir mejor el plan fijo. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 20 del adelanto: techo de los desfases
+
+El adelanto no tenía tarea 20; se añadió una para medir el margen en los desfases, ya que en los planes casi no lo hay (tarea 19). `lazo_techo_desfases.py` busca los desfases por descenso por coordenadas con SUMO como oráculo: −3,8 % frente a los medidos (p 0,002) en semillas no vistas. El margen está en los desfases, no en los planes. Actualizados la síntesis, la entidad, el README y el adelanto.
