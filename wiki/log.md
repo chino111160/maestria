@@ -2485,3 +2485,7 @@ El adelanto no tenía tarea 13; se añadió una para localizar el componente cul
 ## [2026-12-06] ingest | Tarea 14 del adelanto: sensibilidad a la marea de demanda
 
 El adelanto no tenía tarea 14; se añadió una para comprobar que las tareas 11 a 13 no dependieran de la marea inventada. `lazo_marea.py` repite el lazo con SUMO con marea de amplitud 0, 0,3, 0,6 y 0,9. Webster original pierde 3 a 5 % contra la regla del eje dominante en las cuatro, el QUBO calibrado la iguala y la regla dinámica con retraso no mejora a la estática; el eje dominante cambia casi igual sin marea, así que el cambio viene del ruido de conteo. El límite pasa a ser el modelo de demanda. 12 pruebas OK; supervisor sin cambios.
+
+## [2026-12-06] ingest | Tarea 15 del adelanto: desfases de onda verde en la red de SUMO
+
+El adelanto no tenía tarea 15; se añadió una: la red de SUMO tenía los 16 semáforos con desfase 0 (sin onda verde posible). `lazo_ondas.py` calcula desfases que alinean los 38 corredores con tiempo de recorrido d/v y mide el costo en SUMO. Con v = 6 m/s (calibrada en 10 días, validada en otros 10) bajan el costo −4 a −8 % en todos los planes; con 10 y 14 m/s lo empeoran. Con ellos el Webster original gana más (−7,6 %) y alcanza a la regla del eje dominante sin superarla. El OE4 debe incluir los desfases en el costo de coordinación. 11 pruebas OK; supervisor sin cambios.

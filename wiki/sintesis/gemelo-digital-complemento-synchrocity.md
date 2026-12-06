@@ -213,10 +213,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Hallazgo:** el eje dominante de un semáforo cambia 1,10 veces por día sin marea y 1,39 con 0,9, así que casi todo el cambio viene del ruido de conteo de 900 s. Un plan fijo según el eje dominante del día es casi tan bueno como una regla dinámica con estos datos; solo la información adelantada (no disponible) gana entre 0,8 y 1,8 %.
 - **Límite:** ahora es el modelo de demanda, no la amplitud (la marea solo mueve el origen entre dos ejes globales; una real tendría estructura por corredor). El supervisor no cambió. 12 pruebas OK en `prueba_tarea14.py`.
 
+## Avance: tarea 15 hecha (6-dic-2026)
+
+**Desfases de onda verde en la red de SUMO** (`fase7_gemelo/sumo_costos/lazo_ondas.py`). El adelanto no tenía tarea 15: se añadió porque la red de SUMO tenía los 16 semáforos con **desfase 0 y ciclo de 90 s** (todos arrancan a la vez, sin ninguna onda verde que romper), una causa probable de que la coordinación del QUBO sobrara en la tarea 13. Se calcularon desfases que alinean los 38 corredores con tiempo de recorrido d/v y se midió el costo en SUMO.
+
+- **Los desfases valen entre 4 y 8 %**, pero dependen mucho de la velocidad de progresión: con 10 y 14 m/s empeoran el costo; con 6 m/s (elegida en 10 días de calibración, validada en otros 10) lo bajan en los cinco vectores de planes. La curva de v no es suave.
+- **Con ondas verdes la coordinación del QUBO empieza a pagar:** el Webster original es el que más gana (−7,6 %) y su atraso frente a la regla del eje dominante pasa de +0,34 a +0,10 (ya no significativo). Pero no supera a la regla, y reforzar la coordinación (λ = 3) vuelve a empeorar.
+- **Implicación para la tesis:** el costo de coordinación del OE4 debe incluir los desfases, y calibrar SUMO con tiempos de recorrido reales condiciona el resultado más que el criterio de coordinación. Un QUBO que decide planes sin decidir desfases deja sin tocar una parte grande del beneficio. El supervisor no cambió. 11 pruebas OK en `prueba_tarea15.py`. Límite: desfases con distancias en línea recta y una sola velocidad.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 14;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 15;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.
