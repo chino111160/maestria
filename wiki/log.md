@@ -2473,3 +2473,7 @@ El adelanto no tenía tarea 10; se añadió una: medir en SUMO la penalidad por 
 ## [2026-12-06] ingest | Tarea 11 del adelanto: el supervisor en lazo con SUMO
 
 El adelanto no tenía tarea 11; se añadió una: comprobar en SUMO si el supervisor baja el costo sobre una demanda que cambia en el día. `lazo_sumo.py` arma un día de 7200 s con nivel y marea, mide flujos por ventana con plan fijo, decide con la regla del supervisor (Webster y histéresis) y corre la agenda de planes con WAUT; 20 semillas pareadas. Resultado: no baja el costo frente al plan fijo medio y queda 4,9 % peor que el mejor plan fijo, ni siquiera con información adelantada; el límite es el modelo de Webster, que no predice SUMO. Falta un costo calibrado (OE4). 16 pruebas OK; supervisor sin cambios.
+
+## [2026-12-06] ingest | Tarea 12 del adelanto: ¿falla la información o falla el modelo?
+
+El adelanto no tenía tarea 12; se añadió una para comprobar la inferencia de la tarea 11. `lazo_heuristica.py` repite el lazo con SUMO con una regla sin modelo de costos (60 % del verde al eje con más flujo) y su contraria como control, sobre los mismos 20 días. La regla gana 4,5 % al plan de Webster con el mismo flujo medio y el control pierde 11 %: falla el modelo, no la información. La parte dinámica casi no aporta con un ciclo de retraso. La regla es la línea base que un costo calibrado debe superar. 11 pruebas OK; supervisor sin cambios.

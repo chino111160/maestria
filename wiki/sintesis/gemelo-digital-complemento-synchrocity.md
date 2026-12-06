@@ -188,10 +188,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** el límite no es el retraso ni el ruido de conteo sino que **el modelo de costos de Webster no predice el costo de SUMO**, como ya mostró la tarea 3. Lo que falta es un costo calibrado (OE4); el supervisor y la tubería quedan listos para recibirlo.
 - **Hallazgo lateral:** el contrato solo admite ventanas de fusión de 60 o 300 s, mientras el supervisor decide cada 900 s; no se probó cómo se agregan. 16 pruebas OK en `prueba_tarea11.py`, incluida la coincidencia de la agenda con `Supervisor.decidir`.
 
+## Avance: tarea 12 hecha (6-dic-2026)
+
+**¿Falla la información o falla el modelo?** (`fase7_gemelo/sumo_costos/lazo_heuristica.py`). El adelanto no tenía tarea 12: se añadió para comprobar la inferencia de la tarea 11 (que el modelo de Webster era el culpable). En el mismo lazo con SUMO se probó una regla sin modelo de costos, «60 % del verde al eje con más flujo medido», y su contraria como control.
+
+- **Falla el modelo:** la regla estática gana al plan de Webster con el mismo flujo medio en las 20 semillas (−4,5 %), y las reglas dinámicas bajan el costo −5 % a −6,5 % frente al supervisor con Webster. Coinciden solo en el 66 % de los planes.
+- **Los planes sí importan:** el control (verde al eje menos cargado) es 11 % peor.
+- **La parte dinámica casi no aporta:** con un ciclo de retraso la regla dinámica no mejora a la estática; solo la información adelantada (que no existe en tiempo real) gana un 1,2 %.
+- **Implicación:** el QUBO sirve para la coordinación entre vecinos, pero con costos provisionales empeora lo que una regla de una línea hace bien; esa regla es la **línea base que un costo calibrado (OE4) debe superar**, y conviene incluirla en OE5. El supervisor no cambió. 11 pruebas OK en `prueba_tarea12.py`. Límite: la marea inventada de la tarea 11 favorece a una regla que sigue al eje dominante.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 11;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 12;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

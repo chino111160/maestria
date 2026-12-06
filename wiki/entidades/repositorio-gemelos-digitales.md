@@ -73,6 +73,8 @@ Tarea 10 (6-dic-2026): `sumo_costos/transicion_plan.py` y `prueba_tarea10.py` (1
 
 Tarea 11 (6-dic-2026): `sumo_costos/lazo_sumo.py` y `prueba_tarea11.py` (16 pruebas OK) ponen al supervisor a decidir por ventanas sobre una demanda que cambia en el día y miden el costo en SUMO: no baja el costo frente al plan fijo medio, y es 4,9 % peor que el mejor plan fijo, porque el modelo de Webster no predice SUMO. `wsl_runner.py` ganó `agenda` (planes por ventana) y `edgedata` (flujos por acceso). Datos en `datos/resultados_tarea11.json`.
 
+Tarea 12 (6-dic-2026): `sumo_costos/lazo_heuristica.py` y `prueba_tarea12.py` (11 pruebas OK) comparan en el lazo con SUMO una regla sin modelo («60 % del verde al eje con más flujo») con el supervisor de Webster: la regla gana 4,5 % y su contraria pierde 11 %, así que falla el modelo de costos y no la información. Datos en `datos/resultados_tarea12.json`.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).
