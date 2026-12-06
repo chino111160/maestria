@@ -173,10 +173,17 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Ciudad (375 nodos, ruido 8 %):** la histéresis global filtra menos porque un nodo pesa poco en el total. Con 2 % siguen 1,2 cambios por nodo y día y el costo extra sube a 0,64 %; **0,5–1 % basta** para quitar los vaivenes con 0,2–0,3 %. Es una recomendación, no se cambió el supervisor; una histéresis por nodo escalaría mejor y no se estudió.
 - **Límites:** todo dentro del modelo de costos provisional (que la tarea 3 mostró que no predice SUMO). El **costo real de un cambio de plan** (transición del controlador) no está medido: es lo que decide en el fondo cuánta histéresis conviene, y debe medirse en SUMO (OE4) o en el banco. 10 pruebas OK en `prueba_tarea9.py`, incluida la coincidencia ciclo a ciclo del experimento con `Supervisor.decidir`.
 
+## Avance: tarea 10 hecha (6-dic-2026)
+
+**Costo de cambiar de plan, medido en SUMO** (`fase7_gemelo/sumo_costos/transicion_plan.py`). El adelanto no tenía tarea 10: se añadió esta porque la tarea 9 dejó sin medir la penalidad por cambio de plan. `wsl_runner.py` conmuta de programa en plena simulación con las WAUT de SUMO (sin TraCI). En la subred sin calibrar, con 20 demandas pareadas y k = 1 a 12 cambios, **un cambio de plan no cuesta nada distinguible de cero**: el IC 95 % tiene cota superior de 0,017 veh·h por cambio y semáforo, en 15 casos con p > 0,05.
+
+- **Qué implica para la histéresis (tarea 9):** la penalidad de equilibrio de 0,01 a 0,1 veh·h queda por encima de lo medido, así que la histéresis no se justifica por pérdida de tiempo de los vehículos sino por lo que el modelo no ve (desgaste del controlador, transiciones reales, coherencia entre vecinos). Si solo importa el costo medido, 0,5–1 % rinde igual o mejor que 2 %. El supervisor no cambió.
+- **Es una cota inferior:** los dos planes tienen el mismo ciclo, las mismas fases y los mismos desfases, y SUMO no simula las transiciones de un controlador real. Hay que repetirlo con la red calibrada (OE4) o en el banco. 11 pruebas OK en `prueba_tarea10.py`, con controles de que las conmutaciones llegan a la simulación.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 9;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 10;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

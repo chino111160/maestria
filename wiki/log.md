@@ -2465,3 +2465,7 @@ Se añadió la tarea 8 al adelanto y se implementó `fase7_gemelo/puente_opcua/`
 ## [2026-12-06] ingest | Tarea 9 del adelanto: calibración de la histéresis del supervisor
 
 El adelanto no tenía tarea 9; se añadió una: medir el `--histeresis` (2 % por defecto) del supervisor. `fase7_gemelo/experimento_histeresis.py` simula un día de 96 ciclos con ruido de fusión y lo compara con un oráculo. Subred: 2 % es razonable (cambios 3 a 5 veces menores, casi sin vaivenes, ≤ 0,34 % de costo extra). Ciudad de 375 semáforos: 2 % cuesta 0,64 % y 0,5–1 % basta. Límite: el costo real de un cambio de plan no está medido y el modelo de costos es provisional. 10 pruebas OK; supervisor sin cambios.
+
+## [2026-12-06] ingest | Tarea 10 del adelanto: costo de cambiar de plan en SUMO
+
+El adelanto no tenía tarea 10; se añadió una: medir en SUMO la penalidad por cambio de plan que dejó abierta la tarea 9. `wsl_runner.py` conmuta de programa en plena simulación con WAUT; 340 corridas pareadas en la subred sin calibrar. Resultado: un cambio de plan cuesta ≤ 0,017 veh·h por semáforo (IC 95 %), indistinguible de cero; es una cota inferior porque SUMO no modela la transición de un controlador real. Con eso la histéresis se justifica por razones operativas y no por pérdida de tiempo. 11 pruebas OK; supervisor sin cambios.

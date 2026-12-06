@@ -69,6 +69,8 @@ Tarea 8 (6-dic-2026): `puente_opcua/` (puente OPC UA → contrato MQTT con la so
 
 Tarea 9 (6-dic-2026): `experimento_histeresis.py` y `prueba_tarea9.py` (10 pruebas OK) calibran la histéresis global del supervisor en un día simulado. Resultado: 2 % sirve para la subred; para los 375 semáforos conviene 0,5–1 %. Datos en `datos/resultados_tarea9.json` y `resultados_tarea9_ciudad.json`.
 
+Tarea 10 (6-dic-2026): `sumo_costos/transicion_plan.py` y `prueba_tarea10.py` (11 pruebas OK) miden en SUMO, con WAUT, el costo de cambiar de plan: indistinguible de cero (≤ 0,017 veh·h por cambio y semáforo), como cota inferior. `wsl_runner.py` ganó la opción `conmuta`. Datos en `datos/resultados_tarea10.json`.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).
