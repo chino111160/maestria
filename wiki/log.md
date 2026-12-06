@@ -2453,3 +2453,7 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/` (commit e92a977, sin p
 - **Corrección:** `jsonschema` no cargaba por una rueda de `rpds-py` para Python 3.12 en el venv de 3.14, no por el Control de aplicaciones.
 
 Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[entidades/repositorio-gemelos-digitales]], [[entidades/laboratorio-l10-lora]], [[sintesis/mhs-mcp-e-iot-iiot]].
+
+## [2026-12-06] ingest | Tarea 7 del adelanto: QUBO robusto con σ
+
+Se implementó el criterio de costo esperado y robusto (E[t] + λ·DE[t] por término) en `fase7_gemelo/robusto.py`, integrado al supervisor con `--robusto`. El experimento fuera de muestra (subred de 16 y ciudad de 375) da mejoras de hasta 0,25 % con λ = 0, λ > 0 baja la cola pero sube la media y el voto es peor. 11 pruebas OK. Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[sintesis/qubo-semaforico-qaoa]], [[entidades/repositorio-gemelos-digitales]].

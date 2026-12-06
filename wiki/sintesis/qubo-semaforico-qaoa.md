@@ -175,3 +175,7 @@ Orden acordado el 2026-12-04. Es el siguiente paso **después** de cerrar la som
 6. **(tras la tesis) Costos dᵢₖ reales** a partir de los flujos fusionados de OE3.
 7. **Hecho (2026-12-05, tarea 3 del gemelo).** QUBO identificado desde SUMO en la subred de Miguel Vélez. El método queda listo para repetirse con la red calibrada de OE4 (`fase7_gemelo/sumo_costos/` de [[entidades/repositorio-gemelos-digitales]]).
 7. **(tras la tesis) Nivel supervisor en SUMO**, comparado contra Webster, Gap-Fuzzy y DQN con datos de Cuenca. Solo entonces podría afirmarse algún beneficio.
+
+## Robustez con σ (tarea 7, 6-dic-2026)
+
+El E[C] + λ·Var[C] exacto es cúbico y no es un QUBO; se usa E[t] + λ·DE[t] por término, que sí lo es y se resuelve exacto por programación entera. El costo esperado mejora hasta 0,25 % en la ciudad; λ > 0 baja la cola y sube la media; el voto por escenarios es peor. Ver [[gemelo-digital-complemento-synchrocity]].

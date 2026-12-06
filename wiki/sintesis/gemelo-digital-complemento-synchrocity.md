@@ -147,6 +147,15 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Pruebas: 22 de 22**, en dos corridas. Incluyen un cliente MCP real por stdio con supervisor, sombra, nodo LoRa simulado y puente vivos. Las pruebas de las tareas 1 a 4 siguen pasando.
 - No está registrado en Claude Code; el comando para hacerlo está en el README.
 
+## Avance: tarea 7 hecha (6-dic-2026)
+
+**QUBO robusto con las σ de la fusión** (`fase7_gemelo/robusto.py`, `experimento_robusto.py`). El costo esperado más λ·varianza exacto es **cúbico** (dos corredores que salen de un nodo comparten su flujo), así que cada término del QUBO se reemplaza por E[t] + λ·DE[t] en S escenarios de q̂ ± σ. Sigue siendo un QUBO y la programación entera lo resuelve exacto. Con números aleatorios comunes, el supervisor no cambia de plan por ruido de muestreo. `supervisor.py --robusto LAMBDA` lo usa y publica `criterio` y `costo_nominal`; el nodo Bad sigue fijado.
+- **Con los flujos de referencia no cambia nada** en la subred: en 12 de 16 nodos los dos ejes tienen el mismo flujo y los costos empatan. El experimento usa factores aleatorios por eje.
+- **Costo esperado (λ = 0):** el único criterio que no empeora. En la ciudad baja la media entre 0,02 y 0,25 % y el P95 hasta 0,37 %.
+- **λ > 0:** recorta la cola (P95 −2,2 % en la subred con incertidumbre por eje) a cambio de subir la media (+0,13 a +0,64 %). **El voto por escenarios es peor** (+0,4 a +1,4 %).
+- **Lectura honesta:** las ganancias (≤ 0,25 %) son mucho menores que las de coordinar (~5 %) y ocurren dentro del modelo provisional, que en la tarea 3 no predijo SUMO. Sirve cuando la incertidumbre es desigual entre ejes. Se repite con los costos de OE4.
+- **Pruebas: 11 de 11**, y las de las tareas 2 a 6 siguen pasando.
+
 ## Calendario y límites
 
 - **Calendario:**
