@@ -93,6 +93,8 @@ Tarea 20 (6-dic-2026): `sumo_costos/lazo_techo_desfases.py` y `prueba_tarea20.py
 
 Tarea 21 (6-dic-2026): `sumo_costos/lazo_generaliza_desfases.py` y `prueba_tarea21.py` (5 pruebas OK) prueban los desfases de la tarea 20 en semillas 21 a 30 y cuatro mareas: bajan −6,3 a −6,9 % frente a los medidos, sin señal de sobreajuste.
 
+Tarea 22 (6-dic-2026): `sumo_costos/lazo_modelo_ondas.py` y `prueba_tarea22.py` (6 pruebas OK) prueban un modelo de ondas de dos parámetros (retraso y peso): cierra solo el 17 a 33 % de la brecha con el techo de la tarea 20 y sin significación.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).

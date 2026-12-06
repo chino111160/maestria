@@ -271,10 +271,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** los desfases hallados capturan algo estructural de la red, no ruido de unas semillas. Refuerza que el margen está en los desfases y que un modelo de coordinación con desfases por eje es lo que falta (OE4).
 - **Límites:** misma red y mismo generador de demanda (otras semillas, no otra demanda), planes de la regla fijos, red sin calibrar.
 
+## Avance: tarea 22 hecha (6-dic-2026)
+
+**¿Un modelo de ondas de dos parámetros cierra la brecha?** (`fase7_gemelo/sumo_costos/lazo_modelo_ondas.py`). El adelanto no tenía tarea 22: se añadió para ver si un modelo barato recupera el margen de los desfases que la búsqueda directa de la tarea 20 halló. Se mantiene el modelo de coseno con tiempos medidos y se le dan dos parámetros (un retraso común δ y el exponente del peso del corredor), elegidos con SUMO en las semillas 1 a 10 y validados en otras 20 con tres mareas; 6 pruebas OK.
+
+- **No lo cierra:** el mejor par (δ = +10 s, peso¹) recupera solo el 17 a 33 % de la brecha entre los desfases medidos y el techo, y ninguna mejora es significativa; el techo de la tarea 20 sigue siendo mejor (p ≤ 0,005).
+- **Superficie rugosa:** el costo no es monótono en δ, así que elegir el retraso con 10 semillas es frágil.
+- **Lectura:** la desalineación coseno no describe bien cómo SUMO responde a los desfases; para el OE4, o una forma de costo distinta, o una búsqueda con simulador (que sí funciona, tareas 20 y 21).
+- **Límites:** red sin calibrar, un plan por semáforo, 10 semillas por caso.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 21;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 22;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

@@ -2513,3 +2513,7 @@ El adelanto no tenía tarea 20; se añadió una para medir el margen en los desf
 ## [2026-12-06] ingest | Tarea 21 del adelanto: ¿sobreajuste de los desfases?
 
 El adelanto no tenía tarea 21; se añadió una para comprobar la generalización de los desfases de la tarea 20. `lazo_generaliza_desfases.py` los prueba en semillas 21 a 30 y mareas 0 a 0,9: −6,3 a −6,9 % frente a los medidos, sin señal de sobreajuste. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 22 del adelanto: modelo de ondas de dos parámetros
+
+El adelanto no tenía tarea 22; se añadió una para ver si un modelo barato recupera el margen de los desfases (tareas 20 y 21). `lazo_modelo_ondas.py` añade un retraso común y un exponente de peso al modelo de coseno: cierra solo el 17 a 33 % de la brecha y sin significación; la superficie del costo en el retraso es rugosa. Actualizados la síntesis, la entidad, el README y el adelanto.
