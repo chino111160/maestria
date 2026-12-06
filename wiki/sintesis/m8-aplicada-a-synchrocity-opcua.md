@@ -39,3 +39,7 @@ Una sombra digital es un sistema de datos industriales (sensores → red → ser
 - Docker probado en este PC con `docker compose up --build` (servidor + registrador, 370 notificaciones en 120 s); falta el servidor DEET y la Jetson (ARM). La ruta `TIEMPO_FIJO` y la seguridad no se ejercitaron.
 
 Relacionadas: [[conceptos/protocolos-modbus-opcua-practica]], [[conceptos/mqtt-publicar-suscribir]], [[entidades/practicas-opcua-prosys-uaexpert]], [[entidades/taller-3-opcua-ot-lab]], [[sintesis/oe1-sintesis-provisional-52-estudios]].
+
+## Consumida por el gemelo (tarea 8, 6-dic-2026)
+
+El servidor `sombra_servidor.py` ya lo lee un puente del gemelo complementario, que lo convierte al contrato MQTT (`cuenca/sd/<nodo>/flujo`) sin modificarlo. Confirmado con él: sus variables no aceptan escrituras de un cliente, y una variable con calidad Bad hace que asyncua lance excepción salvo que se lea con `raise_on_bad_status=False`. Ver [[gemelo-digital-complemento-synchrocity]].

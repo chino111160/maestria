@@ -156,6 +156,15 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura honesta:** las ganancias (≤ 0,25 %) son mucho menores que las de coordinar (~5 %) y ocurren dentro del modelo provisional, que en la tarea 3 no predijo SUMO. Sirve cuando la incertidumbre es desigual entre ejes. Se repite con los costos de OE4.
 - **Pruebas: 11 de 11**, y las de las tareas 2 a 6 siguen pasando.
 
+## Avance: tarea 8 hecha (6-dic-2026)
+
+**Puente OPC UA → contrato MQTT** (`fase7_gemelo/puente_opcua/`). Hasta la tarea 7 el supervisor solo había visto una sombra simulada por MQTT. Ahora un cliente lee la sombra como **servidor OPC UA**, que es la forma del prototipo de M8 ([[m8-aplicada-a-synchrocity-opcua]], `sombra_servidor.py`, sin modificarlo), y publica `cuenca/sd/<nodo>/flujo`: flujo fusionado × 60 → veh/h, `Incertidumbre` → σ, y el StatusCode de OPC UA → `Good`, `Uncertain` o `Bad`.
+- **Solo lectura**, en las dos direcciones: el puente no escribe en OPC UA y se verifica que el servidor de M8 rechaza escrituras de un cliente (sombra unidireccional). Si el servidor cae o el dato envejece, **no publica** y el supervisor fija el nodo por falta de datos.
+- **Pruebas: 16 de 16 en tres corridas**, con el servidor real de M8: al caer la cámara de la intersección 1 el nodo llega `Uncertain` con σ mayor y vuelve a `Good`; al matar el servidor, el supervisor fija los 3 nodos.
+- **Límite principal:** la sombra de M8 da **un** flujo por intersección y el contrato pide dos ejes. El reparto por el flujo de referencia es una suposición y no ve un desvío de tráfico entre ejes, justo lo que hace cambiar de plan al supervisor. La sombra de la tesis tiene que entregar el flujo por acceso.
+- **Hallazgo de librería:** `read_data_value` de asyncua lanza excepción ante calidad Bad (`BadNoData`); hay que leerlo con `raise_on_bad_status=False`, porque un Bad es un dato y no una caída.
+- **Entorno:** Smart App Control pasó a bloquear el `python.exe` del `.venv` (CPython 3.14 de `uv`, sin firma). Se creó `.venv312` con el Python 3.12 instalado y con él pasan todas las suites (punta a punta, 22, 11, 28 y 16).
+
 ## Calendario y límites
 
 - **Calendario:**

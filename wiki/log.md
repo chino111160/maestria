@@ -2457,3 +2457,7 @@ Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[entidades/repos
 ## [2026-12-06] ingest | Tarea 7 del adelanto: QUBO robusto con σ
 
 Se implementó el criterio de costo esperado y robusto (E[t] + λ·DE[t] por término) en `fase7_gemelo/robusto.py`, integrado al supervisor con `--robusto`. El experimento fuera de muestra (subred de 16 y ciudad de 375) da mejoras de hasta 0,25 % con λ = 0, λ > 0 baja la cola pero sube la media y el voto es peor. 11 pruebas OK. Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[sintesis/qubo-semaforico-qaoa]], [[entidades/repositorio-gemelos-digitales]].
+
+## [2026-12-06] ingest | Tarea 8 del adelanto: puente OPC UA → MQTT
+
+Se añadió la tarea 8 al adelanto y se implementó `fase7_gemelo/puente_opcua/`: lee la sombra de M8 por OPC UA (solo lectura) y publica el contrato de flujos. 16 pruebas OK con el servidor real, incluida la caída de cámara y la caída del servidor. Límite: un flujo por intersección no ve desvíos entre ejes. Smart App Control bloqueó el venv de 3.14; se creó `.venv312`. Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[sintesis/m8-aplicada-a-synchrocity-opcua]], [[entidades/repositorio-gemelos-digitales]].

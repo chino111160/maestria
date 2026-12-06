@@ -63,7 +63,9 @@ Tareas 5 y 6 (5-dic-2026):
 
 El supervisor publica además la explicación de cada plan, y el contrato suma los tópicos `conteo` y `explicacion`. Commit e92a977.
 
-Tarea 7 (6-dic-2026): `robusto.py` y `experimento_robusto.py` (QUBO con costo esperado o robusto según las σ), `prueba_tarea7.py` con 11 pruebas OK y `supervisor.py --robusto`. Commit 5bea90d, sin push.
+Tarea 7 (6-dic-2026): `robusto.py` y `experimento_robusto.py` (QUBO con costo esperado o robusto según las σ), `prueba_tarea7.py` con 11 pruebas OK y `supervisor.py --robusto`. Commit 5bea90d, subido.
+
+Tarea 8 (6-dic-2026): `puente_opcua/` (puente OPC UA → contrato MQTT con la sombra de M8) y `prueba_tarea8.py` con 16 pruebas OK. Además hay una maqueta interactiva de la consola en `maqueta/SynchroCity_gemelo_maqueta.html` (commit f23d064) y un venv nuevo `.venv312` (Python 3.12) porque Smart App Control bloquea el `.venv` de 3.14.
 
 ## Qué se reutiliza para SynchroCity
 
