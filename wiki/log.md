@@ -2469,3 +2469,7 @@ El adelanto no tenía tarea 9; se añadió una: medir el `--histeresis` (2 % por
 ## [2026-12-06] ingest | Tarea 10 del adelanto: costo de cambiar de plan en SUMO
 
 El adelanto no tenía tarea 10; se añadió una: medir en SUMO la penalidad por cambio de plan que dejó abierta la tarea 9. `wsl_runner.py` conmuta de programa en plena simulación con WAUT; 340 corridas pareadas en la subred sin calibrar. Resultado: un cambio de plan cuesta ≤ 0,017 veh·h por semáforo (IC 95 %), indistinguible de cero; es una cota inferior porque SUMO no modela la transición de un controlador real. Con eso la histéresis se justifica por razones operativas y no por pérdida de tiempo. 11 pruebas OK; supervisor sin cambios.
+
+## [2026-12-06] ingest | Tarea 11 del adelanto: el supervisor en lazo con SUMO
+
+El adelanto no tenía tarea 11; se añadió una: comprobar en SUMO si el supervisor baja el costo sobre una demanda que cambia en el día. `lazo_sumo.py` arma un día de 7200 s con nivel y marea, mide flujos por ventana con plan fijo, decide con la regla del supervisor (Webster y histéresis) y corre la agenda de planes con WAUT; 20 semillas pareadas. Resultado: no baja el costo frente al plan fijo medio y queda 4,9 % peor que el mejor plan fijo, ni siquiera con información adelantada; el límite es el modelo de Webster, que no predice SUMO. Falta un costo calibrado (OE4). 16 pruebas OK; supervisor sin cambios.

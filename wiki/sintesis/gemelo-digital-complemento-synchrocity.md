@@ -180,10 +180,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Qué implica para la histéresis (tarea 9):** la penalidad de equilibrio de 0,01 a 0,1 veh·h queda por encima de lo medido, así que la histéresis no se justifica por pérdida de tiempo de los vehículos sino por lo que el modelo no ve (desgaste del controlador, transiciones reales, coherencia entre vecinos). Si solo importa el costo medido, 0,5–1 % rinde igual o mejor que 2 %. El supervisor no cambió.
 - **Es una cota inferior:** los dos planes tienen el mismo ciclo, las mismas fases y los mismos desfases, y SUMO no simula las transiciones de un controlador real. Hay que repetirlo con la red calibrada (OE4) o en el banco. 11 pruebas OK en `prueba_tarea10.py`, con controles de que las conmutaciones llegan a la simulación.
 
+## Avance: tarea 11 hecha (6-dic-2026)
+
+**El supervisor en lazo con SUMO** (`fase7_gemelo/sumo_costos/lazo_sumo.py`). El adelanto no tenía tarea 11: se añadió esta para responder la pregunta que dejaron las tareas 3 y 10, si el supervisor baja el costo medido en SUMO. Un «día» de 7200 s con nivel y marea (el eje dominante pasa de un eje al otro) se corre con plan fijo para medir flujos por ventana, el supervisor decide con ellos y una segunda pasada aplica esa agenda de planes con WAUT. 20 semillas pareadas.
+
+- **Resultado: no baja el costo.** El supervisor queda igual que el plan fijo medio (+0,02 y +0,06 veh·h/h, p > 0,15) y peor que el mejor plan fijo (+4,9 %). El plan 0 fijo gana al plan 1 en las 20 semillas. Con información adelantada tampoco gana.
+- **Lectura:** el límite no es el retraso ni el ruido de conteo sino que **el modelo de costos de Webster no predice el costo de SUMO**, como ya mostró la tarea 3. Lo que falta es un costo calibrado (OE4); el supervisor y la tubería quedan listos para recibirlo.
+- **Hallazgo lateral:** el contrato solo admite ventanas de fusión de 60 o 300 s, mientras el supervisor decide cada 900 s; no se probó cómo se agregan. 16 pruebas OK en `prueba_tarea11.py`, incluida la coincidencia de la agenda con `Supervisor.decidir`.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 10;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 11;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

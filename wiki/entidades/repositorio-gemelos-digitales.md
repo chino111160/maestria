@@ -71,6 +71,8 @@ Tarea 9 (6-dic-2026): `experimento_histeresis.py` y `prueba_tarea9.py` (10 prueb
 
 Tarea 10 (6-dic-2026): `sumo_costos/transicion_plan.py` y `prueba_tarea10.py` (11 pruebas OK) miden en SUMO, con WAUT, el costo de cambiar de plan: indistinguible de cero (≤ 0,017 veh·h por cambio y semáforo), como cota inferior. `wsl_runner.py` ganó la opción `conmuta`. Datos en `datos/resultados_tarea10.json`.
 
+Tarea 11 (6-dic-2026): `sumo_costos/lazo_sumo.py` y `prueba_tarea11.py` (16 pruebas OK) ponen al supervisor a decidir por ventanas sobre una demanda que cambia en el día y miden el costo en SUMO: no baja el costo frente al plan fijo medio, y es 4,9 % peor que el mejor plan fijo, porque el modelo de Webster no predice SUMO. `wsl_runner.py` ganó `agenda` (planes por ventana) y `edgedata` (flujos por acceso). Datos en `datos/resultados_tarea11.json`.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).
