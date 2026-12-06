@@ -221,10 +221,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Con ondas verdes la coordinación del QUBO empieza a pagar:** el Webster original es el que más gana (−7,6 %) y su atraso frente a la regla del eje dominante pasa de +0,34 a +0,10 (ya no significativo). Pero no supera a la regla, y reforzar la coordinación (λ = 3) vuelve a empeorar.
 - **Implicación para la tesis:** el costo de coordinación del OE4 debe incluir los desfases, y calibrar SUMO con tiempos de recorrido reales condiciona el resultado más que el criterio de coordinación. Un QUBO que decide planes sin decidir desfases deja sin tocar una parte grande del beneficio. El supervisor no cambió. 11 pruebas OK en `prueba_tarea15.py`. Límite: desfases con distancias en línea recta y una sola velocidad.
 
+## Avance: tarea 16 hecha (6-dic-2026)
+
+**Desfases con tiempos de recorrido medidos** (`fase7_gemelo/sumo_costos/lazo_tiempos.py`). El adelanto no tenía tarea 16: se añadió para quitar el parámetro de velocidad v de la tarea 15, que hubo que hallar barriendo en SUMO. Se midió en SUMO el tiempo medio de recorrido de cada arista (con los semáforos como están, desfases en 0), se calculó para cada uno de los 38 corredores el camino más rápido entre nodos con esos tiempos y se ajustaron los desfases como en la tarea 15.
+
+- **Medir reemplaza al barrido:** la velocidad efectiva medida (5,2 a 5,5 m/s) cae donde la tarea 15 halló el óptimo (6), y los desfases rinden igual (−0,31 a −0,55 veh·h/h frente a desfases en 0; diferencia con v = 6 de ±0,04, no significativa) sin elegir v.
+- **Volver a medir y reajustar no mejora:** «medido 2» queda peor que «medido 1» (+0,13 a +0,20). Basta una medición con desfases en 0.
+- **Se mantiene la conclusión de la tarea 15:** con estos desfases el QUBO calibrado no se distingue de la regla del eje dominante y el Webster original queda unas décimas peor; la coordinación no supera a la regla.
+- **Implicación para el OE4:** los desfases pueden salir de tiempos de recorrido medidos (SUMO calibrado o datos reales de Cuenca-ITS), con una sola medición, sin parámetro de velocidad; el tiempo que importa incluye las esperas. El supervisor no cambió. 13 pruebas OK en `prueba_tarea16.py`.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 15;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 16;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

@@ -2489,3 +2489,7 @@ El adelanto no tenía tarea 14; se añadió una para comprobar que las tareas 11
 ## [2026-12-06] ingest | Tarea 15 del adelanto: desfases de onda verde en la red de SUMO
 
 El adelanto no tenía tarea 15; se añadió una: la red de SUMO tenía los 16 semáforos con desfase 0 (sin onda verde posible). `lazo_ondas.py` calcula desfases que alinean los 38 corredores con tiempo de recorrido d/v y mide el costo en SUMO. Con v = 6 m/s (calibrada en 10 días, validada en otros 10) bajan el costo −4 a −8 % en todos los planes; con 10 y 14 m/s lo empeoran. Con ellos el Webster original gana más (−7,6 %) y alcanza a la regla del eje dominante sin superarla. El OE4 debe incluir los desfases en el costo de coordinación. 11 pruebas OK; supervisor sin cambios.
+
+## [2026-12-06] ingest | Tarea 16 del adelanto: desfases con tiempos de recorrido medidos
+
+El adelanto no tenía tarea 16; se añadió una para quitar la velocidad supuesta de la tarea 15. `lazo_tiempos.py` mide en SUMO el tiempo de recorrido por arista, calcula el camino más rápido de cada corredor y ajusta los desfases. La velocidad efectiva medida (5,2 a 5,5 m/s) coincide con la hallada barriendo (6) y los desfases rinden igual (−0,31 a −0,55 veh·h/h frente a desfases en 0); volver a medir y reajustar no mejora. La coordinación sigue sin superar a la regla del eje dominante. 13 pruebas OK; supervisor sin cambios.

@@ -81,6 +81,8 @@ Tarea 14 (6-dic-2026): `sumo_costos/lazo_marea.py` y `prueba_tarea14.py` (12 pru
 
 Tarea 15 (6-dic-2026): `sumo_costos/lazo_ondas.py` y `prueba_tarea15.py` (11 pruebas OK) dan a la red de SUMO desfases de onda verde (antes todos en 0): bajan el costo −4 a −8 % con v = 6 m/s y lo empeoran con 10 y 14 m/s; con ellos, la coordinación del QUBO alcanza a la regla del eje dominante sin superarla. Datos en `datos/resultados_tarea15.json`.
 
+Tarea 16 (6-dic-2026): `sumo_costos/lazo_tiempos.py` y `prueba_tarea16.py` (13 pruebas OK) calculan los desfases de onda verde con tiempos de recorrido medidos en SUMO en lugar de una velocidad supuesta: rinden igual que los de la tarea 15 (v = 6 hallada barriendo). `wsl_runner.py` ganó la salida `tt` (tiempo de recorrido por arista). Datos en `datos/resultados_tarea16.json`.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).
