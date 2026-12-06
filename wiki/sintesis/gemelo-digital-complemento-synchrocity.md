@@ -3,7 +3,7 @@ tipo: sintesis
 modulo: [M5, M6, M7, M8]
 tags: [gemelo-digital, synchrocity, iot, lorawan, mqtt, opcua, qubo, qaoa, coordinacion-semaforica, trabajo-futuro, sumo, identificacion, modbus, hil, plc]
 fecha_creacion: 2026-12-05
-fecha_actualizacion: 2026-12-05
+fecha_actualizacion: 2026-12-06
 fuentes: 5
 estado: activo
 ---
@@ -165,10 +165,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Hallazgo de librería:** `read_data_value` de asyncua lanza excepción ante calidad Bad (`BadNoData`); hay que leerlo con `raise_on_bad_status=False`, porque un Bad es un dato y no una caída.
 - **Entorno:** Smart App Control pasó a bloquear el `python.exe` del `.venv` (CPython 3.14 de `uv`, sin firma). Se creó `.venv312` con el Python 3.12 instalado y con él pasan todas las suites (punta a punta, 22, 11, 28 y 16).
 
+## Avance: tarea 9 hecha (6-dic-2026)
+
+**Calibración de la histéresis del supervisor** (`fase7_gemelo/experimento_histeresis.py`). El adelanto no tenía tarea 9: se añadió esta porque el `--histeresis` por defecto (2 %) nunca se había medido. La histéresis es **global**: el supervisor solo cambia planes si el nuevo óptimo baja el costo al menos h % frente a mantener todo el plan anterior. Se simula un día de 96 ciclos con puntas, una «marea» entre ejes y el ruido de la fusión, y se compara cada h con un oráculo que optimiza con el flujo real.
+
+- **Subred (16 nodos):** sin histéresis hay 6 a 13,5 cambios por nodo y día y 2 a 6 vaivenes (el plan cambia y vuelve al ciclo siguiente: ruido puro). Con 1–2 % los cambios bajan de 3 a 5 veces, los vaivenes casi desaparecen y el costo extra es de 0,34 % o menos; con ≥ 5 % se pierde de 1 a 2,6 %. **El 2 % queda bien.**
+- **Ciudad (375 nodos, ruido 8 %):** la histéresis global filtra menos porque un nodo pesa poco en el total. Con 2 % siguen 1,2 cambios por nodo y día y el costo extra sube a 0,64 %; **0,5–1 % basta** para quitar los vaivenes con 0,2–0,3 %. Es una recomendación, no se cambió el supervisor; una histéresis por nodo escalaría mejor y no se estudió.
+- **Límites:** todo dentro del modelo de costos provisional (que la tarea 3 mostró que no predice SUMO). El **costo real de un cambio de plan** (transición del controlador) no está medido: es lo que decide en el fondo cuánta histéresis conviene, y debe medirse en SUMO (OE4) o en el banco. 10 pruebas OK en `prueba_tarea9.py`, incluida la coincidencia ciclo a ciclo del experimento con `Supervisor.decidir`.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 7;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 9;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

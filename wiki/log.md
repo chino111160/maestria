@@ -2461,3 +2461,7 @@ Se implementó el criterio de costo esperado y robusto (E[t] + λ·DE[t] por té
 ## [2026-12-06] ingest | Tarea 8 del adelanto: puente OPC UA → MQTT
 
 Se añadió la tarea 8 al adelanto y se implementó `fase7_gemelo/puente_opcua/`: lee la sombra de M8 por OPC UA (solo lectura) y publica el contrato de flujos. 16 pruebas OK con el servidor real, incluida la caída de cámara y la caída del servidor. Límite: un flujo por intersección no ve desvíos entre ejes. Smart App Control bloqueó el venv de 3.14; se creó `.venv312`. Páginas: [[sintesis/gemelo-digital-complemento-synchrocity]], [[sintesis/m8-aplicada-a-synchrocity-opcua]], [[entidades/repositorio-gemelos-digitales]].
+
+## [2026-12-06] ingest | Tarea 9 del adelanto: calibración de la histéresis del supervisor
+
+El adelanto no tenía tarea 9; se añadió una: medir el `--histeresis` (2 % por defecto) del supervisor. `fase7_gemelo/experimento_histeresis.py` simula un día de 96 ciclos con ruido de fusión y lo compara con un oráculo. Subred: 2 % es razonable (cambios 3 a 5 veces menores, casi sin vaivenes, ≤ 0,34 % de costo extra). Ciudad de 375 semáforos: 2 % cuesta 0,64 % y 0,5–1 % basta. Límite: el costo real de un cambio de plan no está medido y el modelo de costos es provisional. 10 pruebas OK; supervisor sin cambios.

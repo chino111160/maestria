@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M4, M5, M7, M8]
 tags: [gemelo-digital, tesis-antecedente, vision, yolo, fusion, kalman, control-semaforico, webster, fuzzy, dqn, sumo, dashboard, iota, criptografia-poscuantica, qubo]
 fecha_creacion: 2026-12-04
-fecha_actualizacion: 2026-12-05
+fecha_actualizacion: 2026-12-06
 fuentes: 2
 estado: archivado
 ---
@@ -66,6 +66,8 @@ El supervisor publica además la explicación de cada plan, y el contrato suma l
 Tarea 7 (6-dic-2026): `robusto.py` y `experimento_robusto.py` (QUBO con costo esperado o robusto según las σ), `prueba_tarea7.py` con 11 pruebas OK y `supervisor.py --robusto`. Commit 5bea90d, subido.
 
 Tarea 8 (6-dic-2026): `puente_opcua/` (puente OPC UA → contrato MQTT con la sombra de M8) y `prueba_tarea8.py` con 16 pruebas OK. Además hay una maqueta interactiva de la consola en `maqueta/SynchroCity_gemelo_maqueta.html` (commit f23d064) y un venv nuevo `.venv312` (Python 3.12) porque Smart App Control bloquea el `.venv` de 3.14.
+
+Tarea 9 (6-dic-2026): `experimento_histeresis.py` y `prueba_tarea9.py` (10 pruebas OK) calibran la histéresis global del supervisor en un día simulado. Resultado: 2 % sirve para la subred; para los 375 semáforos conviene 0,5–1 %. Datos en `datos/resultados_tarea9.json` y `resultados_tarea9_ciudad.json`.
 
 ## Qué se reutiliza para SynchroCity
 
