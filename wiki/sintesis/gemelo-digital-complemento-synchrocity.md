@@ -205,10 +205,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Calibrado, el QUBO baja −4,6 % el costo de SUMO** frente al original en semillas no vistas (fijo y dinámico), y **alcanza a la regla del eje dominante sin superarla** (78 % de planes iguales). κ casi no importa.
 - **Implicación:** el peso de 10 s por onda verde rota parece demasiado alto para esta red sin calibrar. Para que el QUBO valga la pena frente a la regla hace falta un modelo de coordinación cierto en SUMO (con desfases reales entre semáforos), no solo bajar λ; es trabajo de OE4. El supervisor no cambió. 12 pruebas OK en `prueba_tarea13.py`. Límite: un λ bajo puede ser correcto solo porque esta red no premia la onda verde.
 
+## Avance: tarea 14 hecha (6-dic-2026)
+
+**Sensibilidad a la marea de demanda** (`fase7_gemelo/sumo_costos/lazo_marea.py`). El adelanto no tenía tarea 14: se añadió para comprobar si las tareas 11 a 13 dependían de la marea inventada de amplitud 0,6. Se repitió el lazo con SUMO con marea 0, 0,3, 0,6 y 0,9 (20 semillas pareadas cada una; los costos absolutos no se comparan entre amplitudes porque cambia la cantidad de viajes).
+
+- **Las conclusiones no dependen de la amplitud:** Webster original queda peor que la regla del eje dominante en las cuatro (3 a 5 %, p < 0,01), incluso sin marea; el QUBO calibrado de la tarea 13 no se distingue de la regla en ninguna; y la regla dinámica con un ciclo de retraso no mejora a la estática en ninguna, ni con marea 0,9.
+- **Hallazgo:** el eje dominante de un semáforo cambia 1,10 veces por día sin marea y 1,39 con 0,9, así que casi todo el cambio viene del ruido de conteo de 900 s. Un plan fijo según el eje dominante del día es casi tan bueno como una regla dinámica con estos datos; solo la información adelantada (no disponible) gana entre 0,8 y 1,8 %.
+- **Límite:** ahora es el modelo de demanda, no la amplitud (la marea solo mueve el origen entre dos ejes globales; una real tendría estructura por corredor). El supervisor no cambió. 12 pruebas OK en `prueba_tarea14.py`.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 13;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 14;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

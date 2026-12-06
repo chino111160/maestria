@@ -2481,3 +2481,7 @@ El adelanto no tenía tarea 12; se añadió una para comprobar la inferencia de 
 ## [2026-12-06] ingest | Tarea 13 del adelanto: ¿dónde falla Webster? calibrar la coordinación contra SUMO
 
 El adelanto no tenía tarea 13; se añadió una para localizar el componente culpable de la tarea 12. `lazo_calibrar.py` pone un parámetro al peso de la coordinación (λ) y otro a las capacidades (κ) del QUBO, los calibra en SUMO con 10 días y los valida con otros 10. El culpable es la coordinación: λ = 0,25 baja el costo −4,6 % frente al modelo original y alcanza a la regla del eje dominante sin superarla; κ casi no importa. Falta un modelo de coordinación cierto en SUMO (desfases reales, OE4). 12 pruebas OK; supervisor sin cambios.
+
+## [2026-12-06] ingest | Tarea 14 del adelanto: sensibilidad a la marea de demanda
+
+El adelanto no tenía tarea 14; se añadió una para comprobar que las tareas 11 a 13 no dependieran de la marea inventada. `lazo_marea.py` repite el lazo con SUMO con marea de amplitud 0, 0,3, 0,6 y 0,9. Webster original pierde 3 a 5 % contra la regla del eje dominante en las cuatro, el QUBO calibrado la iguala y la regla dinámica con retraso no mejora a la estática; el eje dominante cambia casi igual sin marea, así que el cambio viene del ruido de conteo. El límite pasa a ser el modelo de demanda. 12 pruebas OK; supervisor sin cambios.
