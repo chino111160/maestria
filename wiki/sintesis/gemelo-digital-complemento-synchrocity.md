@@ -247,10 +247,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - El calibrado de la tarea 13 queda +0,03 sobre la regla (p 0,22) y el Webster original +0,10 (p 0,009).
 - **Implicación para el OE4:** el término de coordinación (Webster + 10 s por onda rota) no describe lo que SUMO mide, aun con ondas posibles. Falta un modelo que use los desfases por eje. Red sin calibrar, 10 semillas.
 
+## Avance: tarea 19 hecha (6-dic-2026)
+
+**Techo de un plan fijo** (`fase7_gemelo/sumo_costos/lazo_techo.py`). El adelanto no tenía tarea 19: se añadió para saber cuánto margen hay sobre la regla del eje dominante. Se busca el plan directamente en SUMO (descenso por coordenadas, sin modelo de costos) en la red con ondas verdes, con las semillas 1 a 10, y se valida en las 11 a 20; 7 pruebas OK.
+
+- **Casi no hay margen:** el plan buscado (3 de 16 semáforos distintos de la regla) cuesta −0,7 % menos en semillas no vistas (p 0,065, no significativo). El QUBO calibrado de la tarea 13 queda +0,075 veh·h/h sobre ese techo (p 0,014).
+- **Lectura:** elegir mejor el plan fijo por semáforo no es donde está la mejora; si la hay, está en los desfases, los ciclos o las fases (y en el modelo de demanda), lo que apunta al OE4.
+- **Límites:** búsqueda local detenida a los 3 barridos (era una cota inferior del techo), red sin calibrar, 10 semillas.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 18;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 19;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

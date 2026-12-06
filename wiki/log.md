@@ -2501,3 +2501,7 @@ El adelanto no tenía tarea 17; se añadió una para juntar el lazo dinámico (t
 ## [2026-12-06] ingest | Tarea 18 del adelanto: recalibrar la coordinación con ondas verdes
 
 El adelanto no tenía tarea 18; se añadió una para repetir la rejilla de λ y κ de la tarea 13 con los desfases de la tarea 16. `lazo_calibrar_ondas.py` halló que el mejor λ baja a 0 y que con λ = 0 el QUBO coincide con la regla del eje dominante: el término de coordinación no ayuda ni con onda verde posible. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 19 del adelanto: techo de un plan fijo
+
+El adelanto no tenía tarea 19; se añadió una para medir el margen sobre la regla del eje dominante. `lazo_techo.py` busca el plan por descenso por coordenadas con SUMO como oráculo, en la red con ondas verdes: solo −0,7 % en semillas no vistas (p 0,065). Casi no hay margen en elegir mejor el plan fijo. Actualizados la síntesis, la entidad, el README y el adelanto.

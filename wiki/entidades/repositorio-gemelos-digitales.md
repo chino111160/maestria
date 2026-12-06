@@ -87,6 +87,8 @@ Tarea 17 (6-dic-2026): `sumo_costos/lazo_ondas_dinamico.py` y `prueba_tarea17.py
 
 Tarea 18 (6-dic-2026): `sumo_costos/lazo_calibrar_ondas.py` y `prueba_tarea18.py` (9 pruebas OK) recalibran λ y κ con ondas verdes en la red: el mejor λ baja a 0 y el QUBO sin coordinación coincide con la regla del eje dominante.
 
+Tarea 19 (6-dic-2026): `sumo_costos/lazo_techo.py` y `prueba_tarea19.py` (7 pruebas OK) buscan el plan fijo directamente en SUMO: mejora solo −0,7 % sobre la regla del eje dominante (p 0,065), así que casi no hay margen en elegir mejor el plan.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).
