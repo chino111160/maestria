@@ -238,10 +238,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **La conclusión no cambia:** el QUBO calibrado dinámico queda +0,07 peor que la regla estática (p 0,026), el fijo no se distingue (+0,03, p 0,22) y el Webster original sigue peor (+0,10 y +0,18). Ser dinámico no ayuda: ni la regla con un ciclo de retraso (+0,02) ni la adelantada (−0,02) mejoran a la estática.
 - **Límites:** red sin calibrar, demanda y marea simuladas, 10 semillas. Lo que falta sigue siendo un modelo de costos con desfases por eje y datos reales (OE3/OE4).
 
+## Avance: tarea 18 hecha (6-dic-2026)
+
+**Recalibrar la coordinación con ondas verdes** (`fase7_gemelo/sumo_costos/lazo_calibrar_ondas.py`). El adelanto no tenía tarea 18: se añadió para repetir la rejilla de λ y κ de la tarea 13 con los desfases de la tarea 16 en la red; 9 pruebas OK.
+
+- **El mejor λ baja a 0** (con desfases en 0 era 0,25): el costo medio sube con λ en toda la rejilla (5,93 con 0; 6,09 con 1).
+- **Con λ = 0 el QUBO produce los mismos planes que la regla del eje dominante** (costos idénticos, 6,063 en las semillas 11 a 20). Es decir, todo lo que el QUBO aporta sobre Webster se explica por quitar la coordinación, no por optimizarla.
+- El calibrado de la tarea 13 queda +0,03 sobre la regla (p 0,22) y el Webster original +0,10 (p 0,009).
+- **Implicación para el OE4:** el término de coordinación (Webster + 10 s por onda rota) no describe lo que SUMO mide, aun con ondas posibles. Falta un modelo que use los desfases por eje. Red sin calibrar, 10 semillas.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 17;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 18;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

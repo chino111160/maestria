@@ -2497,3 +2497,7 @@ El adelanto no tenía tarea 16; se añadió una para quitar la velocidad supuest
 ## [2026-12-06] ingest | Tarea 17 del adelanto: supervisor dinámico con ondas verdes
 
 El adelanto no tenía tarea 17; se añadió una para juntar el lazo dinámico (tareas 11 a 14) con los desfases de onda verde (15 y 16). `lazo_ondas_dinamico.py` corre el día de 7200 s en las semillas 11 a 20 con y sin desfases. Todas las variantes bajan de costo con ondas, pero el QUBO dinámico sigue sin superar a la regla estática del eje dominante. Actualizados la síntesis, la entidad del repositorio, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 18 del adelanto: recalibrar la coordinación con ondas verdes
+
+El adelanto no tenía tarea 18; se añadió una para repetir la rejilla de λ y κ de la tarea 13 con los desfases de la tarea 16. `lazo_calibrar_ondas.py` halló que el mejor λ baja a 0 y que con λ = 0 el QUBO coincide con la regla del eje dominante: el término de coordinación no ayuda ni con onda verde posible. Actualizados la síntesis, la entidad, el README y el adelanto.

@@ -85,6 +85,8 @@ Tarea 16 (6-dic-2026): `sumo_costos/lazo_tiempos.py` y `prueba_tarea16.py` (13 p
 
 Tarea 17 (6-dic-2026): `sumo_costos/lazo_ondas_dinamico.py` y `prueba_tarea17.py` (10 pruebas OK) repiten el lazo dinámico con los desfases de la tarea 16 en la red: todas las variantes bajan (−0,28 a −0,72 veh·h/h) pero ninguna supera a la regla estática del eje dominante.
 
+Tarea 18 (6-dic-2026): `sumo_costos/lazo_calibrar_ondas.py` y `prueba_tarea18.py` (9 pruebas OK) recalibran λ y κ con ondas verdes en la red: el mejor λ baja a 0 y el QUBO sin coordinación coincide con la regla del eje dominante.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).
