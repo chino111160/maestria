@@ -280,10 +280,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** la desalineación coseno no describe bien cómo SUMO responde a los desfases; para el OE4, o una forma de costo distinta, o una búsqueda con simulador (que sí funciona, tareas 20 y 21).
 - **Límites:** red sin calibrar, un plan por semáforo, 10 semillas por caso.
 
+## Avance: tarea 23 hecha (6-dic-2026)
+
+**Presupuesto de la búsqueda de desfases** (`fase7_gemelo/sumo_costos/lazo_presupuesto.py`). El adelanto no tenía tarea 23: se añadió para saber cuánta simulación necesita la búsqueda directa de la tarea 20. Se repitió con 2, 5 y 10 semillas y 1 a 3 barridos, y cada juego de desfases se validó en dos conjuntos de días no vistos (semillas 11 a 20 y 21 a 30); 6 pruebas OK.
+
+- **Basta con poco:** 2 semillas y un barrido (64 corridas de SUMO) ya dan −3,8 y −3,9 % frente a los desfases medidos de la tarea 16; hasta 1000 corridas no mejoran de forma consistente (diferencia de 0,6 y 1,1 puntos entre el mejor y el peor).
+- **Lectura:** la búsqueda con simulador es barata y una vía realista para el OE4 mientras el modelo de coordinación no mejore (tarea 22).
+- **Límites:** misma red y generador de demanda, un plan por semáforo, red sin calibrar, solo marea 0,6; se contaron corridas, no tiempo de reloj.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 22;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 23;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

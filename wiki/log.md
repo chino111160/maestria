@@ -2517,3 +2517,7 @@ El adelanto no tenía tarea 21; se añadió una para comprobar la generalizació
 ## [2026-12-06] ingest | Tarea 22 del adelanto: modelo de ondas de dos parámetros
 
 El adelanto no tenía tarea 22; se añadió una para ver si un modelo barato recupera el margen de los desfases (tareas 20 y 21). `lazo_modelo_ondas.py` añade un retraso común y un exponente de peso al modelo de coseno: cierra solo el 17 a 33 % de la brecha y sin significación; la superficie del costo en el retraso es rugosa. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 23 del adelanto: presupuesto de la búsqueda de desfases
+
+El adelanto no tenía tarea 23; se añadió una para medir cuánta simulación necesita la búsqueda de desfases de la tarea 20. `lazo_presupuesto.py` la repite con 2, 5 y 10 semillas y hasta 3 barridos: con 2 semillas y un barrido (64 corridas) ya se logra −3,8 a −3,9 % y más presupuesto no mejora de forma consistente. Actualizados la síntesis, la entidad, el README y el adelanto.
