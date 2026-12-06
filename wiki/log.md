@@ -2493,3 +2493,7 @@ El adelanto no tenía tarea 15; se añadió una: la red de SUMO tenía los 16 se
 ## [2026-12-06] ingest | Tarea 16 del adelanto: desfases con tiempos de recorrido medidos
 
 El adelanto no tenía tarea 16; se añadió una para quitar la velocidad supuesta de la tarea 15. `lazo_tiempos.py` mide en SUMO el tiempo de recorrido por arista, calcula el camino más rápido de cada corredor y ajusta los desfases. La velocidad efectiva medida (5,2 a 5,5 m/s) coincide con la hallada barriendo (6) y los desfases rinden igual (−0,31 a −0,55 veh·h/h frente a desfases en 0); volver a medir y reajustar no mejora. La coordinación sigue sin superar a la regla del eje dominante. 13 pruebas OK; supervisor sin cambios.
+
+## [2026-12-06] ingest | Tarea 17 del adelanto: supervisor dinámico con ondas verdes
+
+El adelanto no tenía tarea 17; se añadió una para juntar el lazo dinámico (tareas 11 a 14) con los desfases de onda verde (15 y 16). `lazo_ondas_dinamico.py` corre el día de 7200 s en las semillas 11 a 20 con y sin desfases. Todas las variantes bajan de costo con ondas, pero el QUBO dinámico sigue sin superar a la regla estática del eje dominante. Actualizados la síntesis, la entidad del repositorio, el README y el adelanto.

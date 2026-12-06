@@ -230,10 +230,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Se mantiene la conclusión de la tarea 15:** con estos desfases el QUBO calibrado no se distingue de la regla del eje dominante y el Webster original queda unas décimas peor; la coordinación no supera a la regla.
 - **Implicación para el OE4:** los desfases pueden salir de tiempos de recorrido medidos (SUMO calibrado o datos reales de Cuenca-ITS), con una sola medición, sin parámetro de velocidad; el tiempo que importa incluye las esperas. El supervisor no cambió. 13 pruebas OK en `prueba_tarea16.py`.
 
+## Avance: tarea 17 hecha (6-dic-2026)
+
+**Supervisor dinámico con ondas verdes** (`fase7_gemelo/sumo_costos/lazo_ondas_dinamico.py`). El adelanto no tenía tarea 17: se añadió para juntar las tareas 11 a 14 (lazo dinámico, sin onda verde posible) con las 15 y 16 (desfases, solo planes fijos). Se pusieron los desfases «medido 1» en la red y se repitió el día de 7200 s (marea 0,6) en las semillas no vistas 11 a 20; 10 pruebas OK.
+
+- **Los desfases ayudan a todas las variantes** (−0,28 a −0,72 veh·h/h), también a las dinámicas.
+- **La conclusión no cambia:** el QUBO calibrado dinámico queda +0,07 peor que la regla estática (p 0,026), el fijo no se distingue (+0,03, p 0,22) y el Webster original sigue peor (+0,10 y +0,18). Ser dinámico no ayuda: ni la regla con un ciclo de retraso (+0,02) ni la adelantada (−0,02) mejoran a la estática.
+- **Límites:** red sin calibrar, demanda y marea simuladas, 10 semillas. Lo que falta sigue siendo un modelo de costos con desfases por eje y datos reales (OE3/OE4).
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 16;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 17;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.
