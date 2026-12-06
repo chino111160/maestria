@@ -263,10 +263,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** los desfases medidos aprovechan casi dos tercios de lo que se puede ganar; el modelo de ondas deja el resto. Para el OE4, el cuello de botella es el modelo de coordinación con desfases, no la elección de planes.
 - **Límites:** 16 parámetros ajustados a 10 semillas (validación en otras 10), un plan por semáforo, red sin calibrar, búsqueda local de 3 barridos.
 
+## Avance: tarea 21 hecha (6-dic-2026)
+
+**¿Sobreajuste de los desfases?** (`fase7_gemelo/sumo_costos/lazo_generaliza_desfases.py`). El adelanto no tenía tarea 21: se añadió para comprobar que los 16 desfases ajustados en la tarea 20 no estaban sobreajustados. Se probaron en las semillas 21 a 30 (con demanda base generada nueva) y mareas 0, 0,3, 0,6 y 0,9; 5 pruebas OK.
+
+- **Generalizan:** bajan −6,3 a −6,9 % frente a los medidos en las cuatro mareas (p ≤ 0,003), sin pérdida frente a la validación de la tarea 20 (−3,8 %).
+- **Lectura:** los desfases hallados capturan algo estructural de la red, no ruido de unas semillas. Refuerza que el margen está en los desfases y que un modelo de coordinación con desfases por eje es lo que falta (OE4).
+- **Límites:** misma red y mismo generador de demanda (otras semillas, no otra demanda), planes de la regla fijos, red sin calibrar.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 20;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 21;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

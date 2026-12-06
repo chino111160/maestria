@@ -2509,3 +2509,7 @@ El adelanto no tenía tarea 19; se añadió una para medir el margen sobre la re
 ## [2026-12-06] ingest | Tarea 20 del adelanto: techo de los desfases
 
 El adelanto no tenía tarea 20; se añadió una para medir el margen en los desfases, ya que en los planes casi no lo hay (tarea 19). `lazo_techo_desfases.py` busca los desfases por descenso por coordenadas con SUMO como oráculo: −3,8 % frente a los medidos (p 0,002) en semillas no vistas. El margen está en los desfases, no en los planes. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 21 del adelanto: ¿sobreajuste de los desfases?
+
+El adelanto no tenía tarea 21; se añadió una para comprobar la generalización de los desfases de la tarea 20. `lazo_generaliza_desfases.py` los prueba en semillas 21 a 30 y mareas 0 a 0,9: −6,3 a −6,9 % frente a los medidos, sin señal de sobreajuste. Actualizados la síntesis, la entidad, el README y el adelanto.
