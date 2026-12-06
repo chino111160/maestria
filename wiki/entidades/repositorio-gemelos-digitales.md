@@ -75,6 +75,8 @@ Tarea 11 (6-dic-2026): `sumo_costos/lazo_sumo.py` y `prueba_tarea11.py` (16 prue
 
 Tarea 12 (6-dic-2026): `sumo_costos/lazo_heuristica.py` y `prueba_tarea12.py` (11 pruebas OK) comparan en el lazo con SUMO una regla sin modelo («60 % del verde al eje con más flujo») con el supervisor de Webster: la regla gana 4,5 % y su contraria pierde 11 %, así que falla el modelo de costos y no la información. Datos en `datos/resultados_tarea12.json`.
 
+Tarea 13 (6-dic-2026): `sumo_costos/lazo_calibrar.py` y `prueba_tarea13.py` (12 pruebas OK) calibran contra SUMO el peso de la coordinación (λ) y las capacidades (κ) del QUBO, con validación en semillas no vistas: λ = 0,25 baja el costo −4,6 % frente al modelo original y alcanza a la regla del eje dominante sin superarla. Datos en `datos/resultados_tarea13.json`.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).

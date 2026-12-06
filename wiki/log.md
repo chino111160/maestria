@@ -2477,3 +2477,7 @@ El adelanto no tenía tarea 11; se añadió una: comprobar en SUMO si el supervi
 ## [2026-12-06] ingest | Tarea 12 del adelanto: ¿falla la información o falla el modelo?
 
 El adelanto no tenía tarea 12; se añadió una para comprobar la inferencia de la tarea 11. `lazo_heuristica.py` repite el lazo con SUMO con una regla sin modelo de costos (60 % del verde al eje con más flujo) y su contraria como control, sobre los mismos 20 días. La regla gana 4,5 % al plan de Webster con el mismo flujo medio y el control pierde 11 %: falla el modelo, no la información. La parte dinámica casi no aporta con un ciclo de retraso. La regla es la línea base que un costo calibrado debe superar. 11 pruebas OK; supervisor sin cambios.
+
+## [2026-12-06] ingest | Tarea 13 del adelanto: ¿dónde falla Webster? calibrar la coordinación contra SUMO
+
+El adelanto no tenía tarea 13; se añadió una para localizar el componente culpable de la tarea 12. `lazo_calibrar.py` pone un parámetro al peso de la coordinación (λ) y otro a las capacidades (κ) del QUBO, los calibra en SUMO con 10 días y los valida con otros 10. El culpable es la coordinación: λ = 0,25 baja el costo −4,6 % frente al modelo original y alcanza a la regla del eje dominante sin superarla; κ casi no importa. Falta un modelo de coordinación cierto en SUMO (desfases reales, OE4). 12 pruebas OK; supervisor sin cambios.
