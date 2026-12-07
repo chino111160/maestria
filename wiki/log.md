@@ -2529,3 +2529,7 @@ El adelanto no tenía tarea 24; se añadió una para ver si los planes ganan mar
 ## [2026-12-06] ingest | Tarea 25 del adelanto: supervisor dinámico con los desfases afinados
 
 El adelanto no tenía tarea 25; se añadió una para repetir el lazo dinámico de la tarea 17 con los desfases de la tarea 20. `lazo_dinamico_techo.py`: el beneficio de los desfases (−0,20 a −0,39 veh·h/h) se conserva en las 9 variantes, pero ser dinámico no gana a la regla estática. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 26 del adelanto: desfases con otro nivel de demanda
+
+El adelanto no tenía tarea 26; se añadió una para probar los desfases de la tarea 20 con 900 y 400 veh/h. `lazo_nivel.py` (con demanda base nueva, semillas 31 a 50): los desfases trasladados conservan −4,7 a −4,9 % frente a los medidos y rebuscarlos con presupuesto mínimo no los mejora. Actualizados la síntesis, la entidad, el README y el adelanto.

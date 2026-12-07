@@ -305,10 +305,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** en esta red el valor está en los desfases, no en cambiar planes durante el día.
 - **Límites:** los desfases se ajustaron a un plan fijo y no se reajustan con cada cambio; red sin calibrar, demanda y marea simuladas, 10 semillas por conjunto.
 
+## Avance: tarea 26 hecha (6-dic-2026)
+
+**Desfases con otro nivel de demanda** (`fase7_gemelo/sumo_costos/lazo_nivel.py`). El adelanto no tenía tarea 26: se añadió para probar los desfases de la tarea 20 con 900 y 400 veh/h de demanda base (hasta ahora siempre 600; la tarea 21 solo cambió la marea). Se generó demanda base nueva (semillas 31 a 50) y se compararon desfases en 0, medidos, los de la tarea 20 trasladados y unos rebuscados con presupuesto mínimo; 9 pruebas OK.
+
+- **Se trasladan bien:** los de la tarea 20, sin tocar, conservan −4,7 y −4,9 % frente a los medidos (−11 % frente a desfases en 0) en ambos niveles.
+- **No hace falta repetir la búsqueda:** volver a buscarlos con 2 semillas no los mejora (+0,06 a +0,07).
+- **Lectura:** los desfases hallados son propiedad de la red (geometría y tiempos de recorrido), no del nivel de demanda.
+- **Límites:** planes fijos de la regla de 600 veh/h, unos pocos teleports, red sin calibrar, demanda simulada.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 25;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 26;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.
