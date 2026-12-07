@@ -113,6 +113,8 @@ Tarea 30 (6-dic-2026): `sumo_costos/lazo_autoajuste.py` y `prueba_tarea30.py` (1
 
 Tarea 31 (6-dic-2026): `sumo_costos/lazo_ciclo_corto.py` y `prueba_tarea31.py` (12 pruebas OK) amplían los ciclos a 25-90 s y exigen un verde mínimo de 15 s: sin restricción la curva se aplana (no hay óptimo interior claro); con restricción se elige 60 s y la mejora es −15 %.
 
+Tarea 32 (6-dic-2026): `autoajuste.py` (módulo en Python puro), `sumo_costos/autoajuste_sumo.py` y `prueba_tarea32.py` (19 pruebas sintéticas, 22 con SUMO) empaquetan el autoajuste de ciclo y desfases y emiten `datos/programa_coordinacion.json` como recomendación (no escribe al controlador); a 500 veh/h con verde mínimo de 15 s elige 60 s y reproduce los costos de la tarea 30.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).

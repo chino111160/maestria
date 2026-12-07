@@ -2553,3 +2553,7 @@ El adelanto no tenía tarea 30; se añadió una para quitar el sesgo de selecci�
 ## [2026-12-06] ingest | Tarea 31 del adelanto: ciclos más cortos y verde mínimo
 
 El adelanto no tenía tarea 31; se añadió una para atender el límite de la tarea 30 (óptimo en el borde de la rejilla). `lazo_ciclo_corto.py` amplía los ciclos a 25-90 s y calcula el verde mínimo de cada uno: sin restricción la curva se aplana por debajo de 45 s; con un verde mínimo de 15 s (supuesto) solo son factibles 60 y 90 s, se elige 60 s y la mejora es −15 %. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 32 del adelanto: autoajuste empaquetado
+
+El adelanto no tenía tarea 32; se añadió para empaquetar el procedimiento de las tareas 29 a 31. `autoajuste.py` (Python puro) hace la búsqueda de desfases y la elección de ciclo con verde mínimo; `sumo_costos/autoajuste_sumo.py` lo conecta a SUMO y escribe `datos/programa_coordinacion.json` como recomendación (`escribe_al_controlador: false`). 19 pruebas sintéticas y 22 con SUMO: a 500 veh/h reproduce los costos de la tarea 30, descarta 45 s (12,7 s de verde mínimo) y elige 60 s con 132 evaluaciones. Límites: los de las tareas 29 a 31; sin probar contra un controlador real.

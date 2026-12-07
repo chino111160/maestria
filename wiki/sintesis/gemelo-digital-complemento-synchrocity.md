@@ -359,10 +359,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** el beneficio del ciclo es real, pero el ciclo «óptimo» de SUMO no es creíble por sí solo; el gemelo debe recibir el verde mínimo como parámetro y buscar dentro de lo factible. La mejora esperada baja de 19-20 % a ~15 %.
 - **Límites:** umbral de 15 s supuesto, SUMO sin peatones, un reparto por semáforo y plan fijo, red sin calibrar, demanda simulada.
 
+## Avance: tarea 32 hecha (6-dic-2026)
+
+**Empaquetar el autoajuste** (`fase7_gemelo/autoajuste.py`, `sumo_costos/autoajuste_sumo.py`, `prueba_tarea32.py`). El adelanto no tenía tarea 32; se añadió para convertir el procedimiento de las tareas 29 a 31, repartido en scripts de experimento, en un módulo reutilizable.
+
+- **Diseño:** `autoajuste.py` es Python puro, sin SUMO: `afinar_desfases` (descenso por coordenadas con pasos de ciclo/6), `autoajustar` (repite por ciclo candidato, descarta los que no cumplen el verde mínimo y elige el de menor costo) y `guardar_programa`. El adaptador `autoajuste_sumo.py` le pasa SUMO como función de evaluación.
+- **Salida:** `datos/programa_coordinacion.json`, una **recomendación** (`escribe_al_controlador: false`): el gemelo propone ciclo y desfases, no toca ningún controlador.
+- **Verificación:** 19 pruebas sintéticas (nunca empeora, 1 + 2N evaluaciones por barrido, determinista, dentro de [0, ciclo), parámetros inválidos, ningún ciclo factible) y 22 con `--sumo`: a 500 veh/h con verde mínimo de 15 s reproduce los costos de la tarea 30 (4,502 / 4,695 / 5,123 / 5,730), descarta 45 s y elige 60 s con 132 evaluaciones y 16 desfases. No hay `resultados_tarea32.json`: no hay experimento nuevo.
+- **Límites:** los de las tareas 29 a 31 (umbral de 15 s supuesto, SUMO sin peatones, plan fijo por semáforo, red sin calibrar, demanda simulada); no probado contra un controlador real.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 31;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 32;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.
