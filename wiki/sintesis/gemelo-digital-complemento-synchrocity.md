@@ -332,10 +332,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Implicación para el OE4:** el ciclo es un parámetro del modelo de costos que se calibra con la carga; no una constante de 90 s.
 - **Límites:** amarillos y despejes fijos, sin peatones ni verdes mínimos (a 45 s las fases de verde bajan de unos 16 s), planes fijos, red sin calibrar, demanda simulada.
 
+## Avance: tarea 29 hecha (6-dic-2026)
+
+**La escalera completa** (`fase7_gemelo/sumo_costos/lazo_escalera.py`). El adelanto no tenía tarea 29: se añadió para juntar en una sola comparación acumulada los ingredientes medidos por separado en las tareas 11 a 28 (plan de la regla, desfases medidos, desfases buscados, ciclo ajustado), con 400, 600 y 900 veh/h; 8 pruebas OK.
+
+- **Suman −17 a −19 %** frente a la línea base ingenua (plan 0, ciclo de 90 s, desfases en 0): −18,7 % con 400 veh/h, −17,0 % con 600 y −18,2 % con 900.
+- **El plan de la regla no aporta nada** frente al plan 0 (con la marea el eje dominante cambia y un plan fijo no gana); los desfases medidos aportan unos −0,33 a −0,58 veh·h/h, los buscados −0,11 a −0,29 más, y el ciclo es el peldaño mayor en 400 y 900 veh/h.
+- **Lectura para el OE4:** el valor de la coordinación en esta red está en los desfases y el ciclo, no en elegir planes ni en un modelo de costos de Webster/QUBO.
+- **Límites:** el ciclo se eligió en la tarea 28 mirando los mismos días de validación en 400 y 900 veh/h (posible sesgo de selección pequeño), sin peatones ni verdes mínimos, planes fijos, red sin calibrar, demanda simulada.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 28;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 29;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

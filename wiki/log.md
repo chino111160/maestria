@@ -2541,3 +2541,7 @@ El adelanto no tenía tarea 27; se añadió una para ver si el ciclo de 90 s sup
 ## [2026-12-06] ingest | Tarea 28 del adelanto: ciclo óptimo según la demanda
 
 El adelanto no tenía tarea 28; se añadió una para ver si el ciclo de la tarea 27 depende de la carga. `lazo_ciclo_nivel.py` (ciclos de 45 a 120 s, 400 y 900 veh/h): el mejor ciclo crece con la demanda (45 y 60 s) pero queda por debajo de 90 s en todos los niveles. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 29 del adelanto: la escalera completa
+
+El adelanto no tenía tarea 29; se añadió una para juntar los ingredientes de las tareas 11 a 28 en una comparación acumulada. `lazo_escalera.py` (400, 600 y 900 veh/h): desde plan 0, ciclo de 90 s y desfases en 0 se baja −17 a −19 %; el plan de la regla no aporta nada, el ciclo es el peldaño mayor y los desfases suman otro tanto. Actualizados la síntesis, la entidad, el README y el adelanto.
