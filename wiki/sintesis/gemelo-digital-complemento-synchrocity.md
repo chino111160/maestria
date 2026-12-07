@@ -296,10 +296,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** la regla del eje dominante es un plan casi óptimo también con los desfases afinados; todo el margen que queda en esta red está en los desfases.
 - **Límites:** una sola alternancia, búsqueda local, un plan fijo por semáforo, red sin calibrar, 10 semillas por conjunto.
 
+## Avance: tarea 25 hecha (6-dic-2026)
+
+**Supervisor dinámico con los desfases afinados** (`fase7_gemelo/sumo_costos/lazo_dinamico_techo.py`). El adelanto no tenía tarea 25: se añadió para repetir el lazo dinámico de la tarea 17 con los desfases de la tarea 20 (en las semillas 11 a 20 y 21 a 30, marea 0,6); 8 pruebas OK.
+
+- **El beneficio de los desfases se conserva** en las 9 variantes, también las dinámicas (−0,20 a −0,39 veh·h/h, p < 0,01).
+- **Ser dinámico sigue sin ganar:** el Webster dinámico queda por encima de la regla estática; la regla con un ciclo de retraso da −0,044 y +0,041 según el conjunto (sin patrón); la información adelantada, que no existe en tiempo real, gana 2 % o menos y solo en un conjunto.
+- **Lectura:** en esta red el valor está en los desfases, no en cambiar planes durante el día.
+- **Límites:** los desfases se ajustaron a un plan fijo y no se reajustan con cada cambio; red sin calibrar, demanda y marea simuladas, 10 semillas por conjunto.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 24;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 25;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

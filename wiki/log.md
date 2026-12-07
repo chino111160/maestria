@@ -2525,3 +2525,7 @@ El adelanto no tenía tarea 23; se añadió una para medir cuánta simulación n
 ## [2026-12-06] ingest | Tarea 24 del adelanto: búsqueda alterna de planes y desfases
 
 El adelanto no tenía tarea 24; se añadió una para ver si los planes ganan margen con los desfases ya afinados. `lazo_alternar.py` busca de nuevo los planes con SUMO y reajusta los desfases: cambia 1 de 16 semáforos y no hay mejora significativa en días no vistos. Todo el margen está en los desfases. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 25 del adelanto: supervisor dinámico con los desfases afinados
+
+El adelanto no tenía tarea 25; se añadió una para repetir el lazo dinámico de la tarea 17 con los desfases de la tarea 20. `lazo_dinamico_techo.py`: el beneficio de los desfases (−0,20 a −0,39 veh·h/h) se conserva en las 9 variantes, pero ser dinámico no gana a la regla estática. Actualizados la síntesis, la entidad, el README y el adelanto.

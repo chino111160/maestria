@@ -99,6 +99,8 @@ Tarea 23 (6-dic-2026): `sumo_costos/lazo_presupuesto.py` y `prueba_tarea23.py` (
 
 Tarea 24 (6-dic-2026): `sumo_costos/lazo_alternar.py` y `prueba_tarea24.py` (8 pruebas OK) alternan la búsqueda de planes y de desfases: con los desfases afinados los planes siguen sin margen (cambia 1 de 16 semáforos, sin significación).
 
+Tarea 25 (6-dic-2026): `sumo_costos/lazo_dinamico_techo.py` y `prueba_tarea25.py` (8 pruebas OK) repiten el lazo dinámico con los desfases de la tarea 20: el beneficio de los desfases se conserva en todas las variantes, pero ser dinámico sigue sin ganar a la regla estática.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).
