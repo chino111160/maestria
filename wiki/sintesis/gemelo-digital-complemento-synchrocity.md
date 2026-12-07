@@ -386,10 +386,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** los desfases afinados con una marea intermedia generalizan bien; reafinar exige más semillas o validación.
 - **Pruebas:** 17 OK; control: a marea 0,6 reproduce la tarea 33. **Límites:** un solo programa y nivel, marea sintética que no cambia orígenes y destinos, plan fijo, red sin calibrar, demanda simulada.
 
+## Avance: tarea 35 hecha (6-dic-2026) — cierre de la serie
+
+**Validación de extremo a extremo** (`fase7_gemelo/sumo_costos/validar_programa.py`). El adelanto no tenía tarea 35; se añadió como cierre: se lee el archivo `programa_coordinacion.json` que emite el autoajuste (tarea 32) y se aplica a 10 días nuevos (semillas 11 a 20, 600 veh/h).
+
+- **Resultado:** costo 5,449 frente a 6,471 de la línea base (−15,8 %, IC 95 % −1,26 a −0,79 veh·h/h, p < 0,001); gana en las 10 semillas. La regla a 90 s sin desfases queda en 6,463 (−0,1 %): el margen viene del ciclo y los desfases, no de los planes.
+- **Lectura:** el entregable de la serie funciona de punta a punta y confirma el orden de −15 % anticipado en las tareas 31, 33 y 34.
+- **Pruebas:** 8 OK. **Límites:** los de toda la serie (red sin calibrar, demanda simulada, plan fijo por semáforo, sin peatones, umbral de 15 s supuesto, sin probar contra un controlador real).
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 34;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 35;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

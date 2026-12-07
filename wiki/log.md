@@ -2565,3 +2565,7 @@ El adelanto no tenía tarea 33; se añadió para probar cuánto dura la recomend
 ## [2026-12-06] ingest | Tarea 34 del adelanto: cambio del patrón direccional
 
 El adelanto no tenía tarea 34; se añadió para atender el límite de la tarea 33. `lazo_marea.py` afina los desfases con marea 0,6 y los aplica sin reafinar a mareas 0-0,9 (500 veh/h): conserva −15,6 a −16,0 %; reafinar con 3 semillas no ayuda y a marea 0 y 0,3 es peor (sobreajuste). 17 pruebas OK. Límites: un solo programa y nivel, marea sintética, plan fijo, red sin calibrar.
+
+## [2026-12-06] ingest | Tarea 35 del adelanto: validación de extremo a extremo (cierre)
+
+El adelanto no tenía tarea 35; se añadió como cierre de la serie. `validar_programa.py` lee `programa_coordinacion.json` (tarea 32) y lo aplica a 10 días nuevos (semillas 11-20): −15,8 % frente a la línea base (p < 0,001), gana en las 10 semillas; la regla sola no aporta (−0,1 %). 8 pruebas OK. Límites: los de la serie; sin probar contra un controlador real.

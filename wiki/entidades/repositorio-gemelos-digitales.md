@@ -119,6 +119,8 @@ Tarea 33 (6-dic-2026): `sumo_costos/lazo_vigencia.py` y `prueba_tarea33.py` (17 
 
 Tarea 34 (6-dic-2026): `sumo_costos/lazo_marea.py` y `prueba_tarea34.py` (17 pruebas OK) aplican sin reafinar el programa afinado con marea 0,6 a mareas de 0 a 0,9: conserva −15,6 a −16,0 %; reafinar con 3 semillas no ayuda (peor a marea 0 y 0,3).
 
+Tarea 35 (6-dic-2026, cierre de la serie): `sumo_costos/validar_programa.py` y `prueba_tarea35.py` (8 pruebas OK) leen `datos/programa_coordinacion.json` y lo aplican a 10 días nuevos: −15,8 % frente a la línea base (p < 0,001), gana en las 10 semillas; la regla sola no aporta.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).
