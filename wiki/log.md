@@ -2549,3 +2549,7 @@ El adelanto no tenía tarea 29; se añadió una para juntar los ingredientes de 
 ## [2026-12-06] ingest | Tarea 30 del adelanto: autoajuste a ciegas
 
 El adelanto no tenía tarea 30; se añadió una para quitar el sesgo de selección de la tarea 29. `lazo_autoajuste.py` elige el ciclo y afina los desfases con 3 semillas, sin mirar la validación, en dos niveles nuevos (500 y 750 veh/h): elige el ciclo que la validación habría elegido (45 s) y baja −19 a −20 %. El óptimo está en el borde de la rejilla. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 31 del adelanto: ciclos más cortos y verde mínimo
+
+El adelanto no tenía tarea 31; se añadió una para atender el límite de la tarea 30 (óptimo en el borde de la rejilla). `lazo_ciclo_corto.py` amplía los ciclos a 25-90 s y calcula el verde mínimo de cada uno: sin restricción la curva se aplana por debajo de 45 s; con un verde mínimo de 15 s (supuesto) solo son factibles 60 y 90 s, se elige 60 s y la mejora es −15 %. Actualizados la síntesis, la entidad, el README y el adelanto.

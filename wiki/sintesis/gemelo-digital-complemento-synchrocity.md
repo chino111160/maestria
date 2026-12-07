@@ -350,10 +350,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Límite importante:** el óptimo está en el borde de la rejilla (45 s, el más corto probado) y el orden es monótono, así que la elección es fácil y no prueba que el procedimiento sepa escoger un óptimo interior; 45 s puede ser demasiado corto con peatones o verdes mínimos (no modelados).
 - **Otros límites:** un reparto por semáforo y plan fijo, red sin calibrar, demanda simulada.
 
+## Avance: tarea 31 hecha (6-dic-2026)
+
+**¿Hay un óptimo interior del ciclo?** (`fase7_gemelo/sumo_costos/lazo_ciclo_corto.py`). El adelanto no tenía tarea 31: se añadió para atender el límite de la tarea 30 (el mejor ciclo estaba en el borde de la rejilla, 45 s). Se amplió la rejilla a 25, 30, 36, 45, 60 y 90 s en 500 y 750 veh/h y se calculó el verde mínimo de los movimientos principales de cada ciclo; 12 pruebas OK.
+
+- **Sin restricción no hay óptimo interior claro:** por debajo de 45 s la curva se aplana (mejora menor de 4 %); en SUMO, sin peatones ni verdes mínimos, acortar el ciclo casi siempre ayuda.
+- **Con verde mínimo de 15 s** (supuesto mío) solo son factibles 60 y 90 s (45 s deja 12,7 s): se elige 60 s y la mejora frente a la línea base (plan 0, 90 s, desfases en 0) es −15,6 y −14,9 %, y 60 s sigue superando a 90 s.
+- **Lectura:** el beneficio del ciclo es real, pero el ciclo «óptimo» de SUMO no es creíble por sí solo; el gemelo debe recibir el verde mínimo como parámetro y buscar dentro de lo factible. La mejora esperada baja de 19-20 % a ~15 %.
+- **Límites:** umbral de 15 s supuesto, SUMO sin peatones, un reparto por semáforo y plan fijo, red sin calibrar, demanda simulada.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 30;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 31;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.
