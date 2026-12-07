@@ -2521,3 +2521,7 @@ El adelanto no tenía tarea 22; se añadió una para ver si un modelo barato rec
 ## [2026-12-06] ingest | Tarea 23 del adelanto: presupuesto de la búsqueda de desfases
 
 El adelanto no tenía tarea 23; se añadió una para medir cuánta simulación necesita la búsqueda de desfases de la tarea 20. `lazo_presupuesto.py` la repite con 2, 5 y 10 semillas y hasta 3 barridos: con 2 semillas y un barrido (64 corridas) ya se logra −3,8 a −3,9 % y más presupuesto no mejora de forma consistente. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 24 del adelanto: búsqueda alterna de planes y desfases
+
+El adelanto no tenía tarea 24; se añadió una para ver si los planes ganan margen con los desfases ya afinados. `lazo_alternar.py` busca de nuevo los planes con SUMO y reajusta los desfases: cambia 1 de 16 semáforos y no hay mejora significativa en días no vistos. Todo el margen está en los desfases. Actualizados la síntesis, la entidad, el README y el adelanto.

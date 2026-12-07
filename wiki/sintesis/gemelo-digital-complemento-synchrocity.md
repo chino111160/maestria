@@ -288,10 +288,18 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** la búsqueda con simulador es barata y una vía realista para el OE4 mientras el modelo de coordinación no mejore (tarea 22).
 - **Límites:** misma red y generador de demanda, un plan por semáforo, red sin calibrar, solo marea 0,6; se contaron corridas, no tiempo de reloj.
 
+## Avance: tarea 24 hecha (6-dic-2026)
+
+**Búsqueda alterna de planes y desfases** (`fase7_gemelo/sumo_costos/lazo_alternar.py`). El adelanto no tenía tarea 24: se añadió para ver si, con los desfases de la tarea 20 ya puestos, los planes ganan margen (plan y desfase interactúan). Se buscó de nuevo el plan de cada semáforo con SUMO (semillas 1 a 10) y después se reajustaron los desfases; validación en las semillas 11 a 20 y 21 a 30; 8 pruebas OK.
+
+- **Los planes siguen sin margen:** cambia 1 de 16 semáforos y el costo de calibración baja solo −0,3 %; en días no vistos queda −0,057 (p 0,18) y +0,004 (p 0,78) frente a la regla. Reajustar los desfases después tampoco aporta.
+- **Lectura:** la regla del eje dominante es un plan casi óptimo también con los desfases afinados; todo el margen que queda en esta red está en los desfases.
+- **Límites:** una sola alternancia, búsqueda local, un plan fijo por semáforo, red sin calibrar, 10 semillas por conjunto.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 23;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 24;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.
