@@ -105,6 +105,8 @@ Tarea 26 (6-dic-2026): `sumo_costos/lazo_nivel.py` y `prueba_tarea26.py` (9 prue
 
 Tarea 27 (6-dic-2026): `sumo_costos/lazo_ciclo.py` y `prueba_tarea27.py` (9 pruebas OK) repiten los desfases con ciclos de 60 y 120 s: valen con los tres ciclos, y el de 60 s cuesta 6 % menos que el de 90 s en esta red.
 
+Tarea 28 (6-dic-2026): `sumo_costos/lazo_ciclo_nivel.py` y `prueba_tarea28.py` (9 pruebas OK) buscan el mejor ciclo según la demanda: crece con la carga (45 s con 400 veh/h, 60 s con 900) pero queda por debajo de 90 s en todos los niveles.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).

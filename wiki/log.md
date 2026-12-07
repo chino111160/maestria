@@ -2537,3 +2537,7 @@ El adelanto no tenía tarea 26; se añadió una para probar los desfases de la t
 ## [2026-12-06] ingest | Tarea 27 del adelanto: longitud del ciclo
 
 El adelanto no tenía tarea 27; se añadió una para ver si el ciclo de 90 s supuesto era buena elección. `lazo_ciclo.py` reescala las fases de verde a 60 y 120 s: los desfases buscados bajan el costo con los tres ciclos (−5,7 a −10,8 %) y el de 60 s cuesta 6 % menos que el de 90 s en esta red. Un primer reescalado erróneo se detectó con el control a 90 s y se corrigió. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 28 del adelanto: ciclo óptimo según la demanda
+
+El adelanto no tenía tarea 28; se añadió una para ver si el ciclo de la tarea 27 depende de la carga. `lazo_ciclo_nivel.py` (ciclos de 45 a 120 s, 400 y 900 veh/h): el mejor ciclo crece con la demanda (45 y 60 s) pero queda por debajo de 90 s en todos los niveles. Actualizados la síntesis, la entidad, el README y el adelanto.

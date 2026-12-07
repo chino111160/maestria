@@ -323,10 +323,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Implicación para el OE4:** el supuesto de ciclo de 90 s del modelo de costos debería ser un parámetro a calibrar, no una constante.
 - **Límites:** 6 s de amarillos y despeje fijos, sin peatones ni verdes mínimos (a 60 s algunas fases quedan en ~20 s), un solo nivel de demanda, planes fijos. Un primer reescalado equivocado (asumía 4 fases 40/60 en todos) se detectó porque el control a 90 s no reproducía la tarea 16, se corrigió y esos resultados se descartaron.
 
+## Avance: tarea 28 hecha (6-dic-2026)
+
+**Ciclo óptimo según la demanda** (`fase7_gemelo/sumo_costos/lazo_ciclo_nivel.py`). El adelanto no tenía tarea 28: se añadió para ver si el ciclo de 60 s de la tarea 27 depende del nivel de demanda (la teoría dice que el óptimo crece con la carga). Ciclos de 45, 60, 90 y 120 s con 400 y 900 veh/h, desfases buscados en cada combinación, validación en 8 semillas por nivel; 9 pruebas OK.
+
+- **El mejor ciclo crece con la demanda:** 45 s con 400 veh/h, 60 s con 600 (tarea 27) y con 900; con 900 veh/h la diferencia entre 45 y 60 s no es significativa.
+- **Pero siempre queda por debajo de 90 s:** el ciclo de 90 s cuesta 0,4 a 0,8 veh·h/h más que el mejor en los tres niveles, y 120 s es aún peor.
+- **Implicación para el OE4:** el ciclo es un parámetro del modelo de costos que se calibra con la carga; no una constante de 90 s.
+- **Límites:** amarillos y despejes fijos, sin peatones ni verdes mínimos (a 45 s las fases de verde bajan de unos 16 s), planes fijos, red sin calibrar, demanda simulada.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 27;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 28;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.
