@@ -117,6 +117,8 @@ Tarea 32 (6-dic-2026): `autoajuste.py` (módulo en Python puro), `sumo_costos/au
 
 Tarea 33 (6-dic-2026): `sumo_costos/lazo_vigencia.py` y `prueba_tarea33.py` (17 pruebas OK) aplican sin reafinar el programa afinado a 500 veh/h a demandas de 400 a 900 veh/h: conserva −13 a −16 % frente a la línea base; reafinar solo gana de forma significativa a 600 veh/h (+2,2 %).
 
+Tarea 34 (6-dic-2026): `sumo_costos/lazo_marea.py` y `prueba_tarea34.py` (17 pruebas OK) aplican sin reafinar el programa afinado con marea 0,6 a mareas de 0 a 0,9: conserva −15,6 a −16,0 %; reafinar con 3 semillas no ayuda (peor a marea 0 y 0,3).
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).

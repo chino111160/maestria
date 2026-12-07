@@ -377,10 +377,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** dentro de ±50 % de la demanda de afinado no hace falta reafinar con cada cambio; basta reafinar de vez en cuando o al salir de ese rango.
 - **Pruebas:** 17 OK. **Límites:** un solo programa de partida, ciclo fijo de 60 s, solo cambia el nivel (no el patrón direccional ni incidentes), red sin calibrar, demanda simulada.
 
+## Avance: tarea 34 hecha (6-dic-2026)
+
+**¿Y si cambia el patrón direccional?** (`fase7_gemelo/sumo_costos/lazo_marea.py`). El adelanto no tenía tarea 34; se añadió para atender el límite de la tarea 33 (solo cambiaba el nivel de demanda). Se afinaron los desfases con marea 0,6 (500 veh/h, ciclo 60 s, mismas 33 evaluaciones) y se aplicaron sin reafinar a mareas 0, 0,3, 0,6 y 0,9 (7 semillas de validación cada una).
+
+- **Resultado:** el programa conserva −15,6 a −16,0 % frente a la línea base con todas las mareas (p < 0,001) y siempre supera a los desfases del modelo sin búsqueda.
+- **Reafinar no ayuda:** con 3 semillas queda peor que el programa viejo a marea 0 y 0,3 (p 0,008 y 0,006) y empatado a 0,9; indica sobreajuste de una búsqueda corta.
+- **Lectura:** los desfases afinados con una marea intermedia generalizan bien; reafinar exige más semillas o validación.
+- **Pruebas:** 17 OK; control: a marea 0,6 reproduce la tarea 33. **Límites:** un solo programa y nivel, marea sintética que no cambia orígenes y destinos, plan fijo, red sin calibrar, demanda simulada.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 33;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 34;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.
