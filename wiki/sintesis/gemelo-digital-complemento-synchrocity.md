@@ -368,10 +368,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Verificación:** 19 pruebas sintéticas (nunca empeora, 1 + 2N evaluaciones por barrido, determinista, dentro de [0, ciclo), parámetros inválidos, ningún ciclo factible) y 22 con `--sumo`: a 500 veh/h con verde mínimo de 15 s reproduce los costos de la tarea 30 (4,502 / 4,695 / 5,123 / 5,730), descarta 45 s y elige 60 s con 132 evaluaciones y 16 desfases. No hay `resultados_tarea32.json`: no hay experimento nuevo.
 - **Límites:** los de las tareas 29 a 31 (umbral de 15 s supuesto, SUMO sin peatones, plan fijo por semáforo, red sin calibrar, demanda simulada); no probado contra un controlador real.
 
+## Avance: tarea 33 hecha (6-dic-2026)
+
+**¿Cuánto dura la recomendación si cambia la demanda?** (`fase7_gemelo/sumo_costos/lazo_vigencia.py`). El adelanto no tenía tarea 33; se añadió para probar la vigencia de la recomendación de la tarea 32. Se afinaron los desfases a 500 veh/h (ciclo 60 s, 33 evaluaciones) y se aplicaron sin reafinar a 400, 500, 600, 750 y 900 veh/h (7 semillas de validación por nivel).
+
+- **Resultado:** el programa conserva −13 a −16 % frente a la línea base (plan 0, 90 s, desfases en 0) en todo el rango (p ≤ 0,003).
+- **Reafinar:** solo gana de forma significativa a 600 veh/h (+2,2 %, p 0,017); a 900 veh/h gana +3,4 % sin significancia, y a 400 y 750 el programa viejo es igual o mejor.
+- **Lectura:** dentro de ±50 % de la demanda de afinado no hace falta reafinar con cada cambio; basta reafinar de vez en cuando o al salir de ese rango.
+- **Pruebas:** 17 OK. **Límites:** un solo programa de partida, ciclo fijo de 60 s, solo cambia el nivel (no el patrón direccional ni incidentes), red sin calibrar, demanda simulada.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 32;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 33;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

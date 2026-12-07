@@ -2557,3 +2557,7 @@ El adelanto no tenía tarea 31; se añadió una para atender el límite de la ta
 ## [2026-12-06] ingest | Tarea 32 del adelanto: autoajuste empaquetado
 
 El adelanto no tenía tarea 32; se añadió para empaquetar el procedimiento de las tareas 29 a 31. `autoajuste.py` (Python puro) hace la búsqueda de desfases y la elección de ciclo con verde mínimo; `sumo_costos/autoajuste_sumo.py` lo conecta a SUMO y escribe `datos/programa_coordinacion.json` como recomendación (`escribe_al_controlador: false`). 19 pruebas sintéticas y 22 con SUMO: a 500 veh/h reproduce los costos de la tarea 30, descarta 45 s (12,7 s de verde mínimo) y elige 60 s con 132 evaluaciones. Límites: los de las tareas 29 a 31; sin probar contra un controlador real.
+
+## [2026-12-06] ingest | Tarea 33 del adelanto: vigencia de la recomendación
+
+El adelanto no tenía tarea 33; se añadió para probar cuánto dura la recomendación de la tarea 32 si cambia la demanda. `lazo_vigencia.py` afina los desfases a 500 veh/h y los aplica sin reafinar a 400-900 veh/h: conserva −13 a −16 % frente a la línea base; reafinar solo gana de forma significativa a 600 veh/h (+2,2 %). 17 pruebas OK. Límites: un solo programa de partida, ciclo fijo de 60 s, solo cambia el nivel de demanda, red sin calibrar.
