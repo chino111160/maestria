@@ -2533,3 +2533,7 @@ El adelanto no tenía tarea 25; se añadió una para repetir el lazo dinámico d
 ## [2026-12-06] ingest | Tarea 26 del adelanto: desfases con otro nivel de demanda
 
 El adelanto no tenía tarea 26; se añadió una para probar los desfases de la tarea 20 con 900 y 400 veh/h. `lazo_nivel.py` (con demanda base nueva, semillas 31 a 50): los desfases trasladados conservan −4,7 a −4,9 % frente a los medidos y rebuscarlos con presupuesto mínimo no los mejora. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 27 del adelanto: longitud del ciclo
+
+El adelanto no tenía tarea 27; se añadió una para ver si el ciclo de 90 s supuesto era buena elección. `lazo_ciclo.py` reescala las fases de verde a 60 y 120 s: los desfases buscados bajan el costo con los tres ciclos (−5,7 a −10,8 %) y el de 60 s cuesta 6 % menos que el de 90 s en esta red. Un primer reescalado erróneo se detectó con el control a 90 s y se corrigió. Actualizados la síntesis, la entidad, el README y el adelanto.

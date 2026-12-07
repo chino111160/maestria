@@ -314,10 +314,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura:** los desfases hallados son propiedad de la red (geometría y tiempos de recorrido), no del nivel de demanda.
 - **Límites:** planes fijos de la regla de 600 veh/h, unos pocos teleports, red sin calibrar, demanda simulada.
 
+## Avance: tarea 27 hecha (6-dic-2026)
+
+**Longitud del ciclo** (`fase7_gemelo/sumo_costos/lazo_ciclo.py`). El adelanto no tenía tarea 27: se añadió para repetir el efecto de los desfases con ciclos de 60 y 120 s (hasta ahora siempre 90 s, que es también el supuesto del costo de Webster), reescalando las fases de verde de cada semáforo y conservando amarillos y reparto; 9 pruebas OK.
+
+- **Los desfases buscados siguen valiendo con los tres ciclos** (−5,7 a −10,8 % frente a desfases en 0); el modelo de ondas por sí solo ya no es significativo con 60 y 120 s.
+- **El ciclo de 90 s no es el mejor en esta red:** 60 s cuesta 6 % menos (con desfases buscados) y 120 s, 12 % más, con 600 veh/h de demanda.
+- **Implicación para el OE4:** el supuesto de ciclo de 90 s del modelo de costos debería ser un parámetro a calibrar, no una constante.
+- **Límites:** 6 s de amarillos y despeje fijos, sin peatones ni verdes mínimos (a 60 s algunas fases quedan en ~20 s), un solo nivel de demanda, planes fijos. Un primer reescalado equivocado (asumía 4 fases 40/60 en todos) se detectó porque el control a 90 s no reproducía la tarea 16, se corrigió y esos resultados se descartaron.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 26;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 27;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.
