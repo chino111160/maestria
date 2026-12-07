@@ -341,10 +341,19 @@ En `Gemelo Digital/gemelos-digitales-tesis/fase7_gemelo/`, con datos simulados:
 - **Lectura para el OE4:** el valor de la coordinación en esta red está en los desfases y el ciclo, no en elegir planes ni en un modelo de costos de Webster/QUBO.
 - **Límites:** el ciclo se eligió en la tarea 28 mirando los mismos días de validación en 400 y 900 veh/h (posible sesgo de selección pequeño), sin peatones ni verdes mínimos, planes fijos, red sin calibrar, demanda simulada.
 
+## Avance: tarea 30 hecha (6-dic-2026)
+
+**Autoajuste a ciegas** (`fase7_gemelo/sumo_costos/lazo_autoajuste.py`). El adelanto no tenía tarea 30: se añadió para quitar el sesgo de selección de la tarea 29 (el ciclo se había escogido mirando los mismos días de validación). En dos niveles de demanda que nunca se habían usado (500 y 750 veh/h, demanda base nueva), con 3 semillas de búsqueda: para cada ciclo candidato (45, 60, 90, 120 s) se afinan los desfases en SUMO, se elige el ciclo de menor costo y se valida en 7 semillas distintas; 12 pruebas OK.
+
+- **Funciona sin supervisión:** elige el mismo ciclo que habría elegido la validación (45 s en ambos niveles) y baja −20,0 y −19,0 % frente a plan 0, ciclo de 90 s y desfases en 0; también supera a buscar solo desfases con 90 s (−0,58 y −0,69 veh·h/h).
+- **El orden de los ciclos con 3 semillas coincide con el de 7.**
+- **Límite importante:** el óptimo está en el borde de la rejilla (45 s, el más corto probado) y el orden es monótono, así que la elección es fácil y no prueba que el procedimiento sepa escoger un óptimo interior; 45 s puede ser demasiado corto con peatones o verdes mínimos (no modelados).
+- **Otros límites:** un reparto por semáforo y plan fijo, red sin calibrar, demanda simulada.
+
 ## Calendario y límites
 
 - **Calendario:**
-  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 29;
+  - E1 y E2 de la tesis: ritmo bajo, con las tareas 1 a 30;
   - E3 (ago a dic-2027): pausa, porque la prioridad es la defensa;
   - 2028: costos reales, un piloto si hay convenio y un artículo propio.
 - **Límites:** todo es simulado hasta que avance la tesis. Sin acceso al controlador, el gemelo se queda en E0 y E1. No se promete ventaja cuántica.

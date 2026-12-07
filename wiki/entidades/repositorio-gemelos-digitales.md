@@ -109,6 +109,8 @@ Tarea 28 (6-dic-2026): `sumo_costos/lazo_ciclo_nivel.py` y `prueba_tarea28.py` (
 
 Tarea 29 (6-dic-2026): `sumo_costos/lazo_escalera.py` y `prueba_tarea29.py` (8 pruebas OK) juntan plan, desfases medidos, desfases buscados y ciclo ajustado: −17 a −19 % frente a plan 0 con ciclo de 90 s y desfases en 0; el plan de la regla no aporta nada.
 
+Tarea 30 (6-dic-2026): `sumo_costos/lazo_autoajuste.py` y `prueba_tarea30.py` (12 pruebas OK) ejecutan el autoajuste de ciclo y desfases sin mirar la validación en niveles nuevos (500 y 750 veh/h): eligen el mismo ciclo que la validación (45 s) y bajan −19 a −20 %; el óptimo está en el borde de la rejilla.
+
 ## Qué se reutiliza para SynchroCity
 
 Lo más aprovechable es el andamiaje: los controladores, el generador de escenarios, el analizador estadístico, el servidor con WebSocket y el registro de auditoría que protege la privacidad. Cambian el enfoque (sombra digital, sin actuar sobre semáforos reales), la fusión, la estadística (Wilcoxon pareada con 30 réplicas o más), la red (Cuenca desde OSM) y la interfaz, que pasa a varios nodos ([[../tesis/interfaz-web]]).

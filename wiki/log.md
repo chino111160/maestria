@@ -2545,3 +2545,7 @@ El adelanto no tenía tarea 28; se añadió una para ver si el ciclo de la tarea
 ## [2026-12-06] ingest | Tarea 29 del adelanto: la escalera completa
 
 El adelanto no tenía tarea 29; se añadió una para juntar los ingredientes de las tareas 11 a 28 en una comparación acumulada. `lazo_escalera.py` (400, 600 y 900 veh/h): desde plan 0, ciclo de 90 s y desfases en 0 se baja −17 a −19 %; el plan de la regla no aporta nada, el ciclo es el peldaño mayor y los desfases suman otro tanto. Actualizados la síntesis, la entidad, el README y el adelanto.
+
+## [2026-12-06] ingest | Tarea 30 del adelanto: autoajuste a ciegas
+
+El adelanto no tenía tarea 30; se añadió una para quitar el sesgo de selección de la tarea 29. `lazo_autoajuste.py` elige el ciclo y afina los desfases con 3 semillas, sin mirar la validación, en dos niveles nuevos (500 y 750 veh/h): elige el ciclo que la validación habría elegido (45 s) y baja −19 a −20 %. El óptimo está en el borde de la rejilla. Actualizados la síntesis, la entidad, el README y el adelanto.
