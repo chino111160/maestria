@@ -205,51 +205,73 @@ Se revisa la ``sorpresa'' con el \textbf{NIS}: si el filtro confía lo justo, da
 \end{frame}
 
 %--------------------------------------------------------------
-\begin{frame}{10. Puntos adicionales, probados en el equipo}
-\begin{columns}[c]
-\column{0.5\textwidth}
-\includegraphics[width=\textwidth]{e1_escenario.png}
-\column{0.47\textwidth}
-\small
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \textbf{E1, detectar fallas:} encoder congelado en 0.05 s y freno en 0.10--0.15 s, sin falsas alarmas en 29 s.
-\item \textbf{E2, control que aguanta fallas:} si falla el encoder, el error baja de 62.8 a \textbf{14.3 rad/s}; si el motor pierde fuerza, se recupera en \textbf{1.2 s} en vez de 8.0 s.
-\item \textbf{E4, filtro adaptativo:} ajusta solo su confianza (NIS 1.03).
-\item \textbf{E7, ventana en vivo:} gráficas y alarmas en tiempo real.
-\end{itemize}
+\begin{frame}{10. Lo que se logró}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{exampleblock}{83.8~\%: el modelo sirve}
+Un modelo sencillo del motor acierta con datos nuevos (válido entre 25~\% y 50~\%).
+\end{exampleblock}
+\begin{exampleblock}{50 ms: funciona en tiempo real}
+Periodo de $0.0500\pm0.0004$ s; cada cálculo del filtro tarda solo 0.02 ms.
+\end{exampleblock}
+\column{0.48\textwidth}
+\begin{exampleblock}{$-0.165$ y $-0.233$: el filtro ve la carga}
+Distingue el freno \textbf{suave} del \textbf{fuerte}; sin freno da cerca de 0 y al soltar vuelve a 0.
+\end{exampleblock}
+\begin{alertblock}{La velocidad no mejora}
+Error de 2.17 rad/s contra 1.93 al contar pulsos: su aporte es la \textbf{carga}.
+\end{alertblock}
 \end{columns}
+\vspace{2mm}
+\small \textbf{Además,} sobre este filtro se probaron en el equipo la detección de fallas, un control que aguanta fallas y un filtro adaptativo (el detalle está en el informe).
 \end{frame}
 
 %--------------------------------------------------------------
-\begin{frame}{11. Conclusiones}
+\begin{frame}{11. Limitaciones y qué sigue}
 \begin{columns}[T]
-\column{0.55\textwidth}
-\textbf{Lo que se logró}
-\begin{itemize}
-\item Un modelo sencillo del motor que acierta 83.8~\%.
-\item Un filtro de Kalman en tiempo real que \textbf{ve la carga} y distingue un freno suave de uno fuerte.
-\item Detección de fallas y control tolerante funcionando en el equipo.
-\end{itemize}
-\column{0.42\textwidth}
+\column{0.48\textwidth}
 \textbf{Limitaciones}
 \begin{itemize}
-\item La velocidad no mejora al contar pulsos.
-\item El NIS queda bajo (0.64).
+\item La velocidad no mejora frente a contar pulsos.
+\item El NIS (0.64) queda bajo y la sorpresa tiene un poco de patrón.
 \item El modelo vale solo entre 25~\% y 50~\%.
+\item Los frenos fueron a mano, en una sola corrida y sin un sensor de carga para comparar.
+\end{itemize}
+\column{0.48\textwidth}
+\textbf{Qué sigue}
+\begin{itemize}
+\item Medir la carga con un sensor independiente (corriente o torque) para calibrar $d$.
+\item Repetir las pruebas para tener estadística.
+\item Ampliar el modelo a todo el rango del motor.
+\item Usar el ajuste automático de $Q$ y probarlo con más fallas.
 \end{itemize}
 \end{columns}
+\vfill
+\begin{block}{}
+\centering\large\textbf{Su valor no es limpiar lo que ya se mide, sino estimar lo que no se puede medir.}
+\end{block}
 \end{frame}
 
 %--------------------------------------------------------------
 \begin{frame}[plain]
 \centering
-\vspace{12mm}
+\vspace{4mm}
 {\Huge\bfseries\color{azulU} ¿Preguntas?}
+
+\vspace{9mm}
+\begin{tikzpicture}[every node/.style={font=\normalsize\bfseries},
+  blk/.style={draw=azulU, rounded corners, minimum width=38mm, minimum height=16mm, align=center, fill=azulU!10, text=azulU}]
+\node[blk] (a) at (0,0) {La carga\\no se mide};
+\node[blk] (b) at (4.9,0) {Kalman la estima\\como un estado más};
+\node[blk] (c) at (9.8,0) {Ve un freno suave\\y uno fuerte};
+\draw[-{Latex}, very thick, orange!80!black] (a) -- (b);
+\draw[-{Latex}, very thick, orange!80!black] (b) -- (c);
+\end{tikzpicture}
 
 \vspace{10mm}
 \begin{minipage}{0.8\textwidth}
 \centering\large
-Con solo los pulsos del encoder, el filtro de Kalman estima en tiempo real \textbf{la carga del motor} y distingue un freno suave de uno fuerte.
+Con solo los pulsos del encoder, el filtro de Kalman estima en tiempo real \textbf{la carga del motor}.
 \end{minipage}
 \end{frame}
 

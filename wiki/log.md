@@ -2569,3 +2569,7 @@ El adelanto no tenía tarea 34; se añadió para atender el límite de la tarea 
 ## [2026-12-06] ingest | Tarea 35 del adelanto: validación de extremo a extremo (cierre)
 
 El adelanto no tenía tarea 35; se añadió como cierre de la serie. `validar_programa.py` lee `programa_coordinacion.json` (tarea 32) y lo aplica a 10 días nuevos (semillas 11-20): −15,8 % frente a la línea base (p < 0,001), gana en las 10 semillas; la regla sola no aporta (−0,1 %). 8 pruebas OK. Límites: los de la serie; sin probar contra un controlador real.
+
+## [2026-12-09] sintesis | Presentación corta del proyecto M7: rediseño de las láminas 10, 11 y final
+
+A pedido del usuario se quitó la lámina de puntos adicionales (E1, E2, E4, E7) de la versión corta de 13 láminas y las conclusiones se ampliaron a dos: «10. Lo que se logró» (cuatro tarjetas: modelo 83.8 %, tiempo real, carga −0,165/−0,233, velocidad que no mejora) y «11. Limitaciones y qué sigue», con una lámina final nueva que repite el hilo del trabajo. Se regeneraron PDF y PPTX (con notas) y se actualizó `Guion_Sustentacion_13.md` (unos 15 min). Las extensiones quedan solo en la versión larga y en el informe. Además se hizo un ensayo guiado lámina por lámina de la sustentación del 10-dic (10h30), con preguntas probables por lámina.
