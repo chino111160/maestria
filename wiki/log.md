@@ -2604,3 +2604,6 @@ Prueba extremo a extremo, fallo de cable (OPC UA conserva `Good` con el PLC perd
 
 ## [2026-12-11] ingest | Proyecto final M8: repositorio y aceptación del docente
 Repositorio privado `chino111160/m8-del-campo-al-erp` con la carpeta `virtual/` (sin claves). El docente acepta la variante virtual hecha en solitario.
+
+## [2026-12-11] ingest | Proyecto final M8: preparación de la variante presencial
+Carpeta aparte `Proyecto_Final_M8/presencial/` (programas, flujo, Odoo propio, scripts y hoja de banco), probada con equipos simulados. Hallado un fallo en el Explorador OPC UA del ot-lab con variables `UInt16` por pasarela Modbus. Detalle en [[entidades/guia-pf-m8-del-campo-al-erp]].
