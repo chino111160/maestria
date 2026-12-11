@@ -4,7 +4,7 @@ modulo: [M8]
 tags: [proyecto-final, guia, rubrica, modbus-tcp, opc-ua, lorawan, node-red, odoo, piramide-cim, chirpstack]
 fecha_creacion: 2026-12-02
 fecha_actualizacion: 2026-12-11
-fuentes: 1
+fuentes: 2
 estado: activo
 ---
 
@@ -76,6 +76,26 @@ La propuesta ([`propuesta/Propuesta_Arquitectura_M8.pdf`](<../../M8_Informatica 
 - **ot-lab** (WSL, `/home/chino111160/ot-lab`): `node-red`, `opcua-py`, `opcua-explorer` creados, detenidos. Node-RED tiene las paletas Modbus y OPC UA; **falta la de tablero**.
 - **Odoo: no está instalado** (no hay imagen ni contenedor).
 - **UaExpert:** instalado. **ChirpStack propio del L10** (:8080): en marcha; antes de usar las pilas del proyecto conviene detenerlo para no chocar en UDP 1700.
-- **Variante virtual** (la web la ofrece): el PDF aún no está en el equipo; sin comparar.
+- **Variante virtual:** comparada abajo.
+
+## Variante virtual (`ii-pf-virtual-v1.pdf`, ingerida el 11-dic)
+
+«Proyecto PV», 24 págs., en `Proyecto_Final_M8/`. Todo corre en el banco virtual 3D y Docker; mismo caso, mismos entregables y **la misma rúbrica de 100**. Dice ser la guía «para quienes cursan a distancia» y admite **parejas a distancia o individual**.
+
+| Aspecto | Presencial | Virtual |
+|---|---|---|
+| PLC de bombeo | Controllino Mega, 192.168.10.11, pulsadores I16–I18 | ESP32 PLC del tablero 2, 192.168.1.20, sirve registros 0–9; rearme escribiendo 0 en el reg. 5 |
+| OPC UA | `opcua-py` del ot-lab, :4840/lab/, UInt16 solo lectura | `l13-opcua`, :4841/banco/, `modelo.json`, booleanos, `Bomba`/`Alarma` escribibles con interbloqueo `Remote` |
+| Tanque | PLC 14 lee I0.7 (nivel); temperatura fija | Montaje del L10 sin cambios: PLC 1 + Controllino 1 por RS-485; temperatura en P1, nivel fijo por puente (R2 usa solo temperatura) |
+| Gateway | HT-M7603 real | Emulada, sub-banda 2 |
+| Node-RED | ot-lab (:1880) | Del banco (:1890), Dashboard 2.0; no arrancar el ot-lab |
+| Odoo | Entorno del Ing. Galo | El mismo, como pila `l11` del banco (~3,5 GB, se descarga desde el portal) |
+| Horas | 27 | 22 |
+| Verificación | En el banco, hoja firmada | Remota en la sesión de clase, compartiendo pantalla; sin visto bueno de F0–F6 no se considera entregado |
+| Informe | `PF_…pdf`, IEC 62264-1 obligatoria, fotos | `PV_…pdf`, citar la API de Odoo, capturas fechadas del 3D |
+
+El docente advierte como **no comprobado**: que las tres pilas convivan, el servidor Modbus en el PLC del tablero 2, la paleta OPC UA en el Node-RED del banco y la llamada a Odoo desde él.
+
+**Estado del banco local (11-dic):** `Practicas-Banco-Deet` está en un commit del 29-oct y el repositorio remoto tiene commits nuevos (la guía pide `git pull`); hay un cambio local en `tablero/nodered/flows.json`. Prácticas L10, L11 y L13 presentes. 307 GB libres.
 
 Ver también [[proyecto-final-m8-integrador]], [[guia-l10-lorawan-oficial]], [[laboratorio-l10-lora]], [[taller-6-plc-fisicos]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]].

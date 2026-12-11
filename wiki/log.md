@@ -2573,3 +2573,6 @@ El adelanto no tenía tarea 35; se añadió como cierre de la serie. `validar_pr
 ## [2026-12-09] sintesis | Presentación corta del proyecto M7: rediseño de las láminas 10, 11 y final
 
 A pedido del usuario se quitó la lámina de puntos adicionales (E1, E2, E4, E7) de la versión corta de 13 láminas y las conclusiones se ampliaron a dos: «10. Lo que se logró» (cuatro tarjetas: modelo 83.8 %, tiempo real, carga −0,165/−0,233, velocidad que no mejora) y «11. Limitaciones y qué sigue», con una lámina final nueva que repite el hilo del trabajo. Se regeneraron PDF y PPTX (con notas) y se actualizó `Guion_Sustentacion_13.md` (unos 15 min). Las extensiones quedan solo en la versión larga y en el informe. Además se hizo un ensayo guiado lámina por lámina de la sustentación del 10-dic (10h30), con preguntas probables por lámina.
+
+## [2026-12-11] ingest | Proyecto final M8: guía de la variante virtual y comparación
+Se leyó `ii-pf-virtual-v1.pdf` (24 págs.) y se añadió a `entidades/guia-pf-m8-del-campo-al-erp.md` la tabla presencial/virtual y el estado del banco local. Mismo alcance y rúbrica; la virtual permite trabajar individualmente y sin banco físico, está dirigida a quienes cursan a distancia y reutiliza el montaje LoRaWAN del L10.
