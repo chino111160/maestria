@@ -2592,3 +2592,6 @@ El usuario confirmó que sustentó el 10-dic-2026. El proyecto queda cerrado en 
 
 ## [2026-12-11] ingest | Proyecto final M8: Fase 3, LoRaWAN
 Tanque del tablero 1 hasta MQTT (autocorrector 7/7). Corregido el bloqueo de envíos en DR0 por una respuesta MAC pendiente. Evidencias `F3_*` en `Proyecto_Final_M8/virtual/evidencias/`.
+
+## [2026-12-11] ingest | Proyecto final M8: Fase 4, Node-RED
+Tablero único con los caminos OPC UA y LoRaWAN (autocorrector 7/7); probada la caída y recuperación de la pasarela OPC UA. Flujo exportado en `Proyecto_Final_M8/virtual/evidencias/`.
