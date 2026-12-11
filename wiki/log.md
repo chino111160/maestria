@@ -2582,3 +2582,6 @@ Banco virtual preparado (L13, L11, L10) y entorno de trabajo creado en `Proyecto
 
 ## [2026-12-11] ingest | Proyecto final M8: Fase 1, PLC de bombeo
 Tablero 2 cableado por la interfaz del banco, programa del ESP32 PLC escrito, cargado y probado (diez registros, protección por sobrepresión con rearme). Aviso para la Fase 3: la antena del tablero 1 no está puesta.
+
+## [2026-12-11] ingest | Proyecto final M8: Fase 2, OPC UA
+Objeto `Bombeo` publicado y validado con UaExpert; capturas y estado de la pasarela en `Proyecto_Final_M8/virtual/evidencias/`.
