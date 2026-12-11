@@ -105,7 +105,7 @@ Pista del docente: identificar primero el protocolo por su «firma»: `0x0564` e
 
 ## Propuesta de arquitectura (hito 1, borrador del 28-nov-2026)
 
-[`Proyecto_Final_M8/propuesta/Propuesta_Arquitectura_M8.pdf`](<../../M8_Informatica Industrial/Proyecto_Final_M8/propuesta/>): 3 págs. en LaTeX IEEE, pendiente del visto bueno del docente. Decisiones:
+[`Proyecto_Final_M8/propuesta/Propuesta_Arquitectura_M8.pdf`](<../../reciclaje/M8_Informatica Industrial/Proyecto_Final_M8/propuesta/>) (retirada a `reciclaje/` el 11-dic-2026): 3 págs. en LaTeX IEEE, pendiente del visto bueno del docente. Decisiones:
 
 - **Alcance:** piso mínimo más las extensiones **3 (LoRaWAN)** y **4 (seguridad)**. La 2 queda como opcional, porque la 4 ya monta el MQTT con TLS.
 - **Proceso simulado:** un recinto con ventilación. El relé 4 (SPST) hace de ventilador, con un control todo-nada con histéresis de 2 °C.

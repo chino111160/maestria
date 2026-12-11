@@ -2607,3 +2607,6 @@ Repositorio privado `chino111160/m8-del-campo-al-erp` con la carpeta `virtual/` 
 
 ## [2026-12-11] ingest | Proyecto final M8: preparación de la variante presencial
 Carpeta aparte `Proyecto_Final_M8/presencial/` (programas, flujo, Odoo propio, scripts y hoja de banco), probada con equipos simulados. Hallado un fallo en el Explorador OPC UA del ot-lab con variables `UInt16` por pasarela Modbus. Detalle en [[entidades/guia-pf-m8-del-campo-al-erp]].
+
+## [2026-12-11] lint | Proyecto final M8: propuesta del 28-nov a reciclaje
+`Proyecto_Final_M8/propuesta/` pasó a `reciclaje/` (sustituida por la guía vigente); enlaces actualizados.

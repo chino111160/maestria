@@ -44,7 +44,7 @@ PLC de bombeo 6 · objeto Bombeo/OPC UA 6 · LoRaWAN 8 · Node-RED 6 · Odoo 8 �
 
 ## Comparación con la propuesta de arquitectura del 28-nov
 
-La propuesta ([`propuesta/Propuesta_Arquitectura_M8.pdf`](<../../M8_Informatica Industrial/Proyecto_Final_M8/propuesta/>)) se hizo con el enunciado de la Sesión 16 y **ya no encaja con esta guía**.
+La propuesta ([`propuesta/Propuesta_Arquitectura_M8.pdf`](<../../reciclaje/M8_Informatica Industrial/Proyecto_Final_M8/propuesta/>) (retirada a `reciclaje/` el 11-dic-2026)) se hizo con el enunciado de la Sesión 16 y **ya no encaja con esta guía**.
 
 | Aspecto | Propuesta del 28-nov | Guía PF presencial |
 |---|---|---|
