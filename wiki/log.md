@@ -2585,3 +2585,7 @@ Tablero 2 cableado por la interfaz del banco, programa del ESP32 PLC escrito, ca
 
 ## [2026-12-11] ingest | Proyecto final M8: Fase 2, OPC UA
 Objeto `Bombeo` publicado y validado con UaExpert; capturas y estado de la pasarela en `Proyecto_Final_M8/virtual/evidencias/`.
+
+## [2026-12-11] lint | Proyecto final de M7: sustentación realizada
+
+El usuario confirmó que sustentó el 10-dic-2026. El proyecto queda cerrado en `estudio/pendientes.md`.
