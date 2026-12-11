@@ -2576,3 +2576,6 @@ A pedido del usuario se quitó la lámina de puntos adicionales (E1, E2, E4, E7)
 
 ## [2026-12-11] ingest | Proyecto final M8: guía de la variante virtual y comparación
 Se leyó `ii-pf-virtual-v1.pdf` (24 págs.) y se añadió a `entidades/guia-pf-m8-del-campo-al-erp.md` la tabla presencial/virtual y el estado del banco local. Mismo alcance y rúbrica; la virtual permite trabajar individualmente y sin banco físico, está dirigida a quienes cursan a distancia y reutiliza el montaje LoRaWAN del L10.
+
+## [2026-12-11] ingest | Proyecto final M8: Fase 0 del entorno virtual
+Banco virtual preparado (L13, L11, L10) y entorno de trabajo creado en `Proyecto_Final_M8/virtual/`. Siete contenedores, Node-RED con datos en la carpeta del proyecto, Odoo con la base `banco`. La pasarela OPC UA espera el PLC de bombeo (192.168.1.20), que es la Fase 1.
