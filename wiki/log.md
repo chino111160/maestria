@@ -2589,3 +2589,6 @@ Objeto `Bombeo` publicado y validado con UaExpert; capturas y estado de la pasar
 ## [2026-12-11] lint | Proyecto final de M7: sustentación realizada
 
 El usuario confirmó que sustentó el 10-dic-2026. El proyecto queda cerrado en `estudio/pendientes.md`.
+
+## [2026-12-11] ingest | Proyecto final M8: Fase 3, LoRaWAN
+Tanque del tablero 1 hasta MQTT (autocorrector 7/7). Corregido el bloqueo de envíos en DR0 por una respuesta MAC pendiente. Evidencias `F3_*` en `Proyecto_Final_M8/virtual/evidencias/`.
