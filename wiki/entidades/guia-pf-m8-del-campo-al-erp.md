@@ -108,6 +108,7 @@ El usuario la hace **individualmente y aparte**; la virtual queda como está. To
 - **Comprobado solo con equipos simulados:** pasarela, flujo, aviso «sin datos» (5 s bomba, 75 s tanque) y reglas sin duplicados. El Controllino compila; el nodo compila sin enlazar. **Nada probado en el banco físico.**
 - **Fallo del Explorador OPC UA del ot-lab:** con `UInt16` por «pasarela Modbus» el `server.py` generado muere al arrancar (doble `ua.Variant`), y muere si el esclavo deja de responder. Se corrige después de cada «Guardar y reiniciar» con `scripts/corregir_opcua.ps1`. Probablemente afecta a todo el curso: avisar al docente.
 - **En el ot-lab (11-dic):** paleta `@flowfuse/node-red-dashboard` 1.36.1 instalada y flujo presencial importado (carga sin nodos desconocidos; falta `pf_odoo.json`); la pestaña anterior «Flow 1» quedó desactivada. Copias previas en archivos `*.antes_pf` de `~/ot-lab`.
+- **Odoo presencial preparado (11-dic):** base `banco` sin datos de demostración, Mantenimiento, equipos B-101 (id 1) y TR-01 (id 2); volúmenes `pfpres_*`, contenedores detenidos (comparten el 8069 con el de la virtual). Login probado con la configuración del flujo; aún no se ha creado ninguna solicitud desde Node-RED contra él.
 - **Cableado según los enunciados del banco:** P1 entre +24 V y 0 V, cursor a A0; P2 entre 5 V y GND, cursor a I0.7.
 - **Antecedente real:** el 28-nov el PLC 14 con RN2903 se unió a ChirpStack propio por la HT-M7603 con el programa base ([[laboratorio-l10-lora]]); reportó LoRaWAN 1.0.2, distinto del perfil `us915-fsb2-banco` (1.0.4).
 
