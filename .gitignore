@@ -42,7 +42,6 @@ M4_Ciencia de Datos/household_power_consumption(*)/
 # duplicar su tracking aqui, se quedan solo locales dentro del vault
 M5_Redes Complejas/julia/ComplexNetworks/
 M5_Redes Complejas/julia/Proyecto_Unidad2/
-M5_Redes Complejas/ProyectoFinal/
 Gemelo Digital/gemelos-digitales-tesis/
 M6_Diseno electronico y sistemas embebidos/Practicas/ejemplos/
 
@@ -122,3 +121,6 @@ sombra digital/Desarrollo y produccion/Oficios/
 # Datos crudos descargados (conteos 2023, OSM): solo locales
 sombra digital/Desarrollo y produccion/Datos/*
 !sombra digital/Desarrollo y produccion/Datos/_scripts/
+
+# Video de la presentacion oral del proyecto final de M5 (~300 MB, excede el limite de GitHub; solo local)
+M5_Redes Complejas/ProyectoFinal/video/*.mp4
