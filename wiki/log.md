@@ -2595,3 +2595,6 @@ Tanque del tablero 1 hasta MQTT (autocorrector 7/7). Corregido el bloqueo de env
 
 ## [2026-12-11] ingest | Proyecto final M8: Fase 4, Node-RED
 Tablero único con los caminos OPC UA y LoRaWAN (autocorrector 7/7); probada la caída y recuperación de la pasarela OPC UA. Flujo exportado en `Proyecto_Final_M8/virtual/evidencias/`.
+
+## [2026-12-11] ingest | Proyecto final M8: Fase 5, Odoo
+Solicitudes de mantenimiento automáticas desde Node-RED con antirrepetición; ensayo en B-101 y TR-01 sin duplicados. Evidencias en `Proyecto_Final_M8/virtual/evidencias/`.
