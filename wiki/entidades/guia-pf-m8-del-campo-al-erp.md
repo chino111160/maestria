@@ -3,7 +3,7 @@ tipo: entidad
 modulo: [M8]
 tags: [proyecto-final, guia, rubrica, modbus-tcp, opc-ua, lorawan, node-red, odoo, piramide-cim, chirpstack]
 fecha_creacion: 2026-12-02
-fecha_actualizacion: 2026-12-02
+fecha_actualizacion: 2026-12-11
 fuentes: 1
 estado: activo
 ---
@@ -68,5 +68,14 @@ La propuesta ([`propuesta/Propuesta_Arquitectura_M8.pdf`](<../../M8_Informatica 
 - **Piezas por verificar en el vault:** UaExpert con cuenta, Odoo de la sesión del Ing. Galo (puerto 8069, base `banco`, Odoo 17), ot-lab con las paletas OPC UA y de tablero, DS3231 y potenciómetros del banco.
 - **Dos puntos que la guía marca como no ensayados en clase:** la conexión Node-RED del ot-lab con el broker del banco virtual y con Odoo (`host.docker.internal`), y el origen «pasarela Modbus» de opcua-py hacia un PLC físico.
 - **Pareja:** el trabajo del L10 lo hizo el usuario solo; la guía da por hecho dos integrantes (demo ejecutable por cualquiera de los dos, repositorio de ambos). Conviene preguntar al docente.
+
+## Inventario del PC (11-dic-2026, sin arrancar nada)
+
+- **Pila `l10`** (banco virtual): instalada, detenida; ChirpStack publicado en :8089.
+- **Banco virtual 3D** (`tab-*`, con `tab-broker`): imágenes y contenedores creados, detenidos; vive en `Laboratorio_L10_LoRa/Practicas-Banco-Deet/tablero`.
+- **ot-lab** (WSL, `/home/chino111160/ot-lab`): `node-red`, `opcua-py`, `opcua-explorer` creados, detenidos. Node-RED tiene las paletas Modbus y OPC UA; **falta la de tablero**.
+- **Odoo: no está instalado** (no hay imagen ni contenedor).
+- **UaExpert:** instalado. **ChirpStack propio del L10** (:8080): en marcha; antes de usar las pilas del proyecto conviene detenerlo para no chocar en UDP 1700.
+- **Variante virtual** (la web la ofrece): el PDF aún no está en el equipo; sin comparar.
 
 Ver también [[proyecto-final-m8-integrador]], [[guia-l10-lorawan-oficial]], [[laboratorio-l10-lora]], [[taller-6-plc-fisicos]], [[banco-de-control-ot-lab]], [[entorno-ot-lab-docker]].
