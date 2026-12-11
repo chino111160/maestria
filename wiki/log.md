@@ -2579,3 +2579,6 @@ Se leyó `ii-pf-virtual-v1.pdf` (24 págs.) y se añadió a `entidades/guia-pf-m
 
 ## [2026-12-11] ingest | Proyecto final M8: Fase 0 del entorno virtual
 Banco virtual preparado (L13, L11, L10) y entorno de trabajo creado en `Proyecto_Final_M8/virtual/`. Siete contenedores, Node-RED con datos en la carpeta del proyecto, Odoo con la base `banco`. La pasarela OPC UA espera el PLC de bombeo (192.168.1.20), que es la Fase 1.
+
+## [2026-12-11] ingest | Proyecto final M8: Fase 1, PLC de bombeo
+Tablero 2 cableado por la interfaz del banco, programa del ESP32 PLC escrito, cargado y probado (diez registros, protección por sobrepresión con rearme). Aviso para la Fase 3: la antena del tablero 1 no está puesta.
