@@ -124,3 +124,6 @@ sombra digital/Desarrollo y produccion/Oficios/
 # Datos crudos descargados (conteos 2023, OSM): solo locales
 sombra digital/Desarrollo y produccion/Datos/*
 !sombra digital/Desarrollo y produccion/Datos/_scripts/
+
+# Proyecto final de M8, variante virtual (con su propio repo: chino111160/m8-del-campo-al-erp)
+M8_Informatica Industrial/Proyecto_Final_M8/virtual/

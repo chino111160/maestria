@@ -2601,3 +2601,6 @@ Solicitudes de mantenimiento automáticas desde Node-RED con antirrepetición; e
 
 ## [2026-12-11] ingest | Proyecto final M8: Fase 6, pruebas y borrador del informe
 Prueba extremo a extremo, fallo de cable (OPC UA conserva `Good` con el PLC perdido) y tiempos de los dos caminos. Informe IEEE en borrador en `Proyecto_Final_M8/virtual/informe/`; pendientes predicciones, repositorio y validación.
+
+## [2026-12-11] ingest | Proyecto final M8: repositorio y aceptación del docente
+Repositorio privado `chino111160/m8-del-campo-al-erp` con la carpeta `virtual/` (sin claves). El docente acepta la variante virtual hecha en solitario.
