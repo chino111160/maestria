@@ -2610,3 +2610,6 @@ Carpeta aparte `Proyecto_Final_M8/presencial/` (programas, flujo, Odoo propio, s
 
 ## [2026-12-11] lint | Proyecto final M8: propuesta del 28-nov a reciclaje
 `Proyecto_Final_M8/propuesta/` pasó a `reciclaje/` (sustituida por la guía vigente); enlaces actualizados.
+
+## [2026-12-11] sintesis | Esquema de la red del proyecto final M8 presencial
+Se genera `presencial/ARQUITECTURA_red_presencial.pdf`: diagrama de la arquitectura (nodo TR-01 por radio, estación EB-01 por cable, Node-RED, dashboard y Odoo arriba), tabla de bloques con direcciones y ubicación de credenciales (sin valores) y recorrido del dato con analogías. Enlazado desde [guia-pf-m8-del-campo-al-erp](entidades/guia-pf-m8-del-campo-al-erp.md).
