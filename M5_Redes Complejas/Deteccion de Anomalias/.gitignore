@@ -1,0 +1,20 @@
+# Entornos virtuales Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Carpeta .github interna de subcarpetas (no del repo raíz)
+Deteccion-de-Anomalias/.github/
+
+# Sistema operativo
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Archivos temporales
+*.tmp
+*.bak
