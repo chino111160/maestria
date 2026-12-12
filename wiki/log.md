@@ -2616,3 +2616,6 @@ Se genera `presencial/ARQUITECTURA_red_presencial.pdf`: diagrama de la arquitect
 
 ## [2026-12-11] sintesis | Simulación completa del proyecto final M8 presencial
 Se crea `presencial/simulacion/` y se ejecuta el sistema de punta a punta con Controllino y nodo LoRa falsos sobre OPC UA, Node-RED, tablero y Odoo reales. Verificadas las reglas R1 y R2, el anti-repetición y el aviso «SIN DATOS». Detalle en [guia-pf-m8-del-campo-al-erp](entidades/guia-pf-m8-del-campo-al-erp.md).
+
+## [2026-12-11] sintesis | Informe de la simulación del proyecto final M8 presencial
+Se redacta `presencial/simulacion/INFORME_simulacion.pdf`, se detiene la simulación y se restaura el ot-lab; se borran de Odoo las 2 solicitudes de prueba. Corregido el orden de carga del acceso a Odoo en `arrancar.ps1`.
