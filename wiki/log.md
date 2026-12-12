@@ -2613,3 +2613,6 @@ Carpeta aparte `Proyecto_Final_M8/presencial/` (programas, flujo, Odoo propio, s
 
 ## [2026-12-11] sintesis | Esquema de la red del proyecto final M8 presencial
 Se genera `presencial/ARQUITECTURA_red_presencial.pdf`: diagrama de la arquitectura (nodo TR-01 por radio, estación EB-01 por cable, Node-RED, dashboard y Odoo arriba), tabla de bloques con direcciones y ubicación de credenciales (sin valores) y recorrido del dato con analogías. Enlazado desde [guia-pf-m8-del-campo-al-erp](entidades/guia-pf-m8-del-campo-al-erp.md).
+
+## [2026-12-11] sintesis | Simulación completa del proyecto final M8 presencial
+Se crea `presencial/simulacion/` y se ejecuta el sistema de punta a punta con Controllino y nodo LoRa falsos sobre OPC UA, Node-RED, tablero y Odoo reales. Verificadas las reglas R1 y R2, el anti-repetición y el aviso «SIN DATOS». Detalle en [guia-pf-m8-del-campo-al-erp](entidades/guia-pf-m8-del-campo-al-erp.md).
